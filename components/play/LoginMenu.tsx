@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
 import { turnstileSiteKey } from "@/lib/account/site-key";
-import { LOGIN_LABELS, submitState } from "@/lib/account/submit";
+import { submitState } from "@/lib/account/submit";
 import { TURNSTILE_LOGIN_ACTION } from "@/lib/account/turnstile";
 import { PASSWORD_MAX_TYPED } from "@/lib/account/validation";
 
@@ -81,7 +81,9 @@ export default function LoginMenu({
     };
   }, [scriptReady, siteKey]);
 
-  const submit = submitState({ configured: Boolean(siteKey), token, submitting: busy, labels: LOGIN_LABELS });
+  const submit = submitState({ configured: Boolean(siteKey), token, submitting: busy, labels: { idle: "Log in", busy: "Logging in…" } });
+  // The shared wording for the wait reads like an error in red; this one does not.
+  const label = !busy && siteKey && token === null ? "Checking you’re not a bot…" : submit.label;
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -149,7 +151,7 @@ export default function LoginMenu({
           </p>
         ) : null}
         <button type="submit" className={`${s.btn} ${s.btnRed}`} disabled={submit.disabled}>
-          {submit.label}
+          {label}
         </button>
         <p className={`${s.p} ${s.small} ${s.faint}`}>
           Passwords are not case-sensitive. Forgotten it? Staff can help: there is no reset link.

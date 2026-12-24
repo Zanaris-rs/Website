@@ -51,19 +51,22 @@ export type Chat = ChatState & {
   disconnect(): void;
   say(text: string): void;
   pick(room: string): void;
+  /** Whether a chat pane is on screen; unread counts every room while it is not. */
+  setVisible(visible: boolean): void;
 };
 
 const MAX_LINES = 300;
 
+// Made-up names, so the demo never puts words in a real account's mouth.
 const DEMO_SCRIPT: readonly [string, string, string][] = [
-  ["#Zanaris", "Mod_Mark", "Welcome to #Zanaris. World 1 is up."],
-  ["#2004scape", "Ranger_Rick", "anyone know where to train range at 30?"],
-  ["#Zanaris", "Cosy_Carol", "tea club meeting at lumby castle in 10 :)"],
-  ["#2004scape", "B0aty", "ranger rick: dwarves on ice mountain, bring bronze arrows"],
-  ["#LostHQ", "Clue_Carl", "the clue guide for medium scrolls got updated"],
-  ["#Zanaris", "Zezima", "gz on 99 fishing finn!!"],
-  ["#Zanaris", "Fishy_Finn", "ty ty"],
-  ["#2004scape", "Woodcut_Wes", "yews behind varrock castle are free"],
+  ["#Zanaris", "Demo_Guide", "This is a demo room. World 1 is up."],
+  ["#2004scape", "Demo_Archer", "anyone know where to train range at 30?"],
+  ["#Zanaris", "Demo_Baker", "tea at lumby castle in 10 :)"],
+  ["#2004scape", "Demo_Dwarf", "dwarves on ice mountain, bring bronze arrows"],
+  ["#LostHQ", "Demo_Scribe", "the clue guide for medium scrolls got updated"],
+  ["#Zanaris", "Demo_Fisher", "99 fishing!!"],
+  ["#Zanaris", "Demo_Baker", "gz!"],
+  ["#2004scape", "Demo_Woodie", "yews behind varrock castle are free"],
 ];
 
 let nextId = 1;
@@ -86,6 +89,7 @@ export function useChat(mode: ChatMode): Chat {
   const socket = useRef<WebSocket | null>(null);
   const demoTimer = useRef<number | null>(null);
   const roomRef = useRef(state.room);
+  const visibleRef = useRef(false);
   useEffect(() => {
     roomRef.current = state.room;
   }, [state.room]);
@@ -93,7 +97,8 @@ export function useChat(mode: ChatMode): Chat {
   const add = useCallback((room: string, entry: ChatLine) => {
     setState((s) => {
       const lines = { ...s.lines, [room]: [...(s.lines[room] ?? []), entry].slice(-MAX_LINES) };
-      const unread = room === roomRef.current ? s.unread : { ...s.unread, [room]: (s.unread[room] ?? 0) + 1 };
+      const seen = room === roomRef.current && visibleRef.current;
+      const unread = seen || entry.kind === "system" ? s.unread : { ...s.unread, [room]: (s.unread[room] ?? 0) + 1 };
       const rooms = s.rooms.includes(room) ? s.rooms : [...s.rooms, room];
       return { ...s, lines, unread, rooms };
     });
@@ -215,5 +220,10 @@ export function useChat(mode: ChatMode): Chat {
     setState((s) => ({ ...s, room, unread: { ...s.unread, [room]: 0 } }));
   }, []);
 
-  return { ...state, connect, disconnect, say, pick };
+  const setVisible = useCallback((visible: boolean) => {
+    visibleRef.current = visible;
+    if (visible) setState((s) => (s.unread[s.room] ? { ...s, unread: { ...s.unread, [s.room]: 0 } } : s));
+  }, []);
+
+  return { ...state, connect, disconnect, say, pick, setVisible };
 }

@@ -76,7 +76,17 @@ describe("opening a tool from the bar", () => {
     expect(after).toBe(state);
   });
 
-  it("refuses when the column is full, dropping nothing", () => {
+  it("uses the empty bottom row once the column is full", () => {
+    let state = initialState();
+    state = closeTool(state, "chat");
+    for (const tool of ["hiscores", "worlds", "timers"] as const) state = openTool(state, tool).state;
+    expect(activeTab(state).side).toHaveLength(SIDE_MAX);
+    const { state: after, placement } = openTool(state, "news");
+    expect(placement).toEqual({ kind: "below" });
+    expect(activeTab(after).below).toBe("news");
+  });
+
+  it("refuses when the column and bottom row are full, dropping nothing", () => {
     let state = initialState();
     for (const tool of BAR_TOOLS) state = openTool(state, tool).state;
     const tab = activeTab(state);
@@ -209,14 +219,14 @@ describe("moving tools", () => {
   });
 
   it("moving a side tool below pushes the old one into the column", () => {
-    const state = initialState();
+    const state = openTool(initialState(), "news").state;
     const { state: after } = moveTool(state, "news", "below");
     expect(activeTab(after).below).toBe("news");
     expect(activeTab(after).side).toContain("chat");
   });
 
   it("reorders within the column", () => {
-    const state = initialState();
+    const state = openTool(initialState(), "news").state;
     const [a, b] = activeTab(state).side;
     const after = reorderSide(state, b, -1);
     expect(activeTab(after).side.slice(0, 2)).toEqual([b, a]);
@@ -238,7 +248,7 @@ describe("tabs", () => {
 
   it("saves a tab as a layout and describes it", () => {
     const saved = saveLayout(activeTab(initialState()));
-    expect(describeLayout(saved)).toBe("game, chat, you, news");
+    expect(describeLayout(saved)).toBe("game, chat, you");
     const state = newTab(initialState(), saved);
     expect(activeTab(state).name).toBe("Play 2");
   });
@@ -257,6 +267,8 @@ describe("page tools", () => {
     expect(toolName("page:/messages")).toBe("Messages");
     expect(toolName("page:/join/abc")).toBe("Invite");
     expect(toolName("page:/adventurer/zezima")).toBe("Adventurer Log");
+    expect(toolName("page:/hiscores?category=3")).toBe("Hiscores");
+    expect(toolName("page:/messages/12")).toBe("Messages");
   });
 });
 
@@ -271,11 +283,22 @@ describe("restore", () => {
     expect(back.saved).toHaveLength(1);
   });
 
-  it("starts the game in the first tab that wants it after a reload", () => {
+  it("starts the game in the first tab that wants it when its tab is gone", () => {
+    const state = newTab(initialState(), layout("skilling"));
+    const back = restore(store({ state: { ...state, gameTab: "t9" }, saved: [] }));
+    expect(back.state.gameTab).toBe("t1");
+  });
+
+  it("keeps the game in the tab it was moved to", () => {
     let state = newTab(initialState(), layout("skilling"));
-    state = closeTab(state, "t1");
+    state = moveGameHere(state);
     const back = restore(store({ state, saved: [] }));
-    expect(back.state.gameTab).toBe(back.state.tabs[0].id);
+    expect(back.state.gameTab).toBe(state.active);
+  });
+
+  it("keeps a closed game closed", () => {
+    const back = restore(store({ state: closeGame(initialState()), saved: [] }));
+    expect(back.state.gameTab).toBeNull();
   });
 
   it("falls back on anything malformed", () => {

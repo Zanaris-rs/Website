@@ -68,7 +68,7 @@ export type Timers = {
 export function useTimers(onDone: (timer: Timer) => void): Timers {
   const [timers, setTimers] = useState<Timer[]>([]);
   const [now, setNow] = useState(() => Date.now());
-  const loaded = useRef(false);
+  const [loaded, setLoaded] = useState(false);
   const doneRef = useRef(onDone);
   useEffect(() => {
     doneRef.current = onDone;
@@ -78,12 +78,14 @@ export function useTimers(onDone: (timer: Timer) => void): Timers {
     // Stored timers are only readable after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTimers(load());
-    loaded.current = true;
+    setLoaded(true);
   }, []);
 
+  // Not before the stored list is in: the first render's empty list would
+  // overwrite it.
   useEffect(() => {
-    if (loaded.current) localStorage.setItem(KEY, JSON.stringify(timers));
-  }, [timers]);
+    if (loaded) localStorage.setItem(KEY, JSON.stringify(timers));
+  }, [loaded, timers]);
 
   const running = timers.some((t) => t.endsAt !== null);
   useEffect(() => {

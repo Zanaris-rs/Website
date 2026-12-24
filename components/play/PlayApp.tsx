@@ -52,12 +52,12 @@ import { clientUrl, type WorldEntry } from "@/lib/worlds";
 
 import { iconFor } from "./icons";
 import LoginMenu from "./LoginMenu";
+import PagePane from "./PagePane";
 import {
   ChatPane,
   HelpPane,
   HiscoresPane,
   NewsPane,
-  PagePane,
   SettingsPane,
   TimersPane,
   WorldsPane,
@@ -81,10 +81,13 @@ import s from "./Play.module.css";
  *    the root, and laid over whichever tab’s game slot is in front. Tabs,
  *    panes and menus come and go around it; none of them can unmount it,
  *    because none of them contain it. Only the game’s own Close, closing its
- *    tab, and switching world end it, and each asks first.
+ *    tab, and switching world end it, and each asks first. A world switch
+ *    makes a new frame rather than moving the old one, so the browser’s Back
+ *    has no step that could take the game back to the old world.
  * 2. Nothing replaces anything. A tool opens in an empty place or not at all.
  * 3. Every action says where it went: the bar previews the spot before you
- *    click, the pane flashes after, and the status line says it in words.
+ *    click, the pane flashes after, and a note under the bar says it in words
+ *    (and keeps saying it in the status line).
  */
 
 type Props = {
@@ -102,17 +105,19 @@ type Menu =
   | { kind: "new" }
   | { kind: "you" }
   | { kind: "login" }
-  | { kind: "tab"; id: string; x: number; y: number };
+  | { kind: "tabs" }
+  | { kind: "tab"; id: string; x: number }
+  | { kind: "pane"; tool: ToolId; region: Region; index: number; x: number; y: number };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
 type Dialog = { title: string; body: React.ReactNode; actions: Action[] };
-type Status = { text: React.ReactNode; tone: "ok" | "bad" };
+type Note = { id: number; text: React.ReactNode; tone: "ok" | "bad"; undo?: () => void };
 
 const SETTINGS_KEY = "zanaris.play.settings.v1";
 
 const REGION_WORDS: Record<Region, string> = {
   main: "in the big area",
-  below: "along the bottom",
+  below: "in the row along the bottom",
   side: "in the right-hand column",
 };
 
@@ -125,10 +130,29 @@ function placementHint(p: Placement): string {
       return "→ big area";
     case "side":
       return "→ right column";
+    case "below":
+      return "→ bottom row";
     case "full":
-      return "column full";
+      return "no room";
   }
 }
+
+function placementTitle(name: string, p: Placement): string {
+  switch (p.kind) {
+    case "already":
+      return `${name}: open in this tab. Click to show it.`;
+    case "main":
+      return `${name}: opens in the big area`;
+    case "side":
+      return `${name}: opens in the right-hand column`;
+    case "below":
+      return `${name}: opens in the row along the bottom`;
+    case "full":
+      return `${name}: no room in this tab. Close something first.`;
+  }
+}
+
+let noteId = 0;
 
 export default function PlayApp(props: Props) {
   const [stored, setStored] = useState<Stored>(() => ({ state: initialState(), saved: [] }));
@@ -140,10 +164,10 @@ export default function PlayApp(props: Props) {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [preview, setPreview] = useState<ToolId | null>(null);
   const [flash, setFlash] = useState<{ key: string; seq: number }>({ key: "", seq: 0 });
-  const [status, setStatus] = useState<Status>({ text: "Welcome. Point at anything in the bar to see where it opens.", tone: "ok" });
+  const [status, setStatus] = useState<Note>({ id: 0, text: "Point at anything in the bar to see where it opens.", tone: "ok" });
+  const [toast, setToast] = useState<Note | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [pagePaths, setPagePaths] = useState<Record<string, string>>({});
-  const [frames] = useState(() => new Map<string, { current: HTMLIFrameElement | null }>());
 
   const state = stored.state;
   const tab = activeTab(state);
@@ -153,8 +177,23 @@ export default function PlayApp(props: Props) {
     setStored((prev) => ({ ...prev, state: typeof next === "function" ? next(prev.state) : next }));
   }, []);
 
-  const say = useCallback((text: React.ReactNode, tone: Status["tone"] = "ok") => setStatus({ text, tone }), []);
+  /**
+   * Says what just happened, in the status line along the bottom: lit for a
+   * few seconds (with Undo, for a close), then quiet until the next thing. It
+   * never floats over a pane, so it can never cover the game or its buttons.
+   */
+  const say = useCallback((text: React.ReactNode, tone: Note["tone"] = "ok", undo?: () => void) => {
+    const note = { id: ++noteId, text, tone, undo };
+    setStatus(note);
+    setToast(note);
+  }, []);
   const flashOn = useCallback((key: string) => setFlash((f) => ({ key, seq: f.seq + 1 })), []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast((t) => (t?.id === toast.id ? null : t)), toast.undo ? 8000 : 4500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   // ---- load what this browser kept; refuse to run inside a frame of ourselves
 
@@ -193,16 +232,6 @@ export default function PlayApp(props: Props) {
 
   const setSettings = useCallback((next: Partial<Settings>) => setSettingsState((cur) => ({ ...cur, ...next })), []);
 
-  // An invite link lands on the Welcome box.
-  const invitedOnce = useRef(false);
-  useEffect(() => {
-    if (!ready || invitedOnce.current || !props.invite || account) return;
-    invitedOnce.current = true;
-    setState((st) => openTool(st, "you").state);
-    flashOn("you");
-    say("You have an invite: it’s in the You pane on the right.");
-  }, [ready, props.invite, account, setState, flashOn, say]);
-
   // Leaving the page ends the game; the browser asks first while it runs.
   useEffect(() => {
     if (!ready || state.gameTab === null) return;
@@ -213,6 +242,50 @@ export default function PlayApp(props: Props) {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [ready, state.gameTab]);
+
+  // ---- the website account: read again whenever it may have changed elsewhere
+
+  const refreshAccount = useCallback(async () => {
+    try {
+      const response = await fetch("/api/play/me", { cache: "no-store" });
+      if (!response.ok) return undefined;
+      const body = (await response.json()) as { account: PlayAccount | null };
+      setAccount(body.account);
+      return body.account;
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  const lastRefresh = useRef(0);
+  const refreshSoon = useCallback(() => {
+    const now = Date.now();
+    if (now - lastRefresh.current < 1500) return;
+    lastRefresh.current = now;
+    void refreshAccount();
+  }, [refreshAccount]);
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refreshSoon();
+    };
+    window.addEventListener("focus", refreshSoon);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("focus", refreshSoon);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [refreshSoon]);
+
+  // An invite link lands on the Welcome box.
+  const invitedOnce = useRef(false);
+  useEffect(() => {
+    if (!ready || invitedOnce.current || !props.invite || account) return;
+    invitedOnce.current = true;
+    setState((st) => openTool(st, "you").state);
+    flashOn("you");
+    say("You have an invite: open it from the Welcome pane on the right.");
+  }, [ready, props.invite, account, setState, flashOn, say]);
 
   // ---- menus close on Escape, on a click elsewhere, and on a click into the game
 
@@ -243,6 +316,10 @@ export default function PlayApp(props: Props) {
   // ---- chat and timers live here so a pane closing never drops them
 
   const chat = useChat(props.chatMode);
+  const chatHere = regionOf(tab, "chat") !== null;
+  const { setVisible: setChatVisible } = chat;
+  useEffect(() => setChatVisible(chatHere), [chatHere, setChatVisible]);
+
   const timers = useTimers(
     useCallback(
       (timer: Timer) => {
@@ -252,6 +329,10 @@ export default function PlayApp(props: Props) {
       [say, settings.sound],
     ),
   );
+  const doneTimers = timers.timers.filter((t) => t.done).length;
+  useEffect(() => {
+    document.title = doneTimers ? `(${doneTimers}) Timer done · Zanaris` : "Zanaris";
+  }, [doneTimers]);
 
   // ---- the game
 
@@ -260,6 +341,17 @@ export default function PlayApp(props: Props) {
     if (props.gameUrl) return `${props.gameUrl}${props.gameUrl.includes("?") ? "&" : "?"}world=${world?.id ?? 1}`;
     return world ? clientUrl(world.url, true) : null;
   }, [props.gameUrl, world]);
+  const gameHosts = useMemo(() => {
+    const hosts: string[] = [];
+    for (const w of props.worlds) {
+      try {
+        hosts.push(new URL(w.url).host);
+      } catch {
+        /* a malformed entry is no host */
+      }
+    }
+    return hosts;
+  }, [props.worlds]);
 
   const appRef = useRef<HTMLDivElement>(null);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
@@ -299,10 +391,8 @@ export default function PlayApp(props: Props) {
       setPreview(null);
       const name = toolName(tool);
       const placement = whereWouldOpen(state, tool);
-      const { state: next } = openTool(state, tool);
-      setState(next);
-      const inGameTab = state.gameTab === state.active;
-      const untouched = inGameTab ? " Your game wasn’t touched." : "";
+      setState(openTool(state, tool).state);
+      const untouched = state.gameTab === state.active ? " The game keeps running." : "";
       switch (placement.kind) {
         case "already":
           flashOn(tool);
@@ -316,9 +406,13 @@ export default function PlayApp(props: Props) {
           flashOn(tool);
           say(<><b>{name}</b> opened at the bottom of the right-hand column.{untouched}</>);
           break;
+        case "below":
+          flashOn(tool);
+          say(<><b>{name}</b> opened in the row along the bottom (the right-hand column is full).{untouched}</>);
+          break;
         case "full":
           flashOn("side");
-          say(<>The right-hand column is full ({SIDE_MAX}). Close a pane with × to make room for <b>{name}</b>: nothing was replaced.</>, "bad");
+          say(<>No room for <b>{name}</b> in this tab: the right-hand column and the bottom row are full. Close a pane with × first, or open it in a new tab with +. Nothing was replaced.</>, "bad");
           break;
       }
     },
@@ -329,6 +423,34 @@ export default function PlayApp(props: Props) {
     setMenu(null);
     setDialog(d);
   }, []);
+
+  /** Puts back what was there before a close, if the game is where it was then. */
+  const undoTo = useCallback(
+    (before: State) => () => {
+      setState((now) => (now.gameTab === before.gameTab ? before : now));
+      say("Put back.");
+    },
+    [setState, say],
+  );
+
+  const reopenHint = useCallback(
+    (tool: ToolId): string => {
+      if ((BAR_TOOLS as readonly string[]).includes(tool)) return "Open it again from the bar.";
+      if (tool === "settings" || tool === "help") return "Open it again from the Zanaris menu.";
+      if (tool === "you") return account ? "Open it again from your name at the top right." : "Open it again from Log in at the top right.";
+      return account ? "Open it again from your name at the top right." : "";
+    },
+    [account],
+  );
+
+  const closePane = useCallback(
+    (tool: ToolId) => {
+      const before = state;
+      setState(closeTool(state, tool));
+      say(<>Closed <b>{toolName(tool)}</b>. {reopenHint(tool)}</>, "ok", undoTo(before));
+    },
+    [state, setState, say, reopenHint, undoTo],
+  );
 
   const requestCloseGame = useCallback(() => {
     ask({
@@ -362,8 +484,9 @@ export default function PlayApp(props: Props) {
         return;
       }
       if (!closingTabStopsGame(state, id)) {
-        setState((st) => closeTab(st, id));
-        say(<>Closed the <b>{target.name}</b> tab.</>);
+        const before = state;
+        setState(closeTab(state, id));
+        say(<>Closed the <b>{target.name}</b> tab.</>, "ok", undoTo(before));
         return;
       }
       const other = state.tabs.find((t) => t.id !== id)!;
@@ -398,7 +521,7 @@ export default function PlayApp(props: Props) {
         ],
       });
     },
-    [state, setState, ask, say, flashOn],
+    [state, setState, ask, say, flashOn, undoTo],
   );
 
   const switchWorld = useCallback(
@@ -448,17 +571,33 @@ export default function PlayApp(props: Props) {
     });
   }, [ask, state.gameTab, setState, say]);
 
-  const refreshAccount = useCallback(async () => {
-    const response = await fetch("/api/play/me", { cache: "no-store" });
-    const body = (await response.json().catch(() => null)) as { account: PlayAccount | null } | null;
-    setAccount(body?.account ?? null);
-    return body?.account ?? null;
-  }, []);
+  const bringGameHere = useCallback(() => {
+    if (state.gameTab === null) {
+      setState(startGame);
+      flashOn("game");
+      say(<>The game is starting in <b>{tab.name}</b>.</>);
+    } else {
+      setState(moveGameHere);
+      flashOn("game");
+      say(<>Your game moved to <b>{tab.name}</b> and kept running.</>);
+    }
+  }, [state.gameTab, setState, flashOn, say, tab.name]);
+
+  const showGame = useCallback(() => {
+    setMenu(null);
+    if (state.gameTab === null || !gameTab) {
+      say("The game is closed. Start it from a tab with a place for it, or from the status line.", "bad");
+      return;
+    }
+    setState((st) => switchTab(st, gameTab.id));
+    flashOn("game");
+    say(<>That link is the game, which is already running in <b>{gameTab.name}</b>. Here it is.</>);
+  }, [state.gameTab, gameTab, setState, flashOn, say]);
 
   const onSignedIn = useCallback(async () => {
     const me = await refreshAccount();
     setMenu(null);
-    if (me) say(<>Signed in to the website as <b>{displayName(me.username)}</b>. The game has its own login, so it wasn’t touched.</>);
+    if (me) say(<>Signed in to the website as <b>{displayName(me.username)}</b>. To play, choose Existing User on the game screen.</>);
     else say("Signed in, but the account could not be read. Try again shortly.", "bad");
   }, [refreshAccount, say]);
 
@@ -486,9 +625,44 @@ export default function PlayApp(props: Props) {
     [state, setState, say, gameTab],
   );
 
+  const moveToolTo = useCallback(
+    (tool: ToolId, to: "below" | "side") => {
+      setMenu(null);
+      const r = moveTool(state, tool, to);
+      const name = toolName(tool);
+      if (!r.moved) {
+        say(to === "side" ? "The right-hand column is full." : "No room to swap: the right-hand column is full.", "bad");
+        return;
+      }
+      setState(r.state);
+      flashOn(tool);
+      if (to === "side") say(<><b>{name}</b> moved to the bottom of the right-hand column.</>);
+      else say(<><b>{name}</b> moved to the row along the bottom.{tab.below && tab.below !== tool ? <> <b>{toolName(tab.below)}</b> went to the right-hand column.</> : null}</>);
+    },
+    [state, setState, say, flashOn, tab.below],
+  );
+
+  // ---- the tab strip: keep the current tab in view, and offer the rest when they overflow
+
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [tabsOverflow, setTabsOverflow] = useState(false);
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const check = () => setTabsOverflow(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [state.tabs.length]);
+  useEffect(() => {
+    tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [state.active, state.tabs.length]);
+
   const ctx: PlayCtx = {
     account,
     invite: props.invite,
+    gameTabName: gameTab?.name ?? null,
     open,
     openLogin: () => setMenu({ kind: "login" }),
     signOut,
@@ -518,10 +692,8 @@ export default function PlayApp(props: Props) {
   }
 
   const placement = preview ? whereWouldOpen(state, preview) : null;
-  const sideShown = tab.side.length > 0 || placement?.kind === "side";
+  const sideShown = tab.side.length > 0;
   const belowShown = tab.below !== null;
-  const doneTimers = timers.timers.filter((t) => t.done).length;
-  const chatHere = regionOf(tab, "chat") !== null;
   const chatUnread = chatHere ? 0 : Object.values(chat.unread).reduce((a, b) => a + b, 0);
 
   function previewProps(tool: ToolId) {
@@ -533,14 +705,11 @@ export default function PlayApp(props: Props) {
     };
   }
 
-  function frameFor(tool: ToolId) {
-    const key = String(tool);
-    let ref = frames.get(key);
-    if (!ref) {
-      ref = { current: null };
-      frames.set(key, ref);
-    }
-    return ref;
+  function nameOf(tool: ToolId): string {
+    if (tool === "you" && !account) return "Welcome";
+    const current = pagePaths[String(tool)];
+    if (current && pathFor(tool) !== null && tool !== "map") return toolName(`page:${current.split("#")[0]}` as ToolId);
+    return toolName(tool);
   }
 
   function renderTool(tool: ToolId) {
@@ -565,101 +734,49 @@ export default function PlayApp(props: Props) {
         const path = pathFor(tool);
         if (!path) return <div className={s.pb}>Nothing to show.</div>;
         return (
-          <div className={s.pbFlush}>
-            <PagePane path={path} frameRef={frameFor(tool)} onPath={(p) => setPagePaths((cur) => ({ ...cur, [String(tool)]: p }))} />
-          </div>
+          <PagePane
+            start={pagePaths[String(tool)] ?? path}
+            gameHosts={gameHosts}
+            onPath={(p) => setPagePaths((cur) => (cur[String(tool)] === p ? cur : { ...cur, [String(tool)]: p }))}
+            onLoaded={refreshSoon}
+            onGameLink={showGame}
+          />
         );
       }
     }
   }
 
   function renderPane(tool: ToolId, region: Region, index = 0) {
-    const name = toolName(tool);
-    const isPage = pathFor(tool) !== null;
-    const current = pagePaths[String(tool)] ?? pathFor(tool) ?? "";
-    const frame = isPage ? frameFor(tool) : null;
-    const step = (go: "back" | "forward" | "reload") => {
-      const w = frame?.current?.contentWindow;
-      if (!w) return;
-      try {
-        if (go === "reload") w.location.reload();
-        else w.history[go]();
-      } catch {
-        /* not ours to steer */
-      }
-    };
-    const ring =
-      placement?.kind === "already" && preview === tool ? "Already open here: clicking highlights it" : null;
-    const lastSide = index === tab.side.length - 1;
+    const name = nameOf(tool);
+    const ring = placement?.kind === "already" && preview === tool ? "Already open here: clicking highlights it" : null;
     return (
       <Pane
         key={String(tool)}
         label={name}
+        page={pathFor(tool) !== null}
         flash={flash.key === tool ? flash.seq : 0}
         ring={ring}
         header={
           <>
             <img src={iconFor(tool)} alt="" />
             <span className={s.pn}>{name}</span>
-            {isPage ? <span className={s.pm}>{current}</span> : null}
             {tool === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
             <span className={s.psp} />
-            {isPage ? (
-              <>
-                <button type="button" className={s.pbtn} title="Back, in this pane" aria-label={`Back in ${name}`} onClick={() => step("back")}>←</button>
-                <button type="button" className={s.pbtn} title="Forward, in this pane" aria-label={`Forward in ${name}`} onClick={() => step("forward")}>→</button>
-                <button type="button" className={s.pbtn} title="Reload this pane" aria-label={`Reload ${name}`} onClick={() => step("reload")}>↻</button>
-                <a className={s.pbtn} href={current} target="_blank" rel="noopener" title="Open this page in a new browser tab" aria-label={`Open ${name} in a new browser tab`}>↗</a>
-              </>
-            ) : null}
-            {region === "side" ? (
-              <>
-                <button type="button" className={s.pbtn} disabled={index === 0} title="Move up the column" aria-label={`Move ${name} up`} onClick={() => setState((st) => reorderSide(st, tool, -1))}>▲</button>
-                <button type="button" className={s.pbtn} disabled={lastSide} title="Move down the column" aria-label={`Move ${name} down`} onClick={() => setState((st) => reorderSide(st, tool, 1))}>▼</button>
-                <button
-                  type="button"
-                  className={s.pbtn}
-                  title={tab.wantsGame ? "Move under the game" : "Move to the bottom row"}
-                  aria-label={`Move ${name} to the bottom row`}
-                  onClick={() => {
-                    const r = moveTool(state, tool, "below");
-                    if (!r.moved) return say("No room to swap: the column is full.", "bad");
-                    setState(r.state);
-                    flashOn(tool);
-                    say(<><b>{name}</b> moved {REGION_WORDS.below}.{tab.below ? <> <b>{toolName(tab.below)}</b> went to the right-hand column.</> : null}</>);
-                  }}
-                >
-                  ⤓
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className={s.pbtn}
-                disabled={tab.side.length >= SIDE_MAX}
-                title={tab.side.length >= SIDE_MAX ? "The right-hand column is full" : "Move to the right-hand column"}
-                aria-label={`Move ${name} to the right-hand column`}
-                onClick={() => {
-                  const r = moveTool(state, tool, "side");
-                  if (!r.moved) return say("The right-hand column is full.", "bad");
-                  setState(r.state);
-                  flashOn(tool);
-                  say(<><b>{name}</b> moved to the bottom of the right-hand column.</>);
-                }}
-              >
-                ⇥
-              </button>
-            )}
             <button
               type="button"
               className={s.pbtn}
-              title={`Close ${name}`}
-              aria-label={`Close ${name}`}
-              onClick={() => {
-                setState((st) => closeTool(st, tool));
-                say(<>Closed <b>{name}</b>. Open it again from the bar.</>);
+              data-menu-trigger
+              aria-haspopup="menu"
+              title="Move this pane"
+              aria-label={`Move ${name}`}
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenu((m) => (m?.kind === "pane" && m.tool === tool ? null : { kind: "pane", tool, region, index, x: r.right, y: r.bottom }));
               }}
             >
+              Move ▾
+            </button>
+            <button type="button" className={s.pbtn} title={`Close ${name}`} aria-label={`Close ${name}`} onClick={() => closePane(tool)}>
               ×
             </button>
           </>
@@ -676,6 +793,7 @@ export default function PlayApp(props: Props) {
         return (
           <Pane
             label="Game"
+            page={false}
             flash={flash.key === "game" ? flash.seq : 0}
             ring={null}
             header={
@@ -683,7 +801,7 @@ export default function PlayApp(props: Props) {
                 <img src="/play/img/appicon.png" alt="" />
                 <span className={s.pn}>Game</span>
                 <span className={s.pm}>
-                  {world ? `${world.name} · ${world.region}` : "No world"} <span className={s.faint}>· nothing you open replaces it</span>
+                  {world ? `${world.name} · ${world.region}` : "No world"} <span className={s.faint}>· keeps running while you open other things</span>
                 </span>
                 <span className={s.psp} />
                 <button type="button" className={s.pbtn} onClick={() => open("worlds")} title="See the worlds and switch">
@@ -703,13 +821,13 @@ export default function PlayApp(props: Props) {
         return (
           <Empty title="Your game is in another tab">
             <p>
-              It’s running in the <b>{gameTab.name}</b> tab. This tab has a place for it: moving it here doesn’t restart it.
+              It’s running in the <b>{gameTab.name}</b> tab (the one with the green dot). This tab has a place for it: moving it here doesn’t restart it.
             </p>
             <div className={s.row}>
               <button type="button" className={s.btn} onClick={() => { setState((st) => switchTab(st, gameTab.id)); flashOn("game"); }}>
                 Go to {gameTab.name}
               </button>
-              <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => { setState(moveGameHere); flashOn("game"); say(<>Your game moved to <b>{tab.name}</b> and kept running.</>); }}>
+              <button type="button" className={s.btn} onClick={bringGameHere}>
                 Move the game here
               </button>
             </div>
@@ -720,7 +838,7 @@ export default function PlayApp(props: Props) {
         <Empty title="The game is closed">
           <p>Start it here. It opens on {world?.name ?? "the first world"}, at the login screen.</p>
           <div className={s.row}>
-            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => { setState(startGame); flashOn("game"); say("The game is starting."); }}>
+            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={bringGameHere}>
               Start the game
             </button>
           </div>
@@ -731,33 +849,36 @@ export default function PlayApp(props: Props) {
     if (placement?.kind === "main" && preview) return <div className={s.ghost}>{toolName(preview)} will open here</div>;
     return (
       <Empty title="This tab is empty">
-        <p>
-          Click anything in the bar above (Chat, Hiscores, Worlds…) and it opens here, in the big area. More go in a column on the right.
-        </p>
-        {state.gameTab !== null && gameTab ? (
-          <p className={s.dim}>
-            Your game is still running in <b>{gameTab.name}</b>.{" "}
-            <button type="button" className={s.linkBtn} onClick={() => { setState(moveGameHere); flashOn("game"); say(<>Your game moved to <b>{tab.name}</b> and kept running.</>); }}>
-              Move it here
-            </button>
-          </p>
-        ) : (
-          <button type="button" className={s.btn} onClick={() => { setState(startGame); flashOn("game"); say("The game is starting."); }}>
-            Start the game here
+        <p>Click anything in the bar above (Chat, Hiscores, Worlds…) and it opens here, in the big area. More go in a column on the right.</p>
+        <p className={s.dim}>
+          {state.gameTab !== null && gameTab ? <>Your game is running in <b>{gameTab.name}</b>. </> : null}
+          <button type="button" className={s.linkBtn} onClick={bringGameHere}>
+            {state.gameTab !== null ? "Move the game here" : "Start the game here"}
           </button>
-        )}
+        </p>
       </Empty>
     );
   }
 
-  const menuItem = (opts: { icon?: string; label: React.ReactNode; hint?: string; onClick: () => void; preview?: ToolId; k?: string }) => (
-    <button type="button" className={s.menuI} onClick={opts.onClick} {...(opts.preview ? previewProps(opts.preview) : {})}>
+  const menuItem = (opts: { icon?: string; label: React.ReactNode; hint?: string; onClick: () => void; preview?: ToolId; k?: string; disabled?: boolean }) => (
+    <button type="button" className={s.menuI} disabled={opts.disabled} onClick={opts.onClick} {...(opts.preview ? previewProps(opts.preview) : {})}>
       {opts.icon ? <img src={opts.icon} alt="" /> : <span className={s.menuK}>{opts.k ?? ""}</span>}
       <span>{opts.label}</span>
       {opts.hint ? <span className={s.menuR}>{opts.hint}</span> : null}
     </button>
   );
   const hintFor = (tool: ToolId) => placementHint(whereWouldOpen(state, tool));
+  const logTool = account ? (`page:/adventurer/${account.username}` as ToolId) : null;
+
+  // Where the dashed box goes when the place it would land is not drawn yet.
+  const overlayGhost =
+    preview && placement?.kind === "side" && !sideShown ? (
+      <div className={`${s.ghost} ${s.ghostSide}`}>{toolName(preview)} will open here</div>
+    ) : preview && placement?.kind === "below" && !belowShown ? (
+      <div className={`${s.ghost} ${s.ghostBelow}`} style={{ right: sideShown ? "calc(var(--side) + 8px)" : 4 }}>
+        {toolName(preview)} will open here
+      </div>
+    ) : null;
 
   return (
     <div className={s.app} ref={appRef}>
@@ -768,62 +889,58 @@ export default function PlayApp(props: Props) {
           Zanaris <span className={s.caret}>▼</span>
         </button>
         <span className={s.vsep} />
-        <div className={s.tabs} role="tablist" aria-label="Your tabs">
-          {state.tabs.map((t) => (
-            <TabButton
-              key={t.id}
-              tab={t}
-              active={t.id === state.active}
-              hasGame={t.id === state.gameTab}
-              renaming={renaming === t.id}
-              onSelect={() => {
-                setState((st) => switchTab(st, t.id));
-                if (t.id === state.gameTab && t.id !== state.active) say(<>Back to <b>{t.name}</b>, where your game is.</>);
-              }}
-              onClose={() => requestCloseTab(t.id)}
-              onMenu={(x, y) => setMenu({ kind: "tab", id: t.id, x, y })}
-              onRename={(name) => {
-                setState((st) => renameTab(st, t.id, name));
-                setRenaming(null);
-              }}
-              onStartRename={() => setRenaming(t.id)}
-            />
-          ))}
+        <div className={s.tabsWrap}>
+          <div className={s.tabs} role="tablist" aria-label="Your tabs" ref={tabsRef}>
+            {state.tabs.map((t) => (
+              <TabButton
+                key={t.id}
+                tab={t}
+                active={t.id === state.active}
+                hasGame={t.id === state.gameTab}
+                renaming={renaming === t.id}
+                onSelect={() => {
+                  setState((st) => switchTab(st, t.id));
+                  if (t.id === state.gameTab && t.id !== state.active) say(<>Back to <b>{t.name}</b>, where your game is.</>);
+                }}
+                onClose={() => requestCloseTab(t.id)}
+                onMenu={(x) => setMenu({ kind: "tab", id: t.id, x })}
+                onRename={(name) => {
+                  setState((st) => renameTab(st, t.id, name));
+                  setRenaming(null);
+                }}
+                onStartRename={() => setRenaming(t.id)}
+              />
+            ))}
+          </div>
+          {tabsOverflow ? (
+            <button type="button" className={s.plus} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "tabs"} title="All your tabs" aria-label="All your tabs" onClick={() => setMenu((m) => (m?.kind === "tabs" ? null : { kind: "tabs" }))}>
+              ▾
+            </button>
+          ) : null}
+          <button type="button" className={s.plus} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "new"} title="New tab" aria-label="New tab" onClick={() => setMenu((m) => (m?.kind === "new" ? null : { kind: "new" }))}>
+            +
+          </button>
         </div>
-        <button type="button" className={s.plus} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "new"} title="New tab" aria-label="New tab" onClick={() => setMenu((m) => (m?.kind === "new" ? null : { kind: "new" }))}>
-          +
-        </button>
         <span className={s.vsep} />
-        <span className={s.stripLabel}>In this tab:</span>
-        <div className={s.tools} role="toolbar" aria-label="What’s open in this tab">
+        <span className={s.stripLabel}>{tab.wantsGame ? "Beside the game:" : "In this tab:"}</span>
+        <div className={s.tools} role="toolbar" aria-label="What you can open in this tab">
           {BAR_TOOLS.map((tool) => {
             const p = whereWouldOpen(state, tool);
             const lit = p.kind === "already";
-            const badge = tool === "timers" && doneTimers ? ` (${doneTimers})` : tool === "chat" && chatUnread ? ` (${chatUnread})` : "";
+            const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";
             return (
-              <button
-                key={tool}
-                type="button"
-                className={s.tool}
-                aria-pressed={lit}
-                title={`${toolName(tool)}: ${lit ? "open in this tab (click to show it)" : p.kind === "full" ? "the right-hand column is full" : p.kind === "main" ? "opens in the big area" : "opens in the right-hand column"}`}
-                onClick={() => open(tool)}
-                {...previewProps(tool)}
-              >
+              <button key={tool} type="button" className={s.tool} aria-pressed={lit} title={placementTitle(toolName(tool), p)} onClick={() => open(tool)} {...previewProps(tool)}>
                 <img src={iconFor(tool)} alt="" />
-                <span>
-                  {toolName(tool)}
-                  {badge}
-                </span>
+                <span className={s.toolName}>{toolName(tool)}</span>
+                {badge ? <span className={s.badge}>{badge}</span> : null}
               </button>
             );
           })}
         </div>
-        <span className={s.spacer} />
         {account ? (
           <button type="button" className={s.who} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "you"} onClick={() => setMenu((m) => (m?.kind === "you" ? null : { kind: "you" }))}>
             <ChatheadFace look={account.look} size={28} />
-            {displayName(account.username)}
+            <span className={s.whoName}>{displayName(account.username)}</span>
             {account.unread ? <span className={s.new}>{account.unread} new</span> : null}
             <span className={s.caret}>▼</span>
           </button>
@@ -833,11 +950,11 @@ export default function PlayApp(props: Props) {
           </button>
         )}
 
-        {/* ---------------- menus ---------------- */}
+        {/* ---------------- menus that hang from the bar ---------------- */}
         {menu?.kind === "app" ? (
           <div className={s.menu} data-menu role="menu" style={{ left: 6, top: 40 }}>
-            {menuItem({ icon: iconFor("settings"), label: "Settings", hint: hintFor("settings"), onClick: () => open("settings"), preview: "settings" })}
             {menuItem({ icon: iconFor("help"), label: "How this window works", hint: hintFor("help"), onClick: () => open("help"), preview: "help" })}
+            {menuItem({ icon: iconFor("settings"), label: "Settings", hint: hintFor("settings"), onClick: () => open("settings"), preview: "settings" })}
             {menuItem({ icon: iconFor("page:/rules"), label: "Rules", hint: hintFor("page:/rules"), onClick: () => open("page:/rules"), preview: "page:/rules" })}
             <div className={s.menuS} />
             <a className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
@@ -851,12 +968,33 @@ export default function PlayApp(props: Props) {
               <span className={s.menuR}>↗ new browser tab</span>
             </a>
             <div className={s.menuS} />
-            {menuItem({ k: "↺", label: "Reset tabs and layout…", onClick: resetLayout })}
+            {menuItem({ k: "↺", label: "Reset tabs and layout…", hint: "asks first", onClick: resetLayout })}
+          </div>
+        ) : null}
+
+        {menu?.kind === "tabs" ? (
+          <div className={s.menu} data-menu role="menu" style={{ left: 120, top: 40 }}>
+            <div className={s.menuH}>Your tabs</div>
+            {state.tabs.map((t) =>
+              menuItem({
+                k: t.id === state.active ? "✓" : "",
+                label: (
+                  <>
+                    {t.name} {t.id === state.gameTab ? <span className={s.gameDot} title="Your game is here" /> : null}
+                  </>
+                ),
+                hint: t.id === state.gameTab ? "game" : undefined,
+                onClick: () => {
+                  setState((st) => switchTab(st, t.id));
+                  setMenu(null);
+                },
+              }),
+            )}
           </div>
         ) : null}
 
         {menu?.kind === "new" ? (
-          <div className={s.menu} data-menu role="menu" style={{ left: newMenuLeft(state.tabs.length), top: 40, width: 330 }}>
+          <div className={s.menu} data-menu role="menu" style={{ right: account ? 640 : 560, top: 40, width: 330 }}>
             <div className={s.menuH}>New tab from a layout</div>
             {LAYOUTS.map((layout) => (
               <button key={layout.id} type="button" className={`${s.menuI} ${s.layoutRow}`} onClick={() => newTabFrom(layout)}>
@@ -891,7 +1029,7 @@ export default function PlayApp(props: Props) {
             <div className={s.menuS} />
             <p className={s.menuNote}>
               Opens as a new tab beside your others.{" "}
-              {state.gameTab && gameTab ? <>Your game stays in <b>{gameTab.name}</b>; a layout with a game place offers to move it.</> : "A layout with the game starts it."}
+              {state.gameTab && gameTab ? <>Your game stays in <b>{gameTab.name}</b>; you can move it into the new tab without restarting it.</> : "A layout with the game starts it."}
             </p>
           </div>
         ) : null}
@@ -900,7 +1038,6 @@ export default function PlayApp(props: Props) {
           <TabMenu
             tab={tabById(state, menu.id)}
             x={menu.x}
-            y={menu.y}
             hasGame={menu.id === state.gameTab}
             onRename={() => {
               setRenaming(menu.id);
@@ -935,7 +1072,8 @@ export default function PlayApp(props: Props) {
             <div className={s.menuS} />
             {menuItem({ icon: iconFor("you"), label: "You", hint: hintFor("you"), onClick: () => open("you"), preview: "you" })}
             {menuItem({ icon: iconFor("page:/messages"), label: <>Messages{account.unread ? <span className={s.new}> · {account.unread} new</span> : null}</>, hint: hintFor("page:/messages"), onClick: () => open("page:/messages"), preview: "page:/messages" })}
-            {menuItem({ icon: iconFor(`page:/adventurer/${account.username}` as ToolId), label: "Adventurer Log", hint: hintFor(`page:/adventurer/${account.username}` as ToolId), onClick: () => open(`page:/adventurer/${account.username}` as ToolId), preview: `page:/adventurer/${account.username}` as ToolId })}
+            {logTool ? menuItem({ icon: iconFor(logTool), label: "Adventurer Log", hint: hintFor(logTool), onClick: () => open(logTool), preview: logTool }) : null}
+            {menuItem({ icon: iconFor("page:/account/records"), label: "Records", hint: hintFor("page:/account/records"), onClick: () => open("page:/account/records"), preview: "page:/account/records" })}
             {account.invitesEnabled ? menuItem({ icon: iconFor("page:/account/invites"), label: "Invite a friend", hint: hintFor("page:/account/invites"), onClick: () => open("page:/account/invites"), preview: "page:/account/invites" }) : null}
             {menuItem({ icon: iconFor("page:/account"), label: "Account settings", hint: hintFor("page:/account"), onClick: () => open("page:/account"), preview: "page:/account" })}
             <div className={s.menuS} />
@@ -945,13 +1083,7 @@ export default function PlayApp(props: Props) {
 
         {menu?.kind === "login" && !account ? (
           <div data-menu>
-            <LoginMenu
-              style={{ right: 6, top: 40 }}
-              onSignedIn={onSignedIn}
-              onInvite={() => {
-                open("you");
-              }}
-            />
+            <LoginMenu style={{ right: 6, top: 40 }} onSignedIn={onSignedIn} onInvite={() => open("you")} />
           </div>
         ) : null}
       </div>
@@ -961,24 +1093,37 @@ export default function PlayApp(props: Props) {
         <div className={s.mainArea}>{renderMain()}</div>
         {belowShown && tab.below ? <div className={s.belowArea}>{renderPane(tab.below, "below")}</div> : null}
         {sideShown ? (
-          <div className={`${s.sideArea}`} style={{ position: "relative" }}>
+          <div className={s.sideArea}>
             {tab.side.map((tool, i) => renderPane(tool, "side", i))}
             {placement?.kind === "side" && preview ? <div className={s.ghost}>{toolName(preview)} will open here</div> : null}
             {placement?.kind === "full" ? (
               <div className={s.ghostRing}>
-                <span>Column full: close one (×) first</span>
+                <span>No room: close one (×) first</span>
               </div>
             ) : null}
             <FlashBox on={flash.key === "side"} seq={flash.seq} />
           </div>
         ) : null}
+        {overlayGhost}
       </div>
 
       {/* ---------------- the status line ---------------- */}
       <div className={s.status}>
-        <span className={`${s.statusMsg} ${status.tone === "bad" ? s.bad : ""}`} role="status" aria-live="polite">
+        <span className={`${s.statusMsg} ${status.tone === "bad" ? s.bad : ""} ${toast?.id === status.id ? s.statusNew : ""}`} role="status" aria-live="polite" key={status.id}>
           {status.text}
         </span>
+        {toast?.undo && toast.id === status.id ? (
+          <button
+            type="button"
+            className={s.statusUndo}
+            onClick={() => {
+              toast.undo?.();
+              setToast(null);
+            }}
+          >
+            Undo
+          </button>
+        ) : null}
         <span className={s.statusGame}>
           {state.gameTab !== null && gameTab ? (
             <>
@@ -987,17 +1132,52 @@ export default function PlayApp(props: Props) {
               {state.gameTab === state.active ? (
                 <b>this tab</b>
               ) : (
-                <button type="button" className={s.linkBtn} onClick={() => setState((st) => switchTab(st, gameTab.id))}>
-                  {gameTab.name}
-                </button>
+                <>
+                  <button type="button" className={s.linkBtn} onClick={() => { setState((st) => switchTab(st, gameTab.id)); flashOn("game"); }}>
+                    {gameTab.name}
+                  </button>
+                  {" · "}
+                  <button type="button" className={s.linkBtn} onClick={bringGameHere}>
+                    move it here
+                  </button>
+                </>
               )}
               {world ? <> · {world.name}</> : null}
             </>
           ) : (
-            <span className={s.faint}>Game closed</span>
+            <>
+              <span className={s.faint}>Game closed</span>
+              {" · "}
+              <button type="button" className={s.linkBtn} onClick={bringGameHere}>
+                start it here
+              </button>
+            </>
           )}
         </span>
       </div>
+
+      {/* ---------------- a pane’s Move menu ---------------- */}
+      {menu?.kind === "pane" ? (
+        <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: Math.max(8, Math.min(menu.x - 250, window.innerWidth - 270)), top: menu.y + 4, minWidth: 250 }}>
+          <div className={s.menuH}>{nameOf(menu.tool)}</div>
+          {menu.region === "side" ? (
+            <>
+              {menuItem({ k: "▲", label: "Up the column", disabled: menu.index === 0, onClick: () => { setState((st) => reorderSide(st, menu.tool, -1)); setMenu(null); } })}
+              {menuItem({ k: "▼", label: "Down the column", disabled: menu.index >= tab.side.length - 1, onClick: () => { setState((st) => reorderSide(st, menu.tool, 1)); setMenu(null); } })}
+              {menuItem({
+                k: "⬓",
+                label: "To the row along the bottom",
+                hint: tab.below ? `swaps with ${toolName(tab.below)}` : undefined,
+                onClick: () => moveToolTo(menu.tool, "below"),
+              })}
+            </>
+          ) : (
+            menuItem({ k: "◨", label: "To the right-hand column", hint: tab.side.length >= SIDE_MAX ? "column full" : undefined, disabled: tab.side.length >= SIDE_MAX, onClick: () => moveToolTo(menu.tool, "side") })
+          )}
+          <div className={s.menuS} />
+          {menuItem({ k: "×", label: "Close", onClick: () => { setMenu(null); closePane(menu.tool); } })}
+        </div>
+      ) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && state.gameTab !== null && gameSrc ? (
@@ -1017,14 +1197,29 @@ export default function PlayApp(props: Props) {
           }
           aria-hidden={!gameVisible}
         >
-          <iframe src={gameSrc} title="The game" allow="autoplay; fullscreen" tabIndex={gameVisible ? 0 : -1} />
+          {/* Keyed on the address: a world switch is a new frame, never a navigation of this one. */}
+          <iframe key={gameSrc} src={gameSrc} title="The game" allow="autoplay; fullscreen" tabIndex={gameVisible ? 0 : -1} />
         </div>
       ) : null}
 
       {/* ---------------- dialogs ---------------- */}
       {dialog ? (
         <div className={s.scrim} onMouseDown={(e) => e.target === e.currentTarget && setDialog(null)}>
-          <div className={s.dialog} role="alertdialog" aria-modal="true" aria-label={dialog.title}>
+          <div
+            className={s.dialog}
+            role="alertdialog"
+            aria-modal="true"
+            aria-label={dialog.title}
+            onKeyDown={(e) => {
+              if (e.key !== "Tab") return;
+              const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+              if (buttons.length === 0) return;
+              const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+              e.preventDefault();
+              const next = e.shiftKey ? (at <= 0 ? buttons.length - 1 : at - 1) : (at + 1) % buttons.length;
+              buttons[next].focus();
+            }}
+          >
             <h2>{dialog.title}</h2>
             <div className={s.dialogBody}>{dialog.body}</div>
             <div className={s.dialogActions}>
@@ -1052,17 +1247,18 @@ export default function PlayApp(props: Props) {
 
 // ---------------------------------------------------------------- pieces
 
-function Pane({ label, header, children, flash, ring }: { label: string; header: React.ReactNode; children: React.ReactNode; flash: number; ring: string | null }) {
+function Pane({ label, header, children, flash, ring, page }: { label: string; header: React.ReactNode; children: React.ReactNode; flash: number; ring: string | null; page: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || !flash) return;
+    el.scrollIntoView({ block: "nearest" });
     el.classList.remove(s.flash);
     void el.offsetWidth;
     el.classList.add(s.flash);
   }, [flash]);
   return (
-    <section className={s.pane} ref={ref} aria-label={label}>
+    <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label}>
       <header className={s.ph}>{header}</header>
       {children}
       {ring ? (
@@ -1083,7 +1279,7 @@ function FlashBox({ on, seq }: { on: boolean; seq: number }) {
     void el.offsetWidth;
     el.classList.add(s.flash);
   }, [on, seq]);
-  return <div ref={ref} style={{ position: "absolute", inset: 0, pointerEvents: "none", minHeight: 0 }} aria-hidden />;
+  return <div ref={ref} className={s.flashBox} aria-hidden />;
 }
 
 function Empty({ title, children }: { title: string; children: React.ReactNode }) {
@@ -1114,7 +1310,7 @@ function TabButton({
   renaming: boolean;
   onSelect: () => void;
   onClose: () => void;
-  onMenu: (x: number, y: number) => void;
+  onMenu: (x: number) => void;
   onRename: (name: string) => void;
   onStartRename: () => void;
 }) {
@@ -1124,7 +1320,7 @@ function TabButton({
       role="tab"
       aria-selected={active}
       tabIndex={0}
-      title={`${tab.name}${hasGame ? " (your game is here)" : ""}. Right-click to rename, save or close.`}
+      title={`${tab.name}${hasGame ? " (your game is here)" : ""}. Double-click to rename; right-click for more.`}
       onClick={onSelect}
       onKeyDown={(e) => {
         if (renaming) return;
@@ -1137,8 +1333,7 @@ function TabButton({
       onDoubleClick={onStartRename}
       onContextMenu={(e) => {
         e.preventDefault();
-        const bar = (e.currentTarget.closest("[class]")?.parentElement ?? document.body).getBoundingClientRect();
-        onMenu(e.clientX - bar.left, 40);
+        onMenu(e.clientX);
       }}
       data-menu-trigger
     >
@@ -1176,10 +1371,10 @@ function TabButton({
   );
 }
 
-function TabMenu({ tab, x, y, hasGame, onRename, onSave, onClose }: { tab: Tab | null; x: number; y: number; hasGame: boolean; onRename: () => void; onSave: () => void; onClose: () => void }) {
+function TabMenu({ tab, x, hasGame, onRename, onSave, onClose }: { tab: Tab | null; x: number; hasGame: boolean; onRename: () => void; onSave: () => void; onClose: () => void }) {
   if (!tab) return null;
   return (
-    <div className={s.menu} data-menu role="menu" style={{ left: Math.max(6, x - 20), top: y, minWidth: 230 }}>
+    <div className={s.menu} data-menu role="menu" style={{ left: Math.max(6, x - 20), top: 40, minWidth: 230 }}>
       <div className={s.menuH}>{tab.name}</div>
       <button type="button" className={s.menuI} onClick={onRename}>
         <span className={s.menuK}>✎</span>
@@ -1211,10 +1406,6 @@ function Mini({ layout }: { layout: { wantsGame: boolean; main: ToolId | null; b
   );
 }
 
-function newMenuLeft(tabs: number): number {
-  return Math.min(140 + tabs * 110, 600);
-}
-
 function beep() {
   try {
     const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -1230,7 +1421,6 @@ function beep() {
     osc.stop(ac.currentTime + 0.25);
     osc.onended = () => void ac.close();
   } catch {
-    /* no sound: the status line still says it */
+    /* no sound: the note under the bar still says it */
   }
 }
-

@@ -24,6 +24,8 @@ import s from "./Play.module.css";
 export type PlayCtx = {
   readonly account: PlayAccount | null;
   readonly invite: string | null;
+  /** The game's tab name, when the game is running. */
+  readonly gameTabName: string | null;
   /** Open a tool in this tab by the same rules as the bar, and say where it went. */
   open(tool: ToolId): void;
   openLogin(): void;
@@ -102,12 +104,14 @@ export function YouPane({ ctx }: { ctx: PlayCtx }) {
           <PaneLink ctx={ctx} path="/account/invites" label="Invite a friend" note={a.liveInvites ? `${a.liveInvites} link${a.liveInvites === 1 ? "" : "s"} ready` : ""} />
         ) : null}
         <PaneLink ctx={ctx} path={`/adventurer/${a.username}`} label="Your Adventurer Log" note="" />
-        <PaneLink ctx={ctx} path="/account/records" label="Records" note="" />
+        <PaneLink ctx={ctx} path="/account/records" label="Records" note="timed XP runs" />
         <PaneLink ctx={ctx} path="/account" label="Account settings" note="password, email" />
       </div>
-      <p className={`${s.p} ${s.small} ${s.faint}`}>
-        This is your website account. The game signs in on its own screen, so being signed in here does not log you into the game.
-      </p>
+      <div className={s.well} style={{ padding: 8 }}>
+        <p className={`${s.p} ${s.small}`}>
+          <b>To play:</b> on the game screen choose <b>Existing User</b> and log in as <b>{name}</b> with the same password. Being signed in here doesn’t log the game in.
+        </p>
+      </div>
       <div className={s.row}>
         <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={ctx.signOut}>
           Sign out of the website
@@ -123,7 +127,7 @@ function PaneLink({ ctx, path, label, note }: { ctx: PlayCtx; path: string; labe
       <span className={s.linkBtn}>{label}</span>
       {note ? <span className={s.dim}>{note}</span> : null}
       <span className={`${s.faint} ${s.small}`} style={{ marginLeft: "auto" }}>
-        opens a pane
+        opens beside this
       </span>
     </button>
   );
@@ -132,6 +136,16 @@ function PaneLink({ ctx, path, label, note }: { ctx: PlayCtx; path: string; labe
 function openPage(ctx: PlayCtx, path: string) {
   const tool = pageTool(path);
   if (tool) ctx.open(tool);
+}
+
+/**
+ * An invite opens in a new browser tab, not a pane: the invite page refuses to
+ * show itself inside a frame (so another site cannot embed it), and making an
+ * account is a page of its own. This window notices the new sign-in when you
+ * come back to it.
+ */
+function openInviteTab(code: string) {
+  window.open(`/join/${encodeURIComponent(code)}`, "_blank", "noopener");
 }
 
 function WelcomePane({ ctx }: { ctx: PlayCtx }) {
@@ -146,7 +160,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
       return;
     }
     setBad(false);
-    openPage(ctx, `/join/${found[1]}`);
+    openInviteTab(found[1]);
   }
 
   return (
@@ -155,24 +169,33 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
         Welcome to the 2004 server
       </h2>
       <p className={s.p}>
-        RuneScape as it was in 2004, free, in your browser. The game is on the left: press <b>Play</b> on its title screen when you have an account.
+        RuneScape as it was in 2004, free, in your browser.{" "}
+        {ctx.gameTabName ? <>The game is open in the <b>{ctx.gameTabName}</b> tab.</> : null}
       </p>
+      <div className={s.well} style={{ padding: 8 }}>
+        <p className={`${s.p} ${s.small}`}>
+          <b>To play:</b> on the game screen choose <b>Existing User</b> and log in with your Zanaris username and password. <b>New User</b> doesn’t make accounts here: accounts are by invite.
+        </p>
+      </div>
       {ctx.invite ? (
         <div className={s.well} style={{ padding: 10 }}>
           <p className={s.p}>
             <b className={s.good}>You have an invite.</b> Open it to make your account.
           </p>
           <div className={s.row} style={{ marginTop: 8 }}>
-            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => openPage(ctx, `/join/${ctx.invite}`)}>
-              Open my invite
+            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => openInviteTab(ctx.invite!)}>
+              Open my invite ↗
             </button>
           </div>
+          <p className={`${s.p} ${s.small} ${s.dim}`} style={{ marginTop: 6 }}>
+            Opens in a new browser tab. Come back here when your account is made: the game stays open.
+          </p>
         </div>
       ) : null}
       <div className={s.well} style={{ padding: 10 }}>
         <h3 className={s.h3}>Already have an account?</h3>
         <p className={`${s.p} ${s.small} ${s.dim}`} style={{ margin: "4px 0 8px" }}>
-          Logging in here shows your messages, invites and Adventurer Log. The game asks for your password on its own.
+          Log in to the website too, to see your messages, invites and Adventurer Log here.
         </p>
         <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={ctx.openLogin}>
           Log in
@@ -180,7 +203,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
       </div>
       <form className={`${s.well} ${s.col}`} style={{ padding: 10 }} onSubmit={openInvite}>
         <h3 className={s.h3}>New here?</h3>
-        <p className={`${s.p} ${s.small} ${s.dim}`}>Accounts are by invite. Paste the link a friend sent you.</p>
+        <p className={`${s.p} ${s.small} ${s.dim}`}>Accounts are by invite. Paste the link a friend sent you; it opens in a new browser tab.</p>
         <div className={s.row}>
           <input
             className={s.input}
@@ -190,7 +213,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
             onChange={(e) => setCode(e.target.value)}
           />
           <button type="submit" className={s.btn}>
-            Open
+            Open ↗
           </button>
         </div>
         {bad ? <p className={s.err}>That does not look like an invite link.</p> : null}
@@ -236,11 +259,11 @@ export function ChatPane({ ctx }: { ctx: PlayCtx }) {
       <div className={s.pb}>
         <div className={s.col} style={{ maxWidth: 420 }}>
           <p className={s.p}>
-            Chat is the community’s IRC: {chat.rooms.join(", ")} on SwiftIRC.{" "}
+            Talk with other players in the community’s chat channels: {chat.rooms.join(", ")}.{" "}
             {chat.mode === "demo" ? (
               <span className={s.warn}>This copy runs a demo room: nothing you write leaves the browser.</span>
             ) : (
-              <span className={s.dim}>Anyone in a channel sees what you write there.</span>
+              <span className={s.dim}>It’s public: anyone in a channel sees what you write there.</span>
             )}
           </p>
           <form
@@ -424,7 +447,7 @@ export function HiscoresPane({ ctx }: { ctx: PlayCtx }) {
         <button type="button" className={s.linkBtn} onClick={() => openPage(ctx, "/hiscores")}>
           Full hiscores tables
         </button>{" "}
-        <span className={s.faint}>(opens a pane)</span>
+        <span className={s.faint}>(opens beside this)</span>
       </p>
     </div>
   );
@@ -507,6 +530,7 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
   const t = ctx.timers;
   const [name, setName] = useState("");
   const [minutes, setMinutes] = useState("5");
+  const [error, setError] = useState<string | null>(null);
 
   return (
     <div className={s.col}>
@@ -539,7 +563,10 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
         onSubmit={(e) => {
           e.preventDefault();
           const m = Number(minutes);
-          if (!Number.isFinite(m) || m <= 0) return;
+          if (!Number.isFinite(m) || m <= 0) return setError("Minutes must be more than 0.");
+          if (m > 24 * 60) return setError("A timer can run for up to 24 hours (1440 minutes).");
+          if (t.timers.length >= 12) return setError("That’s 12 timers, the most there can be. Delete one first.");
+          setError(null);
           t.add(name || `${m} min`, m * 60);
           setName("");
         }}
@@ -551,9 +578,18 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
           Start
         </button>
       </form>
+      {error ? <p className={s.err}>{error}</p> : null}
       <div className={s.row}>
         {PRESETS.map(([label, secs]) => (
-          <button key={label} type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={() => t.add(label, secs)}>
+          <button
+            key={label}
+            type="button"
+            className={`${s.btn} ${s.btnQuiet}`}
+            onClick={() => {
+              if (t.timers.length >= 12) return setError("That’s 12 timers, the most there can be. Delete one first.");
+              t.add(label, secs);
+            }}
+          >
             {label}
           </button>
         ))}
@@ -598,29 +634,6 @@ export function NewsPane({ ctx }: { ctx: PlayCtx }) {
 
 // ---------------------------------------------------------------- Pages
 
-/**
- * One of this site’s own pages in a frame. Links inside it change only this
- * pane; the header steps back and forward through what it has shown.
- */
-export function PagePane({ path, frameRef, onPath }: { path: string; frameRef: React.RefObject<HTMLIFrameElement | null>; onPath: (path: string) => void }) {
-  return (
-    <iframe
-      ref={frameRef}
-      className={s.pageFrame}
-      src={path}
-      title={path}
-      onLoad={(e) => {
-        try {
-          const loc = e.currentTarget.contentWindow?.location;
-          if (loc) onPath(loc.pathname + loc.search);
-        } catch {
-          /* a page on another origin: leave the path as it was */
-        }
-      }}
-    />
-  );
-}
-
 export function pathFor(tool: ToolId): string | null {
   if (tool === "map") return "/worldmap";
   if (tool === "clans") return "/clans";
@@ -635,22 +648,25 @@ export function HelpPane({ ctx }: { ctx: PlayCtx }) {
       <h3 className={s.h3}>How this window works</h3>
       <ol>
         <li>
-          <b>Your game is never replaced.</b> Nothing you open, in the bar or anywhere else, can close it or take its place. It only closes when you press its own <span className={s.kbd}>Close game</span> (or close its tab), and both ask first.
+          <b>The bar along the top</b>, left to right: the Zanaris menu, your tabs, <span className={s.kbd}>+</span> for a new tab, the things you can open beside the game, and you (or <span className={s.kbd}>Log in</span>).
         </li>
         <li>
-          <b>The bar shows what’s open in this tab.</b> A lit item is open. Point at one to see where it will go; click it to open it. Clicking a lit one shows you where it is.
+          <b>Your game keeps running while you open other things.</b> Nothing you open can close it or take its place. It only stops when you press <span className={s.kbd}>Close game</span>, close the tab it’s in, or switch world (which reloads it), and each of those asks first.
         </li>
         <li>
-          <b>New things go to the right-hand column</b>, at the bottom. In a tab without the game, the first thing goes in the big area. If the column is full (4), close something with <span className={s.kbd}>×</span> first: nothing is pushed out.
+          <b>Point at something in the bar to see where it will go</b>: a dashed box shows the spot. Click to open it there. A lit one is already open; clicking it shows you where.
         </li>
         <li>
-          <b>Links inside a pane change only that pane.</b> Its ← → step back and forward. ↗ opens the same page in a new browser tab.
+          <b>New things go in the column on the right</b>, at the bottom, then in the row along the bottom if that’s empty. In a tab without the game, the first goes in the big area. When there’s no room, nothing is pushed out: close something with <span className={s.kbd}>×</span> first.
         </li>
         <li>
-          <b>Tabs are arrangements you keep.</b> <span className={s.kbd}>+</span> makes a new one from a layout. Your game stays in the tab it’s in; another tab that wants it offers to move it there, and moving does not restart it. Right-click a tab to rename it or save it as a layout.
+          <b>Links inside a pane change only that pane.</b> Its ← → step back and forward in that pane alone. A link to another site opens a new browser tab.
         </li>
         <li>
-          <b>Two sign-ins.</b> The game has its own login screen. <span className={s.kbd}>Log in</span> at the top right signs you in to the website, for messages, invites and your log.
+          <b>Tabs are arrangements you keep</b>, like Play or Skilling. The green dot marks the tab your game is in. <span className={s.kbd}>+</span> makes a new tab from a layout; your game stays put, and you can move it into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
+        </li>
+        <li>
+          <b>Two sign-ins.</b> The game has its own login screen (choose Existing User). <span className={s.kbd}>Log in</span> at the top right signs you in to the website, for messages, invites and your log.
         </li>
       </ol>
       <p className={`${s.p} ${s.small} ${s.faint}`}>

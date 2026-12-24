@@ -14,8 +14,8 @@
  *
  * Opening a tool from the bar never replaces anything: it goes into main if a
  * tab without the game has nothing there yet, otherwise to the bottom of the
- * side column, and if the column is full nothing happens and the caller is
- * told so. `whereWouldOpen` answers the same question without changing
+ * side column, then to the bottom row if that is empty, and when all of those
+ * are taken nothing happens and the caller is told so. `whereWouldOpen` answers the same question without changing
  * anything, which is what the bar's hover preview draws.
  *
  * **The game is never closed or restarted as a side effect.** It runs in
@@ -84,7 +84,7 @@ export type Layout = {
 };
 
 export const LAYOUTS: readonly Layout[] = [
-  { id: "play", name: "Play", holds: "game, chat, news", wantsGame: true, main: null, below: "chat", side: ["you", "news"] },
+  { id: "play", name: "Play", holds: "game, chat, you", wantsGame: true, main: null, below: "chat", side: ["you"] },
   { id: "skilling", name: "Skilling", holds: "game, timers, hiscores", wantsGame: true, main: null, below: null, side: ["timers", "hiscores"] },
   { id: "exploring", name: "Exploring", holds: "game, chat, map", wantsGame: true, main: null, below: "chat", side: ["map"] },
   { id: "community", name: "Community", holds: "news, clans, hiscores", wantsGame: false, main: "news", below: null, side: ["clans", "hiscores"] },
@@ -105,6 +105,12 @@ const PAGE_TITLES: Record<string, string> = {
   "/clans": "Clans",
   "/rules": "Rules",
   "/register": "Register",
+  "/hiscores": "Hiscores",
+  "/hiscores/records": "Records",
+  "/news": "News",
+  "/adventurers": "Adventurers",
+  "/community": "Community",
+  "/serverlist": "Worlds",
 };
 
 /** What a tool is called on its pane and in messages. */
@@ -131,9 +137,13 @@ export function toolName(tool: ToolId): string {
     case "settings":
       return "Settings";
     default: {
-      const path = pagePath(tool);
-      if (path === null) return "Page";
+      const full = pagePath(tool);
+      if (full === null) return "Page";
+      const path = full.split("?")[0].replace(/\/+$/, "") || "/";
       if (PAGE_TITLES[path]) return PAGE_TITLES[path];
+      if (path.startsWith("/hiscores")) return "Hiscores";
+      if (path.startsWith("/messages")) return "Messages";
+      if (path.startsWith("/account")) return "Account";
       if (path.startsWith("/join/")) return "Invite";
       if (path.startsWith("/adventurer/")) return "Adventurer Log";
       if (path.startsWith("/clan/")) return "Clan";
@@ -205,6 +215,7 @@ export type Placement =
   | { readonly kind: "already"; readonly region: Region }
   | { readonly kind: "main" }
   | { readonly kind: "side"; readonly index: number }
+  | { readonly kind: "below" }
   | { readonly kind: "full" };
 
 /** Where opening `tool` in the active tab would put it, changing nothing. */
@@ -214,6 +225,7 @@ export function whereWouldOpen(state: State, tool: ToolId): Placement {
   if (region) return { kind: "already", region };
   if (!tab.wantsGame && tab.main === null) return { kind: "main" };
   if (tab.side.length < SIDE_MAX) return { kind: "side", index: tab.side.length };
+  if (tab.below === null) return { kind: "below" };
   return { kind: "full" };
 }
 
@@ -228,6 +240,8 @@ export function openTool(state: State, tool: ToolId): Change {
       return { state: replaceTab(state, { ...tab, main: tool }), placement };
     case "side":
       return { state: replaceTab(state, { ...tab, side: [...tab.side, tool] }), placement };
+    case "below":
+      return { state: replaceTab(state, { ...tab, below: tool }), placement };
     default:
       return { state, placement };
   }
@@ -406,7 +420,8 @@ function readTab(value: unknown): Tab | null {
   const main = v.main === null ? null : isToolId(v.main) ? v.main : undefined;
   const below = v.below === null ? null : isToolId(v.below) ? v.below : undefined;
   if (main === undefined || below === undefined || !Array.isArray(v.side)) return null;
-  const side = v.side.filter(isToolId).slice(0, SIDE_MAX);
+  // One over the limit is allowed: making room for the game may leave it so.
+  const side = v.side.filter(isToolId).slice(0, SIDE_MAX + 1);
   return { id: v.id, name: v.name.slice(0, 24), wantsGame: v.wantsGame, main, below, side: [...new Set(side)] };
 }
 
@@ -417,10 +432,9 @@ function readSaved(value: unknown): SavedLayout | null {
 
 /**
  * What the browser stored, checked field by field, or a first visit. Anything
- * malformed falls back rather than half-loading. The game's tab is taken from
- * the stored arrangement but the game is **not** remembered as running across
- * a reload: a reload restarts the page and the game with it, so it starts in
- * the first tab that wants it.
+ * malformed falls back rather than half-loading. A reload restarts the page
+ * and the game with it, at the login screen, in the tab it was in (or the
+ * first with a place for it). A game the person had closed stays closed.
  */
 export function restore(raw: string | null): Stored {
   const fresh = { state: initialState(), saved: [] };
@@ -438,7 +452,10 @@ export function restore(raw: string | null): Stored {
   const tabs = s.tabs.map(readTab).filter((t): t is Tab => t !== null);
   if (tabs.length === 0 || new Set(tabs.map((t) => t.id)).size !== tabs.length) return fresh;
   const active = typeof s.active === "string" && tabs.some((t) => t.id === s.active) ? s.active : tabs[0].id;
-  const gameTab = tabs.find((t) => t.wantsGame)?.id ?? null;
+  // The tab the game was in, when it is still there and still has a place
+  // for it; otherwise the first that does.
+  const kept = typeof s.gameTab === "string" ? tabs.find((t) => t.id === s.gameTab && t.wantsGame) : undefined;
+  const gameTab = kept?.id ?? (s.gameTab === null ? null : (tabs.find((t) => t.wantsGame)?.id ?? null));
   const maxId = Math.max(...tabs.map((t) => Number(t.id.slice(1))));
   const nextId = typeof s.nextId === "number" && s.nextId > maxId ? s.nextId : maxId + 1;
   const saved = Array.isArray(p.saved) ? p.saved.map(readSaved).filter((l): l is SavedLayout => l !== null).slice(0, 12) : [];
