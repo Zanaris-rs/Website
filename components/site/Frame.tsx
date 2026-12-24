@@ -46,7 +46,7 @@ export default function Frame({
           <Tile src="/img/edge_d.jpg" width={100} height={43} />
         </div>
 
-        <div className={styles.body}>
+        <div className={styles.body} data-play-chrome="body">
           <div className={styles.cobble} aria-hidden="true" data-play-chrome="cobble" />
           <div className={styles.content}>{children}</div>
         </div>

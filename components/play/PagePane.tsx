@@ -27,31 +27,40 @@ import s from "./Play.module.css";
 const EMBED_CSS = `
 [data-play-chrome="edges"], [data-play-chrome="footer"], [data-play-chrome="cobble"] { display: none !important; }
 [data-play-chrome="page"], [data-play-chrome="column"] { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; background: none !important; }
+[data-play-chrome="body"]::before, [data-play-chrome="body"]::after { display: none !important; }
 html, body { background: #1a1710 !important; min-height: 0 !important; }
 `;
 
+/** Where a page pane has been, and which of those it is on. */
+export type Trail = { readonly stack: readonly string[]; readonly at: number };
+
 export default function PagePane({
   start,
+  saved,
   gameHosts,
-  onPath,
+  onTrail,
   onLoaded,
   onGameLink,
 }: {
-  /** Where the pane opens. Changing it after the first render does nothing. */
+  /** Where the pane opens, when it has no trail of its own yet. Read once. */
   start: string;
+  /** The trail it had before it was moved, so ← → survive a move. Read once. */
+  saved: Trail | undefined;
   /** Hosts of the game worlds: a link to one is a link to the game. */
   gameHosts: readonly string[];
-  onPath: (path: string) => void;
+  onTrail: (trail: Trail) => void;
   onLoaded: () => void;
-  onGameLink: () => void;
+  /** A link to the game was clicked: the URL, so the window can tell which world it names. */
+  onGameLink: (url: URL) => void;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [initial] = useState(start);
-  const [trail, setTrail] = useState<{ stack: string[]; at: number }>({ stack: [start], at: 0 });
+  const [trail, setTrail] = useState<Trail>(() => saved ?? { stack: [start], at: 0 });
+  const [initial] = useState(() => trail.stack[trail.at] ?? start);
   const trailRef = useRef(trail);
   useEffect(() => {
     trailRef.current = trail;
-  }, [trail]);
+    onTrail(trail);
+  }, [trail, onTrail]);
 
   const replaceTo = useCallback((path: string) => {
     try {
@@ -77,10 +86,15 @@ export default function PagePane({
     replaceTo(stack[to]);
   };
 
-  const handlers = useRef({ go, onGameLink, gameHosts });
+  /** The page moved itself without loading (its own router): note it, add no history. */
+  const record = useCallback((path: string) => {
+    setTrail(({ stack, at }) => (stack[at] === path ? { stack, at } : { stack: [...stack.slice(0, at + 1), path], at: at + 1 }));
+  }, []);
+
+  const handlers = useRef({ go, record, onGameLink, gameHosts });
   useEffect(() => {
-    handlers.current = { go, onGameLink, gameHosts };
-  }, [go, onGameLink, gameHosts]);
+    handlers.current = { go, record, onGameLink, gameHosts };
+  }, [go, record, onGameLink, gameHosts]);
 
   function onLoad() {
     const win = frame.current?.contentWindow;
@@ -100,8 +114,46 @@ export default function PagePane({
       if (at > 0 && stack[at - 1] === here) return { stack, at: at - 1 };
       return { stack: [...stack.slice(0, at), here], at };
     });
-    onPath(here);
     onLoaded();
+
+    // A page's own router (a search box, a tab strip) moves with pushState,
+    // which would add a step to the window's history. Make it a replace and
+    // keep the step in this pane's trail instead.
+    try {
+      const history = win.history;
+      const replace = history.replaceState.bind(history);
+      // Reflect.set: the frame's history belongs to the page in it, not to React.
+      Reflect.set(history, "pushState", (data: unknown, unused: string, url?: string | URL | null) => {
+        replace(data, unused, url);
+        handlers.current.record(win.location.pathname + win.location.search + win.location.hash);
+      });
+    } catch {
+      /* leave it be */
+    }
+
+    // A GET form (a search) would load with a new history step: load it in
+    // place instead. Other forms post and are left alone.
+    doc.addEventListener(
+      "submit",
+      (event) => {
+        const form = event.target as HTMLFormElement | null;
+        if (!form || event.defaultPrevented || (form.method || "get").toLowerCase() !== "get") return;
+        if (form.target && form.target !== "_self") return;
+        let url: URL;
+        try {
+          url = new URL(form.action || win.location.href, win.location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== window.location.origin) return;
+        const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | HTMLInputElement | null;
+        const data = new FormData(form, submitter ?? undefined);
+        url.search = new URLSearchParams([...data].filter((e): e is [string, string] => typeof e[1] === "string")).toString();
+        event.preventDefault();
+        handlers.current.go(url.pathname + url.search);
+      },
+      true,
+    );
 
     if (!doc.getElementById("play-embed-css")) {
       const style = doc.createElement("style");
@@ -127,7 +179,7 @@ export default function PagePane({
         const isGame = hosts.includes(url.host) || /\/rs2\.cgi$/.test(url.pathname) || (url.origin === window.location.origin && url.pathname.startsWith("/play"));
         if (isGame) {
           event.preventDefault();
-          toGame();
+          toGame(url);
           return;
         }
         if (url.origin !== window.location.origin) {

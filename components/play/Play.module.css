@@ -183,7 +183,7 @@
 
 .tab {
   flex: 0 1 auto;
-  min-width: 76px;
+  min-width: 104px;
   max-width: 170px;
   display: inline-flex;
   align-items: center;
@@ -562,15 +562,11 @@
   scrollbar-color: var(--lit) var(--ink);
 }
 
-/* Panes share the column, down to a height that is still usable; past that
-   the column scrolls rather than squeezing them. */
+/* Panes share the column's height. Up to four always fit; a pane never gets
+   smaller than its header and a few lines. */
 .sideArea > * {
-  flex: 1 0 0;
-  min-height: 210px;
-}
-
-.sideArea > .panePage {
-  min-height: 300px;
+  flex: 1 1 0;
+  min-height: 120px;
 }
 
 .flashBox {

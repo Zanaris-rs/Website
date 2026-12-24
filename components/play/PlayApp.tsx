@@ -52,7 +52,7 @@ import { clientUrl, type WorldEntry } from "@/lib/worlds";
 
 import { iconFor } from "./icons";
 import LoginMenu from "./LoginMenu";
-import PagePane from "./PagePane";
+import PagePane, { type Trail } from "./PagePane";
 import {
   ChatPane,
   HelpPane,
@@ -167,7 +167,8 @@ export default function PlayApp(props: Props) {
   const [status, setStatus] = useState<Note>({ id: 0, text: "Point at anything in the bar to see where it opens.", tone: "ok" });
   const [toast, setToast] = useState<Note | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
-  const [pagePaths, setPagePaths] = useState<Record<string, string>>({});
+  // Each page pane's steps, by tab and tool, so a pane that moves keeps its ← →.
+  const [trails] = useState(() => new Map<string, Trail>());
 
   const state = stored.state;
   const tab = activeTab(state);
@@ -205,7 +206,12 @@ export default function PlayApp(props: Props) {
       setNested(true);
       return;
     }
-    setStored(restore(localStorage.getItem(STORAGE_KEY)));
+    const restored = restore(localStorage.getItem(STORAGE_KEY));
+    setStored(restored);
+    const where = restored.state.gameTab ? tabById(restored.state, restored.state.gameTab) : null;
+    if (where && where.id !== restored.state.active) {
+      setStatus({ id: ++noteId, tone: "ok", text: <>The game is starting at its login screen in the <b>{where.name}</b> tab (the green dot).</> });
+    }
     try {
       const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as Partial<Settings> | null;
       if (raw && typeof raw === "object") {
@@ -285,16 +291,47 @@ export default function PlayApp(props: Props) {
     setState((st) => openTool(st, "you").state);
     flashOn("you");
     say("You have an invite: open it from the Welcome pane on the right.");
+    // The code stays in the Welcome pane; the address bar needn't keep it.
+    window.history.replaceState(window.history.state, "", "/play");
   }, [ready, props.invite, account, setState, flashOn, say]);
 
   // ---- menus close on Escape, on a click elsewhere, and on a click into the game
 
+  // A menu opened from the keyboard takes focus; Escape gives it back.
+  const menuOpener = useRef<HTMLElement | null>(null);
+  const menuKind = menu?.kind ?? null;
+  useEffect(() => {
+    if (!menuKind) {
+      if (menuOpener.current && document.activeElement === document.body) menuOpener.current.focus();
+      menuOpener.current = null;
+      return;
+    }
+    if (!menuOpener.current && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      menuOpener.current = document.activeElement;
+    }
+    const first = document.querySelector<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled), [data-menu] input");
+    first?.focus({ preventScroll: true });
+  }, [menuKind]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (menu && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        const items = [...document.querySelectorAll<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled)")];
+        if (items.length) {
+          e.preventDefault();
+          const at = items.indexOf(document.activeElement as HTMLElement);
+          const next = e.key === "ArrowDown" ? (at + 1) % items.length : at <= 0 ? items.length - 1 : at - 1;
+          items[next].focus();
+        }
+        return;
+      }
       if (e.key !== "Escape") return;
       if (dialog) setDialog(null);
-      else if (menu) setMenu(null);
-      else if (renaming) setRenaming(null);
+      else if (menu) {
+        setMenu(null);
+        menuOpener.current?.focus();
+        menuOpener.current = null;
+      } else if (renaming) setRenaming(null);
     };
     const onDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -447,9 +484,9 @@ export default function PlayApp(props: Props) {
     (tool: ToolId) => {
       const before = state;
       setState(closeTool(state, tool));
-      say(<>Closed <b>{toolName(tool)}</b>. {reopenHint(tool)}</>, "ok", undoTo(before));
+      say(<>Closed <b>{tool === "you" && !account ? "Welcome" : toolName(tool)}</b>. {reopenHint(tool)}</>, "ok", undoTo(before));
     },
-    [state, setState, say, reopenHint, undoTo],
+    [state, setState, say, reopenHint, undoTo, account],
   );
 
   const requestCloseGame = useCallback(() => {
@@ -583,8 +620,19 @@ export default function PlayApp(props: Props) {
     }
   }, [state.gameTab, setState, flashOn, say, tab.name]);
 
-  const showGame = useCallback(() => {
+  const showGame = useCallback((url?: URL) => {
     setMenu(null);
+    const named = url ? props.worlds.find((w) => {
+      try {
+        return new URL(w.url).host === url.host;
+      } catch {
+        return false;
+      }
+    }) : undefined;
+    if (named && named.id !== settings.world) {
+      switchWorld(named.id); // asks first when the game is running
+      return;
+    }
     if (state.gameTab === null || !gameTab) {
       say("The game is closed. Start it from a tab with a place for it, or from the status line.", "bad");
       return;
@@ -592,7 +640,7 @@ export default function PlayApp(props: Props) {
     setState((st) => switchTab(st, gameTab.id));
     flashOn("game");
     say(<>That link is the game, which is already running in <b>{gameTab.name}</b>. Here it is.</>);
-  }, [state.gameTab, gameTab, setState, flashOn, say]);
+  }, [state.gameTab, gameTab, setState, flashOn, say, props.worlds, settings.world, switchWorld]);
 
   const onSignedIn = useCallback(async () => {
     const me = await refreshAccount();
@@ -660,6 +708,7 @@ export default function PlayApp(props: Props) {
   }, [state.active, state.tabs.length]);
 
   const ctx: PlayCtx = {
+    hint: (tool: ToolId) => placementHint(whereWouldOpen(state, tool)),
     account,
     invite: props.invite,
     gameTabName: gameTab?.name ?? null,
@@ -705,10 +754,10 @@ export default function PlayApp(props: Props) {
     };
   }
 
+  // A pane keeps the name it was opened as, wherever its links take it: the
+  // name matches the lit button and the status line. Its toolbar shows where it is.
   function nameOf(tool: ToolId): string {
     if (tool === "you" && !account) return "Welcome";
-    const current = pagePaths[String(tool)];
-    if (current && pathFor(tool) !== null && tool !== "map") return toolName(`page:${current.split("#")[0]}` as ToolId);
     return toolName(tool);
   }
 
@@ -735,9 +784,10 @@ export default function PlayApp(props: Props) {
         if (!path) return <div className={s.pb}>Nothing to show.</div>;
         return (
           <PagePane
-            start={pagePaths[String(tool)] ?? path}
+            start={path}
+            saved={trails.get(`${tab.id}:${String(tool)}`)}
             gameHosts={gameHosts}
-            onPath={(p) => setPagePaths((cur) => (cur[String(tool)] === p ? cur : { ...cur, [String(tool)]: p }))}
+            onTrail={(t) => trails.set(`${tab.id}:${String(tool)}`, t)}
             onLoaded={refreshSoon}
             onGameLink={showGame}
           />
@@ -751,7 +801,7 @@ export default function PlayApp(props: Props) {
     const ring = placement?.kind === "already" && preview === tool ? "Already open here: clicking highlights it" : null;
     return (
       <Pane
-        key={String(tool)}
+        key={`${tab.id}:${String(tool)}`}
         label={name}
         page={pathFor(tool) !== null}
         flash={flash.key === tool ? flash.seq : 0}
@@ -861,7 +911,7 @@ export default function PlayApp(props: Props) {
   }
 
   const menuItem = (opts: { icon?: string; label: React.ReactNode; hint?: string; onClick: () => void; preview?: ToolId; k?: string; disabled?: boolean }) => (
-    <button type="button" className={s.menuI} disabled={opts.disabled} onClick={opts.onClick} {...(opts.preview ? previewProps(opts.preview) : {})}>
+    <button type="button" role="menuitem" className={s.menuI} disabled={opts.disabled} onClick={opts.onClick} {...(opts.preview ? previewProps(opts.preview) : {})}>
       {opts.icon ? <img src={opts.icon} alt="" /> : <span className={s.menuK}>{opts.k ?? ""}</span>}
       <span>{opts.label}</span>
       {opts.hint ? <span className={s.menuR}>{opts.hint}</span> : null}
@@ -905,8 +955,11 @@ export default function PlayApp(props: Props) {
                 onClose={() => requestCloseTab(t.id)}
                 onMenu={(x) => setMenu({ kind: "tab", id: t.id, x })}
                 onRename={(name) => {
-                  setState((st) => renameTab(st, t.id, name));
                   setRenaming(null);
+                  if (name.trim() && name.trim() !== t.name) {
+                    setState((st) => renameTab(st, t.id, name));
+                    say(<>Renamed the tab to <b>{name.trim().slice(0, 24)}</b>.</>);
+                  }
                 }}
                 onStartRename={() => setRenaming(t.id)}
               />
@@ -957,12 +1010,12 @@ export default function PlayApp(props: Props) {
             {menuItem({ icon: iconFor("settings"), label: "Settings", hint: hintFor("settings"), onClick: () => open("settings"), preview: "settings" })}
             {menuItem({ icon: iconFor("page:/rules"), label: "Rules", hint: hintFor("page:/rules"), onClick: () => open("page:/rules"), preview: "page:/rules" })}
             <div className={s.menuS} />
-            <a className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
+            <a role="menuitem" className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
               <span className={s.menuK}>⇩</span>
               <span>Get Zanaris Kit for desktop</span>
               <span className={s.menuR}>↗ new browser tab</span>
             </a>
-            <a className={s.menuI} href="/" target="_blank" rel="noopener" onClick={() => setMenu(null)}>
+            <a role="menuitem" className={s.menuI} href="/" target="_blank" rel="noopener" onClick={() => setMenu(null)}>
               <span className={s.menuK}>⌂</span>
               <span>The website</span>
               <span className={s.menuR}>↗ new browser tab</span>
@@ -997,7 +1050,7 @@ export default function PlayApp(props: Props) {
           <div className={s.menu} data-menu role="menu" style={{ right: account ? 640 : 560, top: 40, width: 330 }}>
             <div className={s.menuH}>New tab from a layout</div>
             {LAYOUTS.map((layout) => (
-              <button key={layout.id} type="button" className={`${s.menuI} ${s.layoutRow}`} onClick={() => newTabFrom(layout)}>
+              <button key={layout.id} type="button" role="menuitem" className={`${s.menuI} ${s.layoutRow}`} onClick={() => newTabFrom(layout)}>
                 <Mini layout={layout} />
                 <span className={s.layoutText}>
                   {layout.name}
@@ -1008,7 +1061,7 @@ export default function PlayApp(props: Props) {
             {stored.saved.length ? <div className={s.menuH}>Your saved layouts</div> : null}
             {stored.saved.map((layout, i) => (
               <div key={`${layout.name}-${i}`} className={s.row} style={{ paddingRight: 8 }}>
-                <button type="button" className={`${s.menuI} ${s.layoutRow}`} onClick={() => newTabFrom(layout)}>
+                <button type="button" role="menuitem" className={`${s.menuI} ${s.layoutRow}`} onClick={() => newTabFrom(layout)}>
                   <Mini layout={layout} />
                   <span className={s.layoutText}>
                     {layout.name}
@@ -1329,6 +1382,10 @@ function TabButton({
           onSelect();
         }
         if (e.key === "F2") onStartRename();
+        if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) {
+          e.preventDefault();
+          onMenu(e.currentTarget.getBoundingClientRect().left + 20);
+        }
       }}
       onDoubleClick={onStartRename}
       onContextMenu={(e) => {
@@ -1376,17 +1433,17 @@ function TabMenu({ tab, x, hasGame, onRename, onSave, onClose }: { tab: Tab | nu
   return (
     <div className={s.menu} data-menu role="menu" style={{ left: Math.max(6, x - 20), top: 40, minWidth: 230 }}>
       <div className={s.menuH}>{tab.name}</div>
-      <button type="button" className={s.menuI} onClick={onRename}>
+      <button type="button" role="menuitem" className={s.menuI} onClick={onRename}>
         <span className={s.menuK}>✎</span>
         <span>Rename</span>
       </button>
-      <button type="button" className={s.menuI} onClick={onSave}>
+      <button type="button" role="menuitem" className={s.menuI} onClick={onSave}>
         <span className={s.menuK}>★</span>
         <span>Save as a layout</span>
         <span className={s.menuR}>appears under +</span>
       </button>
       <div className={s.menuS} />
-      <button type="button" className={s.menuI} onClick={onClose}>
+      <button type="button" role="menuitem" className={s.menuI} onClick={onClose}>
         <span className={s.menuK}>✕</span>
         <span>Close tab</span>
         {hasGame ? <span className={s.menuR}>asks first: game</span> : null}

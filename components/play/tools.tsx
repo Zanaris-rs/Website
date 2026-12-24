@@ -22,6 +22,8 @@ import s from "./Play.module.css";
 
 /** What a tool pane may ask of the window. */
 export type PlayCtx = {
+  /** Where a tool would open in this tab, in the bar’s words (“→ right column”). */
+  readonly hint: (tool: ToolId) => string;
   readonly account: PlayAccount | null;
   readonly invite: string | null;
   /** The game's tab name, when the game is running. */
@@ -126,8 +128,8 @@ function PaneLink({ ctx, path, label, note }: { ctx: PlayCtx; path: string; labe
     <button type="button" className={s.row} style={{ width: "100%", textAlign: "left" }} onClick={() => openPage(ctx, path)}>
       <span className={s.linkBtn}>{label}</span>
       {note ? <span className={s.dim}>{note}</span> : null}
-      <span className={`${s.faint} ${s.small}`} style={{ marginLeft: "auto" }}>
-        opens beside this
+      <span className={`${s.faint} ${s.small}`} style={{ marginLeft: "auto", whiteSpace: "nowrap" }}>
+        {ctx.hint(`page:${path}` as ToolId)}
       </span>
     </button>
   );
@@ -447,7 +449,7 @@ export function HiscoresPane({ ctx }: { ctx: PlayCtx }) {
         <button type="button" className={s.linkBtn} onClick={() => openPage(ctx, "/hiscores")}>
           Full hiscores tables
         </button>{" "}
-        <span className={s.faint}>(opens beside this)</span>
+        <span className={s.faint}>({ctx.hint("page:/hiscores")})</span>
       </p>
     </div>
   );
