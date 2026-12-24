@@ -28,6 +28,8 @@ const EMBED_CSS = `
 [data-play-chrome="edges"], [data-play-chrome="footer"], [data-play-chrome="cobble"] { display: none !important; }
 [data-play-chrome="page"], [data-play-chrome="column"] { padding: 0 !important; margin: 0 !important; max-width: none !important; min-height: 0 !important; background: none !important; }
 [data-play-chrome="body"]::before, [data-play-chrome="body"]::after { display: none !important; }
+[data-play-chrome="body"] { overflow-x: auto; }
+td, th { overflow-wrap: anywhere; }
 html, body { background: #1a1710 !important; min-height: 0 !important; }
 `;
 

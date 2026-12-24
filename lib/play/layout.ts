@@ -59,6 +59,8 @@ export type Tab = {
   readonly main: ToolId | null;
   readonly below: ToolId | null;
   readonly side: readonly ToolId[];
+  /** The tool last closed from the bottom row: it goes back there if the row is still empty. */
+  readonly lastBelow?: ToolId | null;
 };
 
 export type State = {
@@ -224,6 +226,7 @@ export function whereWouldOpen(state: State, tool: ToolId): Placement {
   const region = regionOf(tab, tool);
   if (region) return { kind: "already", region };
   if (!tab.wantsGame && tab.main === null) return { kind: "main" };
+  if (tab.below === null && tab.lastBelow === tool) return { kind: "below" };
   if (tab.side.length < SIDE_MAX) return { kind: "side", index: tab.side.length };
   if (tab.below === null) return { kind: "below" };
   return { kind: "full" };
@@ -253,7 +256,7 @@ export function closeTool(state: State, tool: ToolId): State {
   const region = regionOf(tab, tool);
   if (region === null) return state;
   if (region === "main") return replaceTab(state, { ...tab, main: null });
-  if (region === "below") return replaceTab(state, { ...tab, below: null });
+  if (region === "below") return replaceTab(state, { ...tab, below: null, lastBelow: tool });
   return replaceTab(state, { ...tab, side: tab.side.filter((t) => t !== tool) });
 }
 

@@ -35,7 +35,10 @@ export type PlayCtx = {
   readonly worlds: readonly WorldEntry[];
   readonly world: number;
   readonly gameRunning: boolean;
-  switchWorld(id: number): void;
+  /** `offline`: the world did not answer, so the confirm can say so. */
+  switchWorld(id: number, offline?: boolean): void;
+  /** Says something in the status line. */
+  say(text: React.ReactNode): void;
   readonly news: readonly NewsItem[];
   readonly chat: Chat;
   readonly timers: Timers;
@@ -146,8 +149,15 @@ function openPage(ctx: PlayCtx, path: string) {
  * account is a page of its own. This window notices the new sign-in when you
  * come back to it.
  */
-function openInviteTab(code: string) {
+function openInviteTab(ctx: PlayCtx, code: string) {
   window.open(`/join/${encodeURIComponent(code)}`, "_blank", "noopener");
+  ctx.say("Your invite opened in a new browser tab. Come back to this one when your account is made: the game stays open here.");
+}
+
+/** A pasted invite: the code alone, or a link ending in /join/<code>. Anything else is refused. */
+function inviteCode(text: string): string | null {
+  const t = text.trim();
+  return (/\/join\/([A-Za-z0-9_-]{6,64})\/?(?:[?#].*)?$/.exec(t) ?? /^([A-Za-z0-9_-]{6,64})$/.exec(t))?.[1] ?? null;
 }
 
 function WelcomePane({ ctx }: { ctx: PlayCtx }) {
@@ -156,13 +166,13 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
 
   function openInvite(event: React.FormEvent) {
     event.preventDefault();
-    const found = /([A-Za-z0-9_-]{6,64})\/?\s*$/.exec(code.trim());
+    const found = inviteCode(code);
     if (!found) {
       setBad(true);
       return;
     }
     setBad(false);
-    openInviteTab(found[1]);
+    openInviteTab(ctx, found);
   }
 
   return (
@@ -185,7 +195,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
             <b className={s.good}>You have an invite.</b> Open it to make your account.
           </p>
           <div className={s.row} style={{ marginTop: 8 }}>
-            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => openInviteTab(ctx.invite!)}>
+            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => openInviteTab(ctx, ctx.invite!)}>
               Open my invite ↗
             </button>
           </div>
@@ -218,7 +228,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
             Open ↗
           </button>
         </div>
-        {bad ? <p className={s.err}>That does not look like an invite link.</p> : null}
+        {bad ? <p className={s.err}>That doesn’t look like an invite. Paste the whole link (it ends in /join/ and a code) or just the code.</p> : null}
       </form>
       <p className={`${s.p} ${s.small} ${s.faint}`}>
         <button type="button" className={s.linkBtn} onClick={() => openPage(ctx, "/rules")}>
@@ -506,7 +516,7 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
               {here ? (
                 <span className={s.good}>{ctx.gameRunning ? "Your game is here" : "Opens here"}</span>
               ) : (
-                <button type="button" className={s.btn} onClick={() => ctx.switchWorld(w.id)}>
+                <button type="button" className={s.btn} onClick={() => ctx.switchWorld(w.id, count === null)}>
                   Switch
                 </button>
               )}
@@ -574,7 +584,7 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
         }}
       >
         <input className={s.input} aria-label="Timer name" placeholder="Name (e.g. Logs)" value={name} maxLength={24} onChange={(e) => setName(e.target.value)} />
-        <input className={s.input} style={{ width: 64 }} aria-label="Minutes" type="number" min="0.1" step="any" value={minutes} onChange={(e) => setMinutes(e.target.value)} />
+        <input className={s.input} style={{ width: 84 }} aria-label="Minutes" type="number" min="0.1" step="any" value={minutes} onChange={(e) => setMinutes(e.target.value)} />
         <span className={s.dim}>min</span>
         <button type="submit" className={s.btn}>
           Start

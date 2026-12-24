@@ -272,6 +272,16 @@ describe("page tools", () => {
   });
 });
 
+describe("reopening", () => {
+  it("puts a tool closed from the bottom row back there while the row is empty", () => {
+    let state = closeTool(initialState(), "chat");
+    expect(whereWouldOpen(state, "chat")).toEqual({ kind: "below" });
+    expect(whereWouldOpen(state, "news")).toEqual({ kind: "side", index: 1 });
+    state = openTool(state, "chat").state;
+    expect(activeTab(state).below).toBe("chat");
+  });
+});
+
 describe("restore", () => {
   it("round-trips", () => {
     let state = newTab(initialState(), layout("community"));

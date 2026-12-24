@@ -5,7 +5,7 @@
    each. `next/image` would re-encode and lazy-load them for nothing; the
    site’s own exemption (components/site/Tile.tsx) is for the same reason. */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
@@ -110,10 +110,13 @@ type Menu =
   | { kind: "pane"; tool: ToolId; region: Region; index: number; x: number; y: number };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
-type Dialog = { title: string; body: React.ReactNode; actions: Action[] };
+type Dialog = { title: string; body: React.ReactNode; actions: Action[]; /** The body has a field to type in, which takes focus. */ field?: boolean };
 type Note = { id: number; text: React.ReactNode; tone: "ok" | "bad"; undo?: () => void };
 
 const SETTINGS_KEY = "zanaris.play.settings.v1";
+/** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
+const INVITE_KEY = "zanaris.play.invite";
+const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
 
 const REGION_WORDS: Record<Region, string> = {
   main: "in the big area",
@@ -159,6 +162,7 @@ export default function PlayApp(props: Props) {
   const [ready, setReady] = useState(false);
   const [nested, setNested] = useState(false);
   const [account, setAccount] = useState(props.account);
+  const [invite, setInvite] = useState(props.invite);
   const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -206,6 +210,11 @@ export default function PlayApp(props: Props) {
       setNested(true);
       return;
     }
+    if (props.invite) sessionStorage.setItem(INVITE_KEY, props.invite);
+    else {
+      const kept = sessionStorage.getItem(INVITE_KEY);
+      if (kept && INVITE_FORMAT.test(kept)) setInvite(kept);
+    }
     const restored = restore(localStorage.getItem(STORAGE_KEY));
     setStored(restored);
     const where = restored.state.gameTab ? tabById(restored.state, restored.state.gameTab) : null;
@@ -225,7 +234,7 @@ export default function PlayApp(props: Props) {
       /* first visit, or something unreadable: keep the defaults */
     }
     setReady(true);
-  }, [props.worlds]);
+  }, [props.worlds, props.invite]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -251,17 +260,30 @@ export default function PlayApp(props: Props) {
 
   // ---- the website account: read again whenever it may have changed elsewhere
 
+  const accountRef = useRef(account);
+  useEffect(() => {
+    accountRef.current = account;
+  }, [account]);
+
   const refreshAccount = useCallback(async () => {
     try {
       const response = await fetch("/api/play/me", { cache: "no-store" });
       if (!response.ok) return undefined;
       const body = (await response.json()) as { account: PlayAccount | null };
+      const was = accountRef.current;
       setAccount(body.account);
+      if (!was && body.account) {
+        sessionStorage.removeItem(INVITE_KEY);
+        setInvite(null);
+        say(<>You’re signed in to the website as <b>{displayName(body.account.username)}</b>. To play, choose Existing User on the game screen.</>);
+      } else if (was && !body.account) {
+        say("You were signed out of the website (in another browser tab). The game wasn’t touched.");
+      }
       return body.account;
     } catch {
       return undefined;
     }
-  }, []);
+  }, [say]);
 
   const lastRefresh = useRef(0);
   const refreshSoon = useCallback(() => {
@@ -286,14 +308,14 @@ export default function PlayApp(props: Props) {
   // An invite link lands on the Welcome box.
   const invitedOnce = useRef(false);
   useEffect(() => {
-    if (!ready || invitedOnce.current || !props.invite || account) return;
+    if (!ready || invitedOnce.current || !invite || account) return;
     invitedOnce.current = true;
     setState((st) => openTool(st, "you").state);
     flashOn("you");
     say("You have an invite: open it from the Welcome pane on the right.");
     // The code stays in the Welcome pane; the address bar needn't keep it.
-    window.history.replaceState(window.history.state, "", "/play");
-  }, [ready, props.invite, account, setState, flashOn, say]);
+    if (window.location.search) window.history.replaceState(window.history.state, "", "/play");
+  }, [ready, invite, account, setState, flashOn, say]);
 
   // ---- menus close on Escape, on a click elsewhere, and on a click into the game
 
@@ -426,7 +448,7 @@ export default function PlayApp(props: Props) {
     (tool: ToolId) => {
       setMenu(null);
       setPreview(null);
-      const name = toolName(tool);
+      const name = tool === "you" && !account ? "Welcome" : toolName(tool);
       const placement = whereWouldOpen(state, tool);
       setState(openTool(state, tool).state);
       const untouched = state.gameTab === state.active ? " The game keeps running." : "";
@@ -445,7 +467,7 @@ export default function PlayApp(props: Props) {
           break;
         case "below":
           flashOn(tool);
-          say(<><b>{name}</b> opened in the row along the bottom (the right-hand column is full).{untouched}</>);
+          say(<><b>{name}</b> opened in the row along the bottom{tab.side.length >= SIDE_MAX ? " (the right-hand column is full)" : ", where it was"}.{untouched}</>);
           break;
         case "full":
           flashOn("side");
@@ -453,7 +475,7 @@ export default function PlayApp(props: Props) {
           break;
       }
     },
-    [state, setState, flashOn, say],
+    [state, setState, flashOn, say, account, tab.side.length],
   );
 
   const ask = useCallback((d: Dialog) => {
@@ -562,7 +584,7 @@ export default function PlayApp(props: Props) {
   );
 
   const switchWorld = useCallback(
-    (id: number) => {
+    (id: number, offline = false) => {
       const to = props.worlds.find((w) => w.id === id);
       if (!to || id === settings.world) return;
       if (state.gameTab === null) {
@@ -572,7 +594,16 @@ export default function PlayApp(props: Props) {
       }
       ask({
         title: `Switch to ${to.name}?`,
-        body: <p>The game reloads to change world. If you’re logged in, you’ll be logged out first.</p>,
+        body: (
+          <>
+            <p>The game reloads to change world. If you’re logged in, you’ll be logged out first.</p>
+            {offline ? (
+              <p className={s.warn}>
+                <b>{to.name} isn’t answering right now</b>, so you may not be able to log in there. You can switch back from Worlds.
+              </p>
+            ) : null}
+          </>
+        ),
         actions: [
           { label: `Stay on ${world?.name ?? "this world"}`, tone: "quiet" },
           {
@@ -708,9 +739,10 @@ export default function PlayApp(props: Props) {
   }, [state.active, state.tabs.length]);
 
   const ctx: PlayCtx = {
+    say: (text: React.ReactNode) => say(text),
     hint: (tool: ToolId) => placementHint(whereWouldOpen(state, tool)),
     account,
-    invite: props.invite,
+    invite,
     gameTabName: gameTab?.name ?? null,
     open,
     openLogin: () => setMenu({ kind: "login" }),
@@ -947,6 +979,7 @@ export default function PlayApp(props: Props) {
                 tab={t}
                 active={t.id === state.active}
                 hasGame={t.id === state.gameTab}
+                only={state.tabs.length === 1}
                 renaming={renaming === t.id}
                 onSelect={() => {
                   setState((st) => switchTab(st, t.id));
@@ -982,7 +1015,7 @@ export default function PlayApp(props: Props) {
             const lit = p.kind === "already";
             const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";
             return (
-              <button key={tool} type="button" className={s.tool} aria-pressed={lit} title={placementTitle(toolName(tool), p)} onClick={() => open(tool)} {...previewProps(tool)}>
+              <button key={tool} type="button" className={s.tool} aria-label={`${toolName(tool)}${badge ? `, ${badge}` : ""}`} aria-pressed={lit} title={placementTitle(toolName(tool), p)} onClick={() => open(tool)} {...previewProps(tool)}>
                 <img src={iconFor(tool)} alt="" />
                 <span className={s.toolName}>{toolName(tool)}</span>
                 {badge ? <span className={s.badge}>{badge}</span> : null}
@@ -991,7 +1024,7 @@ export default function PlayApp(props: Props) {
           })}
         </div>
         {account ? (
-          <button type="button" className={s.who} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "you"} onClick={() => setMenu((m) => (m?.kind === "you" ? null : { kind: "you" }))}>
+          <button type="button" className={s.who} aria-label={`You: ${displayName(account.username)}${account.unread ? `, ${account.unread} new messages` : ""}`} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "you"} onClick={() => setMenu((m) => (m?.kind === "you" ? null : { kind: "you" }))}>
             <ChatheadFace look={account.look} size={28} />
             <span className={s.whoName}>{displayName(account.username)}</span>
             {account.unread ? <span className={s.new}>{account.unread} new</span> : null}
@@ -1028,8 +1061,9 @@ export default function PlayApp(props: Props) {
         {menu?.kind === "tabs" ? (
           <div className={s.menu} data-menu role="menu" style={{ left: 120, top: 40 }}>
             <div className={s.menuH}>Your tabs</div>
-            {state.tabs.map((t) =>
-              menuItem({
+            {state.tabs.map((t) => (
+              <Fragment key={t.id}>
+              {menuItem({
                 k: t.id === state.active ? "✓" : "",
                 label: (
                   <>
@@ -1041,8 +1075,9 @@ export default function PlayApp(props: Props) {
                   setState((st) => switchTab(st, t.id));
                   setMenu(null);
                 },
-              }),
-            )}
+              })}
+              </Fragment>
+            ))}
           </div>
         ) : null}
 
@@ -1099,9 +1134,37 @@ export default function PlayApp(props: Props) {
             onSave={() => {
               const t = tabById(state, menu.id);
               if (!t) return;
-              setStored((st) => ({ ...st, saved: [...st.saved, saveLayout(t)].slice(-12) }));
-              setMenu(null);
-              say(<>Saved <b>{t.name}</b> as a layout. It’s under + now.</>);
+              const taken = new Set([...LAYOUTS.map((l) => l.name.toLowerCase()), ...stored.saved.map((l) => l.name.toLowerCase())]);
+              let suggestion = `${t.name} (mine)`;
+              for (let n = 2; taken.has(suggestion.toLowerCase()); n++) suggestion = `${t.name} (mine ${n})`;
+              ask({
+                field: true,
+                title: "Save this tab as a layout",
+                body: (
+                  <>
+                    <p>
+                      It’ll be under <span className={s.kbd}>+</span>, to make new tabs arranged like <b>{t.name}</b>: {describeLayout(saveLayout(t))}.
+                    </p>
+                    <label className={s.col} style={{ gap: 4 }}>
+                      <span className={s.small}>Name</span>
+                      <input id="play-save-name" className={s.input} defaultValue={suggestion} maxLength={24} autoFocus />
+                    </label>
+                  </>
+                ),
+                actions: [
+                  { label: "Cancel", tone: "quiet" },
+                  {
+                    label: "Save layout",
+                    run: () => {
+                      const typed = (document.getElementById("play-save-name") as HTMLInputElement | null)?.value.trim().slice(0, 24) || suggestion;
+                      let name = typed;
+                      for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${typed} ${n}`;
+                      setStored((st) => ({ ...st, saved: [...st.saved, { ...saveLayout(t), name }].slice(-12) }));
+                      say(<>Saved <b>{name}</b> as a layout. It’s under + now.</>);
+                    },
+                  },
+                ],
+              });
             }}
             onClose={() => {
               setMenu(null);
@@ -1264,10 +1327,15 @@ export default function PlayApp(props: Props) {
             aria-modal="true"
             aria-label={dialog.title}
             onKeyDown={(e) => {
+              if (e.key === "Enter" && e.target instanceof HTMLInputElement) {
+                e.preventDefault();
+                [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")].at(-1)?.click();
+                return;
+              }
               if (e.key !== "Tab") return;
-              const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+              const buttons = [...e.currentTarget.querySelectorAll<HTMLElement>("input, button")];
               if (buttons.length === 0) return;
-              const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+              const at = buttons.indexOf(document.activeElement as HTMLElement);
               e.preventDefault();
               const next = e.shiftKey ? (at <= 0 ? buttons.length - 1 : at - 1) : (at + 1) % buttons.length;
               buttons[next].focus();
@@ -1280,7 +1348,7 @@ export default function PlayApp(props: Props) {
                 <button
                   key={a.label}
                   type="button"
-                  autoFocus={i === 0}
+                  autoFocus={i === 0 && !dialog.field}
                   className={`${s.btn} ${a.tone === "red" ? s.btnRed : a.tone === "quiet" ? s.btnQuiet : ""}`}
                   onClick={() => {
                     setDialog(null);
@@ -1350,6 +1418,7 @@ function TabButton({
   tab,
   active,
   hasGame,
+  only,
   renaming,
   onSelect,
   onClose,
@@ -1360,6 +1429,7 @@ function TabButton({
   tab: Tab;
   active: boolean;
   hasGame: boolean;
+  only: boolean;
   renaming: boolean;
   onSelect: () => void;
   onClose: () => void;
@@ -1369,7 +1439,7 @@ function TabButton({
 }) {
   return (
     <div
-      className={s.tab}
+      className={`${s.tab} ${hasGame ? s.tabGame : ""}`}
       role="tab"
       aria-selected={active}
       tabIndex={0}
@@ -1416,7 +1486,7 @@ function TabButton({
         type="button"
         className={s.tabX}
         aria-label={`Close the ${tab.name} tab${hasGame ? " (asks first: your game is in it)" : ""}`}
-        title={hasGame ? "Close tab (asks first: your game is in it)" : "Close tab"}
+        title={only ? "Your only tab: make another with + to close this one" : hasGame ? "Close tab (asks first: your game is in it)" : "Close tab"}
         onClick={(e) => {
           e.stopPropagation();
           onClose();
