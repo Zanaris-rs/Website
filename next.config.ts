@@ -194,7 +194,7 @@ const nextConfig: NextConfig = {
       })),
       // Nothing signed in may be framed. `SameSite=Lax` keeps the session
       // cookie out of a frame on *another* site, but not out of one on a
-      // sibling host: `www.zanaris.rs` and the `*.04.zanaris.rs` worlds are
+      // sibling host: `www.zanaris.rs` and the `*.play.zanaris.rs` worlds are
       // same-site, so a page there framing `https://zanaris.rs/account` gets
       // the cookie sent with it. That is a signed-in account centre inside
       // somebody else's layout, which is one invisible frame away from a

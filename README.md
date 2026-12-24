@@ -969,7 +969,7 @@ offers (`lib/records/durations.ts`) must match `accounts.record_durations()`;
     "name": "World 1",
     "region": "US-East",
     "members": true,
-    "url": "https://w1.04.zanaris.rs"
+    "url": "https://w1.play.zanaris.rs"
   }
 ]
 ```
@@ -1203,7 +1203,7 @@ Vercel, project `Zanaris-rs/Website`, functions pinned to `iad1` by
 deploys; a pull request gets a preview deployment.
 
 The worlds themselves are not here — they stay on the hub under
-`*.04.zanaris.rs`, deployed by `Server/ec2-setup`.
+`*.play.zanaris.rs`, deployed by `Server-setup`.
 
 **`www.zanaris.rs` 308s to the apex** (`redirects()` in `next.config.ts`,
 matched on the `host` header). Both hostnames served the site directly, which
