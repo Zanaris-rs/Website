@@ -276,6 +276,8 @@ export default function PlayApp(props: Props) {
         sessionStorage.removeItem(INVITE_KEY);
         setInvite(null);
         say(<>You’re signed in to the website as <b>{displayName(body.account.username)}</b>. To play, choose Existing User on the game screen.</>);
+      } else if (was && body.account && was.username !== body.account.username) {
+        say(<>The website is now signed in as <b>{displayName(body.account.username)}</b> (from another browser tab).</>);
       } else if (was && !body.account) {
         say("You were signed out of the website (in another browser tab). The game wasn’t touched.");
       }
