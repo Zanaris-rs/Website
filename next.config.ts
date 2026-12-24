@@ -210,14 +210,28 @@ const nextConfig: NextConfig = {
       // /hiscores and the news pages are things people embed, and there is no
       // cookie behind them to abuse. Both the bare path and the subtree are
       // listed because they are two matches, not one.
+      //
+      // `'self'` rather than `'none'` for the account and messages pages:
+      // `/play` opens them in a pane, which is a frame on this exact origin.
+      // `'self'` is the scheme, host and port of the page itself, so the
+      // sibling hosts above are still refused; only zanaris.rs may frame
+      // zanaris.rs. The staff pages are never opened in a pane and keep
+      // `'none'`.
       ...[
         "/account",
         "/account/:path*",
         "/messages",
         "/messages/:path*",
-        "/staff",
-        "/staff/:path*",
       ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'",
+          },
+        ],
+      })),
+      ...["/staff", "/staff/:path*"].map((source) => ({
         source,
         headers: [
           {
@@ -243,7 +257,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'",
+              "frame-ancestors 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'",
           },
         ],
       },
@@ -266,7 +280,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'",
+            value: "frame-ancestors 'self'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'",
           },
         ],
       })),

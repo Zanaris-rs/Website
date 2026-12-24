@@ -1,0 +1,31 @@
+import { pagePath, type ToolId } from "@/lib/play/layout";
+
+/** Each tool's sprite: game items, as Zanaris Kit's own tool strip uses them. */
+const ICONS: Record<string, string> = {
+  chat: "1917", // a beer: the pub
+  hiscores: "sideicons-1", // the stats tab
+  worlds: "563", // a law rune: teleporting
+  timers: "2575", // a watch
+  map: "2795", // a world map
+  news: "755", // a parchment
+  clans: "2677", // a scroll
+  you: "3844", // a book of your own
+  help: "757", // a book
+  settings: "2574", // a sextant
+  game: "appicon",
+};
+
+export function iconFor(tool: ToolId | "game"): string {
+  const path = pagePath(tool as ToolId);
+  if (path !== null) {
+    if (path.startsWith("/messages")) return "/play/img/755.png";
+    if (path.startsWith("/account/invites") || path.startsWith("/join")) return "/play/img/2528.png";
+    if (path.startsWith("/adventurer")) return "/play/img/3844.png";
+    if (path.startsWith("/clan")) return "/play/img/2677.png";
+    if (path.startsWith("/worldmap")) return "/play/img/2795.png";
+    if (path.startsWith("/hiscores")) return "/play/img/sideicons-1.png";
+    if (path.startsWith("/news")) return "/play/img/755.png";
+    return "/play/img/405.png";
+  }
+  return `/play/img/${ICONS[tool] ?? "405"}.png`;
+}
