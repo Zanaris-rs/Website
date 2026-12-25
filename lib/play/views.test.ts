@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { slugFrom } from "@/lib/clans/names";
 
-import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, trailAt, viewOf } from "./views";
+import { addressOfTool, historyUrl, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, trailAt, viewOf } from "./views";
 
 describe("viewOf", () => {
   it("knows a log by its stored name, whatever case the link used", () => {
@@ -106,6 +106,34 @@ describe("linkTarget", () => {
 
   it("normalises the address it opens", () => {
     expect(linkTarget("/adventurer/Zezima", "/community", o)).toEqual({ kind: "pane", address: "/adventurer/zezima" });
+  });
+
+  it("never sends an address on this site it cannot read to a new tab, which would start a second app", () => {
+    expect(linkTarget("/news/hello!", "/community", o)).toEqual({ kind: "bad" });
+    expect(linkTarget("/news/(draft)", "/community", o)).toEqual({ kind: "bad" });
+  });
+
+  it("opens only web and mail links outside", () => {
+    expect(linkTarget("mailto:staff@example.com", "/community", o)).toEqual({ kind: "outside", url: "mailto:staff@example.com" });
+    expect(linkTarget("javascript:alert(1)", "/community", o)).toEqual({ kind: "bad" });
+    expect(linkTarget("data:text/html,hi", "/community", o)).toEqual({ kind: "bad" });
+  });
+});
+
+describe("historyUrl", () => {
+  it("shows the place's own address", () => {
+    expect(historyUrl("/adventurer/zezima?show=posts")).toBe("/adventurer/zezima?show=posts");
+    expect(historyUrl("/news/hello-world")).toBe("/news/hello-world");
+  });
+
+  it("shows the front door when no place is named", () => {
+    expect(historyUrl(null)).toBe("/");
+    expect(historyUrl("/")).toBe("/");
+  });
+
+  it("never shows something that is not a path on this site", () => {
+    expect(historyUrl("//evil.example/x")).toBe("/");
+    expect(historyUrl("https://evil.example/")).toBe("/");
   });
 });
 

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { APP_CSP } from "./lib/play/entry";
+
 const nextConfig: NextConfig = {
   // The site runs on Vercel as a Node app: hiscores and registration are
   // server-side route handlers, so there is no static export any more.
@@ -182,9 +184,10 @@ const nextConfig: NextConfig = {
       // Every link into and out of a log is a plain <a> (the site's rule), so
       // this header is on every log and every clan page a reader sees - a
       // clan's words and crest are drawn in the same fonts and pictures - and
-      // on /play, which draws logs in its own panes with their owners'
-      // stylesheets (each kept to its pane by `@scope`, not by this).
-      ...["/adventurer/:path*", "/clan/:path*", "/play"].map((source) => ({
+      // and /play (below) keeps the same backstop: it draws logs in its own
+      // panes with their owners' stylesheets (each kept to its pane by
+      // `@scope`, not by this).
+      ...["/adventurer/:path*", "/clan/:path*"].map((source) => ({
         source,
         headers: [
           {
@@ -193,6 +196,12 @@ const nextConfig: NextConfig = {
           },
         ],
       })),
+      // The app. `proxy.ts` sends the same policy with the app at every other
+      // address.
+      {
+        source: "/play",
+        headers: [{ key: "Content-Security-Policy", value: APP_CSP }],
+      },
       // Nothing signed in may be framed. `SameSite=Lax` keeps the session
       // cookie out of a frame on *another* site, but not out of one on a
       // sibling host: `www.zanaris.rs` and the `*.play.zanaris.rs` worlds are

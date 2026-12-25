@@ -58,7 +58,7 @@ import {
   whereOpens,
 } from "@/lib/play/layout";
 import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
-import { addressOfTool, linkTarget, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
+import { addressOfTool, historyUrl, linkTarget, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -119,6 +119,8 @@ type Props = {
   worlds: readonly WorldEntry[];
   news: readonly NewsItem[];
   invite: string | null;
+  /** The address the browser opened, when it was not /play itself. */
+  start: string | null;
   /** A stand-in client for local checking; null for the world’s own client. */
   gameUrl: string | null;
   chatMode: ChatMode;
@@ -607,13 +609,30 @@ export default function PlayApp(props: Props) {
   // ---- actions
 
   /**
+   * The address bar follows the app: it shows the place last opened, so
+   * copying it shares that place, and Back and Forward step through those
+   * places (`popstate` below opens them again). Each step is a same-document
+   * entry, so neither the page nor the game ever reloads. A pane's own back
+   * and forward, and a pane moving on in place, replace the entry instead.
+   */
+  const showAddress = useCallback((address: string | null, mode: "push" | "replace") => {
+    const url = historyUrl(address);
+    if (url === window.location.pathname + window.location.search) {
+      window.history.replaceState({ ...window.history.state, playAt: address }, "", url);
+      return;
+    }
+    if (mode === "push") window.history.pushState({ playAt: address }, "", url);
+    else window.history.replaceState({ ...window.history.state, playAt: address }, "", url);
+  }, []);
+
+  /**
    * Opens an address as a pane: a bar tool with a view, and every link inside
    * a native view. One pane of each kind, so a second log replaces the open
    * one and that pane's back arrow returns to it. Works from the latest state,
    * so two calls in one event (a search that opens a log) both land.
    */
   const openAt = useCallback(
-    (address: string, opts: { another?: boolean; into?: string } = {}) => {
+    (address: string, opts: { another?: boolean; into?: string; history?: boolean } = {}) => {
       setMenu(null);
       const before = stateRef.current;
       const r = openAddress(before, address, sizeNow(), opts);
@@ -631,8 +650,9 @@ export default function PlayApp(props: Props) {
       stateRef.current = r.state;
       setState(r.state);
       flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+      if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
-    [setState, flashOn, say, sizeNow, nameOf],
+    [setState, flashOn, say, sizeNow, nameOf, showAddress],
   );
 
   /** A framed page's link to a place the app draws: opened in its own pane. */
@@ -663,8 +683,9 @@ export default function PlayApp(props: Props) {
       });
       stateRef.current = next;
       setState(next);
+      showAddress(addressOfTool(toolForAddress(address)) ?? address, "replace");
     },
-    [setState],
+    [setState, showAddress],
   );
 
   /** A native pane's back (-1) or forward (+1). */
@@ -684,12 +705,13 @@ export default function PlayApp(props: Props) {
       stateRef.current = next;
       setState(next);
       setViewTrails((ts) => ({ ...ts, [leafId]: { ...t, at } }));
+      showAddress(t.stack[at], "replace");
     },
-    [viewTrails, setState, flashOn],
+    [viewTrails, setState, flashOn, showAddress],
   );
 
   const open = useCallback(
-    (tool: ToolId) => {
+    (tool: ToolId, opts: { history?: boolean } = {}) => {
       setMenu(null);
       // The rules are for reading: they open over the window, never in a pane.
       if (tool === "page:/rules") {
@@ -698,19 +720,80 @@ export default function PlayApp(props: Props) {
       }
       const address = addressOfTool(tool);
       if (address !== null && viewOf(address) !== null) {
-        openAt(address);
+        openAt(address, opts);
         return;
       }
-      const r = openTool(state, tool, sizeNow());
+      const r = openTool(stateRef.current, tool, sizeNow());
       if (r.placement.kind === "full") {
         say(<>No room for <b>{nameOf(tool)}</b>: the window is too small for another pane. Close one, or right-click it in the bar to open it in a new tab.</>, "bad");
         return;
       }
+      stateRef.current = r.state;
       setState(r.state);
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+      if (address !== null && opts.history !== false) showAddress(address, "push");
     },
-    [state, setState, flashOn, say, sizeNow, nameOf, openAt],
+    [setState, flashOn, say, sizeNow, nameOf, openAt, showAddress],
   );
+
+  /**
+   * Opens any address on the site: the place a link or the address bar
+   * names. A native place in its pane, any other page framed; the few pages
+   * that are part of the window (logging in, the invite box, the rules) open
+   * as that part.
+   */
+  const openPlace = useCallback(
+    (address: string, opts: { history?: boolean } = {}) => {
+      const path = address.split(/[?#]/)[0];
+      switch (path) {
+        case "/":
+        case "/play":
+          return;
+        case "/account/login":
+          if (accountRef.current) open("page:/account" as ToolId, opts);
+          else setMenu({ kind: "login" });
+          return;
+        case "/register":
+        case "/join":
+          open("you", opts);
+          return;
+        case "/rules":
+          setSheet("rules");
+          return;
+      }
+      const normal = normaliseAddress(address);
+      const tool = normal === null ? null : pageTool(normal);
+      if (tool === null) {
+        say("That address doesn’t lead anywhere in Zanaris.", "bad");
+        return;
+      }
+      open(tool, opts);
+    },
+    [open, say],
+  );
+
+  // The address the browser opened opens here, once the window is laid out:
+  // a one-off step from the page's own address, like the invite below.
+  const startedOnce = useRef(false);
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!ready || startedOnce.current || size.width === 0) return;
+    startedOnce.current = true;
+    const start = props.start;
+    window.history.replaceState({ ...window.history.state, playAt: start }, "", window.location.href);
+    if (start) openPlace(start, { history: false });
+  }, [ready, size.width, props.start, openPlace]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Back and Forward open the place they step to; no new entry.
+  useEffect(() => {
+    const onPop = (event: PopStateEvent) => {
+      const at = (event.state as { playAt?: unknown } | null)?.playAt;
+      if (typeof at === "string") openPlace(at, { history: false });
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [openPlace]);
 
   const ask = useCallback((d: Dialog) => {
     setMenu(null);

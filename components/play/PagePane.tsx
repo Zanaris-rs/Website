@@ -197,7 +197,12 @@ export default function PagePane({
           window.open(url.href, "_blank", "noopener");
           return;
         }
-        if (anchor.target && anchor.target !== "_self") return; // the page asked for a new browser tab itself
+        if (anchor.target && anchor.target !== "_self") {
+          // The page asked for a new browser tab. A place the app draws opens
+          // as a pane instead; anything else is the browser's to open.
+          if (handlers.current.onView(url.pathname + url.search)) event.preventDefault();
+          return;
+        }
         if (url.pathname === win.location.pathname && url.search === win.location.search && url.hash) return; // an anchor on the same page
         event.preventDefault();
         // A log, a clan, the hiscores: the app's own pane, not the site's page in this frame.

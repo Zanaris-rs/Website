@@ -179,6 +179,12 @@ export type LinkTarget =
   | { kind: "pane"; address: string }
   | { kind: "page"; address: string }
   | { kind: "outside"; url: string }
+  /**
+   * Nowhere the app can go: an address on this site it cannot read, or a
+   * link that is not a web or mail link. Never a new tab: on this site that
+   * would start a second app, and a second game.
+   */
+  | { kind: "bad" }
   | { kind: "here"; hash: string };
 
 /**
@@ -195,15 +201,25 @@ export function linkTarget(href: string, base: string, origin: string): LinkTarg
   try {
     url = new URL(href, origin + base);
   } catch {
-    return { kind: "outside", url: href };
+    return { kind: "bad" };
   }
+  if (!["http:", "https:", "mailto:"].includes(url.protocol)) return { kind: "bad" };
   if (url.origin !== origin) return { kind: "outside", url: url.href };
   const here = new URL(origin + base);
   if (url.hash && url.pathname === here.pathname && url.search === here.search) return { kind: "here", hash: url.hash.slice(1) };
   const path = url.pathname + url.search;
   const normal = normaliseAddress(path);
-  if (normal === null) return { kind: "outside", url: url.href };
+  if (normal === null) return { kind: "bad" };
   return viewOf(normal) ? { kind: "pane", address: normal } : { kind: "page", address: normal };
+}
+
+/**
+ * What the address bar shows for a place: its own address, so copying it
+ * shares that place. The front door when no place is named.
+ */
+export function historyUrl(address: string | null): string {
+  if (address === null || !address.startsWith("/") || address.startsWith("//")) return "/";
+  return address;
 }
 
 /** Where a native pane has been, and which of those it shows: its own back and forward. */

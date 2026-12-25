@@ -124,6 +124,9 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
         return;
       case "outside":
         if (!ctx.gameLink(new URL(target.url))) window.open(target.url, "_blank", "noopener,noreferrer");
+        return;
+      case "bad":
+        ctx.say("That link doesn’t lead anywhere in Zanaris.");
     }
   }
 
