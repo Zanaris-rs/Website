@@ -55,7 +55,7 @@ import {
   toolInNewTab,
   whereWouldOpen,
 } from "@/lib/play/layout";
-import { BAR_TOOLS, toolName, type ToolId } from "@/lib/play/tools";
+import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -67,6 +67,7 @@ import PagePane, { type Trail } from "./PagePane";
 import {
   ChatPane,
   HelpOverlay,
+  RulesOverlay,
   HiscoresPane,
   NewsPane,
   SettingsPane,
@@ -151,7 +152,8 @@ export default function PlayApp(props: Props) {
   const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
-  const [help, setHelp] = useState(false);
+  /** A sheet over the window, for reading: how it works, or the rules. */
+  const [sheet, setSheet] = useState<"help" | "rules" | null>(null);
   /** The drop a drag would make, while one runs. */
   const [ghost, setGhost] = useState<Ghost | null>(null);
   /** The tool under the pointer in the bar or a menu, and the spot it would open in. */
@@ -400,7 +402,7 @@ export default function PlayApp(props: Props) {
         setMenu(null);
         menuOpener.current?.focus();
         menuOpener.current = null;
-      } else if (help) setHelp(false);
+      } else if (sheet) setSheet(null);
       else if (renaming) setRenaming(null);
     };
     const onDown = (e: MouseEvent) => {
@@ -418,7 +420,7 @@ export default function PlayApp(props: Props) {
       document.removeEventListener("mousedown", onDown);
       window.removeEventListener("blur", onBlur);
     };
-  }, [dialog, menu, help, renaming]);
+  }, [dialog, menu, sheet, renaming]);
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -594,6 +596,11 @@ export default function PlayApp(props: Props) {
   const open = useCallback(
     (tool: ToolId) => {
       setMenu(null);
+      // The rules are for reading: they open over the window, never in a pane.
+      if (tool === "page:/rules") {
+        setSheet("rules");
+        return;
+      }
       const r = openTool(state, tool, sizeNow());
       if (r.placement.kind === "full") {
         say(<>No room for <b>{nameOf(tool)}</b>: the window is too small for another pane. Close one, or right-click it in the bar to open it in a new tab.</>, "bad");
@@ -1032,7 +1039,8 @@ export default function PlayApp(props: Props) {
     gameTabName: gameTab?.name ?? null,
     open,
     openLogin: () => setMenu({ kind: "login" }),
-    openHelp: () => setHelp(true),
+    openHelp: () => setSheet("help"),
+    openRules: () => setSheet("rules"),
     signOut,
     worlds: props.worlds,
     world: world?.id ?? 1,
@@ -1093,6 +1101,9 @@ export default function PlayApp(props: Props) {
         return <NewsPane ctx={ctx} />;
       case "settings":
         return <div className={s.pb}><SettingsPane ctx={ctx} /></div>;
+      case "map":
+        // Just the map, as large as the pane allows: no page bar, no instructions.
+        return <iframe className={s.mapFrame} src="/worldmap/full" title="World map" />;
       default: {
         const path = pathFor(tool);
         if (!path) return <div className={s.pb}>Nothing to show.</div>;
@@ -1484,9 +1495,9 @@ export default function PlayApp(props: Props) {
         {/* ---------------- menus that hang from the bar ---------------- */}
         {menu?.kind === "app" ? (
           <div className={s.menu} data-menu role="menu" style={{ left: 6, top: 40 }}>
-            <MenuItem icon={<I.Info />} label="How this window works" onClick={() => { setMenu(null); setHelp(true); }} />
+            <MenuItem icon={<I.Info />} label="How this window works" onClick={() => { setMenu(null); setSheet("help"); }} />
             {toolItem("settings")}
-            {toolItem("page:/rules")}
+            <MenuItem icon={iconFor("page:/rules")} label="Rules" onClick={() => { setMenu(null); setSheet("rules"); }} />
             <div className={s.menuS} />
             <a role="menuitem" className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
               <span className={s.menuIcon}><I.Desktop /></span>
@@ -1714,7 +1725,16 @@ export default function PlayApp(props: Props) {
         </div>
       ) : null}
 
-      {help ? <HelpOverlay onClose={() => setHelp(false)} resetLayout={resetLayout} /> : null}
+      {sheet === "help" ? <HelpOverlay onClose={() => setSheet(null)} resetLayout={resetLayout} /> : null}
+      {sheet === "rules" ? (
+        <RulesOverlay
+          onClose={() => setSheet(null)}
+          openPage={(path) => {
+            const tool = pageTool(path);
+            if (tool) open(tool);
+          }}
+        />
+      ) : null}
 
       {/* ---------------- dialogs ---------------- */}
       {dialog ? (

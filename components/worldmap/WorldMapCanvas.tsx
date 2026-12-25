@@ -19,7 +19,7 @@ import styles from "./WorldMap.module.css";
  * navigation into this page would hand the applet a document whose canvas is
  * not there yet.
  */
-export default function WorldMapCanvas() {
+export default function WorldMapCanvas({ fill = false }: { fill?: boolean } = {}) {
   const [failed, setFailed] = useState(false);
   // Strict Mode runs effects twice on the same instance in development, and
   // the applet has no teardown; the ref is never reset, so one mount starts
@@ -43,7 +43,7 @@ export default function WorldMapCanvas() {
   }, []);
 
   return (
-    <div className={styles.wrapper}>
+    <div className={fill ? styles.fill : styles.wrapper}>
       {failed ? (
         <p className={styles.failed} role="status">
           The map could not be loaded.

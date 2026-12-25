@@ -1326,6 +1326,118 @@
   width: min(620px, calc(100vw - 32px));
 }
 
+.mapFrame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #000;
+  display: block;
+}
+
+.sheetWide {
+  width: min(720px, calc(100vw - 32px));
+  height: min(760px, calc(100vh - 48px));
+}
+
+/* Two or three choices in a sheet's title bar: flat controls, the selected one on. */
+.seg {
+  display: flex;
+  gap: 2px;
+  margin-right: 6px;
+}
+
+.seg button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 700 12px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.seg button:hover {
+  background: var(--hov);
+  color: var(--cream);
+}
+
+.seg button:active {
+  background: var(--tab-down);
+}
+
+.seg button[aria-selected="true"] {
+  background: var(--lit);
+  color: var(--cream);
+}
+
+.seg button[aria-selected="true"]:hover {
+  background: var(--lit-hov);
+}
+
+.seg button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+/* The rules, read in the window: the site's words in the kit's type. */
+.rules {
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.rules ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rules b {
+  color: var(--gold);
+}
+
+.rulesRedLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ruleList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px;
+}
+
+.ruleList li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px;
+  background: var(--well);
+  border: 1px solid var(--ed);
+}
+
+.ruleList img {
+  flex: none;
+  border: 1px solid #000;
+}
+
+.ruleList p {
+  margin: 4px 0 0;
+}
+
 /* ---- shared bits inside panes ---- */
 
 .btn {

@@ -8,11 +8,14 @@
 import { useEffect, useRef, useState } from "react";
 
 import ChatheadFace from "@/components/game/ChatheadFace";
+import Clarifications, { type RulesLink } from "@/components/rules/Clarifications";
 import { RANK_NAMES, type Rank } from "@/lib/clans/ranks";
 import { CATEGORIES } from "@/lib/hiscores/categories";
 import { displayName, formatNumber } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
+import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
+import { SITE_NAME } from "@/lib/site";
 import { skillIconSrc, statOfCategory } from "@/lib/skills/icons";
 import type { WorldEntry } from "@/lib/worlds";
 
@@ -33,6 +36,7 @@ export type PlayCtx = {
   open(tool: ToolId): void;
   openLogin(): void;
   openHelp(): void;
+  openRules(): void;
   signOut(): void;
   readonly worlds: readonly WorldEntry[];
   readonly world: number;
@@ -233,7 +237,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
         {bad ? <p className={s.err}>That doesn’t look like an invite. Paste the whole link (it ends in /join/ and a code) or just the code.</p> : null}
       </form>
       <p className={`${s.p} ${s.small} ${s.faint}`}>
-        <button type="button" className={s.linkBtn} onClick={() => openPage(ctx, "/rules")}>
+        <button type="button" className={s.linkBtn} onClick={ctx.openRules}>
           Rules
         </button>{" "}
         ·{" "}
@@ -656,17 +660,103 @@ export function pathFor(tool: ToolId): string | null {
 
 // ---------------------------------------------------------------- Help
 
-/** How the window works: an overlay over everything, dismissed with ×, Escape or a click outside. */
-export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLayout(): void }) {
+/**
+ * A sheet over the whole window, for reading rather than doing: Help and the
+ * Rules. It covers the game while it's up and never touches it; ×, Escape or a
+ * click outside it closes it.
+ */
+function Sheet({ title, onClose, wide, head, children }: { title: string; onClose(): void; wide?: boolean; head?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className={s.scrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`${s.dialog} ${s.helpSheet}`} role="dialog" aria-modal="true" aria-label="How this window works">
+      <div className={`${s.dialog} ${s.helpSheet} ${wide ? s.sheetWide : ""}`} role="dialog" aria-modal="true" aria-label={title}>
         <header className={s.dialogHead}>
-          <h2>How this window works</h2>
+          <h2>{title}</h2>
+          {head}
           <button type="button" className={s.iconBtn} autoFocus onClick={onClose} title="Close (Esc)" aria-label="Close">
             <Close />
           </button>
         </header>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** The Rules: what they mean here, and the twelve from 2004, in one sheet. */
+export function RulesOverlay({ onClose, openPage }: { onClose(): void; openPage(path: string): void }) {
+  const [view, setView] = useState<"here" | "original">("here");
+  const link: RulesLink = (href, text, tone) => {
+    const cls = tone === "red" ? s.rulesRedLink : s.linkBtn;
+    if (href === "/rules/original") {
+      return (
+        <button type="button" className={cls} onClick={() => setView("original")}>
+          {text}
+        </button>
+      );
+    }
+    if (pageTool(href)) {
+      return (
+        <button type="button" className={cls} onClick={() => { onClose(); openPage(href); }} title="Opens in a pane">
+          {text}
+        </button>
+      );
+    }
+    return (
+      <a href={href} className={cls} target="_blank" rel="noopener" title="Opens in a new browser tab">
+        {text}
+      </a>
+    );
+  };
+  return (
+    <Sheet
+      title="Rules"
+      wide
+      onClose={onClose}
+      head={
+        <div className={s.seg} role="tablist" aria-label="Which rules">
+          <button type="button" role="tab" aria-selected={view === "here"} onClick={() => setView("here")}>
+            On {SITE_NAME}
+          </button>
+          <button type="button" role="tab" aria-selected={view === "original"} onClick={() => setView("original")}>
+            The twelve rules
+          </button>
+        </div>
+      }
+    >
+      <div className={`${s.dialogBody} ${s.rules}`}>
+        {view === "here" ? (
+          <Clarifications link={link} />
+        ) : (
+          <>
+            <p>
+              To keep the game enjoyable for everyone there are <b>twelve</b> rules you must observe. We won’t tolerate disruptive players, and if you break our rules you will be <b>banned</b>.
+            </p>
+            <ol className={s.ruleList}>
+              {ORIGINAL_RULES.map((rule) => (
+                <li key={rule.n}>
+                  <img src={ruleImage(rule)} alt="" width={100} height={75} />
+                  <div>
+                    <b>
+                      Rule {rule.n}. {rule.caption}
+                    </b>
+                    {rule.text.map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </div>
+    </Sheet>
+  );
+}
+
+/** How the window works. */
+export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLayout(): void }) {
+  return (
+    <Sheet title="How this window works" onClose={onClose}>
         <div className={`${s.dialogBody} ${s.help}`}>
           <ol>
             <li>
@@ -709,8 +799,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
             (asks first; the game keeps running).
           </p>
         </div>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
