@@ -10,6 +10,8 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
+import { installRefreshGuard } from "@/lib/play/refresh-guard";
+import { ARRIVAL_KEY, type ArrivalStep, arrivalAfter, arrivalStep } from "@/lib/play/arrival";
 import {
   LAYOUTS,
   STORAGE_KEY,
@@ -65,6 +67,7 @@ import { clientUrl, type WorldEntry } from "@/lib/worlds";
 
 import * as I from "./Glyphs";
 import { iconFor } from "./icons";
+import Arrival from "./Arrival";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
 import ClansView from "./views/ClansView";
@@ -167,6 +170,9 @@ export default function PlayApp(props: Props) {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
   const [sheet, setSheet] = useState<"help" | "rules" | null>(null);
+  // The first visit's disclaimer and welcome; `again` when /disclaimer asked for it.
+  const [arrival, setArrival] = useState<{ step: ArrivalStep; again: boolean } | null>(null);
+  const arriving = arrival !== null && !arrival.again;
   /** The drop a drag would make, while one runs. */
   const [ghost, setGhost] = useState<Ghost | null>(null);
   /** The tool under the pointer in the bar or a menu, and the spot it would open in. */
@@ -234,6 +240,8 @@ export default function PlayApp(props: Props) {
       const kept = sessionStorage.getItem(INVITE_KEY);
       if (kept && INVITE_FORMAT.test(kept)) setInvite(kept);
     }
+    const first = arrivalStep(localStorage.getItem(ARRIVAL_KEY));
+    if (first) setArrival({ step: first, again: false });
     const raw = localStorage.getItem(STORAGE_KEY);
     fitPending.current = raw === null;
     const restored = restore(raw);
@@ -760,6 +768,9 @@ export default function PlayApp(props: Props) {
         case "/rules":
           setSheet("rules");
           return;
+        case "/disclaimer":
+          setArrival((cur) => cur ?? { step: "disclaimer", again: true });
+          return;
       }
       const normal = normaliseAddress(address);
       const tool = normal === null ? null : pageTool(normal);
@@ -771,6 +782,10 @@ export default function PlayApp(props: Props) {
     },
     [open, say],
   );
+
+  // Next's router refreshing this document asks for /play, never for the
+  // site page the address bar names (lib/play/refresh-guard.ts).
+  useEffect(() => installRefreshGuard(), []);
 
   // The address the browser opened opens here, once the window is laid out:
   // a one-off step from the page's own address, like the invite below.
@@ -1280,8 +1295,7 @@ export default function PlayApp(props: Props) {
           showGame();
           return;
         }
-        const tool = pageTool(to);
-        if (tool) open(tool);
+        openPlace(to);
       },
       linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y }),
       gameLink: (url) => {
@@ -1733,6 +1747,7 @@ export default function PlayApp(props: Props) {
             <MenuItem icon={<I.Info />} label="How this window works" onClick={() => { setMenu(null); setSheet("help"); }} />
             {toolItem("settings")}
             <MenuItem icon={iconFor("page:/rules")} label="Rules" onClick={() => { setMenu(null); setSheet("rules"); }} />
+            <MenuItem icon={<I.Info />} label="About Zanaris" hint="the disclaimer" onClick={() => { setMenu(null); setArrival({ step: "disclaimer", again: true }); }} />
             <div className={s.menuS} />
             <a role="menuitem" className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
               <span className={s.menuIcon}><I.Desktop /></span>
@@ -1933,7 +1948,7 @@ export default function PlayApp(props: Props) {
       ) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
-      {ready && game && gameSrc ? (
+      {ready && !arriving && game && gameSrc ? (
         <div
           className={s.gameFrame}
           style={
@@ -1967,6 +1982,22 @@ export default function PlayApp(props: Props) {
         </div>
       ) : null}
 
+      {arrival ? (
+        <Arrival
+          step={arrival.step}
+          again={arrival.again}
+          onDone={() => {
+            if (arrival.again) {
+              setArrival(null);
+              return;
+            }
+            const stored = arrivalAfter(arrival.step);
+            localStorage.setItem(ARRIVAL_KEY, stored);
+            const next = arrivalStep(stored);
+            setArrival(next ? { step: next, again: false } : null);
+          }}
+        />
+      ) : null}
       {sheet === "help" ? <HelpOverlay onClose={() => setSheet(null)} resetLayout={resetLayout} /> : null}
       {sheet === "rules" ? (
         <RulesOverlay

@@ -1892,3 +1892,112 @@ table.table tr:last-child td {
     box-shadow: 0 0 0 3px var(--gold);
   }
 }
+
+/* ---- arrival: the disclaimer, then the welcome (Arrival.tsx) ---- */
+
+.arrival {
+  max-height: calc(100vh - 32px);
+}
+
+.disclaimer {
+  font-size: 13px;
+}
+
+.arrivalLead {
+  font: 400 17px/1.35 var(--px);
+  color: var(--cream);
+}
+
+.disclaimer .arrivalGreen {
+  color: var(--link);
+}
+
+.disclaimer b.arrivalRed {
+  color: var(--alarm);
+}
+
+.arrivalLink {
+  color: var(--link);
+}
+
+.arrivalRule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ed);
+  border-bottom: 1px solid var(--el);
+  margin: 2px 0;
+}
+
+/* The welcome: a night sky, and the moon. */
+.welcomeScrim {
+  background: radial-gradient(ellipse at 50% 30%, rgba(10, 12, 30, 0.6), rgba(0, 0, 0, 0.9));
+}
+
+.welcome {
+  width: min(520px, calc(100vw - 32px));
+  overflow: hidden;
+}
+
+.welcomeArt {
+  position: relative;
+  flex: none;
+  height: 150px;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 27% 61%, #dfe6ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 41% 18%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 55% 47%, #cfd8ff 99%, transparent),
+    radial-gradient(1px 1px at 63% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 72% 70%, #e8ecff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 58%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 93% 16%, #dfe6ff 99%, transparent),
+    radial-gradient(1px 1px at 6% 75%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 34% 84%, #cfd8ff 99%, transparent),
+    radial-gradient(ellipse at 80% 30%, rgba(90, 100, 170, 0.35), transparent 55%),
+    linear-gradient(#05061a, #14183a 70%, #232a4a);
+  border-bottom: 2px solid var(--ed);
+}
+
+.welcomeMoon {
+  position: absolute;
+  top: 26px;
+  right: 56px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffbe8 0 18%, #eee5c2 40%, #c9bd93 70%, #9d916a 100%);
+  box-shadow: 0 0 28px 8px rgba(255, 246, 210, 0.35), 0 0 80px 24px rgba(160, 170, 255, 0.15);
+}
+
+.welcomeMoon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 60%, rgba(120, 110, 80, 0.35) 0 9%, transparent 10%),
+    radial-gradient(circle at 42% 70%, rgba(120, 110, 80, 0.3) 0 6%, transparent 7%),
+    radial-gradient(circle at 58% 30%, rgba(120, 110, 80, 0.25) 0 5%, transparent 6%);
+}
+
+.welcomeBody {
+  padding: 14px 16px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.welcomeBody h2 {
+  margin: 0;
+  font: 400 22px var(--px);
+  color: var(--gold);
+}
+
+.welcomeBody p {
+  margin: 0;
+}
+
+.welcomeBody b {
+  color: var(--gold);
+  font-weight: 400;
+}
