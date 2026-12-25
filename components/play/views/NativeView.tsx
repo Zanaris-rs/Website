@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 
 import { PlaceNavProvider } from "@/components/site/PlaceNav";
 import { logHref } from "@/lib/adventurer-log/href";
@@ -35,6 +35,12 @@ export type ViewCtx = {
    * the app, after the account is read again (it may have signed out).
    */
   go(address: string): void;
+  /**
+   * Changes when something this view shows may have changed elsewhere (a log
+   * saved in Edit your log): the view reads again, keeping what it shows
+   * until the new reading lands.
+   */
+  readonly stamp?: number;
 };
 
 type Loaded = { address: string; who: string | null; tries: number; state: { kind: "ok"; response: ViewResponse } | { kind: "failed" } };
@@ -57,6 +63,14 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   // the new reading lands, so the form under the pointer isn't swapped for
   // "Loading…" and back.
   const current = loaded && loaded.address === ctx.address && loaded.who === who ? loaded.state : null;
+
+  // The forms' way back to this pane, one object for the pane's life: a form
+  // that waits on it (Records polls) must not start over on every render.
+  const goRef = useRef(ctx.go);
+  useEffect(() => {
+    goRef.current = ctx.go;
+  });
+  const place = useMemo(() => ({ reload: () => setTries((t) => t + 1), go: (href: string) => goRef.current(href) }), []);
 
   const onFound = useEffectEvent((name: string) => {
     const rest = new URL(ctx.address, "http://x");
@@ -91,7 +105,7 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
     return () => {
       active = false;
     };
-  }, [ctx.address, who, tries]);
+  }, [ctx.address, who, tries, ctx.stamp]);
 
   if (current === null) return <div className={v.state}>Loading…</div>;
   if (current.kind === "failed") {
@@ -107,7 +121,7 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   const { view } = current.response;
   if (view.kind === "missing") return <div className={v.state}>{view.text}</div>;
   return (
-    <PlaceNavProvider value={{ reload: () => setTries((t) => t + 1), go: ctx.go }}>
+    <PlaceNavProvider value={place}>
       <ViewLinks key={ctx.address} ctx={ctx}>
         {render(current.response)}
       </ViewLinks>

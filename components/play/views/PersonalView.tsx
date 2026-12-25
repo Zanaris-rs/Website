@@ -136,12 +136,17 @@ export function OwnerPane({ data }: { data: OwnerView }) {
   return (
     <Personal
       tabs={
-        <div className={v.personalBar}>
+        <>
           <Tabs items={OWNER_TABS} current={ownerTab(data)} />
-          <a className={v.personalOut} href={logHref(data.username)}>
-            View your log
-          </a>
-        </div>
+          <div className={v.personalNote}>
+            <span>
+              You’re editing <b>your Adventurer Log</b>. What you save shows on it straight away, to everyone who opens it.
+            </span>
+            <a className={v.personalOut} href={logHref(data.username)}>
+              See your log
+            </a>
+          </div>
+        </>
       }
     >
       <OwnerBody data={data} />

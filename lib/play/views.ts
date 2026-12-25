@@ -328,7 +328,7 @@ export function nameOfView(address: string): string {
     case "account":
       return "Account";
     case "owner":
-      return "Your log";
+      return "Edit your log";
     case "messages":
       return "Messages";
     default:

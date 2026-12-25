@@ -969,6 +969,35 @@
   min-width: 0;
 }
 
+/* On your own log's pane: whose it is, and that this is the visitors' view. */
+.paneYou {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font: 11px Arial, sans-serif;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* A word in a pane's title row that does something (Edit on your own log). */
+.paneTextBtn {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  font: 400 14px var(--px);
+  color: var(--gold);
+  background: var(--tab);
+  border: 1px solid var(--el);
+  border-right-color: var(--ed);
+  border-bottom-color: var(--ed);
+  cursor: pointer;
+}
+
+.paneTextBtn:hover {
+  background: var(--hov);
+}
+
 .psp {
   flex: 1;
 }

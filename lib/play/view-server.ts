@@ -159,7 +159,7 @@ function loadPersonal(page: string, address: string, session: Session | null): P
   }
 }
 
-const PERSONAL_TITLES: Record<string, string> = { account: "Account", owner: "Your log", messages: "Messages" };
+const PERSONAL_TITLES: Record<string, string> = { account: "Account", owner: "Edit your log", messages: "Messages" };
 const SIGN_IN_FOR: Record<string, string> = {
   account: "your account",
   owner: "your Adventurer Log's settings",

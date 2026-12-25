@@ -22,6 +22,7 @@ import {
   newTab,
   openAddress,
   phonePanes,
+  withTitles,
   phoneShown,
   replaceContent,
   openTool,
@@ -515,5 +516,38 @@ describe("a phone: one pane at a time", () => {
     phonePanes(activeTab(state));
     phoneShown(activeTab(state), [leafOf(state, "you").id]);
     expect(JSON.stringify(state)).toBe(before);
+  });
+});
+
+describe("a tab's name", () => {
+  const WIDE = { width: 1200, height: 700 };
+  const names = (state: State) => withTitles(state).tabs.map((t) => t.name);
+
+  it("is Game wherever the game is", () => {
+    expect(names(initialState())).toEqual(["Game"]);
+  });
+
+  it("is the first pane's name, and follows what the tab holds", () => {
+    let state = newTab(initialState(), { name: "Empty", spec: "empty" });
+    expect(names(state)[1]).toBe("Empty");
+    state = withTitles(openTool(state, "logs", WIDE).state);
+    expect(activeTab(state).name).toBe("Adventurer Logs");
+    state = withTitles(openAddress(state, "/adventurer/zezima", WIDE).state);
+    expect(activeTab(state).name).toBe("Adventurer Logs");
+  });
+
+  it("names a pane of your own by its group", () => {
+    const state = openAddress(newTab(initialState(), { name: "Empty", spec: "empty" }), "/account/records", WIDE).state;
+    expect(names(state)[1]).toBe("Edit your log");
+  });
+
+  it("keeps a name somebody gave it, through a reload", () => {
+    let state = renameTab(newTab(initialState(), { name: "Empty", spec: "empty" }), "t" + "x", "nope");
+    const id = activeTab(state).id;
+    state = renameTab(state, id, "Mine");
+    state = withTitles(openTool(state, "logs", WIDE).state);
+    expect(activeTab(state).name).toBe("Mine");
+    const back = restore(store({ state, saved: [] })).state;
+    expect(names(back)[1]).toBe("Mine");
   });
 });

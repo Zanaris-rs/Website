@@ -225,7 +225,7 @@ describe("your own places", () => {
 
   it("names each pane for what it is", () => {
     expect(nameOfView("/account")).toBe("Account");
-    expect(nameOfView("/account/adventurer-log/clan")).toBe("Your log");
+    expect(nameOfView("/account/adventurer-log/clan")).toBe("Edit your log");
     expect(nameOfView("/messages/tickets/7")).toBe("Messages");
   });
 });

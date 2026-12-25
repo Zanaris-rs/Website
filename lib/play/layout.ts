@@ -28,7 +28,7 @@
  */
 
 import { BAR_TOOLS, isToolId, toolName, type ToolId } from "./tools";
-import { addressOfTool, toolForAddress, viewOf } from "./views";
+import { addressOfTool, nameOfView, toolForAddress, viewOf } from "./views";
 import {
   GAME_FIT,
   GAME_MIN,
@@ -65,7 +65,11 @@ import {
 
 export { BAR_TOOLS, toolName, type ToolId };
 
-export type Tab = { readonly id: string; readonly name: string; readonly root: Node };
+/**
+ * A tab. Its name follows what it holds (`tabTitle`) until somebody names it
+ * (`named`), and from then on is theirs.
+ */
+export type Tab = { readonly id: string; readonly name: string; readonly root: Node; readonly named?: true };
 
 export type State = {
   readonly tabs: readonly Tab[];
@@ -570,7 +574,7 @@ export function newTab(state: State, layout: { name: string; spec: Spec }): Stat
 export function renameTab(state: State, id: string, name: string): State {
   const clean = name.trim().slice(0, 24);
   if (!clean) return state;
-  return { ...state, tabs: state.tabs.map((t) => (t.id === id ? { ...t, name: clean } : t)) };
+  return { ...state, tabs: state.tabs.map((t) => (t.id === id ? { ...t, name: clean, named: true } : t)) };
 }
 
 /** Whether closing tab `id` would close the game, so the caller must ask first. */
@@ -727,7 +731,7 @@ export function restore(raw: string | null): Stored {
     seen.add(t.id);
     const root = readNode(t.root, readContent, seen);
     if (!root) return fresh;
-    tabs.push({ id: t.id, name: t.name.slice(0, 24), root });
+    tabs.push(t.named === true ? { id: t.id, name: t.name.slice(0, 24), root, named: true } : { id: t.id, name: t.name.slice(0, 24), root });
   }
   const clean = deduplicate(tabs);
   const active = typeof s.active === "string" && clean.some((t) => t.id === s.active) ? s.active : clean[0].id;
@@ -775,4 +779,32 @@ export function phoneShown(tab: Tab, asked: readonly string[]): Leaf | null {
     if (found) return found;
   }
   return panes.find((l) => l.content === "game") ?? panes[0] ?? null;
+}
+
+// --- a tab's name ---------------------------------------------------------------
+
+/**
+ * What a tab is called: the name somebody gave it, else Game where the game
+ * is, else its first pane's name, else Empty.
+ */
+export function tabTitle(tab: Tab): string {
+  if (tab.named) return tab.name;
+  const panes = leaves(tab.root);
+  if (panes.some((l) => l.content === "game")) return "Game";
+  const first = panes.find((l) => l.content !== "empty");
+  if (!first || first.content === "game" || first.content === "empty") return "Empty";
+  const address = addressOfTool(first.content);
+  return address !== null && viewOf(address) ? nameOfView(address) : toolName(first.content);
+}
+
+/** Every tab's name brought up to date with what it holds. Same object when nothing changed. */
+export function withTitles(state: State): State {
+  let changed = false;
+  const tabs = state.tabs.map((t) => {
+    const name = tabTitle(t);
+    if (name === t.name) return t;
+    changed = true;
+    return { ...t, name };
+  });
+  return changed ? { ...state, tabs } : state;
 }

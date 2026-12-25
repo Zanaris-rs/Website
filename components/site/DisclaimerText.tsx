@@ -16,8 +16,12 @@ export type DisclaimerClasses = { lead?: string; green?: string; red?: string; l
  * The words of the non-affiliation disclaimer, once: the site's page draws
  * them in its stone panel, the app in its arrival sheet. Every link opens
  * another site.
+ *
+ * `newTab`: every link opens in a new browser tab (the app's copy, which
+ * must never take the window, and the game in it, away).
  */
-export default function DisclaimerText({ c }: { c: DisclaimerClasses }) {
+export default function DisclaimerText({ c, newTab = false }: { c: DisclaimerClasses; newTab?: boolean }) {
+  const away = newTab ? { target: "_blank", rel: "noopener" } : {};
   return (
     <>
       <div className={c.lead}>
@@ -31,12 +35,12 @@ export default function DisclaimerText({ c }: { c: DisclaimerClasses }) {
       <p>
         {SITE_NAME} runs the open-source <b>Lost City</b> server, written from
         scratch by{" "}
-        <a href={LOSTCITY_URL} className={c.link}>
+        <a href={LOSTCITY_URL} className={c.link} {...away}>
           the Lost City team
         </a>{" "}
         after many hours of research. We are a rehost of their work, not its
         authors; our fork is at{" "}
-        <a href={SOURCE_URL} className={c.link}>
+        <a href={SOURCE_URL} className={c.link} {...away}>
           github.com/Zanaris-rs
         </a>{" "}
         and everything you see is transparently open source (MIT).
@@ -45,19 +49,19 @@ export default function DisclaimerText({ c }: { c: DisclaimerClasses }) {
       <p>
         If you want to help, the Lost City project is where the work happens
         and where contributions belong, not here:{" "}
-        <a href={LOSTCITY_SITE_URL} className={c.link}>
+        <a href={LOSTCITY_SITE_URL} className={c.link} {...away}>
           Lost City website
         </a>
         ,{" "}
-        <a href={LOSTCITY_URL} className={c.link}>
+        <a href={LOSTCITY_URL} className={c.link} {...away}>
           Source code on GitHub
         </a>
         ,{" "}
-        <a href={LOSTCITY_DISCORD_URL} className={c.link}>
+        <a href={LOSTCITY_DISCORD_URL} className={c.link} {...away}>
           Discord
         </a>
         ,{" "}
-        <a href={LOSTCITY_FORUMS_URL} className={c.link}>
+        <a href={LOSTCITY_FORUMS_URL} className={c.link} {...away}>
           Forums
         </a>
         .
@@ -68,7 +72,7 @@ export default function DisclaimerText({ c }: { c: DisclaimerClasses }) {
 
       <p>
         {SITE_NAME} is not affiliated with, endorsed by, or authorized by{" "}
-        <a href={JAGEX_URL} className={c.link}>
+        <a href={JAGEX_URL} className={c.link} {...away}>
           Jagex Ltd.
         </a>{" "}
         RuneScape and the game assets are the property of Jagex Ltd.

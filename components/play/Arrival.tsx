@@ -23,7 +23,7 @@ export default function Arrival({ step, again, onDone }: { step: ArrivalStep; ag
             <h2>Non-affiliation disclaimer</h2>
           </header>
           <div className={`${s.dialogBody} ${s.rules} ${s.disclaimer}`}>
-            <DisclaimerText c={{ lead: s.arrivalLead, green: s.arrivalGreen, red: s.arrivalRed, link: s.arrivalLink, rule: s.arrivalRule }} />
+            <DisclaimerText c={{ lead: s.arrivalLead, green: s.arrivalGreen, red: s.arrivalRed, link: s.arrivalLink, rule: s.arrivalRule }} newTab />
           </div>
           <div className={s.dialogActions}>
             <a className={s.btn} href={LOSTCITY_SITE_URL} target="_blank" rel="noopener">

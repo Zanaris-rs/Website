@@ -10,6 +10,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
+import { watchLogWrites } from "@/lib/play/log-writes";
 import { installRefreshGuard } from "@/lib/play/refresh-guard";
 import { ARRIVAL_KEY, type ArrivalStep, arrivalAfter, arrivalStep } from "@/lib/play/arrival";
 import {
@@ -52,6 +53,7 @@ import {
   resize,
   restore,
   saveLayout,
+  withTitles,
   splitPane,
   startGame,
   store,
@@ -163,6 +165,17 @@ const DRAG_START = 4;
 
 let noteId = 0;
 
+/** Which part of Edit your log a page is, for the pane's title. */
+const OWNER_PAGE_NAMES: Record<string, string> = {
+  look: "Character",
+  words: "Character",
+  sheet: "Character",
+  outfit: "Character",
+  clan: "Clan",
+  records: "Records",
+  settings: "Log settings",
+};
+
 /** Below this width the app shows one pane at a time. */
 const PHONE_QUERY = "(max-width: 719.98px)";
 const isPhoneNow = () => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches;
@@ -223,7 +236,8 @@ export default function PlayApp(props: Props) {
   }, [phoneLeafId]);
 
   const setState = useCallback((next: State | ((prev: State) => State)) => {
-    setStored((prev) => ({ ...prev, state: typeof next === "function" ? next(prev.state) : next }));
+    // Every change keeps the tabs' names in step with what they hold.
+    setStored((prev) => ({ ...prev, state: withTitles(typeof next === "function" ? next(prev.state) : next) }));
   }, []);
 
   // The latest state, for pointer handlers that outlive the render they began in.
@@ -276,7 +290,7 @@ export default function PlayApp(props: Props) {
     const raw = localStorage.getItem(STORAGE_KEY);
     fitPending.current = raw === null;
     const restored = restore(raw);
-    setStored(restored);
+    setStored({ ...restored, state: withTitles(restored.state) });
     const where = gameTabOf(restored.state);
     if (where && where.id !== restored.state.active) {
       setNote({ id: ++noteId, tone: "ok", text: <>The game is starting at its login screen in the <b>{where.name}</b> tab (the green dot).</> });
@@ -345,6 +359,8 @@ export default function PlayApp(props: Props) {
 
   /** The size right now, read in a handler: the state copy can be a frame behind. */
   const sizeNow = useCallback((): Size => {
+    // A phone places panes as the last wide window would (see the observer).
+    if (isPhoneNow()) return size;
     const r = rootRef.current?.getBoundingClientRect();
     return r && r.width > 0 ? { width: r.width, height: r.height } : size;
   }, [size]);
@@ -643,7 +659,7 @@ export default function PlayApp(props: Props) {
   );
 
   // The spot is measured from the panes as drawn, so after they are: and again
-  // whenever they change under a pointer that stays put (a click lights it).
+  // whenever they change under a pointer that stays put.
   /* eslint-disable react-hooks/set-state-in-effect */
   useLayoutEffect(() => {
     setHoverGhost(hoverTool ? ghostFor(hoverTool, state) : null);
@@ -662,11 +678,14 @@ export default function PlayApp(props: Props) {
   const showAddress = useCallback((address: string | null, mode: "push" | "replace") => {
     const url = historyUrl(address);
     if (url === window.location.pathname + window.location.search) {
-      window.history.replaceState({ ...window.history.state, playAt: address }, "", url);
+      window.history.replaceState({ playAt: address }, "", url);
       return;
     }
     if (mode === "push") window.history.pushState({ playAt: address }, "", url);
-    else window.history.replaceState({ ...window.history.state, playAt: address }, "", url);
+    // Only our own key: Next's patched history adds its own state and, seeing
+    // none passed in, moves its router's idea of the URL along too, so a later
+    // router refresh doesn't put the bar back to an older place.
+    else window.history.replaceState({ playAt: address }, "", url);
   }, []);
 
   /**
@@ -757,6 +776,9 @@ export default function PlayApp(props: Props) {
   const open = useCallback(
     (tool: ToolId, opts: { history?: boolean } = {}) => {
       setMenu(null);
+      // A click ends the preview of where it would open: the pane is there
+      // now, and its flash says so. Pointing at the tool again shows it anew.
+      setHoverTool(null);
       // The rules are for reading: they open over the window, never in a pane.
       if (tool === "page:/rules") {
         setSheet("rules");
@@ -823,6 +845,11 @@ export default function PlayApp(props: Props) {
   // site page the address bar names (lib/play/refresh-guard.ts).
   useEffect(() => installRefreshGuard(), []);
 
+  // A log saved anywhere in the app (Edit your log, a reply) is read again
+  // wherever a log is open, so what you see is what visitors see.
+  const [logStamp, setLogStamp] = useState(0);
+  useEffect(() => watchLogWrites(() => setLogStamp((n) => n + 1)), []);
+
   // The address the browser opened opens here, once the window is laid out:
   // a one-off step from the page's own address, like the invite below.
   const startedOnce = useRef(false);
@@ -831,7 +858,7 @@ export default function PlayApp(props: Props) {
     if (!ready || startedOnce.current || size.width === 0) return;
     startedOnce.current = true;
     const start = props.start;
-    window.history.replaceState({ ...window.history.state, playAt: start }, "", window.location.href);
+    window.history.replaceState({ playAt: start }, "", window.location.href);
     if (start) openPlace(start, { history: false });
   }, [ready, size.width, props.start, openPlace]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -1324,6 +1351,7 @@ export default function PlayApp(props: Props) {
     return {
       address,
       account,
+      stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
       open: (to, opts) => openAt(to, { ...opts, into: leafId }),
       replace: (to) => replaceHere(leafId, to),
       openPage: (to) => {
@@ -1388,7 +1416,14 @@ export default function PlayApp(props: Props) {
             start={path}
             saved={trails.get(leafId)?.stack[0] === path ? trails.get(leafId) : undefined}
             gameHosts={gameHosts}
-            onTrail={(t) => trails.set(leafId, t)}
+            onTrail={(t) => {
+              // A framed page that moved on is the place the bar shows, so
+              // copying the address shares it. Its first report is not a move.
+              const was = trails.get(leafId);
+              trails.set(leafId, t);
+              const now = t.stack[t.at];
+              if (was && now !== undefined && was.stack[was.at] !== now) showAddress(now, "replace");
+            }}
             onLoaded={refreshSoon}
             onGameLink={showGame}
             onView={openViewFromPage}
@@ -1537,7 +1572,16 @@ export default function PlayApp(props: Props) {
           <span className={s.pn}>{name}</span>
           {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
           {view?.kind === "log" && view.key ? <span className={s.pm}>{displayName(view.key)}</span> : null}
+          {view?.kind === "log" && view.key && account && view.key === account.username ? (
+            <span className={s.paneYou} title="Your own log, as anyone who opens it sees it">you · as visitors see it</span>
+          ) : null}
+          {view?.kind === "owner" ? <span className={s.pm}>{OWNER_PAGE_NAMES[view.key ?? ""] ?? ""}</span> : null}
           <span className={s.psp} />
+          {view?.kind === "log" && view.key && account && view.key === account.username ? (
+            <button type="button" className={s.paneTextBtn} title="Change what your log shows, in Edit your log" onClick={() => openAt("/account/adventurer-log/character")}>
+              Edit
+            </button>
+          ) : null}
           {trail ? (
             <>
               <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only" aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
