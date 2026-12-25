@@ -270,17 +270,19 @@ export function openTool(state: State, tool: ToolId, size: Size): Opened {
  * Opens an address in the active tab. One pane of each kind of view: when a
  * pane already shows the same kind (a log, the directory on another page),
  * the address replaces what it shows, unless `another` asks for a second
- * pane. Otherwise it opens as `openTool` would, a bar tool's own address as
- * that tool.
+ * pane. A link clicked in a pane of the same kind moves that pane on
+ * (`into`), so two logs side by side each keep their own. Otherwise it opens
+ * as `openTool` would, a bar tool's own address as that tool.
  */
-export function openAddress(state: State, address: string, size: Size, opts: { another?: boolean } = {}): Opened {
+export function openAddress(state: State, address: string, size: Size, opts: { another?: boolean; into?: string } = {}): Opened {
   const tool = toolForAddress(address);
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
   if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
   const kind = viewOf(address)?.kind;
   if (kind && !opts.another) {
-    const same = leaves(tab.root).find((l) => kindOf(l.content) === kind);
+    const into = opts.into ? findLeaf(tab.root, opts.into) : null;
+    const same = into && kindOf(into.content) === kind ? into : leaves(tab.root).find((l) => kindOf(l.content) === kind);
     if (same) return { state: replaceRoot(state, tab.id, setContent(tab.root, same.id, tool)), placement: { kind: "fill", leafId: same.id }, leafId: same.id };
   }
   return openTool(state, tool, size);

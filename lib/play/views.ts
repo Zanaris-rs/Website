@@ -215,3 +215,14 @@ export function pushTrail(trail: Trail | undefined, from: string, to: string): T
   const base = trail && trail.stack[trail.at] === from ? trail : { stack: [from], at: 0 };
   return { stack: [...base.stack.slice(0, base.at + 1), to], at: base.at + 1 };
 }
+
+/**
+ * A log's stylesheet, kept to its own pane. `sanitizeCss` prefixes every rule
+ * with `.al-root`, which every log shares: two logs open at once would style
+ * each other. Wrapped in `@scope` on the pane's `data-log`, each reaches only
+ * its own. A name that is not a stored name is never put in a selector.
+ */
+export function scopedCss(css: string, username: string): string {
+  if (css === "" || !/^[a-z0-9_]{1,12}$/.test(username)) return "";
+  return `@scope ([data-log="${username}"]) {\n${css}\n}`;
+}

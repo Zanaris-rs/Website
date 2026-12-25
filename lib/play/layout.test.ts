@@ -435,4 +435,16 @@ describe("opening an address", () => {
     expect(replaceContent(r.state, a.id, "page:/adventurer/b")).toBe(r.state);
     expect(leafOf(replaceContent(r.state, a.id, "page:/adventurer/c"), "page:/adventurer/c").id).toBe(a.id);
   });
+
+  it("moves on the pane a link was clicked in, when it shows the same kind", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    r = openAddress(r.state, "/adventurer/b", WIDE, { another: true });
+    const a = leafOf(r.state, "page:/adventurer/a");
+    const b = leafOf(r.state, "page:/adventurer/b");
+    const next = openAddress(r.state, "/adventurer/b?show=updates", WIDE, { into: b.id });
+    expect(next.leafId).toBe(b.id);
+    expect(leafOf(next.state, "page:/adventurer/a").id).toBe(a.id);
+    expect(leafOf(next.state, "page:/adventurer/b?show=updates").id).toBe(b.id);
+  });
 });
+

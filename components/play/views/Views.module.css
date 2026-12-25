@@ -389,3 +389,28 @@
   border-top-color: var(--ed);
   border-left-color: var(--ed);
 }
+
+/* --- a log, in its own look ---------------------------------------------- */
+
+/* The log brings its own colours and fonts; the pane only gives it room. */
+.log {
+  color: initial;
+  font: initial;
+}
+
+.view:has(> .log) {
+  padding: 0;
+  background: #000;
+  container-type: inline-size;
+}
+
+/* The log's page puts its card beside its timeline from a 900px window; a
+   pane is narrower than the window it is in, so below 900px of pane it is one
+   column whatever the window. (A pane that wide is in a window that wide, so
+   the log's own rule, and its owner's, hold there.)
+   An owner's stylesheet cannot say !important (`sanitizeCss`). */
+@container (max-width: 899px) {
+  .log :global(.al-page) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

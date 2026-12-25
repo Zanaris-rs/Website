@@ -70,6 +70,7 @@ import PagePane, { type Trail } from "./PagePane";
 import ClansView from "./views/ClansView";
 import ClanView from "./views/ClanView";
 import CommunityView from "./views/CommunityView";
+import LogPaneView from "./views/LogPaneView";
 import LogsView from "./views/LogsView";
 import NativeView, { type ViewCtx } from "./views/NativeView";
 import {
@@ -611,7 +612,7 @@ export default function PlayApp(props: Props) {
    * so two calls in one event (a search that opens a log) both land.
    */
   const openAt = useCallback(
-    (address: string, opts: { another?: boolean } = {}) => {
+    (address: string, opts: { another?: boolean; into?: string } = {}) => {
       setMenu(null);
       const before = stateRef.current;
       const r = openAddress(before, address, sizeNow(), opts);
@@ -1174,7 +1175,7 @@ export default function PlayApp(props: Props) {
     return {
       address,
       account,
-      open: (to, opts) => openAt(to, opts),
+      open: (to, opts) => openAt(to, { ...opts, into: leafId }),
       replace: (to) => replaceHere(leafId, to),
       openPage: (to) => {
         if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
@@ -1933,7 +1934,7 @@ export default function PlayApp(props: Props) {
 // ---------------------------------------------------------------- pieces
 
 /** The kinds of view the app draws itself so far; the rest frame their page. */
-const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan"]);
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan", "log"]);
 
 /** A native view, by kind. */
 function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
@@ -1944,6 +1945,8 @@ function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "logs" ? <LogsView data={view} ctx={ctx} /> : null)} />;
     case "clans":
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clans" ? <ClansView data={view} /> : null)} />;
+    case "log":
+      return <NativeView ctx={ctx} render={({ view }) => (view.kind === "log" ? <LogPaneView data={view} /> : null)} />;
     case "clan":
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clan" ? <ClanView data={view} /> : null)} />;
     default:

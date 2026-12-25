@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { slugFrom } from "@/lib/clans/names";
 
-import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, toolForAddress, viewOf } from "./views";
+import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, viewOf } from "./views";
 
 describe("viewOf", () => {
   it("knows a log by its stored name, whatever case the link used", () => {
@@ -108,5 +108,20 @@ describe("a pane's trail", () => {
 
   it("starts again when the pane was moved on outside its trail", () => {
     expect(pushTrail({ stack: ["/a", "/b"], at: 1 }, "/x", "/y")).toEqual({ stack: ["/x", "/y"], at: 1 });
+  });
+});
+
+describe("scopedCss", () => {
+  it("keeps a log's stylesheet to its own pane", () => {
+    expect(scopedCss(".al-root h1{color:red}", "zezima")).toBe('@scope ([data-log="zezima"]) {\n.al-root h1{color:red}\n}');
+  });
+
+  it("leaves no stylesheet as none", () => {
+    expect(scopedCss("", "zezima")).toBe("");
+  });
+
+  it("refuses a name that is not safe in a selector", () => {
+    expect(scopedCss(".al-root{}", 'Bad"] *, [x')).toBe("");
+    expect(scopedCss(".al-root{}", "Bad Name")).toBe("");
   });
 });
