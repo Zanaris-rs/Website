@@ -45,6 +45,7 @@ export default function PagePane({
   onLoaded,
   onGameLink,
   onView,
+  nav = true,
 }: {
   /** Where the pane opens, when it has no trail of its own yet. Read once. */
   start: string;
@@ -61,6 +62,11 @@ export default function PagePane({
    * that place itself and has opened it in its own pane, so the frame stays.
    */
   onView: (path: string) => boolean;
+  /**
+   * Its own back and forward buttons. Off where the window's history steps
+   * through the page's moves instead (the stage).
+   */
+  nav?: boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [trail, setTrail] = useState<Trail>(() => saved ?? { stack: [start], at: 0 });
@@ -218,12 +224,16 @@ export default function PagePane({
   return (
     <div className={s.pbFlush}>
       <div className={s.pageBar}>
-        <button type="button" className={s.pbtn} disabled={at === 0} title="Back, in this pane only" aria-label="Back in this pane" onClick={() => step(-1)}>
-          <NavArrow />
-        </button>
-        <button type="button" className={s.pbtn} disabled={at >= stack.length - 1} title="Forward, in this pane only" aria-label="Forward in this pane" onClick={() => step(1)}>
-          <NavArrow forward />
-        </button>
+        {nav ? (
+          <>
+            <button type="button" className={s.pbtn} disabled={at === 0} title="Back, in this pane only" aria-label="Back in this pane" onClick={() => step(-1)}>
+              <NavArrow />
+            </button>
+            <button type="button" className={s.pbtn} disabled={at >= stack.length - 1} title="Forward, in this pane only" aria-label="Forward in this pane" onClick={() => step(1)}>
+              <NavArrow forward />
+            </button>
+          </>
+        ) : null}
         <button
           type="button"
           className={s.pbtn}

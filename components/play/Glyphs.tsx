@@ -255,3 +255,34 @@ export function CloseLine({ size = 18 }: P) {
     </svg>
   );
 }
+
+/** The game in a corner: a frame with a small filled window at its foot. */
+export function ToCorner({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <rect x="2.5" y="3.5" width="13" height="11" />
+      <rect x="9" y="9" width="5.5" height="4.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** The game and the stage side by side: a frame halved, the game's half filled. */
+export function SideBySide({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <rect x="2.5" y="3.5" width="13" height="11" />
+      <path d="M9 3.5v11" />
+      <rect x="3.5" y="4.5" width="5" height="9" fill="currentColor" stroke="none" opacity="0.45" />
+    </svg>
+  );
+}
+
+/** The game big: a frame nearly filled. */
+export function ToBig({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <rect x="2.5" y="3.5" width="13" height="11" />
+      <rect x="4.5" y="5.5" width="9" height="7" fill="currentColor" stroke="none" opacity="0.45" />
+    </svg>
+  );
+}

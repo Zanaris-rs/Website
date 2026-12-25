@@ -48,7 +48,8 @@ export type PlayCtx = {
   readonly timers: Timers;
   readonly settings: Settings;
   setSettings(next: Partial<Settings>): void;
-  resetLayout(): void;
+  /** Puts the window's arrangement back as it started (asks first); absent where there is none to reset. */
+  resetLayout?(): void;
 };
 
 export type NewsItem = { readonly slug: string; readonly title: string; readonly date: string; readonly category: string };
@@ -551,7 +552,7 @@ export function pathFor(tool: ToolId): string | null {
  * Rules. It covers the game while it's up and never touches it; ×, Escape or a
  * click outside it closes it.
  */
-function Sheet({ title, onClose, wide, head, children }: { title: string; onClose(): void; wide?: boolean; head?: React.ReactNode; children: React.ReactNode }) {
+export function Sheet({ title, onClose, wide, head, children }: { title: string; onClose(): void; wide?: boolean; head?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className={s.scrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`${s.dialog} ${s.helpSheet} ${wide ? s.sheetWide : ""}`} role="dialog" aria-modal="true" aria-label={title}>
@@ -726,11 +727,13 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
           Closing the game always asks first. That one is not a setting.
         </p>
       </div>
-      <div className={s.row}>
-        <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={ctx.resetLayout}>
-          Reset tabs and layout…
-        </button>
-      </div>
+      {ctx.resetLayout ? (
+        <div className={s.row}>
+          <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={ctx.resetLayout}>
+            Reset tabs and layout…
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
