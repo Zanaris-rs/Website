@@ -83,6 +83,13 @@ describe("opening a tool", () => {
     expect(gameShare).toBeGreaterThan(0);
   });
 
+  it("opens every bar tool somewhere at 1440x820", () => {
+    expect(BAR_TOOLS).toEqual(["community", "hiscores", "records", "logs", "clans", "chat", "news", "worlds", "timers", "map"]);
+    let state = initialState();
+    for (const tool of BAR_TOOLS) state = openTool(state, tool, { width: 1440, height: 820 }).state;
+    expect(BAR_TOOLS.every((t) => leafOf(state, t))).toBe(true);
+  });
+
   it("never says no room while a pane can still be halved", () => {
     let state = initialState();
     for (const tool of BAR_TOOLS) state = openTool(state, tool, SIZE).state;
@@ -118,7 +125,7 @@ describe("opening a tool", () => {
     const withEmpty = closeLeaf(empty, chatId);
     expect(leafHolding(activeTab(withEmpty).root, "empty")).toBeNull();
     const t = newTab(initialState(), layout("community"));
-    const holed = fillPane(t, leafOf(t, "news").id, "map");
+    const holed = fillPane(t, leafOf(t, "community").id, "map");
     expect(holed).toBe(t);
   });
 });
@@ -341,6 +348,29 @@ describe("restore", () => {
     };
     const back = restore(store({ state, saved: [] }));
     expect(leaves(back.state.tabs[0].root).map((l) => l.content)).toEqual(["game", "empty"]);
+  });
+
+  it("restores a v2 layout holding the old ids", () => {
+    const old = ["hiscores", "clans", "map", "page:/adventurers", "page:/adventurer/zezima"];
+    const raw = JSON.stringify({
+      state: {
+        tabs: [{ id: "t1", name: "A", root: { kind: "split", id: "s1", axis: "x", children: old.map((content, i) => ({ kind: "leaf", id: `p${i + 2}`, content })), fractions: old.map(() => 1 / old.length) } }],
+        active: "t1",
+        nextId: 9,
+      },
+    });
+    expect(leaves(restore(raw).state.tabs[0].root).map((l) => l.content)).toEqual(old);
+  });
+
+  it("keeps one of each tool when a page id and its bar alias are both stored", () => {
+    const raw = JSON.stringify({
+      state: {
+        tabs: [{ id: "t1", name: "A", root: { kind: "split", id: "s1", axis: "x", children: [{ kind: "leaf", id: "p2", content: "logs" }, { kind: "leaf", id: "p3", content: "page:/adventurers" }], fractions: [0.5, 0.5] } }],
+        active: "t1",
+        nextId: 4,
+      },
+    });
+    expect(leaves(restore(raw).state.tabs[0].root).map((l) => l.content)).toEqual(["logs", "empty"]);
   });
 
   it("turns an unknown or unsafe tool into an empty pane", () => {

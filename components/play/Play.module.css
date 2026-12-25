@@ -394,6 +394,14 @@
   opacity: 1;
 }
 
+/* The bar's three groups: the community, talk and news, the game's helpers. */
+.toolGroups {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+}
+
 .tools {
   flex: 0 1 auto;
   min-width: 0;

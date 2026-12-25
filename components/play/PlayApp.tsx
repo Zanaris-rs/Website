@@ -55,7 +55,7 @@ import {
   toolInNewTab,
   whereWouldOpen,
 } from "@/lib/play/layout";
-import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
+import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -1437,39 +1437,43 @@ export default function PlayApp(props: Props) {
           </button>
         </div>
         <span className={s.vsep} />
-        <div className={s.tools} role="toolbar" aria-label="Things you can open in this tab">
-          {BAR_TOOLS.map((tool) => {
-            const p = whereWouldOpen(state, tool, size);
-            const lit = p.kind === "already";
-            const name = toolName(tool);
-            const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";
-            return (
-              <button
-                key={tool}
-                type="button"
-                className={s.tool}
-                data-menu-trigger
-                aria-label={`${name}${badge ? `, ${badge}` : ""}`}
-                aria-pressed={lit}
-                data-open={menu?.kind === "tool" && menu.tool === tool ? true : undefined}
-                title={lit ? `${name}: open in this tab. Click to show it; right-click for more.` : `${name}: opens ${placementWords(p)}. Or drag it onto a pane; right-click for more.`}
-                onClick={() => {
-                  if (!justDragged.current) open(tool);
-                }}
-                onPointerDown={(e) => startDrag(e, { tool }, name, iconFor(tool))}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  setHoverTool(null);
-                  setMenu({ kind: "tool", tool, x: e.clientX, y: e.clientY });
-                }}
-                {...previewProps(tool)}
-              >
-                <img src={iconFor(tool)} alt="" draggable={false} />
-                <span className={s.toolName}>{name}</span>
-                {badge ? <span className={s.badge}>{badge}</span> : null}
-              </button>
-            );
-          })}
+        <div className={s.toolGroups} role="toolbar" aria-label="Things you can open in this tab">
+          {BAR_GROUPS.map((group, g) => (
+            <div key={g} className={s.tools} role="group" aria-label={["The community", "Talk and news", "Game helpers"][g]}>
+              {group.map((tool) => {
+                const p = whereWouldOpen(state, tool, size);
+                const lit = p.kind === "already";
+                const name = toolName(tool);
+                const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";
+                return (
+                  <button
+                    key={tool}
+                    type="button"
+                    className={s.tool}
+                    data-menu-trigger
+                    aria-label={`${name}${badge ? `, ${badge}` : ""}`}
+                    aria-pressed={lit}
+                    data-open={menu?.kind === "tool" && menu.tool === tool ? true : undefined}
+                    title={lit ? `${name}: open in this tab. Click to show it; right-click for more.` : `${name}: opens ${placementWords(p)}. Or drag it onto a pane; right-click for more.`}
+                    onClick={() => {
+                      if (!justDragged.current) open(tool);
+                    }}
+                    onPointerDown={(e) => startDrag(e, { tool }, name, iconFor(tool))}
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      setHoverTool(null);
+                      setMenu({ kind: "tool", tool, x: e.clientX, y: e.clientY });
+                    }}
+                    {...previewProps(tool)}
+                  >
+                    <img src={iconFor(tool)} alt="" draggable={false} />
+                    {ICON_ONLY.has(tool) ? null : <span className={s.toolName}>{barLabel(tool)}</span>}
+                    {badge ? <span className={s.badge}>{badge}</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
         {account ? (
           <button

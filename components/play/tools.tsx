@@ -13,6 +13,7 @@ import { RANK_NAMES, type Rank } from "@/lib/clans/ranks";
 import { CATEGORIES } from "@/lib/hiscores/categories";
 import { displayName, formatNumber } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
+import { addressOfTool } from "@/lib/play/views";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
@@ -654,7 +655,7 @@ export function NewsPane({ ctx }: { ctx: PlayCtx }) {
 
 export function pathFor(tool: ToolId): string | null {
   if (tool === "map") return "/worldmap";
-  if (tool === "clans") return "/clans";
+  if (tool === "clans" || tool === "community" || tool === "records" || tool === "logs") return addressOfTool(tool);
   return pagePath(tool);
 }
 

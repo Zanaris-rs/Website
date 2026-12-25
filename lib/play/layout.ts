@@ -28,6 +28,7 @@
  */
 
 import { BAR_TOOLS, isToolId, toolName, type ToolId } from "./tools";
+import { addressOfTool, toolForAddress } from "./views";
 import {
   GAME_FIT,
   GAME_MIN,
@@ -93,7 +94,7 @@ export const LAYOUTS: readonly Layout[] = [
   { id: "play", name: "Play", holds: "game, chat, you", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.74], ["you", 0.26]) },
   { id: "skilling", name: "Skilling", holds: "game, timers, hiscores", spec: row(["game", 0.7], [col(["timers", 0.5], ["hiscores", 0.5]), 0.3]) },
   { id: "exploring", name: "Exploring", holds: "game, chat, map", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.62], ["map", 0.38]) },
-  { id: "community", name: "Community", holds: "news, clans, hiscores", spec: row(["news", 0.5], [col(["clans", 0.5], ["hiscores", 0.5]), 0.5]) },
+  { id: "community", name: "Community", holds: "community, logs, clans", spec: row(["community", 0.5], [col(["logs", 0.5], ["clans", 0.5]), 0.5]) },
   { id: "empty", name: "Empty", holds: "nothing yet", spec: "empty" },
 ];
 
@@ -613,13 +614,16 @@ function readContent(raw: unknown): Content {
 function deduplicate(tabs: Tab[]): Tab[] {
   let gameSeen = false;
   return tabs.map((tab) => {
-    const seen = new Set<Content>();
+    const seen = new Set<string>();
     const fix = (node: Node): Node => {
       if (node.kind === "split") return { ...node, children: node.children.map(fix) };
       if (node.content === "empty") return node;
-      const duplicate = node.content === "game" ? gameSeen : seen.has(node.content);
+      // A bar tool and the page id of its address are one tool (`logs`, `page:/adventurers`).
+      const address = node.content === "game" ? null : addressOfTool(node.content);
+      const key = address === null ? node.content : toolForAddress(address);
+      const duplicate = node.content === "game" ? gameSeen : seen.has(key);
       if (node.content === "game") gameSeen = true;
-      seen.add(node.content);
+      seen.add(key);
       return duplicate ? leaf(node.id, "empty") : node;
     };
     return { ...tab, root: fix(tab.root) };
