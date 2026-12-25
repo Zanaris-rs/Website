@@ -865,10 +865,11 @@
 }
 
 /* What just happened to a pane, on the pane, then gone. */
+/* Low in the pane, clear of its title and the buttons near the top. */
 .flashTag {
   position: absolute;
-  top: 34px;
-  right: 6px;
+  bottom: 8px;
+  right: 8px;
   z-index: 8;
   padding: 2px 8px;
   background: var(--gold);
@@ -1177,10 +1178,11 @@
 
 /* ---- a note: an undo, a refusal, news from another browser tab ---- */
 
+/* Up under the bar, where it covers neither the game's controls nor its chat. */
 .note {
   position: absolute;
   left: 50%;
-  bottom: 14px;
+  top: 8px;
   z-index: 45;
   transform: translateX(-50%);
   max-width: min(560px, calc(100% - 32px));
@@ -1229,13 +1231,21 @@
 
 /* The game pane says when the client doesn't fit it, rather than cropping silently. */
 .cropped {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
   padding: 1px 6px;
   background: rgba(255, 152, 31, 0.12);
   border: 1px solid rgba(255, 152, 31, 0.45);
   color: var(--warn);
   font-size: 11px;
   white-space: nowrap;
+}
+
+.noteLive {
+  display: contents;
 }
 
 /* Player names in Arial: in the pixel face a Z reads as a 2, and names start with Z. */
@@ -1247,7 +1257,7 @@
 @keyframes noteIn {
   from {
     opacity: 0;
-    transform: translate(-50%, 6px);
+    transform: translate(-50%, -6px);
   }
 }
 

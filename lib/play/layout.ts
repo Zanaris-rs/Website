@@ -29,6 +29,12 @@
 
 import { BAR_TOOLS, isToolId, toolName, type ToolId } from "./tools";
 import {
+  GAME_FIT,
+  GAME_MIN,
+  insertNear,
+  parentOf,
+  rectsOf,
+  type Rect,
   type Content,
   type Leaf,
   type Node,
@@ -219,7 +225,9 @@ export function whereWouldOpen(state: State, tool: ToolId, size: Size): Placemen
       return { kind: "below", leafId: right.last.id };
     }
   }
-  if (minimumOf(root, "x") + SEAM + PANE_MIN.x <= size.width) return { kind: "column" };
+  if (minimumOf(root, "x") + SEAM + PANE_MIN.x <= size.width && gameFits(root, appendColumn(root, tool, size.width, { leafId: "p0", splitId: "s0" }), size)) {
+    return { kind: "column" };
+  }
 
   const tallest = leaves(root)
     .filter((l) => l.content !== "game")
@@ -277,6 +285,98 @@ export function closeLeaf(state: State, leafId: string): State {
   return replaceRoot(state, tab.id, closePane(tab.root, leafId));
 }
 
+/** A closed pane, remembered so the close can be undone after other changes: what it held and what it sat beside. */
+export type Closed = { readonly tabId: string; readonly content: ToolId | "empty"; readonly beside: string; readonly side: Side; /** Its share of what it and its neighbour held together. */ readonly share: number };
+
+export function closedFrom(state: State, leafId: string): Closed | null {
+  const tab = activeTab(state);
+  const target = findLeaf(tab.root, leafId);
+  const parent = parentOf(tab.root, leafId);
+  if (!target || !parent || target.content === "game") return null;
+  const at = parent.children.findIndex((c) => c.id === leafId);
+  const before = at > 0;
+  const beside = parent.children[before ? at - 1 : at + 1].id;
+  const side: Side = parent.axis === "x" ? (before ? "right" : "left") : before ? "bottom" : "top";
+  const pair = parent.fractions[at] + parent.fractions[before ? at - 1 : at + 1];
+  return { tabId: tab.id, content: target.content, beside, side, share: parent.fractions[at] / pair };
+}
+
+/**
+ * Puts a closed pane back, keeping everything done since: beside what it sat
+ * next to if that is still there, else where the bar would open it. Shows its tab.
+ */
+export function reopen(state: State, closed: Closed, size: Size): { state: State; leafId: string | null } {
+  const tab = tabById(state, closed.tabId) ?? activeTab(state);
+  const shown = switchTab(state, tab.id);
+  if (closed.content !== "empty") {
+    const open = leafHolding(tab.root, closed.content);
+    if (open) return { state: shown, leafId: open.id };
+  }
+  if (nodeIds(tab.root).includes(closed.beside)) {
+    const { ids, state: next } = take(shown, 2);
+    const leafId = `p${ids[0]}`;
+    const root = insertNear(tab.root, closed.beside, closed.side, { leafId, splitId: `s${ids[1]}` }, closed.content, closed.share);
+    return { state: replaceRoot(next, tab.id, root), leafId };
+  }
+  if (closed.content === "empty") return { state: shown, leafId: null };
+  const r = openTool(shown, closed.content, size);
+  return r.placement.kind === "full" ? { state, leafId: null } : { state: r.state, leafId: r.leafId };
+}
+
+/**
+ * Gives the game the room its client draws in (765x503 and its controls), from
+ * the panes beside it, as far as their minimums allow. For a fresh layout in a
+ * small window; once someone has sized things, their sizes stand.
+ */
+export function fitGame(state: State, size: Size, header = 34): State {
+  const tab = gameTab(state);
+  const game = gameLeaf(state);
+  if (!tab || !game || tab.id !== state.active) return state;
+  let root = tab.root;
+  for (const [axis, need] of [["y", GAME_FIT.y + header], ["x", GAME_FIT.x]] as const) {
+    const box = { x: 0, y: 0, width: size.width, height: size.height };
+    const have = rectsOf(root, box).get(game.id);
+    if (!have) continue;
+    const short = need - (axis === "y" ? have.height : have.width);
+    if (short <= 0) continue;
+    // The nearest split along this axis that holds the game.
+    let child: string = game.id;
+    let parent = parentOf(root, child);
+    while (parent && parent.axis !== axis) {
+      child = parent.id;
+      parent = parentOf(root, child);
+    }
+    if (!parent) continue;
+    const at = parent.children.findIndex((c) => c.id === child);
+    const parentRect = boundsOf(root, parent.id, box);
+    if (!parentRect) continue;
+    const gross = (axis === "y" ? parentRect.height : parentRect.width) - SEAM * (parent.children.length - 1);
+    const want = Math.min(0.92, parent.fractions[at] + short / gross);
+    if (at + 1 < parent.children.length) root = setFraction(root, parent.id, at, want, gross);
+    else root = setFraction(root, parent.id, at - 1, parent.fractions[at - 1] + parent.fractions[at] - want, gross);
+  }
+  return root === tab.root ? state : replaceRoot(state, tab.id, root);
+}
+
+function boundsOf(root: Node, id: string, box: Rect): Rect | null {
+  const rects = rectsOf(root, box);
+  const inside = leaves(findNode(root, id) ?? root).map((l) => rects.get(l.id)!).filter(Boolean);
+  if (!inside.length) return null;
+  const x = Math.min(...inside.map((r) => r.x));
+  const y = Math.min(...inside.map((r) => r.y));
+  return { x, y, width: Math.max(...inside.map((r) => r.x + r.width)) - x, height: Math.max(...inside.map((r) => r.y + r.height)) - y };
+}
+
+function findNode(node: Node, id: string): Node | null {
+  if (node.id === id) return node;
+  if (node.kind === "leaf") return null;
+  for (const c of node.children) {
+    const f = findNode(c, id);
+    if (f) return f;
+  }
+  return null;
+}
+
 /** What a drag is carrying: a pane of this tab, or a tool from the bar. */
 export type DragSource = { readonly leafId: string } | { readonly tool: ToolId };
 
@@ -289,7 +389,32 @@ function sourceLeaf(root: Node, source: DragSource): string | null {
  * middle of a pane swaps two panes, or puts a new tool in an empty one; it
  * never puts a tool over something.
  */
-export function canDrop(state: State, source: DragSource, to: string, zone: Zone): boolean {
+export function canDrop(state: State, source: DragSource, to: string, zone: Zone, size?: Size): boolean {
+  if (!canDropAnywhere(state, source, to, zone)) return false;
+  return size ? gameFitsAfter(state, dropOn(state, source, to, zone).state, size) : true;
+}
+
+/**
+ * Whether the game, if this tab has it, is still at least `GAME_MIN` after a
+ * change. A drop never leaves it a sliver; one that would is refused, and the
+ * page says why. (Unless it was already smaller: then it mustn't shrink.)
+ */
+export function gameFitsAfter(before: State, after: State, size: Size): boolean {
+  return gameFits(activeTab(before).root, activeTab(after).root, size);
+}
+
+function gameFits(before: Node, after: Node, size: Size): boolean {
+  const game = leafHolding(after, "game");
+  if (!game) return true;
+  const box = { x: 0, y: 0, width: size.width, height: size.height };
+  const now = rectsOf(after, box).get(game.id);
+  if (!now) return true;
+  if (now.width >= GAME_MIN.x && now.height >= GAME_MIN.y) return true;
+  const was = rectsOf(before, box).get(game.id);
+  return was !== undefined && now.width >= was.width - 0.5 && now.height >= was.height - 0.5;
+}
+
+function canDropAnywhere(state: State, source: DragSource, to: string, zone: Zone): boolean {
   const root = activeTab(state).root;
   const target = findLeaf(root, to);
   if (!target) return false;
@@ -305,7 +430,7 @@ export function canDrop(state: State, source: DragSource, to: string, zone: Zone
 
 /** Drops `source` on `zone` of the leaf `to`. The game is moved like any pane, never replaced. */
 export function dropOn(state: State, source: DragSource, to: string, zone: Zone): { state: State; leafId: string | null } {
-  if (!canDrop(state, source, to, zone)) return { state, leafId: null };
+  if (!canDropAnywhere(state, source, to, zone)) return { state, leafId: null };
   const tab = activeTab(state);
   const fromId = sourceLeaf(tab.root, source);
   if (fromId) {
@@ -443,12 +568,12 @@ export function moveGameHere(state: State, into?: string): State {
   return placeGame(replaceRoot(lifted.state, from.id, lifted.root), game, into);
 }
 
-/** Closes the game (the caller has asked). Its pane goes; the tab stays. */
+/** Closes the game (the caller has asked). Its pane stays, empty, offering to start it again. */
 export function closeGame(state: State): State {
   const game = gameLeaf(state);
   const from = gameTab(state);
   if (!game || !from) return state;
-  return replaceRoot(state, from.id, closePane(from.root, game.id));
+  return replaceRoot(state, from.id, setContent(from.root, game.id, "empty"));
 }
 
 // --- saved layouts ---------------------------------------------------------------------

@@ -42,7 +42,11 @@ export type Zone = Side | "centre";
 
 /** The px a pane keeps at least, on each axis. The game asks for more so its canvas stays usable. */
 export const PANE_MIN = { x: 160, y: 96 } as const;
-export const GAME_MIN = { x: 320, y: 240 } as const;
+export const GAME_MIN = { x: 400, y: 300 } as const;
+/** What the game's client draws at, with its controls under it: the size a fresh layout tries to give it. */
+export const GAME_FIT = { x: 765, y: 503 + 28 } as const;
+/** What a column keeps when a new one takes room beside it, so its panes stay readable. */
+export const COLUMN_KEEP = 280;
 /** The gap between two panes, which is also the handle that resizes them. */
 export const SEAM = 6;
 /** How far in from an edge, as a share of the pane, a drop still lands on that edge. */
@@ -108,6 +112,29 @@ export function zoneAt(rect: { x: number; y: number; width: number; height: numb
   return distance < DROP_EDGE_BAND ? zone : "centre";
 }
 
+export type Rect = { x: number; y: number; width: number; height: number };
+
+/**
+ * Where every leaf is drawn when the tree fills `box`: the same arithmetic as
+ * the page's flex rows and columns (seams taken off, then shared by fraction).
+ * It lets a preview show where something will end up before anything moves.
+ */
+export function rectsOf(node: Node, box: Rect, out = new Map<string, Rect>()): Map<string, Rect> {
+  if (node.kind === "leaf") {
+    out.set(node.id, box);
+    return out;
+  }
+  const across = node.axis === "x";
+  const gross = (across ? box.width : box.height) - SEAM * (node.children.length - 1);
+  let at = across ? box.x : box.y;
+  node.children.forEach((child, i) => {
+    const length = gross * node.fractions[i];
+    rectsOf(child, across ? { x: at, y: box.y, width: length, height: box.height } : { x: box.x, y: at, width: box.width, height: length }, out);
+    at += length + SEAM;
+  });
+  return out;
+}
+
 // --- changing -----------------------------------------------------------------------
 
 function along(side: Side): { axis: Axis; after: boolean } {
@@ -144,6 +171,32 @@ export function insertPane(node: Node, to: string, side: Side, ids: { leafId: st
   if (!findLeaf(node, to)) return node;
   const { axis, after } = along(side);
   return insertBeside(node, to, axis, after, leaf(ids.leafId, content), ids.splitId);
+}
+
+/**
+ * A new pane on `side` of any node, a leaf or a whole split: how a closed pane
+ * goes back beside what it sat next to, even after that was rearranged.
+ */
+export function insertNear(node: Node, to: string, side: Side, ids: { leafId: string; splitId: string }, content: Content, share = 0.5): Node {
+  if (!nodeIds(node).includes(to)) return node;
+  const { axis, after } = along(side);
+  const added = leaf(ids.leafId, content);
+  const go = (n: Node): Node => {
+    if (n.id === to) return split(ids.splitId, axis, after ? [n, added] : [added, n], after ? [1 - share, share] : [share, 1 - share]);
+    if (n.kind === "leaf") return n;
+    if (n.axis === axis) {
+      const at = n.children.findIndex((c) => c.id === to);
+      if (at >= 0) {
+        const mine = n.fractions[at] * share;
+        const theirs = n.fractions[at] - mine;
+        const cut = after ? at + 1 : at;
+        const pair = after ? [theirs, mine] : [mine, theirs];
+        return { ...n, children: [...n.children.slice(0, cut), added, ...n.children.slice(cut)], fractions: [...n.fractions.slice(0, at), ...pair, ...n.fractions.slice(at + 1)] };
+      }
+    }
+    return absorb({ ...n, children: n.children.map(go) });
+  };
+  return absorb(go(node));
 }
 
 function besideAlready(node: Node, from: string, to: string, axis: Axis, after: boolean): boolean {
@@ -208,7 +261,8 @@ export function appendColumn(node: Node, content: Content, width: number, ids: {
   if (!row) return split(ids.splitId, "x", [node, added], [1 - share, share]);
   const spared = row.children.map((c) => leafHolding(c, "game") === null);
   const spare = row.fractions.reduce((sum, f, i) => (spared[i] ? sum + f : sum), 0);
-  const floor = row.children.reduce((sum, c, i) => (spared[i] ? sum + minimumOf(c, "x") : sum), 0) / Math.max(gross, 1);
+  // A column keeps room for its panes to be read, not just their minimum.
+  const floor = row.children.reduce((sum, c, i) => (spared[i] ? sum + Math.max(minimumOf(c, "x"), COLUMN_KEEP) : sum), 0) / Math.max(gross, 1);
   const fromSpare = Math.min(share, Math.max(0, spare - floor));
   const rest = 1 - spare;
   const fromRest = share - fromSpare;

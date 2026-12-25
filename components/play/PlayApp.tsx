@@ -24,6 +24,9 @@ import {
   activeTab,
   canCloseTab,
   canDrop,
+  closedFrom,
+  fitGame,
+  reopen,
   closeGame,
   closeLeaf,
   closeTab,
@@ -53,7 +56,7 @@ import {
   whereWouldOpen,
 } from "@/lib/play/layout";
 import { BAR_TOOLS, toolName, type ToolId } from "@/lib/play/tools";
-import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, zoneAt } from "@/lib/play/tree";
+import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
 
@@ -174,6 +177,8 @@ export default function PlayApp(props: Props) {
 
   // The latest state, for pointer handlers that outlive the render they began in.
   const stateRef = useRef(state);
+  /** Set on a first visit, until the window's size is known and the game has been given its room. */
+  const fitPending = useRef(false);
   useEffect(() => {
     stateRef.current = state;
   });
@@ -212,7 +217,9 @@ export default function PlayApp(props: Props) {
       const kept = sessionStorage.getItem(INVITE_KEY);
       if (kept && INVITE_FORMAT.test(kept)) setInvite(kept);
     }
-    const restored = restore(localStorage.getItem(STORAGE_KEY));
+    const raw = localStorage.getItem(STORAGE_KEY);
+    fitPending.current = raw === null;
+    const restored = restore(raw);
     setStored(restored);
     const where = gameTabOf(restored.state);
     if (where && where.id !== restored.state.active) {
@@ -267,10 +274,15 @@ export default function PlayApp(props: Props) {
     const observer = new ResizeObserver(() => {
       const r = el.getBoundingClientRect();
       setSize((cur) => (cur.width === r.width && cur.height === r.height ? cur : { width: r.width, height: r.height }));
+      // A first visit's layout gives the game the room its client draws in, if the window allows.
+      if (fitPending.current && r.width > 0 && r.height > 0) {
+        fitPending.current = false;
+        setState((st) => fitGame(st, { width: r.width, height: r.height }));
+      }
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ready]);
+  }, [ready, setState]);
 
   /** The size right now, read in a handler: the state copy can be a frame behind. */
   const sizeNow = useCallback((): Size => {
@@ -554,21 +566,13 @@ export default function PlayApp(props: Props) {
           const r = leafRect(p.leafId);
           return r ? { box: boxOf(r), label: `${name} opens here`, tone: "open" } : null;
         }
-        case "below": {
-          const r = leafRect(p.leafId);
-          if (!r) return null;
-          const b = boxOf(r);
-          return { box: { ...b, top: b.top + b.height / 2, height: b.height / 2 }, label: `${name} opens here`, tone: "open" };
-        }
+        case "below":
         case "column": {
+          // Worked out on the tree, then drawn: the box is where it will really be.
           if (!root) return null;
-          const t = activeTab(st).root;
-          const columns = t.kind === "split" && t.axis === "x" ? t.children.length : 1;
-          const gross = root.width - SEAM * columns;
-          const share = Math.min(340 / gross, 1 / (columns + 1));
-          const b = boxOf(root);
-          const width = gross * share;
-          return { box: { ...b, left: b.left + b.width - width, width }, label: `${name} opens here`, tone: "open" };
+          const r = openTool(st, tool, sizeNow());
+          const at = r.leafId ? rectsOf(activeTab(r.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(r.leafId) : undefined;
+          return at ? { box: boxOf(new DOMRect(at.x, at.y, at.width, at.height)), label: `${name} opens here`, tone: "open" } : null;
         }
         case "full":
           return root ? { box: boxOf(root), label: `No room for ${name}: the window is too small for another pane`, tone: "no" } : null;
@@ -609,10 +613,14 @@ export default function PlayApp(props: Props) {
   /** Puts back what was there before a close, if the game is where it was then. */
   const undoTo = useCallback(
     (before: State) => () => {
-      setState((now) => (gameTabOf(now)?.id === gameTabOf(before)?.id ? before : now));
       setNote(null);
+      if (gameTabOf(stateRef.current)?.id !== gameTabOf(before)?.id) {
+        say("Can’t undo that now: the game has moved since.", "bad");
+        return;
+      }
+      setState(before);
     },
-    [setState],
+    [setState, say],
   );
 
   const closeThis = useCallback(
@@ -620,11 +628,23 @@ export default function PlayApp(props: Props) {
       setMenu(null);
       const target = findLeaf(tab.root, leafId);
       if (!target || target.content === "game") return;
-      const before = state;
+      const closed = closedFrom(state, leafId);
       setState(closeLeaf(state, leafId));
-      if (target.content !== "empty") say(<>Closed <b>{nameOf(target.content)}</b>.</>, "ok", undoTo(before));
+      if (target.content !== "empty" && closed) {
+        say(<>Closed <b>{nameOf(target.content)}</b>.</>, "ok", () => {
+          // Back beside what it sat next to; whatever was done since stays done.
+          const r = reopen(stateRef.current, closed, sizeNow());
+          setNote(null);
+          if (!r.leafId) {
+            say(<>Couldn’t put <b>{nameOf(closed.content)}</b> back: the window has no room. Open it from the bar.</>, "bad");
+            return;
+          }
+          setState(r.state);
+          flashOn(r.leafId, "Back");
+        });
+      }
     },
-    [tab.root, state, setState, say, nameOf, undoTo],
+    [tab.root, state, setState, say, nameOf, sizeNow, flashOn],
   );
 
   const requestCloseGame = useCallback(() => {
@@ -633,7 +653,7 @@ export default function PlayApp(props: Props) {
       body: (
         <>
           <p>If you’re logged in to the game, you’ll be logged out.</p>
-          <p className={s.dim}>Your other panes stay as they are. You can start the game again from any empty pane.</p>
+          <p className={s.dim}>Your other panes stay as they are, and the game’s pane stays too, with a button to start it again.</p>
         </>
       ),
       actions: [
@@ -736,12 +756,12 @@ export default function PlayApp(props: Props) {
           run: () => {
             const fresh = initialState();
             // The frame is the page's, not the pane's: a new pane for it doesn't reload it.
-            setState(gameLeaf(stateRef.current) ? fresh : closeGame(fresh));
+            setState(gameLeaf(stateRef.current) ? fitGame(fresh, sizeNow()) : closeGame(fresh));
           },
         },
       ],
     });
-  }, [ask, gameRunning, setState]);
+  }, [ask, gameRunning, setState, sizeNow]);
 
   /** Starts the game, or moves it here if it runs in another tab: into `into` when that is an empty pane. */
   const bringGameHere = useCallback(
@@ -753,6 +773,19 @@ export default function PlayApp(props: Props) {
       flashOn(gameLeaf(next)?.id, running ? "Moved here, still running" : "Starting");
     },
     [state, setState, flashOn],
+  );
+
+  /** Shows another tab. Leaving the game's tab says it is still running there, once per move. */
+  const goTo = useCallback(
+    (next: State) => {
+      const now = stateRef.current;
+      const where = gameTabOf(next);
+      setState(next);
+      if (where && now.active === where.id && next.active !== where.id) {
+        say(<>The game keeps running in the <b>{where.name}</b> tab (the green dot).</>);
+      }
+    },
+    [setState, say],
   );
 
   const showGame = useCallback(
@@ -772,7 +805,7 @@ export default function PlayApp(props: Props) {
         return;
       }
       if (!gameTab || !game) {
-        say("The game is closed. Start it from any empty pane: right-click a pane’s title and split it.", "bad");
+        say("The game is closed. Start it from the Zanaris menu, or from any empty pane.", "bad");
         return;
       }
       setState((st) => switchTab(st, gameTab.id));
@@ -797,9 +830,9 @@ export default function PlayApp(props: Props) {
   const newTabFrom = useCallback(
     (layout: { name: string; spec: Spec }) => {
       setMenu(null);
-      setState(newTab(state, layout));
+      goTo(newTab(state, layout));
     },
-    [state, setState],
+    [state, goTo],
   );
 
   // ---- dragging: seams resize, headers and bar buttons move
@@ -880,18 +913,23 @@ export default function PlayApp(props: Props) {
         const st = stateRef.current;
         const own = "leafId" in source && source.leafId === leafId;
         if (own) return { leafId, zone, ghost: null };
-        const ok = canDrop(st, source, leafId, zone);
+        const roughly = canDrop(st, source, leafId, zone);
+        const ok = roughly && canDrop(st, source, leafId, zone, sizeNow());
         const b = boxOf(r);
         const target = findLeaf(activeTab(st).root, leafId);
         const there = target ? nameOf(target.content) : "";
+        // The box is where the pane will really be: the drop worked out on the tree, then drawn.
         let box = b;
-        if (zone === "left") box = { ...b, width: b.width / 2 };
-        if (zone === "right") box = { ...b, left: b.left + b.width / 2, width: b.width / 2 };
-        if (zone === "top") box = { ...b, height: b.height / 2 };
-        if (zone === "bottom") box = { ...b, top: b.top + b.height / 2, height: b.height / 2 };
+        const root = rootRef.current?.getBoundingClientRect();
+        if (roughly && root && zone !== "centre") {
+          const after = dropOn(st, source, leafId, zone);
+          const landed = after.leafId ? rectsOf(activeTab(after.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(after.leafId) : undefined;
+          if (landed) box = boxOf(new DOMRect(landed.x, landed.y, landed.width, landed.height));
+        }
         const moving = "leafId" in source || leafHolding(activeTab(st).root, source.tool) !== null;
-        const words =
-          zone === "centre"
+        const words = !ok && roughly
+          ? "Not here: it would leave the game too small to play"
+          : zone === "centre"
             ? moving
               ? `Swap with ${there}`
               : ok
@@ -902,7 +940,7 @@ export default function PlayApp(props: Props) {
       }
       return null;
     },
-    [boxOf, nameOf],
+    [boxOf, nameOf, sizeNow],
   );
 
   const startDrag = useCallback(
@@ -950,7 +988,8 @@ export default function PlayApp(props: Props) {
         const result = dropOn(stateRef.current, source, target.leafId, target.zone);
         if (!result.leafId) return;
         setState(result.state);
-        flashOn(result.leafId, target.zone === "centre" && "leafId" in source ? "Swapped" : "Moved here");
+        const opened = "tool" in source && !leafHolding(activeTab(stateRef.current).root, source.tool);
+        flashOn(result.leafId, target.zone === "centre" && "leafId" in source ? "Swapped" : opened ? "Opened here" : "Moved here");
       };
       const onUp = () => end(true);
       const onCancel = () => end(false);
@@ -1118,8 +1157,8 @@ export default function PlayApp(props: Props) {
             <span className={s.pn}>Game</span>
             <span className={s.pm}>{world ? `${world.name} · ${world.region}` : "No world"}</span>
             {rect && (rect.width < 765 || rect.height < 525) ? (
-              <span className={s.cropped} title="The game draws at 765×503. Make this pane bigger, or choose Auto Scaling under the game to fit it.">
-                cropped: make bigger, or use Auto Scaling
+              <span className={s.cropped} title="The game draws at 765×503, so part of it is cut off here. Make this pane bigger, or choose Auto Sizing under the game to shrink it to fit.">
+                cropped
               </span>
             ) : null}
             <span className={s.psp} />
@@ -1187,7 +1226,7 @@ export default function PlayApp(props: Props) {
                 <button key={tool} type="button" className={s.launchItem} onClick={() => { setState((st) => fillPane(st, leaf.id, tool)); flashOn(leaf.id, "Opened here"); }}>
                   <img src={iconFor(tool)} alt="" />
                   <span>{nameOf(tool)}</span>
-                  {here.has(tool) ? <span className={s.launchNote}>moves here</span> : null}
+                  {here.has(tool) ? <span className={s.launchNote}>open: moves it here</span> : null}
                 </button>
               ))}
             </div>
@@ -1289,7 +1328,7 @@ export default function PlayApp(props: Props) {
         {target.content !== "game" && target.content !== "empty"
           ? <MenuItem icon={<I.ToNewTab />} label="Move to a new tab" onClick={() => {
                 setMenu(null);
-                setState(paneToNewTab(state, m.leafId));
+                goTo(paneToNewTab(state, m.leafId));
                 flashOn(m.leafId, "Moved here");
               }} />
           : null}
@@ -1309,7 +1348,7 @@ export default function PlayApp(props: Props) {
       <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 260), top: m.y + 4, minWidth: 260 }}>
         <div className={s.menuH}>{name}</div>
         <MenuItem icon={iconFor(m.tool)} label={openHere ? "Show it" : "Open in this tab"} hint={hintFor(m.tool)} onClick={() => open(m.tool)} onPreview={previewOf(m.tool)} />
-        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" onClick={() => { setMenu(null); const next = toolInNewTab(state, m.tool); setState(next); flashOn(leafHolding(activeTab(next).root, m.tool)?.id, "Opened here"); }} />
+        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" onClick={() => { setMenu(null); const next = toolInNewTab(state, m.tool); goTo(next); flashOn(leafHolding(activeTab(next).root, m.tool)?.id, "Opened here"); }} />
         {openHere ? (
           <>
             <div className={s.menuS} />
@@ -1342,7 +1381,7 @@ export default function PlayApp(props: Props) {
                 hasGame={t.id === gameTab?.id}
                 only={state.tabs.length === 1}
                 renaming={renaming === t.id}
-                onSelect={() => setState((st) => switchTab(st, t.id))}
+                onSelect={() => goTo(switchTab(stateRef.current, t.id))}
                 onClose={() => requestCloseTab(t.id)}
                 onMenu={(x) => setMenu({ kind: "tab", id: t.id, x })}
                 onRename={(name) => {
@@ -1460,6 +1499,10 @@ export default function PlayApp(props: Props) {
               <span className={s.menuR} title="Opens in a new browser tab"><I.OpenExternal size={16} /></span>
             </a>
             <div className={s.menuS} />
+            {gameTab && gameTab.id !== state.active ? (
+              <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Bring the game to this tab" hint="doesn’t restart it" onClick={() => bringGameHere()} />
+            ) : null}
+            {!gameTab ? <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Start the game in this tab" onClick={() => bringGameHere()} /> : null}
             <MenuItem icon={<I.Reload />} label="Reset tabs and layout…" hint="asks first" onClick={resetLayout} />
           </div>
         ) : null}
@@ -1612,8 +1655,9 @@ export default function PlayApp(props: Props) {
             <span>{shown.label}</span>
           </div>
         ) : null}
+        <div role="status" aria-live="polite" className={s.noteLive}>
         {note ? (
-          <div className={`${s.note} ${note.tone === "bad" ? s.noteBad : ""}`} key={note.id} aria-hidden>
+          <div className={`${s.note} ${note.tone === "bad" ? s.noteBad : ""}`} key={note.id}>
             <span className={s.noteText}>{note.text}</span>
             {note.undo ? (
               <button
@@ -1629,9 +1673,7 @@ export default function PlayApp(props: Props) {
             </button>
           </div>
         ) : null}
-      </div>
-      <div className={s.srOnly} role="status" aria-live="polite">
-        {note?.text}
+        </div>
       </div>
 
       {menu?.kind === "pane" ? paneMenu(menu) : null}
@@ -1875,6 +1917,7 @@ function TabButton({
           autoFocus
           aria-label="Tab name"
           defaultValue={tab.name}
+          onFocus={(e) => e.currentTarget.select()}
           maxLength={24}
           onClick={(e) => e.stopPropagation()}
           onBlur={(e) => onRename(e.currentTarget.value)}

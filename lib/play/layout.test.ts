@@ -30,12 +30,15 @@ import {
   startGame,
   store,
   swapLeaves,
+  closedFrom,
+  reopen,
+  fitGame,
   switchTab,
   toolInNewTab,
   whereWouldOpen,
 } from "./layout";
 import { pageTool, toolName, type ToolId } from "./tools";
-import { leafHolding, leaves, zoneAt } from "./tree";
+import { COLUMN_KEEP, GAME_FIT, GAME_MIN, leafHolding, leaves, rectsOf, zoneAt } from "./tree";
 
 const SIZE = { width: 1440, height: 820 };
 const layout = (id: string) => LAYOUTS.find((l) => l.id === id)!;
@@ -71,8 +74,13 @@ describe("opening a tool", () => {
     const column = root.children[1];
     if (column.kind !== "split") throw new Error("expected a column");
     for (const f of column.fractions) expect(f).toBeCloseTo(1 / column.children.length, 5);
-    // The other column gave what it could (down to its minimum); the game only the rest.
-    expect(root.fractions[0]).toBeGreaterThan(gameShare * (1 - root.fractions[root.fractions.length - 1]) + 0.05);
+    // The columns beside the game stay readable; the game stays big enough to play.
+    const rects = rectsOf(root, { x: 0, y: 0, ...SIZE });
+    for (const leaf of leaves(root)) {
+      const r = rects.get(leaf.id)!;
+      expect(r.width).toBeGreaterThanOrEqual(leaf.content === "game" ? GAME_MIN.x : COLUMN_KEEP - 1);
+    }
+    expect(gameShare).toBeGreaterThan(0);
   });
 
   it("never says no room while a pane can still be halved", () => {
@@ -138,6 +146,37 @@ describe("dragging", () => {
     const state = initialState();
     const after = swapLeaves(state, leafOf(state, "you").id, leafOf(state, "game").id);
     expect(leaves(activeTab(after).root).map((l) => l.content)).toEqual(["you", "chat", "game"]);
+  });
+
+  it("undoes a close beside its old neighbour, keeping later changes", () => {
+    let state = initialState();
+    const chat = leafOf(state, "chat").id;
+    const closed = closedFrom(state, chat)!;
+    state = closeLeaf(state, chat);
+    state = openTool(state, "map", SIZE).state;
+    const back = reopen(state, closed, SIZE);
+    expect(leafOf(back.state, "map")).toBeTruthy();
+    const contents = leaves(activeTab(back.state).root).map((l) => l.content);
+    expect(contents.indexOf("chat")).toBe(contents.indexOf("game") + 1);
+    const row = activeTab(back.state).root;
+    const column = row.kind === "split" ? row.children[0] : row;
+    expect(column.kind === "split" ? column.fractions[1] : 0).toBeCloseTo(0.25, 5);
+  });
+
+  it("gives a fresh layout's game the client's height in a small window", () => {
+    const small = { width: 1280, height: 678 }; // a 1280x720 window, less the bar
+    const state = fitGame(initialState(), small);
+    const root = activeTab(state).root;
+    const r = rectsOf(root, { x: 0, y: 0, ...small }).get(leafOf(state, "game").id)!;
+    expect(r.height).toBeGreaterThanOrEqual(GAME_FIT.y + 34 - 0.5);
+  });
+
+  it("refuses a drop that leaves the game too small", () => {
+    const state = initialState();
+    const game = leafOf(state, "game").id;
+    const you = leafOf(state, "you").id;
+    expect(canDrop(state, { leafId: game }, you, "bottom", { width: 1000, height: 560 })).toBe(false);
+    expect(canDrop(state, { leafId: game }, you, "bottom")).toBe(true);
   });
 
   it("never puts a new tool over a pane", () => {
