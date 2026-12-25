@@ -60,7 +60,7 @@ import {
   whereOpens,
 } from "@/lib/play/layout";
 import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
-import { addressOfTool, historyUrl, linkTarget, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
+import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -78,6 +78,7 @@ import LogPaneView from "./views/LogPaneView";
 import LogsView from "./views/LogsView";
 import RecordsView from "./views/RecordsView";
 import NativeView, { type ViewCtx } from "./views/NativeView";
+import { AccountPane, MessagesPane, OwnerPane, SignInView } from "./views/PersonalView";
 import {
   ChatPane,
   HelpOverlay,
@@ -521,7 +522,8 @@ export default function PlayApp(props: Props) {
       if (content === "game") return "Game";
       if (content === "empty") return "Empty pane";
       if (content === "you" && !account) return "Welcome";
-      return toolName(content);
+      const address = addressOfTool(content);
+      return address !== null && viewOf(address) ? nameOfView(address) : toolName(content);
     },
     [account],
   );
@@ -1305,6 +1307,17 @@ export default function PlayApp(props: Props) {
       },
       openLogin: () => setMenu({ kind: "login" }),
       say: (text) => say(text),
+      go: (to) => {
+        // Logging out from your Account pane: the pane reads as signed out
+        // and says so; the game is the game's own sign-in.
+        if (to.split("?")[0] === "/account/login") {
+          setAccount(null);
+          say("Signed out of the website. The game wasn’t touched.");
+          return;
+        }
+        if (viewOf(to)) openAt(to, { into: leafId });
+        else openPlace(to);
+      },
     };
   }
 
@@ -2062,7 +2075,18 @@ export default function PlayApp(props: Props) {
 // ---------------------------------------------------------------- pieces
 
 /** The kinds of view the app draws itself; every other address frames its page. */
-const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan", "log", "records", "hiscores"]);
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
+  "community",
+  "logs",
+  "clans",
+  "clan",
+  "log",
+  "records",
+  "hiscores",
+  "account",
+  "owner",
+  "messages",
+]);
 
 /** A native view, by kind. */
 function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
@@ -2082,6 +2106,26 @@ function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
       return <RecordsView ctx={ctx} />;
     case "hiscores":
       return <HiscoresView ctx={ctx} />;
+    // Your own places: signed out, each says what it is and offers Log in.
+    case "account":
+    case "owner":
+    case "messages":
+      return (
+        <NativeView
+          ctx={ctx}
+          render={({ view }) =>
+            view.kind === "signin" ? (
+              <SignInView what={view.what} ctx={ctx} />
+            ) : view.kind === "account" ? (
+              <AccountPane data={view} />
+            ) : view.kind === "owner" ? (
+              <OwnerPane data={view} />
+            ) : view.kind === "messages" ? (
+              <MessagesPane data={view} />
+            ) : null
+          }
+        />
+      );
     default:
       return null;
   }

@@ -570,3 +570,158 @@
 tr.lit td {
   background: var(--lit);
 }
+
+/* --- your own places (PersonalView.tsx) -----------------------------------
+   The website's forms in kit sections. The site's own colour variables are
+   set to the kit's here, so its modules draw in the kit's palette; its
+   panels and title boxes are restyled by the view's KIT_LOOK. */
+
+.personal {
+  --text: var(--cream);
+  --text-muted: var(--dim);
+  --link-hover: #b4e060;
+  --link-green: var(--link);
+  --link-green-hover: #b4e060;
+  --panel-border: var(--ed);
+  --rule: var(--ed);
+  --panel-max: 100%;
+  --panel-prose: 100%;
+  --title-max: 100%;
+  --stack-gap: 8px;
+  --stack-gap-title: 6px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: -9px;
+}
+
+.personalBody {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.personalBar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 2px solid var(--ed);
+  background: var(--tab);
+}
+
+.personalTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  background: var(--tab);
+  border-bottom: 2px solid var(--ed);
+}
+
+.personalBar .personalTabs {
+  flex: 1;
+  border-bottom: 0;
+}
+
+.personalTabs a,
+.personalOut {
+  padding: 6px 12px;
+  color: var(--dim);
+  font: 400 15px var(--px);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.personalTabs a:hover,
+.personalOut:hover {
+  background: var(--hov);
+  color: var(--cream);
+}
+
+.personalTabs a[aria-current="page"] {
+  background: var(--stone);
+  color: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.personalOut {
+  margin-left: auto;
+  color: var(--link);
+}
+
+.personalSection {
+  background: var(--well);
+  border: 2px solid var(--ed);
+  border-bottom-color: var(--el);
+  border-right-color: var(--el);
+  padding: 10px 12px;
+}
+
+.personalSection > h3 {
+  margin: 0 0 8px;
+  font: 400 16px var(--px);
+  color: var(--gold);
+}
+
+/* The forms' controls, in the kit's look. */
+.personal :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  background: var(--ink, #1c1914);
+  color: var(--cream);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+  font: 13px Arial, Helvetica, sans-serif;
+  padding: 4px 6px;
+  text-shadow: none;
+}
+
+.personal :where(input, select, textarea):focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 0;
+}
+
+.personal :where(button:not([role="tab"])) {
+  font: 400 14px var(--px);
+  color: var(--gold);
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.personal :where(button:not([role="tab"])):hover:not(:disabled) {
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone);
+}
+
+.personal :where(button:not([role="tab"])):active:not(:disabled) {
+  background: var(--tab-down);
+  border-color: var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+}
+
+.personal :where(button):disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.personal :where(table) {
+  border-collapse: collapse;
+}
+
+.personal :where(th) {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.personal :where(th, td) {
+  border-color: var(--ed);
+}
+
+.personal :where(hr) {
+  border: 0;
+  border-top: 1px solid var(--ed);
+  border-bottom: 1px solid var(--el);
+}

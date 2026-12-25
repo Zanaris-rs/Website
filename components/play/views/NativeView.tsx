@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 
+import { PlaceNavProvider } from "@/components/site/PlaceNav";
 import { logHref } from "@/lib/adventurer-log/href";
 import type { PlayAccount } from "@/lib/play/account";
 import { linkTarget, type ViewResponse } from "@/lib/play/views";
@@ -29,6 +30,11 @@ export type ViewCtx = {
   gameLink(url: URL): boolean;
   openLogin(): void;
   say(text: React.ReactNode): void;
+  /**
+   * A form in this pane has finished and names where to go next: a place in
+   * the app, after the account is read again (it may have signed out).
+   */
+  go(address: string): void;
 };
 
 type Loaded = { address: string; who: string | null; tries: number; state: { kind: "ok"; response: ViewResponse } | { kind: "failed" } };
@@ -47,7 +53,10 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   // Who is reading matters as much as where: signing in or out in the app
   // reads the view again, so "Your log", gz and reply follow the account.
   const who = ctx.account?.username ?? null;
-  const current = loaded && loaded.address === ctx.address && loaded.who === who && loaded.tries === tries ? loaded.state : null;
+  // A pane read again for a form that saved keeps showing what it had until
+  // the new reading lands, so the form under the pointer isn't swapped for
+  // "Loading…" and back.
+  const current = loaded && loaded.address === ctx.address && loaded.who === who ? loaded.state : null;
 
   const onFound = useEffectEvent((name: string) => {
     const rest = new URL(ctx.address, "http://x");
@@ -98,9 +107,11 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   const { view } = current.response;
   if (view.kind === "missing") return <div className={v.state}>{view.text}</div>;
   return (
-    <ViewLinks key={ctx.address} ctx={ctx}>
-      {render(current.response)}
-    </ViewLinks>
+    <PlaceNavProvider value={{ reload: () => setTries((t) => t + 1), go: ctx.go }}>
+      <ViewLinks key={ctx.address} ctx={ctx}>
+        {render(current.response)}
+      </ViewLinks>
+    </PlaceNavProvider>
   );
 }
 
