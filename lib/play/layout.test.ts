@@ -29,6 +29,7 @@ import {
   splitPane,
   startGame,
   store,
+  swapLeaves,
   switchTab,
   toolInNewTab,
   whereWouldOpen,
@@ -131,6 +132,12 @@ describe("dragging", () => {
     const after = dropOn(state, { leafId: you.id }, chat.id, "centre").state;
     const order = leaves(activeTab(after).root).map((l) => l.content);
     expect(order).toEqual(["game", "you", "chat"]);
+  });
+
+  it("swaps two panes from the menu too", () => {
+    const state = initialState();
+    const after = swapLeaves(state, leafOf(state, "you").id, leafOf(state, "game").id);
+    expect(leaves(activeTab(after).root).map((l) => l.content)).toEqual(["you", "chat", "game"]);
   });
 
   it("never puts a new tool over a pane", () => {

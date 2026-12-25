@@ -335,6 +335,13 @@ export function toolInNewTab(state: State, tool: ToolId): State {
   return newTab(state, { name: toolName(tool), spec: tool });
 }
 
+/** Trades two panes of the active tab, for those who'd rather not drag. */
+export function swapLeaves(state: State, a: string, b: string): State {
+  const tab = activeTab(state);
+  const root = swapPanes(tab.root, a, b);
+  return root === tab.root ? state : replaceRoot(state, tab.id, root);
+}
+
 /** Drags a seam. `gross` is the px the split divides, seams taken off. */
 export function resize(state: State, splitId: string, index: number, fraction: number, gross: number): State {
   const tab = activeTab(state);

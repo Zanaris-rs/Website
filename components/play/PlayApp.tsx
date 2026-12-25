@@ -46,6 +46,7 @@ import {
   splitPane,
   startGame,
   store,
+  swapLeaves as swapPanes,
   switchTab,
   tabById,
   toolInNewTab,
@@ -116,7 +117,7 @@ type Menu =
   | { kind: "login" }
   | { kind: "tabs"; x: number }
   | { kind: "tab"; id: string; x: number }
-  | { kind: "pane"; leafId: string; x: number; y: number }
+  | { kind: "pane"; leafId: string; x: number; y: number; next: readonly Neighbour[] }
   | { kind: "tool"; tool: ToolId; x: number; y: number };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
@@ -126,6 +127,8 @@ type Box = { left: number; top: number; width: number; height: number };
 /** A dashed box over the panes: where something would open, or land. */
 type Ghost = { box: Box; label: string; tone: "open" | "here" | "no" };
 type Flash = { leafId: string; label: string; seq: number };
+/** A pane beside another, found from where they are drawn: what "Swap with" offers, for those not dragging. */
+type Neighbour = { side: "left" | "right" | "above" | "below"; leafId: string };
 
 const SETTINGS_KEY = "zanaris.play.settings.v1";
 /** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
@@ -500,6 +503,28 @@ export default function PlayApp(props: Props) {
   }, []);
 
   const leafRect = useCallback((id: string): DOMRect | null => rootRef.current?.querySelector(`[data-leaf="${id}"]`)?.getBoundingClientRect() ?? null, []);
+
+  /** The panes touching this one on each side, the one sharing most of the edge on each. */
+  const neighboursOf = useCallback((id: string): Neighbour[] => {
+    const me = leafRect(id);
+    if (!me) return [];
+    const others = [...(rootRef.current?.querySelectorAll<HTMLElement>("[data-leaf]") ?? [])].filter((el) => el.dataset.leaf !== id);
+    const gap = SEAM + 4;
+    const found: Neighbour[] = [];
+    for (const side of ["left", "right", "above", "below"] as const) {
+      let best: { leafId: string; overlap: number } | null = null;
+      for (const el of others) {
+        const r = el.getBoundingClientRect();
+        const touching =
+          side === "left" ? Math.abs(r.right - me.left) <= gap : side === "right" ? Math.abs(r.left - me.right) <= gap : side === "above" ? Math.abs(r.bottom - me.top) <= gap : Math.abs(r.top - me.bottom) <= gap;
+        if (!touching) continue;
+        const overlap = side === "left" || side === "right" ? Math.min(r.bottom, me.bottom) - Math.max(r.top, me.top) : Math.min(r.right, me.right) - Math.max(r.left, me.left);
+        if (overlap > 20 && (!best || overlap > best.overlap)) best = { leafId: el.dataset.leaf!, overlap };
+      }
+      if (best) found.push({ side, leafId: best.leafId });
+    }
+    return found;
+  }, [leafRect]);
 
   /** The dashed box for a tool in the bar: the spot `whereWouldOpen` names, drawn before the click. */
   const ghostFor = useCallback(
@@ -1032,7 +1057,7 @@ export default function PlayApp(props: Props) {
         aria-label={`More for ${name}`}
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
-          setMenu((m) => (m?.kind === "pane" && m.leafId === leafId ? null : { kind: "pane", leafId, x: r.right - 250, y: r.bottom }));
+          setMenu((m) => (m?.kind === "pane" && m.leafId === leafId ? null : { kind: "pane", leafId, x: r.right - 250, y: r.bottom, next: neighboursOf(leafId) }));
         }}
       >
         <I.More />
@@ -1053,7 +1078,7 @@ export default function PlayApp(props: Props) {
       },
       onContextMenu: (e: React.MouseEvent) => {
         e.preventDefault();
-        setMenu({ kind: "pane", leafId: leaf.id, x: e.clientX, y: e.clientY });
+        setMenu({ kind: "pane", leafId: leaf.id, x: e.clientX, y: e.clientY, next: neighboursOf(leaf.id) });
       },
     };
 
@@ -1209,6 +1234,25 @@ export default function PlayApp(props: Props) {
         <div className={s.menuH}>{name}</div>
         <MenuItem icon={<I.SplitIcon />} label="Split right" hint="empty pane beside" onClick={() => split("right")} />
         <MenuItem icon={<I.SplitIcon down />} label="Split down" hint="empty pane below" onClick={() => split("bottom")} />
+        {m.next.length ? <div className={s.menuH}>Swap with</div> : null}
+        {m.next.map((n) => {
+          const other = findLeaf(tab.root, n.leafId);
+          if (!other) return null;
+          return (
+            <MenuItem
+              key={n.side}
+              icon={<I.SwapArrow side={n.side} />}
+              label={nameOf(other.content)}
+              hint={n.side}
+              onClick={() => {
+                setMenu(null);
+                setState((st) => swapPanes(st, m.leafId, n.leafId));
+                flashOn(m.leafId, "Swapped");
+              }}
+            />
+          );
+        })}
+        {m.next.length ? <div className={s.menuS} /> : null}
         {parent ? <MenuItem icon={<I.EvenOut />} label="Make these even" hint={`${parent.children.length} side by side`} onClick={() => { setMenu(null); setState((st) => evenSplit(st, parent.id)); }} /> : null}
         {target.content !== "game" && target.content !== "empty"
           ? <MenuItem icon={<I.ToNewTab />} label="Move to a new tab" onClick={() => {

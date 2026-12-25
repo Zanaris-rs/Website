@@ -236,3 +236,13 @@ export function SplitIcon({ down = false, size = 18 }: P & { down?: boolean }) {
     </svg>
   );
 }
+
+/** Swap with the pane on one side: the kit's triangle, pointing that way. */
+export function SwapArrow({ side, size = 18 }: P & { side: "left" | "right" | "above" | "below" }) {
+  const turn = { left: 0, above: 90, right: 180, below: 270 }[side];
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" style={{ transform: `rotate(${turn}deg)` }}>
+      <path d="M11.5 3.5L5 9l6.5 5.5z" fill="currentColor" />
+    </svg>
+  );
+}
