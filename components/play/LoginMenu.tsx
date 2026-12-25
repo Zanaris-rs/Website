@@ -161,7 +161,7 @@ export default function LoginMenu({
       <button type="button" className={s.menuI} onClick={onInvite}>
         <img src="/play/img/2528.png" alt="" />
         No account yet? I have an invite link
-        <span className={s.menuR}>→ Welcome pane</span>
+        <span className={s.menuR}>opens Welcome</span>
       </button>
     </div>
   );

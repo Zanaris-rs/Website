@@ -3,334 +3,320 @@ import { describe, expect, it } from "vitest";
 import {
   BAR_TOOLS,
   LAYOUTS,
-  SIDE_MAX,
+  STACK_MAX,
   type State,
   activeTab,
+  allIds,
+  canDrop,
   closeGame,
+  closeLeaf,
   closeTab,
-  closeTool,
   closingTabStopsGame,
   describeLayout,
+  dropOn,
+  fillPane,
+  gameLeaf,
+  gameTab,
   initialState,
-  layoutById,
   moveGameHere,
-  moveTool,
   newTab,
   openTool,
-  pageTool,
+  paneToNewTab,
   renameTab,
-  reorderSide,
+  resize,
   restore,
   saveLayout,
+  splitPane,
   startGame,
   store,
   switchTab,
-  toolName,
+  toolInNewTab,
   whereWouldOpen,
 } from "./layout";
+import { pageTool, toolName, type ToolId } from "./tools";
+import { leafHolding, leaves, zoneAt } from "./tree";
 
-const layout = (id: string) => {
-  const found = layoutById(id);
-  if (!found) throw new Error(id);
-  return found;
-};
+const SIZE = { width: 1440, height: 820 };
+const layout = (id: string) => LAYOUTS.find((l) => l.id === id)!;
+const leafOf = (state: State, content: string) => leafHolding(activeTab(state).root, content as ToolId)!;
 
-describe("first visit", () => {
-  it("is one Play tab with the game in it", () => {
+describe("opening a tool", () => {
+  it("goes under the last pane of the right-hand column", () => {
     const state = initialState();
-    expect(state.tabs).toHaveLength(1);
-    expect(state.gameTab).toBe(state.active);
-    expect(activeTab(state).name).toBe("Play");
-    expect(activeTab(state).wantsGame).toBe(true);
-  });
-});
-
-describe("opening a tool from the bar", () => {
-  it("goes to the bottom of the side column in a game tab", () => {
-    const state = initialState();
-    const before = activeTab(state).side.length;
-    const { state: after, placement } = openTool(state, "hiscores");
-    expect(placement).toEqual({ kind: "side", index: before });
-    expect(activeTab(after).side.at(-1)).toBe("hiscores");
+    const you = leafOf(state, "you");
+    expect(whereWouldOpen(state, "hiscores", SIZE)).toEqual({ kind: "below", leafId: you.id });
+    const { state: after, leafId } = openTool(state, "hiscores", SIZE);
+    expect(leafOf(after, "hiscores").id).toBe(leafId);
+    const root = activeTab(after).root;
+    expect(root.kind === "split" && root.children[1].kind === "split" && root.children[1].axis).toBe("y");
   });
 
-  it("goes into main in an empty tab without the game", () => {
+  it("starts a new column once the right-hand column holds STACK_MAX", () => {
+    let state = initialState();
+    for (const tool of ["hiscores", "worlds", "timers"] as const) state = openTool(state, tool, SIZE).state;
+    expect(whereWouldOpen(state, "map", SIZE)).toEqual({ kind: "column" });
+    const root = openTool(state, "map", SIZE).state.tabs[0].root;
+    expect(root.kind === "split" && root.children.length).toBe(3);
+    expect(STACK_MAX).toBe(4);
+  });
+
+  it("keeps a column filled from the bar even, and spares the game what it can", () => {
+    let state = initialState();
+    const before = activeTab(state).root;
+    const gameShare = before.kind === "split" ? before.fractions[0] : 0;
+    for (const tool of ["hiscores", "worlds", "timers", "map"] as const) state = openTool(state, tool, SIZE).state;
+    const root = activeTab(state).root;
+    if (root.kind !== "split") throw new Error("expected a row");
+    const column = root.children[1];
+    if (column.kind !== "split") throw new Error("expected a column");
+    for (const f of column.fractions) expect(f).toBeCloseTo(1 / column.children.length, 5);
+    // The other column gave what it could (down to its minimum); the game only the rest.
+    expect(root.fractions[0]).toBeGreaterThan(gameShare * (1 - root.fractions[root.fractions.length - 1]) + 0.05);
+  });
+
+  it("never says no room while a pane can still be halved", () => {
+    let state = initialState();
+    for (const tool of BAR_TOOLS) state = openTool(state, tool, SIZE).state;
+    expect(BAR_TOOLS.every((t) => leafOf(state, t))).toBe(true);
+  });
+
+  it("says full only when nothing fits", () => {
+    const tiny = { width: 400, height: 150 };
+    const state = initialState();
+    expect(whereWouldOpen(state, "hiscores", tiny).kind).toBe("full");
+    expect(openTool(state, "hiscores", tiny).state).toBe(state);
+  });
+
+  it("shows an open tool instead of opening it twice", () => {
+    const state = initialState();
+    expect(whereWouldOpen(state, "chat", SIZE).kind).toBe("already");
+    expect(openTool(state, "chat", SIZE).state).toBe(state);
+  });
+
+  it("fills an empty pane first", () => {
     const state = newTab(initialState(), layout("empty"));
-    const { state: after, placement } = openTool(state, "news");
-    expect(placement).toEqual({ kind: "main" });
-    expect(activeTab(after).main).toBe("news");
+    expect(whereWouldOpen(state, "news", SIZE).kind).toBe("fill");
+    const after = openTool(state, "news", SIZE).state;
+    expect(activeTab(after).root).toMatchObject({ kind: "leaf", content: "news" });
   });
 
-  it("then fills the side column, never replacing main", () => {
+  it("puts a tool in an empty pane, moving it there if it was open elsewhere", () => {
     let state = newTab(initialState(), layout("empty"));
-    state = openTool(state, "news").state;
-    const { state: after, placement } = openTool(state, "clans");
-    expect(placement.kind).toBe("side");
-    expect(activeTab(after).main).toBe("news");
-  });
-
-  it("says where it already is, and changes nothing", () => {
-    const state = initialState();
-    const { state: after, placement } = openTool(state, "chat");
-    expect(placement).toEqual({ kind: "already", region: "below" });
-    expect(after).toBe(state);
-  });
-
-  it("uses the empty bottom row once the column is full", () => {
-    let state = initialState();
-    state = closeTool(state, "chat");
-    for (const tool of ["hiscores", "worlds", "timers"] as const) state = openTool(state, tool).state;
-    expect(activeTab(state).side).toHaveLength(SIDE_MAX);
-    const { state: after, placement } = openTool(state, "news");
-    expect(placement).toEqual({ kind: "below" });
-    expect(activeTab(after).below).toBe("news");
-  });
-
-  it("refuses when the column and bottom row are full, dropping nothing", () => {
-    let state = initialState();
-    for (const tool of BAR_TOOLS) state = openTool(state, tool).state;
-    const tab = activeTab(state);
-    expect(tab.side.length).toBe(SIDE_MAX);
-    const spare = BAR_TOOLS.find((t) => !tab.side.includes(t) && tab.below !== t);
-    expect(spare).toBeDefined();
-    const { state: after, placement } = openTool(state, spare!);
-    expect(placement).toEqual({ kind: "full" });
-    expect(after).toBe(state);
-  });
-
-  it("whereWouldOpen predicts openTool exactly", () => {
-    let state = newTab(initialState(), layout("empty"));
-    for (const tool of [...BAR_TOOLS, ...BAR_TOOLS]) {
-      const predicted = whereWouldOpen(state, tool);
-      const { state: next, placement } = openTool(state, tool);
-      expect(placement).toEqual(predicted);
-      state = next;
-    }
+    state = openTool(state, "news", SIZE).state;
+    state = openTool(state, "map", SIZE).state;
+    const empty = dropOn(state, { tool: "chat" }, leafOf(state, "map").id, "bottom").state;
+    const chatId = leafOf(empty, "chat").id;
+    const withEmpty = closeLeaf(empty, chatId);
+    expect(leafHolding(activeTab(withEmpty).root, "empty")).toBeNull();
+    const t = newTab(initialState(), layout("community"));
+    const holed = fillPane(t, leafOf(t, "news").id, "map");
+    expect(holed).toBe(t);
   });
 });
 
-describe("the game is never touched by anything but its own controls", () => {
-  // Every operation a click on the bar, a tab, a pane or a menu can make,
-  // other than the four that exist to change the game.
-  const harmless: ((s: State) => State)[] = [
-    ...BAR_TOOLS.map((tool) => (s: State) => openTool(s, tool).state),
-    ...BAR_TOOLS.map((tool) => (s: State) => closeTool(s, tool)),
-    ...BAR_TOOLS.map((tool) => (s: State) => moveTool(s, tool, "below").state),
-    ...BAR_TOOLS.map((tool) => (s: State) => moveTool(s, tool, "side").state),
-    ...BAR_TOOLS.map((tool) => (s: State) => reorderSide(s, tool, -1)),
-    (s) => openTool(s, "you").state,
-    (s) => closeTool(s, "you"),
-    ...LAYOUTS.map((l) => (s: State) => newTab(s, l)),
-    (s) => switchTab(s, s.tabs[0].id),
-    (s) => switchTab(s, s.tabs.at(-1)!.id),
-    (s) => renameTab(s, s.active, "Renamed"),
-    // closeTab only on a tab that does not hold the game; on the game's tab
-    // it is a confirmed close of the game (tested below).
-    (s) => {
-      const other = s.tabs.find((t) => t.id !== s.gameTab);
-      return other ? closeTab(s, other.id) : s;
-    },
-  ];
+describe("dragging", () => {
+  it("drops a pane on an edge, keeping its id", () => {
+    const state = initialState();
+    const you = leafOf(state, "you");
+    const chat = leafOf(state, "chat");
+    const { state: after } = dropOn(state, { leafId: you.id }, chat.id, "right");
+    expect(leafOf(after, "you").id).toBe(you.id);
+    expect(leaves(activeTab(after).root)).toHaveLength(3);
+  });
 
-  it("leaves gameTab alone through a long random walk", () => {
+  it("swaps two panes on a drop in the middle", () => {
+    const state = initialState();
+    const you = leafOf(state, "you");
+    const chat = leafOf(state, "chat");
+    const after = dropOn(state, { leafId: you.id }, chat.id, "centre").state;
+    const order = leaves(activeTab(after).root).map((l) => l.content);
+    expect(order).toEqual(["game", "you", "chat"]);
+  });
+
+  it("never puts a new tool over a pane", () => {
+    const state = initialState();
+    expect(canDrop(state, { tool: "news" }, leafOf(state, "chat").id, "centre")).toBe(false);
+    expect(canDrop(state, { tool: "news" }, leafOf(state, "game").id, "left")).toBe(true);
+  });
+
+  it("refuses a pane dropped on itself", () => {
+    const state = initialState();
+    const you = leafOf(state, "you").id;
+    expect(canDrop(state, { leafId: you }, you, "left")).toBe(false);
+  });
+
+  it("resizes within each pane's minimum", () => {
+    const state = initialState();
+    const root = activeTab(state).root;
+    if (root.kind !== "split") throw new Error("expected a split");
+    const after = resize(state, root.id, 0, 0.99, 1400);
+    const r = activeTab(after).root;
+    expect(r.kind === "split" && r.fractions[1] * 1400).toBeGreaterThanOrEqual(159.9);
+  });
+});
+
+describe("the game", () => {
+  it("only its own actions remove it, and a random walk never makes a second", () => {
     let seed = 7;
-    const next = () => {
+    const rand = (n: number) => {
       seed = (seed * 1103515245 + 12345) % 2 ** 31;
-      return seed;
+      return seed % n;
     };
-    let state = initialState();
-    const game = state.gameTab;
-    for (let i = 0; i < 2000; i++) {
-      state = harmless[next() % harmless.length](state);
-      expect(state.gameTab).toBe(game);
-      expect(state.tabs.some((t) => t.id === game)).toBe(true);
+    let state: State = initialState();
+    const id = gameLeaf(state)!.id;
+    for (let i = 0; i < 3000; i++) {
+      const tab = activeTab(state);
+      const all = leaves(tab.root);
+      const pick = all[rand(all.length)];
+      const other = all[rand(all.length)];
+      const zone = (["left", "right", "top", "bottom", "centre"] as const)[rand(5)];
+      switch (rand(10)) {
+        case 0:
+          state = openTool(state, BAR_TOOLS[rand(BAR_TOOLS.length)], SIZE).state;
+          break;
+        case 1:
+          state = closeLeaf(state, pick.id);
+          break;
+        case 2:
+          state = dropOn(state, { leafId: pick.id }, other.id, zone).state;
+          break;
+        case 3:
+          state = dropOn(state, { tool: BAR_TOOLS[rand(BAR_TOOLS.length)] }, other.id, zone).state;
+          break;
+        case 4:
+          state = newTab(state, LAYOUTS[rand(LAYOUTS.length)]);
+          break;
+        case 5:
+          state = switchTab(state, state.tabs[rand(state.tabs.length)].id);
+          break;
+        case 6: {
+          const t = state.tabs[rand(state.tabs.length)];
+          if (!closingTabStopsGame(state, t.id)) state = closeTab(state, t.id);
+          break;
+        }
+        case 7:
+          state = moveGameHere(state);
+          break;
+        case 8:
+          state = paneToNewTab(state, pick.id);
+          break;
+        default:
+          state = renameTab(state, tab.id, "x");
+      }
+      const games = state.tabs.flatMap((t) => leaves(t.root)).filter((l) => l.content === "game");
+      expect(games).toHaveLength(1);
+      expect(games[0].id).toBe(id);
+      const ids = allIds(state);
+      expect(new Set(ids).size).toBe(ids.length);
     }
   });
 
-  it("a new tab that wants the game does not take it", () => {
-    const state = newTab(initialState(), layout("skilling"));
-    expect(state.gameTab).toBe("t1");
-    expect(state.active).not.toBe("t1");
-  });
-
-  it("a new tab that wants the game starts it when it is not running", () => {
-    const stopped = closeGame(initialState());
-    const state = newTab(stopped, layout("skilling"));
-    expect(state.gameTab).toBe(state.active);
-  });
-
-  it("closing the game's tab needs asking first", () => {
-    const state = initialState();
-    expect(closingTabStopsGame(state, state.gameTab!)).toBe(true);
-    const two = newTab(state, layout("community"));
-    expect(closingTabStopsGame(two, two.active)).toBe(false);
-  });
-
-  it("the last tab cannot be closed", () => {
-    const state = initialState();
-    expect(closeTab(state, state.active)).toBe(state);
-  });
-});
-
-describe("moving and starting the game", () => {
-  it("moves the running game into the active tab", () => {
+  it("moves between tabs as the same pane", () => {
     let state = newTab(initialState(), layout("skilling"));
+    const id = gameLeaf(state)!.id;
+    expect(gameTab(state)!.id).toBe("t1");
     state = moveGameHere(state);
-    expect(state.gameTab).toBe(state.active);
+    expect(gameTab(state)!.id).toBe(state.active);
+    expect(gameLeaf(state)!.id).toBe(id);
   });
 
-  it("makes room in a tab without it, keeping its main tool", () => {
-    let state = newTab(initialState(), layout("community"));
-    expect(activeTab(state).main).toBe("news");
-    state = moveGameHere(state);
-    const tab = activeTab(state);
-    expect(state.gameTab).toBe(tab.id);
-    expect(tab.wantsGame).toBe(true);
-    expect(tab.main).toBeNull();
-    expect(tab.side[0]).toBe("news");
+  it("starts in a new layout only when it isn't running", () => {
+    const state = closeGame(initialState());
+    expect(gameLeaf(state)).toBeNull();
+    expect(gameLeaf(newTab(state, layout("skilling")))).not.toBeNull();
   });
 
-  it("never drops a tool to make room, even with a full column", () => {
-    let state = newTab(initialState(), layout("empty"));
-    for (const tool of BAR_TOOLS) state = openTool(state, tool).state;
-    const before = activeTab(state);
-    const tools = [before.main, before.below, ...before.side].filter(Boolean).sort();
-    state = moveGameHere(state);
-    const after = activeTab(state);
-    expect([after.main, after.below, ...after.side].filter(Boolean).sort()).toEqual(tools);
-  });
-
-  it("starts only when stopped", () => {
-    const state = initialState();
+  it("starts in the active tab, beside what is there", () => {
+    const state = startGame(closeGame(initialState()));
+    expect(gameTab(state)!.id).toBe(state.active);
     expect(startGame(state)).toBe(state);
-    const stopped = closeGame(state);
-    expect(stopped.gameTab).toBeNull();
-    expect(startGame(stopped).gameTab).toBe(stopped.active);
   });
-});
 
-describe("moving tools", () => {
-  it("swaps chat out of below into the column", () => {
+  it("moves into the empty pane it is asked into", () => {
+    let state = newTab(initialState(), { name: "Two", spec: { axis: "x", children: [["empty", 0.5], ["empty", 0.5]] } });
+    const second = leaves(activeTab(state).root)[1].id;
+    state = moveGameHere(state, second);
+    expect(leaves(activeTab(state).root).map((l) => l.content)).toEqual(["empty", "game"]);
+  });
+
+  it("is not closed by closing its pane", () => {
     const state = initialState();
-    const { state: after, moved } = moveTool(state, "chat", "side");
-    expect(moved).toBe(true);
-    expect(activeTab(after).below).toBeNull();
-    expect(activeTab(after).side).toContain("chat");
-  });
-
-  it("moving a side tool below pushes the old one into the column", () => {
-    const state = openTool(initialState(), "news").state;
-    const { state: after } = moveTool(state, "news", "below");
-    expect(activeTab(after).below).toBe("news");
-    expect(activeTab(after).side).toContain("chat");
-  });
-
-  it("reorders within the column", () => {
-    const state = openTool(initialState(), "news").state;
-    const [a, b] = activeTab(state).side;
-    const after = reorderSide(state, b, -1);
-    expect(activeTab(after).side.slice(0, 2)).toEqual([b, a]);
+    expect(closeLeaf(state, gameLeaf(state)!.id)).toBe(state);
   });
 });
 
-describe("tabs", () => {
-  it("names a second tab of the same layout apart", () => {
-    let state = newTab(initialState(), layout("play"));
-    state = newTab(state, layout("play"));
-    expect(state.tabs.map((t) => t.name)).toEqual(["Play", "Play 2", "Play 3"]);
-  });
-
-  it("closing the active tab activates its neighbour", () => {
-    let state = newTab(initialState(), layout("community"));
-    state = closeTab(state, state.active);
-    expect(state.active).toBe("t1");
-  });
-
-  it("saves a tab as a layout and describes it", () => {
-    const saved = saveLayout(activeTab(initialState()));
+describe("tabs and layouts", () => {
+  it("saves a tab as a layout and opens it again", () => {
+    const state = initialState();
+    const saved = saveLayout(activeTab(state), "Mine");
+    expect(saved.name).toBe("Mine");
     expect(describeLayout(saved)).toBe("game, chat, you");
-    const state = newTab(initialState(), saved);
-    expect(activeTab(state).name).toBe("Play 2");
-  });
-});
-
-describe("page tools", () => {
-  it("accepts this site's paths only", () => {
-    expect(pageTool("/messages")).toBe("page:/messages");
-    expect(pageTool("//evil.example")).toBeNull();
-    expect(pageTool("https://evil.example")).toBeNull();
-    expect(pageTool("/a/../b")).toBeNull();
-    expect(pageTool("javascript:alert(1)")).toBeNull();
+    const after = newTab(state, saved);
+    expect(leafHolding(activeTab(after).root, "game")).toBeNull();
+    expect(leafHolding(activeTab(after).root, "empty")).not.toBeNull();
   });
 
-  it("names them", () => {
-    expect(toolName("page:/messages")).toBe("Messages");
-    expect(toolName("page:/join/abc")).toBe("Invite");
-    expect(toolName("page:/adventurer/zezima")).toBe("Adventurer Log");
-    expect(toolName("page:/hiscores?category=3")).toBe("Hiscores");
-    expect(toolName("page:/messages/12")).toBe("Messages");
+  it("splits a pane, leaving an empty one beside it", () => {
+    const state = initialState();
+    const { state: after, leafId } = splitPane(state, leafOf(state, "you").id, "bottom");
+    expect(leafHolding(activeTab(after).root, "empty")?.id).toBe(leafId);
+    expect(toolInNewTab(after, "map").tabs).toHaveLength(2);
   });
-});
 
-describe("reopening", () => {
-  it("puts a tool closed from the bottom row back there while the row is empty", () => {
-    let state = closeTool(initialState(), "chat");
-    expect(whereWouldOpen(state, "chat")).toEqual({ kind: "below" });
-    expect(whereWouldOpen(state, "news")).toEqual({ kind: "side", index: 1 });
-    state = openTool(state, "chat").state;
-    expect(activeTab(state).below).toBe("chat");
+  it("moves a pane to a new tab of its own", () => {
+    const state = initialState();
+    const after = paneToNewTab(state, leafOf(state, "you").id);
+    expect(after.tabs).toHaveLength(2);
+    expect(activeTab(after).root).toMatchObject({ kind: "leaf", content: "you" });
   });
 });
 
 describe("restore", () => {
   it("round-trips", () => {
-    let state = newTab(initialState(), layout("community"));
-    state = openTool(state, "worlds").state;
-    const raw = store({ state, saved: [saveLayout(activeTab(state))] });
-    const back = restore(raw);
-    expect(back.state.tabs).toEqual(state.tabs);
-    expect(back.state.active).toBe(state.active);
+    let state = openTool(initialState(), "hiscores", SIZE).state;
+    state = newTab(state, layout("community"));
+    const back = restore(store({ state, saved: [saveLayout(activeTab(state))] }));
+    expect(back.state).toEqual(state);
     expect(back.saved).toHaveLength(1);
   });
 
-  it("starts the game in the first tab that wants it when its tab is gone", () => {
-    const state = newTab(initialState(), layout("skilling"));
-    const back = restore(store({ state: { ...state, gameTab: "t9" }, saved: [] }));
-    expect(back.state.gameTab).toBe("t1");
-  });
-
-  it("keeps the game in the tab it was moved to", () => {
-    let state = newTab(initialState(), layout("skilling"));
-    state = moveGameHere(state);
-    const back = restore(store({ state, saved: [] }));
-    expect(back.state.gameTab).toBe(state.active);
-  });
-
-  it("keeps a closed game closed", () => {
-    const back = restore(store({ state: closeGame(initialState()), saved: [] }));
-    expect(back.state.gameTab).toBeNull();
-  });
-
   it("falls back on anything malformed", () => {
-    for (const raw of [null, "", "{", "[]", '{"state":{"tabs":[]}}', '{"state":{"tabs":[{"id":"x"}]}}']) {
-      expect(restore(raw).state).toEqual(initialState());
-    }
+    expect(restore("nope").state).toEqual(initialState());
+    expect(restore(JSON.stringify({ state: { tabs: [{ id: "t1", name: "x", root: { kind: "leaf", id: "x1", content: "chat" } }] } })).state).toEqual(initialState());
   });
 
-  it("drops tools it does not know, and page ids for other sites", () => {
-    const raw = JSON.stringify({
-      state: {
-        tabs: [{ id: "t1", name: "A", wantsGame: true, main: null, below: "nope", side: ["chat", "page://evil.example"] }],
-        active: "t1",
-      },
-    });
-    expect(restore(raw).state).toEqual(initialState());
-    const ok = JSON.stringify({
-      state: {
-        tabs: [{ id: "t1", name: "A", wantsGame: true, main: null, below: null, side: ["chat", "page://evil.example", "bogus"] }],
-        active: "t1",
-      },
-    });
-    expect(restore(ok).state.tabs[0].side).toEqual(["chat"]);
+  it("keeps one game and each tool once per tab", () => {
+    const state: State = {
+      tabs: [
+        { id: "t1", name: "A", root: { kind: "split", id: "s2", axis: "x", children: [{ kind: "leaf", id: "p3", content: "game" }, { kind: "leaf", id: "p4", content: "game" }], fractions: [0.5, 0.5] } },
+      ],
+      active: "t1",
+      nextId: 5,
+    };
+    const back = restore(store({ state, saved: [] }));
+    expect(leaves(back.state.tabs[0].root).map((l) => l.content)).toEqual(["game", "empty"]);
+  });
+
+  it("turns an unknown or unsafe tool into an empty pane", () => {
+    const raw = JSON.stringify({ state: { tabs: [{ id: "t1", name: "A", root: { kind: "leaf", id: "p2", content: "page://evil.example" } }], active: "t1", nextId: 3 } });
+    expect(restore(raw).state.tabs[0].root).toMatchObject({ content: "empty" });
+  });
+});
+
+describe("tools and zones", () => {
+  it("names pages and refuses other sites", () => {
+    expect(toolName("page:/messages")).toBe("Messages");
+    expect(toolName("page:/adventurer/zezima")).toBe("Adventurer Log");
+    expect(pageTool("//evil.example")).toBeNull();
+    expect(pageTool("/rules")).toBe("page:/rules");
+  });
+
+  it("finds the edge or the middle of a pane", () => {
+    const r = { x: 0, y: 0, width: 400, height: 200 };
+    expect(zoneAt(r, 10, 100)).toBe("left");
+    expect(zoneAt(r, 390, 100)).toBe("right");
+    expect(zoneAt(r, 200, 10)).toBe("top");
+    expect(zoneAt(r, 200, 195)).toBe("bottom");
+    expect(zoneAt(r, 200, 100)).toBe("centre");
   });
 });

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { NavArrow, OpenExternal, Reload } from "./Glyphs";
 import s from "./Play.module.css";
 
 /**
@@ -46,7 +47,7 @@ export default function PagePane({
 }: {
   /** Where the pane opens, when it has no trail of its own yet. Read once. */
   start: string;
-  /** The trail it had before it was moved, so ← → survive a move. Read once. */
+  /** The trail it had before it was moved, so back and forward survive a move. Read once. */
   saved: Trail | undefined;
   /** Hosts of the game worlds: a link to one is a link to the game. */
   gameHosts: readonly string[];
@@ -204,10 +205,10 @@ export default function PagePane({
     <div className={s.pbFlush}>
       <div className={s.pageBar}>
         <button type="button" className={s.pbtn} disabled={at === 0} title="Back, in this pane only" aria-label="Back in this pane" onClick={() => step(-1)}>
-          ←
+          <NavArrow />
         </button>
         <button type="button" className={s.pbtn} disabled={at >= stack.length - 1} title="Forward, in this pane only" aria-label="Forward in this pane" onClick={() => step(1)}>
-          →
+          <NavArrow forward />
         </button>
         <button
           type="button"
@@ -222,13 +223,13 @@ export default function PagePane({
             }
           }}
         >
-          ↻
+          <Reload />
         </button>
         <span className={s.pagePath} title={current}>
           zanaris.rs{current}
         </span>
-        <a className={s.pbtn} href={current} target="_blank" rel="noopener" title="Open this page in a new browser tab">
-          New browser tab ↗
+        <a className={s.pbtn} href={current} target="_blank" rel="noopener" title="Open this page in a new browser tab" aria-label="Open this page in a new browser tab">
+          <OpenExternal />
         </a>
       </div>
       <iframe ref={frame} className={s.pageFrame} src={initial} title={`Page: ${current}`} onLoad={onLoad} />

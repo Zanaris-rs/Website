@@ -35,10 +35,12 @@
   --red-lit: #c8503f;
   --alarm: #ff5a48;
   --menu: #2a2620;
-  --hover: #4a6fa5;
+  --tab-down: #332d24;
+  --outline: #3a3428;
+  /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
+  --hov: rgba(101, 92, 75, 0.4);
+  --lit-hov: #726853;
   --px: "Pixelify Sans", "Trebuchet MS", Arial, sans-serif;
-  --side: 340px;
-  --below: 230px;
 
   position: fixed;
   inset: 0;
@@ -79,11 +81,14 @@
   text-shadow: inherit;
 }
 
+/* The kit's focus ring: one gold pixel just inside the edge, keyboard only. */
 .app button:focus-visible,
 .app a:focus-visible,
-.app input:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
+.app input:focus-visible,
+.app select:focus-visible,
+.app [tabindex]:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
 }
 
 :where(.app) input,
@@ -102,7 +107,24 @@
   white-space: nowrap;
 }
 
-/* ---- the top row: app, tabs, what's open in this tab, you ---- */
+/*
+ * ---- states: one set, everywhere ----
+ *
+ * Every control in the window takes these, the kit's own (its renderer's
+ * `hover:bg-stone-lit/40 hover:text-cream`, `.tab-on`, `.btn:active`):
+ *
+ *   rest     quiet text (dim), no fill
+ *   hover    cream text on a wash of lit stone (--hov)
+ *   pressed  pushed in: the darker tab stone, bevel inverted where there is one
+ *   open     a menu it opened is showing, or it is the selected tab: lit stone
+ *   lit      a tool open in this tab: lit stone, gold text, a gold line on top;
+ *            hovering a lit one lifts it a little further (--lit-hov)
+ *   focus    a 1px gold line just inside the edge (keyboard only)
+ *
+ * Icons are the kit's (`Icons.tsx`) at 18px; sprites from the game at 18px.
+ */
+
+/* ---- the top row: app, tabs, what you can open, you ---- */
 
 .bar {
   flex: none;
@@ -127,15 +149,47 @@
   margin: 0 3px;
 }
 
-.appbtn {
+/* A borderless button that opens a menu: the app menu, you. */
+.flatBtn {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   height: 32px;
-  padding: 0 9px 0 3px;
+  color: var(--cream);
   font: 700 14px Arial, sans-serif;
-  border: 2px solid transparent;
+  border: 2px solid transparent !important;
+}
+
+.flatBtn svg {
+  color: var(--dim);
+}
+
+.flatBtn:hover {
+  background: var(--hov) !important;
+}
+
+.flatBtn:hover svg {
+  color: var(--cream);
+}
+
+.flatBtn:active {
+  background: var(--tab-down) !important;
+}
+
+.flatBtn[aria-expanded="true"] {
+  background: var(--lit) !important;
+  border-color: var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+}
+
+.flatBtn[aria-expanded="true"] svg {
+  color: var(--cream);
+}
+
+.appbtn {
+  padding: 0 6px 0 3px !important;
 }
 
 .appbtn img {
@@ -144,24 +198,32 @@
   image-rendering: pixelated;
 }
 
-.caret {
-  color: var(--faint);
-  font-size: 10px;
+/* A raised square button: + and the tab list. */
+.squareBtn {
+  flex: none;
+  display: inline-grid !important;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--dim);
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
 }
 
-.appbtn:hover,
-.who:hover {
-  border-color: var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
+.squareBtn:hover {
+  background: var(--lit) !important;
+  color: var(--cream);
 }
 
-.appbtn[aria-expanded="true"],
-.who[aria-expanded="true"] {
-  background: var(--lit);
-  border-color: var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
+.squareBtn:active,
+.squareBtn[aria-expanded="true"] {
+  background: var(--lit) !important;
+  color: var(--cream);
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
 }
 
 .tabsWrap {
@@ -183,25 +245,42 @@
 
 .tab {
   flex: 0 1 auto;
-  min-width: 104px;
-  max-width: 170px;
+  min-width: 112px;
+  max-width: 180px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 32px;
-  padding: 0 4px 0 11px;
+  padding: 0 4px 0 7px;
   background: var(--tab);
   color: var(--dim);
   font: 14px Arial, sans-serif;
-  border: 2px solid var(--ed);
+  border: 1px solid var(--ed);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
   position: relative;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--cream);
+  background: #3d362b;
+}
+
+.tab:active {
+  background: var(--tab-down);
 }
 
 .tab[aria-selected="true"] {
   background: var(--lit);
   color: var(--cream);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tab:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -3px;
 }
 
 /* The game's tab stays in sight when the strip scrolls. */
@@ -209,7 +288,34 @@
   position: sticky;
   left: 0;
   z-index: 2;
-  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.7);
+}
+
+.tabIcon {
+  flex: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
+}
+
+.tab[aria-selected="true"] .tabIcon,
+.tab:hover .tabIcon {
+  opacity: 1;
+}
+
+.tabIcon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tabIcon .gameDot {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
 }
 
 .tabName {
@@ -237,54 +343,38 @@
   box-shadow: 0 0 0 1px #000;
 }
 
+/* The close inside a tab sits back with its tab until the pointer is on it (the kit's `.tab-close`). */
 .tabX {
-  display: inline-grid;
+  flex: none;
+  display: inline-grid !important;
   place-items: center;
   width: 20px;
   height: 20px;
-  font-size: 12px;
-  color: var(--faint);
 }
 
-.tab[aria-selected="true"] .tabX {
-  color: var(--cream);
+.tabX svg {
+  opacity: 0.55;
+}
+
+.tab[aria-selected="true"] .tabX svg,
+.tab:hover .tabX svg {
+  opacity: 0.85;
 }
 
 .tabX:hover {
-  background: var(--red);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.25) !important;
 }
 
-.plus {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  color: var(--gold);
-  font: 400 19px Arial, sans-serif;
-  border: 2px solid var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
-}
-
-.plus[aria-expanded="true"] {
-  background: var(--lit);
-}
-
-.stripLabel {
-  flex: none;
-  color: var(--dim);
-  font-size: 12px;
-  white-space: nowrap;
+.tabX:hover svg {
+  opacity: 1;
 }
 
 .tools {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   display: flex;
-  border: 2px solid var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
+  border: 1px solid var(--ed);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
   background: var(--tab);
 }
 
@@ -293,12 +383,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 9px;
+  height: 32px;
+  padding: 0 9px !important;
   color: var(--dim);
   font: 13px Arial, sans-serif;
   border-right: 1px solid var(--ed) !important;
   white-space: nowrap;
+  touch-action: none;
 }
 
 .tool:last-child {
@@ -310,28 +401,43 @@
   height: 18px;
   object-fit: contain;
   image-rendering: pixelated;
-  opacity: 0.6;
+  opacity: 0.7;
+  -webkit-user-drag: none;
 }
 
 .tool:hover {
   color: var(--cream);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hov) !important;
 }
 
-.tool:hover img {
+.tool:hover img,
+.tool[aria-pressed="true"] img {
   opacity: 1;
 }
 
+.tool:active {
+  background: var(--tab-down) !important;
+}
+
 .tool[aria-pressed="true"] {
-  background: var(--lit);
+  background: var(--lit) !important;
   color: var(--gold);
-  box-shadow: inset 0 3px 0 var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.tool[aria-pressed="true"]:hover {
+  background: var(--lit-hov) !important;
+}
+
+.tool:focus-visible {
+  outline: 1px solid var(--gold) !important;
+  outline-offset: -3px !important;
 }
 
 .badge {
   /* Over the button's corner, so a badge appearing never shifts the strip. */
   position: absolute;
-  top: -3px;
+  top: -4px;
   right: -2px;
   z-index: 2;
   pointer-events: none;
@@ -346,25 +452,13 @@
   text-shadow: none;
 }
 
+.who {
+  margin-left: 6px;
+  padding: 0 6px 0 4px !important;
+}
+
 .whoName {
   white-space: nowrap;
-}
-
-.tool[aria-pressed="true"] img {
-  opacity: 1;
-}
-
-
-.who {
-  flex: none;
-  margin-left: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 8px 0 4px;
-  font: 700 14px Arial, sans-serif;
-  border: 2px solid transparent;
 }
 
 .new {
@@ -375,17 +469,8 @@
 .login {
   flex: none;
   margin-left: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 14px;
-  background: var(--red) !important;
-  color: #fff !important;
-  font: 400 16px var(--px) !important;
-  border: 2px solid var(--red-edge) !important;
-  border-top-color: var(--red-lit) !important;
-  border-left-color: var(--red-lit) !important;
+  height: 32px !important;
+  font-size: 16px !important;
 }
 
 /* ---- menus ---- */
@@ -398,13 +483,15 @@
   padding: 4px 0;
   background: var(--menu);
   border: 1px solid #000;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 24px rgba(0, 0, 0, 0.6);
   font: 13px Arial, sans-serif;
   text-shadow: none;
 }
 
 .menuH {
-  padding: 6px 14px 3px;
+  padding: 6px 12px 3px;
   font: 700 11px Arial, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -416,47 +503,78 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  padding: 5px 14px 5px 12px !important;
+  min-height: 30px;
+  padding: 4px 12px 4px 8px !important;
   text-align: left;
-  color: var(--cream);
+  color: var(--cream) !important;
+  text-decoration: none !important;
 }
 
 .menuI:disabled {
-  color: var(--faint);
+  color: var(--faint) !important;
   cursor: default;
-  background: none !important;
+}
+
+.menuI:disabled .menuIcon {
+  opacity: 0.45;
 }
 
 .menuI:not(:disabled):hover,
 .menuI:focus-visible {
-  background: var(--hover) !important;
-  color: #fff;
+  background: var(--lit) !important;
   outline: none !important;
 }
 
-.menuI img {
-  width: 16px;
-  height: 16px;
+.menuI:not(:disabled):active {
+  background: var(--tab-down) !important;
+}
+
+.menuIcon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+}
+
+.menuI:hover .menuIcon,
+.menuI:focus-visible .menuIcon {
+  color: var(--cream);
+}
+
+.menuIcon img {
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   image-rendering: pixelated;
 }
 
-.menuK {
-  width: 16px;
-  text-align: center;
-  color: var(--gold);
+.menuL {
+  min-width: 0;
 }
 
 .menuR {
   margin-left: auto;
   padding-left: 12px;
+  display: inline-flex;
+  align-items: center;
   color: var(--faint);
   font-size: 12px;
   white-space: nowrap;
 }
 
-.menuI:hover .menuR {
-  color: #dfe7f5;
+.menuI:hover .menuR,
+.menuI:focus-visible .menuR {
+  color: var(--dim);
+}
+
+.menuRed:not(:disabled):hover {
+  background: var(--red) !important;
+}
+
+.menuRed:not(:disabled):hover .menuR {
+  color: #f1d0cc;
 }
 
 .menuS {
@@ -467,17 +585,24 @@
 }
 
 .menuNote {
-  padding: 4px 14px 7px;
+  padding: 4px 12px 7px;
+  margin: 0;
   color: var(--faint);
   font-size: 12px;
   line-height: 1.4;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
 }
 
 .menuCard {
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 8px 14px 10px;
+  padding: 8px 12px 10px;
 }
 
 .layoutRow {
@@ -495,16 +620,13 @@
 }
 
 .menuI:hover .layoutText small {
-  color: #dfe7f5;
+  color: var(--dim);
 }
 
-/* a tiny drawing of a layout: main, below, side */
+/* a tiny drawing of a layout, the same tree */
 .mini {
   flex: none;
-  display: grid;
-  grid-template-columns: 1fr 12px;
-  grid-template-rows: 1fr 6px;
-  gap: 2px;
+  display: flex;
   width: 40px;
   height: 28px;
   margin-top: 2px;
@@ -512,7 +634,25 @@
   background: #000;
 }
 
+.miniX,
+.miniY {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.miniY {
+  flex-direction: column;
+}
+
+.miniCell {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
 .mini i {
+  flex: 1;
   display: block;
   background: var(--lit);
 }
@@ -523,73 +663,134 @@
 
 .mini .miniNone {
   background: transparent;
+  outline: 1px dashed #4a4235;
+  outline-offset: -1px;
 }
 
-/* ---- the window's body: main, below, side ---- */
+/* ---- the tab's panes: a tree of rows and columns ---- */
 
 .body {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--side);
-  grid-template-rows: minmax(0, 1fr) var(--below);
-  grid-template-areas:
-    "main side"
-    "below side";
-  gap: 4px;
+  display: flex;
   padding: 4px;
   position: relative;
 }
 
-.body.noBelow {
-  grid-template-rows: minmax(0, 1fr) 0;
-  row-gap: 0;
-}
-
-.body.noSide {
-  grid-template-columns: minmax(0, 1fr) 0;
-  column-gap: 0;
-}
-
-.mainArea {
-  grid-area: main;
+.root {
+  flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
 }
 
-.belowArea {
-  grid-area: below;
+.splitX,
+.splitY {
+  flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
 }
 
-.sideArea {
-  grid-area: side;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
+.splitY {
   flex-direction: column;
-  gap: 4px;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/*
+ * A seam: the gap between two panes, and the handle that resizes them. Like
+ * the kit's `.grip`, it paints nothing at rest (the dark gap is the divider)
+ * and lights under the pointer or the keyboard.
+ */
+.seamX,
+.seamY {
+  flex: none;
+  touch-action: none;
   position: relative;
-  overflow-y: auto;
-  scrollbar-color: var(--lit) var(--ink);
 }
 
-/* Panes share the column's height. Up to four always fit; a pane never gets
-   smaller than its header and a few lines. */
-.sideArea > * {
-  flex: 1 1 0;
-  min-height: 120px;
+.seamX {
+  width: 6px;
+  cursor: ew-resize;
 }
 
-.flashBox {
+.seamY {
+  height: 6px;
+  cursor: ns-resize;
+}
+
+/* A wider target than the gap it draws: 4px either side. */
+.seamX::before,
+.seamY::before {
+  content: "";
   position: absolute;
+  inset: 0 -3px;
+}
+
+.seamY::before {
+  inset: -3px 0;
+}
+
+.seamX:hover,
+.seamY:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.seamX:active,
+.seamY:active {
+  background: rgba(255, 225, 57, 0.45);
+}
+
+.seamX:focus-visible,
+.seamY:focus-visible {
+  outline: none !important;
+  background: var(--gold);
+}
+
+/* While a drag runs: over everything, so a frame under the pointer can't take it. */
+.shield {
+  position: fixed;
   inset: 0;
+  z-index: 55;
+  cursor: grabbing;
+}
+
+.shieldX {
+  cursor: ew-resize;
+}
+
+.shieldY {
+  cursor: ns-resize;
+}
+
+.dragChip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 5px;
+  background: var(--lit);
+  border: 1px solid #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: var(--gold);
+  font: 400 15px var(--px);
   pointer-events: none;
-  min-height: 0 !important;
-  flex: none !important;
+  transform: translate(-999px, -999px);
+}
+
+.dragChip img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 /* ---- panes ---- */
@@ -621,21 +822,77 @@
   }
 }
 
+/* What just happened to a pane, on the pane, then gone. */
+.flashTag {
+  position: absolute;
+  top: 34px;
+  right: 6px;
+  z-index: 8;
+  padding: 2px 8px;
+  background: var(--gold);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
+  pointer-events: none;
+  animation: tag 2.2s ease-out forwards;
+}
+
+@keyframes tag {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 .ph {
   flex: none;
   display: flex;
   align-items: center;
   gap: 6px;
   height: 32px;
-  padding: 0 3px 0 7px;
+  padding: 0 3px 0 2px;
   border-bottom: 2px solid var(--ed);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
-.ph img {
+.ph:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ph button,
+.ph a {
+  cursor: pointer;
+}
+
+.ph > img,
+.phIcon {
+  flex: none;
   width: 18px;
   height: 18px;
   object-fit: contain;
   image-rendering: pixelated;
+  color: var(--dim);
+  display: inline-grid;
+  place-items: center;
+}
+
+.grip {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  color: var(--faint);
+  overflow: hidden;
+}
+
+.ph:hover .grip {
+  color: var(--cream);
 }
 
 .pn {
@@ -646,6 +903,10 @@
   text-overflow: ellipsis;
   min-width: 0;
   flex: 0 1 auto;
+}
+
+.pnQuiet {
+  color: var(--dim);
 }
 
 .pm {
@@ -661,33 +922,64 @@
   flex: 1;
 }
 
+/* A small square button with an icon: in pane headers, page bars, timers, menus. */
+.iconBtn,
 .pbtn {
   flex: none;
-  display: inline-grid !important;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 5px !important;
-  color: var(--gold);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px !important;
+  color: var(--dim) !important;
   font: 12px Arial, sans-serif;
-  border: 2px solid var(--ed) !important;
-  border-top-color: var(--el) !important;
-  border-left-color: var(--el) !important;
   white-space: nowrap;
+  text-decoration: none !important;
 }
 
+.iconBtn img,
+.pbtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+
+.iconBtn:hover,
 .pbtn:hover {
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.iconBtn:hover img,
+.pbtn:hover img {
+  opacity: 1;
+}
+
+.iconBtn:active,
+.pbtn:active {
+  background: var(--tab-down) !important;
+}
+
+.iconBtn[aria-expanded="true"] {
+  color: var(--cream) !important;
   background: var(--lit) !important;
 }
 
+.iconBtn:disabled,
 .pbtn:disabled {
-  color: var(--faint);
+  color: var(--faint) !important;
+  opacity: 0.5;
   cursor: default;
   background: none !important;
 }
 
 .pbtnText {
   font: 400 14px var(--px);
+  color: var(--gold);
 }
 
 .pb {
@@ -706,7 +998,7 @@
   overflow: hidden;
 }
 
-/* the game's place in its tab: black, the frame is laid over it */
+/* the game's place in its pane: black, the frame is laid over it */
 .gameSlot {
   flex: 1;
   min-height: 0;
@@ -728,149 +1020,172 @@
   border: 0;
 }
 
-/* a placeholder where something could be */
-.empty {
+/* an empty pane: what can go in it */
+.launch {
   flex: 1;
+  min-height: 0;
+  overflow: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 10px;
-  padding: 24px;
-  text-align: center;
+  padding: 12px;
   color: var(--dim);
   background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.12) 0 8px, transparent 8px 16px);
 }
 
-.empty h2 {
-  margin: 0;
-  font: 400 20px var(--px);
-  color: var(--gold);
+.launchGame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--well);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+  color: var(--cream);
 }
 
-.empty p {
-  margin: 0;
-  max-width: 440px;
+.launchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 4px;
 }
 
-/* where a tool would open, drawn while the bar is hovered */
+.launchItem {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px !important;
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+  color: var(--cream);
+  text-align: left;
+}
+
+.launchItem img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.launchItem:hover {
+  background: var(--lit) !important;
+}
+
+.launchItem:active {
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.launchNote {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* where something would open or land: drawn while the bar is hovered or a drag runs */
 .ghost {
-  flex: 1 1 0;
-  min-height: 70px;
+  position: absolute;
+  z-index: 6;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 2px dashed var(--gold);
-  background: rgba(255, 225, 57, 0.08);
+  background: rgba(255, 225, 57, 0.1);
+  pointer-events: none;
+  padding: 8px;
+}
+
+.ghost span {
+  padding: 3px 8px;
+  background: rgba(0, 0, 0, 0.75);
   color: var(--gold);
   font: 400 15px var(--px);
   text-align: center;
-  padding: 8px;
-  pointer-events: none;
 }
 
-.ghostSide,
-.ghostBelow {
-  position: absolute;
-  z-index: 6;
-}
-
-.ghostSide {
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  width: var(--side);
-}
-
-.ghostBelow {
-  left: 4px;
-  bottom: 4px;
-  height: var(--below);
-}
-
-
-
-.ghostRing {
-  position: absolute;
-  inset: -2px;
-  z-index: 7;
+.ghostHere {
   border: 3px solid var(--gold);
-  pointer-events: none;
-  display: flex;
+  background: none;
   align-items: flex-end;
   justify-content: flex-end;
+  padding: 0;
 }
 
-.ghostRing span {
+.ghostHere span {
   background: var(--gold);
   color: #000;
   text-shadow: none;
   font: 700 12px Arial, sans-serif;
-  padding: 2px 6px;
 }
 
-/* ---- the status line ---- */
+.ghostNo {
+  border-color: var(--faint);
+  background: rgba(0, 0, 0, 0.25);
+}
 
-.status {
-  flex: none;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 10px;
-  background: var(--stone);
-  border-top: 2px solid var(--ed);
-  font-size: 12px;
+.ghostNo span {
   color: var(--dim);
 }
 
-.statusNew {
-  color: var(--cream);
-  background: var(--lit);
-  box-shadow: 0 0 0 2px var(--gold);
-  padding: 2px 8px;
-  animation: statusIn 0.3s ease-out;
+/* ---- a note: an undo, a refusal, news from another browser tab ---- */
+
+.note {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 45;
+  transform: translateX(-50%);
+  max-width: min(560px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 12px;
+  background: var(--menu);
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 20px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  animation: noteIn 0.18s ease-out;
 }
 
-.statusMsg.statusNew b {
+.noteBad {
+  box-shadow:
+    inset 3px 0 0 var(--warn),
+    0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.noteText b {
   color: var(--gold);
-}
-
-@keyframes statusIn {
-  from {
-    box-shadow: 0 0 0 6px var(--gold);
-  }
-}
-
-.statusUndo {
-  flex: none;
-  color: var(--gold) !important;
-  text-decoration: underline;
-  font-size: 12px;
-}
-
-.statusMsg {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.statusMsg b {
-  color: var(--cream);
   font-weight: 400;
 }
 
-.statusMsg.bad {
-  color: var(--warn);
+.noteBtn {
+  flex: none;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px !important;
+  color: var(--gold) !important;
+  font: 400 15px var(--px);
 }
 
-.statusGame {
-  margin-left: auto;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.noteBtn:hover {
+  background: var(--hov) !important;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
 }
 
 /* ---- dialogs ---- */
@@ -887,6 +1202,9 @@
 
 .dialog {
   width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
   background: var(--stone);
   border: 2px solid var(--ed);
   border-top-color: var(--el);
@@ -894,12 +1212,21 @@
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
 }
 
-.dialog h2 {
+.dialogHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  min-height: 38px;
+  border-bottom: 2px solid var(--ed);
+}
+
+.dialogHead h2 {
+  flex: 1;
   margin: 0;
-  padding: 8px 12px;
   font: 400 18px var(--px);
   color: var(--gold);
-  border-bottom: 2px solid var(--ed);
 }
 
 .dialogBody {
@@ -907,6 +1234,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow: auto;
 }
 
 .dialogBody p {
@@ -919,6 +1247,10 @@
   justify-content: flex-end;
   gap: 8px;
   padding: 0 12px 12px;
+}
+
+.helpSheet {
+  width: min(620px, calc(100vw - 32px));
 }
 
 /* ---- shared bits inside panes ---- */
@@ -944,6 +1276,13 @@
   background: var(--lit) !important;
 }
 
+/* Pressed: the light hasn't moved, the surface has, so the bevel's edges trade places. */
+.btn:active:not(:disabled) {
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
 .btn:disabled {
   color: var(--faint) !important;
   cursor: default;
@@ -959,6 +1298,21 @@
 
 .btnRed:hover {
   background: #bd1408 !important;
+}
+
+.btnRed:active:not(:disabled) {
+  border-color: var(--red-lit) !important;
+  border-top-color: var(--red-edge) !important;
+  border-left-color: var(--red-edge) !important;
+}
+
+.btnQuietLink {
+  color: var(--link) !important;
+  padding: 0 4px !important;
+}
+
+.btnQuietLink:hover {
+  text-decoration: underline;
 }
 
 .btnQuiet {
@@ -1304,18 +1658,12 @@ table.table tr:last-child td {
 }
 
 @media (max-width: 1240px) {
-  .stripLabel {
-    display: none;
-  }
   .toolName {
     display: none;
   }
 }
 
 @media (max-width: 1000px) {
-  .app {
-    --side: 290px;
-  }
   .whoName {
     display: none;
   }
@@ -1323,7 +1671,8 @@ table.table tr:last-child td {
 
 @media (prefers-reduced-motion: reduce) {
   .flash,
-  .clockAlarm {
+  .clockAlarm,
+  .note {
     animation: none;
   }
   .flash {

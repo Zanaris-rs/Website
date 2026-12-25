@@ -12,17 +12,18 @@ import { RANK_NAMES, type Rank } from "@/lib/clans/ranks";
 import { CATEGORIES } from "@/lib/hiscores/categories";
 import { displayName, formatNumber } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
-import { pagePath, pageTool, type ToolId } from "@/lib/play/layout";
+import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { skillIconSrc, statOfCategory } from "@/lib/skills/icons";
 import type { WorldEntry } from "@/lib/worlds";
 
+import { Close, NavArrow, OpenExternal, Pause, Play, Reload } from "./Glyphs";
 import type { Chat } from "./useChat";
 import { formatClock, secondsLeft, type Timers } from "./useTimers";
 import s from "./Play.module.css";
 
 /** What a tool pane may ask of the window. */
 export type PlayCtx = {
-  /** Where a tool would open in this tab, in the bar’s words (“→ right column”). */
+  /** Where a tool would open in this tab, in a few words (“new column”). */
   readonly hint: (tool: ToolId) => string;
   readonly account: PlayAccount | null;
   readonly invite: string | null;
@@ -31,13 +32,14 @@ export type PlayCtx = {
   /** Open a tool in this tab by the same rules as the bar, and say where it went. */
   open(tool: ToolId): void;
   openLogin(): void;
+  openHelp(): void;
   signOut(): void;
   readonly worlds: readonly WorldEntry[];
   readonly world: number;
   readonly gameRunning: boolean;
   /** `offline`: the world did not answer, so the confirm can say so. */
   switchWorld(id: number, offline?: boolean): void;
-  /** Says something in the status line. */
+  /** Says something, briefly, in a note over the window. */
   say(text: React.ReactNode): void;
   readonly news: readonly NewsItem[];
   readonly chat: Chat;
@@ -196,7 +198,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
           </p>
           <div className={s.row} style={{ marginTop: 8 }}>
             <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => openInviteTab(ctx, ctx.invite!)}>
-              Open my invite ↗
+              Open my invite <OpenExternal size={16} />
             </button>
           </div>
           <p className={`${s.p} ${s.small} ${s.dim}`} style={{ marginTop: 6 }}>
@@ -225,7 +227,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
             onChange={(e) => setCode(e.target.value)}
           />
           <button type="submit" className={s.btn}>
-            Open ↗
+            Open <OpenExternal size={16} />
           </button>
         </div>
         {bad ? <p className={s.err}>That doesn’t look like an invite. Paste the whole link (it ends in /join/ and a code) or just the code.</p> : null}
@@ -235,7 +237,7 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
           Rules
         </button>{" "}
         ·{" "}
-        <button type="button" className={s.linkBtn} onClick={() => ctx.open("help")}>
+        <button type="button" className={s.linkBtn} onClick={ctx.openHelp}>
           How this window works
         </button>
       </p>
@@ -558,13 +560,13 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
                 {timer.done ? <span className={s.warn}> · done</span> : timer.endsAt === null ? <span className={s.faint}> · paused</span> : null}
               </span>
               <button type="button" className={s.pbtn} onClick={() => t.toggle(timer.id)} aria-label={timer.endsAt === null ? `Start ${timer.name}` : `Pause ${timer.name}`}>
-                {timer.endsAt === null ? "▶" : "❚❚"}
+                {timer.endsAt === null ? <Play /> : <Pause />}
               </button>
-              <button type="button" className={s.pbtn} onClick={() => t.reset(timer.id)} aria-label={`Reset ${timer.name}`}>
-                ↺
+              <button type="button" className={s.pbtn} onClick={() => t.reset(timer.id)} aria-label={`Reset ${timer.name}`} title="Reset">
+                <Reload />
               </button>
-              <button type="button" className={s.pbtn} onClick={() => t.remove(timer.id)} aria-label={`Delete ${timer.name}`}>
-                ✕
+              <button type="button" className={s.pbtn} onClick={() => t.remove(timer.id)} aria-label={`Delete ${timer.name}`} title="Delete">
+                <Close />
               </button>
             </div>
           );
@@ -619,7 +621,7 @@ export function NewsPane({ ctx }: { ctx: PlayCtx }) {
       <div className={s.pbFlush}>
         <div className={s.row} style={{ padding: "5px 8px", borderBottom: "1px solid var(--ed)" }}>
           <button type="button" className={s.pbtn} onClick={() => setReading(null)}>
-            ← All news
+            <NavArrow /> <span className={s.pbtnText}>All news</span>
           </button>
         </div>
         <iframe className={s.pageFrame} src={`/news/${reading}`} title="News post" />
@@ -654,40 +656,60 @@ export function pathFor(tool: ToolId): string | null {
 
 // ---------------------------------------------------------------- Help
 
-export function HelpPane({ ctx }: { ctx: PlayCtx }) {
+/** How the window works: an overlay over everything, dismissed with ×, Escape or a click outside. */
+export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLayout(): void }) {
   return (
-    <div className={`${s.col} ${s.help}`}>
-      <h3 className={s.h3}>How this window works</h3>
-      <ol>
-        <li>
-          <b>The bar along the top</b>, left to right: the Zanaris menu, your tabs, <span className={s.kbd}>+</span> for a new tab, the things you can open beside the game, and you (or <span className={s.kbd}>Log in</span>).
-        </li>
-        <li>
-          <b>Your game keeps running while you open other things.</b> Nothing you open can close it or take its place. It only stops when you press <span className={s.kbd}>Close game</span>, close the tab it’s in, or switch world (which reloads it), and each of those asks first.
-        </li>
-        <li>
-          <b>Point at something in the bar to see where it will go</b>: a dashed box shows the spot. Click to open it there. A lit one is already open; clicking it shows you where.
-        </li>
-        <li>
-          <b>New things go in the column on the right</b>, at the bottom, then in the row along the bottom if that’s empty. In a tab without the game, the first goes in the big area. When there’s no room, nothing is pushed out: close something with <span className={s.kbd}>×</span> first.
-        </li>
-        <li>
-          <b>Links inside a pane change only that pane.</b> Its ← → step back and forward in that pane alone. A link to another site opens a new browser tab.
-        </li>
-        <li>
-          <b>Tabs are arrangements you keep</b>, like Play or Skilling. The green dot marks the tab your game is in. <span className={s.kbd}>+</span> makes a new tab from a layout; your game stays put, and you can move it into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
-        </li>
-        <li>
-          <b>Two sign-ins.</b> The game has its own login screen (choose Existing User). <span className={s.kbd}>Log in</span> at the top right signs you in to the website, for messages, invites and your log.
-        </li>
-      </ol>
-      <p className={`${s.p} ${s.small} ${s.faint}`}>
-        Your tabs are kept in this browser.{" "}
-        <button type="button" className={s.linkBtn} onClick={ctx.resetLayout}>
-          Reset the layout
-        </button>{" "}
-        (asks first; the game keeps running).
-      </p>
+    <div className={s.scrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={`${s.dialog} ${s.helpSheet}`} role="dialog" aria-modal="true" aria-label="How this window works">
+        <header className={s.dialogHead}>
+          <h2>How this window works</h2>
+          <button type="button" className={s.iconBtn} autoFocus onClick={onClose} title="Close (Esc)" aria-label="Close">
+            <Close />
+          </button>
+        </header>
+        <div className={`${s.dialogBody} ${s.help}`}>
+          <ol>
+            <li>
+              <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
+            </li>
+            <li>
+              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}>+</span> for a new tab, the things you can open, and you (or <span className={s.kbd}>Log in</span>).
+            </li>
+            <li>
+              <b>Point at something in the bar to see where it would open</b>: a dashed box shows the spot. Click to open it there, or <b>drag it onto any pane</b> to put it exactly where you want. A lit one is already open.
+            </li>
+            <li>
+              <b>Drag a pane by its title</b> onto another pane: drop on an edge to put it beside that one, in the middle to swap the two. <b>Drag the gap between two panes</b> to resize them; double-click a gap to make them even.
+            </li>
+            <li>
+              <b>Right-click a pane’s title</b>, a tab or a button in the bar for more: split a pane, move it to a tab of its own, open something in a new tab.
+            </li>
+            <li>
+              <b>Links inside a pane change only that pane.</b> Its back and forward arrows step in that pane alone. A link to another site opens a new browser tab.
+            </li>
+            <li>
+              <b>Tabs are arrangements you keep.</b> The green dot marks your game’s tab. You can move the game into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
+            </li>
+            <li>
+              <b>Two sign-ins.</b> The game has its own login screen (choose Existing User). <span className={s.kbd}>Log in</span> at the top right signs you in to the website, for messages, invites and your log.
+            </li>
+          </ol>
+          <p className={`${s.p} ${s.small} ${s.faint}`}>
+            Your tabs are kept in this browser.{" "}
+            <button
+              type="button"
+              className={s.linkBtn}
+              onClick={() => {
+                onClose();
+                resetLayout();
+              }}
+            >
+              Reset the layout
+            </button>{" "}
+            (asks first; the game keeps running).
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

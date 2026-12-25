@@ -1,4 +1,4 @@
-import { pagePath, type ToolId } from "@/lib/play/layout";
+import { pagePath, type ToolId } from "@/lib/play/tools";
 
 /** Each tool's sprite: game items, as Zanaris Kit's own tool strip uses them. */
 const ICONS: Record<string, string> = {
@@ -10,7 +10,6 @@ const ICONS: Record<string, string> = {
   news: "755", // a parchment
   clans: "2677", // a scroll
   you: "3844", // a book of your own
-  help: "757", // a book
   settings: "2574", // a sextant
   game: "appicon",
 };
