@@ -31,3 +31,28 @@
   padding: 8px 0;
   color: var(--warning);
 }
+
+/* The map and nothing else, as large as the window allows: what /play's Map
+   pane frames. Scaled, never stretched, for the reason above; the letterbox
+   is the applet's own black. */
+.fill {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.fill .canvas {
+  width: min(100%, calc(100vh * 635 / 503));
+  height: auto;
+  max-width: none;
+}
+
+.fill .failed {
+  position: absolute;
+  color: #ff981f;
+}

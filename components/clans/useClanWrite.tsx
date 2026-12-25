@@ -7,6 +7,7 @@ import { type ClanAction, type ClanField, clanMessages } from "@/lib/clans/clien
 import { clearedIn, fieldIn, mayStart, refusal, textIn, type WriteStatus } from "@/lib/clans/write-status";
 
 import styles from "./Clans.module.css";
+import { usePlaceNav } from "@/components/site/PlaceNav";
 
 export type WriteOptions = {
   method?: "POST" | "DELETE";
@@ -40,6 +41,7 @@ export type ClanWrite<Box extends string> = {
 export function useClanWrite<Box extends string>(): ClanWrite<Box> {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<WriteStatus<Box>>(null);
+  const place = usePlaceNav();
   const prefix = useId();
   const statusId = (box: Box) => `${prefix}-${box}-status`;
 
@@ -49,7 +51,10 @@ export function useClanWrite<Box extends string>(): ClanWrite<Box> {
     setStatus(null);
     const result = await send(url, body, options.method ?? "POST", clanMessages(action));
     if (result.ok) {
-      window.location.reload();
+      if (place) {
+        setBusy(false);
+        place.reload();
+      } else window.location.reload();
       return;
     }
     setBusy(false);

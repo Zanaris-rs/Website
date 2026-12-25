@@ -5,8 +5,8 @@ import ChangeEmailForm from "@/components/account/ChangeEmailForm";
 import Frame from "@/components/site/Frame";
 import Panel from "@/components/site/Panel";
 import TitleBox from "@/components/site/TitleBox";
-import { loadAccount } from "@/lib/account/profile-server";
 import { requireSession } from "@/lib/account/session-server";
+import { loadChangeEmail } from "@/lib/play/personal-data";
 
 export const metadata: Metadata = {
   title: "Change email",
@@ -16,31 +16,31 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 /**
- * Unlike the password form, this one reads the account row: the page shows the
- * address currently on file, so that "change it" is a decision somebody can
- * make rather than a blank box.
+ * Unlike the password form, this one reads the account row: the page shows
+ * the address on file, so that "change it" is a decision rather than a blank
+ * box. The read is `loadChangeEmail`, shared with the app's Account pane.
  */
 export default async function ChangeEmail() {
   const session = await requireSession();
-  const loaded = await loadAccount(session);
-
-  // Outside any try: `redirect()` works by throwing.
+  const loaded = await loadChangeEmail(session);
   if (loaded.status === "signed_out") redirect("/account/login");
-
-  if (loaded.status === "unavailable") {
-    return (
-      <Frame>
-        <TitleBox title="Change email" />
-        <Panel>
-          <p>The account centre is unavailable right now. Try again shortly.</p>
-        </Panel>
-      </Frame>
-    );
+  if (loaded.status !== "ok" || loaded.view.page !== "email") {
+    return <Unavailable title="Change email" text={loaded.status === "ok" ? "" : loaded.text} />;
   }
-
   return (
     <Frame>
-      <ChangeEmailForm current={loaded.profile.email} />
+      <ChangeEmailForm current={loaded.view.current} />
+    </Frame>
+  );
+}
+
+function Unavailable({ title, text, links }: { title: string; text: string; links?: { href: string; text: string }[] }) {
+  return (
+    <Frame>
+      <TitleBox title={title} links={links} />
+      <Panel>
+        <p>{text}</p>
+      </Panel>
     </Frame>
   );
 }

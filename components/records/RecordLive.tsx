@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useRouter } from "next/navigation";
 
+import { usePlaceNav } from "@/components/site/PlaceNav";
+
 import account from "@/components/account/Account.module.css";
 import frame from "@/components/site/Frame.module.css";
 import { parseRecordCurrentResponse, type RecordCurrentResponse } from "@/lib/records/api";
@@ -52,6 +54,7 @@ export default function RecordLive({
   blocked: "staff" | "banned" | null;
 }) {
   const router = useRouter();
+  const place = usePlaceNav();
   const [current, setCurrent] = useState(initial);
   // Seeded together, so `now + offset` is exactly `serverNow` on the first
   // render - on the server and in the browser alike, which keeps hydration
@@ -100,7 +103,8 @@ export default function RecordLive({
         setClock({ now: at, offset: clockOffset(next.serverNow, at) });
         if (signature(next) !== seen.current) {
           seen.current = signature(next);
-          router.refresh();
+          if (place) place.reload();
+          else router.refresh();
         }
       } catch {
         // A missed read is not worth a message: the next one is five seconds away.
@@ -129,7 +133,7 @@ export default function RecordLive({
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [router]);
+  }, [router, place]);
 
   const act = useCallback(
     async (action: Action) => {
@@ -144,7 +148,8 @@ export default function RecordLive({
           });
           if (response.ok) {
             setBusy({ kind: "idle" });
-            router.refresh();
+            if (place) place.reload();
+            else router.refresh();
             return;
           }
 
@@ -167,7 +172,7 @@ export default function RecordLive({
         }
       }
     },
-    [router, chosen],
+    [router, place, chosen],
   );
 
   const working = busy.kind === "working";

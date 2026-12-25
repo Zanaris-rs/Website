@@ -7,6 +7,7 @@ import frame from "@/components/site/Frame.module.css";
 import { BODY_MAX, FIELD_MESSAGES, REPLIES_PER_HOUR } from "@/lib/messages/format";
 
 import styles from "./Messages.module.css";
+import { usePlaceNav } from "@/components/site/PlaceNav";
 
 /**
  * The reply box at the bottom of a ticket.
@@ -40,6 +41,7 @@ type State =
   | { kind: "failed"; error: string };
 
 export default function TicketReplyForm({ ticketId }: { ticketId: number }) {
+  const place = usePlaceNav();
   const [body, setBody] = useState("");
   const [state, setState] = useState<State>({ kind: "editing" });
 
@@ -59,8 +61,10 @@ export default function TicketReplyForm({ ticketId }: { ticketId: number }) {
 
       if (response.ok) {
         // A full reload, not a router refresh: the thread is a server render
-        // whose read side-effect has to run again.
-        window.location.reload();
+        // whose read side-effect has to run again. In a pane, the pane reads
+        // it again instead: the window holds the game.
+        if (place) place.reload();
+        else window.location.reload();
         return;
       }
 

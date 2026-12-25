@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { APP_CSP } from "./lib/play/entry";
+
 const nextConfig: NextConfig = {
   // The site runs on Vercel as a Node app: hiscores and registration are
   // server-side route handlers, so there is no static export any more.
@@ -182,7 +184,9 @@ const nextConfig: NextConfig = {
       // Every link into and out of a log is a plain <a> (the site's rule), so
       // this header is on every log and every clan page a reader sees - a
       // clan's words and crest are drawn in the same fonts and pictures - and
-      // on nothing else.
+      // and /play (below) keeps the same backstop: it draws logs in its own
+      // panes with their owners' stylesheets (each kept to its pane by
+      // `@scope`, not by this).
       ...["/adventurer/:path*", "/clan/:path*"].map((source) => ({
         source,
         headers: [
@@ -192,6 +196,12 @@ const nextConfig: NextConfig = {
           },
         ],
       })),
+      // The app. `proxy.ts` sends the same policy with the app at every other
+      // address.
+      {
+        source: "/play",
+        headers: [{ key: "Content-Security-Policy", value: APP_CSP }],
+      },
       // Nothing signed in may be framed. `SameSite=Lax` keeps the session
       // cookie out of a frame on *another* site, but not out of one on a
       // sibling host: `www.zanaris.rs` and the `*.play.zanaris.rs` worlds are
@@ -210,14 +220,28 @@ const nextConfig: NextConfig = {
       // /hiscores and the news pages are things people embed, and there is no
       // cookie behind them to abuse. Both the bare path and the subtree are
       // listed because they are two matches, not one.
+      //
+      // `'self'` rather than `'none'` for the account and messages pages:
+      // `/play` opens them in a pane, which is a frame on this exact origin.
+      // `'self'` is the scheme, host and port of the page itself, so the
+      // sibling hosts above are still refused; only zanaris.rs may frame
+      // zanaris.rs. The staff pages are never opened in a pane and keep
+      // `'none'`.
       ...[
         "/account",
         "/account/:path*",
         "/messages",
         "/messages/:path*",
-        "/staff",
-        "/staff/:path*",
       ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'",
+          },
+        ],
+      })),
+      ...["/staff", "/staff/:path*"].map((source) => ({
         source,
         headers: [
           {
@@ -243,7 +267,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'",
+              "frame-ancestors 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'",
           },
         ],
       },
@@ -266,7 +290,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'",
+            value: "frame-ancestors 'self'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'",
           },
         ],
       })),
