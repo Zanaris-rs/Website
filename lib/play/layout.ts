@@ -28,7 +28,7 @@
  */
 
 import { BAR_TOOLS, isToolId, toolName, type ToolId } from "./tools";
-import { addressOfTool, toolForAddress } from "./views";
+import { addressOfTool, toolForAddress, viewOf } from "./views";
 import {
   GAME_FIT,
   GAME_MIN,
@@ -264,6 +264,46 @@ export function openTool(state: State, tool: ToolId, size: Size): Opened {
     case "full":
       return { state, placement, leafId: null };
   }
+}
+
+/**
+ * Opens an address in the active tab. One pane of each kind of view: when a
+ * pane already shows the same kind (a log, the directory on another page),
+ * the address replaces what it shows, unless `another` asks for a second
+ * pane. Otherwise it opens as `openTool` would, a bar tool's own address as
+ * that tool.
+ */
+export function openAddress(state: State, address: string, size: Size, opts: { another?: boolean } = {}): Opened {
+  const tool = toolForAddress(address);
+  const tab = activeTab(state);
+  const open = leafHolding(tab.root, tool);
+  if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
+  const kind = viewOf(address)?.kind;
+  if (kind && !opts.another) {
+    const same = leaves(tab.root).find((l) => kindOf(l.content) === kind);
+    if (same) return { state: replaceRoot(state, tab.id, setContent(tab.root, same.id, tool)), placement: { kind: "fill", leafId: same.id }, leafId: same.id };
+  }
+  return openTool(state, tool, size);
+}
+
+function kindOf(content: Content) {
+  if (content === "game" || content === "empty") return null;
+  const address = addressOfTool(content);
+  return address === null ? null : (viewOf(address)?.kind ?? null);
+}
+
+/**
+ * Shows another tool in a pane that already holds one: a pane's back and
+ * forward, and a view that moves itself on. Refused (the state as it was)
+ * when the tool is open in another pane of the tab, which the caller points at.
+ */
+export function replaceContent(state: State, leafId: string, tool: ToolId): State {
+  const tab = activeTab(state);
+  const target = findLeaf(tab.root, leafId);
+  if (!target || target.content === "game") return state;
+  const open = leafHolding(tab.root, tool);
+  if (open && open.id !== leafId) return state;
+  return replaceRoot(state, tab.id, setContent(tab.root, leafId, tool));
 }
 
 /** Puts a tool in an empty pane; if it is already open elsewhere in the tab, that pane moves here. */

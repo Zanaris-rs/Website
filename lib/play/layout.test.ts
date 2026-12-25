@@ -20,6 +20,8 @@ import {
   initialState,
   moveGameHere,
   newTab,
+  openAddress,
+  replaceContent,
   openTool,
   paneToNewTab,
   renameTab,
@@ -394,5 +396,43 @@ describe("tools and zones", () => {
     expect(zoneAt(r, 200, 10)).toBe("top");
     expect(zoneAt(r, 200, 195)).toBe("bottom");
     expect(zoneAt(r, 200, 100)).toBe("centre");
+  });
+});
+
+describe("opening an address", () => {
+  const WIDE = { width: 1440, height: 820 };
+  const holding = (state: State, prefix: string) => leaves(activeTab(state).root).filter((l) => typeof l.content === "string" && l.content.startsWith(prefix));
+
+  it("replaces the open log with a second one, in the same pane", () => {
+    const first = openAddress(initialState(), "/adventurer/a", WIDE);
+    const second = openAddress(first.state, "/adventurer/b", WIDE);
+    const logs = holding(second.state, "page:/adventurer/");
+    expect(logs.map((l) => l.content)).toEqual(["page:/adventurer/b"]);
+    expect(logs[0].id).toBe(first.leafId);
+    expect(second.placement).toEqual({ kind: "fill", leafId: first.leafId });
+  });
+
+  it("opens a second log beside the first when asked", () => {
+    const first = openAddress(initialState(), "/adventurer/a", WIDE);
+    const second = openAddress(first.state, "/adventurer/b", WIDE, { another: true });
+    expect(holding(second.state, "page:/adventurer/").map((l) => l.content).sort()).toEqual(["page:/adventurer/a", "page:/adventurer/b"]);
+  });
+
+  it("says already for an address that is open", () => {
+    const first = openAddress(initialState(), "/adventurer/a", WIDE);
+    expect(openAddress(first.state, "/adventurer/A", WIDE).placement.kind).toBe("already");
+  });
+
+  it("opens a bar tool's own address as that tool", () => {
+    const r = openAddress(initialState(), "/hiscores/records", WIDE);
+    expect(leafOf(r.state, "records")).toBeTruthy();
+  });
+
+  it("will not show in a pane what another pane of the tab shows", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    r = openAddress(r.state, "/adventurer/b", WIDE, { another: true });
+    const a = leafOf(r.state, "page:/adventurer/a");
+    expect(replaceContent(r.state, a.id, "page:/adventurer/b")).toBe(r.state);
+    expect(leafOf(replaceContent(r.state, a.id, "page:/adventurer/c"), "page:/adventurer/c").id).toBe(a.id);
   });
 });

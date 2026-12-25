@@ -40,9 +40,11 @@ import {
   initialState,
   moveGameHere,
   newTab,
+  openAddress,
   openTool,
   paneToNewTab,
   renameTab,
+  replaceContent,
   resize,
   restore,
   saveLayout,
@@ -56,6 +58,7 @@ import {
   whereWouldOpen,
 } from "@/lib/play/layout";
 import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
+import { addressOfTool, pushTrail, toolForAddress, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -64,6 +67,7 @@ import * as I from "./Glyphs";
 import { iconFor } from "./icons";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
+import { type ViewCtx } from "./views/NativeView";
 import {
   ChatPane,
   HelpOverlay,
@@ -122,7 +126,8 @@ type Menu =
   | { kind: "tabs"; x: number }
   | { kind: "tab"; id: string; x: number }
   | { kind: "pane"; leafId: string; x: number; y: number; next: readonly Neighbour[] }
-  | { kind: "tool"; tool: ToolId; x: number; y: number };
+  | { kind: "tool"; tool: ToolId; x: number; y: number }
+  | { kind: "link"; address: string; x: number; y: number };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
 type Dialog = { title: string; body: React.ReactNode; actions: Action[]; /** The body has a field to type in, which takes focus. */ field?: boolean };
@@ -162,6 +167,8 @@ export default function PlayApp(props: Props) {
   const [flash, setFlash] = useState<Flash | null>(null);
   const [note, setNote] = useState<Note | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
+  /** Each native pane's own back and forward, by pane. */
+  const [viewTrails, setViewTrails] = useState<Record<string, ViewTrail>>({});
   /** What a drag is doing, for the shield over the page and its pointer. */
   const [dragging, setDragging] = useState<null | { kind: "move"; label: string; icon: string | null } | { kind: "x" | "y" }>(null);
   const [size, setSize] = useState<Size>({ width: 1200, height: 700 });
@@ -593,12 +600,85 @@ export default function PlayApp(props: Props) {
 
   // ---- actions
 
+  /**
+   * Opens an address as a pane: a bar tool with a view, and every link inside
+   * a native view. One pane of each kind, so a second log replaces the open
+   * one and that pane's back arrow returns to it. Works from the latest state,
+   * so two calls in one event (a search that opens a log) both land.
+   */
+  const openAt = useCallback(
+    (address: string, opts: { another?: boolean } = {}) => {
+      setMenu(null);
+      const before = stateRef.current;
+      const r = openAddress(before, address, sizeNow(), opts);
+      if (r.placement.kind === "full") {
+        say(<>No room for <b>{nameOf(toolForAddress(address))}</b>: the window is too small for another pane. Close one, or right-click it in the bar to open it in a new tab.</>, "bad");
+        return;
+      }
+      const leafId = r.leafId;
+      if (r.placement.kind === "fill" && leafId) {
+        const was = findLeaf(activeTab(before).root, leafId)?.content;
+        const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
+        const to = addressOfTool(toolForAddress(address));
+        if (from && to && from !== to) setViewTrails((t) => ({ ...t, [leafId]: pushTrail(t[leafId], from, to) }));
+      }
+      stateRef.current = r.state;
+      setState(r.state);
+      flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+    },
+    [setState, flashOn, say, sizeNow, nameOf],
+  );
+
+  /** A native pane shows `address` instead, keeping its place on its own trail. */
+  const replaceHere = useCallback(
+    (leafId: string, address: string) => {
+      const before = stateRef.current;
+      const next = replaceContent(before, leafId, toolForAddress(address));
+      if (next === before) return;
+      const was = findLeaf(activeTab(before).root, leafId)?.content;
+      const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
+      setViewTrails((ts) => {
+        const t = ts[leafId];
+        if (!t || t.stack[t.at] !== from) return ts;
+        return { ...ts, [leafId]: { stack: t.stack.map((a, i) => (i === t.at ? address : a)), at: t.at } };
+      });
+      stateRef.current = next;
+      setState(next);
+    },
+    [setState],
+  );
+
+  /** A native pane's back (-1) or forward (+1). */
+  const stepTrail = useCallback(
+    (leafId: string, delta: number) => {
+      const t = viewTrails[leafId];
+      const at = t ? t.at + delta : -1;
+      if (!t || at < 0 || at >= t.stack.length) return;
+      const tool = toolForAddress(t.stack[at]);
+      const before = stateRef.current;
+      const next = replaceContent(before, leafId, tool);
+      if (next === before) {
+        flashOn(leafHolding(activeTab(before).root, tool)?.id, "Already open");
+        return;
+      }
+      stateRef.current = next;
+      setState(next);
+      setViewTrails((ts) => ({ ...ts, [leafId]: { ...t, at } }));
+    },
+    [viewTrails, setState, flashOn],
+  );
+
   const open = useCallback(
     (tool: ToolId) => {
       setMenu(null);
       // The rules are for reading: they open over the window, never in a pane.
       if (tool === "page:/rules") {
         setSheet("rules");
+        return;
+      }
+      const address = addressOfTool(tool);
+      if (address !== null && viewOf(address) !== null) {
+        openAt(address);
         return;
       }
       const r = openTool(state, tool, sizeNow());
@@ -609,7 +689,7 @@ export default function PlayApp(props: Props) {
       setState(r.state);
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
     },
-    [state, setState, flashOn, say, sizeNow, nameOf],
+    [state, setState, flashOn, say, sizeNow, nameOf, openAt],
   );
 
   const ask = useCallback((d: Dialog) => {
@@ -1085,7 +1165,37 @@ export default function PlayApp(props: Props) {
     };
   }
 
+  /** What a native view in `leafId`, showing `address`, may ask of the window. */
+  function viewCtxFor(leafId: string, address: string): ViewCtx {
+    return {
+      address,
+      account,
+      open: (to, opts) => openAt(to, opts),
+      replace: (to) => replaceHere(leafId, to),
+      openPage: (to) => {
+        if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
+          showGame();
+          return;
+        }
+        const tool = pageTool(to);
+        if (tool) open(tool);
+      },
+      linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y }),
+      gameLink: (url) => {
+        if (!gameHosts.includes(url.host)) return false;
+        showGame(url);
+        return true;
+      },
+      say: (text) => say(text),
+    };
+  }
+
   function renderTool(tool: ToolId, leafId: string) {
+    const address = addressOfTool(tool);
+    const view = address === null ? null : viewOf(address);
+    if (address !== null && view !== null && NATIVE_KINDS.has(view.kind)) {
+      return <NativeBody kind={view.kind} ctx={viewCtxFor(leafId, address)} />;
+    }
     switch (tool) {
       case "you":
         return <div className={s.pb}><YouPane ctx={ctx} /></div>;
@@ -1246,14 +1356,29 @@ export default function PlayApp(props: Props) {
       );
     }
 
+    const address = addressOfTool(c);
+    const view = address === null ? null : viewOf(address);
+    const native = view !== null && NATIVE_KINDS.has(view.kind);
+    const trail = viewTrails[leaf.id];
     return (
-      <Pane leafId={leaf.id} label={name} flash={lit} page={pathFor(c) !== null} header={
+      <Pane leafId={leaf.id} label={name} flash={lit} page={pathFor(c) !== null && !native} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
           <img src={iconFor(c)} alt="" />
           <span className={s.pn}>{name}</span>
           {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
+          {view?.kind === "log" && view.key ? <span className={s.pm}>{displayName(view.key)}</span> : null}
           <span className={s.psp} />
+          {trail && trail.stack.length > 1 ? (
+            <>
+              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only" aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
+                <I.NavArrow />
+              </button>
+              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this pane only" aria-label={`Forward in ${name}`} onClick={() => stepTrail(leaf.id, 1)}>
+                <I.NavArrow forward />
+              </button>
+            </>
+          ) : null}
           {paneMenuButton(leaf.id, name)}
           <button type="button" className={s.iconBtn} title={`Close ${name}`} aria-label={`Close ${name}`} onClick={() => closeThis(leaf.id)}>
             <I.Close />
@@ -1693,6 +1818,13 @@ export default function PlayApp(props: Props) {
 
       {menu?.kind === "pane" ? paneMenu(menu) : null}
       {menu?.kind === "tool" ? toolMenu(menu) : null}
+      {menu?.kind === "link" ? (
+        <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
+          <div className={s.menuH}>{nameOf(toolForAddress(menu.address))}{viewOf(menu.address)?.kind === "log" ? `: ${displayName(viewOf(menu.address)!.key!)}` : ""}</div>
+          <MenuItem icon={iconFor(toolForAddress(menu.address))} label="Open" onClick={() => openAt(menu.address)} />
+          <MenuItem icon={<I.SplitIcon />} label="Open in another pane" onClick={() => openAt(menu.address, { another: true })} />
+        </div>
+      ) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && game && gameSrc ? (
@@ -1791,6 +1923,18 @@ export default function PlayApp(props: Props) {
 }
 
 // ---------------------------------------------------------------- pieces
+
+/** The kinds of view the app draws itself so far; the rest frame their page. */
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([]);
+
+/** A native view, by kind. */
+function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
+  void ctx;
+  switch (kind) {
+    default:
+      return null;
+  }
+}
 
 type MenuItemProps = {
   icon?: string | React.ReactNode;

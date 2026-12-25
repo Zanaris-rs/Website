@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { slugFrom } from "@/lib/clans/names";
 
-import { addressOfTool, isDetailKind, normaliseAddress, toolForAddress, viewOf } from "./views";
+import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, toolForAddress, viewOf } from "./views";
 
 describe("viewOf", () => {
   it("knows a log by its stored name, whatever case the link used", () => {
@@ -67,5 +67,46 @@ describe("tools and addresses", () => {
     expect(isDetailKind("log")).toBe(true);
     expect(isDetailKind("clan")).toBe(true);
     expect(isDetailKind("logs")).toBe(false);
+  });
+});
+
+describe("linkTarget", () => {
+  const o = "https://zanaris.rs";
+
+  it("resolves a relative link against the pane's address, not the window's", () => {
+    expect(linkTarget("?show=updates", "/adventurer/zezima", o)).toEqual({ kind: "pane", address: "/adventurer/zezima?show=updates" });
+    expect(linkTarget("../clans", "/clan/skill-hall", o)).toEqual({ kind: "pane", address: "/clans" });
+  });
+
+  it("keeps a link to a spot on the same page in the pane", () => {
+    expect(linkTarget("#skills", "/adventurer/zezima", o)).toEqual({ kind: "here", hash: "skills" });
+  });
+
+  it("frames a page on this site with no view of its own", () => {
+    expect(linkTarget("/messages", "/community", o)).toEqual({ kind: "page", address: "/messages" });
+  });
+
+  it("sends another site, or a protocol-relative link, outside", () => {
+    expect(linkTarget("https://discord.gg/x", "/community", o)).toEqual({ kind: "outside", url: "https://discord.gg/x" });
+    expect(linkTarget("//evil.example/x", "/community", o)).toEqual({ kind: "outside", url: "https://evil.example/x" });
+  });
+
+  it("normalises the address it opens", () => {
+    expect(linkTarget("/adventurer/Zezima", "/community", o)).toEqual({ kind: "pane", address: "/adventurer/zezima" });
+  });
+});
+
+describe("a pane's trail", () => {
+  it("starts from where the pane was and steps to where it went", () => {
+    expect(pushTrail(undefined, "/adventurer/a", "/adventurer/b")).toEqual({ stack: ["/adventurer/a", "/adventurer/b"], at: 1 });
+  });
+
+  it("drops what was ahead when it goes somewhere new from part way back", () => {
+    const back = { stack: ["/a", "/b", "/c"], at: 1 };
+    expect(pushTrail(back, "/b", "/d")).toEqual({ stack: ["/a", "/b", "/d"], at: 2 });
+  });
+
+  it("starts again when the pane was moved on outside its trail", () => {
+    expect(pushTrail({ stack: ["/a", "/b"], at: 1 }, "/x", "/y")).toEqual({ stack: ["/x", "/y"], at: 1 });
   });
 });

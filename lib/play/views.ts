@@ -170,3 +170,48 @@ export function addressOfTool(tool: ToolId): string | null {
 export function isDetailKind(kind: ViewKind): boolean {
   return kind === "log" || kind === "clan";
 }
+
+/** Where a link clicked inside a native view goes. */
+export type LinkTarget =
+  | { kind: "pane"; address: string }
+  | { kind: "page"; address: string }
+  | { kind: "outside"; url: string }
+  | { kind: "here"; hash: string };
+
+/**
+ * Where `href`, clicked in a view showing `base`, goes. It is resolved
+ * against the pane's own address on `origin`, never against `/play`, so a
+ * relative link means what it meant on the website's page:
+ * - a spot on the same page stays here;
+ * - an address with a native view opens in a pane;
+ * - any other page on this site is framed;
+ * - anything else (another site, a path no pane may hold) goes outside.
+ */
+export function linkTarget(href: string, base: string, origin: string): LinkTarget {
+  let url: URL;
+  try {
+    url = new URL(href, origin + base);
+  } catch {
+    return { kind: "outside", url: href };
+  }
+  if (url.origin !== origin) return { kind: "outside", url: url.href };
+  const here = new URL(origin + base);
+  if (url.hash && url.pathname === here.pathname && url.search === here.search) return { kind: "here", hash: url.hash.slice(1) };
+  const path = url.pathname + url.search;
+  const normal = normaliseAddress(path);
+  if (normal === null) return { kind: "outside", url: url.href };
+  return viewOf(normal) ? { kind: "pane", address: normal } : { kind: "page", address: normal };
+}
+
+/** Where a native pane has been, and which of those it shows: its own back and forward. */
+export type Trail = { readonly stack: readonly string[]; readonly at: number };
+
+/**
+ * The trail after a pane went from `from` to `to`. What was ahead of the step
+ * it was on is dropped, as a browser does; a trail that no longer ends where
+ * the pane was starts again from there.
+ */
+export function pushTrail(trail: Trail | undefined, from: string, to: string): Trail {
+  const base = trail && trail.stack[trail.at] === from ? trail : { stack: [from], at: 0 };
+  return { stack: [...base.stack.slice(0, base.at + 1), to], at: base.at + 1 };
+}
