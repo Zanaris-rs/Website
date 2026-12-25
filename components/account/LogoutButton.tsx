@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import styles from "./Account.module.css";
+import { usePlaceNav } from "@/components/site/PlaceNav";
 
 /**
  * Log out.
@@ -18,6 +19,7 @@ import styles from "./Account.module.css";
  */
 export default function LogoutButton() {
   const [busy, setBusy] = useState(false);
+  const place = usePlaceNav();
 
   async function onClick() {
     if (busy) return;
@@ -26,6 +28,12 @@ export default function LogoutButton() {
       await fetch("/api/account/logout", { method: "POST" });
     } catch {
       // Fall through: navigate anyway.
+    }
+    // In a pane the app reads the account again and offers its login; the
+    // window holds the game.
+    if (place) {
+      place.go("/account/login");
+      return;
     }
     // A full document load: the cookie has just been cleared, and the router
     // cache still holds the signed-in render of every page it has seen.
