@@ -5,7 +5,7 @@
    each. `next/image` would re-encode and lazy-load them for nothing; the
    site’s own exemption (components/site/Tile.tsx) is for the same reason. */
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
@@ -44,6 +44,8 @@ import {
   newTab,
   openAddress,
   openTool,
+  phonePanes,
+  phoneShown,
   paneToNewTab,
   renameTab,
   replaceContent,
@@ -139,7 +141,8 @@ type Menu =
   | { kind: "tab"; id: string; x: number }
   | { kind: "pane"; leafId: string; x: number; y: number; next: readonly Neighbour[] }
   | { kind: "tool"; tool: ToolId; x: number; y: number }
-  | { kind: "link"; address: string; x: number; y: number };
+  | { kind: "link"; address: string; x: number; y: number }
+  | { kind: "phoneTools" };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
 type Dialog = { title: string; body: React.ReactNode; actions: Action[]; /** The body has a field to type in, which takes focus. */ field?: boolean };
@@ -159,6 +162,15 @@ const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
 const DRAG_START = 4;
 
 let noteId = 0;
+
+/** Below this width the app shows one pane at a time. */
+const PHONE_QUERY = "(max-width: 719.98px)";
+const isPhoneNow = () => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches;
+function subscribePhone(onChange: () => void) {
+  const query = window.matchMedia(PHONE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export default function PlayApp(props: Props) {
   const [stored, setStored] = useState<Stored>(() => ({ state: initialState(), saved: [] }));
@@ -195,6 +207,21 @@ export default function PlayApp(props: Props) {
   const gameTab = gameTabOf(state);
   const game = gameLeaf(state);
 
+  // A phone draws the tab one pane at a time. Which pane is the panes last
+  // asked for, newest first: not part of the tree, which a phone never changes.
+  const phone = useSyncExternalStore(subscribePhone, isPhoneNow, () => false);
+  const [phoneAsked, setPhoneAsked] = useState<readonly string[]>([]);
+  const askPhone = useCallback((leafId: string) => {
+    setPhoneAsked((was) => [leafId, ...was.filter((id) => id !== leafId)].slice(0, 40));
+  }, []);
+  const phoneLeaf = phone ? phoneShown(tab, phoneAsked) : null;
+  const stripRef = useRef<HTMLElement>(null);
+  const phoneLeafId = phoneLeaf?.id ?? null;
+  useEffect(() => {
+    // The shown pane's place in the strip is kept in view.
+    stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [phoneLeafId]);
+
   const setState = useCallback((next: State | ((prev: State) => State)) => {
     setStored((prev) => ({ ...prev, state: typeof next === "function" ? next(prev.state) : next }));
   }, []);
@@ -217,7 +244,10 @@ export default function PlayApp(props: Props) {
     setNote({ id: ++noteId, text, tone, undo });
   }, []);
   const flashOn = useCallback((leafId: string | null | undefined, label: string) => {
-    if (leafId) setFlash((f) => ({ leafId, label, seq: (f?.seq ?? 0) + 1 }));
+    if (!leafId) return;
+    setFlash((f) => ({ leafId, label, seq: (f?.seq ?? 0) + 1 }));
+    // Every pane the app opens or points at is flashed: on a phone it is shown.
+    setPhoneAsked((was) => [leafId, ...was.filter((id) => id !== leafId)].slice(0, 40));
   }, []);
 
   useEffect(() => {
@@ -299,6 +329,9 @@ export default function PlayApp(props: Props) {
     if (!el) return;
     const observer = new ResizeObserver(() => {
       const r = el.getBoundingClientRect();
+      // On a phone, where things open is decided as on the last wide window
+      // (or the default), so the tree a phone grows is the one a desktop would.
+      if (isPhoneNow()) return;
       setSize((cur) => (cur.width === r.width && cur.height === r.height ? cur : { width: r.width, height: r.height }));
       // A first visit's layout gives the game the room its client draws in, if the window allows.
       if (fitPending.current && r.width > 0 && r.height > 0) {
@@ -513,7 +546,8 @@ export default function PlayApp(props: Props) {
     };
   }, [slot, measure]);
 
-  const gameVisible = gameTab !== null && gameTab.id === state.active && slot !== null && rect !== null;
+  const gameVisible =
+    gameTab !== null && gameTab.id === state.active && slot !== null && rect !== null && (!phone || phoneLeaf?.content === "game");
 
   // ---- names, and where things would go
 
@@ -1394,6 +1428,8 @@ export default function PlayApp(props: Props) {
       onPointerDown: (e: React.PointerEvent) => {
         if ((e.target as HTMLElement).closest("button, a, input")) return;
         if (c === "empty" && onlyPane) return;
+        // A phone shows one pane: there is nowhere to drag it.
+        if (phone) return;
         startDrag(e, { leafId: leaf.id }, name, c === "game" ? "/play/img/appicon.png" : c === "empty" ? null : iconFor(c));
       },
       onContextMenu: (e: React.MouseEvent) => {
@@ -1404,7 +1440,7 @@ export default function PlayApp(props: Props) {
 
     if (c === "game") {
       return (
-        <Pane leafId={leaf.id} label="Game" flash={lit} header={
+        <Pane leafId={leaf.id} label="Game" flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
           <>
             <span className={s.grip} aria-hidden><I.Grip /></span>
             <img src="/play/img/appicon.png" alt="" />
@@ -1433,7 +1469,7 @@ export default function PlayApp(props: Props) {
     if (c === "empty") {
       const here = new Set(leaves(tab.root).map((l) => l.content));
       return (
-        <Pane leafId={leaf.id} label="Empty pane" flash={lit} header={
+        <Pane leafId={leaf.id} label="Empty pane" flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
           <>
             {onlyPane ? null : <span className={s.grip} aria-hidden><I.Grip /></span>}
             <span className={s.phIcon}><I.PaneIcon /></span>
@@ -1494,7 +1530,7 @@ export default function PlayApp(props: Props) {
     const native = view !== null && NATIVE_KINDS.has(view.kind);
     const trail = native ? trailAt(viewTrails[leaf.id], address) : null;
     return (
-      <Pane leafId={leaf.id} label={name} flash={lit} page={pathFor(c) !== null && !native} header={
+      <Pane leafId={leaf.id} label={name} flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
           <img src={iconFor(c)} alt="" />
@@ -1630,7 +1666,7 @@ export default function PlayApp(props: Props) {
   }
 
   return (
-    <div className={s.app} ref={appRef}>
+    <div className={`${s.app} ${phone ? s.phone : ""}`} ref={appRef}>
       {/* ---------------- the top row ---------------- */}
       <div className={s.bar}>
         <button type="button" className={`${s.flatBtn} ${s.appbtn}`} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "app"} onClick={() => setMenu((m) => (m?.kind === "app" ? null : { kind: "app" }))}>
@@ -1733,6 +1769,19 @@ export default function PlayApp(props: Props) {
             </div>
           ))}
         </div>
+        {phone ? (
+          <button
+            type="button"
+            className={`${s.flatBtn} ${s.phoneToolsBtn}`}
+            data-menu-trigger
+            aria-haspopup="menu"
+            aria-expanded={menu?.kind === "phoneTools"}
+            onClick={() => setMenu((m) => (m?.kind === "phoneTools" ? null : { kind: "phoneTools" }))}
+          >
+            Tools
+            <I.Caret compact />
+          </button>
+        ) : null}
         {account ? (
           <button
             type="button"
@@ -1778,6 +1827,19 @@ export default function PlayApp(props: Props) {
             ) : null}
             {!gameTab ? <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Start the game in this tab" onClick={() => bringGameHere()} /> : null}
             <MenuItem icon={<I.Reload />} label="Reset tabs and layout…" hint="asks first" onClick={resetLayout} />
+          </div>
+        ) : null}
+
+        {menu?.kind === "phoneTools" ? (
+          <div className={`${s.menu} ${s.phoneToolsMenu}`} data-menu role="menu">
+            {BAR_GROUPS.map((group, g) => (
+              <Fragment key={g}>
+                <div className={s.menuH}>{["The community", "Talk and news", "Game helpers"][g]}</div>
+                {group.map((tool) => (
+                  <MenuItem key={tool} icon={iconFor(tool)} label={nameOf(tool)} hint={whereOpens(state, tool, size).kind === "already" ? "open" : undefined} onClick={() => open(tool)} />
+                ))}
+              </Fragment>
+            ))}
           </div>
         ) : null}
 
@@ -1918,6 +1980,28 @@ export default function PlayApp(props: Props) {
           </div>
         ) : null}
       </div>
+
+      {/* ---------------- a phone: the tab's panes, one shown ---------------- */}
+      {phone ? (
+        <nav className={s.strip} aria-label="Panes in this tab" ref={stripRef}>
+          {phonePanes(tab).map((leaf) => {
+            const c = leaf.content;
+            return (
+              <button
+                key={leaf.id}
+                type="button"
+                className={s.stripItem}
+                aria-current={phoneLeaf?.id === leaf.id ? "true" : undefined}
+                onClick={() => askPhone(leaf.id)}
+              >
+                {c === "empty" ? null : <img src={c === "game" ? "/play/img/appicon.png" : iconFor(c)} alt="" />}
+                <span>{nameOf(c)}</span>
+                {c === "game" ? <span className={s.gameDot} title="Running" aria-label="running" /> : null}
+              </button>
+            );
+          })}
+        </nav>
+      ) : null}
 
       {/* ---------------- the tab’s panes ---------------- */}
       <div className={s.body} ref={bodyRef}>
@@ -2171,6 +2255,7 @@ function Pane({
   children,
   flash,
   page = false,
+  offPhone = false,
 }: {
   leafId: string;
   label: string;
@@ -2179,6 +2264,8 @@ function Pane({
   children: React.ReactNode;
   flash: Flash | null;
   page?: boolean;
+  /** A phone shows another pane: this one stays mounted, undrawn. */
+  offPhone?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const seq = flash?.seq ?? 0;
@@ -2190,7 +2277,9 @@ function Pane({
     el.classList.add(s.flash);
   }, [seq]);
   return (
-    <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label} data-leaf={leafId}>
+    // Off a phone's one shown pane it stays mounted, only undrawn: a page keeps
+    // its place and the chat its connection.
+    <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label} data-leaf={leafId} hidden={offPhone || undefined}>
       <header className={s.ph} title="Drag to move · right-click for more" {...headerProps}>
         {header}
       </header>

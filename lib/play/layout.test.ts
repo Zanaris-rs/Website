@@ -21,6 +21,8 @@ import {
   moveGameHere,
   newTab,
   openAddress,
+  phonePanes,
+  phoneShown,
   replaceContent,
   openTool,
   paneToNewTab,
@@ -478,3 +480,40 @@ describe("opening an address", () => {
   });
 });
 
+
+describe("a phone: one pane at a time", () => {
+  const SIZE_WIDE = { width: 1200, height: 700 };
+
+  it("lists the tab's panes in reading order", () => {
+    // Play: game over chat on the left, you on the right.
+    const state = initialState();
+    expect(phonePanes(activeTab(state)).map((l) => l.content)).toEqual(["game", "chat", "you"]);
+  });
+
+  it("shows the game first, then the pane last asked for that is still in the tab", () => {
+    let state = initialState();
+    const tab = () => activeTab(state);
+    expect(phoneShown(tab(), [])?.content).toBe("game");
+    const chat = leafOf(state, "chat").id;
+    expect(phoneShown(tab(), [chat])?.content).toBe("chat");
+    // A pane asked for, then closed: the next one asked for before it.
+    const you = leafOf(state, "you").id;
+    state = closeLeaf(state, chat);
+    expect(phoneShown(tab(), [chat, you])?.content).toBe("you");
+    // A pane of another tab is passed over.
+    expect(phoneShown(tab(), ["nope"])?.content).toBe("game");
+  });
+
+  it("shows the first pane of a tab without the game", () => {
+    const state = openTool(newTab(initialState(), { name: "Community", spec: LAYOUTS[3].spec }), "news", SIZE_WIDE).state;
+    expect(phoneShown(activeTab(state), [])?.content).toBe("community");
+  });
+
+  it("never changes the tree", () => {
+    const state = initialState();
+    const before = JSON.stringify(state);
+    phonePanes(activeTab(state));
+    phoneShown(activeTab(state), [leafOf(state, "you").id]);
+    expect(JSON.stringify(state)).toBe(before);
+  });
+});

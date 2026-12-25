@@ -2001,3 +2001,112 @@ table.table tr:last-child td {
   color: var(--gold);
   font-weight: 400;
 }
+
+/* --- a phone: one pane at a time ------------------------------------------
+   Below 720px the tab's tree is drawn as one pane, full width. The splits
+   and cells stay in the page (nothing is remounted) but stop laying out:
+   `display: contents` hands every pane to the root, and the panes a phone
+   isn't showing are `hidden`. The bar's tools go into one Tools menu; a
+   strip under it lists the tab's panes. */
+
+.pane[hidden] {
+  display: none;
+}
+
+.phoneToolsBtn,
+.strip {
+  display: none;
+}
+
+.phone .toolGroups,
+.phone .bar > .vsep:not(:first-of-type) {
+  display: none;
+}
+
+.phone .phoneToolsBtn {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.phone .splitX,
+.phone .splitY,
+.phone .cell {
+  display: contents;
+}
+
+.phone .seamX,
+.phone .seamY {
+  display: none;
+}
+
+.phone .body {
+  padding: 0;
+}
+
+.phone .ph {
+  cursor: default;
+}
+
+.phone .grip {
+  display: none;
+}
+
+.phone .strip {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 3px 4px;
+  background: var(--tab);
+  border-bottom: 2px solid var(--ed);
+  scrollbar-width: none;
+}
+
+.stripItem {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--dim);
+  font: 400 15px var(--px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stripItem img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.stripItem[aria-current="true"] {
+  background: var(--stone);
+  color: var(--gold);
+  border-color: var(--el) var(--ed) var(--ed) var(--el);
+}
+
+.phoneToolsMenu {
+  position: absolute;
+  right: 6px;
+  top: 40px;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+}
+
+.phone .whoName {
+  display: none;
+}
+
+/* The Zanaris menu is its icon on a phone: the word is a text node. */
+.phone .appbtn {
+  font-size: 0;
+}
+
+.phone .tabsWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}

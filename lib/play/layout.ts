@@ -753,3 +753,26 @@ export function store(stored: Stored): string {
 export function allIds(state: State): string[] {
   return state.tabs.flatMap((t) => [t.id, ...nodeIds(t.root)]);
 }
+
+// --- a phone: one pane at a time -----------------------------------------------
+
+/**
+ * A tab's panes as a phone lists them: in reading order, left to right and
+ * top to bottom. Read only; a phone draws the tree, it never changes it.
+ */
+export function phonePanes(tab: Tab): Leaf[] {
+  return leaves(tab.root);
+}
+
+/**
+ * The one pane a phone shows: the latest of `asked` (newest first) still in
+ * the tab, else the game, else the first pane.
+ */
+export function phoneShown(tab: Tab, asked: readonly string[]): Leaf | null {
+  const panes = phonePanes(tab);
+  for (const id of asked) {
+    const found = panes.find((l) => l.id === id);
+    if (found) return found;
+  }
+  return panes.find((l) => l.content === "game") ?? panes[0] ?? null;
+}
