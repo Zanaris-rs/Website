@@ -6,21 +6,8 @@ import RecordsPanel from "@/components/records/RecordsPanel";
 import Frame from "@/components/site/Frame";
 import Panel from "@/components/site/Panel";
 import TitleBox from "@/components/site/TitleBox";
-import { loadAccount } from "@/lib/account/profile-server";
 import { requireSession } from "@/lib/account/session-server";
-import { query } from "@/lib/db";
-import {
-  type RecordCurrentRow,
-  type RecordHistoryRow,
-  type RecordSkillRow,
-  parseRecordCurrent,
-  parseRecordHistoryRow,
-  parseRecordSkillRow,
-  recordAttemptSkillsStatement,
-  recordCurrentStatement,
-  recordHistoryStatement,
-} from "@/lib/records/queries";
-import { blockedFrom } from "@/lib/records/verdict";
+import { loadMyRecords } from "@/lib/play/personal-data";
 
 export const metadata: Metadata = {
   title: "Records",
@@ -30,44 +17,18 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 /**
- * `/account/records` — start a record, watch the timer, stop it, and see why
- * it did or did not count. One of the owner's pages, so its title box is
- * theirs (`OwnerNav`); the public board is a link in the rules.
- *
- * Three reads, one after another on the site's two-connection pool: where the
- * player is and their newest attempt, that attempt's skills if it has
- * finished, and their history.
+ * `/account/records`: start a record, watch the timer, stop it, and see why
+ * it did or did not count. One of the owner's pages (`OwnerNav`). The reads
+ * are `loadMyRecords`, shared with the app's Your log pane.
  */
 export default async function AccountRecords() {
   const session = await requireSession();
-  const loaded = await loadAccount(session);
-
+  const loaded = await loadMyRecords(session);
   if (loaded.status === "signed_out") redirect("/account/login");
-  if (loaded.status === "unavailable") return <Unavailable />;
-
-  const { username } = loaded.profile;
-
-  let current: RecordCurrentRow;
-  let skills: RecordSkillRow[] = [];
-  let history: RecordHistoryRow[];
-  try {
-    const now = recordCurrentStatement(username);
-    current = parseRecordCurrent(await query<Record<string, unknown>>(now.text, now.values));
-
-    if (current.attempt && current.attempt.state !== "running") {
-      const wanted = recordAttemptSkillsStatement(username, current.attempt.id);
-      skills = (await query<Record<string, unknown>>(wanted.text, wanted.values)).map(parseRecordSkillRow);
-    }
-
-    const list = recordHistoryStatement(username);
-    history = (await query<Record<string, unknown>>(list.text, list.values)).map(parseRecordHistoryRow);
-  } catch (error) {
-    console.error("[records] account read failed", error);
-    return <Unavailable />;
+  if (loaded.status !== "ok" || loaded.view.page !== "records") {
+    return <Unavailable title="Records" text={loaded.status === "ok" ? "" : loaded.text} links={[{ href: "/account", text: "Account Centre" }]} />;
   }
-
-  const blocked = blockedFrom(loaded.profile);
-
+  const { username, current, skills, history, blocked } = loaded.view;
   return (
     <Frame>
       <OwnerNav title="Your records" username={username} current="records" />
@@ -76,12 +37,12 @@ export default async function AccountRecords() {
   );
 }
 
-function Unavailable() {
+function Unavailable({ title, text, links }: { title: string; text: string; links?: { href: string; text: string }[] }) {
   return (
     <Frame>
-      <TitleBox title="Records" links={[{ href: "/account", text: "Account Centre" }]} />
+      <TitleBox title={title} links={links} />
       <Panel>
-        <p>Records are unavailable right now. Try again shortly.</p>
+        <p>{text}</p>
       </Panel>
     </Frame>
   );

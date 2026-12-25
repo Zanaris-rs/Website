@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Session } from "@/lib/account/session";
 import { readSession } from "@/lib/account/session-server";
 import { sanitizeCss } from "@/lib/adventurer-log/css";
 import { type DirectoryPage, loadDirectory } from "@/lib/adventurer-log/directory";
@@ -12,6 +13,22 @@ import { loadHub, loadYourLook } from "@/lib/community/hub";
 import { query } from "@/lib/db";
 import { chatheadLooks } from "@/lib/outfits/looks";
 
+import {
+  loadAccountCentre,
+  loadChangeEmail,
+  loadChangePassword,
+  loadCharacter,
+  loadInvites,
+  loadLogSettings,
+  loadMessage,
+  loadMessageCentre,
+  loadMyClan,
+  loadMyRecords,
+  loadNewTicket,
+  loadOutfit,
+  loadTicket,
+  type Personal,
+} from "./personal-data";
 import { viewOf, type ViewData, type ViewResponse } from "./views";
 
 const missing = (title: string, text: string): ViewResponse => ({ title, view: { kind: "missing", text } });
@@ -23,9 +40,10 @@ const missing = (title: string, text: string): ViewResponse => ({ title, view: {
  * address has no native view, or its view fetches its own data (Records,
  * Hiscores).
  */
-export async function loadView(address: string, viewer: string | null): Promise<ViewResponse | null> {
+export async function loadView(address: string, session: Session | null): Promise<ViewResponse | null> {
   const view = viewOf(address);
   if (view === null) return null;
+  const viewer = session?.u ?? null;
   const params = new URLSearchParams(view.address.split("?")[1] ?? "");
 
   switch (view.kind) {
@@ -95,8 +113,69 @@ export async function loadView(address: string, viewer: string | null): Promise<
       return { title: loaded.clan.name, view: { kind: "clan", loaded, looks, sitters, leaderScene, viewer } };
     }
 
+    case "account":
+    case "owner":
+    case "messages":
+      return answer(view.kind, view.key!, await loadPersonal(view.key!, view.address, session));
+
     default:
       return null;
+  }
+}
+
+/** The page a personal pane is on, read through the website page's own loader. */
+function loadPersonal(page: string, address: string, session: Session | null): Promise<Personal<ViewData>> {
+  const [path, query] = address.split("?");
+  const id = path.split("/").pop() ?? "";
+  switch (page) {
+    case "centre":
+      return path === "/messages" ? loadMessageCentre(session) : loadAccountCentre(session);
+    case "email":
+      return loadChangeEmail(session);
+    case "password":
+      return loadChangePassword(session);
+    case "invites":
+      return loadInvites(session);
+    case "records":
+      return loadMyRecords(session);
+    case "settings":
+      return loadLogSettings(session);
+    case "clan":
+      return loadMyClan(session);
+    case "look":
+    case "words":
+    case "sheet":
+      return loadCharacter(session, page);
+    case "outfit":
+      return loadOutfit(session, id, new URLSearchParams(query ?? "").get("import") === "1");
+    case "message":
+      return loadMessage(session, id);
+    case "new":
+      return loadNewTicket(session);
+    case "ticket":
+      return loadTicket(session, id);
+    default:
+      return Promise.resolve({ status: "missing", text: "There is nothing here." });
+  }
+}
+
+const PERSONAL_TITLES: Record<string, string> = { account: "Account", owner: "Your log", messages: "Messages" };
+const SIGN_IN_FOR: Record<string, string> = {
+  account: "your account",
+  owner: "your Adventurer Log's settings",
+  messages: "your messages",
+};
+
+function answer(kind: string, page: string, result: Personal<ViewData>): ViewResponse {
+  const title = PERSONAL_TITLES[kind] ?? "Zanaris";
+  switch (result.status) {
+    case "signed_out":
+      return { title, view: { kind: "signin", what: SIGN_IN_FOR[kind] ?? "this" } };
+    case "unavailable":
+    case "missing":
+      return missing(title, result.text);
+    case "ok":
+      return { title, view: result.view };
   }
 }
 
@@ -132,7 +211,7 @@ async function loadLogs(params: URLSearchParams): Promise<ViewData> {
   return { kind: "logs", page, wanted, notice, found };
 }
 
-/** The reader's name, from the signed session. */
-export async function viewerName(): Promise<string | null> {
-  return (await readSession())?.u ?? null;
+/** The reader's signed session, or null. */
+export async function viewerSession(): Promise<Session | null> {
+  return readSession();
 }

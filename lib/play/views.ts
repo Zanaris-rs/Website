@@ -9,7 +9,20 @@
  * a view comes from `view-server.ts`.
  */
 
+import type { ManagedReply } from "@/components/adventurer-log/BlockList";
 import type { TimelineViewer } from "@/components/adventurer-log/Timeline";
+import type { TabMember } from "@/components/clans/InClan";
+import type { RecentLogin, Profile } from "@/lib/account/profile";
+import type { Dropped } from "@/lib/adventurer-log/css";
+import type { Persona } from "@/lib/adventurer-log/persona";
+import type { SavedOutfits } from "@/lib/chathead/outfit-store";
+import type { ClanInvite, ClanOf, SentInvite } from "@/lib/clans/queries";
+import type { Rank } from "@/lib/clans/ranks";
+import type { Citizen } from "@/lib/invite/queries";
+import type { InviteView } from "@/lib/invite/view";
+import type { MessageDetail, MessageSummary, Thread, TicketSummary } from "@/lib/messages/queries";
+import type { RecordCurrentRow, RecordHistoryRow, RecordSkillRow } from "@/lib/records/queries";
+import type { blockedFrom } from "@/lib/records/verdict";
 import type { DirectoryPage } from "@/lib/adventurer-log/directory";
 import { nameFrom } from "@/lib/adventurer-log/name";
 import type { LogPageData } from "@/lib/adventurer-log/page-data";
@@ -19,11 +32,27 @@ import type { ClanListing } from "@/lib/clans/queries";
 import type { Hub } from "@/lib/community/hub";
 import { slugFrom } from "@/lib/clans/names";
 
-import { pagePath, pageTool, type ToolId } from "./tools";
+import { pagePath, pageTool, toolName, type ToolId } from "./tools";
 
-export type ViewKind = "community" | "logs" | "log" | "clans" | "clan" | "records" | "hiscores";
+export type ViewKind =
+  | "community"
+  | "logs"
+  | "log"
+  | "clans"
+  | "clan"
+  | "records"
+  | "hiscores"
+  /** Your account: the centre, email, password, invites. One pane; `key` names the page. */
+  | "account"
+  /** Your log's own pages: records, settings, clan, character, outfits. One pane. */
+  | "owner"
+  /** Messages: the list, a message, a new ticket, a ticket. One pane. */
+  | "messages";
 
-/** `address` is normalised; `key` is the name or slug of a log or clan, else null. */
+/**
+ * `address` is normalised; `key` is the name or slug of a log or clan, the
+ * page of a personal pane (`centre`, `email`, `settings`, `look`...), else null.
+ */
 export type View = { kind: ViewKind; address: string; key: string | null };
 
 /**
@@ -53,7 +82,88 @@ export type ViewData =
       viewer: string | null;
     }
   | { kind: "log"; data: Extract<LogPageData, { result: "ok" }>; css: string; viewer: TimelineViewer | null }
+  | AccountView
+  | OwnerView
+  | MessagesView
+  /** A place of your own, asked for signed out: what it is, and the app's Log in. */
+  | { kind: "signin"; what: string }
   | { kind: "missing"; text: string };
+
+/** Your account's pages, as the website's pages read them. */
+export type AccountView =
+  | {
+      kind: "account";
+      page: "centre";
+      profile: Profile;
+      logins: RecentLogin[];
+      /** Absent when that one read failed: no count, rather than a 0 it can't stand behind. */
+      unread?: number;
+      citizen?: Citizen;
+      look: Look | null;
+    }
+  | { kind: "account"; page: "email"; current: string }
+  | { kind: "account"; page: "password" }
+  | { kind: "account"; page: "invites"; citizen: Citizen; invites: InviteView[] };
+
+/** The character pages' shared reading: the log's card, as its owner sees it. */
+export type CharacterReading = {
+  username: string;
+  joinedAt: string;
+  about: string;
+  persona: Persona;
+  headLook: Look | null;
+  outfitLook: Look | null;
+};
+
+/** Your log's own pages. */
+export type OwnerView =
+  | {
+      kind: "owner";
+      page: "records";
+      username: string;
+      current: RecordCurrentRow;
+      skills: RecordSkillRow[];
+      history: RecordHistoryRow[];
+      blocked: ReturnType<typeof blockedFrom>;
+    }
+  | {
+      kind: "owner";
+      page: "settings";
+      username: string;
+      hidden: { categories: number; parts: number };
+      /** The owner's own stylesheet, as written: it goes only to its owner. */
+      css: string;
+      cssDisabled: boolean;
+      dropped: Dropped[];
+      blocked: { username: string; name: string }[];
+      replies: ManagedReply[] | null;
+    }
+  | { kind: "owner"; page: "clan"; username: string; clan: { kind: "none"; invites: ClanInvite[]; defaultCrest: number; defaultCrestName: string } }
+  | {
+      kind: "owner";
+      page: "clan";
+      username: string;
+      clan: {
+        kind: "member";
+        myRank: Rank;
+        clan: LoadedClan["clan"];
+        crestName: string;
+        members: TabMember[];
+        notices: LoadedClan["notices"];
+        sent: SentInvite[];
+      };
+    }
+  | { kind: "owner"; page: "look"; username: string; character: CharacterReading; outfits: SavedOutfits; clan: ClanOf | null }
+  | { kind: "owner"; page: "words"; username: string; character: CharacterReading; clan: ClanOf | null }
+  | { kind: "owner"; page: "sheet"; username: string; character: CharacterReading; clan: ClanOf | null | "unavailable" }
+  | { kind: "owner"; page: "outfit"; username: string; slot: number; initial: SavedOutfits; importOnLoad: boolean };
+
+/** Messages. */
+export type MessagesView =
+  | { kind: "messages"; page: "centre"; messages: MessageSummary[]; tickets: TicketSummary[] }
+  | { kind: "messages"; page: "message"; message: MessageDetail }
+  | { kind: "messages"; page: "new" }
+  | { kind: "messages"; page: "ticket"; ticket: Thread };
 
 export type ViewResponse = { title: string; view: ViewData };
 
@@ -91,7 +201,49 @@ const PATTERNS: readonly Pattern[] = [
   },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
+  // Your own places. Each group is one pane that moves between its pages.
+  ...personal("account", [
+    ["/account", "centre"],
+    ["/account/email", "email"],
+    ["/account/password", "password"],
+    ["/account/invites", "invites"],
+  ]),
+  ...personal("owner", [
+    ["/account/records", "records"],
+    ["/account/adventurer-log", "settings"],
+    ["/account/adventurer-log/clan", "clan"],
+    ["/account/adventurer-log/character", "look"],
+    ["/account/adventurer-log/character/words", "words"],
+    ["/account/adventurer-log/character/sheet", "sheet"],
+  ]),
+  {
+    test: /^\/account\/adventurer-log\/character\/outfit\/(\d{1,2})$/,
+    kind: "owner",
+    keep: ["import"],
+    canon: (match) => ({ path: `/account/adventurer-log/character/outfit/${Number(match[1])}`, key: "outfit" }),
+  },
+  ...personal("messages", [
+    ["/messages", "centre"],
+    ["/messages/new", "new"],
+  ]),
+  { test: /^\/messages\/([1-9]\d{0,9})$/, kind: "messages", keep: [], canon: (m) => ({ path: `/messages/${m[1]}`, key: "message" }) },
+  {
+    test: /^\/messages\/tickets\/([1-9]\d{0,9})$/,
+    kind: "messages",
+    keep: [],
+    canon: (m) => ({ path: `/messages/tickets/${m[1]}`, key: "ticket" }),
+  },
 ];
+
+/** A personal pane's fixed pages: exact paths, each with the page it names. */
+function personal(kind: ViewKind, pages: readonly (readonly [string, string])[]): Pattern[] {
+  return pages.map(([path, key]) => ({
+    test: new RegExp(`^${path.replace(/[/-]/g, "\\$&")}$`),
+    kind,
+    keep: [],
+    canon: () => ({ path, key }),
+  }));
+}
 
 /** The bar's tools that are addresses, and those addresses. */
 const BAR_ADDRESSES: Readonly<Record<string, string>> = {
@@ -170,6 +322,20 @@ export function addressOfTool(tool: ToolId): string | null {
 }
 
 /** A log or a clan: one pane of each kind, which a second one replaces. */
+/** What a pane showing `address` is called: one name for each personal pane, whatever page it is on. */
+export function nameOfView(address: string): string {
+  switch (viewOf(address)?.kind) {
+    case "account":
+      return "Account";
+    case "owner":
+      return "Your log";
+    case "messages":
+      return "Messages";
+    default:
+      return toolName(toolForAddress(address));
+  }
+}
+
 export function isDetailKind(kind: ViewKind): boolean {
   return kind === "log" || kind === "clan";
 }

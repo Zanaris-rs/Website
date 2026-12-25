@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { slugFrom } from "@/lib/clans/names";
 
-import { addressOfTool, historyUrl, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, trailAt, viewOf } from "./views";
+import { addressOfTool, historyUrl, isDetailKind, linkTarget, nameOfView, normaliseAddress, pushTrail, scopedCss, toolForAddress, trailAt, viewOf } from "./views";
 
 describe("viewOf", () => {
   it("knows a log by its stored name, whatever case the link used", () => {
@@ -26,7 +26,7 @@ describe("viewOf", () => {
   });
 
   it("has no view for other pages, an empty name, or another site", () => {
-    expect(viewOf("/messages")).toBeNull();
+    expect(viewOf("/economy")).toBeNull();
     expect(viewOf("/adventurer/")).toBeNull();
     expect(viewOf("https://evil.example/x")).toBeNull();
   });
@@ -43,7 +43,7 @@ describe("normaliseAddress", () => {
   });
 
   it("leaves a page without a view as it is, less its hash", () => {
-    expect(normaliseAddress("/messages?to=bob#x")).toBe("/messages?to=bob");
+    expect(normaliseAddress("/economy/items?q=bob#x")).toBe("/economy/items?q=bob");
   });
 });
 
@@ -75,7 +75,7 @@ describe("a GET form's address", () => {
   // "/adventurers?name=Sparc+Mac", which was refused and opened outside.
   it("reads a space written as + as a space", () => {
     expect(normaliseAddress("/adventurers?name=Sparc+Mac")).toBe("/adventurers?name=Sparc%20Mac");
-    expect(normaliseAddress("/messages?to=a+b")).toBe("/messages?to=a%20b");
+    expect(normaliseAddress("/economy/items?q=a+b")).toBe("/economy/items?q=a%20b");
     expect(linkTarget("/adventurers?name=Sparc+Mac", "/hiscores?category=3", "https://zanaris.rs")).toEqual({
       kind: "pane",
       address: "/adventurers?name=Sparc%20Mac",
@@ -96,7 +96,7 @@ describe("linkTarget", () => {
   });
 
   it("frames a page on this site with no view of its own", () => {
-    expect(linkTarget("/messages", "/community", o)).toEqual({ kind: "page", address: "/messages" });
+    expect(linkTarget("/economy", "/community", o)).toEqual({ kind: "page", address: "/economy" });
   });
 
   it("sends another site, or a protocol-relative link, outside", () => {
@@ -184,5 +184,48 @@ describe("trailAt", () => {
   it("is nothing with a single step", () => {
     expect(trailAt({ stack: ["/hiscores"], at: 0 }, "/hiscores")).toBeNull();
     expect(trailAt(undefined, "/hiscores")).toBeNull();
+  });
+});
+
+describe("your own places", () => {
+  it("draws the account pages in one Account pane", () => {
+    expect(viewOf("/account")).toEqual({ kind: "account", address: "/account", key: "centre" });
+    expect(viewOf("/account/email")).toEqual({ kind: "account", address: "/account/email", key: "email" });
+    expect(viewOf("/account/password")).toEqual({ kind: "account", address: "/account/password", key: "password" });
+    expect(viewOf("/account/invites")).toEqual({ kind: "account", address: "/account/invites", key: "invites" });
+  });
+
+  it("draws your log's settings, clan, character, outfits and records in one pane", () => {
+    expect(viewOf("/account/records")).toEqual({ kind: "owner", address: "/account/records", key: "records" });
+    expect(viewOf("/account/adventurer-log")).toEqual({ kind: "owner", address: "/account/adventurer-log", key: "settings" });
+    expect(viewOf("/account/adventurer-log/clan")).toEqual({ kind: "owner", address: "/account/adventurer-log/clan", key: "clan" });
+    expect(viewOf("/account/adventurer-log/character")?.key).toBe("look");
+    expect(viewOf("/account/adventurer-log/character/words")?.key).toBe("words");
+    expect(viewOf("/account/adventurer-log/character/sheet")?.key).toBe("sheet");
+    expect(viewOf("/account/adventurer-log/character/outfit/3?import=1&x=y")).toEqual({
+      kind: "owner",
+      address: "/account/adventurer-log/character/outfit/3?import=1",
+      key: "outfit",
+    });
+  });
+
+  it("draws Messages, a message, a new ticket and a ticket in one Messages pane", () => {
+    expect(viewOf("/messages")).toEqual({ kind: "messages", address: "/messages", key: "centre" });
+    expect(viewOf("/messages/42")).toEqual({ kind: "messages", address: "/messages/42", key: "message" });
+    expect(viewOf("/messages/new")).toEqual({ kind: "messages", address: "/messages/new", key: "new" });
+    expect(viewOf("/messages/tickets/7")).toEqual({ kind: "messages", address: "/messages/tickets/7", key: "ticket" });
+  });
+
+  it("frames what it cannot draw: a bad id, the login page, an unknown account page", () => {
+    expect(viewOf("/messages/abc")).toBeNull();
+    expect(viewOf("/account/adventurer-log/character/outfit/x")).toBeNull();
+    expect(viewOf("/account/login")).toBeNull();
+    expect(viewOf("/account/elsewhere")).toBeNull();
+  });
+
+  it("names each pane for what it is", () => {
+    expect(nameOfView("/account")).toBe("Account");
+    expect(nameOfView("/account/adventurer-log/clan")).toBe("Your log");
+    expect(nameOfView("/messages/tickets/7")).toBe("Messages");
   });
 });

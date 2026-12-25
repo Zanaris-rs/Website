@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
   log: null as unknown,
   header: {} as Record<string, unknown>,
   hub: null as unknown,
+  accountDown: false,
 }));
 
 vi.mock("@/lib/db", () => ({
@@ -41,6 +42,11 @@ vi.mock("@/lib/clans/page-data", () => ({
   loadPhotoSitters: vi.fn(async () => ({ sitters: [], leaderScene: null })),
 }));
 vi.mock("@/lib/outfits/looks", () => ({ chatheadLooks: vi.fn(async () => new Map()) }));
+vi.mock("@/lib/account/profile-server", () => ({
+  loadAccount: vi.fn(async (session: { u: string }) =>
+    state.accountDown ? { status: "unavailable" } : { status: "ok", profile: { username: session.u, email: "a@example.com", salt: "$2a$10$abcdefghijklmnopqrstuv" } },
+  ),
+}));
 
 const okLog = (customCss: string) => ({
   result: "ok",
@@ -73,6 +79,7 @@ beforeEach(() => {
   state.log = okLog("");
   state.header = headerRow;
   state.hub = null;
+  state.accountDown = false;
 });
 
 describe("GET /api/play/view", () => {
@@ -147,10 +154,64 @@ describe("GET /api/play/view", () => {
   });
 
   it("refuses an address with no native view", async () => {
-    expect((await view("/messages")).status).toBe(400);
+    expect((await view("/economy")).status).toBe(400);
   });
 
   it("has no data for a view the client fetches itself", async () => {
     expect((await view("/hiscores/records")).status).toBe(404);
+  });
+
+  it("asks a signed-out reader to log in for every place of their own, never an error", async () => {
+    for (const at of [
+      "/account",
+      "/account/email",
+      "/account/invites",
+      "/account/records",
+      "/account/adventurer-log",
+      "/account/adventurer-log/clan",
+      "/account/adventurer-log/character/words",
+      "/account/adventurer-log/character/outfit/2",
+      "/messages",
+      "/messages/3",
+      "/messages/new",
+      "/messages/tickets/9",
+    ]) {
+      const { status, body } = await view(at);
+      expect(status, at).toBe(200);
+      expect(body.view.kind, at).toBe("signin");
+    }
+  });
+
+  it("draws the password form for a signed-in reader", async () => {
+    state.viewer = "zezima";
+    const { body } = await view("/account/password");
+    expect(body.view).toEqual({ kind: "account", page: "password" });
+  });
+
+  it("draws the email form with the address on the account", async () => {
+    state.viewer = "zezima";
+    const { body } = await view("/account/email");
+    expect(body.view).toEqual({ kind: "account", page: "email", current: "a@example.com" });
+  });
+
+  it("says the account is unavailable when it can't be read", async () => {
+    state.viewer = "zezima";
+    state.accountDown = true;
+    const { body } = await view("/account/email");
+    expect(body.view.kind).toBe("missing");
+  });
+
+  it("says a message that isn't yours or doesn't exist is not there", async () => {
+    state.viewer = "zezima";
+    const { body } = await view("/messages/3");
+    expect(body.view).toEqual({ kind: "missing", text: "There is no such message." });
+  });
+
+  it("never sends the account's password salt to the pane", async () => {
+    state.viewer = "zezima";
+    const { body } = await view("/account");
+    expect(body.view.page).toBe("centre");
+    expect(JSON.stringify(body)).not.toContain("$2a$10$");
+    expect(body.view.profile.salt ?? "").toBe("");
   });
 });

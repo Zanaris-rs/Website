@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 
-import { loadView, viewerName } from "@/lib/play/view-server";
+import { loadView, viewerSession } from "@/lib/play/view-server";
 import { viewOf } from "@/lib/play/views";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -13,7 +13,7 @@ const NO_STORE = { "Cache-Control": "no-store" };
 export async function GET(request: NextRequest) {
   const at = request.nextUrl.searchParams.get("at") ?? "";
   if (viewOf(at) === null) return Response.json({ error: "no view" }, { status: 400, headers: NO_STORE });
-  const response = await loadView(at, await viewerName());
+  const response = await loadView(at, await viewerSession());
   if (response === null) return Response.json({ error: "no data" }, { status: 404, headers: NO_STORE });
   return Response.json(response, { headers: NO_STORE });
 }
