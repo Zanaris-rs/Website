@@ -9,7 +9,14 @@
  * a view comes from `view-server.ts`.
  */
 
+import type { TimelineViewer } from "@/components/adventurer-log/Timeline";
+import type { DirectoryPage } from "@/lib/adventurer-log/directory";
 import { nameFrom } from "@/lib/adventurer-log/name";
+import type { LogPageData } from "@/lib/adventurer-log/page-data";
+import type { Look } from "@/lib/chathead/look";
+import type { LoadedClan, PhotoSitter } from "@/lib/clans/page-data";
+import type { ClanListing } from "@/lib/clans/queries";
+import type { Hub } from "@/lib/community/hub";
 import { slugFrom } from "@/lib/clans/names";
 
 import { pagePath, pageTool, type ToolId } from "./tools";
@@ -18,6 +25,37 @@ export type ViewKind = "community" | "logs" | "log" | "clans" | "clan" | "record
 
 /** `address` is normalised; `key` is the name or slug of a log or clan, else null. */
 export type View = { kind: ViewKind; address: string; key: string | null };
+
+/**
+ * A native view's data, as `GET /api/play/view?at=` returns it: what the
+ * website's page for that address reads, through the same loaders. Every
+ * field is plain JSON.
+ */
+export type ViewData =
+  | { kind: "community"; hub: Hub; you: { username: string; look: Look | null } | null }
+  | {
+      kind: "logs";
+      page: DirectoryPage;
+      /** The name searched for, as typed; "" for none. */
+      wanted: string;
+      notice: string | null;
+      /** The log a search matched, for the pane to open instead. */
+      found: string | null;
+    }
+  | { kind: "clans"; clans: ClanListing[] }
+  | {
+      kind: "clan";
+      loaded: LoadedClan;
+      /** The roster's chatheads, by name; empty when they could not be read. */
+      looks: Record<string, Look>;
+      sitters: PhotoSitter[];
+      leaderScene: string | null;
+      viewer: string | null;
+    }
+  | { kind: "log"; data: Extract<LogPageData, { result: "ok" }>; css: string; viewer: TimelineViewer | null }
+  | { kind: "missing"; text: string };
+
+export type ViewResponse = { title: string; view: ViewData };
 
 type Pattern = {
   test: RegExp;

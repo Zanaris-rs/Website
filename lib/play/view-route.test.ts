@@ -1,0 +1,144 @@
+import { NextRequest } from "next/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { GET } from "@/app/api/play/view/route";
+
+/**
+ * The one route behind the app's native panes. It reads through the same
+ * loaders the website's pages use, so these mock the loaders and test what
+ * the route itself decides: which view, who is reading, what a missing or
+ * banned log says, and that the owner's stylesheet is sanitised here.
+ * (The route lives in `app/`; its test sits here, where vitest looks.)
+ */
+
+vi.mock("server-only", () => ({}));
+const state = vi.hoisted(() => ({
+  viewer: null as string | null,
+  log: null as unknown,
+  header: {} as Record<string, unknown>,
+  hub: null as unknown,
+}));
+
+vi.mock("@/lib/db", () => ({
+  isConfigured: () => true,
+  query: vi.fn(async (text: string) => (text === "select * from accounts.adventure_log($1, $2)" ? [state.header] : [])),
+}));
+vi.mock("@/lib/account/session-server", () => ({
+  readSession: vi.fn(async () => (state.viewer ? { u: state.viewer } : null)),
+}));
+vi.mock("@/lib/adventurer-log/page-data", () => ({ loadLogPage: vi.fn(async () => state.log) }));
+vi.mock("@/lib/community/hub", () => ({
+  loadHub: vi.fn(async () => state.hub),
+  loadYourLook: vi.fn(async () => null),
+}));
+vi.mock("@/lib/adventurer-log/directory", async (real) => ({
+  ...(await real<typeof import("@/lib/adventurer-log/directory")>()),
+  loadDirectory: vi.fn(async () => ({ entries: [], next: null })),
+}));
+vi.mock("@/lib/clans/page-data", () => ({
+  loadClanDirectory: vi.fn(async () => []),
+  loadClan: vi.fn(async () => null),
+  loadPhotoSitters: vi.fn(async () => ({ sitters: [], leaderScene: null })),
+}));
+vi.mock("@/lib/outfits/looks", () => ({ chatheadLooks: vi.fn(async () => new Map()) }));
+
+const okLog = (customCss: string) => ({
+  result: "ok",
+  header: { result: "ok", username: "zezima", customCss, cssDisabled: false, isOwner: false, viewerBlocked: false, viewerCanPost: false },
+  name: "Zezima",
+  show: "all",
+  pinned: null,
+  first: null,
+  skills: [],
+  outfits: [],
+  records: [],
+  persona: {},
+  outfitLook: null,
+  clan: null,
+});
+
+const headerRow = {
+  result: "ok", username: "zezima", joined_at: "2026-09-01T00:00:00Z", about: "", custom_css: "",
+  css_disabled: false, hidden_categories: 0, is_owner: false, viewer_blocked: false, viewer_can_post: false,
+  greeting: "", greeting_colour: 0, greeting_effect: 0, hidden_parts: 0,
+};
+
+async function view(at: string) {
+  const response = await GET(new NextRequest(`http://localhost/api/play/view?at=${encodeURIComponent(at)}`));
+  return { status: response.status, body: response.status === 200 ? await response.json() : null };
+}
+
+beforeEach(() => {
+  state.viewer = null;
+  state.log = okLog("");
+  state.header = headerRow;
+  state.hub = null;
+});
+
+describe("GET /api/play/view", () => {
+  it("answers a log for a signed-out reader", async () => {
+    const { status, body } = await view("/adventurer/Zezima");
+    expect(status).toBe(200);
+    expect(body.view.kind).toBe("log");
+    expect(body.view.viewer).toBeNull();
+    expect(body.title).toBe("Zezima's log");
+  });
+
+  it("gives a signed-in reader the page's reader shape", async () => {
+    state.viewer = "bob";
+    const { body } = await view("/adventurer/zezima");
+    expect(body.view.viewer).toEqual({ username: "bob", isOwner: false, blocked: false, canPost: false });
+  });
+
+  it("says a banned log is not available", async () => {
+    state.log = { result: "banned" };
+    const { body } = await view("/adventurer/zezima");
+    expect(body.view).toEqual({ kind: "missing", text: "This Adventurer Log is not available." });
+  });
+
+  it("says when there is no such log", async () => {
+    state.log = { result: "not_found" };
+    const { body } = await view("/adventurer/zezima");
+    expect(body.view).toEqual({ kind: "missing", text: "There is no Adventurer Log for Zezima." });
+  });
+
+  it("sanitises the owner's stylesheet", async () => {
+    state.log = okLog("body{color:red}");
+    const { body } = await view("/adventurer/zezima");
+    expect(body.view.css).toContain(".al-root");
+  });
+
+  it("returns found for a directory search that matches", async () => {
+    const { body } = await view("/adventurers?name=Zezima");
+    expect(body.view.kind).toBe("logs");
+    expect(body.view.found).toBe("zezima");
+  });
+
+  it("says a directory search that matches nothing", async () => {
+    state.header = { ...headerRow, result: "not_found" };
+    const { body } = await view("/adventurers?name=Nobody");
+    expect(body.view.found).toBeNull();
+    expect(body.view.notice).toBe("There is no Adventurer Log for Nobody.");
+  });
+
+  it("keeps a failing hub box failing and the rest ok", async () => {
+    state.hub = { square: { ok: true, value: [] }, top: { ok: false }, records: { ok: true, value: [] }, recent: { ok: true, value: [] }, clans: { ok: true, value: [] } };
+    const { body } = await view("/community");
+    expect(body.view.hub.top).toEqual({ ok: false });
+    expect(body.view.hub.recent.ok).toBe(true);
+    expect(body.view.you).toBeNull();
+  });
+
+  it("says when a clan does not exist", async () => {
+    const { body } = await view("/clan/nobody");
+    expect(body.view).toEqual({ kind: "missing", text: "There is no such clan." });
+  });
+
+  it("refuses an address with no native view", async () => {
+    expect((await view("/messages")).status).toBe(400);
+  });
+
+  it("has no data for a view the client fetches itself", async () => {
+    expect((await view("/hiscores/records")).status).toBe(404);
+  });
+});
