@@ -67,7 +67,8 @@ import * as I from "./Glyphs";
 import { iconFor } from "./icons";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
-import { type ViewCtx } from "./views/NativeView";
+import CommunityView from "./views/CommunityView";
+import NativeView, { type ViewCtx } from "./views/NativeView";
 import {
   ChatPane,
   HelpOverlay,
@@ -1186,6 +1187,7 @@ export default function PlayApp(props: Props) {
         showGame(url);
         return true;
       },
+      openLogin: () => setMenu({ kind: "login" }),
       say: (text) => say(text),
     };
   }
@@ -1219,8 +1221,11 @@ export default function PlayApp(props: Props) {
         if (!path) return <div className={s.pb}>Nothing to show.</div>;
         return (
           <PagePane
+            // A pane that is given another page (a second log replacing the
+            // first) is a new frame, and the old page's trail is not its own.
+            key={path}
             start={path}
-            saved={trails.get(leafId)}
+            saved={trails.get(leafId)?.stack[0] === path ? trails.get(leafId) : undefined}
             gameHosts={gameHosts}
             onTrail={(t) => trails.set(leafId, t)}
             onLoaded={refreshSoon}
@@ -1925,12 +1930,13 @@ export default function PlayApp(props: Props) {
 // ---------------------------------------------------------------- pieces
 
 /** The kinds of view the app draws itself so far; the rest frame their page. */
-const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([]);
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community"]);
 
 /** A native view, by kind. */
 function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
-  void ctx;
   switch (kind) {
+    case "community":
+      return <NativeView ctx={ctx} render={({ view }) => (view.kind === "community" ? <CommunityView data={view} ctx={ctx} /> : null)} />;
     default:
       return null;
   }

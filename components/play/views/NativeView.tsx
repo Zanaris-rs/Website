@@ -27,6 +27,7 @@ export type ViewCtx = {
   linkMenu(address: string, x: number, y: number): void;
   /** A link to the game: the window shows the game it has. True when it was one. */
   gameLink(url: URL): boolean;
+  openLogin(): void;
   say(text: React.ReactNode): void;
 };
 

@@ -30,3 +30,189 @@
 .state p {
   margin: 0;
 }
+
+/* --- shared pieces ------------------------------------------------------- */
+
+.a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.a:hover {
+  text-decoration: underline;
+}
+
+.a:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.quiet {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--dim);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.sectionHead .a {
+  font-size: 12px;
+}
+
+.sectionBody {
+  min-width: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry,
+.clan {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.entry:last-child,
+.clan:last-child {
+  border-bottom: 0;
+}
+
+.face {
+  flex: none;
+}
+
+.entryMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+/* Names in Arial, as the kit draws them: in the pixel face a Z reads as a 2. */
+.name {
+  font: 700 13px Arial, sans-serif;
+}
+
+.greeting {
+  font-size: 12px;
+}
+
+.activity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--cream);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.when {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.motto {
+  margin: 0;
+  font-size: 12px;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- Community ----------------------------------------------------------- */
+
+.view:has(.hub) {
+  container-type: inline-size;
+}
+
+.hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.hubSquare {
+  display: flex;
+  justify-content: center;
+}
+
+.hubSide,
+.hubWide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+@container (min-width: 640px) {
+  .hub {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hubWide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.you {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 10px;
+}
+
+.youName {
+  font: 700 14px Arial, sans-serif;
+  color: var(--gold);
+}
+
+.youLinks {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.find {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+}
