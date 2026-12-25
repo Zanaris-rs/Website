@@ -44,6 +44,7 @@ import {
   moveGameHere,
   newTab,
   openAddress,
+  isPlace,
   openTool,
   phonePanes,
   phoneShown,
@@ -647,7 +648,8 @@ export default function PlayApp(props: Props) {
         case "column": {
           // Worked out on the tree, then drawn: the box is where it will really be.
           if (!root) return null;
-          const r = openTool(st, tool, sizeNow());
+          const address = addressOfTool(tool);
+          const r = address !== null && isPlace(tool) ? openAddress(st, address, sizeNow()) : openTool(st, tool, sizeNow());
           const at = r.leafId ? rectsOf(activeTab(r.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(r.leafId) : undefined;
           return at ? { box: boxOf(new DOMRect(at.x, at.y, at.width, at.height)), label: `${name} opens here`, tone: "open" } : null;
         }
@@ -785,7 +787,8 @@ export default function PlayApp(props: Props) {
         return;
       }
       const address = addressOfTool(tool);
-      if (address !== null && viewOf(address) !== null) {
+      // A place opens where places open: the tab's reading pane.
+      if (address !== null && isPlace(tool)) {
         openAt(address, opts);
         return;
       }
@@ -1563,11 +1566,19 @@ export default function PlayApp(props: Props) {
     const address = addressOfTool(c);
     const view = address === null ? null : viewOf(address);
     const native = view !== null && NATIVE_KINDS.has(view.kind);
-    const trail = native ? trailAt(viewTrails[leaf.id], address) : null;
+    // The reading pane steps back through every place it showed, framed ones too.
+    const trail = native || leaf.reader ? trailAt(viewTrails[leaf.id], address) : null;
+    const before = trail && trail.at > 0 ? nameOf(toolForAddress(trail.stack[trail.at - 1])) : null;
+    const after = trail && trail.at < trail.stack.length - 1 ? nameOf(toolForAddress(trail.stack[trail.at + 1])) : null;
     return (
       <Pane leafId={leaf.id} label={name} flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
+          {leaf.reader ? (
+            <span className={s.readerMark} title="Reading pane: what you open from the other panes shows here" aria-label="Reading pane">
+              <I.OpenBook size={16} />
+            </span>
+          ) : null}
           <img src={iconFor(c)} alt="" />
           <span className={s.pn}>{name}</span>
           {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
@@ -1584,10 +1595,10 @@ export default function PlayApp(props: Props) {
           ) : null}
           {trail ? (
             <>
-              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only" aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
+              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title={before ? `Back to ${before}, in this pane` : "Back, in this pane only"} aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
                 <I.NavArrow />
               </button>
-              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this pane only" aria-label={`Forward in ${name}`} onClick={() => stepTrail(leaf.id, 1)}>
+              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title={after ? `Forward to ${after}, in this pane` : "Forward, in this pane only"} aria-label={`Forward in ${name}`} onClick={() => stepTrail(leaf.id, 1)}>
                 <I.NavArrow forward />
               </button>
             </>

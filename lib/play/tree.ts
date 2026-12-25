@@ -26,7 +26,11 @@ export type Content = "game" | "empty" | ToolId;
 
 export type Axis = "x" | "y";
 
-export type Leaf = { readonly kind: "leaf"; readonly id: string; readonly content: Content };
+/**
+ * A pane. `reader` marks a tab's reading pane: the one places opened from the
+ * other panes show in. It travels with the leaf, through drags and reloads.
+ */
+export type Leaf = { readonly kind: "leaf"; readonly id: string; readonly content: Content; readonly reader?: true };
 export type Split = {
   readonly kind: "split";
   readonly id: string;
@@ -52,8 +56,22 @@ export const SEAM = 6;
 /** How far in from an edge, as a share of the pane, a drop still lands on that edge. */
 export const DROP_EDGE_BAND = 0.25;
 
-export function leaf(id: string, content: Content): Leaf {
-  return { kind: "leaf", id, content };
+export function leaf(id: string, content: Content, reader = false): Leaf {
+  return reader ? { kind: "leaf", id, content, reader: true } : { kind: "leaf", id, content };
+}
+
+/** Marks leaf `id` as its tab's reading pane, and no other. */
+export function markReader(node: Node, id: string): Node {
+  if (node.kind === "leaf") {
+    if (node.id === id) return node.reader ? node : leaf(node.id, node.content, true);
+    return node.reader ? leaf(node.id, node.content) : node;
+  }
+  return { ...node, children: node.children.map((c) => markReader(c, id)) };
+}
+
+/** The tab's reading pane, if it has one. */
+export function readerOf(node: Node): Leaf | null {
+  return leaves(node).find((l) => l.reader) ?? null;
 }
 
 export function split(id: string, axis: Axis, children: Node[], fractions: number[]): Split {
@@ -241,7 +259,7 @@ export function swapPanes(node: Node, a: string, b: string): Node {
 
 /** Puts something else in a leaf, keeping its place and id. */
 export function setContent(node: Node, id: string, content: Content): Node {
-  if (node.kind === "leaf") return node.id === id ? leaf(id, content) : node;
+  if (node.kind === "leaf") return node.id === id ? leaf(id, content, node.reader === true) : node;
   return { ...node, children: node.children.map((c) => setContent(c, id, content)) };
 }
 
@@ -251,12 +269,12 @@ export function setContent(node: Node, id: string, content: Content): Node {
  * columns first, down to their minimum, and only the rest out of the game's:
  * opening something never squeezes the game more than it has to.
  */
-export function appendColumn(node: Node, content: Content, width: number, ids: { leafId: string; splitId: string }, preferred = 340): Node {
+export function appendColumn(node: Node, content: Content, width: number, ids: { leafId: string; splitId: string }, preferred = 340, cap?: number): Node {
   const row = node.kind === "split" && node.axis === "x" ? node : null;
   const columns = row ? row.children.length : 1;
   const gross = width - SEAM * columns;
   const even = 1 / (columns + 1);
-  const share = gross > 0 ? Math.min(preferred / gross, even) : even;
+  const share = gross > 0 ? Math.min(preferred / gross, cap ?? even) : even;
   const added = leaf(ids.leafId, content);
   if (!row) return split(ids.splitId, "x", [node, added], [1 - share, share]);
   const spared = row.children.map((c) => leafHolding(c, "game") === null);
@@ -278,11 +296,11 @@ export function appendColumn(node: Node, content: Content, width: number, ids: {
  * half of one pane, so a column filled from the bar stays even. Where the leaf
  * is in no column, it and the new pane split its room.
  */
-export function stackBelow(node: Node, under: string, ids: { leafId: string; splitId: string }, content: Content): Node {
+export function stackBelow(node: Node, under: string, ids: { leafId: string; splitId: string }, content: Content, wanted?: number): Node {
   const column = parentOf(node, under);
-  if (!column || column.axis !== "y") return insertPane(node, under, "bottom", ids, content);
+  if (!column || column.axis !== "y") return wanted === undefined ? insertPane(node, under, "bottom", ids, content) : insertNear(node, under, "bottom", ids, content, wanted);
   const at = column.children.findIndex((c) => c.id === under);
-  const share = 1 / (column.children.length + 1);
+  const share = Math.max(1 / (column.children.length + 1), wanted ?? 0);
   const replaced: Split = {
     ...column,
     children: [...column.children.slice(0, at + 1), leaf(ids.leafId, content), ...column.children.slice(at + 1)],
@@ -379,7 +397,7 @@ export function readNode(value: unknown, content: (raw: unknown) => Content, see
   const v = value as Record<string, unknown>;
   if (typeof v.id !== "string" || !/^[ps]\d{1,6}$/.test(v.id) || seen.has(v.id)) return null;
   seen.add(v.id);
-  if (v.kind === "leaf") return v.id.startsWith("p") ? leaf(v.id, content(v.content)) : null;
+  if (v.kind === "leaf") return v.id.startsWith("p") ? leaf(v.id, content(v.content), v.reader === true) : null;
   if (v.kind !== "split" || !v.id.startsWith("s") || (v.axis !== "x" && v.axis !== "y")) return null;
   if (!Array.isArray(v.children) || !Array.isArray(v.fractions) || v.children.length < 2 || v.children.length > 10) return null;
   if (v.fractions.length !== v.children.length) return null;

@@ -33,7 +33,9 @@ import {
   GAME_FIT,
   GAME_MIN,
   insertNear,
+  markReader,
   parentOf,
+  readerOf,
   rectsOf,
   type Rect,
   type Content,
@@ -89,7 +91,8 @@ export const STACK_MAX = 4;
 /** A layout, written compactly: a content, or a split of [spec, share] pairs. */
 export type Spec = Content | { readonly axis: "x" | "y"; readonly children: readonly (readonly [Spec, number])[] };
 
-export type Layout = { readonly id: string; readonly name: string; readonly holds: string; readonly spec: Spec };
+/** `reader`: the pane holding this content starts as the tab's reading pane. */
+export type Layout = { readonly id: string; readonly name: string; readonly holds: string; readonly spec: Spec; readonly reader?: Content };
 
 const col = (...children: [Spec, number][]): Spec => ({ axis: "y", children });
 const row = (...children: [Spec, number][]): Spec => ({ axis: "x", children });
@@ -98,7 +101,7 @@ export const LAYOUTS: readonly Layout[] = [
   { id: "play", name: "Play", holds: "game, chat, you", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.74], ["you", 0.26]) },
   { id: "skilling", name: "Skilling", holds: "game, timers, hiscores", spec: row(["game", 0.7], [col(["timers", 0.5], ["hiscores", 0.5]), 0.3]) },
   { id: "exploring", name: "Exploring", holds: "game, chat, map", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.62], ["map", 0.38]) },
-  { id: "community", name: "Community", holds: "community, logs, clans", spec: row(["community", 0.5], [col(["logs", 0.5], ["clans", 0.5]), 0.5]) },
+  { id: "community", name: "Community", holds: "community, and what you open from it", spec: row(["community", 0.42], ["logs", 0.58]), reader: "logs" },
   { id: "empty", name: "Empty", holds: "nothing yet", spec: "empty" },
 ];
 
@@ -278,18 +281,80 @@ export function openTool(state: State, tool: ToolId, size: Size): Opened {
  * (`into`), so two logs side by side each keep their own. Otherwise it opens
  * as `openTool` would, a bar tool's own address as that tool.
  */
+/**
+ * Whether a tool is a place on the site (a native view or a framed page),
+ * which opens in the tab's reading pane, rather than a tool of its own.
+ */
+export function isPlace(content: Content): content is ToolId {
+  if (content === "game" || content === "empty" || content === "map") return false;
+  return addressOfTool(content) !== null;
+}
+
+/** The reading pane's share of a side column it joins, as long as the panes above it keep their least. */
+const READER_STACK = 2 / 3;
+/** The reading pane's share of the tab, as a new column. */
+const READER_COLUMN = 0.5;
+
+/**
+ * Opens an address. A place already open in the tab is shown where it is. A
+ * place clicked inside a pane that shows that same place (a log's own tabs)
+ * moves that pane on. Any other place moves the tab's reading pane on, and
+ * the first one makes it: an empty pane, or a new one with a big share.
+ * `another` makes a plain pane beside, as tools open; tools never use the
+ * reading pane.
+ */
 export function openAddress(state: State, address: string, size: Size, opts: { another?: boolean; into?: string } = {}): Opened {
   const tool = toolForAddress(address);
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
   if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
-  const kind = viewOf(address)?.kind;
-  if (kind && !opts.another) {
-    const into = opts.into ? findLeaf(tab.root, opts.into) : null;
-    const same = into && kindOf(into.content) === kind ? into : leaves(tab.root).find((l) => kindOf(l.content) === kind);
-    if (same) return { state: replaceRoot(state, tab.id, setContent(tab.root, same.id, tool)), placement: { kind: "fill", leafId: same.id }, leafId: same.id };
+  if (!isPlace(tool) || opts.another) return openTool(state, tool, size);
+  const fill = (leafId: string): Opened => ({ state: replaceRoot(state, tab.id, setContent(tab.root, leafId, tool)), placement: { kind: "fill", leafId }, leafId });
+  const into = opts.into ? findLeaf(tab.root, opts.into) : null;
+  if (into && !into.reader && samePlace(into.content, address)) return fill(into.id);
+  const reader = readerOf(tab.root);
+  if (reader && reader.content !== "game" && (reader.content === "empty" || isPlace(reader.content))) return fill(reader.id);
+  return makeReader(state, tool, size);
+}
+
+/** Whether a pane shows the place `address` names, on any of its own pages. */
+function samePlace(content: Content, address: string): boolean {
+  if (content === "game" || content === "empty") return false;
+  const was = addressOfTool(content);
+  const view = viewOf(address);
+  if (was === null || view === null) return false;
+  const shown = viewOf(was);
+  return shown !== null && shown.kind === view.kind && shown.key === view.key;
+}
+
+/** A tab's first reading pane: an empty pane, or a new one where a pane goes, given a big share. */
+function makeReader(state: State, tool: ToolId, size: Size): Opened {
+  const tab = activeTab(state);
+  const marked = (r: Opened): Opened => (r.leafId ? { ...r, state: replaceRoot(r.state, tab.id, markReader(activeTab(r.state).root, r.leafId)) } : r);
+  const placement = whereWouldOpen(state, tool, size);
+  switch (placement.kind) {
+    case "below": {
+      const { ids, state: next } = take(state, 2);
+      const leafId = `p${ids[0]}`;
+      const column = parentOf(tab.root, placement.leafId);
+      const others = column && column.axis === "y" ? column.children.length : 1;
+      const room = 1 - (others * (PANE_MIN.y + SEAM)) / Math.max(size.height, 1);
+      const root = stackBelow(tab.root, placement.leafId, { leafId, splitId: `s${ids[1]}` }, tool, Math.min(READER_STACK, room));
+      return marked({ state: replaceRoot(next, tab.id, root), placement, leafId });
+    }
+    case "column": {
+      const { ids, state: next } = take(state, 2);
+      const leafId = `p${ids[0]}`;
+      const gross = size.width;
+      for (let share = READER_COLUMN; share > 0.2; share -= 0.05) {
+        const root = appendColumn(tab.root, tool, size.width, { leafId, splitId: `s${ids[1]}` }, share * gross, share);
+        if (gameFits(tab.root, root, size)) return marked({ state: replaceRoot(next, tab.id, root), placement, leafId });
+      }
+      return marked(openTool(state, tool, size));
+    }
+    default:
+      return marked(openTool(state, tool, size));
   }
-  return openTool(state, tool, size);
 }
 
 /**
@@ -299,14 +364,8 @@ export function openAddress(state: State, address: string, size: Size, opts: { a
  */
 export function whereOpens(state: State, tool: ToolId, size: Size): Placement {
   const address = addressOfTool(tool);
-  if (address !== null && viewOf(address) !== null) return openAddress(state, address, size).placement;
+  if (address !== null && isPlace(tool)) return openAddress(state, address, size).placement;
   return whereWouldOpen(state, tool, size);
-}
-
-function kindOf(content: Content) {
-  if (content === "game" || content === "empty") return null;
-  const address = addressOfTool(content);
-  return address === null ? null : (viewOf(address)?.kind ?? null);
 }
 
 /**
@@ -560,9 +619,11 @@ export function switchTab(state: State, id: string): State {
  * game, the game starts there if it isn't running; if it is, that place is an
  * empty pane, which offers to move the game in without restarting it.
  */
-export function newTab(state: State, layout: { name: string; spec: Spec }): State {
+export function newTab(state: State, layout: { name: string; spec: Spec; reader?: Content }): State {
   const ids = { next: state.nextId + 1 };
   let root = build(layout.spec, ids);
+  const reader = layout.reader ? leafHolding(root, layout.reader) : null;
+  if (reader) root = markReader(root, reader.id);
   if (gameLeaf(state)) {
     const place = leafHolding(root, "game");
     if (place) root = setContent(root, place.id, "empty");
@@ -672,8 +733,12 @@ function deduplicate(tabs: Tab[]): Tab[] {
   let gameSeen = false;
   return tabs.map((tab) => {
     const seen = new Set<string>();
-    const fix = (node: Node): Node => {
-      if (node.kind === "split") return { ...node, children: node.children.map(fix) };
+    let readerSeen = false;
+    const fix = (raw: Node): Node => {
+      if (raw.kind === "split") return { ...raw, children: raw.children.map(fix) };
+      // One reading pane a tab, and never the game.
+      const node = raw.reader && (readerSeen || raw.content === "game") ? leaf(raw.id, raw.content) : raw;
+      if (node.reader) readerSeen = true;
       if (node.content === "empty") return node;
       // A bar tool and the page id of its address are one tool (`logs`, `page:/adventurers`).
       const address = node.content === "game" ? null : addressOfTool(node.content);
@@ -681,7 +746,7 @@ function deduplicate(tabs: Tab[]): Tab[] {
       const duplicate = node.content === "game" ? gameSeen : seen.has(key);
       if (node.content === "game") gameSeen = true;
       seen.add(key);
-      return duplicate ? leaf(node.id, "empty") : node;
+      return duplicate ? leaf(node.id, "empty", node.reader === true) : node;
     };
     return { ...tab, root: fix(tab.root) };
   });

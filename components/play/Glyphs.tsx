@@ -217,6 +217,16 @@ export function Desktop({ size = 18 }: P) {
 }
 
 
+/** The reading pane: an open book. What you open from the other panes shows in it. */
+export function OpenBook({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M9 5.2C7.4 4 5 3.6 2.5 4v9.4c2.5-.4 4.9 0 6.5 1.2 1.6-1.2 4-1.6 6.5-1.2V4C13 3.6 10.6 4 9 5.2z" />
+      <path d="M9 5.2v9.4" />
+    </svg>
+  );
+}
+
 /** Keep this arrangement: a bookmark. */
 export function Bookmark({ size = 18 }: P) {
   return (

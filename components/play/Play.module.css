@@ -970,6 +970,14 @@
 }
 
 /* On your own log's pane: whose it is, and that this is the visitors' view. */
+/* The reading pane's mark: an open book, before the place's own icon. */
+.readerMark {
+  flex: none;
+  display: inline-flex;
+  color: var(--gold);
+  margin-right: 2px;
+}
+
 .paneYou {
   flex: none;
   padding: 0 5px;

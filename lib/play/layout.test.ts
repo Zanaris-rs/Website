@@ -451,7 +451,7 @@ describe("opening an address", () => {
     expect(leafOf(replaceContent(r.state, a.id, "page:/adventurer/c"), "page:/adventurer/c").id).toBe(a.id);
   });
 
-  it("moves on the pane a link was clicked in, when it shows the same kind", () => {
+  it("moves on the pane a link was clicked in, when it shows the same place", () => {
     let r = openAddress(initialState(), "/adventurer/a", WIDE);
     r = openAddress(r.state, "/adventurer/b", WIDE, { another: true });
     const a = leafOf(r.state, "page:/adventurer/a");
@@ -460,6 +460,16 @@ describe("opening an address", () => {
     expect(next.leafId).toBe(b.id);
     expect(leafOf(next.state, "page:/adventurer/a").id).toBe(a.id);
     expect(leafOf(next.state, "page:/adventurer/b?show=updates").id).toBe(b.id);
+  });
+
+  it("sends a link to another place, clicked in a side-by-side pane, to the reading pane", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    r = openAddress(r.state, "/adventurer/b", WIDE, { another: true });
+    const a = leafOf(r.state, "page:/adventurer/a");
+    const b = leafOf(r.state, "page:/adventurer/b");
+    const next = openAddress(r.state, "/adventurer/c", WIDE, { into: b.id });
+    expect(next.leafId).toBe(a.id);
+    expect(leafOf(next.state, "page:/adventurer/b").id).toBe(b.id);
   });
 
   it("says where a bar tool opens as clicking it does, when its pane has moved on", () => {
@@ -481,6 +491,124 @@ describe("opening an address", () => {
   });
 });
 
+
+describe("the reading pane", () => {
+  const WIDE = { width: 1440, height: 820 };
+  const readers = (state: State) => leaves(activeTab(state).root).filter((l) => l.reader);
+  const share = (state: State, id: string, axis: "width" | "height") => rectsOf(activeTab(state).root, { x: 0, y: 0, ...WIDE }).get(id)![axis];
+  const community = () => newTab(initialState(), layout("community"));
+  const empty = () => newTab(initialState(), { name: "Empty", spec: "empty" });
+
+  it("is made by the first place opened, and marked", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    expect(readers(r.state).map((l) => l.id)).toEqual([r.leafId]);
+  });
+
+  it("takes two thirds of the side column it joins", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const you = leafOf(r.state, "you");
+    expect(share(r.state, r.leafId!, "height")).toBeGreaterThan(share(r.state, you.id, "height") * 1.8);
+  });
+
+  it("takes half the tab as a new column", () => {
+    const start = newTab(initialState(), { name: "Chat", spec: "chat" });
+    const r = openAddress(start, "/clan/1", WIDE);
+    expect(share(r.state, r.leafId!, "width")).toBeGreaterThan(WIDE.width * 0.45);
+  });
+
+  it("moves on to every place after that, whatever its kind", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const reader = r.leafId;
+    for (const at of ["/clan/1", "/account/adventurer-log/character", "/account/records", "/hiscores", "/economy"]) {
+      r = openAddress(r.state, at, WIDE);
+      expect(r.leafId).toBe(reader);
+      expect(r.placement).toEqual({ kind: "fill", leafId: reader });
+    }
+    expect(readers(r.state)).toHaveLength(1);
+  });
+
+  it("never takes a tool", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const chat = openTool(r.state, "timers", WIDE);
+    expect(chat.leafId).not.toBe(r.leafId);
+    expect(leafOf(chat.state, "page:/adventurer/a").id).toBe(r.leafId);
+    expect(openAddress(r.state, "/worldmap", WIDE).leafId).not.toBe(r.leafId);
+  });
+
+  it("leaves a place open in another pane where it is", () => {
+    const state = community();
+    const hub = leafOf(state, "community");
+    expect(openAddress(state, "/community", WIDE)).toMatchObject({ placement: { kind: "already", leafId: hub.id } });
+  });
+
+  it("is not what Open in another pane makes, and keeps its place after one", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const reader = r.leafId;
+    r = openAddress(r.state, "/adventurer/b", WIDE, { another: true });
+    expect(r.leafId).not.toBe(reader);
+    expect(readers(r.state).map((l) => l.id)).toEqual([reader]);
+    expect(openAddress(r.state, "/clan/1", WIDE).leafId).toBe(reader);
+  });
+
+  it("is made anew after it closes", () => {
+    let r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const state = closeLeaf(r.state, r.leafId!);
+    expect(readers(state)).toHaveLength(0);
+    r = openAddress(state, "/clan/1", WIDE);
+    expect(readers(r.state).map((l) => l.id)).toEqual([r.leafId]);
+  });
+
+  it("is an empty pane, when the tab has one", () => {
+    const state = empty();
+    const blank = leafOf(state, "empty");
+    const r = openAddress(state, "/adventurer/a", WIDE);
+    expect(r.leafId).toBe(blank.id);
+    expect(readers(r.state).map((l) => l.id)).toEqual([blank.id]);
+  });
+
+  it("starts the Community layout on Adventurer Logs beside the hub", () => {
+    const state = community();
+    expect(leaves(activeTab(state).root).map((l) => l.content).sort()).toEqual(["community", "logs"]);
+    expect(readers(state).map((l) => l.content)).toEqual(["logs"]);
+    const r = openAddress(state, "/clans", WIDE);
+    expect(r.leafId).toBe(leafOf(state, "logs").id);
+  });
+
+  it("keeps its mark through a drag and a reload", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const you = leafOf(r.state, "you");
+    const swapped = swapLeaves(r.state, r.leafId!, you.id);
+    expect(readers(swapped).map((l) => l.id)).toEqual([r.leafId]);
+    const back = restore(store({ state: swapped, saved: [] }));
+    expect(readers(back.state).map((l) => l.id)).toEqual([r.leafId]);
+  });
+
+  it("is one per tab when a saved layout has two", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    const raw = JSON.parse(store({ state: r.state, saved: [] }));
+    const mark = (n: { kind: string; reader?: boolean; children?: unknown[] }) => {
+      if (n.kind === "leaf") n.reader = true;
+      else (n.children as (typeof n)[]).forEach(mark);
+    };
+    mark(raw.state.tabs[0].root);
+    expect(readers(restore(JSON.stringify(raw)).state)).toHaveLength(1);
+  });
+
+  it("never squeezes the game below its least", () => {
+    const narrow = { width: 900, height: 700 };
+    const state = newTab(closeGame(initialState()), { name: "Game", spec: "game" });
+    const r = openAddress(state, "/adventurer/a", narrow);
+    const game = gameLeaf(r.state)!;
+    const box = rectsOf(activeTab(r.state).root, { x: 0, y: 0, ...narrow }).get(game.id)!;
+    expect(box.width).toBeGreaterThanOrEqual(GAME_MIN.x);
+  });
+
+  it("says where a place in the bar opens as clicking it does", () => {
+    const r = openAddress(initialState(), "/adventurer/a", WIDE);
+    expect(whereOpens(r.state, "clans", WIDE)).toEqual({ kind: "fill", leafId: r.leafId });
+    expect(whereOpens(r.state, "page:/economy" as ToolId, WIDE)).toEqual({ kind: "fill", leafId: r.leafId });
+  });
+});
 
 describe("a phone: one pane at a time", () => {
   const SIZE_WIDE = { width: 1200, height: 700 };
