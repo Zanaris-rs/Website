@@ -70,6 +70,19 @@ describe("tools and addresses", () => {
   });
 });
 
+describe("a GET form's address", () => {
+  // A form writes a space as "+": the name box in the Hiscores pane sent
+  // "/adventurers?name=Sparc+Mac", which was refused and opened outside.
+  it("reads a space written as + as a space", () => {
+    expect(normaliseAddress("/adventurers?name=Sparc+Mac")).toBe("/adventurers?name=Sparc%20Mac");
+    expect(normaliseAddress("/messages?to=a+b")).toBe("/messages?to=a%20b");
+    expect(linkTarget("/adventurers?name=Sparc+Mac", "/hiscores?category=3", "https://zanaris.rs")).toEqual({
+      kind: "pane",
+      address: "/adventurers?name=Sparc%20Mac",
+    });
+  });
+});
+
 describe("linkTarget", () => {
   const o = "https://zanaris.rs";
 

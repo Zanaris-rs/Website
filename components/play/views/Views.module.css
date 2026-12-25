@@ -414,3 +414,148 @@
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* --- hiscores and records ------------------------------------------------ */
+
+.view:has(.board) {
+  container-type: inline-size;
+}
+
+.boardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+/* The kit's segmented control, made of links. */
+.segLinks {
+  margin-right: 0;
+}
+
+.segLinks a {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  color: var(--dim);
+  font: 700 12px Arial, Helvetica, sans-serif;
+  text-decoration: none;
+}
+
+.segLinks a:hover {
+  color: var(--cream);
+  background: var(--hov);
+}
+
+.segLinks a:active {
+  background: var(--tab-down);
+}
+
+.segLinks a[aria-current="page"] {
+  color: var(--cream);
+  background: var(--lit);
+}
+
+.segLinks a[aria-current="page"]:hover {
+  background: var(--lit-hov);
+}
+
+.segLinks a:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.boardSearch {
+  display: flex;
+  gap: 4px;
+}
+
+.boardSearch input {
+  width: 110px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.boardMain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  /* Four columns read badly stretched across a whole window. */
+  max-width: 720px;
+}
+
+.boardMain > h3 {
+  margin: 0;
+}
+
+.categories {
+  display: none;
+}
+
+.categories ul {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  color: var(--link);
+  font: 13px Arial, sans-serif;
+  text-decoration: none;
+}
+
+.category:hover {
+  background: var(--hov);
+}
+
+.category[aria-current="page"] {
+  color: var(--cream);
+  background: var(--lit);
+}
+
+.categoryPick {
+  justify-self: start;
+}
+
+@container (min-width: 560px) {
+  .board {
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .categories {
+    display: block;
+  }
+
+  .categoryPick {
+    display: none;
+  }
+}
+
+.boardStatus {
+  margin: 0;
+  padding: 10px;
+  color: var(--dim);
+}
+
+.boardNote {
+  margin: 4px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+tr.lit td {
+  background: var(--lit);
+}

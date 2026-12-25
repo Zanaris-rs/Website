@@ -70,14 +70,15 @@ import PagePane, { type Trail } from "./PagePane";
 import ClansView from "./views/ClansView";
 import ClanView from "./views/ClanView";
 import CommunityView from "./views/CommunityView";
+import HiscoresView from "./views/HiscoresView";
 import LogPaneView from "./views/LogPaneView";
 import LogsView from "./views/LogsView";
+import RecordsView from "./views/RecordsView";
 import NativeView, { type ViewCtx } from "./views/NativeView";
 import {
   ChatPane,
   HelpOverlay,
   RulesOverlay,
-  HiscoresPane,
   NewsPane,
   SettingsPane,
   TimersPane,
@@ -1207,8 +1208,6 @@ export default function PlayApp(props: Props) {
         return <div className={s.pb}><YouPane ctx={ctx} /></div>;
       case "chat":
         return <ChatPane ctx={ctx} />;
-      case "hiscores":
-        return <div className={s.pb}><HiscoresPane ctx={ctx} /></div>;
       case "worlds":
         return <div className={s.pb}><WorldsPane ctx={ctx} /></div>;
       case "timers":
@@ -1933,8 +1932,8 @@ export default function PlayApp(props: Props) {
 
 // ---------------------------------------------------------------- pieces
 
-/** The kinds of view the app draws itself so far; the rest frame their page. */
-const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan", "log"]);
+/** The kinds of view the app draws itself; every other address frames its page. */
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan", "log", "records", "hiscores"]);
 
 /** A native view, by kind. */
 function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
@@ -1949,6 +1948,11 @@ function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "log" ? <LogPaneView data={view} /> : null)} />;
     case "clan":
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clan" ? <ClanView data={view} /> : null)} />;
+    // The boards ask the APIs the site's own tables ask.
+    case "records":
+      return <RecordsView ctx={ctx} />;
+    case "hiscores":
+      return <HiscoresView ctx={ctx} />;
     default:
       return null;
   }

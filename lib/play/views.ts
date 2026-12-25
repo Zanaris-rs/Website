@@ -118,12 +118,15 @@ function joinQuery(entries: readonly (readonly [string, string])[]): string {
 
 function split(address: string): { path: string; query: URLSearchParams; rawQuery: string } | null {
   const noHash = address.split("#")[0];
-  if (pageTool(noHash) === null) return null;
   const at = noHash.indexOf("?");
   const rawPath = at === -1 ? noHash : noHash.slice(0, at);
-  const rawQuery = at === -1 ? "" : noHash.slice(at);
+  // Re-written strictly, in its own order: a GET form writes a space as "+",
+  // which `pageTool` refuses, and it means the same address.
+  const query = new URLSearchParams(at === -1 ? "" : noHash.slice(at));
+  const rawQuery = joinQuery([...query]);
+  if (pageTool(rawPath + rawQuery) === null) return null;
   const path = rawPath.replace(/\/+$/, "") || "/";
-  return { path, query: new URLSearchParams(rawQuery), rawQuery };
+  return { path, query, rawQuery };
 }
 
 /** One form for an address, or null when it is not a path on this site. */

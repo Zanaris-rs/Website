@@ -10,14 +10,11 @@ import { useEffect, useRef, useState } from "react";
 import ChatheadFace from "@/components/game/ChatheadFace";
 import Clarifications, { type RulesLink } from "@/components/rules/Clarifications";
 import { RANK_NAMES, type Rank } from "@/lib/clans/ranks";
-import { CATEGORIES } from "@/lib/hiscores/categories";
-import { displayName, formatNumber } from "@/lib/hiscores/format";
+import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
-import { addressOfTool } from "@/lib/play/views";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
-import { skillIconSrc, statOfCategory } from "@/lib/skills/icons";
 import type { WorldEntry } from "@/lib/worlds";
 
 import { Close, NavArrow, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
@@ -361,117 +358,6 @@ export function ChatPane({ ctx }: { ctx: PlayCtx }) {
   );
 }
 
-// ---------------------------------------------------------------- Hiscores
-
-type Skill = { category: number; rank: number; level: number; xp: number };
-
-export function HiscoresPane({ ctx }: { ctx: PlayCtx }) {
-  const mine = ctx.account?.username ?? "";
-  const [name, setName] = useState(mine);
-  const [shown, setShown] = useState<string | null>(null);
-  const [state, setState] = useState<{ kind: "idle" } | { kind: "loading" } | { kind: "ok"; name: string; skills: Skill[] } | { kind: "error"; text: string }>({ kind: "idle" });
-
-  async function look(who: string) {
-    const wanted = who.trim();
-    if (!wanted) return;
-    setShown(wanted);
-    setState({ kind: "loading" });
-    try {
-      const response = await fetch(`/api/hiscores/player/${encodeURIComponent(wanted)}`);
-      if (response.status === 404) {
-        setState({ kind: "error", text: `No player called ${wanted} is on the hiscores yet.` });
-        return;
-      }
-      if (!response.ok) {
-        setState({ kind: "error", text: "The hiscores are unavailable right now." });
-        return;
-      }
-      const body = (await response.json()) as { name: string; skills: Skill[] };
-      setState({ kind: "ok", name: body.name, skills: body.skills });
-    } catch {
-      setState({ kind: "error", text: "The hiscores are unavailable right now." });
-    }
-  }
-
-  // Signed in, the pane opens on your own levels.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (mine) void look(mine);
-  }, [mine]);
-
-  return (
-    <div className={s.col}>
-      <form
-        className={s.row}
-        onSubmit={(e) => {
-          e.preventDefault();
-          void look(name);
-        }}
-      >
-        <input className={s.input} aria-label="Player name" placeholder="Player name" value={name} maxLength={12} onChange={(e) => setName(e.target.value)} />
-        <button type="submit" className={s.btn}>
-          Look up
-        </button>
-      </form>
-      {state.kind === "idle" ? (
-        <p className={`${s.p} ${s.dim}`}>
-          Type a name to see their levels.{" "}
-          {!ctx.account ? (
-            <>
-              <button type="button" className={s.linkBtn} onClick={ctx.openLogin}>
-                Log in
-              </button>{" "}
-              to see your own here first.
-            </>
-          ) : null}
-        </p>
-      ) : null}
-      {state.kind === "loading" ? <p className={`${s.p} ${s.dim}`}>Looking up {shown}…</p> : null}
-      {state.kind === "error" ? <p className={`${s.p} ${s.warn}`}>{state.text}</p> : null}
-      {state.kind === "ok" ? (
-        <>
-          <h3 className={`${s.h3} ${s.nameFace}`}>{state.name}</h3>
-          <div className={s.well}>
-            <table className={s.table}>
-              <thead>
-                <tr>
-                  <th>Skill</th>
-                  <th className={s.r}>Level</th>
-                  <th className={s.r}>XP</th>
-                  <th className={s.r}>Rank</th>
-                </tr>
-              </thead>
-              <tbody>
-                {state.skills.map((k) => {
-                  const stat = statOfCategory(k.category);
-                  const icon = stat === null ? null : skillIconSrc(stat);
-                  return (
-                    <tr key={k.category}>
-                      <td>
-                        {icon ? <img className={s.skillIcon} src={icon} alt="" /> : null}
-                        {CATEGORIES.find((c) => c.id === k.category)?.name ?? "?"}
-                      </td>
-                      <td className={s.r}>{k.level}</td>
-                      <td className={s.r}>{formatNumber(k.xp)}</td>
-                      <td className={s.r}>{formatNumber(k.rank)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </>
-      ) : null}
-      <p className={`${s.p} ${s.small}`}>
-        <button type="button" className={s.linkBtn} onClick={() => openPage(ctx, "/hiscores")}>
-          Full hiscores tables
-        </button>{" "}
-        <span className={s.faint}>({ctx.hint("page:/hiscores")})</span>
-      </p>
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------- Worlds
 
 export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
@@ -655,7 +541,6 @@ export function NewsPane({ ctx }: { ctx: PlayCtx }) {
 
 export function pathFor(tool: ToolId): string | null {
   if (tool === "map") return "/worldmap";
-  if (tool === "clans" || tool === "community" || tool === "records" || tool === "logs") return addressOfTool(tool);
   return pagePath(tool);
 }
 
