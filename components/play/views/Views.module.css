@@ -236,3 +236,156 @@
   justify-content: space-between;
   padding: 0 2px;
 }
+
+/* --- a clan ---------------------------------------------------------------- */
+
+.view:has(.clanPage) {
+  container-type: inline-size;
+}
+
+.clanPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@container (min-width: 620px) {
+  .clanPage {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.clanSide,
+.clanMain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clanCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.clanName {
+  margin: 0;
+  font: 400 18px var(--px);
+  color: var(--gold);
+}
+
+.clanFacts {
+  align-self: stretch;
+  text-align: left;
+}
+
+.rankIcon {
+  vertical-align: -2px;
+}
+
+.about {
+  margin: 0;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notice2 {
+  padding: 7px 0 0;
+  border-bottom: 1px solid var(--ed);
+}
+
+.notice2 > .entryTop {
+  padding: 0 10px;
+}
+
+.notice2:last-child {
+  border-bottom: 0;
+}
+
+.rankGroup {
+  padding: 6px 10px 8px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.rankGroup:last-child {
+  border-bottom: 0;
+}
+
+.rankHead {
+  margin: 0 0 6px;
+  font: 400 13px var(--px);
+  color: var(--dim);
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The website's report control, in the kit's flat controls. */
+.report :global(.al-report) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.report button {
+  height: 24px;
+  padding: 0 9px;
+  color: var(--dim);
+  font: 12px Arial, sans-serif;
+  background: var(--tab);
+  border: 1px solid var(--ed);
+  cursor: pointer;
+}
+
+.report button:hover:not(:disabled) {
+  color: var(--cream);
+  background: var(--hov);
+}
+
+.report button:active:not(:disabled) {
+  background: var(--tab-down);
+}
+
+.report button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.report button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.report input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  color: var(--cream);
+  background: var(--well);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+}

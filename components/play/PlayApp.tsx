@@ -68,6 +68,7 @@ import { iconFor } from "./icons";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
 import ClansView from "./views/ClansView";
+import ClanView from "./views/ClanView";
 import CommunityView from "./views/CommunityView";
 import LogsView from "./views/LogsView";
 import NativeView, { type ViewCtx } from "./views/NativeView";
@@ -1932,7 +1933,7 @@ export default function PlayApp(props: Props) {
 // ---------------------------------------------------------------- pieces
 
 /** The kinds of view the app draws itself so far; the rest frame their page. */
-const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans"]);
+const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>(["community", "logs", "clans", "clan"]);
 
 /** A native view, by kind. */
 function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
@@ -1943,6 +1944,8 @@ function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx }) {
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "logs" ? <LogsView data={view} ctx={ctx} /> : null)} />;
     case "clans":
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clans" ? <ClansView data={view} /> : null)} />;
+    case "clan":
+      return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clan" ? <ClanView data={view} /> : null)} />;
     default:
       return null;
   }
