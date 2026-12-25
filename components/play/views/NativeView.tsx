@@ -90,7 +90,11 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   }
   const { view } = current.response;
   if (view.kind === "missing") return <div className={v.state}>{view.text}</div>;
-  return <ViewLinks ctx={ctx}>{render(current.response)}</ViewLinks>;
+  return (
+    <ViewLinks key={ctx.address} ctx={ctx}>
+      {render(current.response)}
+    </ViewLinks>
+  );
 }
 
 /**

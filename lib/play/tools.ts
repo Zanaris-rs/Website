@@ -60,7 +60,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/hiscores": "Hiscores",
   "/hiscores/records": "Records",
   "/news": "News",
-  "/adventurers": "Adventurers",
+  "/adventurers": "Adventurer Logs",
   "/community": "Community",
   "/serverlist": "Worlds",
 };

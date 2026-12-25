@@ -216,3 +216,23 @@
   gap: 6px;
   padding: 8px;
 }
+
+/* --- directories ---------------------------------------------------------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.notice {
+  padding: 0 2px;
+  color: var(--warn);
+}
+
+.pages {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+}
