@@ -255,3 +255,18 @@ export function CloseLine({ size = 18 }: P) {
     </svg>
   );
 }
+
+/**
+ * The side panel's widths: the window drawn small, the game a filled box at
+ * the left and the panel an open one beside it, wider at each step.
+ */
+export function PanelWidth({ width, size = 18 }: P & { width: "side" | "wide" | "read" }) {
+  const game = { side: 9, wide: 6.5, read: 4 }[width];
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" shapeRendering="crispEdges">
+      <rect x="1.5" y="3.5" width="15" height="11" />
+      <rect x="2.5" y="4.5" width={game} height={game * (503 / 765)} fill="currentColor" stroke="none" opacity="0.6" />
+      <path d={`M${2.5 + game + 0.5} 3.5v11`} />
+    </svg>
+  );
+}

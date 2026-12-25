@@ -1,0 +1,399 @@
+/*
+ * /play, game first: the game at the left with the chatbox under it, and one
+ * stone side panel beside it, drawn after the 2004 client's own: a row of
+ * icon tabs over one content area and a second row under it, the selected
+ * tab pressed in and red.
+ *
+ * Colours come from `Play.module.css` (`.app` sets them); this file only lays
+ * the window out.
+ */
+
+.bar {
+  gap: 6px;
+}
+
+.worldBtn {
+  padding: 0 8px 0 5px !important;
+  font: 400 15px var(--px) !important;
+  color: var(--dim) !important;
+}
+
+.worldBtn img {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+.worldBtn:hover {
+  color: var(--cream) !important;
+}
+
+/* ---- the stage: the game's column and the panel ---- */
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  background: var(--ink);
+}
+
+.gameCol {
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+}
+
+/* Black under the frame; the frame is laid over it, at its size. */
+.slot {
+  flex: none;
+  position: relative;
+  background: #000;
+  box-shadow:
+    0 0 0 2px var(--ed),
+    0 0 0 3px rgba(125, 116, 99, 0.6);
+}
+
+.gameFrame {
+  transform-origin: 0 0;
+}
+
+.closed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+/* In Read: the way back, over the small game. */
+.backBar {
+  flex: none;
+  width: 100%;
+  height: 34px;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px !important;
+  background: var(--red) !important;
+  border: 2px solid var(--red-edge) !important;
+  border-top-color: var(--red-lit) !important;
+  border-left-color: var(--red-lit) !important;
+  color: #fff !important;
+  font: 400 16px var(--px) !important;
+}
+
+.backBar:hover {
+  background: var(--red-hov) !important;
+}
+
+.backBar:active {
+  border-color: var(--red-lit) !important;
+  border-top-color: var(--red-edge) !important;
+  border-left-color: var(--red-edge) !important;
+}
+
+.backNote {
+  margin-left: auto;
+  font: 12px Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* The client's chatbox: under the game, the whole of the column's width. */
+.chatbox {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+}
+
+.underGame {
+  margin: 0;
+  padding: 2px 4px;
+  color: var(--faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---- the panel ---- */
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border-left: 2px solid var(--ed);
+  box-shadow: inset 2px 0 0 var(--el);
+  position: relative;
+}
+
+/* The tab rows: stone keys along the top and bottom of the panel. */
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 0;
+  padding: 4px 4px 0;
+  background: var(--tab);
+  border-bottom: 2px solid var(--ed);
+  container-type: inline-size;
+}
+
+.tabsBottom {
+  padding: 0 4px 4px;
+  border-bottom: 0;
+  border-top: 2px solid var(--ed);
+}
+
+.tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 150px;
+  height: 40px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+  color: var(--dim) !important;
+  font: 400 14px var(--px) !important;
+}
+
+.tabs .tab + .tab {
+  margin-left: -1px;
+}
+
+.tab:hover {
+  background: var(--lit-hov) !important;
+  color: var(--cream) !important;
+}
+
+/* The client's pressed tab: sunk, and red. */
+.tab[aria-current="page"] {
+  background: linear-gradient(#6e1d12, #4e140c) !important;
+  border-color: #2a0904 !important;
+  border-bottom-color: #8a3a2c !important;
+  border-right-color: #8a3a2c !important;
+  color: var(--gold) !important;
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.tab:active {
+  background: var(--tab-down) !important;
+}
+
+.tabIcon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tabIcon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  -webkit-user-drag: none;
+}
+
+.tabLabel {
+  display: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Wide enough, the tabs say their names too. */
+@container (min-width: 820px) {
+  .tabLabel {
+    display: inline;
+  }
+
+  .tab {
+    justify-content: flex-start;
+    padding: 0 8px 0 4px !important;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 2;
+  pointer-events: none;
+  min-width: 16px;
+  height: 15px;
+  padding: 0 4px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--red);
+  border: 1px solid var(--red-lit);
+  color: #fff;
+  font: 700 10px Arial, sans-serif;
+  text-shadow: none;
+}
+
+/* What the panel shows: back, forward, its name, the width. */
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 2px;
+  border-bottom: 2px solid var(--ed);
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.headIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.title {
+  margin: 0;
+  font: 400 17px var(--px);
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.widths {
+  flex: none;
+  display: inline-flex;
+  border: 1px solid var(--ed);
+  background: var(--tab);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.widths button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 7px;
+  color: var(--dim);
+  font: 400 14px var(--px);
+  border-right: 1px solid var(--ed);
+}
+
+.widths button:last-child {
+  border-right: 0;
+}
+
+.widths button:hover {
+  color: var(--cream);
+  background: var(--hov);
+}
+
+.widths button[aria-pressed="true"] {
+  background: var(--lit);
+  color: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.widthLabel {
+  display: none;
+}
+
+@container (min-width: 470px) {
+  .widthLabel {
+    display: inline;
+  }
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ---- a phone: the game or the panel ---- */
+
+.phoneSwitch {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  border: 1px solid var(--ed);
+  background: var(--tab);
+}
+
+.phoneSwitch button {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  color: var(--dim);
+  font: 400 14px var(--px);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.phoneSwitch button + button {
+  border-left: 1px solid var(--ed);
+}
+
+.phoneSwitch img {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.phoneSwitch button[aria-pressed="true"] {
+  background: var(--lit);
+  color: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.stage[data-phone] {
+  flex-direction: column;
+}
+
+.stage[data-phone] .gameCol {
+  flex: 1;
+  width: 100%;
+}
+
+.stage[data-phone="game"] .panel,
+.stage[data-phone="panel"] .gameCol {
+  display: none;
+}
+
+.stage[data-phone] .panel {
+  border-left: 0;
+  box-shadow: none;
+}

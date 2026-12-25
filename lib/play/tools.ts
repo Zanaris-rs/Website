@@ -104,6 +104,9 @@ export function toolName(tool: ToolId): string {
       if (path.startsWith("/adventurer/")) return "Adventurer Log";
       if (path.startsWith("/clan/")) return "Clan";
       if (path.startsWith("/news/")) return "News";
+      if (path.startsWith("/economy")) return "Economy";
+      if (path.startsWith("/genealogy")) return "Genealogy";
+      if (path.startsWith("/bans")) return "Bans";
       return "Page";
     }
   }

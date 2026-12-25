@@ -17,7 +17,7 @@ import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
 import type { WorldEntry } from "@/lib/worlds";
 
-import { Close, NavArrow, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
+import { Close, NavArrow, OpenExternal, Pause, Play, Reload } from "./Glyphs";
 import type { Chat } from "./useChat";
 import { formatClock, secondsLeft, type Timers } from "./useTimers";
 import s from "./Play.module.css";
@@ -646,32 +646,26 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
         <div className={`${s.dialogBody} ${s.help}`}>
           <ol>
             <li>
-              <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
+              <b>The game is on the left, and it keeps running while you do anything else here.</b> Nothing you open or widen can close it or take its place. It stops only when you close it or switch world, and both ask first.
             </li>
             <li>
-              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, the things you can open, and you (or <span className={s.kbd}>Log in</span>).
+              <b>The panel beside it is the community</b>, as the side panel of the 2004 client was: tabs along its top and bottom, one thing shown at a time. Click a tab to go to it; click a lit tab again for its start.
             </li>
             <li>
-              <b>Point at something in the bar to see where it would open</b>: a dashed box shows the spot. Click to open it there, or <b>drag it onto any pane</b> to put it exactly where you want. A lit one is already open.
+              <b>Everything you open shows in the panel</b>: a player’s log, a clan, Edit your log, a message. Its back and forward arrows step through all of it, and so do the browser’s.
             </li>
             <li>
-              <b>Drag a pane by its title</b> onto another pane: drop on an edge to put it beside that one, in the middle to swap the two. <b>Drag the gap between two panes</b> to resize them; double-click a gap to make them even.
+              <b>Side, Wide and Read</b>, at the panel’s top right, give it more of the window. The game shrinks to make room but keeps running. In Read it waits small at the side: <span className={s.kbd}>Back to the game</span> over it, or Escape, brings it back. Logs and clans remember the width you read them at.
             </li>
             <li>
-              <b>Right-click a pane’s title</b>, a tab or a button in the bar for more: split a pane, move it to a tab of its own, open something in a new tab.
-            </li>
-            <li>
-              <b>Links inside a pane change only that pane.</b> Its back and forward arrows step in that pane alone. A link to another site opens a new browser tab.
-            </li>
-            <li>
-              <b>Tabs are arrangements you keep.</b> The green dot marks your game’s tab. You can move the game into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
+              <b>The chat is under the game</b>, where the client kept it. On a short window it moves into the panel’s Chat tab.
             </li>
             <li>
               <b>Two sign-ins.</b> The game has its own login screen (choose Existing User). <span className={s.kbd}>Log in</span> at the top right signs you in to the website, for messages, invites and your log.
             </li>
           </ol>
           <p className={`${s.p} ${s.small} ${s.faint}`}>
-            Your tabs are kept in this browser.{" "}
+            The panel’s widths are kept in this browser.{" "}
             <button
               type="button"
               className={s.linkBtn}
@@ -680,9 +674,9 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
                 resetLayout();
               }}
             >
-              Reset the layout
-            </button>{" "}
-            (asks first; the game keeps running).
+              Put them back
+            </button>
+            .
           </p>
         </div>
     </Sheet>
@@ -728,7 +722,7 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
       </div>
       <div className={s.row}>
         <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={ctx.resetLayout}>
-          Reset tabs and layout…
+          Reset the panel’s widths
         </button>
       </div>
     </div>
