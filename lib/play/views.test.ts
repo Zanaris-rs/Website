@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+
+import { slugFrom } from "@/lib/clans/names";
+
+import { addressOfTool, isDetailKind, normaliseAddress, toolForAddress, viewOf } from "./views";
+
+describe("viewOf", () => {
+  it("knows a log by its stored name, whatever case the link used", () => {
+    expect(viewOf("/adventurer/Zezima")).toEqual({ kind: "log", address: "/adventurer/zezima", key: "zezima" });
+  });
+
+  it("keeps a log's filter and drops other keys and the hash", () => {
+    expect(viewOf("/adventurer/zezima?show=updates&x=1#skills")?.address).toBe("/adventurer/zezima?show=updates");
+  });
+
+  it("sends an old hiscores player link to the log", () => {
+    expect(viewOf("/hiscores/player/zezima")?.address).toBe("/adventurer/zezima");
+  });
+
+  it("knows a clan by its slug", () => {
+    expect(viewOf("/clan/Wise-Old-Men")?.key).toBe(slugFrom("Wise-Old-Men"));
+  });
+
+  it("sorts the query so equal views compare equal", () => {
+    expect(viewOf("/adventurers?name=bob&at=x")?.address).toBe("/adventurers?at=x&name=bob");
+  });
+
+  it("has no view for other pages, an empty name, or another site", () => {
+    expect(viewOf("/messages")).toBeNull();
+    expect(viewOf("/adventurer/")).toBeNull();
+    expect(viewOf("https://evil.example/x")).toBeNull();
+  });
+
+  it("drops a trailing slash", () => {
+    expect(viewOf("/clans/")?.address).toBe("/clans");
+  });
+});
+
+describe("normaliseAddress", () => {
+  it("refuses what pageTool refuses", () => {
+    expect(normaliseAddress("//evil.example/x")).toBeNull();
+    expect(normaliseAddress("/a/../b")).toBeNull();
+  });
+
+  it("leaves a page without a view as it is, less its hash", () => {
+    expect(normaliseAddress("/messages?to=bob#x")).toBe("/messages?to=bob");
+  });
+});
+
+describe("tools and addresses", () => {
+  it("gives a bar tool for its own address", () => {
+    expect(toolForAddress("/adventurers")).toBe("logs");
+    expect(toolForAddress("/hiscores/records")).toBe("records");
+  });
+
+  it("gives a page id for any other address", () => {
+    expect(toolForAddress("/adventurer/zezima")).toBe("page:/adventurer/zezima");
+  });
+
+  it("gives a bar tool's address, and none for a tool without one", () => {
+    expect(addressOfTool("records")).toBe("/hiscores/records");
+    expect(addressOfTool("chat")).toBeNull();
+    expect(addressOfTool("page:/adventurer/zezima")).toBe("/adventurer/zezima");
+  });
+
+  it("calls a log and a clan detail kinds", () => {
+    expect(isDetailKind("log")).toBe(true);
+    expect(isDetailKind("clan")).toBe(true);
+    expect(isDetailKind("logs")).toBe(false);
+  });
+});

@@ -1,0 +1,134 @@
+/**
+ * The addresses the app draws itself.
+ *
+ * A pane's content is a `ToolId`, and a `page:/…` id is an address on this
+ * site. Some addresses have a native view: the app draws them in its own look
+ * (or, for a log, in the log's) instead of framing the website's page. This
+ * module says which, and puts every address in one form, so a log or a clan
+ * reached by two links is one pane and not two. It is pure: the data behind
+ * a view comes from `view-server.ts`.
+ */
+
+import { nameFrom } from "@/lib/adventurer-log/name";
+import { slugFrom } from "@/lib/clans/names";
+
+import { pagePath, pageTool, type ToolId } from "./tools";
+
+export type ViewKind = "community" | "logs" | "log" | "clans" | "clan" | "records" | "hiscores";
+
+/** `address` is normalised; `key` is the name or slug of a log or clan, else null. */
+export type View = { kind: ViewKind; address: string; key: string | null };
+
+type Pattern = {
+  test: RegExp;
+  kind: ViewKind;
+  /** The query keys the view reads; every other key is dropped. */
+  keep: readonly string[];
+  /** The path and key the match stands for, or null when it names nothing. */
+  canon(match: RegExpMatchArray): { path: string; key: string | null } | null;
+};
+
+const plain = (path: string) => () => ({ path, key: null });
+
+const logOf = (match: RegExpMatchArray) => {
+  const name = nameFrom(match[1]);
+  return name === null ? null : { path: `/adventurer/${name}`, key: name };
+};
+
+const PATTERNS: readonly Pattern[] = [
+  { test: /^\/community$/, kind: "community", keep: [], canon: plain("/community") },
+  { test: /^\/adventurers$/, kind: "logs", keep: ["at", "after", "name"], canon: plain("/adventurers") },
+  { test: /^\/adventurer\/([^/]+)$/, kind: "log", keep: ["show"], canon: logOf },
+  // The page redirects there; the app goes straight to the log.
+  { test: /^\/hiscores\/player\/([^/]+)$/, kind: "log", keep: [], canon: logOf },
+  { test: /^\/clans$/, kind: "clans", keep: [], canon: plain("/clans") },
+  {
+    test: /^\/clan\/([^/]+)$/,
+    kind: "clan",
+    keep: [],
+    canon: (match) => {
+      const slug = slugFrom(match[1]);
+      return slug === null ? null : { path: `/clan/${slug}`, key: slug };
+    },
+  },
+  { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
+  { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
+];
+
+/** The bar's tools that are addresses, and those addresses. */
+const BAR_ADDRESSES: Readonly<Record<string, string>> = {
+  community: "/community",
+  hiscores: "/hiscores",
+  records: "/hiscores/records",
+  logs: "/adventurers",
+  clans: "/clans",
+  news: "/news",
+  map: "/worldmap",
+};
+
+/**
+ * A query part `pageTool` accepts: `encodeURIComponent` leaves `!'()*~`
+ * alone, and `URLSearchParams` writes a space as `+`, none of which it allows.
+ */
+function encode(value: string): string {
+  return encodeURIComponent(value).replace(/[!'()*~]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+}
+
+function joinQuery(entries: readonly (readonly [string, string])[]): string {
+  return entries.length === 0 ? "" : `?${entries.map(([k, v]) => `${encode(k)}=${encode(v)}`).join("&")}`;
+}
+
+function split(address: string): { path: string; query: URLSearchParams; rawQuery: string } | null {
+  const noHash = address.split("#")[0];
+  if (pageTool(noHash) === null) return null;
+  const at = noHash.indexOf("?");
+  const rawPath = at === -1 ? noHash : noHash.slice(0, at);
+  const rawQuery = at === -1 ? "" : noHash.slice(at);
+  const path = rawPath.replace(/\/+$/, "") || "/";
+  return { path, query: new URLSearchParams(rawQuery), rawQuery };
+}
+
+/** One form for an address, or null when it is not a path on this site. */
+export function normaliseAddress(address: string): string | null {
+  const parts = split(address);
+  if (parts === null) return null;
+  const view = viewOf(address);
+  return view ? view.address : parts.path + parts.rawQuery;
+}
+
+/** The native view an address shows, or null to frame the website's page. */
+export function viewOf(address: string): View | null {
+  const parts = split(address);
+  if (parts === null) return null;
+  for (const pattern of PATTERNS) {
+    const match = parts.path.match(pattern.test);
+    if (!match) continue;
+    const canon = pattern.canon(match);
+    if (canon === null) return null;
+    const kept = pattern.keep
+      .map((k) => [k, parts.query.get(k)] as const)
+      .filter((e): e is readonly [string, string] => e[1] !== null && e[1] !== "")
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return { kind: pattern.kind, address: canon.path + joinQuery(kept), key: canon.key };
+  }
+  return null;
+}
+
+/** The bar's tool for its own address, else the address as a page id. */
+export function toolForAddress(address: string): ToolId {
+  const normal = normaliseAddress(address) ?? address;
+  for (const [tool, home] of Object.entries(BAR_ADDRESSES)) {
+    if (home === normal) return tool as ToolId;
+  }
+  return `page:${normal}` as ToolId;
+}
+
+/** A tool's address: a bar tool's own, a page id's path, or null. */
+export function addressOfTool(tool: ToolId): string | null {
+  return BAR_ADDRESSES[tool] ?? pagePath(tool);
+}
+
+/** A log or a clan: one pane of each kind, which a second one replaces. */
+export function isDetailKind(kind: ViewKind): boolean {
+  return kind === "log" || kind === "clan";
+}
