@@ -1017,6 +1017,12 @@ export default function StageApp(props: Props) {
                 </span>
               ) : null}
               <span className={s.psp} />
+              {!phone && shown === "playing" && !cols.rail ? (
+                // No room for the rail: what you were reading is one click away, never lost.
+                <button type="button" className={s.paneTextBtn} title="Read it full size: the game goes to its corner, still running" onClick={() => changeGame({ kind: "mini" })}>
+                  {stageName}
+                </button>
+              ) : null}
               <button type="button" className={s.iconBtn} title="To the corner: keep it running small while you read" aria-label="Game to the corner" onClick={() => changeGame({ kind: "mini" })}>
                 <I.ToCorner />
               </button>
