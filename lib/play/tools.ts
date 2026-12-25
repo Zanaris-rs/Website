@@ -51,7 +51,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/messages": "Messages",
   "/account": "Account",
   "/account/invites": "Invites",
-  "/account/records": "Records",
+  "/account/records": "Your records",
   "/account/adventurer-log": "Your Adventurer Log",
   "/worldmap": "Map",
   "/clans": "Clans",

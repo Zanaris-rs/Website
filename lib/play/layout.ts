@@ -288,6 +288,17 @@ export function openAddress(state: State, address: string, size: Size, opts: { a
   return openTool(state, tool, size);
 }
 
+/**
+ * Where clicking `tool` in the bar puts it: as `openAddress` does for a tool
+ * with a view (it may bring back the pane of its kind), else `whereWouldOpen`.
+ * What the dashed box and the hints say, so they never disagree with the click.
+ */
+export function whereOpens(state: State, tool: ToolId, size: Size): Placement {
+  const address = addressOfTool(tool);
+  if (address !== null && viewOf(address) !== null) return openAddress(state, address, size).placement;
+  return whereWouldOpen(state, tool, size);
+}
+
 function kindOf(content: Content) {
   if (content === "game" || content === "empty") return null;
   const address = addressOfTool(content);

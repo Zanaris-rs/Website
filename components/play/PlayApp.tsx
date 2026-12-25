@@ -55,10 +55,10 @@ import {
   switchTab,
   tabById,
   toolInNewTab,
-  whereWouldOpen,
+  whereOpens,
 } from "@/lib/play/layout";
 import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
-import { addressOfTool, pushTrail, toolForAddress, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
+import { addressOfTool, linkTarget, pushTrail, toolForAddress, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -566,10 +566,10 @@ export default function PlayApp(props: Props) {
     return found;
   }, [leafRect]);
 
-  /** The dashed box for a tool in the bar: the spot `whereWouldOpen` names, drawn before the click. */
+  /** The dashed box for a tool in the bar: the spot `whereOpens` names, drawn before the click. */
   const ghostFor = useCallback(
     (tool: ToolId, st: State): Ghost | null => {
-      const p = whereWouldOpen(st, tool, sizeNow());
+      const p = whereOpens(st, tool, sizeNow());
       const name = nameOf(tool);
       const root = rootRef.current?.getBoundingClientRect();
       switch (p.kind) {
@@ -633,6 +633,17 @@ export default function PlayApp(props: Props) {
       flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
     },
     [setState, flashOn, say, sizeNow, nameOf],
+  );
+
+  /** A framed page's link to a place the app draws: opened in its own pane. */
+  const openViewFromPage = useCallback(
+    (path: string): boolean => {
+      const target = linkTarget(path, "/", window.location.origin);
+      if (target.kind !== "pane") return false;
+      openAt(target.address);
+      return true;
+    },
+    [openAt],
   );
 
   /** A native pane shows `address` instead, keeping its place on its own trail. */
@@ -1119,7 +1130,7 @@ export default function PlayApp(props: Props) {
 
   const ctx: PlayCtx = {
     say: (text: React.ReactNode) => say(text),
-    hint: (tool: ToolId) => placementWords(whereWouldOpen(state, tool, size)),
+    hint: (tool: ToolId) => placementWords(whereOpens(state, tool, size)),
     account,
     invite,
     gameTabName: gameTab?.name ?? null,
@@ -1233,6 +1244,7 @@ export default function PlayApp(props: Props) {
             onTrail={(t) => trails.set(leafId, t)}
             onLoaded={refreshSoon}
             onGameLink={showGame}
+            onView={openViewFromPage}
           />
         );
       }
@@ -1428,7 +1440,7 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  const hintFor = (tool: ToolId) => placementWords(whereWouldOpen(state, tool, size));
+  const hintFor = (tool: ToolId) => placementWords(whereOpens(state, tool, size));
   const toolItem = (tool: ToolId, label?: React.ReactNode) =>
     <MenuItem icon={iconFor(tool)} label={label ?? nameOf(tool)} hint={hintFor(tool)} onClick={() => open(tool)} onPreview={previewOf(tool)} />;
   const clampX = (x: number, width: number) => Math.max(6, Math.min(x, (typeof window === "undefined" ? 1200 : window.innerWidth) - width - 6));
@@ -1574,7 +1586,7 @@ export default function PlayApp(props: Props) {
           {BAR_GROUPS.map((group, g) => (
             <div key={g} className={s.tools} role="group" aria-label={["The community", "Talk and news", "Game helpers"][g]}>
               {group.map((tool) => {
-                const p = whereWouldOpen(state, tool, size);
+                const p = whereOpens(state, tool, size);
                 const lit = p.kind === "already";
                 const name = toolName(tool);
                 const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";

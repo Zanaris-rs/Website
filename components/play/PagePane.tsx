@@ -44,6 +44,7 @@ export default function PagePane({
   onTrail,
   onLoaded,
   onGameLink,
+  onView,
 }: {
   /** Where the pane opens, when it has no trail of its own yet. Read once. */
   start: string;
@@ -55,6 +56,11 @@ export default function PagePane({
   onLoaded: () => void;
   /** A link to the game was clicked: the URL, so the window can tell which world it names. */
   onGameLink: (url: URL) => void;
+  /**
+   * A path on this site was clicked or searched for: true when the app draws
+   * that place itself and has opened it in its own pane, so the frame stays.
+   */
+  onView: (path: string) => boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [trail, setTrail] = useState<Trail>(() => saved ?? { stack: [start], at: 0 });
@@ -94,10 +100,10 @@ export default function PagePane({
     setTrail(({ stack, at }) => (stack[at] === path ? { stack, at } : { stack: [...stack.slice(0, at + 1), path], at: at + 1 }));
   }, []);
 
-  const handlers = useRef({ go, record, onGameLink, gameHosts });
+  const handlers = useRef({ go, record, onGameLink, gameHosts, onView });
   useEffect(() => {
-    handlers.current = { go, record, onGameLink, gameHosts };
-  }, [go, record, onGameLink, gameHosts]);
+    handlers.current = { go, record, onGameLink, gameHosts, onView };
+  }, [go, record, onGameLink, gameHosts, onView]);
 
   function onLoad() {
     const win = frame.current?.contentWindow;
@@ -153,6 +159,7 @@ export default function PagePane({
         const data = new FormData(form, submitter ?? undefined);
         url.search = new URLSearchParams([...data].filter((e): e is [string, string] => typeof e[1] === "string")).toString();
         event.preventDefault();
+        if (handlers.current.onView(url.pathname + url.search)) return;
         handlers.current.go(url.pathname + url.search);
       },
       true,
@@ -193,6 +200,8 @@ export default function PagePane({
         if (anchor.target && anchor.target !== "_self") return; // the page asked for a new browser tab itself
         if (url.pathname === win.location.pathname && url.search === win.location.search && url.hash) return; // an anchor on the same page
         event.preventDefault();
+        // A log, a clan, the hiscores: the app's own pane, not the site's page in this frame.
+        if (handlers.current.onView(url.pathname + url.search)) return;
         navigate(url.pathname + url.search + url.hash);
       },
       true,

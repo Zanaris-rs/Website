@@ -1,6 +1,7 @@
 "use client";
 
-import { DIRECTORY_HREF, logHref } from "@/lib/adventurer-log/href";
+import { logHref } from "@/lib/adventurer-log/href";
+import { INVALID_NAME, toSafeName } from "@/lib/base37";
 import { parseHiscoresResponse } from "@/lib/hiscores/api";
 import { categoryName } from "@/lib/hiscores/categories";
 import { formatNumber } from "@/lib/hiscores/format";
@@ -22,8 +23,8 @@ const MESSAGES: Record<string, string> = {
 /**
  * The hiscores in the app's look: one 21-row window of one category, as the
  * site's table shows it, from the same API. The address is the whole state.
- * Finding a player by name goes where the table sends it: to their log, at
- * their skills, by way of the Adventurer Logs' own name box.
+ * Finding a player by name opens their log, where the table sends it; a
+ * name with no log says so in the log's pane.
  */
 export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
   const parsed = parseTableParams(new URL(ctx.address, "http://x").searchParams);
@@ -52,7 +53,20 @@ export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
             Go
           </button>
         </form>
-        <form className={v.boardSearch} action={`${DIRECTORY_HREF}#skills`} autoComplete="off">
+        <form
+          className={v.boardSearch}
+          autoComplete="off"
+          onSubmit={(e) => {
+            // Straight to the log: the site goes by way of the directory's name
+            // box, which here would leave a directory pane open beside it.
+            e.preventDefault();
+            const typed = String(new FormData(e.currentTarget).get("name") ?? "").trim();
+            if (typed === "") return;
+            const username = toSafeName(typed);
+            if (username === INVALID_NAME) ctx.say(MESSAGES.bad_name);
+            else ctx.open(logHref(username));
+          }}
+        >
           <input className={s.input} type="text" name="name" maxLength={12} aria-label="Player name" placeholder="Player name" autoComplete="off" />
           <button type="submit" className={s.btn}>
             Find

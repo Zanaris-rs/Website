@@ -5,6 +5,10 @@
  */
 
 .view {
+  /* Holds what is laid out absolutely inside it (labels for screen readers):
+     otherwise it is measured against the pane's cell, which can then scroll
+     and shift the whole pane. */
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -396,6 +400,13 @@
 .log {
   color: initial;
   font: initial;
+}
+
+/* The app gives its own fields light text for its dark wells; a log's
+   fields are the browser's white ones, as on its page. */
+.log :where(input, select, textarea) {
+  color: revert;
+  font: revert;
 }
 
 .view:has(> .log) {

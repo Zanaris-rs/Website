@@ -37,6 +37,7 @@ import {
   fitGame,
   switchTab,
   toolInNewTab,
+  whereOpens,
   whereWouldOpen,
 } from "./layout";
 import { pageTool, toolName, type ToolId } from "./tools";
@@ -445,6 +446,24 @@ describe("opening an address", () => {
     expect(next.leafId).toBe(b.id);
     expect(leafOf(next.state, "page:/adventurer/a").id).toBe(a.id);
     expect(leafOf(next.state, "page:/adventurer/b?show=updates").id).toBe(b.id);
+  });
+
+  it("says where a bar tool opens as clicking it does, when its pane has moved on", () => {
+    // The Records pane on another length: clicking Records brings it back there,
+    // so the dashed box must say so too, not "below".
+    const moved = openAddress(initialState(), "/hiscores/records?duration=300", WIDE);
+    const clicked = openAddress(moved.state, "/hiscores/records", WIDE);
+    expect(whereOpens(moved.state, "records", WIDE)).toEqual(clicked.placement);
+    expect(clicked.placement).toEqual({ kind: "fill", leafId: moved.leafId });
+  });
+
+  it("says where a tool with no view opens as before", () => {
+    expect(whereOpens(initialState(), "chat", WIDE)).toEqual(whereWouldOpen(initialState(), "chat", WIDE));
+  });
+
+  it("names your records page apart from the Records board", () => {
+    expect(toolName(pageTool("/account/records")!)).toBe("Your records");
+    expect(toolName("records")).toBe("Records");
   });
 });
 
