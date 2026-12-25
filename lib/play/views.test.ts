@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { slugFrom } from "@/lib/clans/names";
 
-import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, viewOf } from "./views";
+import { addressOfTool, isDetailKind, linkTarget, normaliseAddress, pushTrail, scopedCss, toolForAddress, trailAt, viewOf } from "./views";
 
 describe("viewOf", () => {
   it("knows a log by its stored name, whatever case the link used", () => {
@@ -136,5 +136,25 @@ describe("scopedCss", () => {
   it("refuses a name that is not safe in a selector", () => {
     expect(scopedCss(".al-root{}", 'Bad"] *, [x')).toBe("");
     expect(scopedCss(".al-root{}", "Bad Name")).toBe("");
+  });
+});
+
+describe("trailAt", () => {
+  const trail = { stack: ["/hiscores", "/hiscores?category=3"], at: 1 };
+
+  it("is the pane's trail while the pane shows where it stands", () => {
+    expect(trailAt(trail, "/hiscores?category=3")).toBe(trail);
+  });
+
+  it("is nothing once the pane shows something else", () => {
+    // A closed pane's id lives on in the empty launcher; Chat opened there
+    // must not get Hiscores' back arrow.
+    expect(trailAt(trail, null)).toBeNull();
+    expect(trailAt(trail, "/news")).toBeNull();
+  });
+
+  it("is nothing with a single step", () => {
+    expect(trailAt({ stack: ["/hiscores"], at: 0 }, "/hiscores")).toBeNull();
+    expect(trailAt(undefined, "/hiscores")).toBeNull();
   });
 });

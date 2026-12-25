@@ -31,7 +31,7 @@ export type ViewCtx = {
   say(text: React.ReactNode): void;
 };
 
-type Loaded = { address: string; tries: number; state: { kind: "ok"; response: ViewResponse } | { kind: "failed" } };
+type Loaded = { address: string; who: string | null; tries: number; state: { kind: "ok"; response: ViewResponse } | { kind: "failed" } };
 
 /**
  * A view's data from `GET /api/play/view`, read again when the pane's address
@@ -44,7 +44,10 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
   // Stored with the address and try it answers, as the hiscores table does,
   // so a new address shows "Loading…" rather than the last one's data.
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const current = loaded && loaded.address === ctx.address && loaded.tries === tries ? loaded.state : null;
+  // Who is reading matters as much as where: signing in or out in the app
+  // reads the view again, so "Your log", gz and reply follow the account.
+  const who = ctx.account?.username ?? null;
+  const current = loaded && loaded.address === ctx.address && loaded.who === who && loaded.tries === tries ? loaded.state : null;
 
   const onFound = useEffectEvent((name: string) => {
     const rest = new URL(ctx.address, "http://x");
@@ -67,15 +70,19 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
       }
       if (!active) return;
       if (state.kind === "ok" && state.response.view.kind === "logs" && state.response.view.found) {
-        onFound(state.response.view.found);
+        const found = state.response.view.found;
+        // The list is drawn too: if this pane cannot go back to it (the plain
+        // directory is open in another pane), it shows that, not "Loading…".
+        setLoaded({ address, who, tries, state: { kind: "ok", response: { ...state.response, view: { ...state.response.view, found: null } } } });
+        onFound(found);
         return;
       }
-      setLoaded({ address, tries, state });
+      setLoaded({ address, who, tries, state });
     })();
     return () => {
       active = false;
     };
-  }, [ctx.address, tries]);
+  }, [ctx.address, who, tries]);
 
   if (current === null) return <div className={v.state}>Loading…</div>;
   if (current.kind === "failed") {

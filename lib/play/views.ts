@@ -220,6 +220,17 @@ export function pushTrail(trail: Trail | undefined, from: string, to: string): T
 }
 
 /**
+ * A pane's trail, only while the pane shows the step it stands on and has
+ * somewhere to go. A pane's id outlives what it showed (the last pane of a tab
+ * closes to the empty launcher under the same id), and its old trail must not
+ * steer whatever opens there next.
+ */
+export function trailAt(trail: Trail | undefined, address: string | null): Trail | null {
+  if (!trail || trail.stack.length < 2 || address === null || trail.stack[trail.at] !== address) return null;
+  return trail;
+}
+
+/**
  * A log's stylesheet, kept to its own pane. `sanitizeCss` prefixes every rule
  * with `.al-root`, which every log shares: two logs open at once would style
  * each other. Wrapped in `@scope` on the pane's `data-log`, each reaches only

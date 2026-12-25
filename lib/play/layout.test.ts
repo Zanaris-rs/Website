@@ -42,6 +42,7 @@ import {
 } from "./layout";
 import { pageTool, toolName, type ToolId } from "./tools";
 import { COLUMN_KEEP, GAME_FIT, GAME_MIN, leafHolding, leaves, rectsOf, zoneAt } from "./tree";
+import { toolForAddress } from "./views";
 
 const SIZE = { width: 1440, height: 820 };
 const layout = (id: string) => LAYOUTS.find((l) => l.id === id)!;
@@ -216,8 +217,12 @@ describe("the game", () => {
     let seed = 7;
     const rand = (n: number) => {
       seed = (seed * 1103515245 + 12345) % 2 ** 31;
-      return seed % n;
+      // The high bits: this generator's low bits repeat in short cycles, so
+      // `seed % n` tied one choice to the next and some pairings never came up.
+      return Math.floor((seed / 2 ** 31) * n);
     };
+    // Places the app draws itself, opened and moved on as links in panes do.
+    const ADDRESSES = ["/adventurer/a", "/adventurer/b", "/adventurers?at=2", "/clan/x", "/clans", "/hiscores?category=3", "/hiscores/records", "/community", "/messages"];
     let state: State = initialState();
     const id = gameLeaf(state)!.id;
     for (let i = 0; i < 3000; i++) {
@@ -226,7 +231,7 @@ describe("the game", () => {
       const pick = all[rand(all.length)];
       const other = all[rand(all.length)];
       const zone = (["left", "right", "top", "bottom", "centre"] as const)[rand(5)];
-      switch (rand(10)) {
+      switch (rand(12)) {
         case 0:
           state = openTool(state, BAR_TOOLS[rand(BAR_TOOLS.length)], SIZE).state;
           break;
@@ -255,6 +260,12 @@ describe("the game", () => {
           break;
         case 8:
           state = paneToNewTab(state, pick.id);
+          break;
+        case 10:
+          state = openAddress(state, ADDRESSES[rand(ADDRESSES.length)], SIZE, { another: rand(3) === 0, into: rand(2) === 0 ? pick.id : undefined }).state;
+          break;
+        case 11:
+          state = replaceContent(state, pick.id, toolForAddress(ADDRESSES[rand(ADDRESSES.length)]));
           break;
         default:
           state = renameTab(state, tab.id, "x");

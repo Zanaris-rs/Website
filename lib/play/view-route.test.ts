@@ -108,6 +108,18 @@ describe("GET /api/play/view", () => {
     expect(body.view.css).toContain(".al-root");
   });
 
+  it("never sends the owner's raw stylesheet, or that staff turned it off", async () => {
+    // The page keeps the header on the server and sends only the sanitised
+    // CSS; a stylesheet staff took down must not be readable here either.
+    state.log = { ...okLog("/* taken down */ body{color:red}"), header: { ...okLog("").header, customCss: "/* taken down */ body{color:red}", cssDisabled: true } };
+    const { body } = await view("/adventurer/zezima");
+    const text = JSON.stringify(body);
+    expect(text).not.toContain("taken down");
+    expect(body.view.data.header.customCss).toBe("");
+    expect(body.view.data.header.cssDisabled).toBe(false);
+    expect(body.view.css).toBe("");
+  });
+
   it("returns found for a directory search that matches", async () => {
     const { body } = await view("/adventurers?name=Zezima");
     expect(body.view.kind).toBe("logs");

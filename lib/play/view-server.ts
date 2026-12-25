@@ -55,7 +55,10 @@ export async function loadView(address: string, viewer: string | null): Promise<
       const reader = viewer
         ? { username: viewer, isOwner: data.header.isOwner, blocked: data.header.viewerBlocked, canPost: data.header.viewerCanPost }
         : null;
-      return { title: `${toDisplayName(username)}'s log`, view: { kind: "log", data, css, viewer: reader } };
+      // The page keeps the header on the server; what leaves here is only the
+      // sanitised CSS above, never the owner's text or that staff turned it off.
+      const sent = { ...data, header: { ...data.header, customCss: "", cssDisabled: false } };
+      return { title: `${toDisplayName(username)}'s log`, view: { kind: "log", data: sent, css, viewer: reader } };
     }
 
     case "clans":

@@ -5,6 +5,7 @@ import { useState } from "react";
 import Square from "@/components/community/Square";
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { DIRECTORY_HREF, logHref } from "@/lib/adventurer-log/href";
+import { INVALID_NAME, toSafeName } from "@/lib/base37";
 import { CLANS_HREF } from "@/lib/clans/href";
 import { HISCORES_HREF } from "@/lib/community/href";
 import { displayName, formatNumber } from "@/lib/hiscores/format";
@@ -62,8 +63,13 @@ export default function CommunityView({ data, ctx }: { data: Extract<ViewData, {
             className={v.find}
             onSubmit={(e) => {
               e.preventDefault();
+              // Straight to the log, as the Hiscores pane does: by way of the
+              // directory it would leave a directory pane open beside it.
               const wanted = name.trim();
-              if (wanted) ctx.open(`${DIRECTORY_HREF}?name=${encodeURIComponent(wanted)}`);
+              if (!wanted) return;
+              const username = toSafeName(wanted);
+              if (username === INVALID_NAME) ctx.say("That is not a name a player can have.");
+              else ctx.open(logHref(username));
             }}
           >
             <label className={s.srOnly} htmlFor="hub-find-name">

@@ -58,7 +58,7 @@ import {
   whereOpens,
 } from "@/lib/play/layout";
 import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
-import { addressOfTool, linkTarget, pushTrail, toolForAddress, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
+import { addressOfTool, linkTarget, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail, type ViewKind } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
@@ -657,7 +657,9 @@ export default function PlayApp(props: Props) {
       setViewTrails((ts) => {
         const t = ts[leafId];
         if (!t || t.stack[t.at] !== from) return ts;
-        return { ...ts, [leafId]: { stack: t.stack.map((a, i) => (i === t.at ? address : a)), at: t.at } };
+        // In the form the pane's content gives back, so `trailAt` still knows it.
+        const shown = addressOfTool(toolForAddress(address)) ?? address;
+        return { ...ts, [leafId]: { stack: t.stack.map((a, i) => (i === t.at ? shown : a)), at: t.at } };
       });
       stateRef.current = next;
       setState(next);
@@ -668,7 +670,8 @@ export default function PlayApp(props: Props) {
   /** A native pane's back (-1) or forward (+1). */
   const stepTrail = useCallback(
     (leafId: string, delta: number) => {
-      const t = viewTrails[leafId];
+      const shown = findLeaf(activeTab(stateRef.current).root, leafId)?.content;
+      const t = trailAt(viewTrails[leafId], shown && shown !== "game" && shown !== "empty" ? addressOfTool(shown) : null);
       const at = t ? t.at + delta : -1;
       if (!t || at < 0 || at >= t.stack.length) return;
       const tool = toolForAddress(t.stack[at]);
@@ -1379,7 +1382,7 @@ export default function PlayApp(props: Props) {
     const address = addressOfTool(c);
     const view = address === null ? null : viewOf(address);
     const native = view !== null && NATIVE_KINDS.has(view.kind);
-    const trail = viewTrails[leaf.id];
+    const trail = native ? trailAt(viewTrails[leaf.id], address) : null;
     return (
       <Pane leafId={leaf.id} label={name} flash={lit} page={pathFor(c) !== null && !native} header={
         <>
@@ -1389,7 +1392,7 @@ export default function PlayApp(props: Props) {
           {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
           {view?.kind === "log" && view.key ? <span className={s.pm}>{displayName(view.key)}</span> : null}
           <span className={s.psp} />
-          {trail && trail.stack.length > 1 ? (
+          {trail ? (
             <>
               <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only" aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
                 <I.NavArrow />
