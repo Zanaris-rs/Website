@@ -176,12 +176,12 @@ export function Undo({ size = 18 }: P) {
   );
 }
 
-/** Make the children of a split the same size. */
+/** Make the children of a split the same size: two walls and an arrow pushing both ways. */
 export function EvenOut({ size = 18 }: P) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
-      <rect x="2.5" y="4" width="13" height="10" />
-      <path d="M9 4v10" />
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.8 4v10M15.2 4v10" />
+      <path d="M5.5 9h7M7.5 7l-2 2 2 2M10.5 7l2 2-2 2" />
     </svg>
   );
 }
@@ -243,6 +243,15 @@ export function SwapArrow({ side, size = 18 }: P & { side: "left" | "right" | "a
   return (
     <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" style={{ transform: `rotate(${turn}deg)` }}>
       <path d="M11.5 3.5L5 9l6.5 5.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Close, drawn as a line: in menus, beside the other line glyphs. The cream sprite stays on tab and pane chrome. */
+export function CloseLine({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <path d="M5 5l8 8M13 5l-8 8" />
     </svg>
   );
 }

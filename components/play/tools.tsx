@@ -16,7 +16,7 @@ import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { skillIconSrc, statOfCategory } from "@/lib/skills/icons";
 import type { WorldEntry } from "@/lib/worlds";
 
-import { Close, NavArrow, OpenExternal, Pause, Play, Reload } from "./Glyphs";
+import { Close, NavArrow, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
 import type { Chat } from "./useChat";
 import { formatClock, secondsLeft, type Timers } from "./useTimers";
 import s from "./Play.module.css";
@@ -425,7 +425,7 @@ export function HiscoresPane({ ctx }: { ctx: PlayCtx }) {
       {state.kind === "error" ? <p className={`${s.p} ${s.warn}`}>{state.text}</p> : null}
       {state.kind === "ok" ? (
         <>
-          <h3 className={s.h3}>{state.name}</h3>
+          <h3 className={`${s.h3} ${s.nameFace}`}>{state.name}</h3>
           <div className={s.well}>
             <table className={s.table}>
               <thead>
@@ -673,7 +673,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
             </li>
             <li>
-              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}>+</span> for a new tab, the things you can open, and you (or <span className={s.kbd}>Log in</span>).
+              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, the things you can open, and you (or <span className={s.kbd}>Log in</span>).
             </li>
             <li>
               <b>Point at something in the bar to see where it would open</b>: a dashed box shows the spot. Click to open it there, or <b>drag it onto any pane</b> to put it exactly where you want. A lit one is already open.

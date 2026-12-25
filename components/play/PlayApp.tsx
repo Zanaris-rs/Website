@@ -357,6 +357,19 @@ export default function PlayApp(props: Props) {
     first?.focus({ preventScroll: true });
   }, [menuKey]);
 
+  // A menu is placed where it was asked for, then kept inside the window: a pane low on
+  // the screen opens its menu upward rather than off the bottom.
+  useLayoutEffect(() => {
+    if (!menuKey) return;
+    for (const el of document.querySelectorAll<HTMLElement>("[data-menu][role=menu]")) {
+      const r = el.getBoundingClientRect();
+      const fixed = getComputedStyle(el).position === "fixed";
+      if (!fixed) continue;
+      if (r.bottom > window.innerHeight - 6) el.style.top = `${Math.max(6, window.innerHeight - r.height - 6)}px`;
+      if (r.right > window.innerWidth - 6) el.style.left = `${Math.max(6, window.innerWidth - r.width - 6)}px`;
+    }
+  }, [menuKey]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (menu && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
@@ -809,9 +822,16 @@ export default function PlayApp(props: Props) {
       const startEdge = across ? cell.left : cell.top;
       // Where in the seam it was grabbed, so the seam doesn't jump to the pointer.
       const grab = (across ? e.clientX : e.clientY) - (across ? cell.right : cell.bottom);
-      setDragging({ kind: node.axis });
+      const from = across ? e.clientX : e.clientY;
       setMenu(null);
+      // The shield goes up only once the pointer moves, so a double-click still reaches the seam.
+      let moved = false;
       const move = (ev: PointerEvent) => {
+        if (!moved) {
+          if (Math.abs((across ? ev.clientX : ev.clientY) - from) < 2) return;
+          moved = true;
+          setDragging({ kind: node.axis });
+        }
         const at = (across ? ev.clientX : ev.clientY) - grab;
         setState((st) => resize(st, node.id, index, (at - startEdge) / gross, gross));
       };
@@ -900,7 +920,13 @@ export default function PlayApp(props: Props) {
           setMenu(null);
           setDragging({ kind: "move", label, icon });
         }
-        if (chipRef.current) chipRef.current.style.transform = `translate(${ev.clientX + 14}px, ${ev.clientY + 12}px)`;
+        const chip = chipRef.current;
+        if (chip) {
+          // Beside the pointer, but turned back inside the window near its edges.
+          const x = Math.min(ev.clientX + 14, window.innerWidth - chip.offsetWidth - 4);
+          const y = ev.clientY + 12 + chip.offsetHeight > window.innerHeight - 4 ? ev.clientY - chip.offsetHeight - 8 : ev.clientY + 12;
+          chip.style.transform = `translate(${x}px, ${y}px)`;
+        }
         target = hitTest(ev.clientX, ev.clientY, source, label);
         const key = target ? `${target.leafId}:${target.zone}:${target.ghost?.tone ?? ""}` : "";
         if (key !== shown) {
@@ -1071,6 +1097,7 @@ export default function PlayApp(props: Props) {
     const lit = flash?.leafId === leaf.id ? flash : null;
     const onlyPane = tab.root.kind === "leaf";
     const headerProps = {
+      "data-open": menu?.kind === "pane" && menu.leafId === leaf.id ? true : undefined,
       onPointerDown: (e: React.PointerEvent) => {
         if ((e.target as HTMLElement).closest("button, a, input")) return;
         if (c === "empty" && onlyPane) return;
@@ -1090,6 +1117,11 @@ export default function PlayApp(props: Props) {
             <img src="/play/img/appicon.png" alt="" />
             <span className={s.pn}>Game</span>
             <span className={s.pm}>{world ? `${world.name} · ${world.region}` : "No world"}</span>
+            {rect && (rect.width < 765 || rect.height < 525) ? (
+              <span className={s.cropped} title="The game draws at 765×503. Make this pane bigger, or choose Auto Scaling under the game to fit it.">
+                cropped: make bigger, or use Auto Scaling
+              </span>
+            ) : null}
             <span className={s.psp} />
             <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
               <img src={iconFor("worlds")} alt="" />
@@ -1230,7 +1262,7 @@ export default function PlayApp(props: Props) {
       flashOn(r.leafId, "New empty pane");
     };
     return (
-      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: Math.min(m.y + 4, (typeof window === "undefined" ? 800 : window.innerHeight) - 260), minWidth: 250 }}>
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 }}>
         <div className={s.menuH}>{name}</div>
         <MenuItem icon={<I.SplitIcon />} label="Split right" hint="empty pane beside" onClick={() => split("right")} />
         <MenuItem icon={<I.SplitIcon down />} label="Split down" hint="empty pane below" onClick={() => split("bottom")} />
@@ -1264,8 +1296,8 @@ export default function PlayApp(props: Props) {
         {target.content === "game" ? <MenuItem icon={iconFor("worlds")} label="Switch world…" onClick={() => open("worlds")} /> : null}
         <div className={s.menuS} />
         {target.content === "game"
-          ? <MenuItem icon={<I.Close />} label="Close the game…" hint="asks first" tone="red" onClick={() => { setMenu(null); requestCloseGame(); }} />
-          : <MenuItem icon={<I.Close />} label="Close" disabled={target.content === "empty" && tab.root.kind === "leaf"} onClick={() => closeThis(m.leafId)} />}
+          ? <MenuItem icon={<I.CloseLine />} label="Close the game…" hint="asks first" tone="red" onClick={() => { setMenu(null); requestCloseGame(); }} />
+          : <MenuItem icon={<I.CloseLine />} label="Close" disabled={target.content === "empty" && tab.root.kind === "leaf"} onClick={() => closeThis(m.leafId)} />}
       </div>
     );
   }
@@ -1281,7 +1313,7 @@ export default function PlayApp(props: Props) {
         {openHere ? (
           <>
             <div className={s.menuS} />
-            <MenuItem icon={<I.Close />} label="Close it here" onClick={() => closeThis(openHere.id)} />
+            <MenuItem icon={<I.CloseLine />} label="Close it here" onClick={() => closeThis(openHere.id)} />
           </>
         ) : null}
         <p className={s.menuNote}>Or drag it from the bar onto a pane’s edge to put it beside that pane.</p>
@@ -1306,6 +1338,7 @@ export default function PlayApp(props: Props) {
                 key={t.id}
                 tab={t}
                 active={t.id === state.active}
+                menuOpen={menu?.kind === "tab" && menu.id === t.id}
                 hasGame={t.id === gameTab?.id}
                 only={state.tabs.length === 1}
                 renaming={renaming === t.id}
@@ -1368,6 +1401,7 @@ export default function PlayApp(props: Props) {
                 data-menu-trigger
                 aria-label={`${name}${badge ? `, ${badge}` : ""}`}
                 aria-pressed={lit}
+                data-open={menu?.kind === "tool" && menu.tool === tool ? true : undefined}
                 title={lit ? `${name}: open in this tab. Click to show it; right-click for more.` : `${name}: opens ${placementWords(p)}. Or drag it onto a pane; right-click for more.`}
                 onClick={() => {
                   if (!justDragged.current) open(tool);
@@ -1736,7 +1770,7 @@ function Pane({
   leafId: string;
   label: string;
   header: React.ReactNode;
-  headerProps: { onPointerDown: (e: React.PointerEvent) => void; onContextMenu: (e: React.MouseEvent) => void };
+  headerProps: { "data-open"?: boolean; onPointerDown: (e: React.PointerEvent) => void; onContextMenu: (e: React.MouseEvent) => void };
   children: React.ReactNode;
   flash: Flash | null;
   page?: boolean;
@@ -1784,6 +1818,7 @@ function TabIcon({ tab, hasGame }: { tab: Tab; hasGame: boolean }) {
 function TabButton({
   tab,
   active,
+  menuOpen,
   hasGame,
   only,
   renaming,
@@ -1795,6 +1830,7 @@ function TabButton({
 }: {
   tab: Tab;
   active: boolean;
+  menuOpen: boolean;
   hasGame: boolean;
   only: boolean;
   renaming: boolean;
@@ -1809,6 +1845,7 @@ function TabButton({
       className={`${s.tab} ${hasGame ? s.tabGame : ""}`}
       role="tab"
       aria-selected={active}
+      data-open={menuOpen || undefined}
       tabIndex={0}
       title={`${tab.name}${hasGame ? " (your game is here)" : ""}. Double-click to rename; right-click for more.`}
       onClick={onSelect}
@@ -1878,11 +1915,11 @@ function TabMenu({ tab, x, hasGame, onRename, onSave, onClose }: { tab: Tab | nu
       <button type="button" role="menuitem" className={s.menuI} onClick={onSave}>
         <span className={s.menuIcon}><I.Bookmark /></span>
         <span className={s.menuL}>Save as a layout</span>
-        <span className={s.menuR}>appears under +</span>
+        <span className={s.menuR}>appears under&nbsp;<I.Plus size={14} /></span>
       </button>
       <div className={s.menuS} />
       <button type="button" role="menuitem" className={s.menuI} onClick={onClose}>
-        <span className={s.menuIcon}><I.Close /></span>
+        <span className={s.menuIcon}><I.CloseLine /></span>
         <span className={s.menuL}>Close tab</span>
         {hasGame ? <span className={s.menuR}>asks first: game</span> : null}
       </button>

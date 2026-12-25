@@ -40,6 +40,7 @@
   /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
   --hov: rgba(101, 92, 75, 0.4);
   --lit-hov: #726853;
+  --red-hov: #bd1408;
   --px: "Pixelify Sans", "Trebuchet MS", Arial, sans-serif;
 
   position: fixed;
@@ -111,23 +112,33 @@
  * ---- states: one set, everywhere ----
  *
  * Every control in the window takes these, the kit's own (its renderer's
- * `hover:bg-stone-lit/40 hover:text-cream`, `.tab-on`, `.btn:active`):
+ * `hover:bg-stone-lit/40 hover:text-cream`, `.tab-on`, `.btn:active`).
  *
+ * Flat controls (bar buttons, tools, tabs, icon buttons, menu items, rows):
  *   rest     quiet text (dim), no fill
  *   hover    cream text on a wash of lit stone (--hov)
- *   pressed  pushed in: the darker tab stone, bevel inverted where there is one
- *   open     a menu it opened is showing, or it is the selected tab: lit stone
- *   lit      a tool open in this tab: lit stone, gold text, a gold line on top;
- *            hovering a lit one lifts it a little further (--lit-hov)
- *   focus    a 1px gold line just inside the edge (keyboard only)
+ *   pressed  the darker tab stone (--tab-down)
+ *   open     a menu it opened is showing, right-click menus too: lit stone, no bevel
+ *   on       the selected tab, a tool open in this tab (gold, a gold line on top):
+ *            lit stone; hover lifts it (--lit-hov), pressed is --tab-down
+ *   focus    a 1px gold line just inside the edge (keyboard only); in a menu,
+ *            the hover fill
  *
- * Icons are the kit's (`Icons.tsx`) at 18px; sprites from the game at 18px.
+ * Raised buttons (.btn, +, an empty pane's choices): stone and a bevel. Hover
+ * is the same wash over the stone; pressed and open invert the bevel, pressed
+ * on --tab-down and open on lit stone. Disabled is flat, faint and still.
+ * Red buttons hover to --red-hov; disabled ones go dark red with readable text.
+ *
+ * Icons: line glyphs (`Glyphs.tsx`, the kit's) for actions, game sprites for
+ * places and tools, both at 18px. Close is the cream sprite on tab and pane
+ * chrome, a line in menus. Every "here" label is one gold chip.
  */
 
 /* ---- the top row: app, tabs, what you can open, you ---- */
 
 .bar {
   flex: none;
+  user-select: none;
   height: 42px;
   display: flex;
   align-items: center;
@@ -179,9 +190,6 @@
 
 .flatBtn[aria-expanded="true"] {
   background: var(--lit) !important;
-  border-color: var(--ed) !important;
-  border-top-color: var(--el) !important;
-  border-left-color: var(--el) !important;
 }
 
 .flatBtn[aria-expanded="true"] svg {
@@ -213,17 +221,24 @@
 }
 
 .squareBtn:hover {
-  background: var(--lit) !important;
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
   color: var(--cream);
 }
 
 .squareBtn:active,
 .squareBtn[aria-expanded="true"] {
-  background: var(--lit) !important;
   color: var(--cream);
   border-color: var(--el) !important;
   border-top-color: var(--ed) !important;
   border-left-color: var(--ed) !important;
+}
+
+.squareBtn:active {
+  background: var(--tab-down) !important;
+}
+
+.squareBtn[aria-expanded="true"] {
+  background: var(--lit) !important;
 }
 
 .tabsWrap {
@@ -263,11 +278,7 @@
 
 .tab:hover {
   color: var(--cream);
-  background: #3d362b;
-}
-
-.tab:active {
-  background: var(--tab-down);
+  background: linear-gradient(var(--hov), var(--hov)) var(--tab);
 }
 
 .tab[aria-selected="true"] {
@@ -278,9 +289,19 @@
     inset -1px -1px 0 rgba(0, 0, 0, 0.3);
 }
 
+.tab[aria-selected="true"]:hover,
+.tab[data-open] {
+  background: var(--lit-hov);
+  color: var(--cream);
+}
+
+.tab:active {
+  background: var(--tab-down);
+}
+
 .tab:focus-visible {
   outline: 1px solid var(--gold);
-  outline-offset: -3px;
+  outline-offset: -2px;
 }
 
 /* The game's tab stays in sight when the strip scrolls. */
@@ -362,7 +383,11 @@
 }
 
 .tabX:hover {
-  background: rgba(0, 0, 0, 0.25) !important;
+  background: var(--hov) !important;
+}
+
+.tabX:active {
+  background: var(--tab-down) !important;
 }
 
 .tabX:hover svg {
@@ -415,10 +440,6 @@
   opacity: 1;
 }
 
-.tool:active {
-  background: var(--tab-down) !important;
-}
-
 .tool[aria-pressed="true"] {
   background: var(--lit) !important;
   color: var(--gold);
@@ -429,9 +450,24 @@
   background: var(--lit-hov) !important;
 }
 
+.tool[data-open] {
+  background: var(--lit) !important;
+  color: var(--cream);
+}
+
+.tool[aria-pressed="true"][data-open] {
+  background: var(--lit-hov) !important;
+  color: var(--gold);
+}
+
+/* After the lit rules, so a lit tool presses in too. */
+.tool:active {
+  background: var(--tab-down) !important;
+}
+
 .tool:focus-visible {
   outline: 1px solid var(--gold) !important;
-  outline-offset: -3px !important;
+  outline-offset: -2px !important;
 }
 
 .badge {
@@ -521,7 +557,7 @@
 
 .menuI:not(:disabled):hover,
 .menuI:focus-visible {
-  background: var(--lit) !important;
+  background: var(--hov) !important;
   outline: none !important;
 }
 
@@ -569,12 +605,15 @@
   color: var(--dim);
 }
 
-.menuRed:not(:disabled):hover {
+.menuRed:not(:disabled):hover,
+.menuRed:focus-visible {
   background: var(--red) !important;
+  color: #fff !important;
 }
 
+.menuRed:not(:disabled):hover .menuIcon,
 .menuRed:not(:disabled):hover .menuR {
-  color: #f1d0cc;
+  color: #fff;
 }
 
 .menuS {
@@ -737,6 +776,7 @@
   inset: -3px 0;
 }
 
+/* The kit's grip, exactly: a seam under the pointer lights, but is not a button. */
 .seamX:hover,
 .seamY:hover {
   background: rgba(255, 255, 255, 0.16);
@@ -776,12 +816,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8px 3px 5px;
-  background: var(--lit);
+  padding: 2px 8px 2px 4px;
+  background: var(--gold);
   border: 1px solid #000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  color: var(--gold);
-  font: 400 15px var(--px);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
+  white-space: nowrap;
   pointer-events: none;
   transform: translate(-999px, -999px);
 }
@@ -861,8 +903,8 @@
   user-select: none;
 }
 
-.ph:hover {
-  background: rgba(255, 255, 255, 0.03);
+.ph[data-open] {
+  background: var(--hov);
 }
 
 .ph button,
@@ -1073,10 +1115,11 @@
 }
 
 .launchItem:hover {
-  background: var(--lit) !important;
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
 }
 
 .launchItem:active {
+  background: var(--tab-down) !important;
   border-color: var(--el) !important;
   border-top-color: var(--ed) !important;
   border-left-color: var(--ed) !important;
@@ -1101,11 +1144,13 @@
   padding: 8px;
 }
 
+/* One gold chip for every "here" label: this, the flash tag and the drag chip. */
 .ghost span {
-  padding: 3px 8px;
-  background: rgba(0, 0, 0, 0.75);
-  color: var(--gold);
-  font: 400 15px var(--px);
+  padding: 2px 8px;
+  background: var(--gold);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
   text-align: center;
 }
 
@@ -1117,12 +1162,7 @@
   padding: 0;
 }
 
-.ghostHere span {
-  background: var(--gold);
-  color: #000;
-  text-shadow: none;
-  font: 700 12px Arial, sans-serif;
-}
+
 
 .ghostNo {
   border-color: var(--faint);
@@ -1130,7 +1170,9 @@
 }
 
 .ghostNo span {
-  color: var(--dim);
+  background: var(--stone);
+  color: var(--cream);
+  border: 1px solid #000;
 }
 
 /* ---- a note: an undo, a refusal, news from another browser tab ---- */
@@ -1179,6 +1221,27 @@
 
 .noteBtn:hover {
   background: var(--hov) !important;
+}
+
+.noteBtn:active {
+  background: var(--tab-down) !important;
+}
+
+/* The game pane says when the client doesn't fit it, rather than cropping silently. */
+.cropped {
+  flex: none;
+  padding: 1px 6px;
+  background: rgba(255, 152, 31, 0.12);
+  border: 1px solid rgba(255, 152, 31, 0.45);
+  color: var(--warn);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Player names in Arial: in the pixel face a Z reads as a 2, and names start with Z. */
+.nameFace {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
 }
 
 @keyframes noteIn {
@@ -1272,12 +1335,13 @@
   text-decoration: none !important;
 }
 
-.btn:hover {
-  background: var(--lit) !important;
+.btn:hover:not(:disabled) {
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
 }
 
 /* Pressed: the light hasn't moved, the surface has, so the bevel's edges trade places. */
 .btn:active:not(:disabled) {
+  background: var(--tab-down) !important;
   border-color: var(--el) !important;
   border-top-color: var(--ed) !important;
   border-left-color: var(--ed) !important;
@@ -1296,11 +1360,22 @@
   border-left-color: var(--red-lit) !important;
 }
 
-.btnRed:hover {
-  background: #bd1408 !important;
+.btnRed:hover:not(:disabled) {
+  background: var(--red-hov) !important;
 }
 
-.btnRed:active:not(:disabled) {
+.btnRed:disabled {
+  background: var(--red-edge) !important;
+  color: #e3c4bf !important;
+  border-color: #3d0500 !important;
+}
+
+.btnRed[aria-expanded="true"] {
+  background: var(--red-edge) !important;
+}
+
+.btnRed:active:not(:disabled),
+.btnRed[aria-expanded="true"] {
   border-color: var(--red-lit) !important;
   border-top-color: var(--red-edge) !important;
   border-left-color: var(--red-edge) !important;
@@ -1406,6 +1481,14 @@
 
 .items > *:last-child {
   border-bottom: 0;
+}
+
+.app .items > button:hover {
+  background: var(--hov);
+}
+
+.app .items > button:active {
+  background: var(--tab-down);
 }
 
 .linkBtn {
