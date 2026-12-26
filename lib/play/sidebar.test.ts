@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+
+import type { PlayAccount } from "./account";
+import { litEntry, modeSwitch, sidebarSections } from "./sidebar";
+
+const me = (clan: PlayAccount["clan"] = { name: "Wise Old Men", slug: "wise-old-men", rank: "leader" }) =>
+  ({ username: "zezima", clan, unread: 2 }) as unknown as PlayAccount;
+
+const ids = (account: PlayAccount | null) => sidebarSections(account).map((s) => [s.title, s.entries.map((e) => e.id)]);
+
+describe("the sidebar's list", () => {
+  it("puts your own things first when you're signed in", () => {
+    expect(ids(me())).toEqual([
+      ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
+      ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
+      ["Game", ["chat", "worlds", "timers", "map"]],
+    ]);
+    const you = sidebarSections(me())[0].entries;
+    expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
+    expect(you.find((e) => e.id === "your-clan")).toMatchObject({ label: "Your clan", address: "/clan/wise-old-men" });
+  });
+
+  it("offers a clan to find when you have none", () => {
+    expect(sidebarSections(me(null))[0].entries.find((e) => e.id === "your-clan")).toMatchObject({ label: "Find a clan", address: "/clans" });
+  });
+
+  it("offers Log in and Join when you're signed out", () => {
+    expect(ids(null)[0]).toEqual(["You", ["login", "join"]]);
+  });
+
+  it("opens chat, worlds and timers in the drawer, and the map as a place", () => {
+    const game = sidebarSections(null)[2].entries;
+    expect(game.map((e) => e.drawer ?? e.address)).toEqual(["chat", "worlds", "timers", "/worldmap"]);
+  });
+});
+
+describe("the lit entry", () => {
+  const cases: [string, string | null][] = [
+    ["/adventurer/zezima", "your-log"],
+    ["/account/adventurer-log/character", "your-log"],
+    ["/account/adventurer-log/character/outfit/2", "your-log"],
+    ["/account/adventurer-log", "your-log"],
+    ["/account/adventurer-log/clan", "your-clan"],
+    ["/clan/wise-old-men", "your-clan"],
+    ["/account/records", "your-records"],
+    ["/messages/39", "messages"],
+    ["/account/invites", "account"],
+    ["/community", "square"],
+    ["/adventurer/lynx_titan", "logs"],
+    ["/adventurers", "logs"],
+    ["/clan/skill-hall", "clans"],
+    ["/hiscores/records?duration=300", "records"],
+    ["/hiscores?skill=attack", "hiscores"],
+    ["/news/12", "news"],
+    ["/worldmap", "map"],
+    ["/economy", null],
+  ];
+  for (const [address, lit] of cases) {
+    it(`lights ${lit ?? "nothing"} for ${address}`, () => expect(litEntry(address, me())).toBe(lit));
+  }
+
+  it("lights the community's entries for your own things when you're signed out", () => {
+    expect(litEntry("/adventurer/zezima", null)).toBe("logs");
+    expect(litEntry("/clan/wise-old-men", null)).toBe("clans");
+  });
+});
+
+describe("one place, two modes", () => {
+  it("switches your log between what visitors see and its editor", () => {
+    const log = { a: { label: "Visitor view", address: "/adventurer/zezima" }, b: { label: "Edit", address: "/account/adventurer-log/character" } };
+    expect(modeSwitch("/adventurer/zezima", me())).toEqual({ ...log, on: "a" });
+    expect(modeSwitch("/account/adventurer-log/character/words", me())).toEqual({ ...log, on: "b" });
+    expect(modeSwitch("/account/adventurer-log", me())).toEqual({ ...log, on: "b" });
+  });
+
+  it("switches your clan between its page and managing it", () => {
+    const clan = { a: { label: "Clan page", address: "/clan/wise-old-men" }, b: { label: "Manage", address: "/account/adventurer-log/clan" } };
+    expect(modeSwitch("/clan/wise-old-men", me())).toEqual({ ...clan, on: "a" });
+    expect(modeSwitch("/account/adventurer-log/clan", me())).toEqual({ ...clan, on: "b" });
+  });
+
+  it("calls it Membership for a rank that can't manage the clan", () => {
+    expect(modeSwitch("/clan/wise-old-men", me({ name: "W", slug: "wise-old-men", rank: "recruit" }))?.b.label).toBe("Membership");
+  });
+
+  it("has no switch on someone else's log or clan, or when signed out", () => {
+    expect(modeSwitch("/adventurer/lynx_titan", me())).toBeNull();
+    expect(modeSwitch("/clan/skill-hall", me())).toBeNull();
+    expect(modeSwitch("/adventurer/zezima", null)).toBeNull();
+    expect(modeSwitch("/account/adventurer-log/clan", me(null))).toBeNull();
+    expect(modeSwitch("/account/records", me())).toBeNull();
+  });
+});
