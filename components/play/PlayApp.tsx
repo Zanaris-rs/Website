@@ -226,10 +226,16 @@ export default function PlayApp(props: Props) {
   /** Go to anything (Ctrl+K) is open. */
   const [finding, setFinding] = useState(false);
   /** The pane shown alone over the tab, until restored. Not kept: a reload shows the layout. */
-  const [maxLeaf, setMaxLeaf] = useState<string | null>(null);
+  /**
+   * The pane filling its tab, with the tab and the panes it had then. Any
+   * pane opened or closed there, or the tab changed, ends it by itself: no
+   * place opens unseen behind a filled pane.
+   */
+  const [maxLeaf, setMaxLeaf] = useState<{ tab: string; leaf: string; shape: string } | null>(null);
   const [sideFolded, setSideFolded] = useState(false);
   /** Tabs closed this visit, newest last, for Reopen closed tab. */
-  const [closedTabs, setClosedTabs] = useState<readonly SavedLayout[]>([]);
+  // Each with the id it had: one that is open again (an undo, "Keep the tab") isn't reopened twice.
+  const [closedTabs, setClosedTabs] = useState<readonly { id: string; layout: SavedLayout }[]>([]);
   // The first visit's disclaimer and welcome; `again` when /disclaimer asked for it.
   const [arrival, setArrival] = useState<{ step: ArrivalStep; again: boolean } | null>(null);
   const arriving = arrival !== null && !arrival.again;
@@ -295,6 +301,8 @@ export default function PlayApp(props: Props) {
   const flashOn = useCallback((leafId: string | null | undefined, label: string) => {
     if (!leafId) return;
     setFlash((f) => ({ leafId, label, seq: (f?.seq ?? 0) + 1 }));
+    // A pane pointed at is seen: another pane filling the tab steps aside.
+    setMaxLeaf((m) => (m && m.leaf !== leafId ? null : m));
     // Every pane the app opens or points at is flashed: on a phone it is shown.
     setPhoneAsked((was) => [leafId, ...was.filter((id) => id !== leafId)].slice(0, 40));
   }, []);
@@ -471,7 +479,9 @@ export default function PlayApp(props: Props) {
 
   // A menu opened from the keyboard takes focus; Escape gives it back.
   const menuOpener = useRef<HTMLElement | null>(null);
-  const menuKey = menu ? `${menu.kind}:${"leafId" in menu ? menu.leafId : "tool" in menu ? menu.tool : "id" in menu ? menu.id : ""}` : null;
+  const menuKey = menu
+    ? `${menu.kind}:${"leafId" in menu ? menu.leafId : "tool" in menu ? menu.tool : "id" in menu ? menu.id : ""}:${"x" in menu ? menu.x : ""},${"y" in menu ? menu.y : ""}`
+    : null;
   useEffect(() => {
     if (!menuKey) {
       if (menuOpener.current && document.activeElement === document.body) menuOpener.current.focus();
@@ -603,8 +613,6 @@ export default function PlayApp(props: Props) {
     };
   }, [slot, measure]);
 
-  const gameVisible =
-    gameTab !== null && gameTab.id === state.active && slot !== null && rect !== null && (!phone || phoneLeaf?.content === "game");
 
   // ---- names, and where things would go
 
@@ -860,8 +868,14 @@ export default function PlayApp(props: Props) {
       const st = stateRef.current;
       let r: Opened;
       if (opts.into) {
-        const next = replaceContent(st, opts.into, tool);
-        r = next === st ? openFromList(st, tool, sizeNow()) : { state: next, placement: { kind: "fill", leafId: opts.into }, leafId: opts.into };
+        const into = opts.into;
+        const next = replaceContent(st, into, tool);
+        if (next !== st) {
+          const was = findLeaf(activeTab(st).root, into)?.content;
+          const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
+          if (from && address && from !== address) setViewTrails((t) => ({ ...t, [into]: pushTrail(t[into], from, address) }));
+        }
+        r = next === st ? openFromList(st, tool, sizeNow()) : { state: next, placement: { kind: "fill", leafId: into }, leafId: into };
       } else if (opts.how === "pane" || opts.side || opts.near) r = openBeside(st, tool, sizeNow(), { side: opts.side, near: opts.near });
       else r = openFromList(st, tool, sizeNow());
       if (r.placement.kind === "full") {
@@ -941,11 +955,27 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
       const at = (event.state as { playAt?: unknown } | null)?.playAt;
-      if (typeof at === "string") openPlace(at, { history: false });
+      if (typeof at !== "string") return;
+      // A link that moved a pane on left this entry: that pane steps back to
+      // it on its own trail, rather than the place opening in another pane.
+      const normal = normaliseAddress(at);
+      const want = normal === null ? null : addressOfTool(toolForAddress(normal));
+      if (want !== null) {
+        for (const leaf of leaves(activeTab(stateRef.current).root)) {
+          const c = leaf.content;
+          const t = trailAt(viewTrails[leaf.id], c !== "game" && c !== "empty" ? addressOfTool(c) : null);
+          const i = t ? t.stack.lastIndexOf(want) : -1;
+          if (t && i >= 0 && i !== t.at) {
+            stepTrail(leaf.id, i - t.at);
+            return;
+          }
+        }
+      }
+      openPlace(at, { history: false });
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [openPlace]);
+  }, [openPlace, viewTrails, stepTrail]);
 
   const ask = useCallback((d: Dialog) => {
     setMenu(null);
@@ -1018,7 +1048,7 @@ export default function PlayApp(props: Props) {
         say("That’s your only tab. Make another with + first.", "bad");
         return;
       }
-      setClosedTabs((c) => [...c, saveLayout(target)].slice(-10));
+      setClosedTabs((c) => [...c, { id, layout: saveLayout(target) }].slice(-10));
       if (!closingTabStopsGame(state, id)) {
         const before = state;
         setState(closeTab(state, id));
@@ -1189,7 +1219,7 @@ export default function PlayApp(props: Props) {
         say(r.keptGame ? <>Nothing else to close: <b>{gameTabOf(before)?.name}</b> holds your game, so it stays.</> : "There are no other tabs to close.");
         return;
       }
-      setClosedTabs((c) => [...c, ...gone.map((t) => saveLayout(t))].slice(-10));
+      setClosedTabs((c) => [...c, ...gone.map((t) => ({ id: t.id, layout: saveLayout(t) }))].slice(-10));
       setState(r.state);
       say(
         <>
@@ -1205,10 +1235,12 @@ export default function PlayApp(props: Props) {
 
   const reopenClosedTab = useCallback(() => {
     setMenu(null);
-    const last = closedTabs.at(-1);
+    const open = new Set(stateRef.current.tabs.map((t) => t.id));
+    const left = closedTabs.filter((c) => !open.has(c.id));
+    const last = left.at(-1);
     if (!last) return;
-    setClosedTabs((c) => c.slice(0, -1));
-    goTo(newTab(stateRef.current, last));
+    setClosedTabs(left.slice(0, -1));
+    goTo(newTab(stateRef.current, last.layout));
   }, [closedTabs, goTo]);
 
   /** Every split of the tab even again, the game then given its room. */
@@ -1228,9 +1260,41 @@ export default function PlayApp(props: Props) {
         return;
       }
       if (entry.helper) open(entry.helper, { how: how === "default" ? undefined : how });
-      else if (entry.address) openPlace(entry.address, { how: how === "default" ? undefined : how });
+      else if (entry.address) {
+        // Lit means open: the click shows that pane, whichever mode or page it is on.
+        if (how === "default") {
+          for (const leaf of leaves(activeTab(stateRef.current).root)) {
+            const at = leaf.content !== "game" && leaf.content !== "empty" ? addressOfTool(leaf.content) : null;
+            if (at !== null && litEntry(at, accountRef.current) === entry.id) {
+              flashOn(leaf.id, "Already open");
+              return;
+            }
+          }
+        }
+        openPlace(entry.address, { how: how === "default" ? undefined : how });
+      }
     },
     [open, openPlace, flashOn, bringGameHere],
+  );
+
+  /**
+   * Your log (or clan) in the mode asked for: the pane already showing it
+   * switches mode; with none, it opens as any place does.
+   */
+  const openMode = useCallback(
+    (address: string) => {
+      setMenu(null);
+      for (const leaf of leaves(activeTab(stateRef.current).root)) {
+        const at = leaf.content !== "game" && leaf.content !== "empty" ? addressOfTool(leaf.content) : null;
+        const m = at === null ? null : modeSwitch(at, accountRef.current);
+        if (!m || (m.a.address !== address && m.b.address !== address)) continue;
+        if ((m.a.address === address ? "a" : "b") !== m.on) replaceHere(leaf.id, address);
+        flashOn(leaf.id, "Here");
+        return;
+      }
+      openPlace(address);
+    },
+    [openPlace, replaceHere, flashOn],
   );
 
   /** The pane last pressed that shows a place: where Go to's Enter opens. */
@@ -1268,8 +1332,9 @@ export default function PlayApp(props: Props) {
         setFinding((f) => !f);
         return;
       }
-      const t = e.target as HTMLElement | null;
-      if (e.ctrlKey || e.metaKey || e.altKey || t?.closest("input, textarea, select, [contenteditable='true']")) return;
+      // The window or the document can be the target too: neither is a field.
+      const t = e.target instanceof Element ? e.target : null;
+      if (e.ctrlKey || e.metaKey || e.altKey || t?.closest("input, textarea, select") || (t instanceof HTMLElement && t.isContentEditable)) return;
       if (e.key === "?") {
         e.preventDefault();
         setSheet((sh) => (sh === "keys" ? null : "keys"));
@@ -1621,7 +1686,21 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  const maximised = maxLeaf && !phone && tab.root.kind === "split" ? findLeaf(tab.root, maxLeaf) : null;
+
+  const shape = leaves(tab.root).map((l) => l.id).join(" ");
+  const maximised =
+    maxLeaf && !phone && tab.root.kind === "split" && maxLeaf.tab === tab.id && maxLeaf.shape === shape ? findLeaf(tab.root, maxLeaf.leaf) : null;
+  const toggleFill = (leafId: string) =>
+    setMaxLeaf(maximised?.id === leafId ? null : { tab: tab.id, leaf: leafId, shape });
+
+  const gameVisible =
+    gameTab !== null &&
+    gameTab.id === state.active &&
+    slot !== null &&
+    rect !== null &&
+    (!phone || phoneLeaf?.content === "game") &&
+    // Another pane filling the tab covers the game's.
+    (maximised === null || maximised.content === "game");
 
   const trailMenuAt = (leafId: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -1665,10 +1744,11 @@ export default function PlayApp(props: Props) {
       },
       onDoubleClick: (e: React.MouseEvent) => {
         if ((e.target as HTMLElement).closest("button, a, input") || phone || onlyPane) return;
-        setMaxLeaf((m) => (m === leaf.id ? null : leaf.id));
+        toggleFill(leaf.id);
       },
     };
-    const restoreBtn = maximised ? (
+    const filling = maximised?.id === leaf.id;
+    const restoreBtn = filling ? (
       <button type="button" className={s.paneTextBtn} title="Show the whole tab again (or double-click this bar)" onClick={() => setMaxLeaf(null)}>
         Restore
       </button>
@@ -1676,7 +1756,7 @@ export default function PlayApp(props: Props) {
 
     if (c === "game") {
       return (
-        <Pane leafId={leaf.id} label="Game" flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
+        <Pane leafId={leaf.id} label="Game" flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
           <>
             <span className={s.grip} aria-hidden><I.Grip /></span>
             <img src="/play/img/appicon.png" alt="" />
@@ -1706,7 +1786,7 @@ export default function PlayApp(props: Props) {
     if (c === "empty") {
       const here = new Set(leaves(tab.root).map((l) => l.content));
       return (
-        <Pane leafId={leaf.id} label="Empty pane" flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
+        <Pane leafId={leaf.id} label="Empty pane" flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} header={
           <>
             {onlyPane ? null : <span className={s.grip} aria-hidden><I.Grip /></span>}
             <span className={s.phIcon}><I.PaneIcon /></span>
@@ -1771,7 +1851,7 @@ export default function PlayApp(props: Props) {
     // Your log (and your clan) is one place in two modes, named the same in both.
     const shownName = modes ? (clanModes ? (account?.clan?.name ?? "Your clan") : "Your log") : name;
     return (
-      <Pane leafId={leaf.id} label={shownName} flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
+      <Pane leafId={leaf.id} label={shownName} flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
           <img src={iconFor(c)} alt="" />
@@ -1897,7 +1977,7 @@ export default function PlayApp(props: Props) {
         })}
         {m.next.length ? <div className={s.menuS} /> : null}
         {tab.root.kind === "split" ? (
-          <MenuItem icon={<I.ToBig />} label={maxLeaf === m.leafId ? "Restore the layout" : "Fill the tab"} hint="double-click its bar" onClick={() => { setMenu(null); setMaxLeaf((x) => (x === m.leafId ? null : m.leafId)); }} />
+          <MenuItem icon={<I.ToBig />} label={maximised?.id === m.leafId ? "Restore the layout" : "Fill the tab"} hint="double-click its bar" onClick={() => { setMenu(null); toggleFill(m.leafId); }} />
         ) : null}
         {parent ? <MenuItem icon={<I.EvenOut />} label="Make these even" hint={`${parent.children.length} side by side`} onClick={() => { setMenu(null); setState((st) => evenSplit(st, parent.id)); }} /> : null}
         {tab.root.kind === "split" ? <MenuItem icon={<I.EvenOut />} label="Reset all sizes" hint="the game keeps its room" onClick={resetSizes} /> : null}
@@ -2259,7 +2339,7 @@ export default function PlayApp(props: Props) {
             hasGame={menu.id === gameTab?.id}
             last={state.tabs.at(-1)?.id === menu.id}
             only={state.tabs.length === 1}
-            closed={closedTabs.at(-1)?.name ?? null}
+            closed={closedTabs.filter((c) => !state.tabs.some((t) => t.id === c.id)).at(-1)?.layout.name ?? null}
             onNew={() => newTabFrom({ name: "Community", spec: "community" })}
             onDuplicate={() => {
               setMenu(null);
@@ -2324,8 +2404,8 @@ export default function PlayApp(props: Props) {
               </div>
             </div>
             <div className={s.menuS} />
-            <MenuItem icon={iconFor("logs")} label="Your log" hint="as visitors see it" onClick={() => openPlace(`/adventurer/${account.username}`)} />
-            <MenuItem icon={<I.Pencil />} label="Edit your log" onClick={() => openPlace("/account/adventurer-log/character")} />
+            <MenuItem icon={iconFor("logs")} label="Your log" hint="as visitors see it" onClick={() => openMode(`/adventurer/${account.username}`)} />
+            <MenuItem icon={<I.Pencil />} label="Edit your log" onClick={() => openMode("/account/adventurer-log/character")} />
             {account.invitesEnabled ? <MenuItem icon={iconFor("page:/account/invites")} label="Invite a friend" onClick={() => openPlace("/account/invites")} /> : null}
             <MenuItem icon={iconFor("page:/account")} label="Account settings" hint="email, password" onClick={() => openPlace("/account")} />
             <div className={s.menuS} />
@@ -2365,8 +2445,9 @@ export default function PlayApp(props: Props) {
       {/* ---------------- the tab’s panes ---------------- */}
       <div className={s.body} ref={bodyRef}>
         {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry ? entryTool(entry) : null)} />}
-        <div className={s.root} ref={rootRef}>
-          {maximised ? renderLeaf(maximised) : renderNode(tab.root)}
+        {/* Filling the tab keeps every pane mounted: a page keeps its place, a form its words. */}
+        <div className={s.root} ref={rootRef} data-max={maximised ? true : undefined}>
+          {renderNode(tab.root)}
         </div>
         {shown ? (
           <div className={`${s.ghost} ${shown.tone === "here" ? s.ghostHere : shown.tone === "no" ? s.ghostNo : ""}`} style={shown.box}>
@@ -2614,6 +2695,7 @@ function Pane({
   flash,
   page = false,
   offPhone = false,
+  filling = false,
 }: {
   leafId: string;
   label: string;
@@ -2624,6 +2706,8 @@ function Pane({
   page?: boolean;
   /** A phone shows another pane: this one stays mounted, undrawn. */
   offPhone?: boolean;
+  /** Laid over the whole tab, the other panes undrawn under it. */
+  filling?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const seq = flash?.seq ?? 0;
@@ -2637,7 +2721,7 @@ function Pane({
   return (
     // Off a phone's one shown pane it stays mounted, only undrawn: a page keeps
     // its place and the chat its connection.
-    <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label} data-leaf={leafId} hidden={offPhone || undefined}>
+    <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label} data-leaf={leafId} data-max={filling || undefined} hidden={offPhone || undefined}>
       <header className={s.ph} title="Drag to move · double-click to fill the tab · right-click for more" {...headerProps}>
         {header}
       </header>

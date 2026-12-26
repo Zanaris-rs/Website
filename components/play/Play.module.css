@@ -627,6 +627,20 @@
   min-width: 0;
   min-height: 0;
   display: flex;
+  /* What a pane filling the tab is laid over. */
+  position: relative;
+}
+
+/* One pane fills the tab: laid over it, the rest still there but undrawn. */
+.root[data-max] [data-leaf]:not([data-max]),
+.root[data-max] [role="separator"] {
+  visibility: hidden;
+}
+
+.root [data-leaf][data-max] {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
 }
 
 .splitX,
