@@ -24,6 +24,11 @@ export type ViewCtx = {
   replace(address: string): void;
   /** A page on this site with no view of its own, framed in a pane. */
   openPage(address: string): void;
+  /**
+   * Ctrl-, ⌘- or middle-click on a link to a place: it opens in a new tab
+   * beside this one. Without it, such a click is the browser's own.
+   */
+  openNew?(address: string): void;
   /** The app's own menu for a link to a view, at a point on the screen. */
   linkMenu(address: string, x: number, y: number): void;
   /** A link to the game: the window shows the game it has. True when it was one. */
@@ -155,15 +160,31 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
     }
   }
 
+  /** A click asking for a new tab, on a link to a place: true when it opened one. */
+  function newTab(e: React.MouseEvent<HTMLDivElement>): boolean {
+    const a = (e.target as Element).closest?.("a[href]");
+    if (!ctx.openNew || !a || !e.currentTarget.contains(a)) return false;
+    const target = linkTarget(a.getAttribute("href") ?? "", ctx.address, window.location.origin);
+    if (target.kind !== "pane") return false;
+    e.preventDefault();
+    ctx.openNew(target.address);
+    return true;
+  }
+
   return (
     <div
       className={className ?? v.view}
       onClick={(e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (e.defaultPrevented || e.button !== 0) return;
+        if ((e.metaKey || e.ctrlKey) && newTab(e)) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const a = (e.target as Element).closest?.("a[href]");
         if (!a || !e.currentTarget.contains(a) || a.hasAttribute("download")) return;
         e.preventDefault();
         go(a.getAttribute("href") ?? "", e.currentTarget);
+      }}
+      onAuxClick={(e) => {
+        if (!e.defaultPrevented && e.button === 1) newTab(e);
       }}
       onContextMenu={(e) => {
         const a = (e.target as Element).closest?.("a[href]");

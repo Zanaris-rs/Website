@@ -1,68 +1,9 @@
 /*
- * /play, community first: the stage, the game's column, the mini window and
+ * /play, community first: tabs, the sidebar, the docked or floating game and
  * the drawer. Everything else (the bar, menus, buttons, dialogs) is the kit's
  * own look from `Play.module.css`; the colours are its variables, set on the
  * window there.
  */
-
-/* ---- the bar's places ---- */
-
-.places {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--ed);
-  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
-  background: var(--tab);
-}
-
-.place {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 10px;
-  color: var(--dim) !important;
-  font: 400 15px var(--px);
-  text-decoration: none !important;
-  border-right: 1px solid var(--ed);
-  white-space: nowrap;
-}
-
-.place:last-child {
-  border-right: 0;
-}
-
-.place img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  opacity: 0.7;
-}
-
-.place:hover {
-  color: var(--cream) !important;
-  background: var(--hov);
-}
-
-.place:hover img,
-.place[aria-current="page"] img {
-  opacity: 1;
-}
-
-.place[aria-current="page"] {
-  background: var(--lit);
-  color: var(--gold) !important;
-  box-shadow: inset 0 2px 0 var(--gold);
-}
-
-.place:active {
-  background: var(--tab-down);
-}
 
 /* Play: the one red thing in the bar while the game is off. */
 .playBtn {
@@ -206,7 +147,7 @@
   transition: transform 0.18s ease-out;
 }
 
-/* Small, it is a picture: the click goes to the mini window under it, which brings it back big. */
+/* Floating, it is a picture: the click goes to the window under it, which docks it. */
 .frameMini,
 .frameMini iframe {
   pointer-events: none;
@@ -254,10 +195,6 @@
   min-width: 0;
 }
 
-.rail .stageName {
-  font-size: 16px;
-}
-
 .stageBody {
   flex: 1;
   min-height: 0;
@@ -277,36 +214,7 @@
   max-width: 560px;
 }
 
-/* ---- the mini window: the game, small and live, in a corner ---- */
-
-.mini {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  background: var(--stone);
-  border: 2px solid var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
-}
-
-.miniLeft {
-  right: auto;
-  left: 14px;
-}
-
-.miniHead {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 2px 0 7px;
-  border-bottom: 2px solid var(--ed);
-  user-select: none;
-}
+/* ---- the floating game's head: its words and buttons ---- */
 
 .miniText {
   font: 12px Arial, sans-serif;
@@ -334,12 +242,6 @@
 .miniBtn:hover {
   color: var(--cream) !important;
   background: var(--hov) !important;
-}
-
-.miniPicture {
-  display: block;
-  background: #000 !important;
-  cursor: pointer !important;
 }
 
 /* ---- the game not started: one card offering it ---- */
@@ -440,17 +342,6 @@
 
 /* ---- a phone: one column ---- */
 
-.placeStrip {
-  flex: none;
-  display: flex;
-  gap: 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 3px 4px;
-  background: var(--tab);
-  border-bottom: 2px solid var(--ed);
-}
-
 .phone .main {
   flex-direction: column;
 }
@@ -484,23 +375,6 @@
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
 }
 
-.phone .mini,
-.phone .offer {
-  right: 8px;
-  bottom: 8px;
-}
-
-.phone .miniLeft {
-  left: 8px;
-  right: auto;
-}
-
-/* With the drawer up from below, the mini window waits at the top. */
-.phone .miniHigh {
-  bottom: auto;
-  top: 44px;
-}
-
 .phone .stageName {
   font-size: 17px;
 }
@@ -528,4 +402,472 @@
 
 .stageApp.phone .gameCol {
   box-sizing: border-box;
+}
+
+/* ---- the tabs: one place each, as a browser has them ---- */
+
+.tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: 4px 4px 0;
+}
+
+.tab {
+  position: relative;
+  flex: 0 1 200px;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 2px 0 8px;
+  color: var(--dim);
+  font: 400 15px var(--px);
+  background: var(--tab);
+  border: 1px solid var(--ed);
+  border-bottom: 0;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.05);
+  cursor: default;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.tab img {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  opacity: 0.7;
+}
+
+.tab:hover {
+  color: var(--cream);
+  background: var(--hov);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--gold);
+  background: var(--lit);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.tab[aria-selected="true"] img,
+.tab:hover img {
+  opacity: 1;
+}
+
+.tab:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+/* Picked up: drawn over the others while they make room. */
+.tab[data-dragging="true"] {
+  z-index: 2;
+  box-shadow:
+    inset 0 2px 0 var(--gold),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+  cursor: grabbing;
+}
+
+.tabName {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabClose {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--dim) !important;
+  opacity: 0.75;
+}
+
+.tabClose:hover {
+  opacity: 1;
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.tabNew {
+  flex: none;
+  align-self: center;
+}
+
+/* A phone: the tabs get a row of their own, under the bar. */
+.tabRow {
+  flex: none;
+  display: flex;
+  background: var(--tab-down);
+  border-bottom: 2px solid var(--ed);
+}
+
+.tabRow .tab {
+  flex-basis: 150px;
+  min-width: 110px;
+}
+
+/* ---- the sidebar: every place in one list ---- */
+
+.sidebar {
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  padding: 6px 4px;
+  background: var(--stone);
+  border-right: 2px solid var(--ed);
+}
+
+.sidebarSheet {
+  border-right: 0;
+  padding: 4px 0;
+}
+
+.sideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+
+.sideTitle {
+  padding: 2px 8px 3px;
+  color: var(--dim);
+  font: 11px Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sideRule {
+  height: 1px;
+  margin: 2px 6px 5px;
+  background: var(--ed);
+}
+
+.sideItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px !important;
+  color: var(--cream) !important;
+  font: 400 16px var(--px) !important;
+  text-align: left;
+}
+
+.sideItem img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.sideItem:hover {
+  background: var(--hov) !important;
+}
+
+.sideItem[aria-current="page"] {
+  color: var(--gold) !important;
+  background: var(--lit) !important;
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+
+.sideLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sideCount {
+  flex: none;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff;
+  font: 700 11px/16px Arial, sans-serif;
+  text-align: center;
+}
+
+.sideDot {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.sidebarFolded .sideItem {
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.sideFold {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px !important;
+  color: var(--dim) !important;
+  font: 12px Arial, sans-serif !important;
+}
+
+.sidebarFolded .sideFold {
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.sideFold:hover:not(:disabled) {
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.sideFold:disabled {
+  opacity: 0.4;
+}
+
+/* ---- the docked game: its column, and the divider that sizes it ---- */
+
+.gameLeft {
+  border-right: 0;
+}
+
+.divider {
+  flex: none;
+  width: 6px;
+  margin: 0 -3px;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+}
+
+.divider:hover,
+.divider[data-dragging="true"] {
+  background: rgba(255, 203, 5, 0.35);
+}
+
+/* While anything is dragged, the frames keep out of the pointer's way and stop easing. */
+.dragging iframe {
+  pointer-events: none;
+}
+
+.dragging .frame,
+.dragging .frame iframe {
+  transition: none;
+}
+
+/* ---- the floating game: small, live, dragged anywhere over the page ---- */
+
+/* Under the frame (5), which is laid over its picture. */
+.float {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+  box-sizing: content-box;
+}
+
+.floatHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0 2px 0 7px;
+  border-bottom: 2px solid var(--ed);
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.floatHead:active {
+  cursor: grabbing;
+}
+
+.floatPicture {
+  flex: 1;
+  display: block;
+  background: #000 !important;
+  cursor: pointer !important;
+}
+
+/* The grip that sizes it, on the corner facing the page. */
+.floatGrip {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 8;
+  touch-action: none;
+}
+
+.floatGrip::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 0 solid var(--el);
+}
+
+.grip_br,
+.grip_tr {
+  left: -3px;
+}
+
+.grip_bl,
+.grip_tl {
+  right: -3px;
+}
+
+.grip_br,
+.grip_bl {
+  top: -3px;
+}
+
+.grip_tr,
+.grip_tl {
+  bottom: -3px;
+}
+
+.grip_br,
+.grip_tl {
+  cursor: nwse-resize;
+}
+
+.grip_bl,
+.grip_tr {
+  cursor: nesw-resize;
+}
+
+.grip_br::after {
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.grip_bl::after {
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.grip_tr::after {
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.grip_tl::after {
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Dragged near a side: where it will dock. */
+.dockHint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  border: 2px dashed var(--gold);
+  background: rgba(255, 203, 5, 0.08);
+  pointer-events: none;
+}
+
+/* ---- the drawer, floating over the page's edge when there is no room for its column ---- */
+
+.drawerFloat {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- the stage's head: the switch between a place's two modes ---- */
+
+.modes {
+  flex: none;
+  display: inline-flex;
+  border: 1px solid var(--ed);
+  background: var(--tab);
+}
+
+.mode {
+  height: 26px;
+  padding: 0 10px !important;
+  color: var(--dim) !important;
+  font: 400 15px var(--px) !important;
+  white-space: nowrap;
+}
+
+.mode + .mode {
+  border-left: 1px solid var(--ed) !important;
+}
+
+.mode:hover {
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.mode[aria-pressed="true"] {
+  color: var(--gold) !important;
+  background: var(--lit) !important;
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+/* A tab drawn but not shown keeps its place, out of sight. */
+.stageHidden {
+  display: none !important;
+}
+
+.pageCol {
+  flex: none;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.phone .pageCol {
+  flex: 1;
+  width: 100%;
+}
+
+.phone .sidebarSheetWrap {
+  position: absolute;
+  inset: 0 30% 0 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border-right: 2px solid var(--el);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6);
 }
