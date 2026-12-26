@@ -286,3 +286,33 @@ export function ToBig({ size = 18 }: P) {
     </svg>
   );
 }
+
+/** Go to anything: a lens. */
+export function Search({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <circle cx="7.5" cy="7.5" r="4.5" />
+      <path d="M11 11l4 4" />
+    </svg>
+  );
+}
+
+/** Copy a link or a name: two sheets. */
+export function Copy({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <rect x="6.5" y="6.5" width="8" height="9" />
+      <path d="M4.5 11.5h-1v-9h8v1" />
+    </svg>
+  );
+}
+
+/** The shortcuts: a key cap. */
+export function Keyboard({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <rect x="1.5" y="4.5" width="15" height="9" />
+      <path d="M4 7.5h1M7 7.5h1M10 7.5h1M13 7.5h1M5 10.5h8" />
+    </svg>
+  );
+}

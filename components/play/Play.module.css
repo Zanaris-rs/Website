@@ -394,108 +394,6 @@
   opacity: 1;
 }
 
-/* The bar's three groups: the community, talk and news, the game's helpers. */
-.toolGroups {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: flex;
-  gap: 4px;
-}
-
-.tools {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: flex;
-  border: 1px solid var(--ed);
-  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
-  background: var(--tab);
-}
-
-.tool {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 9px !important;
-  color: var(--dim);
-  font: 13px Arial, sans-serif;
-  border-right: 1px solid var(--ed) !important;
-  white-space: nowrap;
-  touch-action: none;
-}
-
-.tool:last-child {
-  border-right: 0 !important;
-}
-
-.tool img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  opacity: 0.7;
-  -webkit-user-drag: none;
-}
-
-.tool:hover {
-  color: var(--cream);
-  background: var(--hov) !important;
-}
-
-.tool:hover img,
-.tool[aria-pressed="true"] img {
-  opacity: 1;
-}
-
-.tool[aria-pressed="true"] {
-  background: var(--lit) !important;
-  color: var(--gold);
-  box-shadow: inset 0 2px 0 var(--gold);
-}
-
-.tool[aria-pressed="true"]:hover {
-  background: var(--lit-hov) !important;
-}
-
-.tool[data-open] {
-  background: var(--lit) !important;
-  color: var(--cream);
-}
-
-.tool[aria-pressed="true"][data-open] {
-  background: var(--lit-hov) !important;
-  color: var(--gold);
-}
-
-/* After the lit rules, so a lit tool presses in too. */
-.tool:active {
-  background: var(--tab-down) !important;
-}
-
-.tool:focus-visible {
-  outline: 1px solid var(--gold) !important;
-  outline-offset: -2px !important;
-}
-
-.badge {
-  /* Over the button's corner, so a badge appearing never shifts the strip. */
-  position: absolute;
-  top: -4px;
-  right: -2px;
-  z-index: 2;
-  pointer-events: none;
-  display: inline-grid;
-  place-items: center;
-  height: 16px;
-  padding: 0 5px;
-  background: var(--red);
-  border: 1px solid var(--red-lit);
-  color: #fff;
-  font: 700 11px Arial, sans-serif;
-  text-shadow: none;
-}
-
 .who {
   margin-left: 6px;
   padding: 0 6px 0 4px !important;
@@ -969,18 +867,7 @@
   min-width: 0;
 }
 
-/* On your own log's pane: whose it is, and that this is the visitors' view. */
-.paneYou {
-  flex: none;
-  padding: 0 5px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font: 11px Arial, sans-serif;
-  line-height: 16px;
-  white-space: nowrap;
-}
-
-/* A word in a pane's title row that does something (Edit on your own log). */
+/* A word in a pane's title row that does something (Restore, after filling the tab). */
 .paneTextBtn {
   flex: none;
   height: 22px;
@@ -1899,12 +1786,6 @@ table.table tr:last-child td {
   text-align: center;
 }
 
-@media (max-width: 1240px) {
-  .toolName {
-    display: none;
-  }
-}
-
 @media (max-width: 1000px) {
   .whoName {
     display: none;
@@ -2047,7 +1928,6 @@ table.table tr:last-child td {
   display: none;
 }
 
-.phone .toolGroups,
 .phone .bar > .vsep:not(:first-of-type) {
   display: none;
 }
@@ -2138,4 +2018,45 @@ table.table tr:last-child td {
 .phone .tabsWrap {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Space between the tabs and who you are, now the sidebar holds what the bar did. */
+.barGap {
+  flex: none;
+  width: 8px;
+}
+
+/* Your log (and your clan): one place, two modes, switched in its pane's bar. */
+.modes {
+  flex: none;
+  display: inline-flex;
+  margin-left: 6px;
+  border: 1px solid var(--ed);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mode {
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  background: var(--tab);
+  color: var(--dim);
+  font: 400 14px var(--px);
+  cursor: pointer;
+}
+
+.mode + .mode {
+  border-left: 1px solid var(--ed);
+}
+
+.mode:hover {
+  color: var(--cream);
+  background: var(--hov);
+}
+
+.mode[aria-pressed="true"] {
+  color: var(--gold);
+  background: var(--lit);
+  cursor: default;
 }

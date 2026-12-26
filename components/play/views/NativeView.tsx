@@ -18,17 +18,19 @@ export type ViewCtx = {
   /** The address this pane shows. */
   readonly address: string;
   readonly account: PlayAccount | null;
-  /** Opens an address from this pane: one pane of each kind, so a second log replaces the first. */
-  open(address: string, opts?: { another?: boolean }): void;
+  /** Opens an address from this pane, as the window's setting says: this pane moves on, or a new pane beside it. */
+  open(address: string): void;
   /** This pane shows `address` instead, without a step on its back arrow. */
   replace(address: string): void;
   /** A page on this site with no view of its own, framed in a pane. */
   openPage(address: string): void;
   /**
-   * Ctrl-, ⌘- or middle-click on a link to a place: it opens in a new tab
-   * beside this one. Without it, such a click is the browser's own.
+   * Ctrl- or ⌘-click on a link to a place: it opens in a new tab. Without
+   * it, such a click is the browser's own.
    */
   openNew?(address: string): void;
+  /** Shift- or middle-click on a link to a place: it opens in a new pane beside this one. */
+  openPane?(address: string): void;
   /** The app's own menu for a link to a view, at a point on the screen. */
   linkMenu(address: string, x: number, y: number): void;
   /** A link to the game: the window shows the game it has. True when it was one. */
@@ -160,14 +162,15 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
     }
   }
 
-  /** A click asking for a new tab, on a link to a place: true when it opened one. */
-  function newTab(e: React.MouseEvent<HTMLDivElement>): boolean {
+  /** A click asking for a new tab or a new pane, on a link to a place: true when it opened one. */
+  function elsewhere(e: React.MouseEvent<HTMLDivElement>, how: "tab" | "pane"): boolean {
     const a = (e.target as Element).closest?.("a[href]");
-    if (!ctx.openNew || !a || !e.currentTarget.contains(a)) return false;
+    const open = how === "tab" ? ctx.openNew : ctx.openPane;
+    if (!open || !a || !e.currentTarget.contains(a)) return false;
     const target = linkTarget(a.getAttribute("href") ?? "", ctx.address, window.location.origin);
     if (target.kind !== "pane") return false;
     e.preventDefault();
-    ctx.openNew(target.address);
+    open(target.address);
     return true;
   }
 
@@ -176,7 +179,8 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
       className={className ?? v.view}
       onClick={(e) => {
         if (e.defaultPrevented || e.button !== 0) return;
-        if ((e.metaKey || e.ctrlKey) && newTab(e)) return;
+        if ((e.metaKey || e.ctrlKey) && elsewhere(e, "tab")) return;
+        if (e.shiftKey && elsewhere(e, "pane")) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const a = (e.target as Element).closest?.("a[href]");
         if (!a || !e.currentTarget.contains(a) || a.hasAttribute("download")) return;
@@ -184,7 +188,7 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
         go(a.getAttribute("href") ?? "", e.currentTarget);
       }}
       onAuxClick={(e) => {
-        if (!e.defaultPrevented && e.button === 1) newTab(e);
+        if (!e.defaultPrevented && e.button === 1) elsewhere(e, "pane");
       }}
       onContextMenu={(e) => {
         const a = (e.target as Element).closest?.("a[href]");

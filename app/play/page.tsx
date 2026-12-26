@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import StageApp from "@/components/play/StageApp";
+import PlayApp from "@/components/play/PlayApp";
 import { latest } from "@/lib/news";
 import { loadPlayAccount } from "@/lib/play/account-server";
 import { worldList } from "@/lib/title/fetch";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 const INVITE = /^[A-Za-z0-9_-]{6,64}$/;
 
 /**
- * `/play`: the community on a stage, with the game as a window that follows you (`components/play/StageApp.tsx`).
+ * `/play`: Zanaris Kit's window in a browser, the game and the community in panes (`components/play/PlayApp.tsx`).
  *
  * `?invite=<code>` opens on the Welcome box with that invite ready.
  * `?at=<address>` is the address the browser opened (`proxy.ts` rewrites
@@ -41,7 +41,7 @@ export default async function Play(props: PageProps<"/play">) {
   }));
 
   return (
-    <StageApp
+    <PlayApp
       account={account}
       worlds={worldList()}
       news={news}

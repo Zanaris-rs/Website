@@ -13,7 +13,7 @@ describe("the sidebar's list", () => {
     expect(ids(me())).toEqual([
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
-      ["Game", ["chat", "worlds", "timers", "map"]],
+      ["Game", ["game", "chat", "worlds", "timers", "map"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -24,13 +24,13 @@ describe("the sidebar's list", () => {
     expect(sidebarSections(me(null))[0].entries.find((e) => e.id === "your-clan")).toMatchObject({ label: "Find a clan", address: "/clans" });
   });
 
-  it("offers Log in and Join when you're signed out", () => {
-    expect(ids(null)[0]).toEqual(["You", ["login", "join"]]);
+  it("leaves logging in to the bar's own button when you're signed out", () => {
+    expect(ids(null).map(([title]) => title)).toEqual(["Community", "Game"]);
   });
 
-  it("opens chat, worlds and timers in the drawer, and the map as a place", () => {
-    const game = sidebarSections(null)[2].entries;
-    expect(game.map((e) => e.drawer ?? e.address)).toEqual(["chat", "worlds", "timers", "/worldmap"]);
+  it("opens the game and its helpers as panes beside the game, and the map as a place", () => {
+    const game = sidebarSections(null)[1].entries;
+    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap"]);
   });
 });
 

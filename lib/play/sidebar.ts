@@ -1,22 +1,24 @@
 /**
- * The stage's sidebar: every place in one list, your own things first, and
- * which entry the shown place lights. Also the switch that makes your log
+ * The sidebar: every kind of pane in one list, your own things first, and
+ * which entry a pane's place lights. Also the switch that makes your log
  * (and your clan) one place with two modes. Pure rules; `StageSidebar` and
- * `StageApp` draw them.
+ * `PlayApp` draw them.
  */
 
 import type { PlayAccount } from "./account";
-import type { DrawerTab } from "./stage";
 import type { ToolId } from "./tools";
+
+/** The game and the panes that help it, opened beside it rather than as places. */
+export type Helper = "game" | "chat" | "worlds" | "timers";
 
 export type SidebarEntry = {
   readonly id: string;
   readonly label: string;
   /** The sprite, by the tool it is. */
   readonly tool: ToolId;
-  /** A place it opens; none for the drawer's tabs and Log in. */
+  /** A place it opens; none for the game and its helpers. */
   readonly address?: string;
-  readonly drawer?: DrawerTab;
+  readonly helper?: Helper;
 };
 
 export type SidebarSection = { readonly title: string; readonly entries: readonly SidebarEntry[] };
@@ -35,12 +37,10 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "messages", label: "Messages", tool: "page:/messages", address: "/messages" },
         { id: "account", label: "Account", tool: "page:/account", address: "/account" },
       ]
-    : [
-        { id: "login", label: "Log in", tool: "you" },
-        { id: "join", label: "Join", tool: "page:/join", address: "/register" },
-      ];
+    : [];
   return [
-    { title: "You", entries: you },
+    // Signed out, logging in is the bar's own button: one place for it.
+    ...(you.length ? [{ title: "You", entries: you }] : []),
     {
       title: "Community",
       entries: [
@@ -55,9 +55,10 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
     {
       title: "Game",
       entries: [
-        { id: "chat", label: "Chat", tool: "chat", drawer: "chat" },
-        { id: "worlds", label: "Worlds", tool: "worlds", drawer: "worlds" },
-        { id: "timers", label: "Timers", tool: "timers", drawer: "timers" },
+        { id: "game", label: "The game", tool: "worlds", helper: "game" },
+        { id: "chat", label: "Chat", tool: "chat", helper: "chat" },
+        { id: "worlds", label: "Worlds", tool: "worlds", helper: "worlds" },
+        { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
       ],
     },
@@ -85,7 +86,7 @@ export function litEntry(address: string, account: PlayAccount | null): string |
     if (path === "/account/records") return "your-records";
     if (under(path, "/messages")) return "messages";
     if (under(path, "/account")) return "account";
-  } else if (path === "/register") return "join";
+  }
   if (path === "/community") return "square";
   if (path === "/adventurers" || path.startsWith("/adventurer/")) return "logs";
   if (path === "/clans" || path.startsWith("/clan/")) return "clans";

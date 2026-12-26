@@ -24,8 +24,15 @@ import {
   type State,
   type Stored,
   type Tab,
+  type Opened,
   activeTab,
   canCloseTab,
+  closeOthers,
+  duplicateTab,
+  evenAll,
+  isPlace,
+  openBeside,
+  openFromList,
   canDrop,
   closedFrom,
   fitGame,
@@ -63,7 +70,9 @@ import {
   toolInNewTab,
   whereOpens,
 } from "@/lib/play/layout";
-import { BAR_GROUPS, BAR_TOOLS, ICON_ONLY, barLabel, pageTool, toolName, type ToolId } from "@/lib/play/tools";
+import type { GoItem } from "@/lib/play/goto";
+import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
+import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail } from "@/lib/play/views";
 import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
@@ -72,6 +81,9 @@ import { clientUrl, type WorldEntry } from "@/lib/worlds";
 import * as I from "./Glyphs";
 import { iconFor } from "./icons";
 import Arrival from "./Arrival";
+import GoTo, { type GoHow } from "./GoTo";
+import Sidebar, { type PickHow } from "./Sidebar";
+import sb from "./Sidebar.module.css";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
 import NativeBody, { NATIVE_KINDS } from "./views/NativeBody";
@@ -109,9 +121,12 @@ import s from "./Play.module.css";
  *    tab, and switching world end it, and each asks first. A world switch
  *    makes a new frame rather than moving the old one, so the browser’s Back
  *    has no step that could take the game back to the old world.
- * 2. Nothing replaces anything. Opening, dropping and splitting add a pane;
- *    a drop in a pane’s middle swaps two panes, never covers one.
- * 3. Every action shows where it went: the bar draws the spot before the
+ * 2. Nothing is replaced unless asked. The sidebar opens a place in a pane
+ *    of its own (halving the biggest place pane, never the game or chat);
+ *    a link moves its own pane on, which its back arrow undoes; right-click
+ *    offers here, a new pane or a new tab. A drop in a pane’s middle swaps
+ *    two panes, never covers one.
+ * 3. Every action shows where it went: the sidebar draws the spot before the
  *    click, a drag draws the drop, and the pane flashes after.
  */
 
@@ -135,9 +150,18 @@ type Menu =
   | { kind: "tabs"; x: number }
   | { kind: "tab"; id: string; x: number }
   | { kind: "pane"; leafId: string; x: number; y: number; next: readonly Neighbour[] }
-  | { kind: "tool"; tool: ToolId; x: number; y: number }
-  | { kind: "link"; address: string; x: number; y: number }
-  | { kind: "phoneTools" };
+  /** A place: a link in a pane (`from` it), a pane's own, or a sidebar entry. */
+  | { kind: "link"; address: string; x: number; y: number; from?: string }
+  /** The game, or one of its helpers, in the sidebar. */
+  | { kind: "entry"; entry: SidebarEntry; x: number; y: number }
+  /** A pane's back or forward: every step it has been. */
+  | { kind: "trail"; leafId: string; x: number; y: number }
+  | { kind: "seam"; splitId: string; x: number; y: number }
+  /** A phone's list of everything, from the bar. */
+  | { kind: "places" };
+
+/** How an opening was asked for: a click's own way, a new pane, a new tab, or this pane (`into`). */
+type OpenOpts = { history?: boolean; how?: PickHow; side?: "right" | "bottom"; near?: string; into?: string };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
 type Dialog = { title: string; body: React.ReactNode; actions: Action[]; /** The body has a field to type in, which takes focus. */ field?: boolean };
@@ -150,6 +174,8 @@ type Flash = { leafId: string; label: string; seq: number };
 type Neighbour = { side: "left" | "right" | "above" | "below"; leafId: string };
 
 const SETTINGS_KEY = "zanaris.play.settings.v1";
+/** Whether the sidebar is folded to icons, by the player's choice. */
+const SIDEBAR_KEY = "zanaris.play.sidebar.v1";
 /** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
 const INVITE_KEY = "zanaris.play.invite";
 const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
@@ -177,6 +203,14 @@ function subscribePhone(onChange: () => void) {
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
+/** Below this width the sidebar folds to icons, so the panes keep their room. */
+const NARROW_QUERY = "(max-width: 1099.98px)";
+const isNarrowNow = () => typeof window !== "undefined" && window.matchMedia(NARROW_QUERY).matches;
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export default function PlayApp(props: Props) {
   const [stored, setStored] = useState<Stored>(() => ({ state: initialState(), saved: [] }));
@@ -184,11 +218,18 @@ export default function PlayApp(props: Props) {
   const [nested, setNested] = useState(false);
   const [account, setAccount] = useState(props.account);
   const [invite, setInvite] = useState(props.invite);
-  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true }));
+  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true, links: "here" }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
-  const [sheet, setSheet] = useState<"help" | "rules" | null>(null);
+  const [sheet, setSheet] = useState<"help" | "rules" | "keys" | null>(null);
+  /** Go to anything (Ctrl+K) is open. */
+  const [finding, setFinding] = useState(false);
+  /** The pane shown alone over the tab, until restored. Not kept: a reload shows the layout. */
+  const [maxLeaf, setMaxLeaf] = useState<string | null>(null);
+  const [sideFolded, setSideFolded] = useState(false);
+  /** Tabs closed this visit, newest last, for Reopen closed tab. */
+  const [closedTabs, setClosedTabs] = useState<readonly SavedLayout[]>([]);
   // The first visit's disclaimer and welcome; `again` when /disclaimer asked for it.
   const [arrival, setArrival] = useState<{ step: ArrivalStep; again: boolean } | null>(null);
   const arriving = arrival !== null && !arrival.again;
@@ -221,6 +262,7 @@ export default function PlayApp(props: Props) {
     setPhoneAsked((was) => [leafId, ...was.filter((id) => id !== leafId)].slice(0, 40));
   }, []);
   const phoneLeaf = phone ? phoneShown(tab, phoneAsked) : null;
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrowNow, () => false);
   const stripRef = useRef<HTMLElement>(null);
   const phoneLeafId = phoneLeaf?.id ?? null;
   useEffect(() => {
@@ -295,11 +337,13 @@ export default function PlayApp(props: Props) {
           world: typeof raw.world === "number" && props.worlds.some((w) => w.id === raw.world) ? raw.world : cur.world,
           nick: typeof raw.nick === "string" ? raw.nick.slice(0, 30) : cur.nick,
           sound: typeof raw.sound === "boolean" ? raw.sound : cur.sound,
+          links: raw.links === "pane" || raw.links === "here" ? raw.links : cur.links,
         }));
       }
     } catch {
       /* first visit, or something unreadable: keep the defaults */
     }
+    setSideFolded(localStorage.getItem(SIDEBAR_KEY) === "folded");
     setReady(true);
   }, [props.worlds, props.invite]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -311,6 +355,10 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     if (ready) localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   }, [ready, settings]);
+
+  useEffect(() => {
+    if (ready) localStorage.setItem(SIDEBAR_KEY, sideFolded ? "folded" : "open");
+  }, [ready, sideFolded]);
 
   const setSettings = useCallback((next: Partial<Settings>) => setSettingsState((cur) => ({ ...cur, ...next })), []);
 
@@ -585,8 +633,12 @@ export default function PlayApp(props: Props) {
         }
         case "column":
           return "as a new column";
+        case "split": {
+          const beside = findLeaf(activeTab(state).root, p.leafId);
+          return `${p.side === "right" ? "beside" : "below"} ${beside ? nameOf(beside.content) : "the page"}`;
+        }
         case "full":
-          return "no room in this window";
+          return "in a new tab: no room here";
       }
     },
     [nameOf, state],
@@ -637,15 +689,16 @@ export default function PlayApp(props: Props) {
           return r ? { box: boxOf(r), label: `${name} opens here`, tone: "open" } : null;
         }
         case "below":
-        case "column": {
+        case "column":
+        case "split": {
           // Worked out on the tree, then drawn: the box is where it will really be.
           if (!root) return null;
-          const r = openTool(st, tool, sizeNow());
+          const r = openFromList(st, tool, sizeNow());
           const at = r.leafId ? rectsOf(activeTab(r.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(r.leafId) : undefined;
           return at ? { box: boxOf(new DOMRect(at.x, at.y, at.width, at.height)), label: `${name} opens here`, tone: "open" } : null;
         }
         case "full":
-          return root ? { box: boxOf(root), label: `No room for ${name}: the window is too small for another pane`, tone: "no" } : null;
+          return root ? { box: boxOf(root), label: `No room for another pane here: ${name} opens in a new tab`, tone: "no" } : null;
       }
     },
     [sizeNow, nameOf, leafRect, boxOf],
@@ -681,19 +734,32 @@ export default function PlayApp(props: Props) {
     else window.history.replaceState({ playAt: address }, "", url);
   }, []);
 
+  /** Opens `tool` in a tab of its own: asked for, or when this tab has no room for another pane. */
+  const openInNewTab = useCallback(
+    (tool: ToolId, noRoom: boolean) => {
+      const next = toolInNewTab(stateRef.current, tool);
+      stateRef.current = next;
+      setState(next);
+      flashOn(leafHolding(activeTab(next).root, tool)?.id, "Opened here");
+      if (noRoom) say(<>No room for another pane in that tab, so <b>{nameOf(tool)}</b> opened in a new one.</>);
+    },
+    [setState, flashOn, say, nameOf],
+  );
+
   /**
-   * Opens an address as a pane: a bar tool with a view, and every link inside
-   * a native view. One pane of each kind, so a second log replaces the open
-   * one and that pane's back arrow returns to it. Works from the latest state,
-   * so two calls in one event (a search that opens a log) both land.
+   * Opens an address as a pane: a place in the sidebar, and every link
+   * inside a native view. `into` moves that pane on, keeping its place on its
+   * own trail; otherwise it opens in a pane of its own (`openAddress`). Works
+   * from the latest state, so two calls in one event both land.
    */
   const openAt = useCallback(
-    (address: string, opts: { another?: boolean; into?: string; history?: boolean } = {}) => {
+    (address: string, opts: OpenOpts = {}) => {
       setMenu(null);
       const before = stateRef.current;
       const r = openAddress(before, address, sizeNow(), opts);
       if (r.placement.kind === "full") {
-        say(<>No room for <b>{nameOf(toolForAddress(address))}</b>: the window is too small for another pane. Close one, or right-click it in the bar to open it in a new tab.</>, "bad");
+        openInNewTab(toolForAddress(address), true);
+        if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
         return;
       }
       const leafId = r.leafId;
@@ -708,18 +774,18 @@ export default function PlayApp(props: Props) {
       flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
-    [setState, flashOn, say, sizeNow, nameOf, showAddress],
+    [setState, flashOn, sizeNow, showAddress, openInNewTab],
   );
 
-  /** A framed page's link to a place the app draws: opened in its own pane. */
+  /** A framed page's link to a place the app draws: opened as any link in that pane is. */
   const openViewFromPage = useCallback(
-    (path: string): boolean => {
+    (path: string, leafId: string): boolean => {
       const target = linkTarget(path, "/", window.location.origin);
       if (target.kind !== "pane") return false;
-      openAt(target.address);
+      openAt(target.address, settings.links === "pane" ? { near: leafId } : { into: leafId });
       return true;
     },
-    [openAt],
+    [openAt, settings.links],
   );
 
   /** A native pane shows `address` instead, keeping its place on its own trail. */
@@ -766,8 +832,12 @@ export default function PlayApp(props: Props) {
     [viewTrails, setState, flashOn, showAddress],
   );
 
+  /**
+   * Opens a tool: as the sidebar does (`openFromList`), in a new pane
+   * (`how: "pane"`, `side`, `near`), in this pane (`into`), or in a new tab.
+   */
   const open = useCallback(
-    (tool: ToolId, opts: { history?: boolean } = {}) => {
+    (tool: ToolId, opts: OpenOpts = {}) => {
       setMenu(null);
       // A click ends the preview of where it would open: the pane is there
       // now, and its flash says so. Pointing at the tool again shows it anew.
@@ -778,13 +848,24 @@ export default function PlayApp(props: Props) {
         return;
       }
       const address = addressOfTool(tool);
+      if (opts.how === "tab") {
+        openInNewTab(tool, false);
+        if (address !== null && opts.history !== false) showAddress(address, "push");
+        return;
+      }
       if (address !== null && viewOf(address) !== null) {
         openAt(address, opts);
         return;
       }
-      const r = openTool(stateRef.current, tool, sizeNow());
+      const st = stateRef.current;
+      let r: Opened;
+      if (opts.into) {
+        const next = replaceContent(st, opts.into, tool);
+        r = next === st ? openFromList(st, tool, sizeNow()) : { state: next, placement: { kind: "fill", leafId: opts.into }, leafId: opts.into };
+      } else if (opts.how === "pane" || opts.side || opts.near) r = openBeside(st, tool, sizeNow(), { side: opts.side, near: opts.near });
+      else r = openFromList(st, tool, sizeNow());
       if (r.placement.kind === "full") {
-        say(<>No room for <b>{nameOf(tool)}</b>: the window is too small for another pane. Close one, or right-click it in the bar to open it in a new tab.</>, "bad");
+        openInNewTab(tool, true);
         return;
       }
       stateRef.current = r.state;
@@ -792,7 +873,7 @@ export default function PlayApp(props: Props) {
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (address !== null && opts.history !== false) showAddress(address, "push");
     },
-    [setState, flashOn, say, sizeNow, nameOf, openAt, showAddress],
+    [setState, flashOn, sizeNow, openAt, showAddress, openInNewTab],
   );
 
   /**
@@ -802,7 +883,7 @@ export default function PlayApp(props: Props) {
    * as that part.
    */
   const openPlace = useCallback(
-    (address: string, opts: { history?: boolean } = {}) => {
+    (address: string, opts: OpenOpts = {}) => {
       const path = address.split(/[?#]/)[0];
       switch (path) {
         case "/":
@@ -937,6 +1018,7 @@ export default function PlayApp(props: Props) {
         say("That’s your only tab. Make another with + first.", "bad");
         return;
       }
+      setClosedTabs((c) => [...c, saveLayout(target)].slice(-10));
       if (!closingTabStopsGame(state, id)) {
         const before = state;
         setState(closeTab(state, id));
@@ -1095,6 +1177,107 @@ export default function PlayApp(props: Props) {
     },
     [state, goTo],
   );
+
+  /** Closes the other tabs, or those right of `id`; never the game's, which it says. */
+  const closeOtherTabs = useCallback(
+    (id: string, rightOnly: boolean) => {
+      setMenu(null);
+      const before = stateRef.current;
+      const r = closeOthers(before, id, rightOnly);
+      const gone = before.tabs.filter((t) => !r.state.tabs.some((k) => k.id === t.id));
+      if (gone.length === 0) {
+        say(r.keptGame ? <>Nothing else to close: <b>{gameTabOf(before)?.name}</b> holds your game, so it stays.</> : "There are no other tabs to close.");
+        return;
+      }
+      setClosedTabs((c) => [...c, ...gone.map((t) => saveLayout(t))].slice(-10));
+      setState(r.state);
+      say(
+        <>
+          Closed {gone.length === 1 ? <b>{gone[0].name}</b> : `${gone.length} tabs`}
+          {r.keptGame ? <>, and kept <b>{gameTabOf(before)?.name}</b>: your game is in it</> : null}.
+        </>,
+        "ok",
+        undoTo(before),
+      );
+    },
+    [setState, say, undoTo],
+  );
+
+  const reopenClosedTab = useCallback(() => {
+    setMenu(null);
+    const last = closedTabs.at(-1);
+    if (!last) return;
+    setClosedTabs((c) => c.slice(0, -1));
+    goTo(newTab(stateRef.current, last));
+  }, [closedTabs, goTo]);
+
+  /** Every split of the tab even again, the game then given its room. */
+  const resetSizes = useCallback(() => {
+    setMenu(null);
+    setState((st) => fitGame(evenAll(st), sizeNow()));
+  }, [setState, sizeNow]);
+
+  /** A sidebar entry: the game shown or brought here, a helper beside it, a place in a pane of its own. */
+  const pickEntry = useCallback(
+    (entry: SidebarEntry, how: PickHow) => {
+      setMenu(null);
+      if (entry.helper === "game") {
+        const here = gameLeaf(stateRef.current);
+        if (here && gameTabOf(stateRef.current)?.id === stateRef.current.active) flashOn(here.id, "Your game");
+        else bringGameHere();
+        return;
+      }
+      if (entry.helper) open(entry.helper, { how: how === "default" ? undefined : how });
+      else if (entry.address) openPlace(entry.address, { how: how === "default" ? undefined : how });
+    },
+    [open, openPlace, flashOn, bringGameHere],
+  );
+
+  /** The pane last pressed that shows a place: where Go to's Enter opens. */
+  const lastPlace = useRef<string | null>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const onDown = (e: PointerEvent) => {
+      const id = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-leaf]")?.dataset.leaf;
+      const leaf = id ? findLeaf(activeTab(stateRef.current).root, id) : null;
+      if (leaf && isPlace(leaf.content)) lastPlace.current = leaf.id;
+    };
+    el.addEventListener("pointerdown", onDown, true);
+    return () => el.removeEventListener("pointerdown", onDown, true);
+  }, [ready]);
+
+  const goFromFind = useCallback(
+    (item: GoItem, how: GoHow) => {
+      setFinding(false);
+      const here = lastPlace.current && findLeaf(activeTab(stateRef.current).root, lastPlace.current) ? lastPlace.current : null;
+      const address = item.address ?? item.entry?.address;
+      if (address && how === "here" && here) openPlace(address, { into: here });
+      else if (item.entry) pickEntry(item.entry, how === "here" ? "default" : how);
+      else if (address) openPlace(address, { how: how === "here" ? undefined : how });
+    },
+    [openPlace, pickEntry],
+  );
+
+  // Ctrl+K (⌘K) finds anything; ? lists the shortcuts, outside a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setMenu(null);
+        setFinding((f) => !f);
+        return;
+      }
+      const t = e.target as HTMLElement | null;
+      if (e.ctrlKey || e.metaKey || e.altKey || t?.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (e.key === "?") {
+        e.preventDefault();
+        setSheet((sh) => (sh === "keys" ? null : "keys"));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // ---- dragging: seams resize, headers and bar buttons move
 
@@ -1321,22 +1504,12 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  // A drag's drop wins over the bar's preview; a menu opening hides the preview it came from.
-  const shown = dragging ? ghost : menu?.kind === "tool" ? null : hoverGhost;
+  // A drag's drop wins over the sidebar's preview.
+  const shown = dragging ? ghost : hoverGhost;
   const chatUnread = chatHere ? 0 : Object.values(chat.unread).reduce((a, b) => a + b, 0);
-  const logTool = account ? (`page:/adventurer/${account.username}` as ToolId) : null;
 
   function previewOf(tool: ToolId) {
     return (on: boolean) => setHoverTool((t) => (on ? tool : t === tool ? null : t));
-  }
-
-  function previewProps(tool: ToolId) {
-    return {
-      onMouseEnter: () => setHoverTool(tool),
-      onMouseLeave: () => setHoverTool((t) => (t === tool ? null : t)),
-      onFocus: () => setHoverTool(tool),
-      onBlur: () => setHoverTool((t) => (t === tool ? null : t)),
-    };
   }
 
   /** What a native view in `leafId`, showing `address`, may ask of the window. */
@@ -1345,7 +1518,9 @@ export default function PlayApp(props: Props) {
       address,
       account,
       stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
-      open: (to, opts) => openAt(to, { ...opts, into: leafId }),
+      open: (to) => openAt(to, settings.links === "pane" ? { near: leafId } : { into: leafId }),
+      openNew: (to) => openPlace(to, { how: "tab" }),
+      openPane: (to) => openAt(to, { near: leafId }),
       replace: (to) => replaceHere(leafId, to),
       openPage: (to) => {
         if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
@@ -1354,7 +1529,7 @@ export default function PlayApp(props: Props) {
         }
         openPlace(to);
       },
-      linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y }),
+      linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y, from: leafId }),
       gameLink: (url) => {
         if (!gameHosts.includes(url.host)) return false;
         showGame(url);
@@ -1419,7 +1594,7 @@ export default function PlayApp(props: Props) {
             }}
             onLoaded={refreshSoon}
             onGameLink={showGame}
-            onView={openViewFromPage}
+            onView={(to) => openViewFromPage(to, leafId)}
           />
         );
       }
@@ -1446,6 +1621,30 @@ export default function PlayApp(props: Props) {
     );
   }
 
+  const maximised = maxLeaf && !phone && tab.root.kind === "split" ? findLeaf(tab.root, maxLeaf) : null;
+
+  const trailMenuAt = (leafId: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    // Not the pane's own menu, which its bar would open next.
+    e.stopPropagation();
+    setMenu({ kind: "trail", leafId, x: e.clientX, y: e.clientY });
+  };
+
+  /** A place's name in a menu: a log by its player, else its pane's name. */
+  function placeLabel(address: string): string {
+    const view = viewOf(address);
+    if (view?.kind === "log" && view.key) return displayName(view.key);
+    return nameOf(toolForAddress(address));
+  }
+
+  function copy(text: string, what: string) {
+    setMenu(null);
+    void navigator.clipboard?.writeText(text).then(
+      () => say(`Copied the ${what}.`),
+      () => say(`Couldn’t copy the ${what}: the browser refused.`, "bad"),
+    );
+  }
+
   function renderLeaf(leaf: Leaf) {
     const c = leaf.content;
     const name = nameOf(c);
@@ -1464,7 +1663,16 @@ export default function PlayApp(props: Props) {
         e.preventDefault();
         setMenu({ kind: "pane", leafId: leaf.id, x: e.clientX, y: e.clientY, next: neighboursOf(leaf.id) });
       },
+      onDoubleClick: (e: React.MouseEvent) => {
+        if ((e.target as HTMLElement).closest("button, a, input") || phone || onlyPane) return;
+        setMaxLeaf((m) => (m === leaf.id ? null : leaf.id));
+      },
     };
+    const restoreBtn = maximised ? (
+      <button type="button" className={s.paneTextBtn} title="Show the whole tab again (or double-click this bar)" onClick={() => setMaxLeaf(null)}>
+        Restore
+      </button>
+    ) : null;
 
     if (c === "game") {
       return (
@@ -1474,7 +1682,7 @@ export default function PlayApp(props: Props) {
             <img src="/play/img/appicon.png" alt="" />
             <span className={s.pn}>Game</span>
             <span className={s.pm}>{world ? `${world.name} · ${world.region}` : "No world"}</span>
-            {rect && (rect.width < 765 || rect.height < 525) ? (
+            {rect && (rect.width < 764.5 || rect.height < 524.5) ? (
               <span className={s.cropped} title="The game draws at 765×503, so part of it is cut off here. Make this pane bigger, or choose Auto Sizing under the game to shrink it to fit.">
                 cropped
               </span>
@@ -1483,6 +1691,7 @@ export default function PlayApp(props: Props) {
             <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
               <img src={iconFor("worlds")} alt="" />
             </button>
+            {restoreBtn}
             {paneMenuButton(leaf.id, "the game")}
             <button type="button" className={s.iconBtn} onClick={requestCloseGame} title="Close the game (asks first)" aria-label="Close the game">
               <I.Close />
@@ -1557,36 +1766,53 @@ export default function PlayApp(props: Props) {
     const view = address === null ? null : viewOf(address);
     const native = view !== null && NATIVE_KINDS.has(view.kind);
     const trail = native ? trailAt(viewTrails[leaf.id], address) : null;
+    const modes = address === null ? null : modeSwitch(address, account);
+    const clanModes = modes !== null && account?.clan != null && modes.a.address === `/clan/${account.clan.slug}`;
+    // Your log (and your clan) is one place in two modes, named the same in both.
+    const shownName = modes ? (clanModes ? (account?.clan?.name ?? "Your clan") : "Your log") : name;
     return (
-      <Pane leafId={leaf.id} label={name} flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
+      <Pane leafId={leaf.id} label={shownName} flash={lit} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
           <img src={iconFor(c)} alt="" />
-          <span className={s.pn}>{name}</span>
+          <span className={s.pn}>{shownName}</span>
           {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
-          {view?.kind === "log" && view.key ? <span className={s.pm}>{displayName(view.key)}</span> : null}
-          {view?.kind === "log" && view.key && account && view.key === account.username ? (
-            <span className={s.paneYou} title="Your own log, as anyone who opens it sees it">you · as visitors see it</span>
+          {view?.kind === "log" && view.key && !modes ? <span className={s.pm}>{displayName(view.key)}</span> : null}
+          {view?.kind === "owner" && !modes ? <span className={s.pm}>{OWNER_PAGE_NAMES[view.key ?? ""] ?? ""}</span> : null}
+          {modes ? (
+            <span className={s.modes} role="group" aria-label={`${shownName}: what visitors see, or changing it`}>
+              {(["a", "b"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={s.mode}
+                  aria-pressed={modes.on === k}
+                  onClick={() => {
+                    if (modes.on === k) return;
+                    const other = leafHolding(tab.root, toolForAddress(modes[k].address));
+                    if (other) flashOn(other.id, "Already open");
+                    else replaceHere(leaf.id, modes[k].address);
+                  }}
+                >
+                  {modes[k].label}
+                </button>
+              ))}
+            </span>
           ) : null}
-          {view?.kind === "owner" ? <span className={s.pm}>{OWNER_PAGE_NAMES[view.key ?? ""] ?? ""}</span> : null}
           <span className={s.psp} />
-          {view?.kind === "log" && view.key && account && view.key === account.username ? (
-            <button type="button" className={s.paneTextBtn} title="Change what your log shows, in Edit your log" onClick={() => openAt("/account/adventurer-log/character")}>
-              Edit
-            </button>
-          ) : null}
+          {restoreBtn}
           {trail ? (
             <>
-              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only" aria-label={`Back in ${name}`} onClick={() => stepTrail(leaf.id, -1)}>
+              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only · right-click for every step" aria-label={`Back in ${shownName}`} onClick={() => stepTrail(leaf.id, -1)} onContextMenu={trailMenuAt(leaf.id)}>
                 <I.NavArrow />
               </button>
-              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this pane only" aria-label={`Forward in ${name}`} onClick={() => stepTrail(leaf.id, 1)}>
+              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this pane only · right-click for every step" aria-label={`Forward in ${shownName}`} onClick={() => stepTrail(leaf.id, 1)} onContextMenu={trailMenuAt(leaf.id)}>
                 <I.NavArrow forward />
               </button>
             </>
           ) : null}
-          {paneMenuButton(leaf.id, name)}
-          <button type="button" className={s.iconBtn} title={`Close ${name}`} aria-label={`Close ${name}`} onClick={() => closeThis(leaf.id)}>
+          {paneMenuButton(leaf.id, shownName)}
+          <button type="button" className={s.iconBtn} title={`Close ${shownName}`} aria-label={`Close ${shownName}`} onClick={() => closeThis(leaf.id)}>
             <I.Close />
           </button>
         </>
@@ -1614,6 +1840,10 @@ export default function PlayApp(props: Props) {
                 title="Drag to resize · double-click to make even"
                 onPointerDown={(e) => startSeamDrag(e, node, i - 1)}
                 onDoubleClick={() => setState((st) => evenSplit(st, node.id))}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setMenu({ kind: "seam", splitId: node.id, x: e.clientX, y: e.clientY });
+                }}
                 onKeyDown={(e) => seamKey(e, node, i - 1)}
               />
             ) : null}
@@ -1666,7 +1896,11 @@ export default function PlayApp(props: Props) {
           );
         })}
         {m.next.length ? <div className={s.menuS} /> : null}
+        {tab.root.kind === "split" ? (
+          <MenuItem icon={<I.ToBig />} label={maxLeaf === m.leafId ? "Restore the layout" : "Fill the tab"} hint="double-click its bar" onClick={() => { setMenu(null); setMaxLeaf((x) => (x === m.leafId ? null : m.leafId)); }} />
+        ) : null}
         {parent ? <MenuItem icon={<I.EvenOut />} label="Make these even" hint={`${parent.children.length} side by side`} onClick={() => { setMenu(null); setState((st) => evenSplit(st, parent.id)); }} /> : null}
+        {tab.root.kind === "split" ? <MenuItem icon={<I.EvenOut />} label="Reset all sizes" hint="the game keeps its room" onClick={resetSizes} /> : null}
         {target.content !== "game" && target.content !== "empty"
           ? <MenuItem icon={<I.ToNewTab />} label="Move to a new tab" onClick={() => {
                 setMenu(null);
@@ -1675,6 +1909,9 @@ export default function PlayApp(props: Props) {
               }} />
           : null}
         {target.content === "game" ? <MenuItem icon={iconFor("worlds")} label="Switch world…" onClick={() => open("worlds")} /> : null}
+        {target.content !== "game" && target.content !== "empty" && addressOfTool(target.content) !== null ? (
+          <MenuItem icon={<I.Copy />} label="Copy link" onClick={() => copy(`${window.location.origin}${historyUrl(addressOfTool(target.content as ToolId))}`, "link")} />
+        ) : null}
         <div className={s.menuS} />
         {target.content === "game"
           ? <MenuItem icon={<I.CloseLine />} label="Close the game…" hint="asks first" tone="red" onClick={() => { setMenu(null); requestCloseGame(); }} />
@@ -1683,24 +1920,143 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  function toolMenu(m: Extract<Menu, { kind: "tool" }>) {
-    const openHere = leafHolding(tab.root, m.tool);
-    const name = nameOf(m.tool);
+  function linkMenu(m: Extract<Menu, { kind: "link" }>) {
+    const tool = toolForAddress(m.address);
+    const view = viewOf(m.address);
+    const player = view?.kind === "log" && view.key ? view.key : null;
+    const from = m.from && findLeaf(tab.root, m.from) ? m.from : undefined;
+    const shownAt = leafHolding(tab.root, tool);
     return (
-      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 260), top: m.y + 4, minWidth: 260 }}>
-        <div className={s.menuH}>{name}</div>
-        <MenuItem icon={iconFor(m.tool)} label={openHere ? "Show it" : "Open in this tab"} hint={hintFor(m.tool)} onClick={() => open(m.tool)} onPreview={previewOf(m.tool)} />
-        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" onClick={() => { setMenu(null); const next = toolInNewTab(state, m.tool); goTo(next); flashOn(leafHolding(activeTab(next).root, m.tool)?.id, "Opened here"); }} />
-        {openHere ? (
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 }}>
+        <div className={s.menuH}>{player ? `${displayName(player)}’s log` : placeLabel(m.address)}</div>
+        {shownAt ? (
+          <MenuItem icon={iconFor(tool)} label="Show it" hint="already open" onClick={() => { setMenu(null); flashOn(shownAt.id, "Already open"); }} />
+        ) : from ? (
+          <MenuItem icon={iconFor(tool)} label="Open here" hint="this pane moves on" onClick={() => openPlace(m.address, { into: from })} />
+        ) : (
+          <MenuItem icon={iconFor(tool)} label="Open" hint={hintFor(tool)} onClick={() => openPlace(m.address)} onPreview={previewOf(tool)} />
+        )}
+        {shownAt ? null : (
           <>
-            <div className={s.menuS} />
-            <MenuItem icon={<I.CloseLine />} label="Close it here" onClick={() => closeThis(openHere.id)} />
+            <MenuItem icon={<I.SplitIcon />} label="Open in a new pane" hint={from ? "Shift-click" : "to the right"} onClick={() => openPlace(m.address, { how: "pane", side: "right", near: from })} />
+            <MenuItem icon={<I.SplitIcon down />} label="Open in a new pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
           </>
-        ) : null}
-        <p className={s.menuNote}>Or drag it from the bar onto a pane’s edge to put it beside that pane.</p>
+        )}
+        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" hint="Ctrl-click" onClick={() => openPlace(m.address, { how: "tab" })} />
+        <div className={s.menuS} />
+        {player ? <MenuItem icon={<I.Copy />} label="Copy their name" onClick={() => copy(displayName(player), "name")} /> : null}
+        <MenuItem icon={<I.Copy />} label="Copy link" onClick={() => copy(`${window.location.origin}${historyUrl(m.address)}`, "link")} />
       </div>
     );
   }
+
+  /** The game, or chat, worlds or timers, right-clicked in the sidebar. */
+  function entryMenu(m: Extract<Menu, { kind: "entry" }>) {
+    const helper = m.entry.helper;
+    if (!helper) return null;
+    const style = { position: "fixed" as const, left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 };
+    if (helper === "game") {
+      return (
+        <div className={s.menu} data-menu role="menu" style={style}>
+          <div className={s.menuH}>The game{world ? `: ${world.name}` : ""}</div>
+          {game && gameTab?.id === state.active ? (
+            <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Show it" onClick={() => pickEntry(m.entry, "default")} />
+          ) : (
+            <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label={game ? "Bring it to this tab" : "Start it in this tab"} hint={game ? "doesn’t restart it" : world?.name} onClick={() => bringGameHere()} />
+          )}
+          <MenuItem icon={iconFor("worlds")} label="Switch world…" onClick={() => open("worlds")} />
+          {game ? (
+            <>
+              <div className={s.menuS} />
+              <MenuItem icon={<I.CloseLine />} label="Close the game…" hint="asks first" tone="red" onClick={() => { setMenu(null); requestCloseGame(); }} />
+            </>
+          ) : null}
+        </div>
+      );
+    }
+    const here = leafHolding(tab.root, helper);
+    return (
+      <div className={s.menu} data-menu role="menu" style={style}>
+        <div className={s.menuH}>{nameOf(helper)}</div>
+        <MenuItem icon={iconFor(helper)} label={here ? "Show it" : "Open beside the game"} hint={hintFor(helper)} onClick={() => open(helper)} onPreview={previewOf(helper)} />
+        {here ? null : <MenuItem icon={<I.SplitIcon />} label="Open in a new pane" hint="beside a page" onClick={() => open(helper, { how: "pane" })} />}
+        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" onClick={() => open(helper, { how: "tab" })} />
+        {here ? (
+          <>
+            <div className={s.menuS} />
+            <MenuItem icon={<I.CloseLine />} label="Close it here" onClick={() => closeThis(here.id)} />
+          </>
+        ) : null}
+      </div>
+    );
+  }
+
+  /** Every step a pane has been, from its back or forward arrow. */
+  function trailMenu(m: Extract<Menu, { kind: "trail" }>) {
+    const leaf = findLeaf(tab.root, m.leafId);
+    const at = leaf && leaf.content !== "game" && leaf.content !== "empty" ? addressOfTool(leaf.content) : null;
+    const t = trailAt(viewTrails[m.leafId], at);
+    if (!t) return null;
+    return (
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 240), top: m.y + 4, minWidth: 240 }}>
+        <div className={s.menuH}>This pane has been</div>
+        {t.stack.map((a, i) => (
+          <MenuItem
+            key={`${i}-${a}`}
+            icon={i === t.at ? <I.Check /> : iconFor(toolForAddress(a))}
+            label={placeLabel(a)}
+            hint={i === t.at ? "here now" : undefined}
+            onClick={() => {
+              setMenu(null);
+              if (i !== t.at) stepTrail(m.leafId, i - t.at);
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  function seamMenu(m: Extract<Menu, { kind: "seam" }>) {
+    return (
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 230), top: m.y + 4, minWidth: 230 }}>
+        <MenuItem icon={<I.EvenOut />} label="Make these even" hint="double-click" onClick={() => { setMenu(null); setState((st) => evenSplit(st, m.splitId)); }} />
+        <MenuItem icon={<I.EvenOut />} label="Reset all sizes" hint="the game keeps its room" onClick={resetSizes} />
+      </div>
+    );
+  }
+
+  const sections = sidebarSections(account);
+  const lit = new Set<string>();
+  for (const l of leaves(tab.root)) {
+    const c = l.content;
+    if (c === "game" || c === "chat" || c === "worlds" || c === "timers") lit.add(c);
+    else if (c !== "empty") {
+      const at = addressOfTool(c);
+      const id = at === null ? null : litEntry(at, account);
+      if (id) lit.add(id);
+    }
+  }
+  const counts: Record<string, number> = { messages: account?.unread ?? 0, chat: chatUnread, timers: doneTimers };
+  /** The tool a sidebar entry opens, for the dashed box of where. */
+  const entryTool = (entry: SidebarEntry): ToolId | null => {
+    if (entry.helper) return entry.helper === "game" ? null : entry.helper;
+    const normal = entry.address ? normaliseAddress(entry.address) : null;
+    return normal === null ? null : pageTool(normal);
+  };
+  const sidebarProps = {
+    sections,
+    lit,
+    counts,
+    onPick: pickEntry,
+    onMenu: (entry: SidebarEntry, x: number, y: number) => {
+      setHoverTool(null);
+      setMenu(entry.address ? { kind: "link", address: entry.address, x, y } : { kind: "entry", entry, x, y });
+    },
+    onFind: () => {
+      setMenu(null);
+      setFinding(true);
+    },
+  };
 
   return (
     <div className={`${s.app} ${phone ? s.phone : ""}`} ref={appRef}>
@@ -1767,55 +2123,17 @@ export default function PlayApp(props: Props) {
             <I.Plus />
           </button>
         </div>
-        <span className={s.vsep} />
-        <div className={s.toolGroups} role="toolbar" aria-label="Things you can open in this tab">
-          {BAR_GROUPS.map((group, g) => (
-            <div key={g} className={s.tools} role="group" aria-label={["The community", "Talk and news", "Game helpers"][g]}>
-              {group.map((tool) => {
-                const p = whereOpens(state, tool, size);
-                const lit = p.kind === "already";
-                const name = toolName(tool);
-                const badge = tool === "timers" && doneTimers ? `${doneTimers} done` : tool === "chat" && chatUnread ? `${chatUnread} new` : "";
-                return (
-                  <button
-                    key={tool}
-                    type="button"
-                    className={s.tool}
-                    data-menu-trigger
-                    aria-label={`${name}${badge ? `, ${badge}` : ""}`}
-                    aria-pressed={lit}
-                    data-open={menu?.kind === "tool" && menu.tool === tool ? true : undefined}
-                    title={lit ? `${name}: open in this tab. Click to show it; right-click for more.` : `${name}: opens ${placementWords(p)}. Or drag it onto a pane; right-click for more.`}
-                    onClick={() => {
-                      if (!justDragged.current) open(tool);
-                    }}
-                    onPointerDown={(e) => startDrag(e, { tool }, name, iconFor(tool))}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      setHoverTool(null);
-                      setMenu({ kind: "tool", tool, x: e.clientX, y: e.clientY });
-                    }}
-                    {...previewProps(tool)}
-                  >
-                    <img src={iconFor(tool)} alt="" draggable={false} />
-                    {ICON_ONLY.has(tool) ? null : <span className={s.toolName}>{barLabel(tool)}</span>}
-                    {badge ? <span className={s.badge}>{badge}</span> : null}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        <span className={s.barGap} />
         {phone ? (
           <button
             type="button"
             className={`${s.flatBtn} ${s.phoneToolsBtn}`}
             data-menu-trigger
             aria-haspopup="menu"
-            aria-expanded={menu?.kind === "phoneTools"}
-            onClick={() => setMenu((m) => (m?.kind === "phoneTools" ? null : { kind: "phoneTools" }))}
+            aria-expanded={menu?.kind === "places"}
+            onClick={() => setMenu((m) => (m?.kind === "places" ? null : { kind: "places" }))}
           >
-            Tools
+            Open
             <I.Caret compact />
           </button>
         ) : null}
@@ -1843,6 +2161,8 @@ export default function PlayApp(props: Props) {
         {/* ---------------- menus that hang from the bar ---------------- */}
         {menu?.kind === "app" ? (
           <div className={s.menu} data-menu role="menu" style={{ left: 6, top: 40 }}>
+            <MenuItem icon={<I.Search />} label="Go to anything…" hint="Ctrl K" onClick={() => { setMenu(null); setFinding(true); }} />
+            <MenuItem icon={<I.Keyboard />} label="Keyboard shortcuts" hint="?" onClick={() => { setMenu(null); setSheet("keys"); }} />
             <MenuItem icon={<I.Info />} label="How this window works" onClick={() => { setMenu(null); setSheet("help"); }} />
             {toolItem("settings")}
             <MenuItem icon={iconFor("page:/rules")} label="Rules" onClick={() => { setMenu(null); setSheet("rules"); }} />
@@ -1867,16 +2187,9 @@ export default function PlayApp(props: Props) {
           </div>
         ) : null}
 
-        {menu?.kind === "phoneTools" ? (
-          <div className={`${s.menu} ${s.phoneToolsMenu}`} data-menu role="menu">
-            {BAR_GROUPS.map((group, g) => (
-              <Fragment key={g}>
-                <div className={s.menuH}>{["The community", "Talk and news", "Game helpers"][g]}</div>
-                {group.map((tool) => (
-                  <MenuItem key={tool} icon={iconFor(tool)} label={nameOf(tool)} hint={whereOpens(state, tool, size).kind === "already" ? "open" : undefined} onClick={() => open(tool)} />
-                ))}
-              </Fragment>
-            ))}
+        {menu?.kind === "places" ? (
+          <div className={`${s.menu} ${s.phoneToolsMenu}`} data-menu>
+            <Sidebar {...sidebarProps} folded={false} foldedForRoom={false} onFold={() => undefined} sheet />
           </div>
         ) : null}
 
@@ -1942,8 +2255,19 @@ export default function PlayApp(props: Props) {
         {menu?.kind === "tab" ? (
           <TabMenu
             tab={tabById(state, menu.id)}
-            x={clampX(menu.x - 20, 230)}
+            x={clampX(menu.x - 20, 250)}
             hasGame={menu.id === gameTab?.id}
+            last={state.tabs.at(-1)?.id === menu.id}
+            only={state.tabs.length === 1}
+            closed={closedTabs.at(-1)?.name ?? null}
+            onNew={() => newTabFrom({ name: "Community", spec: "community" })}
+            onDuplicate={() => {
+              setMenu(null);
+              goTo(duplicateTab(state, menu.id));
+            }}
+            onCloseOthers={() => closeOtherTabs(menu.id, false)}
+            onCloseRight={() => closeOtherTabs(menu.id, true)}
+            onReopen={reopenClosedTab}
             onRename={() => {
               setRenaming(menu.id);
               setMenu(null);
@@ -2000,12 +2324,10 @@ export default function PlayApp(props: Props) {
               </div>
             </div>
             <div className={s.menuS} />
-            {toolItem("you")}
-            {toolItem("page:/messages", <>Messages{account.unread ? <span className={s.new}> · {account.unread} new</span> : null}</>)}
-            {logTool ? toolItem(logTool, "Adventurer Log") : null}
-            {toolItem("page:/account/records", "Records")}
-            {account.invitesEnabled ? toolItem("page:/account/invites", "Invite a friend") : null}
-            {toolItem("page:/account", "Account settings")}
+            <MenuItem icon={iconFor("logs")} label="Your log" hint="as visitors see it" onClick={() => openPlace(`/adventurer/${account.username}`)} />
+            <MenuItem icon={<I.Pencil />} label="Edit your log" onClick={() => openPlace("/account/adventurer-log/character")} />
+            {account.invitesEnabled ? <MenuItem icon={iconFor("page:/account/invites")} label="Invite a friend" onClick={() => openPlace("/account/invites")} /> : null}
+            <MenuItem icon={iconFor("page:/account")} label="Account settings" hint="email, password" onClick={() => openPlace("/account")} />
             <div className={s.menuS} />
             <MenuItem icon={<I.Leave />} label="Sign out of the website" hint="game unaffected" onClick={() => void signOut()} />
           </div>
@@ -2042,8 +2364,9 @@ export default function PlayApp(props: Props) {
 
       {/* ---------------- the tab’s panes ---------------- */}
       <div className={s.body} ref={bodyRef}>
+        {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry ? entryTool(entry) : null)} />}
         <div className={s.root} ref={rootRef}>
-          {renderNode(tab.root)}
+          {maximised ? renderLeaf(maximised) : renderNode(tab.root)}
         </div>
         {shown ? (
           <div className={`${s.ghost} ${shown.tone === "here" ? s.ghostHere : shown.tone === "no" ? s.ghostNo : ""}`} style={shown.box}>
@@ -2072,14 +2395,10 @@ export default function PlayApp(props: Props) {
       </div>
 
       {menu?.kind === "pane" ? paneMenu(menu) : null}
-      {menu?.kind === "tool" ? toolMenu(menu) : null}
-      {menu?.kind === "link" ? (
-        <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
-          <div className={s.menuH}>{nameOf(toolForAddress(menu.address))}{viewOf(menu.address)?.kind === "log" ? `: ${displayName(viewOf(menu.address)!.key!)}` : ""}</div>
-          <MenuItem icon={iconFor(toolForAddress(menu.address))} label="Open" onClick={() => openAt(menu.address)} />
-          <MenuItem icon={<I.SplitIcon />} label="Open in another pane" onClick={() => openAt(menu.address, { another: true })} />
-        </div>
-      ) : null}
+      {menu?.kind === "link" ? linkMenu(menu) : null}
+      {menu?.kind === "entry" ? entryMenu(menu) : null}
+      {menu?.kind === "trail" ? trailMenu(menu) : null}
+      {menu?.kind === "seam" ? seamMenu(menu) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && !arriving && game && gameSrc ? (
@@ -2133,6 +2452,8 @@ export default function PlayApp(props: Props) {
         />
       ) : null}
       {sheet === "help" ? <HelpOverlay onClose={() => setSheet(null)} resetLayout={resetLayout} /> : null}
+      {sheet === "keys" ? <KeysSheet onClose={() => setSheet(null)} /> : null}
+      {finding ? <GoTo sections={sections} onGo={goFromFind} onClose={() => setFinding(false)} /> : null}
       {sheet === "rules" ? (
         <RulesOverlay
           onClose={() => setSheet(null)}
@@ -2195,6 +2516,63 @@ export default function PlayApp(props: Props) {
 
 // ---------------------------------------------------------------- pieces
 
+/** Every shortcut, for those who'd rather not reach for the mouse (?). */
+function KeysSheet({ onClose }: { onClose: () => void }) {
+  const rows: [string, React.ReactNode[]][] = [
+    ["Finding", []],
+    ["Ctrl K", ["Go to anything: a place, a player, a clan"]],
+    ["Enter · Shift Enter · Ctrl Enter", ["…in the pane you were reading · a new pane · a new tab"]],
+    ["?", ["This list"]],
+    ["Opening", []],
+    ["Click", ["In the sidebar: a pane of its own. In a pane: that pane moves on (Settings can change this)"]],
+    ["Shift-click · middle-click", ["A new pane"]],
+    ["Ctrl-click (⌘ on a Mac)", ["A new tab"]],
+    ["Right-click", ["Every choice: here, a new pane right or below, a new tab, copy the link or name"]],
+    ["Panes", []],
+    ["Double-click a pane’s bar", ["It fills the tab; again to restore"]],
+    ["Right-click ◀ or ▶", ["Every step that pane has been"]],
+    ["Double-click a divider", ["The panes beside it even out"]],
+    ["Arrow keys on a divider", ["Resize; Enter evens out"]],
+    ["Tabs", []],
+    ["Double-click · F2", ["Rename"]],
+    ["Right-click a tab", ["Duplicate, close others, close to the right, reopen a closed tab"]],
+    ["Escape", ["Closes a menu, a box or this sheet"]],
+  ];
+  return (
+    <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={sb.goBox} role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+        <div className={sb.keysHead}>
+          Shortcuts
+          <button type="button" className={s.iconBtn} aria-label="Close" autoFocus onClick={onClose}>
+            <I.Close />
+          </button>
+        </div>
+        <dl className={sb.keys}>
+          {rows.map(([key, what]) =>
+            what.length === 0 ? (
+              <dt key={key} className={sb.keysGroup}>
+                {key}
+              </dt>
+            ) : (
+              <Fragment key={key}>
+                <dt>
+                  {key.split(" · ").map((k, i) => (
+                    <Fragment key={k}>
+                      {i ? " · " : null}
+                      <kbd>{k}</kbd>
+                    </Fragment>
+                  ))}
+                </dt>
+                <dd>{what}</dd>
+              </Fragment>
+            ),
+          )}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
 type MenuItemProps = {
   icon?: string | React.ReactNode;
   label: React.ReactNode;
@@ -2240,7 +2618,7 @@ function Pane({
   leafId: string;
   label: string;
   header: React.ReactNode;
-  headerProps: { "data-open"?: boolean; onPointerDown: (e: React.PointerEvent) => void; onContextMenu: (e: React.MouseEvent) => void };
+  headerProps: { "data-open"?: boolean; onPointerDown: (e: React.PointerEvent) => void; onContextMenu: (e: React.MouseEvent) => void; onDoubleClick: (e: React.MouseEvent) => void };
   children: React.ReactNode;
   flash: Flash | null;
   page?: boolean;
@@ -2260,7 +2638,7 @@ function Pane({
     // Off a phone's one shown pane it stays mounted, only undrawn: a page keeps
     // its place and the chat its connection.
     <section className={`${s.pane} ${page ? s.panePage : ""}`} ref={ref} aria-label={label} data-leaf={leafId} hidden={offPhone || undefined}>
-      <header className={s.ph} title="Drag to move · right-click for more" {...headerProps}>
+      <header className={s.ph} title="Drag to move · double-click to fill the tab · right-click for more" {...headerProps}>
         {header}
       </header>
       {children}
@@ -2377,27 +2755,39 @@ function TabButton({
   );
 }
 
-function TabMenu({ tab, x, hasGame, onRename, onSave, onClose }: { tab: Tab | null; x: number; hasGame: boolean; onRename: () => void; onSave: () => void; onClose: () => void }) {
+type TabMenuProps = {
+  tab: Tab | null;
+  x: number;
+  hasGame: boolean;
+  /** It is the rightmost tab: nothing to its right. */
+  last: boolean;
+  only: boolean;
+  /** The last closed tab's name, to reopen; null when none was. */
+  closed: string | null;
+  onNew: () => void;
+  onDuplicate: () => void;
+  onRename: () => void;
+  onSave: () => void;
+  onCloseOthers: () => void;
+  onCloseRight: () => void;
+  onReopen: () => void;
+  onClose: () => void;
+};
+
+function TabMenu({ tab, x, hasGame, last, only, closed, onNew, onDuplicate, onRename, onSave, onCloseOthers, onCloseRight, onReopen, onClose }: TabMenuProps) {
   if (!tab) return null;
   return (
-    <div className={s.menu} data-menu role="menu" style={{ left: x, top: 40, minWidth: 230 }}>
+    <div className={s.menu} data-menu role="menu" style={{ left: x, top: 40, minWidth: 250 }}>
       <div className={s.menuH}>{tab.name}</div>
-      <button type="button" role="menuitem" className={s.menuI} onClick={onRename}>
-        <span className={s.menuIcon}><I.Pencil /></span>
-        <span className={s.menuL}>Rename</span>
-        <span className={s.menuR}>F2</span>
-      </button>
-      <button type="button" role="menuitem" className={s.menuI} onClick={onSave}>
-        <span className={s.menuIcon}><I.Bookmark /></span>
-        <span className={s.menuL}>Save as a layout</span>
-        <span className={s.menuR}>appears under&nbsp;<I.Plus size={14} /></span>
-      </button>
+      <MenuItem icon={<I.Plus />} label="New tab" hint="the Square" onClick={onNew} />
+      <MenuItem icon={<I.ToNewTab />} label="Duplicate" hint={hasGame ? "the game stays here" : undefined} onClick={onDuplicate} />
+      <MenuItem icon={<I.Pencil />} label="Rename" hint="F2" onClick={onRename} />
+      <MenuItem icon={<I.Bookmark />} label="Save as a layout" hint={<>under&nbsp;<I.Plus size={14} /></>} onClick={onSave} />
       <div className={s.menuS} />
-      <button type="button" role="menuitem" className={s.menuI} onClick={onClose}>
-        <span className={s.menuIcon}><I.CloseLine /></span>
-        <span className={s.menuL}>Close tab</span>
-        {hasGame ? <span className={s.menuR}>asks first: game</span> : null}
-      </button>
+      <MenuItem icon={<I.CloseLine />} label="Close tab" hint={hasGame ? "asks first: game" : undefined} onClick={onClose} />
+      <MenuItem icon={<I.CloseLine />} label="Close other tabs" hint="not the game’s" disabled={only} onClick={onCloseOthers} />
+      <MenuItem icon={<I.CloseLine />} label="Close tabs to the right" disabled={last} onClick={onCloseRight} />
+      <MenuItem icon={<I.Undo />} label="Reopen closed tab" hint={closed ?? undefined} disabled={closed === null} onClick={onReopen} />
     </div>
   );
 }
