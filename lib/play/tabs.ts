@@ -57,12 +57,15 @@ export function openTab(t: Tabs, address: string, after: string = t.active): Tab
   return { tabs, active: added.id, next: t.next + 1 };
 }
 
-/** Tab `id` moves on to `address`: a step on its trail, dropping any steps ahead. */
-export function moveOn(t: Tabs, id: string, address: string): Tabs {
+/**
+ * Tab `id` moves on to `address`: a step on its trail, dropping any steps
+ * ahead. `bump` false when a framed page moved itself on: its frame stays.
+ */
+export function moveOn(t: Tabs, id: string, address: string, bump = true): Tabs {
   return update(t, id, (x) => {
     if (placeOf(x) === address) return x;
     const stack = [...x.trail.stack.slice(0, x.trail.at + 1), address];
-    return { ...x, trail: { stack, at: stack.length - 1 }, n: x.n + 1 };
+    return { ...x, trail: { stack, at: stack.length - 1 }, n: bump ? x.n + 1 : x.n };
   });
 }
 

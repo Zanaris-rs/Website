@@ -82,6 +82,13 @@ describe("tabs", () => {
     expect(activeOf(replaceStep(t, t.active, "/clans", true)).n).toBe(n + 2);
   });
 
+  it("keeps a framed page's frame when the page itself moved on", () => {
+    const t = freshTabs(HOME);
+    const moved = moveOn(t, t.active, "/economy/items", false);
+    expect(activeOf(moved).n).toBe(activeOf(t).n);
+    expect(placeOf(activeOf(moved))).toBe("/economy/items");
+  });
+
   it("closes the active tab to its right neighbour, or its left when it was last", () => {
     let t = freshTabs(HOME);
     t = openTab(t, "/a");
