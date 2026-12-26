@@ -126,6 +126,13 @@ describe("tabs", () => {
     expect(tabShowing(t, "/hiscores")).toBeNull();
   });
 
+  it("prefers the tab shown when more than one shows the address", () => {
+    let t = freshTabs(HOME);
+    t = openTab(t, "/clans");
+    t = openTab(t, HOME);
+    expect(tabShowing(t, HOME)).toBe(t.active);
+  });
+
   describe("the browser's back and forward", () => {
     it("switches to the entry's tab and step", () => {
       let t = freshTabs(HOME);
@@ -159,11 +166,11 @@ describe("tabs", () => {
     });
   });
 
-  it("keeps the most recently shown tabs first, five of them", () => {
+  it("keeps the tab shown and the five shown before it, most recent first", () => {
     let recent: string[] = [];
     for (const id of ["a", "b", "c", "a", "d", "e", "f", "g"]) recent = recentAfter(recent, id);
-    expect(recent).toEqual(["g", "f", "e", "d", "a"]);
-    expect(recent).toHaveLength(MOUNTED);
+    expect(recent).toEqual(["g", "f", "e", "d", "a", "c"]);
+    expect(recent).toHaveLength(MOUNTED + 1);
   });
 
   describe("kept between visits", () => {
@@ -185,6 +192,11 @@ describe("tabs", () => {
       expect(back.tabs.some((x) => x.id === back.active)).toBe(true);
       expect(places(readTabs({ places: ["//x"] }, HOME, normalise))).toEqual([HOME]);
       expect(places(readTabs(null, HOME, normalise))).toEqual([HOME]);
+    });
+
+    it("keeps the same tab shown when places before it are dropped", () => {
+      const back = readTabs({ places: [42, "/hiscores", "/news", "/clans"], active: 2 }, HOME, normalise);
+      expect(placeOf(activeOf(back))).toBe("/news");
     });
   });
 });

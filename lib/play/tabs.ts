@@ -116,8 +116,9 @@ export function reorderTab(t: Tabs, id: string, index: number): Tabs {
   return { ...t, tabs };
 }
 
-/** The tab showing exactly `address` (query included), if one does. */
+/** The tab showing exactly `address` (query included), if one does: the one shown, first. */
 export function tabShowing(t: Tabs, address: string): string | null {
+  if (placeOf(activeOf(t)) === address) return activeOf(t).id;
   return t.tabs.find((x) => placeOf(x) === address)?.id ?? null;
 }
 
@@ -139,9 +140,9 @@ export function popTo(t: Tabs, entry: { tab?: unknown; at?: unknown } | null, ad
   return switchTab(moveOn(t, into.id, address), into.id);
 }
 
-/** The order tabs were last shown in, `id` first. The first `MOUNTED` stay drawn. */
+/** The order tabs were last shown in, `id` (the one shown) first, then the `MOUNTED` before it: these stay drawn. */
 export function recentAfter(recent: readonly string[], id: string): string[] {
-  return [id, ...recent.filter((x) => x !== id)].slice(0, MOUNTED);
+  return [id, ...recent.filter((x) => x !== id)].slice(0, MOUNTED + 1);
 }
 
 /** What is kept between visits: each tab's place and which one was shown. Trails are not kept. */
@@ -154,14 +155,16 @@ export function readTabs(raw: unknown, home: string, normalise: (address: string
   const v = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
   const list = Array.isArray(v.places) ? v.places : [];
   const kept: string[] = [];
-  for (const p of list) {
-    if (kept.length >= TAB_MAX) break;
-    if (typeof p !== "string" || p.length > 512) continue;
+  let at = 0;
+  list.forEach((p, i) => {
+    if (kept.length >= TAB_MAX || typeof p !== "string" || p.length > 512) return;
     const address = normalise(p);
-    if (address !== null) kept.push(address);
-  }
+    if (address === null) return;
+    // The tab that was shown stays shown, wherever the dropped ones leave it.
+    if (i === v.active) at = kept.length;
+    kept.push(address);
+  });
   if (kept.length === 0) return freshTabs(home);
   const tabs = kept.map((a, i) => tab(i + 1, a));
-  const at = typeof v.active === "number" && Number.isInteger(v.active) && v.active >= 0 && v.active < tabs.length ? v.active : 0;
   return { tabs, active: tabs[at].id, next: tabs.length + 1 };
 }

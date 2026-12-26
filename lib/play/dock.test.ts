@@ -7,6 +7,7 @@ import {
   FLOAT_MAX,
   FLOAT_MIN,
   GAME_DEFAULT,
+  GAME_EDGE,
   PAGE_MIN,
   SIDEBAR_ICONS,
   SIDEBAR_W,
@@ -29,7 +30,7 @@ describe("the window's widths", () => {
   it("gives a docked game its width and the page the rest", () => {
     const w = widthsFor({ width: 1440, game: docked(), sidebarOpen: true, drawer: false });
     expect(w).toMatchObject({ game: DOCK_MAX, sidebar: SIDEBAR_W, drawer: 0, full: false });
-    expect(w.page).toBe(1440 - DOCK_MAX - SIDEBAR_W);
+    expect(w.page).toBe(1440 - DOCK_MAX - GAME_EDGE - SIDEBAR_W);
   });
 
   it("gives the page everything when the game floats or is off", () => {
@@ -44,8 +45,8 @@ describe("the window's widths", () => {
 
   it("shrinks the game so the page keeps its least beside the collapsed sidebar", () => {
     const w = widthsFor({ width: 1000, game: docked(), sidebarOpen: true, drawer: false });
-    expect(w.game).toBe(1000 - SIDEBAR_ICONS - PAGE_MIN);
-    expect(w.page).toBeGreaterThanOrEqual(PAGE_MIN);
+    expect(w.game).toBe(1000 - SIDEBAR_ICONS - PAGE_MIN - GAME_EDGE);
+    expect(w.page).toBe(PAGE_MIN);
     expect(w.sidebarAuto).toBe(true);
   });
 

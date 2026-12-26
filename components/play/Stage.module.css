@@ -406,7 +406,9 @@
 
 /* ---- the tabs: one place each, as a browser has them ---- */
 
+/* Positioned: each tab's offsetLeft is from the strip, as a drag reckons it. */
 .tabs {
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -518,6 +520,8 @@
 .tabRow .tab {
   flex-basis: 150px;
   min-width: 110px;
+  /* A sideways swipe scrolls the strip on a phone; it is not a drag. */
+  touch-action: pan-x;
 }
 
 /* ---- the sidebar: every place in one list ---- */

@@ -43,6 +43,60 @@ export default function StageTabs({ tabs, active, onSwitch, onClose, onReorder, 
     return { el, strip, x };
   }, []);
 
+  // The newest handlers, for a drag that outlives the drawing it began in.
+  const latest = useRef({ onSwitch, onReorder });
+  useEffect(() => {
+    latest.current = { onSwitch, onReorder };
+  });
+
+  /**
+   * A press on a tab: a click, or a drag along the strip. The drag follows
+   * the pointer on the window, not the tab, since the tab moves in the strip
+   * as the others make room (a moved node loses its pointer capture).
+   */
+  const startDrag = useCallback(
+    (id: string, startX: number, grab: number) => {
+      drag.current = { id, startX, grab, moved: false, pointer: startX };
+      const el = () => stripRef.current?.querySelector<HTMLElement>(`[data-tab="${id}"]`) ?? null;
+      const move = (e: PointerEvent) => {
+        const d = drag.current;
+        if (!d) return;
+        d.pointer = e.clientX;
+        if (!d.moved) {
+          if (Math.abs(e.clientX - d.startX) < DRAG_START) return;
+          d.moved = true;
+          const tab = el();
+          if (tab) tab.dataset.dragging = "true";
+          latest.current.onSwitch(id);
+        }
+        const at = follow(e.clientX);
+        if (!at) return;
+        // Its place among the others: after every tab whose middle it has passed.
+        const all = [...at.strip.querySelectorAll<HTMLElement>("[data-tab]")];
+        const centre = at.x + at.el.offsetWidth / 2;
+        const index = all.filter((x) => x !== at.el && x.offsetLeft + x.offsetWidth / 2 < centre).length;
+        if (index !== all.indexOf(at.el)) latest.current.onReorder(id, index);
+      };
+      const end = (e: PointerEvent) => {
+        const d = drag.current;
+        drag.current = null;
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+        const tab = el();
+        if (tab) {
+          tab.style.transform = "";
+          delete tab.dataset.dragging;
+        }
+        if (d && !d.moved && e.type === "pointerup") latest.current.onSwitch(id);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+    },
+    [follow],
+  );
+
   // After the strip reorders under a drag, the dragged tab's slot moved: draw it under the pointer again.
   useEffect(() => {
     if (drag.current?.moved) follow(drag.current.pointer);
@@ -55,7 +109,7 @@ export default function StageTabs({ tabs, active, onSwitch, onClose, onReorder, 
 
   return (
     <div className={st.tabs} ref={stripRef} role="tablist" aria-label="Your tabs">
-      {tabs.map((t, i) => (
+      {tabs.map((t) => (
         <div
           key={t.id}
           data-tab={t.id}
@@ -66,39 +120,7 @@ export default function StageTabs({ tabs, active, onSwitch, onClose, onReorder, 
           title={t.name}
           onPointerDown={(e) => {
             if (e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
-            const r = e.currentTarget.getBoundingClientRect();
-            drag.current = { id: t.id, startX: e.clientX, grab: e.clientX - r.left, moved: false, pointer: e.clientX };
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }}
-          onPointerMove={(e) => {
-            const d = drag.current;
-            if (!d || d.id !== t.id) return;
-            d.pointer = e.clientX;
-            if (!d.moved) {
-              if (Math.abs(e.clientX - d.startX) < DRAG_START) return;
-              d.moved = true;
-              e.currentTarget.dataset.dragging = "true";
-              onSwitch(t.id);
-            }
-            const at = follow(e.clientX);
-            if (!at) return;
-            // Its place among the others: before every tab whose middle it hasn't passed.
-            const centre = at.x + at.el.offsetWidth / 2;
-            const others = [...at.strip.querySelectorAll<HTMLElement>("[data-tab]")].filter((x) => x !== at.el);
-            const index = others.filter((x) => x.offsetLeft + x.offsetWidth / 2 < centre).length;
-            if (index !== i) onReorder(t.id, index);
-          }}
-          onPointerUp={(e) => {
-            const d = drag.current;
-            drag.current = null;
-            e.currentTarget.style.transform = "";
-            delete e.currentTarget.dataset.dragging;
-            if (d && !d.moved) onSwitch(t.id);
-          }}
-          onPointerCancel={(e) => {
-            drag.current = null;
-            e.currentTarget.style.transform = "";
-            delete e.currentTarget.dataset.dragging;
+            startDrag(t.id, e.clientX, e.clientX - e.currentTarget.getBoundingClientRect().left);
           }}
           onAuxClick={(e) => {
             if (e.button === 1) {

@@ -21,6 +21,7 @@ import {
   FLOAT_MAX,
   FLOAT_MIN,
   GAME_DEFAULT,
+  GAME_EDGE,
   SIDEBAR_ICONS,
   clampBox,
   dropFloat,
@@ -174,6 +175,14 @@ function placeName(address: string, account: PlayAccount | null): string {
   return view ? nameOfView(address) : pageName(address, toolName(toolForAddress(address)));
 }
 
+/** A kept place, as a tab can show it: the front door is The Square, and a part of the window is no place. */
+function keptPlace(address: string): string | null {
+  const path = pathOf(address);
+  if (path === "/" || path === "/play" || path === "/title") return HOME;
+  if (OVERLAYS.has(path)) return null;
+  return normaliseAddress(path === "/join" ? "/register" : address);
+}
+
 function readKeptStage(raw: string | null) {
   let v: Record<string, unknown> = {};
   try {
@@ -183,7 +192,7 @@ function readKeptStage(raw: string | null) {
     /* nothing kept, or something unreadable: the defaults */
   }
   return {
-    tabs: readTabs(v.tabs, HOME, normaliseAddress),
+    tabs: readTabs(v.tabs, HOME, keptPlace),
     game: readGame(v.game),
     drawer: DRAWERS.includes(v.drawer as DrawerTab) ? (v.drawer as DrawerTab) : null,
     sidebarOpen: typeof v.sidebarOpen === "boolean" ? v.sidebarOpen : true,
@@ -238,7 +247,7 @@ export default function StageApp(props: Props) {
     if (next === tabsRef.current) return false;
     tabsRef.current = next;
     setTabsState(next);
-    setRecent((r) => recentAfter(r, next.active));
+    setRecent((r) => recentAfter(r.filter((id) => next.tabs.some((x) => x.id === id)), next.active));
     return true;
   }, []);
 
@@ -375,7 +384,11 @@ export default function StageApp(props: Props) {
   // ---- load what this browser kept; refuse to run inside a frame of ourselves
 
   /* eslint-disable react-hooks/set-state-in-effect -- what the browser kept is readable only after hydration */
+  const startedOnce = useRef(false);
   useEffect(() => {
+    // Once: new props from a refetched /play tree must not rebuild the tabs or end the game.
+    if (startedOnce.current) return;
+    startedOnce.current = true;
     if (window.top !== window.self) {
       setNested(true);
       return;
@@ -391,7 +404,9 @@ export default function StageApp(props: Props) {
     // A phone's drawer covers the page: it starts closed there.
     setDrawer(isPhoneNow() ? null : kept.drawer);
     setSidebarOpen(kept.sidebarOpen);
-    setGameState({ ...kept.game, on: gameOnAtStart(props.start, kept.game.on) });
+    // The front door docks the game, unless it was closed when the page was last left.
+    const on = gameOnAtStart(props.start, kept.game.on);
+    setGameState({ ...kept.game, on, floating: on ? false : kept.game.floating });
 
     // The tabs this browser kept come back. A link to a place adds a tab for
     // it, unless one already shows it.
@@ -404,7 +419,10 @@ export default function StageApp(props: Props) {
       if (to !== null) {
         const showing = tabShowing(t, to);
         const added = showing ? switchTab(t, showing) : openTab(t, to, t.tabs[t.tabs.length - 1].id);
-        t = added === t && !showing ? moveOn(t, t.active, to) : added;
+        if (added === t && !showing) {
+          say(`You had ${TAB_MAX} tabs, the most there can be, so this one opened in place of the tab you were on.`);
+          t = moveOn(t, t.active, to);
+        } else t = added;
       }
     }
     tabsRef.current = t;
@@ -427,7 +445,7 @@ export default function StageApp(props: Props) {
       /* first visit, or something unreadable: keep the defaults */
     }
     setReady(true);
-  }, [props.worlds, props.invite, props.start, resolve, writeEntry]);
+  }, [props.worlds, props.invite, props.start, resolve, writeEntry, say]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -524,7 +542,9 @@ export default function StageApp(props: Props) {
       if (to === null) return;
       const next = popTo(tabsRef.current, entry, to);
       apply(next);
-      if (!entry) writeEntry(next, "replace");
+      // An entry whose tab or step is gone is rewritten as where it led, so a later visit lands exactly.
+      const shown = activeOf(next);
+      if (!entry || entry.tab !== shown.id || entry.at !== shown.trail.at) writeEntry(next, "replace");
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -662,9 +682,9 @@ export default function StageApp(props: Props) {
         switchWorld(named.id); // asks first when the game is running
         return;
       }
-      setGame({ on: true });
+      setGameState((g) => (g.on ? g : { ...g, on: true, floating: false }));
     },
-    [props.worlds, settings.world, switchWorld, setGame],
+    [props.worlds, settings.world, switchWorld],
   );
 
   // ---- the window's size, which decides each column's room
@@ -733,37 +753,53 @@ export default function StageApp(props: Props) {
 
   // ---- dragging: the divider, the floating game and its grip
 
-  const press = useRef<{ x: number; y: number; box: Box; width: number; moved: boolean } | null>(null);
+  /**
+   * The press being dragged, kept in a ref: a fast release can arrive before
+   * the drawing that its last move asked for, so the handlers never read the
+   * drawn `drag`.
+   */
+  const press = useRef<{ kind: Drag["kind"]; x: number; y: number; box: Box; width: number; moved: boolean } | null>(null);
+  const release = () => {
+    press.current = null;
+    setDrag(null);
+  };
+  /** Ends a drag however the pointer goes: let go, cancelled, or its capture lost. */
+  const ending = { onPointerCancel: release, onLostPointerCapture: release };
+  const capture = (e: React.PointerEvent<HTMLElement>) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* a pointer already gone: the drag ends on its own */
+    }
+  };
 
   const dividerHandlers = {
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.button !== 0) return;
-      e.currentTarget.setPointerCapture(e.pointerId);
-      e.currentTarget.dataset.dragging = "true";
+      capture(e);
+      press.current = { kind: "divider", x: e.clientX, y: e.clientY, box: floatBox, width: 0, moved: true };
       setDrag({ kind: "divider" });
     },
     onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => {
-      if (drag?.kind !== "divider" || !mainRef.current) return;
+      if (press.current?.kind !== "divider" || !mainRef.current) return;
       const r = mainRef.current.getBoundingClientRect();
       const width = gameState.side === "right" ? r.right - e.clientX : e.clientX - r.left;
       setGame({ dockWidth: Math.round(clamp(width, DOCK_MIN, DOCK_MAX)) });
     },
-    onPointerUp: (e: React.PointerEvent<HTMLDivElement>) => {
-      delete e.currentTarget.dataset.dragging;
-      setDrag(null);
-    },
+    onPointerUp: release,
+    ...ending,
     onDoubleClick: () => setGame({ dockWidth: DOCK_MAX }),
   };
 
   const floatHandlers = {
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
       if (e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
-      e.currentTarget.setPointerCapture(e.pointerId);
-      press.current = { x: e.clientX, y: e.clientY, box: floatBox, width: 0, moved: false };
+      capture(e);
+      press.current = { kind: "float", x: e.clientX, y: e.clientY, box: floatBox, width: 0, moved: false };
     },
     onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
       const p = press.current;
-      if (!p) return;
+      if (p?.kind !== "float") return;
       const dx = e.clientX - p.x;
       const dy = e.clientY - p.y;
       if (!p.moved && Math.hypot(dx, dy) < DRAG_START) return;
@@ -771,40 +807,36 @@ export default function StageApp(props: Props) {
       const box = clampBox({ ...p.box, left: p.box.left + dx, top: p.box.top + dy }, main);
       setDrag({ kind: "float", box, near: phone ? null : nearEdge(box, main) });
     },
-    onPointerUp: () => {
+    onPointerUp: (e: React.PointerEvent<HTMLElement>) => {
       const p = press.current;
-      press.current = null;
-      if (!p?.moved || drag?.kind !== "float") return;
-      const where = dropFloat(drag.box, main, phone);
-      if ("dock" in where) setGame({ floating: false, side: where.dock });
-      else setGame({ corner: where.corner });
-      setDrag(null);
+      if (p?.kind === "float" && p.moved) {
+        const box = clampBox({ ...p.box, left: p.box.left + e.clientX - p.x, top: p.box.top + e.clientY - p.y }, main);
+        const where = dropFloat(box, main, phone);
+        if ("dock" in where) setGame({ floating: false, side: where.dock });
+        else setGame({ corner: where.corner });
+      }
+      release();
     },
-    onPointerCancel: () => {
-      press.current = null;
-      setDrag(null);
-    },
+    ...ending,
   };
 
   const gripHandlers = {
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.button !== 0) return;
       e.stopPropagation();
-      e.currentTarget.setPointerCapture(e.pointerId);
-      press.current = { x: e.clientX, y: e.clientY, box: floatBox, width: floatBox.width, moved: true };
+      capture(e);
+      press.current = { kind: "resize", x: e.clientX, y: e.clientY, box: floatBox, width: floatBox.width, moved: true };
       setDrag({ kind: "resize" });
     },
     onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => {
       const p = press.current;
-      if (!p || drag?.kind !== "resize") return;
+      if (p?.kind !== "resize") return;
       // The grip faces the page: pulled towards it, the game grows from its corner.
       const sign = gameState.corner === "tr" || gameState.corner === "br" ? -1 : 1;
       setGame({ floatWidth: Math.round(clamp(p.width + sign * (e.clientX - p.x), FLOAT_MIN, FLOAT_MAX)) });
     },
-    onPointerUp: () => {
-      press.current = null;
-      setDrag(null);
-    },
+    onPointerUp: release,
+    ...ending,
   };
 
   // ---- the tab shown
@@ -1059,7 +1091,7 @@ export default function StageApp(props: Props) {
     return (
       <aside
         className={`${st.drawer} ${phone && !drawerUnder ? st.drawerSheet : ""} ${floats ? st.drawerFloat : ""}`}
-        style={phone ? undefined : floats ? { width: DRAWER_W, right: docked && gameState.side === "right" ? widths.game : 0 } : { width: widths.drawer }}
+        style={phone ? undefined : floats ? { width: DRAWER_W, right: docked && !full && gameState.side === "right" ? widths.game + GAME_EDGE : 0 } : { width: widths.drawer }}
         aria-label={DRAWER_NAMES[drawer]}
       >
         <div className={st.drawerTabs} role="tablist" aria-label="Chat and tools">
@@ -1173,8 +1205,11 @@ export default function StageApp(props: Props) {
           type="button"
           className={`${st.playBtn} ${gameOn ? "" : st.playBtnOff}`}
           aria-pressed={docked}
-          title={!gameOn ? `Start the game on ${world?.name ?? "the first world"}` : docked ? "Minimise the game: it floats small over the page, still running" : "Dock the game beside the page"}
-          onClick={() => (!gameOn ? setGame({ on: true }) : setGame({ floating: !gameState.floating }))}
+          title={!gameOn ? `Start the game on ${world?.name ?? "the first world"}` : docked ? "The game: click to type in it" : "Dock the game beside the page"}
+          onClick={() => {
+            if (!gameOn || gameState.floating) setGame({ on: true, floating: false });
+            else document.querySelector<HTMLIFrameElement>('iframe[title="The game"]')?.focus();
+          }}
         >
           {gameOn ? <span className={s.gameDot} aria-hidden /> : <I.Play size={16} />}
           {gameOn ? "Game" : "Play"}
@@ -1236,7 +1271,7 @@ export default function StageApp(props: Props) {
             {gameOn ? (
               <MenuItem icon={<I.CloseLine />} label="Close the game…" hint="asks first" tone="red" onClick={() => { setMenu(null); requestCloseGame(); }} />
             ) : (
-              <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Start the game" hint={world?.name} onClick={() => { setMenu(null); setGame({ on: true }); }} />
+              <MenuItem icon={<img src="/play/img/appicon.png" alt="" />} label="Start the game" hint={world?.name} onClick={() => { setMenu(null); setGame({ on: true, floating: false }); }} />
             )}
           </div>
         ) : null}
@@ -1299,8 +1334,7 @@ export default function StageApp(props: Props) {
         {/* Each tab drawn is never unmounted while it is among the recent ones, only hidden, so it keeps its place. */}
         <div
           className={st.pageCol}
-          // A docked game's column draws its edge outside its width, so a full-size game fits it exactly: the page gives up those 2px.
-          style={phone ? { display: drawerUnder ? "none" : undefined } : { width: Math.max(0, widths.page - (docked && !full ? 2 : 0)), display: widths.page === 0 ? "none" : undefined }}
+          style={phone ? { display: drawerUnder ? "none" : undefined } : { width: widths.page, display: widths.page === 0 ? "none" : undefined }}
         >
           {begun ? mounted.map(renderStage) : null}
 
@@ -1312,7 +1346,7 @@ export default function StageApp(props: Props) {
                 <b>The game</b>
                 <span>{world?.name ?? "World 1"}, at its login screen</span>
               </div>
-              <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => setGame({ on: true })}>
+              <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => setGame({ on: true, floating: false })}>
                 Play
               </button>
               <button type="button" className={s.iconBtn} title="Hide this card (Play stays in the bar)" aria-label="Hide" onClick={() => setOfferPlay(false)}>

@@ -41,6 +41,8 @@ export const FLOAT_HEAD = 26;
 export const SNAP = 8;
 /** Dropped this close to a side, a floating game docks there. */
 export const DOCK_EDGE = 40;
+/** A docked game's column draws its edge outside its width, so a full-size game fits it exactly. */
+export const GAME_EDGE = 2;
 export const SIDEBAR_W = 200;
 export const SIDEBAR_ICONS = 48;
 export const DRAWER_W = 320;
@@ -58,7 +60,7 @@ export type Widths = {
   /** The drawer's column; 0 when it is shut, or floats over the page's edge. */
   readonly drawer: number;
   readonly drawerFloats: boolean;
-  /** The docked game's column; 0 when it floats or is off. */
+  /** The docked game's column, its edge (`GAME_EDGE`) not counted; 0 when it floats or is off. */
   readonly game: number;
   /** No room for the page beside even the smallest game: the game takes the window. */
   readonly full: boolean;
@@ -74,9 +76,10 @@ export type Widths = {
 export function widthsFor(o: { width: number; game: GameState; sidebarOpen: boolean; drawer: boolean }): Widths {
   const { width } = o;
   let game = o.game.on && !o.game.floating ? clamp(o.game.dockWidth, DOCK_MIN, DOCK_MAX) : 0;
+  const edge = game > 0 ? GAME_EDGE : 0;
   if (game > 0) {
-    game = Math.min(game, Math.max(DOCK_MIN, width - SIDEBAR_ICONS - PAGE_MIN));
-    if (width - game - SIDEBAR_ICONS < PAGE_MIN) {
+    game = Math.min(game, Math.max(DOCK_MIN, width - edge - SIDEBAR_ICONS - PAGE_MIN));
+    if (width - game - edge - SIDEBAR_ICONS < PAGE_MIN) {
       return { sidebar: 0, sidebarAuto: true, page: 0, drawer: 0, drawerFloats: o.drawer, game: width, full: true };
     }
   }
@@ -84,15 +87,16 @@ export function widthsFor(o: { width: number; game: GameState; sidebarOpen: bool
   let sidebarAuto = false;
   let drawer = o.drawer ? DRAWER_W : 0;
   let drawerFloats = false;
-  if (width - game - sidebar - drawer < PAGE_MIN && sidebar === SIDEBAR_W) {
+  const room = () => width - game - edge - sidebar - drawer;
+  if (room() < PAGE_MIN && sidebar === SIDEBAR_W) {
     sidebar = SIDEBAR_ICONS;
     sidebarAuto = true;
   }
-  if (width - game - sidebar - drawer < PAGE_MIN && drawer > 0) {
+  if (room() < PAGE_MIN && drawer > 0) {
     drawer = 0;
     drawerFloats = true;
   }
-  return { sidebar, sidebarAuto, page: Math.max(0, width - game - sidebar - drawer), drawer, drawerFloats, game, full: false };
+  return { sidebar, sidebarAuto, page: Math.max(0, room()), drawer, drawerFloats, game, full: false };
 }
 
 /** A floating game `width` wide is this tall: its picture, and its head. */
