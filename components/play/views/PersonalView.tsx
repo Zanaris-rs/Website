@@ -112,41 +112,31 @@ export function AccountPane({ data }: { data: AccountView }) {
 
 // ---------------------------------------------------------------- your log
 
+/**
+ * The editor's own tabs: what your log shows. Your clan (Your clan › Manage)
+ * and your records are places of their own, reached from the list of places,
+ * so they draw no tabs here.
+ */
 const OWNER_TABS = [
   ["/account/adventurer-log/character", "Character"],
-  ["/account/adventurer-log/clan", "Clan"],
-  ["/account/records", "Records"],
   ["/account/adventurer-log", "Log settings"],
 ] as const;
 
-function ownerTab(data: OwnerView): string {
-  switch (data.page) {
-    case "records":
-      return "/account/records";
-    case "settings":
-      return "/account/adventurer-log";
-    case "clan":
-      return "/account/adventurer-log/clan";
-    default:
-      return "/account/adventurer-log/character";
-  }
-}
-
 export function OwnerPane({ data }: { data: OwnerView }) {
+  const editing = data.page !== "records" && data.page !== "clan";
   return (
     <Personal
       tabs={
-        <>
-          <Tabs items={OWNER_TABS} current={ownerTab(data)} />
-          <div className={v.personalNote}>
-            <span>
-              You’re editing <b>your Adventurer Log</b>. What you save shows on it straight away, to everyone who opens it.
-            </span>
-            <a className={v.personalOut} href={logHref(data.username)}>
-              See your log
-            </a>
-          </div>
-        </>
+        editing ? (
+          <>
+            <Tabs items={OWNER_TABS} current={data.page === "settings" ? "/account/adventurer-log" : "/account/adventurer-log/character"} />
+            <div className={v.personalNote}>
+              <span>
+                You’re editing <b>your Adventurer Log</b>. What you save shows on it straight away, to everyone who opens it.
+              </span>
+            </div>
+          </>
+        ) : null
       }
     >
       <OwnerBody data={data} />
