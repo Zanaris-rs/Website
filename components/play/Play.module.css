@@ -663,24 +663,26 @@
 }
 
 /*
- * A seam: the gap between two panes, and the handle that resizes them. Like
- * the kit's `.grip`, it paints nothing at rest (the dark gap is the divider)
- * and lights under the pointer or the keyboard.
+ * A seam: the gap between two panes, and the handle that resizes them. A
+ * slim dark gap with a short dotted grip at its middle, so it reads as
+ * something to pull; under the pointer or the keyboard the gap lights gold
+ * along its length and the grip with it.
  */
 .seamX,
 .seamY {
   flex: none;
   touch-action: none;
   position: relative;
+  transition: background-color 0.12s;
 }
 
 .seamX {
-  width: 6px;
+  width: 4px;
   cursor: ew-resize;
 }
 
 .seamY {
-  height: 6px;
+  height: 4px;
   cursor: ns-resize;
 }
 
@@ -689,22 +691,52 @@
 .seamY::before {
   content: "";
   position: absolute;
-  inset: 0 -3px;
+  inset: 0 -4px;
+  z-index: 6;
 }
 
 .seamY::before {
-  inset: -3px 0;
+  inset: -4px 0;
 }
 
-/* The kit's grip, exactly: a seam under the pointer lights, but is not a button. */
+/* The grip: three dots across the middle of the gap. */
+.seamX::after,
+.seamY::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.12s, background-color 0.12s;
+}
+
+.seamX::after {
+  width: 2px;
+  height: 18px;
+  background: radial-gradient(circle, var(--dim) 0.9px, transparent 1.1px) 0 0 / 2px 6px repeat-y;
+}
+
+.seamY::after {
+  width: 18px;
+  height: 2px;
+  background: radial-gradient(circle, var(--dim) 0.9px, transparent 1.1px) 0 0 / 6px 2px repeat-x;
+}
+
 .seamX:hover,
 .seamY:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 225, 57, 0.32);
+}
+
+.seamX:hover::after,
+.seamY:hover::after {
+  opacity: 0;
 }
 
 .seamX:active,
 .seamY:active {
-  background: rgba(255, 225, 57, 0.45);
+  background: rgba(255, 225, 57, 0.7);
 }
 
 .seamX:focus-visible,
@@ -764,7 +796,8 @@
   min-height: 0;
   min-width: 0;
   background: var(--stone);
-  border: 2px solid var(--ed);
+  /* PANE_BORDER in tree.ts: the game's room is counted with it. */
+  border: 1px solid var(--ed);
   border-top-color: var(--el);
   border-left-color: var(--el);
   position: relative;
@@ -781,6 +814,20 @@
   }
   100% {
     box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* A pane a link changed beside the one clicked: a soft glow, no tag. */
+.flashQuiet {
+  animation: flashQuiet 0.9s ease-out 1;
+}
+
+@keyframes flashQuiet {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(255, 225, 57, 0.7), 0 0 10px rgba(255, 225, 57, 0.22);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px transparent, 0 0 0 transparent;
   }
 }
 
@@ -1173,13 +1220,20 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: help;
   padding: 1px 6px;
   background: rgba(255, 152, 31, 0.12);
   border: 1px solid rgba(255, 152, 31, 0.45);
   color: var(--warn);
-  font-size: 11px;
+  font: 11px Arial, sans-serif;
   white-space: nowrap;
+}
+
+button.cropped {
+  cursor: pointer;
+}
+
+button.cropped:hover {
+  background: rgba(255, 152, 31, 0.24);
 }
 
 .noteLive {
@@ -1807,6 +1861,7 @@ table.table tr:last-child td {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flashQuiet,
   .flash,
   .clockAlarm,
   .note {

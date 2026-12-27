@@ -35,7 +35,8 @@ import {
   openFromList,
   canDrop,
   closedFrom,
-  fitGame,
+  fitGameExactly,
+  gameIsFitted,
   reopen,
   closeGame,
   closeLeaf,
@@ -74,7 +75,7 @@ import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
 import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail } from "@/lib/play/views";
-import { SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
+import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
 
@@ -160,8 +161,11 @@ type Menu =
   /** A phone's list of everything, from the bar. */
   | { kind: "places" };
 
-/** How an opening was asked for: a click's own way, a new pane, a new tab, or this pane (`into`). */
-type OpenOpts = { history?: boolean; how?: PickHow; side?: "right" | "bottom"; near?: string; into?: string };
+/**
+ * How an opening was asked for: a click's own way, a new pane, a new tab,
+ * this pane (`into`), or the pane of its kind for a link clicked in `linkFrom`.
+ */
+type OpenOpts = { history?: boolean; how?: PickHow; side?: "right" | "bottom"; near?: string; into?: string; linkFrom?: string };
 
 type Action = { label: string; tone?: "red" | "quiet"; run?: () => void };
 type Dialog = { title: string; body: React.ReactNode; actions: Action[]; /** The body has a field to type in, which takes focus. */ field?: boolean };
@@ -169,7 +173,8 @@ type Note = { id: number; text: React.ReactNode; tone: "ok" | "bad"; undo?: () =
 type Box = { left: number; top: number; width: number; height: number };
 /** A dashed box over the panes: where something would open, or land. */
 type Ghost = { box: Box; label: string; tone: "open" | "here" | "no" };
-type Flash = { leafId: string; label: string; seq: number };
+/** `quiet`: a soft glow and no tag, for a pane a link changed beside the one clicked. */
+type Flash = { leafId: string; label: string; seq: number; quiet?: boolean };
 /** A pane beside another, found from where they are drawn: what "Swap with" offers, for those not dragging. */
 type Neighbour = { side: "left" | "right" | "above" | "below"; leafId: string };
 
@@ -183,6 +188,14 @@ const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
 const DRAG_START = 4;
 
 let noteId = 0;
+
+/** The places whose panes hold forms: typing in one leaves something to save. */
+const EDITING_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages"]);
+
+/** How a plain click on a link in the pane `leafId` opens, by the setting. */
+function linkOpts(linkTo: Settings["linkTo"], leafId: string): OpenOpts {
+  return linkTo === "pane" ? { near: leafId } : linkTo === "here" ? { into: leafId } : { linkFrom: leafId };
+}
 
 /** Which part of Edit your log a page is, for the pane's title. */
 const OWNER_PAGE_NAMES: Record<string, string> = {
@@ -218,7 +231,7 @@ export default function PlayApp(props: Props) {
   const [nested, setNested] = useState(false);
   const [account, setAccount] = useState(props.account);
   const [invite, setInvite] = useState(props.invite);
-  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true, links: "here" }));
+  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true, linkTo: "match" }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
@@ -298,9 +311,27 @@ export default function PlayApp(props: Props) {
   const say = useCallback((text: React.ReactNode, tone: Note["tone"] = "ok", undo?: () => void) => {
     setNote({ id: ++noteId, text, tone, undo });
   }, []);
-  const flashOn = useCallback((leafId: string | null | undefined, label: string) => {
+  const ask = useCallback((d: Dialog) => {
+    setMenu(null);
+    setDialog(d);
+  }, []);
+
+  /**
+   * When each pane was last used (a press in it, or the app pointing at it),
+   * higher being later: a link goes to the pane of its kind used last.
+   */
+  const used = useRef<Record<string, number>>({});
+  const useSeq = useRef(0);
+  /**
+   * Panes holding a form someone has typed in and not saved, with what each
+   * showed then: a link asks before replacing one. An entry whose pane has
+   * since shown something else counts for nothing.
+   */
+  const dirty = useRef(new Map<string, string>());
+  const flashOn = useCallback((leafId: string | null | undefined, label: string, quiet?: boolean) => {
     if (!leafId) return;
-    setFlash((f) => ({ leafId, label, seq: (f?.seq ?? 0) + 1 }));
+    used.current[leafId] = ++useSeq.current;
+    setFlash((f) => ({ leafId, label, seq: (f?.seq ?? 0) + 1, quiet }));
     // A pane pointed at is seen: another pane filling the tab steps aside.
     setMaxLeaf((m) => (m && m.leaf !== leafId ? null : m));
     // Every pane the app opens or points at is flashed: on a phone it is shown.
@@ -339,13 +370,14 @@ export default function PlayApp(props: Props) {
       setNote({ id: ++noteId, tone: "ok", text: <>The game is starting at its login screen in the <b>{where.name}</b> tab (the green dot).</> });
     }
     try {
-      const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as Partial<Settings> | null;
+      const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as (Partial<Settings> & { links?: unknown }) | null;
       if (raw && typeof raw === "object") {
         setSettingsState((cur) => ({
           world: typeof raw.world === "number" && props.worlds.some((w) => w.id === raw.world) ? raw.world : cur.world,
           nick: typeof raw.nick === "string" ? raw.nick.slice(0, 30) : cur.nick,
           sound: typeof raw.sound === "boolean" ? raw.sound : cur.sound,
-          links: raw.links === "pane" || raw.links === "here" ? raw.links : cur.links,
+          // `linkTo` replaced `links`, whose default was "here": only a chosen "pane" carries over.
+          linkTo: raw.linkTo === "match" || raw.linkTo === "here" || raw.linkTo === "pane" ? raw.linkTo : raw.links === "pane" ? "pane" : cur.linkTo,
         }));
       }
     } catch {
@@ -399,7 +431,7 @@ export default function PlayApp(props: Props) {
       // A first visit's layout gives the game the room its client draws in, if the window allows.
       if (fitPending.current && r.width > 0 && r.height > 0) {
         fitPending.current = false;
-        setState((st) => fitGame(st, { width: r.width, height: r.height }));
+        setState((st) => fitGameExactly(st, { width: r.width, height: r.height }));
       }
     });
     observer.observe(el);
@@ -760,11 +792,42 @@ export default function PlayApp(props: Props) {
    * own trail; otherwise it opens in a pane of its own (`openAddress`). Works
    * from the latest state, so two calls in one event both land.
    */
+  /** `openAt` itself, for an answer to its own question to call again. */
+  const openAgain = useRef<(address: string, opts: OpenOpts) => void>(() => {});
   const openAt = useCallback(
     (address: string, opts: OpenOpts = {}) => {
       setMenu(null);
       const before = stateRef.current;
-      const r = openAddress(before, address, sizeNow(), opts);
+      const match = opts.linkFrom ? { from: opts.linkFrom, used: { ...used.current }, you: account?.username ?? null } : undefined;
+      const r = openAddress(before, address, sizeNow(), { ...opts, match });
+      // A pane with a form typed in and not saved is never replaced unasked.
+      const replacing = r.placement.kind === "fill" ? r.leafId : null;
+      const held = replacing ? findLeaf(activeTab(before).root, replacing)?.content : undefined;
+      if (replacing && held !== undefined && dirty.current.get(replacing) === held) {
+        const heldName = held !== "game" && held !== "empty" ? nameOf(held) : "that pane";
+        const toName = nameOf(toolForAddress(address));
+        ask({
+          title: "Discard your changes?",
+          body: (
+            <p>
+              <b>{heldName}</b> has changes you haven’t saved. {toName === heldName ? <>Going to another of its pages</> : <>Opening <b>{toName}</b> there</>} loses them.
+            </p>
+          ),
+          actions: [
+            { label: "Keep editing", tone: "quiet", run: () => flashOn(replacing, "Unsaved", true) },
+            { label: "Open in a new pane", run: () => openAgain.current(address, { near: opts.linkFrom ?? replacing, history: opts.history }) },
+            {
+              label: "Discard and open",
+              tone: "red",
+              run: () => {
+                dirty.current.delete(replacing);
+                openAgain.current(address, opts);
+              },
+            },
+          ],
+        });
+        return;
+      }
       if (r.placement.kind === "full") {
         openInNewTab(toolForAddress(address), true);
         if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
@@ -777,23 +840,33 @@ export default function PlayApp(props: Props) {
         const to = addressOfTool(toolForAddress(address));
         if (from && to && from !== to) setViewTrails((t) => ({ ...t, [leafId]: pushTrail(t[leafId], from, to) }));
       }
+      if (leafId && r.placement.kind === "fill") dirty.current.delete(leafId);
       stateRef.current = r.state;
       setState(r.state);
-      flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+      // A link that moved its own pane on needs no flash: the pane changing is
+      // the sign, where you are looking. One that changed another pane of its
+      // kind glows softly there.
+      const ownPane = opts.linkFrom !== undefined && leafId === opts.linkFrom && r.placement.kind === "fill";
+      if (ownPane) used.current[leafId] = ++useSeq.current;
+      else if (r.placement.kind === "fill" && r.placement.matched) flashOn(leafId, "", true);
+      else flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
-    [setState, flashOn, sizeNow, showAddress, openInNewTab],
+    [setState, flashOn, sizeNow, showAddress, openInNewTab, ask, nameOf, account],
   );
+  useEffect(() => {
+    openAgain.current = openAt;
+  });
 
   /** A framed page's link to a place the app draws: opened as any link in that pane is. */
   const openViewFromPage = useCallback(
     (path: string, leafId: string): boolean => {
       const target = linkTarget(path, "/", window.location.origin);
       if (target.kind !== "pane") return false;
-      openAt(target.address, settings.links === "pane" ? { near: leafId } : { into: leafId });
+      openAt(target.address, linkOpts(settings.linkTo, leafId));
       return true;
     },
-    [openAt, settings.links],
+    [openAt, settings.linkTo],
   );
 
   /** A native pane shows `address` instead, keeping its place on its own trail. */
@@ -936,7 +1009,59 @@ export default function PlayApp(props: Props) {
   // A log saved anywhere in the app (Edit your log, a reply) is read again
   // wherever a log is open, so what you see is what visitors see.
   const [logStamp, setLogStamp] = useState(0);
-  useEffect(() => watchLogWrites(() => setLogStamp((n) => n + 1)), []);
+  useEffect(
+    () =>
+      watchLogWrites(
+        () => setLogStamp((n) => n + 1),
+        // Any save that answered well: the pane used last (where Save was
+        // pressed) has nothing unsaved any more.
+        () => {
+          const last = Object.entries(used.current).sort((a, b) => b[1] - a[1])[0];
+          if (last) dirty.current.delete(last[0]);
+        },
+      ),
+    [],
+  );
+
+  // Which pane was used last, and which hold a form typed in and not saved.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const leafOfEl = (el: EventTarget | null) => (el instanceof Element ? (el.closest("[data-leaf]")?.getAttribute("data-leaf") ?? null) : null);
+    const touch = (id: string | null) => {
+      if (id) used.current[id] = ++useSeq.current;
+    };
+    const onPress = (e: PointerEvent) => touch(leafOfEl(e.target));
+    // A press inside a framed page never reaches this document; the window
+    // losing focus to that frame says which pane it was.
+    const onBlur = () => window.setTimeout(() => touch(leafOfEl(document.activeElement)), 0);
+    const onInput = (e: Event) => {
+      const t = e.target;
+      if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement)) return;
+      if (t instanceof HTMLInputElement && (t.type === "search" || t.type === "hidden")) return;
+      const id = leafOfEl(t);
+      const content = id ? findLeaf(activeTab(stateRef.current).root, id)?.content : undefined;
+      const at = content && content !== "game" && content !== "empty" ? addressOfTool(content) : null;
+      const kind = at === null ? null : viewOf(at)?.kind;
+      if (id && content && kind && EDITING_KINDS.has(kind)) dirty.current.set(id, content);
+    };
+    const onSubmit = (e: Event) => {
+      const id = leafOfEl(e.target);
+      if (id) dirty.current.delete(id);
+    };
+    root.addEventListener("pointerdown", onPress, true);
+    root.addEventListener("input", onInput, true);
+    root.addEventListener("change", onInput, true);
+    root.addEventListener("submit", onSubmit, true);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      root.removeEventListener("pointerdown", onPress, true);
+      root.removeEventListener("input", onInput, true);
+      root.removeEventListener("change", onInput, true);
+      root.removeEventListener("submit", onSubmit, true);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, [ready]);
 
   // The address the browser opened opens here, once the window is laid out:
   // a one-off step from the page's own address, like the invite below.
@@ -976,11 +1101,6 @@ export default function PlayApp(props: Props) {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, [openPlace, viewTrails, stepTrail]);
-
-  const ask = useCallback((d: Dialog) => {
-    setMenu(null);
-    setDialog(d);
-  }, []);
 
   /** Puts back what was there before a close, if the game is where it was then. */
   const undoTo = useCallback(
@@ -1129,7 +1249,7 @@ export default function PlayApp(props: Props) {
           run: () => {
             const fresh = initialState();
             // The frame is the page's, not the pane's: a new pane for it doesn't reload it.
-            setState(gameLeaf(stateRef.current) ? fitGame(fresh, sizeNow()) : closeGame(fresh));
+            setState(gameLeaf(stateRef.current) ? fitGameExactly(fresh, sizeNow()) : closeGame(fresh));
           },
         },
       ],
@@ -1246,8 +1366,18 @@ export default function PlayApp(props: Props) {
   /** Every split of the tab even again, the game then given its room. */
   const resetSizes = useCallback(() => {
     setMenu(null);
-    setState((st) => fitGame(evenAll(st), sizeNow()));
+    setState((st) => fitGameExactly(evenAll(st), sizeNow()));
   }, [setState, sizeNow]);
+
+  /** The game's pane back to its client's size, the panes beside it taking up the difference. */
+  const fitTheGame = useCallback(() => {
+    setMenu(null);
+    const before = stateRef.current;
+    const next = fitGameExactly(before, sizeNow());
+    setState(next);
+    if (!gameIsFitted(next, sizeNow())) say("The window is too small to show the whole game beside these panes. Close one, or make the window bigger.", "bad");
+    else flashOn(gameLeaf(next)?.id, "Fitted to the game", true);
+  }, [setState, sizeNow, say, flashOn]);
 
   /** A sidebar entry: the game shown or brought here, a helper beside it, a place in a pane of its own. */
   const pickEntry = useCallback(
@@ -1356,6 +1486,9 @@ export default function PlayApp(props: Props) {
       e.preventDefault();
       const container = e.currentTarget.parentElement;
       if (!container) return;
+      // Held by the seam: a quick pull over the game's frame, before the
+      // shield is up, would otherwise send the moves into the frame.
+      e.currentTarget.setPointerCapture(e.pointerId);
       const cells = [...container.children].filter((el) => el.hasAttribute("data-cell"));
       const across = node.axis === "x";
       const whole = container.getBoundingClientRect();
@@ -1583,7 +1716,7 @@ export default function PlayApp(props: Props) {
       address,
       account,
       stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
-      open: (to) => openAt(to, settings.links === "pane" ? { near: leafId } : { into: leafId }),
+      open: (to) => openAt(to, linkOpts(settings.linkTo, leafId)),
       openNew: (to) => openPlace(to, { how: "tab" }),
       openPane: (to) => openAt(to, { near: leafId }),
       replace: (to) => replaceHere(leafId, to),
@@ -1762,10 +1895,10 @@ export default function PlayApp(props: Props) {
             <img src="/play/img/appicon.png" alt="" />
             <span className={s.pn}>Game</span>
             <span className={s.pm}>{world ? `${world.name} · ${world.region}` : "No world"}</span>
-            {rect && (rect.width < 764.5 || rect.height < 524.5) ? (
-              <span className={s.cropped} title="The game draws at 765×503, so part of it is cut off here. Make this pane bigger, or choose Auto Sizing under the game to shrink it to fit.">
-                cropped
-              </span>
+            {rect && (rect.width < GAME_CLIENT.x - 1 || rect.height < GAME_CLIENT.y - 1.5) ? (
+              <button type="button" className={s.cropped} onClick={fitTheGame} title="The game draws at 765×503, so part of it is cut off here. Click to fit this pane to the game, or choose Auto Sizing under the game to shrink it to fit.">
+                cropped · fit
+              </button>
             ) : null}
             <span className={s.psp} />
             <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
@@ -1988,6 +2121,7 @@ export default function PlayApp(props: Props) {
                 flashOn(m.leafId, "Moved here");
               }} />
           : null}
+        {target.content === "game" ? <MenuItem icon={<I.ToBig />} label="Fit to the game" hint="765×503, no scrollbars" onClick={fitTheGame} /> : null}
         {target.content === "game" ? <MenuItem icon={iconFor("worlds")} label="Switch world…" onClick={() => open("worlds")} /> : null}
         {target.content !== "game" && target.content !== "empty" && addressOfTool(target.content) !== null ? (
           <MenuItem icon={<I.Copy />} label="Copy link" onClick={() => copy(`${window.location.origin}${historyUrl(addressOfTool(target.content as ToolId))}`, "link")} />
@@ -2711,13 +2845,14 @@ function Pane({
 }) {
   const ref = useRef<HTMLElement>(null);
   const seq = flash?.seq ?? 0;
+  const quiet = flash?.quiet ?? false;
   useEffect(() => {
     const el = ref.current;
     if (!el || !seq) return;
-    el.classList.remove(s.flash);
+    el.classList.remove(s.flash, s.flashQuiet);
     void el.offsetWidth;
-    el.classList.add(s.flash);
-  }, [seq]);
+    el.classList.add(quiet ? s.flashQuiet : s.flash);
+  }, [seq, quiet]);
   return (
     // Off a phone's one shown pane it stays mounted, only undrawn: a page keeps
     // its place and the chat its connection.
@@ -2726,7 +2861,7 @@ function Pane({
         {header}
       </header>
       {children}
-      {flash ? (
+      {flash && !flash.quiet && flash.label ? (
         <span className={s.flashTag} key={flash.seq} aria-hidden>
           {flash.label}
         </span>
