@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 #
-# Rebuild the two files /worldmap needs:
+# Rebuild the files the world map needs:
 #
-#   public/js/mapview.js   the map applet, bundled from the Client-TS source
-#   public/worldmap.jag    the map data, packed by the engine from content
+#   public/js/mapview.js         the map applet, bundled from the Client-TS
+#                                source, for the website's /worldmap
+#   public/js/worldmap-tiles.js  the applet's drawing code alone, as a worker,
+#                                for the map in the app (scripts/worldmap/)
+#   public/worldmap.jag          the map data, packed by the engine from content
 #
-# Both are committed. The applet only changes when the client does; the jag
+# All are committed. The applet only changes when the client does; the jag
 # goes stale whenever the content maps change, which is why this is a script
 # and not a one-off — re-run it after a content bump and commit the result.
 #
@@ -30,11 +33,12 @@ fi
 
 ensure_client_ts
 
-(cd "$CACHE_DIR" && bun install --frozen-lockfile && bun run bundle.ts)
+(cd "$CACHE_DIR" && bun install --frozen-lockfile && bun run bundle.mjs)
 
 mkdir -p public/js
 cp "$CACHE_DIR/out/mapview.js" public/js/mapview.js
 echo "wrote    public/js/mapview.js"
+CLIENT_DIR="$CACHE_DIR" bun scripts/worldmap/bundle.mjs
 
 # --- the map data -------------------------------------------------------
 

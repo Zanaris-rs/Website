@@ -31,6 +31,8 @@ import type { LoadedClan, PhotoSitter } from "@/lib/clans/page-data";
 import type { ClanListing } from "@/lib/clans/queries";
 import type { Hub } from "@/lib/community/hub";
 import { slugFrom } from "@/lib/clans/names";
+import { COMBAT_KEYS, XP_KEYS } from "@/lib/calc/keys";
+import { MAP_KEYS } from "@/lib/map/areas";
 
 import { pagePath, pageTool, toolName, type ToolId } from "./tools";
 
@@ -48,12 +50,16 @@ export type ViewKind =
   | "owner"
   /** Messages: the list, a message, a new ticket, a ticket. One pane. */
   | "messages"
-  /** The world map: the client's own map applet, drawn in the pane. */
+  /** The world map, with ground items and routes on it. */
   | "map"
   /** Every item the map lays on the ground, searched in the pane. */
   | "grounditems"
   /** The shops: the list, one shop (`key` is its slug), the item finder (`items`), how prices work (`about`). */
-  | "shops";
+  | "shops"
+  /** What it takes to reach a level. */
+  | "xpcalc"
+  /** Max hits, accuracy and time to kill. */
+  | "combatcalc";
 
 /**
  * `address` is normalised; `key` is the name or slug of a log or clan, the
@@ -207,13 +213,15 @@ const PATTERNS: readonly Pattern[] = [
   },
   // The tools whose data ships with the app. `/worldmap/full` was the map
   // alone, framed by the old Map pane: it is the same place.
-  { test: /^\/worldmap(?:\/full)?$/, kind: "map", keep: [], canon: plain("/worldmap") },
+  { test: /^\/worldmap(?:\/full)?$/, kind: "map", keep: MAP_KEYS, canon: plain("/worldmap") },
   {
     test: /^\/grounditems$/,
     kind: "grounditems",
     keep: ["q", "area", "world", "level", "wild", "view", "sort", "dir", "page"],
     canon: plain("/grounditems"),
   },
+  { test: /^\/calculators\/xp$/, kind: "xpcalc", keep: XP_KEYS, canon: plain("/calculators/xp") },
+  { test: /^\/calculators\/combat$/, kind: "combatcalc", keep: COMBAT_KEYS, canon: plain("/calculators/combat") },
   { test: /^\/shops$/, kind: "shops", keep: ["q", "type", "world"], canon: plain("/shops") },
   { test: /^\/shops\/items$/, kind: "shops", keep: ["q"], canon: () => ({ path: "/shops/items", key: "items" }) },
   { test: /^\/shops\/about$/, kind: "shops", keep: [], canon: () => ({ path: "/shops/about", key: "about" }) },
@@ -275,6 +283,8 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   map: "/worldmap",
   grounditems: "/grounditems",
   shops: "/shops",
+  xpcalc: "/calculators/xp",
+  combatcalc: "/calculators/combat",
 };
 
 /**
@@ -354,6 +364,12 @@ export function nameOfView(address: string): string {
       return "Messages";
     case "shops":
       return "Shops";
+    case "map":
+      return "Map";
+    case "xpcalc":
+      return "XP calculator";
+    case "combatcalc":
+      return "Combat calculator";
     default:
       return toolName(toolForAddress(address));
   }

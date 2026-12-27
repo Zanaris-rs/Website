@@ -19,7 +19,9 @@
     "scenes:update": "bash scripts/update-scenes.sh",
     "shops:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-shops.mts",
     "textures:update": "bash scripts/update-game-textures.sh",
-    "worldmap:update": "bash scripts/update-worldmap.sh"
+    "worldmap:update": "bash scripts/update-worldmap.sh",
+    "calculators:update": "bun scripts/calculators.ts",
+    "worldnav:update": "bash scripts/update-worldnav.sh"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.1",
