@@ -13,6 +13,7 @@
     "assets:vendor": "bash scripts/vendor-2004-assets.sh",
     "chathead:update": "bash scripts/update-chathead.sh",
     "fonts:update": "bash scripts/update-game-fonts.sh",
+    "grounditems:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-ground-items.mts",
     "icons:update": "bash scripts/update-game-icons.sh",
     "items:update": "bash scripts/update-item-names.sh",
     "scenes:update": "bash scripts/update-scenes.sh",

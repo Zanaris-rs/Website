@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import Frame from "@/components/site/Frame";
+import frame from "@/components/site/Frame.module.css";
 import Panel from "@/components/site/Panel";
 import TitleBox from "@/components/site/TitleBox";
 import WorldMapCanvas from "@/components/worldmap/WorldMapCanvas";
@@ -43,6 +44,15 @@ export default function WorldMap() {
           page&quot; buttons will allow you to navigate them. Clicking on any
           item in the key will locate all icons on the map of that type (they
           will flash yellow for a while).
+        </p>
+        <p>
+          <b>Items on the Ground</b>
+          <br />
+          For what lies on the ground, the{" "}
+          <a href="/grounditems" className={frame.link}>
+            Ground Items
+          </a>{" "}
+          list has every spawn in the world, with its coordinates.
         </p>
       </Panel>
     </Frame>
