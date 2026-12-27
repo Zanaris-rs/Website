@@ -105,6 +105,7 @@ import {
 } from "./tools";
 import { type ChatMode, useChat } from "./useChat";
 import { type Timer, useTimers } from "./useTimers";
+import { useWriteWhenChanged } from "./useWriteWhenChanged";
 import s from "./Play.module.css";
 
 /**
@@ -184,22 +185,6 @@ const SIDEBAR_KEY = "zanaris.play.sidebar.v1";
 /** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
 const INVITE_KEY = "zanaris.play.invite";
 const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
-
-/**
- * Keeps `text` under `key` once it differs from what loading left. The first
- * render after `ready` holds what was read back (or the defaults), so that is
- * taken as written: opening the page writes nothing.
- */
-function useWriteWhenChanged(ready: boolean, key: string, text: string) {
-  const unchanged = useRef<string | null>(null);
-  useEffect(() => {
-    if (!ready) return;
-    if (unchanged.current === null) unchanged.current = text;
-    if (text === unchanged.current) return;
-    unchanged.current = text;
-    localStorage.setItem(key, text);
-  }, [ready, key, text]);
-}
 /** How far a press moves before it is a drag rather than a click: the kit’s figure. */
 const DRAG_START = 4;
 

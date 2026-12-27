@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useWriteWhenChanged } from "./useWriteWhenChanged";
 
 /**
  * Countdown timers, held by the window so they keep running while their pane
@@ -81,11 +82,9 @@ export function useTimers(onDone: (timer: Timer) => void): Timers {
     setLoaded(true);
   }, []);
 
-  // Not before the stored list is in: the first render's empty list would
-  // overwrite it.
-  useEffect(() => {
-    if (loaded) localStorage.setItem(KEY, JSON.stringify(timers));
-  }, [loaded, timers]);
+  // Not before the stored list is in (the first render's empty list would
+  // overwrite it), and then only once the list differs from what was read.
+  useWriteWhenChanged(loaded, KEY, JSON.stringify(timers));
 
   const running = timers.some((t) => t.endsAt !== null);
   useEffect(() => {
