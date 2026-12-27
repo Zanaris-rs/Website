@@ -253,6 +253,11 @@ export default async function Title() {
               blurb="Our open-source desktop client, still early. Pick your download on GitHub."
               linkText="Download"
             />
+            <MenuTile
+              href="/shops"
+              caption="Shops"
+              blurb="Every shop, what it stocks and what it charges."
+            />
           </div>
         </StonePanel>
       </div>
