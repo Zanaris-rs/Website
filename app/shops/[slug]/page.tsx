@@ -138,7 +138,7 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/sho
 
       <Panel align="left">
         <div className={styles.blockTitle}>Stock</div>
-        <div className={styles.scroll}>
+        <div className={`${styles.scroll} ${shopStyles.words}`}>
           <table className={styles.table}>
             <thead>
               <tr>
@@ -155,7 +155,7 @@ export default async function ShopPage({ params, searchParams }: PageProps<"/sho
               {found.stock.map((s, index) => (
                 <tr key={s.obj} className={`${styles.itemRow} ${index === chosen ? shopStyles.chosen : ""}`}>
                   <td className={styles.icon}>{s.id === null ? null : <ItemIcon id={s.id} />}</td>
-                  <td>
+                  <td className={shopStyles.nowrap}>
                     <a href={`${shopHref(found)}?item=${encodeURIComponent(s.obj)}#curve`} className={frame.link}>
                       {s.name}
                     </a>

@@ -58,7 +58,7 @@ export default async function ShopItemsPage({ searchParams }: PageProps<"/shops/
             away.
           </p>
         ) : (
-          <div className={styles.scroll}>
+          <div className={`${styles.scroll} ${shop.words}`}>
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -71,7 +71,7 @@ export default async function ShopItemsPage({ searchParams }: PageProps<"/shops/
                 {items.map((item) => (
                   <tr key={item.obj} className={shop.ranked}>
                     <td className={styles.icon}>{item.id === null ? null : <ItemIcon id={item.id} />}</td>
-                    <td>
+                    <td className={shop.nowrap}>
                       {item.name}
                       {item.members ? <span className={shop.dim}> (m)</span> : null}
                     </td>

@@ -90,6 +90,9 @@
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 0 12px;
+  /* On a phone the table scrolls sideways rather than squeezing the shop
+     names to a word a line. */
+  min-width: 20em;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -132,4 +135,11 @@
   line-height: 1.45;
   white-space: pre;
   overflow-x: auto;
+}
+
+/* The site frame breaks words anywhere so long text never overflows a narrow
+   screen; in a table that lets a column shrink to one letter a line. These
+   tables scroll sideways instead, so their words stay whole. */
+.words {
+  overflow-wrap: normal;
 }

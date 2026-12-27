@@ -94,7 +94,7 @@ export default function PriceChart({
         </div>
       </div>
 
-      <div className={styles.scroll}>
+      <div className={`${styles.scroll} ${shop.words}`}>
         <table className={styles.table}>
           <thead>
             <tr>

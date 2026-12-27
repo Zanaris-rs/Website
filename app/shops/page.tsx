@@ -123,7 +123,7 @@ export default async function ShopsPage({ searchParams }: PageProps<"/shops">) {
             lists every shop that stocks a thing, cheapest first.
           </p>
         ) : (
-          <div className={styles.scroll}>
+          <div className={`${styles.scroll} ${shop.words}`}>
             <table className={styles.table}>
               <thead>
                 <tr>
