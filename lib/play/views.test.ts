@@ -36,6 +36,39 @@ describe("viewOf", () => {
   });
 });
 
+describe("the reference tools", () => {
+  it("has one map, whichever of its addresses a link used", () => {
+    expect(viewOf("/worldmap")).toEqual({ kind: "map", address: "/worldmap", key: null });
+    expect(viewOf("/worldmap/full")).toEqual({ kind: "map", address: "/worldmap", key: null });
+    expect(toolForAddress("/worldmap/full")).toBe("map");
+  });
+
+  it("keeps a ground item search and drops anything else", () => {
+    expect(viewOf("/grounditems?view=items&q=bones&x=1")).toEqual({ kind: "grounditems", address: "/grounditems?q=bones&view=items", key: null });
+    expect(toolForAddress("/grounditems")).toBe("grounditems");
+  });
+
+  it("reads a search written by the page's own helper", () => {
+    // `queryHref` writes with URLSearchParams, a space as "+".
+    expect(normaliseAddress("/grounditems?q=raw+chicken")).toBe("/grounditems?q=raw%20chicken");
+  });
+
+  it("puts every shop place in one shops pane, named Shops", () => {
+    expect(viewOf("/shops?type=general")).toEqual({ kind: "shops", address: "/shops?type=general", key: null });
+    expect(viewOf("/shops/items?q=rune")).toEqual({ kind: "shops", address: "/shops/items?q=rune", key: "items" });
+    expect(viewOf("/shops/about")).toEqual({ kind: "shops", address: "/shops/about", key: "about" });
+    expect(viewOf("/shops/bakery?item=cake&z=2")).toEqual({ kind: "shops", address: "/shops/bakery?item=cake", key: "bakery" });
+    expect(nameOfView("/shops/bakery")).toBe("Shops");
+    expect(toolForAddress("/shops")).toBe("shops");
+  });
+
+  it("opens their links in a pane, never framed", () => {
+    const origin = "https://zanaris.rs";
+    expect(linkTarget("/worldmap", "/grounditems", origin)).toEqual({ kind: "pane", address: "/worldmap" });
+    expect(linkTarget("bakery?item=cake#curve", "/shops/items", origin)).toEqual({ kind: "pane", address: "/shops/bakery?item=cake" });
+  });
+});
+
 describe("normaliseAddress", () => {
   it("refuses what pageTool refuses", () => {
     expect(normaliseAddress("//evil.example/x")).toBeNull();

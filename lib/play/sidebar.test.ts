@@ -13,7 +13,7 @@ describe("the sidebar's list", () => {
     expect(ids(me())).toEqual([
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
-      ["Game", ["game", "chat", "worlds", "timers", "map"]],
+      ["Game", ["game", "chat", "worlds", "timers", "map", "grounditems", "shops"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -28,9 +28,9 @@ describe("the sidebar's list", () => {
     expect(ids(null).map(([title]) => title)).toEqual(["Community", "Game"]);
   });
 
-  it("opens the game and its helpers as panes beside the game, and the map as a place", () => {
+  it("opens the game and its helpers as panes beside the game, and the reference tools as places", () => {
     const game = sidebarSections(null)[1].entries;
-    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap"]);
+    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops"]);
   });
 });
 
@@ -53,6 +53,12 @@ describe("the lit entry", () => {
     ["/hiscores?skill=attack", "hiscores"],
     ["/news/12", "news"],
     ["/worldmap", "map"],
+    ["/worldmap/full", "map"],
+    ["/grounditems?q=bones", "grounditems"],
+    ["/shops", "shops"],
+    ["/shops/items?q=rune", "shops"],
+    ["/shops/bakery?item=cake", "shops"],
+    ["/shopsy", null],
     ["/economy", null],
   ];
   for (const [address, lit] of cases) {

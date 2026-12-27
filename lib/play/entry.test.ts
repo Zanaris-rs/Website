@@ -74,8 +74,8 @@ describe("entryFor", () => {
     }
   });
 
-  it("keeps staff tools, the dev pages, invites and the full-screen map as their own pages", () => {
-    for (const path of ["/staff", "/staff/reports/12", "/dev/sign-in", "/join/abc123", "/worldmap/full"]) {
+  it("keeps staff tools, the dev pages and invites as their own pages", () => {
+    for (const path of ["/staff", "/staff/reports/12", "/dev/sign-in", "/join/abc123"]) {
       expect(doc(path)).toEqual({ kind: "page" });
     }
   });

@@ -1780,9 +1780,6 @@ export default function PlayApp(props: Props) {
         return <NewsPane ctx={ctx} />;
       case "settings":
         return <div className={s.pb}><SettingsPane ctx={ctx} /></div>;
-      case "map":
-        // Just the map, as large as the pane allows: no page bar, no instructions.
-        return <iframe className={s.mapFrame} src="/worldmap/full" title="World map" />;
       default: {
         const path = pathFor(tool);
         if (!path) return <div className={s.pb}>Nothing to show.</div>;

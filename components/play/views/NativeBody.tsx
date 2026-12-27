@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import type { ViewKind } from "@/lib/play/views";
 
 import ClansView from "./ClansView";
@@ -11,6 +13,15 @@ import LogsView from "./LogsView";
 import NativeView, { type ViewCtx } from "./NativeView";
 import { AccountPane, MessagesPane, OwnerPane, SignInView } from "./PersonalView";
 import RecordsView from "./RecordsView";
+import v from "./Views.module.css";
+
+// The reference tools carry their own data (a few hundred KB of JSON) or the
+// map applet: each is its own chunk, loaded when a pane first shows it, so
+// the window that holds the game doesn't wait for any of them.
+const loading = () => <div className={v.state}>Loading…</div>;
+const MapPaneView = dynamic(() => import("./MapPaneView"), { ssr: false, loading });
+const GroundItemsView = dynamic(() => import("./GroundItemsView"), { ssr: false, loading });
+const ShopsView = dynamic(() => import("./ShopsView"), { ssr: false, loading });
 
 /** The kinds of view the app draws itself; every other address frames its page. */
 export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
@@ -24,6 +35,9 @@ export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
   "account",
   "owner",
   "messages",
+  "map",
+  "grounditems",
+  "shops",
 ]);
 
 /** A native view, by kind. */
@@ -44,6 +58,13 @@ export default function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx
       return <RecordsView ctx={ctx} />;
     case "hiscores":
       return <HiscoresView ctx={ctx} />;
+    // The reference tools: their data ships with the app, nothing is fetched.
+    case "map":
+      return <MapPaneView />;
+    case "grounditems":
+      return <GroundItemsView ctx={ctx} />;
+    case "shops":
+      return <ShopsView ctx={ctx} />;
     // Your own places: signed out, each says what it is and offers Log in.
     case "account":
     case "owner":
