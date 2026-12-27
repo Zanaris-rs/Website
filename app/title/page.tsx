@@ -227,6 +227,11 @@ export default async function Title() {
               caption="World Map"
               blurb="Great for finding your way around."
             />
+            <MenuTile
+              href="/grounditems"
+              caption="Ground Items"
+              blurb="Everything lying on the ground, and how fast it comes back."
+            />
             {/* Last, because these two are the links that leave the site.
                 Nothing in the 2004 set is about either of them, so both are
                 drawn from the game itself (`scripts/game-icons/render.ts`):
