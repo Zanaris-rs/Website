@@ -58,8 +58,12 @@ export type Settings = {
   readonly world: number;
   readonly nick: string;
   readonly sound: boolean;
-  /** Where a link clicked in a pane opens: that pane moves on (its back arrow returns), or a new pane beside it. */
-  readonly links: "here" | "pane";
+  /**
+   * Where a link clicked in a pane opens: the pane showing that kind of place
+   * if one is open, else that pane (`match`); always that pane, which moves on
+   * and whose back arrow returns (`here`); or a new pane beside it (`pane`).
+   */
+  readonly linkTo: "match" | "here" | "pane";
 };
 
 // ---------------------------------------------------------------- You / Welcome
@@ -726,7 +730,8 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
       </label>
       <label className={s.lbl}>
         A link clicked in a pane opens
-        <select className={s.input} value={st.links} onChange={(e) => ctx.setSettings({ links: e.target.value === "pane" ? "pane" : "here" })}>
+        <select className={s.input} value={st.linkTo} onChange={(e) => ctx.setSettings({ linkTo: e.target.value === "pane" ? "pane" : e.target.value === "here" ? "here" : "match" })}>
+          <option value="match">in the pane already showing that kind of place, else that pane</option>
           <option value="here">in that pane (its back arrow returns)</option>
           <option value="pane">in a new pane beside it</option>
         </select>

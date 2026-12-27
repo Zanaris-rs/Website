@@ -31,11 +31,14 @@
  * Only when the window cannot fit another pane at all is the answer "full".
  */
 
+import { nameFrom } from "@/lib/adventurer-log/name";
+
 import { BAR_TOOLS, isToolId, toolName, type ToolId } from "./tools";
 import { addressOfTool, nameOfView, toolForAddress, viewOf } from "./views";
 import {
   GAME_FIT,
   GAME_MIN,
+  PANE_HEADER,
   insertNear,
   parentOf,
   rectsOf,
@@ -189,7 +192,8 @@ function replaceLeaf(node: Node, id: string, by: Leaf): Node {
 
 export type Placement =
   | { readonly kind: "already"; readonly leafId: string }
-  | { readonly kind: "fill"; readonly leafId: string }
+  /** `matched`: a link went to another pane of its kind (`openAddress`'s `match`), not the one it was clicked in. */
+  | { readonly kind: "fill"; readonly leafId: string; readonly matched?: true }
   | { readonly kind: "split"; readonly leafId: string; readonly side: "right" | "bottom" }
   | { readonly kind: "below"; readonly leafId: string }
   | { readonly kind: "column" }
@@ -331,12 +335,60 @@ export function openBeside(state: State, tool: ToolId, size: Size, opts: { side?
 }
 
 /**
+ * A link clicked in the pane `from`, to go to the pane that shows its kind of
+ * place (`openAddress`'s `match`). `used` says when each pane was last used,
+ * higher being later; `you` is the signed-in name, whose own log is a kind of
+ * its own.
+ */
+export type Match = { readonly from: string; readonly used?: Readonly<Record<string, number>>; readonly you?: string | null };
+
+/**
+ * The kind of place an address is, for finding the pane it belongs in: a
+ * native view's kind, with your own log apart from everyone else's, so a
+ * stranger's log never replaces yours. Null for anything else.
+ */
+export function matchKind(address: string, you?: string | null): string | null {
+  const view = viewOf(address);
+  if (!view) return null;
+  if (view.kind === "log" && you && view.key === nameFrom(you)) return "your-log";
+  return view.kind;
+}
+
+/**
+ * Where a link to `address`, clicked in `match.from`, goes:
+ *
+ *   1. that pane itself, when it already shows this kind of place;
+ *   2. else the pane of this kind used last in the tab;
+ *   3. else that pane itself, as a link always went (never the game or a helper).
+ *
+ * Null when none of these is a place pane, so the caller opens it beside.
+ */
+export function matchingPane(root: Node, address: string, match: Match): Leaf | null {
+  const kind = matchKind(address, match.you);
+  const from = findLeaf(root, match.from);
+  const kindOf = (l: Leaf) => {
+    if (!isPlace(l.content)) return null;
+    const at = addressOfTool(l.content as ToolId);
+    return at === null ? null : matchKind(at, match.you);
+  };
+  if (kind !== null) {
+    if (from && kindOf(from) === kind) return from;
+    const used = match.used ?? {};
+    const same = leaves(root)
+      .filter((l) => l.id !== match.from && kindOf(l) === kind)
+      .sort((a, b) => (used[b.id] ?? 0) - (used[a.id] ?? 0));
+    if (same[0]) return same[0];
+  }
+  return from && isPlace(from.content) ? from : null;
+}
+
+/**
  * Opens an address in the active tab. Already open: shown. `into`, the pane
  * a link was clicked in, moves on to it (its back arrow returns). The same
  * place on another page (Records on another length) moves on in its own
  * pane. Anything else opens as `openBeside`, in a pane of its own.
  */
-export function openAddress(state: State, address: string, size: Size, opts: { into?: string; side?: "right" | "bottom"; near?: string } = {}): Opened {
+export function openAddress(state: State, address: string, size: Size, opts: { into?: string; match?: Match; side?: "right" | "bottom"; near?: string } = {}): Opened {
   const tool = toolForAddress(address);
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
@@ -344,6 +396,13 @@ export function openAddress(state: State, address: string, size: Size, opts: { i
   const fill = (l: Leaf): Opened => ({ state: replaceRoot(state, tab.id, setContent(tab.root, l.id, tool)), placement: { kind: "fill", leafId: l.id }, leafId: l.id });
   const into = opts.into ? findLeaf(tab.root, opts.into) : null;
   if (into && into.content !== "game") return fill(into);
+  if (opts.match) {
+    const target = matchingPane(tab.root, address, opts.match);
+    if (target) {
+      const r = fill(target);
+      return target.id === opts.match.from ? r : { ...r, placement: { kind: "fill", leafId: target.id, matched: true } };
+    }
+  }
   const view = viewOf(address);
   if (view && !opts.side && !opts.near) {
     const same = leaves(tab.root).find((l) => {
@@ -453,7 +512,30 @@ export function reopen(state: State, closed: Closed, size: Size): { state: State
  * the panes beside it, as far as their minimums allow. For a fresh layout in a
  * small window; once someone has sized things, their sizes stand.
  */
-export function fitGame(state: State, size: Size, header = 34): State {
+export function fitGame(state: State, size: Size, header = PANE_HEADER): State {
+  return sizeGame(state, size, header, false);
+}
+
+/**
+ * Sizes the game's pane to exactly the room its client draws in, bigger or
+ * smaller, so the client shows whole with no scrollbars and no black around
+ * it: a first visit, Reset, and the game pane's "Fit to the game". As far as
+ * the panes beside it allow.
+ */
+export function fitGameExactly(state: State, size: Size, header = PANE_HEADER): State {
+  return sizeGame(state, size, header, true);
+}
+
+/** Whether the game's pane, in a tab laid out at `size`, is the room `fitGameExactly` gives it, to the pixel. */
+export function gameIsFitted(state: State, size: Size, header = PANE_HEADER): boolean {
+  const tab = gameTab(state);
+  const game = gameLeaf(state);
+  if (!tab || !game) return false;
+  const have = rectsOf(tab.root, { x: 0, y: 0, width: size.width, height: size.height }).get(game.id);
+  return !!have && Math.abs(have.width - GAME_FIT.x) < 1 && Math.abs(have.height - GAME_FIT.y - header) < 1;
+}
+
+function sizeGame(state: State, size: Size, header: number, exact: boolean): State {
   const tab = gameTab(state);
   const game = gameLeaf(state);
   if (!tab || !game || tab.id !== state.active) return state;
@@ -463,7 +545,7 @@ export function fitGame(state: State, size: Size, header = 34): State {
     const have = rectsOf(root, box).get(game.id);
     if (!have) continue;
     const short = need - (axis === "y" ? have.height : have.width);
-    if (short <= 0) continue;
+    if (exact ? Math.abs(short) < 0.5 : short <= 0) continue;
     // The nearest split along this axis that holds the game.
     let child: string = game.id;
     let parent = parentOf(root, child);
@@ -476,7 +558,7 @@ export function fitGame(state: State, size: Size, header = 34): State {
     const parentRect = boundsOf(root, parent.id, box);
     if (!parentRect) continue;
     const gross = (axis === "y" ? parentRect.height : parentRect.width) - SEAM * (parent.children.length - 1);
-    const want = Math.min(0.92, parent.fractions[at] + short / gross);
+    const want = Math.max(0, Math.min(0.92, parent.fractions[at] + short / gross));
     if (at + 1 < parent.children.length) root = setFraction(root, parent.id, at, want, gross);
     else root = setFraction(root, parent.id, at - 1, parent.fractions[at - 1] + parent.fractions[at] - want, gross);
   }

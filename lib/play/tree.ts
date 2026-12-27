@@ -44,15 +44,23 @@ export type Zone = Side | "centre";
 export const PANE_MIN = { x: 160, y: 96 } as const;
 export const GAME_MIN = { x: 400, y: 300 } as const;
 /**
- * What the game's client draws at, with its controls under it: the size a
- * fresh layout tries to give it. The pane's 2px borders are counted in, so
- * they don't cut the client off.
+ * The room the world's client page needs to show whole, with no scrollbars:
+ * its 765x503 canvas, and under it the controls row (24px, with a margin of
+ * half a percent of the frame's height above and below: 532.3px in all). One
+ * spare pixel each way, so a pane laid out on a fraction of a pixel never
+ * comes up short and scrolls.
  */
-export const GAME_FIT = { x: 765 + 4, y: 503 + 28 } as const;
+export const GAME_CLIENT = { x: 765 + 1, y: 533 + 1 } as const;
+/** A pane's border, each side. */
+export const PANE_BORDER = 1;
+/** A pane's title bar, the line under it included (it is border-box). */
+export const PANE_HEADER = 32;
+/** The game's pane at its client's size, borders counted in (its bar is added where it is used). */
+export const GAME_FIT = { x: GAME_CLIENT.x + 2 * PANE_BORDER, y: GAME_CLIENT.y + 2 * PANE_BORDER } as const;
 /** What a column keeps when a new one takes room beside it, so its panes stay readable. */
 export const COLUMN_KEEP = 280;
 /** The gap between two panes, which is also the handle that resizes them. */
-export const SEAM = 6;
+export const SEAM = 4;
 /** How far in from an edge, as a share of the pane, a drop still lands on that edge. */
 export const DROP_EDGE_BAND = 0.25;
 

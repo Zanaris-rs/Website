@@ -16,6 +16,8 @@ import {
   duplicateTab,
   evenAll,
   describeLayout,
+  fitGameExactly,
+  gameIsFitted,
   dropOn,
   fillPane,
   gameLeaf,
@@ -47,7 +49,7 @@ import {
   whereWouldOpen,
 } from "./layout";
 import { pageTool, toolName, type ToolId } from "./tools";
-import { COLUMN_KEEP, GAME_FIT, GAME_MIN, leafHolding, leaves, rectsOf, zoneAt } from "./tree";
+import { COLUMN_KEEP, GAME_FIT, GAME_MIN, PANE_HEADER, leafHolding, leaves, rectsOf, zoneAt } from "./tree";
 import { toolForAddress } from "./views";
 
 const SIZE = { width: 1440, height: 820 };
@@ -185,14 +187,33 @@ describe("dragging", () => {
     const state = fitGame(initialState(), small);
     const root = activeTab(state).root;
     const r = rectsOf(root, { x: 0, y: 0, ...small }).get(leafOf(state, "game").id)!;
-    expect(r.height).toBeGreaterThanOrEqual(GAME_FIT.y + 34 - 0.5);
+    expect(r.height).toBeGreaterThanOrEqual(GAME_FIT.y + PANE_HEADER - 0.5);
   });
 
-  it("gives a fresh layout's game the client's width inside its pane's 2px borders", () => {
+  it("gives a fresh layout's game the client's width inside its pane's borders", () => {
     const beside = { width: 1232, height: 810 }; // a 1440 window, less the sidebar
     const state = fitGame(initialState(), beside);
     const r = rectsOf(activeTab(state).root, { x: 0, y: 0, ...beside }).get(leafOf(state, "game").id)!;
-    expect(r.width).toBeGreaterThanOrEqual(765 + 4 - 0.5);
+    expect(r.width).toBeGreaterThanOrEqual(GAME_FIT.x - 0.5);
+  });
+
+  it("fits the game's pane to its client exactly, shrinking it in a big window", () => {
+    const big = { width: 2200, height: 1300 };
+    const loose = fitGame(evenAll(initialState()), big);
+    expect(gameIsFitted(loose, big)).toBe(false);
+    const state = fitGameExactly(loose, big);
+    const r = rectsOf(activeTab(state).root, { x: 0, y: 0, ...big }).get(leafOf(state, "game").id)!;
+    expect(r.width).toBeCloseTo(GAME_FIT.x, 5);
+    expect(r.height).toBeCloseTo(GAME_FIT.y + PANE_HEADER, 5);
+    expect(gameIsFitted(state, big)).toBe(true);
+  });
+
+  it("fits the game's pane as far as the panes beside it allow in a small window", () => {
+    const small = { width: 1000, height: 560 };
+    const state = fitGameExactly(initialState(), small);
+    expect(gameIsFitted(state, small)).toBe(false);
+    const r = rectsOf(activeTab(state).root, { x: 0, y: 0, ...small }).get(leafOf(state, "game").id)!;
+    expect(r.width).toBeLessThanOrEqual(GAME_FIT.x);
   });
 
   it("refuses a drop that leaves the game too small", () => {
@@ -501,6 +522,82 @@ describe("opening an address", () => {
     expect(r.placement).toEqual({ kind: "fill", leafId: square.id });
     expect(leafOf(r.state, "page:/adventurer/zezima").id).toBe(square.id);
     expect(leaves(activeTab(r.state).root)).toHaveLength(3);
+  });
+
+  describe("a link goes to the pane of its kind", () => {
+    const BIG = { width: 2400, height: 1400 };
+    // The Square, then a log and a clan each in a pane of their own.
+    const withLogAndClan = () => {
+      const a = openAddress(initialState(), "/adventurer/a", WIDE).state;
+      return openAddress(a, "/clan/rangers", WIDE).state;
+    };
+
+    it("moves on the pane it was clicked in when no pane shows its kind", () => {
+      const state = openAddress(initialState(), "/adventurer/a", WIDE).state;
+      const log = leafOf(state, "page:/adventurer/a");
+      const r = openAddress(state, "/clan/rangers", WIDE, { match: { from: log.id } });
+      expect(r.placement).toEqual({ kind: "fill", leafId: log.id });
+      expect(leafOf(r.state, "page:/clan/rangers").id).toBe(log.id);
+    });
+
+    it("changes the pane of its kind, and leaves the one it was clicked in", () => {
+      const state = withLogAndClan();
+      const log = leafOf(state, "page:/adventurer/a");
+      const clan = leafOf(state, "page:/clan/rangers");
+      const r = openAddress(state, "/clan/archers", WIDE, { match: { from: log.id } });
+      expect(r.placement).toEqual({ kind: "fill", leafId: clan.id, matched: true });
+      expect(leafOf(r.state, "page:/clan/archers").id).toBe(clan.id);
+      expect(leafOf(r.state, "page:/adventurer/a").id).toBe(log.id);
+      expect(leaves(activeTab(r.state).root)).toHaveLength(leaves(activeTab(state).root).length);
+    });
+
+    it("moves on the pane it was clicked in when that pane already shows its kind", () => {
+      const state = openAddress(withLogAndClan(), "/clan/archers", BIG, { side: "bottom" }).state;
+      const rangers = leafOf(state, "page:/clan/rangers");
+      const archers = leafOf(state, "page:/clan/archers");
+      const r = openAddress(state, "/clan/knights", WIDE, { match: { from: archers.id, used: { [rangers.id]: 99 } } });
+      expect(r.placement).toEqual({ kind: "fill", leafId: archers.id });
+      expect(leafOf(r.state, "page:/clan/rangers").id).toBe(rangers.id);
+    });
+
+    it("picks the pane of its kind used last when there are two", () => {
+      const state = openAddress(withLogAndClan(), "/clan/archers", BIG, { side: "bottom" }).state;
+      const log = leafOf(state, "page:/adventurer/a");
+      const rangers = leafOf(state, "page:/clan/rangers");
+      const archers = leafOf(state, "page:/clan/archers");
+      const toRangers = openAddress(state, "/clan/knights", WIDE, { match: { from: log.id, used: { [rangers.id]: 5, [archers.id]: 2 } } });
+      expect(toRangers.placement).toEqual({ kind: "fill", leafId: rangers.id, matched: true });
+      const toArchers = openAddress(state, "/clan/knights", WIDE, { match: { from: log.id, used: { [rangers.id]: 5, [archers.id]: 9 } } });
+      expect(toArchers.placement).toEqual({ kind: "fill", leafId: archers.id, matched: true });
+    });
+
+    it("keeps your own log apart: another log never replaces it", () => {
+      const state = openAddress(initialState(), "/adventurer/me", WIDE).state;
+      const mine = leafOf(state, "page:/adventurer/me");
+      const square = leafOf(state, "community");
+      const r = openAddress(state, "/adventurer/zezima", WIDE, { match: { from: square.id, you: "Me" } });
+      expect(r.placement).toEqual({ kind: "fill", leafId: square.id });
+      expect(leafOf(r.state, "page:/adventurer/me").id).toBe(mine.id);
+      // Without knowing who you are, it is any log, and goes there.
+      const anon = openAddress(state, "/adventurer/zezima", WIDE, { match: { from: square.id } });
+      expect(anon.placement).toEqual({ kind: "fill", leafId: mine.id, matched: true });
+    });
+
+    it("goes to your own log's pane for your own log", () => {
+      const state = openAddress(openAddress(initialState(), "/adventurer/me?show=all", WIDE).state, "/adventurer/zezima", WIDE).state;
+      const mine = leafOf(state, "page:/adventurer/me?show=all");
+      const square = leafOf(state, "community");
+      const r = openAddress(state, "/adventurer/me", WIDE, { match: { from: square.id, you: "me" } });
+      expect(r.placement).toEqual({ kind: "fill", leafId: mine.id, matched: true });
+    });
+
+    it("never moves the game on: a link from it opens beside", () => {
+      const state = initialState();
+      const game = gameLeaf(state)!;
+      const r = openAddress(state, "/clan/rangers", WIDE, { match: { from: game.id } });
+      expect(r.placement.kind).toBe("split");
+      expect(gameLeaf(r.state)?.id).toBe(game.id);
+    });
   });
 
   it("says already for an address that is open", () => {
