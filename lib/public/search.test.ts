@@ -6,7 +6,7 @@ import { allItemIds, baseIdOf, debugName, isNote } from "@/lib/items/objects";
 
 import { parseItemQuery, searchCensus } from "./search";
 
-/** Five made-up objects, so the rules are readable without 3,883 real ones. */
+/** Five made-up objects, so the rules are readable without 4,075 real ones. */
 const NAMES: Record<number, string> = {
   1: "Iron ore",
   2: "Iron bar",
@@ -98,7 +98,7 @@ describe("searchCensus", () => {
 });
 
 /**
- * The same rules against the 3,883 objects the game actually has. The fixture
+ * The same rules against the 4,075 objects the game actually has. The fixture
  * above says what the rules are; this says they survive the real table.
  */
 describe("searchCensus over the real catalogue", () => {
@@ -129,8 +129,8 @@ describe("searchCensus over the real catalogue", () => {
     ]);
   });
 
-  it("leaves notes out, so 2,618 base objects are searchable of 3,883 ids", () => {
-    expect(ids.filter((id) => !isNote(id))).toHaveLength(2618);
+  it("leaves notes out, so 2,742 base objects are searchable of 4,075 ids", () => {
+    expect(ids.filter((id) => !isNote(id))).toHaveLength(2742);
     expect(find("cert").matches.every((m) => !isNote(m.id))).toBe(true);
   });
 

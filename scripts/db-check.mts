@@ -795,7 +795,7 @@ async function checkPublicPages(): Promise<void> {
       "public_economy_group_range",
       // A map of two groups rather than the real eleven from
       // `lib/items/groups.ts`. What this script proves is the signature and the
-      // RETURNS TABLE, and importing the taxonomy would drag 3,883 rows of
+      // RETURNS TABLE, and importing the taxonomy would drag 4,075 rows of
       // JSON through Node's type-stripping loader for no extra assurance. The
       // groups themselves are checked by `lib/items/groups.test.ts`.
       publicEconomyGroupRangeStatement(ECONOMY_DAYS, {

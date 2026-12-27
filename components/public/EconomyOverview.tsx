@@ -5,7 +5,7 @@ import frame from "@/components/site/Frame.module.css";
 import Panel from "@/components/site/Panel";
 import { GROUPS, OTHER_GROUP, groupOf, groupRoster } from "@/lib/items/groups";
 import { itemName } from "@/lib/items/names";
-import { baseIdOf, itemCost } from "@/lib/items/objects";
+import { allItemIds, baseIdOf, itemCost } from "@/lib/items/objects";
 import {
   alignedSeries,
   chartSeries,
@@ -211,7 +211,7 @@ export default function EconomyOverview({ economy }: { economy: OverviewData }) 
             <a href="/economy/items" className={frame.link}>
               Every item in the game
             </a>{" "}
-            - all 3,883 of them, with a search over the lot.
+            - all {formatNumber(allItemIds().length)} of them, with a search over the lot.
           </p>
         </Panel>
       )}

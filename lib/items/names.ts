@@ -26,7 +26,7 @@ const NAMES: Readonly<Record<string, string>> = table;
 /**
  * What to call an object, or `Item <id>` for one the client never names.
  *
- * The fallback is a name, not a bare id: eleven ids in the cache are
+ * The fallback is a name, not a bare id: fourteen ids in the cache are
  * placeholders with no model and no name, and an id the census counted but
  * this table has not heard of (a content bump landing before this file is
  * regenerated) should read as an item rather than as a broken cell.

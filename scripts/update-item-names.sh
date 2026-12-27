@@ -32,7 +32,7 @@
 #      note is a different thing to own than the item.
 #
 # An object with neither a name nor a model is a placeholder the client never
-# draws (eleven of them, `obj_599` and friends); those ids are left out, and
+# draws (fourteen of them, `obj_599` and friends); those ids are left out, and
 # `lib/items/names.ts` falls back to "Item <id>" for anything missing.
 #
 # --- duplicate names -----------------------------------------------------
@@ -59,7 +59,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# The fleet runs revision 274 content (ec2-setup/fleet.sh ENGINE_REVISION=274).
+# The fleet runs revision 289 content (ec2-setup/fleet.sh ENGINE_REVISION=289).
 # Move this with GAME_VERSION in lib/site.ts.
 CONTENT_DIR="${CONTENT_DIR:-../Server/content}"
 OUT="${OUT:-lib/items/names.json}"
@@ -191,7 +191,7 @@ for (const item of items) {
   names[item.id] = extra.length ? `${item.name} (${extra.join(', ')})` : item.name;
 }
 
-// One id per line: a 3883-entry object on one line is a diff nobody can read.
+// One id per line: a 4075-entry object on one line is a diff nobody can read.
 const lines = Object.entries(names).map(
   ([id, label]) => `  ${JSON.stringify(id)}: ${JSON.stringify(label)}`,
 );

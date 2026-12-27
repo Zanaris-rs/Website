@@ -34,7 +34,7 @@ describe("the rules", () => {
     const grouped = Object.values(map).flat();
     expect(new Set(grouped).size).toBe(grouped.length);
     expect(grouped.length + unclassifiedIds().length).toBe(allItemIds().length);
-    expect(allItemIds()).toHaveLength(3883);
+    expect(allItemIds()).toHaveLength(4075);
   });
 
   it("never name the residual group, which the SQL reserves", () => {
@@ -65,6 +65,7 @@ describe("the traps the 2004 data lays", () => {
 
   it("does not read `chocolate_bar` as a smithing bar", () => {
     expect(claimed("chocolate_bar")).not.toBe("bars");
+    expect(claimed("mm_monkey_bar")).not.toBe("bars");
     expect(claimed("steel_bar")).toBe("bars");
   });
 
@@ -156,6 +157,6 @@ describe("what lands in each block", () => {
   it("leaves everything else to Other items", () => {
     // Pinned so a content bump that adds twelve ores has to be looked at rather
     // than quietly swelling the residual block.
-    expect(unclassifiedIds()).toHaveLength(3557);
+    expect(unclassifiedIds()).toHaveLength(3748);
   });
 });

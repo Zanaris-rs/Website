@@ -7,7 +7,7 @@ const NAMES: Record<string, string> = table;
 
 /**
  * The generated table is data, not code, so these tests are about the *shape*
- * a regeneration must keep rather than about every one of its 3883 rows: the
+ * a regeneration must keep rather than about every one of its 4075 rows: the
  * items the tracked list on /economy names, the two rules that are easy to
  * break when the generator is edited (notes are marked, shared names are
  * qualified), and the promise that no id is ever printed on its own.
@@ -69,7 +69,7 @@ describe("itemName", () => {
     expect(itemName(999_999)).toBe("Item 999999");
     expect(itemName(-1)).toBe("Unknown item");
     expect(itemName(1.5)).toBe("Unknown item");
-    // The eleven placeholder objects have no model and no name in the config,
+    // The fourteen placeholder objects have no model and no name in the config,
     // so they are not in the table at all.
     expect(Object.hasOwn(NAMES, "599")).toBe(false);
     expect(itemName(599)).toBe("Item 599");
@@ -94,7 +94,7 @@ describe("the generated table", () => {
   });
 
   it("covers the whole 2004 object list", () => {
-    // 3894 ids in `content/pack/obj.pack` less the eleven unnamed placeholders.
-    expect(Object.keys(NAMES)).toHaveLength(3883);
+    // 4089 ids in `content/pack/obj.pack` less the fourteen unnamed placeholders.
+    expect(Object.keys(NAMES)).toHaveLength(4075);
   });
 });
