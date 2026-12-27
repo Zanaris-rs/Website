@@ -11,10 +11,10 @@ import { CATEGORIES, categoryName } from "@/lib/hiscores/categories";
 import { formatNumber } from "@/lib/hiscores/format";
 import { statOfCategory } from "@/lib/skills/icons";
 import {
+  apiQuery,
   DEFAULT_PROFILE,
   parseTableParams,
   tableHref,
-  type TableParams,
 } from "@/lib/hiscores/params";
 import { useSearchParams } from "next/navigation";
 
@@ -42,20 +42,6 @@ type State =
   | { kind: "loading" }
   | { kind: "ok"; data: HiscoresResponse }
   | { kind: "failed" };
-
-/** The canonical query string for the API, built from the parsed params. */
-function apiQuery(params: TableParams): string {
-  const search = new URLSearchParams();
-  search.set("profile", params.profile);
-  search.set("category", String(params.category));
-  if (params.selection.kind === "rank") {
-    search.set("rank", String(params.selection.rank));
-  }
-  if (params.selection.kind === "name") {
-    search.set("username", params.selection.username);
-  }
-  return search.toString();
-}
 
 const MESSAGES: Record<string, string> = {
   bad_category: "No such hiscore table.",

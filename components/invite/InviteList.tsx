@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { useRouter } from "next/navigation";
 
+import { usePlaceNav } from "@/components/site/PlaceNav";
+
 import account from "@/components/account/Account.module.css";
 import { joinPath } from "@/lib/invite/format";
 import type { InviteView } from "@/lib/invite/view";
@@ -42,6 +44,8 @@ export default function InviteList({
   invites: readonly InviteView[];
 }) {
   const router = useRouter();
+  const place = usePlaceNav();
+  const refresh = () => (place ? place.reload() : router.refresh());
   const [busy, setBusy] = useState<Busy>({ kind: "idle" });
   const [fresh, setFresh] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
@@ -62,7 +66,7 @@ export default function InviteList({
       const body = (await response.json()) as { code?: string };
       setFresh(body.code ? urlFor(joinPath(body.code)) : null);
       setBusy({ kind: "idle" });
-      router.refresh();
+      refresh();
     } catch {
       setBusy({ kind: "failed", error: MESSAGES.unavailable });
     }
@@ -81,7 +85,7 @@ export default function InviteList({
         return;
       }
       setBusy({ kind: "idle" });
-      router.refresh();
+      refresh();
     } catch {
       setBusy({ kind: "failed", error: MESSAGES.unavailable });
     }

@@ -112,6 +112,23 @@ export function parseTableParams(query: Query): Parsed<TableParams> {
   return { ok: true, value: { profile, category, selection: { kind: "top" } } };
 }
 
+/**
+ * The canonical query string for `/api/hiscores`, built from the parsed
+ * params: the site's table and the app's Hiscores pane both ask with it.
+ */
+export function apiQuery(params: TableParams): string {
+  const search = new URLSearchParams();
+  search.set("profile", params.profile);
+  search.set("category", String(params.category));
+  if (params.selection.kind === "rank") {
+    search.set("rank", String(params.selection.rank));
+  }
+  if (params.selection.kind === "name") {
+    search.set("username", params.selection.username);
+  }
+  return search.toString();
+}
+
 /** `/api/hiscores/player/<username>?profile=`. */
 export function parsePlayerParams(
   rawUsername: string,

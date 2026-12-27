@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  apiQuery,
   DEFAULT_PROFILE,
   hiscoreRowHref,
   MAX_RANK,
@@ -173,5 +174,15 @@ describe("tableHref", () => {
 
   it("carries no search, so switching table starts fresh", () => {
     expect(tableHref({ category: 21 })).toBe("/hiscores?category=21");
+  });
+});
+
+describe("apiQuery", () => {
+  it("asks the API for the table's window, a name as its username", () => {
+    expect(apiQuery({ profile: "main", category: 3, selection: { kind: "top" } })).toBe("profile=main&category=3");
+    expect(apiQuery({ profile: "main", category: 0, selection: { kind: "rank", rank: 42 } })).toBe("profile=main&category=0&rank=42");
+    expect(apiQuery({ profile: "main", category: 9, selection: { kind: "name", username: "lynx_titan" } })).toBe(
+      "profile=main&category=9&username=lynx_titan",
+    );
   });
 });

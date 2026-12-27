@@ -1,0 +1,2141 @@
+/*
+ * /play: Zanaris Kit's window, drawn in a browser.
+ *
+ * Zanaris Kit's own look (its `src/renderer/styles.css`, 2004 stone theme):
+ * flat olive stone, an explicit two-colour bevel on every surface (a warm lit
+ * edge above and left, near-black below and right), sunk wells, gold pixel
+ * headings, Arial for data. The pixel face is for names and buttons only: in
+ * it a 5 reads as an S, so numbers stay in Arial.
+ */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/play/fonts/pixelify-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+}
+
+.app {
+  --ink: #1a1710;
+  --stone: #443d31;
+  --lit: #655c4b;
+  --tab: #342e24;
+  --well: #37311f;
+  --el: #7d7463;
+  --ed: #211d16;
+  --cream: #ece7dc;
+  --dim: #a89c86;
+  --faint: #7d735f;
+  --gold: #ffe139;
+  --link: #90c040;
+  --good: #04a800;
+  --warn: #ff981f;
+  --red: #a70700;
+  --red-edge: #570700;
+  --red-lit: #c8503f;
+  --alarm: #ff5a48;
+  --menu: #2a2620;
+  --tab-down: #332d24;
+  --outline: #3a3428;
+  /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
+  --hov: rgba(101, 92, 75, 0.4);
+  --lit-hov: #726853;
+  --red-hov: #bd1408;
+  --px: "Pixelify Sans", "Trebuchet MS", Arial, sans-serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--cream);
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+  text-shadow: 1px 1px 0 #000;
+  overflow: hidden;
+}
+
+.app *,
+.app *::before,
+.app *::after {
+  box-sizing: border-box;
+}
+
+:where(.app) a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+:where(.app) a:hover {
+  text-decoration: underline;
+}
+
+/* Zero specificity, so every class below beats the reset without !important. */
+:where(.app) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-shadow: inherit;
+}
+
+/* The kit's focus ring: one gold pixel just inside the edge, keyboard only. */
+.app button:focus-visible,
+.app a:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app [tabindex]:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+:where(.app) input,
+:where(.app) select,
+:where(.app) textarea {
+  font: 13px Arial, sans-serif;
+  color: var(--cream);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * ---- states: one set, everywhere ----
+ *
+ * Every control in the window takes these, the kit's own (its renderer's
+ * `hover:bg-stone-lit/40 hover:text-cream`, `.tab-on`, `.btn:active`).
+ *
+ * Flat controls (bar buttons, tools, tabs, icon buttons, menu items, rows):
+ *   rest     quiet text (dim), no fill
+ *   hover    cream text on a wash of lit stone (--hov)
+ *   pressed  the darker tab stone (--tab-down)
+ *   open     a menu it opened is showing, right-click menus too: lit stone, no bevel
+ *   on       the selected tab, a tool open in this tab (gold, a gold line on top):
+ *            lit stone; hover lifts it (--lit-hov), pressed is --tab-down
+ *   focus    a 1px gold line just inside the edge (keyboard only); in a menu,
+ *            the hover fill
+ *
+ * Raised buttons (.btn, +, an empty pane's choices): stone and a bevel. Hover
+ * is the same wash over the stone; pressed and open invert the bevel, pressed
+ * on --tab-down and open on lit stone. Disabled is flat, faint and still.
+ * Red buttons hover to --red-hov; disabled ones go dark red with readable text.
+ *
+ * Icons: line glyphs (`Glyphs.tsx`, the kit's) for actions, game sprites for
+ * places and tools, both at 18px. Close is the cream sprite on tab and pane
+ * chrome, a line in menus. Every "here" label is one gold chip.
+ */
+
+/* ---- the top row: app, tabs, what you can open, you ---- */
+
+.bar {
+  flex: none;
+  user-select: none;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  background: var(--stone);
+  border-bottom: 2px solid var(--ed);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 30;
+}
+
+.vsep {
+  flex: none;
+  width: 2px;
+  height: 24px;
+  background: var(--ed);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.08);
+  margin: 0 3px;
+}
+
+/* A borderless button that opens a menu: the app menu, you. */
+.flatBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  color: var(--cream);
+  font: 700 14px Arial, sans-serif;
+  border: 2px solid transparent !important;
+}
+
+.flatBtn svg {
+  color: var(--dim);
+}
+
+.flatBtn:hover {
+  background: var(--hov) !important;
+}
+
+.flatBtn:hover svg {
+  color: var(--cream);
+}
+
+.flatBtn:active {
+  background: var(--tab-down) !important;
+}
+
+.flatBtn[aria-expanded="true"] {
+  background: var(--lit) !important;
+}
+
+.flatBtn[aria-expanded="true"] svg {
+  color: var(--cream);
+}
+
+.appbtn {
+  padding: 0 6px 0 3px !important;
+}
+
+.appbtn img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* A raised square button: + and the tab list. */
+.squareBtn {
+  flex: none;
+  display: inline-grid !important;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--dim);
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+}
+
+.squareBtn:hover {
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
+  color: var(--cream);
+}
+
+.squareBtn:active,
+.squareBtn[aria-expanded="true"] {
+  color: var(--cream);
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.squareBtn:active {
+  background: var(--tab-down) !important;
+}
+
+.squareBtn[aria-expanded="true"] {
+  background: var(--lit) !important;
+}
+
+.tabsWrap {
+  flex: 1 1 0;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: 0 1 auto;
+  min-width: 112px;
+  max-width: 180px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 4px 0 7px;
+  background: var(--tab);
+  color: var(--dim);
+  font: 14px Arial, sans-serif;
+  border: 1px solid var(--ed);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+  position: relative;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--cream);
+  background: linear-gradient(var(--hov), var(--hov)) var(--tab);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--lit);
+  color: var(--cream);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tab[aria-selected="true"]:hover,
+.tab[data-open] {
+  background: var(--lit-hov);
+  color: var(--cream);
+}
+
+.tab:active {
+  background: var(--tab-down);
+}
+
+.tab:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+/* The game's tab stays in sight when the strip scrolls. */
+.tabGame {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.tabIcon {
+  flex: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
+}
+
+.tab[aria-selected="true"] .tabIcon,
+.tab:hover .tabIcon {
+  opacity: 1;
+}
+
+.tabIcon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tabIcon .gameDot {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+}
+
+.tabName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.tabRename {
+  width: 110px;
+  height: 22px;
+  padding: 0 4px;
+  background: var(--well);
+  border: 1px solid var(--ed);
+}
+
+.gameDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* The close inside a tab sits back with its tab until the pointer is on it (the kit's `.tab-close`). */
+.tabX {
+  flex: none;
+  display: inline-grid !important;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.tabX svg {
+  opacity: 0.55;
+}
+
+.tab[aria-selected="true"] .tabX svg,
+.tab:hover .tabX svg {
+  opacity: 0.85;
+}
+
+.tabX:hover {
+  background: var(--hov) !important;
+}
+
+.tabX:active {
+  background: var(--tab-down) !important;
+}
+
+.tabX:hover svg {
+  opacity: 1;
+}
+
+/* The bar's three groups: the community, talk and news, the game's helpers. */
+.toolGroups {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.tools {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  border: 1px solid var(--ed);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+  background: var(--tab);
+}
+
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 9px !important;
+  color: var(--dim);
+  font: 13px Arial, sans-serif;
+  border-right: 1px solid var(--ed) !important;
+  white-space: nowrap;
+  touch-action: none;
+}
+
+.tool:last-child {
+  border-right: 0 !important;
+}
+
+.tool img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  opacity: 0.7;
+  -webkit-user-drag: none;
+}
+
+.tool:hover {
+  color: var(--cream);
+  background: var(--hov) !important;
+}
+
+.tool:hover img,
+.tool[aria-pressed="true"] img {
+  opacity: 1;
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--lit) !important;
+  color: var(--gold);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+.tool[aria-pressed="true"]:hover {
+  background: var(--lit-hov) !important;
+}
+
+.tool[data-open] {
+  background: var(--lit) !important;
+  color: var(--cream);
+}
+
+.tool[aria-pressed="true"][data-open] {
+  background: var(--lit-hov) !important;
+  color: var(--gold);
+}
+
+/* After the lit rules, so a lit tool presses in too. */
+.tool:active {
+  background: var(--tab-down) !important;
+}
+
+.tool:focus-visible {
+  outline: 1px solid var(--gold) !important;
+  outline-offset: -2px !important;
+}
+
+.badge {
+  /* Over the button's corner, so a badge appearing never shifts the strip. */
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  z-index: 2;
+  pointer-events: none;
+  display: inline-grid;
+  place-items: center;
+  height: 16px;
+  padding: 0 5px;
+  background: var(--red);
+  border: 1px solid var(--red-lit);
+  color: #fff;
+  font: 700 11px Arial, sans-serif;
+  text-shadow: none;
+}
+
+.who {
+  margin-left: 6px;
+  padding: 0 6px 0 4px !important;
+}
+
+.whoName {
+  white-space: nowrap;
+}
+
+.new {
+  font: 400 12px Arial, sans-serif;
+  color: var(--gold);
+}
+
+.login {
+  flex: none;
+  margin-left: 6px;
+  height: 32px !important;
+  font-size: 16px !important;
+}
+
+/* ---- menus ---- */
+
+.menu {
+  position: absolute;
+  z-index: 50;
+  min-width: 270px;
+  max-width: 380px;
+  padding: 4px 0;
+  background: var(--menu);
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 24px rgba(0, 0, 0, 0.6);
+  font: 13px Arial, sans-serif;
+  text-shadow: none;
+}
+
+.menuH {
+  padding: 6px 12px 3px;
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.menuI {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 12px 4px 8px !important;
+  text-align: left;
+  color: var(--cream) !important;
+  text-decoration: none !important;
+}
+
+.menuI:disabled {
+  color: var(--faint) !important;
+  cursor: default;
+}
+
+.menuI:disabled .menuIcon {
+  opacity: 0.45;
+}
+
+.menuI:not(:disabled):hover,
+.menuI:focus-visible {
+  background: var(--hov) !important;
+  outline: none !important;
+}
+
+.menuI:not(:disabled):active {
+  background: var(--tab-down) !important;
+}
+
+.menuIcon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+}
+
+.menuI:hover .menuIcon,
+.menuI:focus-visible .menuIcon {
+  color: var(--cream);
+}
+
+.menuIcon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.menuL {
+  min-width: 0;
+}
+
+.menuR {
+  margin-left: auto;
+  padding-left: 12px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.menuI:hover .menuR,
+.menuI:focus-visible .menuR {
+  color: var(--dim);
+}
+
+.menuRed:not(:disabled):hover,
+.menuRed:focus-visible {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+
+.menuRed:not(:disabled):hover .menuIcon,
+.menuRed:not(:disabled):hover .menuR {
+  color: #fff;
+}
+
+.menuS {
+  height: 1px;
+  margin: 4px 0;
+  background: #000;
+  border-bottom: 1px solid #3a352c;
+}
+
+.menuNote {
+  padding: 4px 12px 7px;
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+}
+
+.menuCard {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px 10px;
+}
+
+.layoutRow {
+  align-items: flex-start !important;
+}
+
+.layoutText {
+  display: flex;
+  flex-direction: column;
+}
+
+.layoutText small {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.menuI:hover .layoutText small {
+  color: var(--dim);
+}
+
+/* a tiny drawing of a layout, the same tree */
+.mini {
+  flex: none;
+  display: flex;
+  width: 40px;
+  height: 28px;
+  margin-top: 2px;
+  padding: 2px;
+  background: #000;
+}
+
+.miniX,
+.miniY {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.miniY {
+  flex-direction: column;
+}
+
+.miniCell {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mini i {
+  flex: 1;
+  display: block;
+  background: var(--lit);
+}
+
+.mini .miniGame {
+  background: #1d4d1d;
+}
+
+.mini .miniNone {
+  background: transparent;
+  outline: 1px dashed #4a4235;
+  outline-offset: -1px;
+}
+
+/* ---- the tab's panes: a tree of rows and columns ---- */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 4px;
+  position: relative;
+}
+
+.root {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.splitX,
+.splitY {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.splitY {
+  flex-direction: column;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/*
+ * A seam: the gap between two panes, and the handle that resizes them. Like
+ * the kit's `.grip`, it paints nothing at rest (the dark gap is the divider)
+ * and lights under the pointer or the keyboard.
+ */
+.seamX,
+.seamY {
+  flex: none;
+  touch-action: none;
+  position: relative;
+}
+
+.seamX {
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.seamY {
+  height: 6px;
+  cursor: ns-resize;
+}
+
+/* A wider target than the gap it draws: 4px either side. */
+.seamX::before,
+.seamY::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+}
+
+.seamY::before {
+  inset: -3px 0;
+}
+
+/* The kit's grip, exactly: a seam under the pointer lights, but is not a button. */
+.seamX:hover,
+.seamY:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.seamX:active,
+.seamY:active {
+  background: rgba(255, 225, 57, 0.45);
+}
+
+.seamX:focus-visible,
+.seamY:focus-visible {
+  outline: none !important;
+  background: var(--gold);
+}
+
+/* While a drag runs: over everything, so a frame under the pointer can't take it. */
+.shield {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  cursor: grabbing;
+}
+
+.shieldX {
+  cursor: ew-resize;
+}
+
+.shieldY {
+  cursor: ns-resize;
+}
+
+.dragChip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 4px;
+  background: var(--gold);
+  border: 1px solid #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-999px, -999px);
+}
+
+.dragChip img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* ---- panes ---- */
+
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  position: relative;
+}
+
+.flash {
+  animation: flash 1.4s ease-out 1;
+}
+
+@keyframes flash {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(255, 225, 57, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* What just happened to a pane, on the pane, then gone. */
+/* Low in the pane, clear of its title and the buttons near the top. */
+.flashTag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 8;
+  padding: 2px 8px;
+  background: var(--gold);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
+  pointer-events: none;
+  animation: tag 2.2s ease-out forwards;
+}
+
+@keyframes tag {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.ph {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 3px 0 2px;
+  border-bottom: 2px solid var(--ed);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.ph[data-open] {
+  background: var(--hov);
+}
+
+.ph button,
+.ph a {
+  cursor: pointer;
+}
+
+.ph > img,
+.phIcon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  color: var(--dim);
+  display: inline-grid;
+  place-items: center;
+}
+
+.grip {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  color: var(--faint);
+  overflow: hidden;
+}
+
+.ph:hover .grip {
+  color: var(--cream);
+}
+
+.pn {
+  font: 400 16px var(--px);
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.pnQuiet {
+  color: var(--dim);
+}
+
+.pm {
+  font: 13px Arial, sans-serif;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* On your own log's pane: whose it is, and that this is the visitors' view. */
+.paneYou {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font: 11px Arial, sans-serif;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* A word in a pane's title row that does something (Edit on your own log). */
+.paneTextBtn {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  font: 400 14px var(--px);
+  color: var(--gold);
+  background: var(--tab);
+  border: 1px solid var(--el);
+  border-right-color: var(--ed);
+  border-bottom-color: var(--ed);
+  cursor: pointer;
+}
+
+.paneTextBtn:hover {
+  background: var(--hov);
+}
+
+.psp {
+  flex: 1;
+}
+
+/* A small square button with an icon: in pane headers, page bars, timers, menus. */
+.iconBtn,
+.pbtn {
+  flex: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px !important;
+  color: var(--dim) !important;
+  font: 12px Arial, sans-serif;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.iconBtn img,
+.pbtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+
+.iconBtn:hover,
+.pbtn:hover {
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.iconBtn:hover img,
+.pbtn:hover img {
+  opacity: 1;
+}
+
+.iconBtn:active,
+.pbtn:active {
+  background: var(--tab-down) !important;
+}
+
+.iconBtn[aria-expanded="true"] {
+  color: var(--cream) !important;
+  background: var(--lit) !important;
+}
+
+.iconBtn:disabled,
+.pbtn:disabled {
+  color: var(--faint) !important;
+  opacity: 0.5;
+  cursor: default;
+  background: none !important;
+}
+
+.pbtnText {
+  font: 400 14px var(--px);
+  color: var(--gold);
+}
+
+.pb {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 9px;
+  scrollbar-color: var(--lit) var(--well);
+}
+
+.pbFlush {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* the game's place in its pane: black, the frame is laid over it */
+.gameSlot {
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  position: relative;
+}
+
+.gameFrame {
+  position: absolute;
+  z-index: 5;
+  border: 0;
+  background: #000;
+}
+
+.gameFrame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* an empty pane: what can go in it */
+.launch {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--dim);
+  background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.12) 0 8px, transparent 8px 16px);
+}
+
+.launchGame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--well);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+  color: var(--cream);
+}
+
+.launchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 4px;
+}
+
+.launchItem {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px !important;
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+  color: var(--cream);
+  text-align: left;
+}
+
+.launchItem img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.launchItem:hover {
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
+}
+
+.launchItem:active {
+  background: var(--tab-down) !important;
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.launchNote {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* where something would open or land: drawn while the bar is hovered or a drag runs */
+.ghost {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--gold);
+  background: rgba(255, 225, 57, 0.1);
+  pointer-events: none;
+  padding: 8px;
+}
+
+/* One gold chip for every "here" label: this, the flash tag and the drag chip. */
+.ghost span {
+  padding: 2px 8px;
+  background: var(--gold);
+  color: #000;
+  text-shadow: none;
+  font: 700 12px Arial, sans-serif;
+  text-align: center;
+}
+
+.ghostHere {
+  border: 3px solid var(--gold);
+  background: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+
+
+.ghostNo {
+  border-color: var(--faint);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.ghostNo span {
+  background: var(--stone);
+  color: var(--cream);
+  border: 1px solid #000;
+}
+
+/* ---- a note: an undo, a refusal, news from another browser tab ---- */
+
+/* Up under the bar, where it covers neither the game's controls nor its chat. */
+.note {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  z-index: 45;
+  transform: translateX(-50%);
+  max-width: min(560px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 12px;
+  background: var(--menu);
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 20px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  animation: noteIn 0.18s ease-out;
+}
+
+.noteBad {
+  box-shadow:
+    inset 3px 0 0 var(--warn),
+    0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.noteText b {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.noteBtn {
+  flex: none;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px !important;
+  color: var(--gold) !important;
+  font: 400 15px var(--px);
+}
+
+.noteBtn:hover {
+  background: var(--hov) !important;
+}
+
+.noteBtn:active {
+  background: var(--tab-down) !important;
+}
+
+/* The game pane says when the client doesn't fit it, rather than cropping silently. */
+.cropped {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: help;
+  padding: 1px 6px;
+  background: rgba(255, 152, 31, 0.12);
+  border: 1px solid rgba(255, 152, 31, 0.45);
+  color: var(--warn);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.noteLive {
+  display: contents;
+}
+
+/* Player names in Arial: in the pixel face a Z reads as a 2, and names start with Z. */
+.nameFace {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+/* ---- dialogs ---- */
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.dialogHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  min-height: 38px;
+  border-bottom: 2px solid var(--ed);
+}
+
+.dialogHead h2 {
+  flex: 1;
+  margin: 0;
+  font: 400 18px var(--px);
+  color: var(--gold);
+}
+
+.dialogBody {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.dialogBody p {
+  margin: 0;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.helpSheet {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.mapFrame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #000;
+  display: block;
+}
+
+.sheetWide {
+  width: min(720px, calc(100vw - 32px));
+  height: min(760px, calc(100vh - 48px));
+}
+
+/* Two or three choices in a sheet's title bar: flat controls, the selected one on. */
+.seg {
+  display: flex;
+  gap: 2px;
+  margin-right: 6px;
+}
+
+.seg button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 700 12px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.seg button:hover {
+  background: var(--hov);
+  color: var(--cream);
+}
+
+.seg button:active {
+  background: var(--tab-down);
+}
+
+.seg button[aria-selected="true"] {
+  background: var(--lit);
+  color: var(--cream);
+}
+
+.seg button[aria-selected="true"]:hover {
+  background: var(--lit-hov);
+}
+
+.seg button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+/* The rules, read in the window: the site's words in the kit's type. */
+.rules {
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.rules ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rules b {
+  color: var(--gold);
+}
+
+.rulesRedLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ruleList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px;
+}
+
+.ruleList li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px;
+  background: var(--well);
+  border: 1px solid var(--ed);
+}
+
+.ruleList img {
+  flex: none;
+  border: 1px solid #000;
+}
+
+.ruleList p {
+  margin: 4px 0 0;
+}
+
+/* ---- shared bits inside panes ---- */
+
+.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px !important;
+  font: 400 15px var(--px) !important;
+  color: var(--gold) !important;
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
+}
+
+/* Pressed: the light hasn't moved, the surface has, so the bevel's edges trade places. */
+.btn:active:not(:disabled) {
+  background: var(--tab-down) !important;
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.btn:disabled {
+  color: var(--faint) !important;
+  cursor: default;
+}
+
+.btnRed {
+  background: var(--red) !important;
+  color: #fff !important;
+  border-color: var(--red-edge) !important;
+  border-top-color: var(--red-lit) !important;
+  border-left-color: var(--red-lit) !important;
+}
+
+.btnRed:hover:not(:disabled) {
+  background: var(--red-hov) !important;
+}
+
+.btnRed:disabled {
+  background: var(--red-edge) !important;
+  color: #e3c4bf !important;
+  border-color: #3d0500 !important;
+}
+
+.btnRed[aria-expanded="true"] {
+  background: var(--red-edge) !important;
+}
+
+.btnRed:active:not(:disabled),
+.btnRed[aria-expanded="true"] {
+  border-color: var(--red-lit) !important;
+  border-top-color: var(--red-edge) !important;
+  border-left-color: var(--red-edge) !important;
+}
+
+.btnQuietLink {
+  color: var(--link) !important;
+  padding: 0 4px !important;
+}
+
+.btnQuietLink:hover {
+  text-decoration: underline;
+}
+
+.btnQuiet {
+  color: var(--cream) !important;
+  font: 13px Arial, sans-serif !important;
+}
+
+.input {
+  height: 28px;
+  padding: 0 8px;
+  background: var(--well);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+  width: 100%;
+  min-width: 0;
+}
+
+.well {
+  background: var(--well);
+  border: 2px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.h3 {
+  margin: 0;
+  font: 400 16px var(--px);
+  color: var(--gold);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.faint {
+  color: var(--faint);
+}
+
+.good {
+  color: var(--good);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.p {
+  margin: 0;
+}
+
+.lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.err {
+  margin: 0;
+  color: var(--alarm);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+}
+
+.items > *,
+.app .items > button {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.items > *:last-child {
+  border-bottom: 0;
+}
+
+.app .items > button:hover {
+  background: var(--hov);
+}
+
+.app .items > button:active {
+  background: var(--tab-down);
+}
+
+.linkBtn {
+  color: var(--link) !important;
+  text-align: left;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+table.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 13px Arial, sans-serif;
+}
+
+table.table th {
+  font-weight: 400;
+  color: var(--dim);
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--ed);
+}
+
+table.table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--ed);
+}
+
+table.table .r {
+  text-align: right;
+}
+
+table.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.skillIcon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 6px;
+  image-rendering: pixelated;
+}
+
+/* chat */
+.rooms {
+  display: flex;
+  gap: 3px;
+  padding: 5px 6px 0;
+  flex-wrap: wrap;
+}
+
+.room {
+  height: 24px;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px !important;
+  background: var(--tab) !important;
+  color: var(--dim);
+  font: 13px Arial, sans-serif;
+  border: 1px solid var(--ed) !important;
+}
+
+.room[aria-selected="true"] {
+  background: var(--well) !important;
+  color: var(--cream);
+}
+
+.roomUnread {
+  color: var(--gold);
+}
+
+.log {
+  flex: 1;
+  min-height: 0;
+  margin: 0 6px;
+  padding: 5px 8px;
+  overflow-y: auto;
+  font: 13px/1.45 Arial, sans-serif;
+  user-select: text;
+}
+
+.log p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.logTime {
+  color: var(--faint);
+  margin-right: 6px;
+}
+
+.logSys {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.say {
+  display: flex;
+  gap: 5px;
+  padding: 5px 6px 6px;
+}
+
+.nk0 {
+  color: #7fc8ff;
+}
+.nk1 {
+  color: #ffb35c;
+}
+.nk2 {
+  color: #c7a2ff;
+}
+.nk3 {
+  color: #8fe08f;
+}
+.nk4 {
+  color: #ff93a6;
+}
+.nkMe {
+  color: var(--gold);
+}
+
+.demoNote {
+  margin: 0 6px 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--warn);
+  background: rgba(255, 152, 31, 0.08);
+  border: 1px solid rgba(255, 152, 31, 0.35);
+}
+
+/* timers */
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.clock {
+  font: 700 22px Arial, sans-serif;
+  color: var(--gold);
+  min-width: 78px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clockAlarm {
+  color: var(--alarm);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* a page pane: one of this site's pages in a frame, under its own steps */
+.pageBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--ed);
+  background: var(--tab);
+}
+
+.pagePath {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+  font-size: 12px;
+  padding: 0 4px;
+}
+
+.pageFrame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #000;
+}
+
+/* the You card */
+.card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+}
+
+.cardName {
+  /* Arial, not the pixel face: in it a Z reads as a 2, and names start with Z. */
+  font: 700 18px Arial, sans-serif;
+  color: var(--gold);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.help ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.help b {
+  color: var(--cream);
+}
+
+.kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--el);
+  border-bottom-width: 2px;
+  font-size: 11px;
+  color: var(--cream);
+}
+
+.nested {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 1240px) {
+  .toolName {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .whoName {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash,
+  .clockAlarm,
+  .note {
+    animation: none;
+  }
+  .flash {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+}
+
+/* ---- arrival: the disclaimer, then the welcome (Arrival.tsx) ---- */
+
+.arrival {
+  max-height: calc(100vh - 32px);
+}
+
+.disclaimer {
+  font-size: 13px;
+}
+
+.arrivalLead {
+  font: 400 17px/1.35 var(--px);
+  color: var(--cream);
+}
+
+.disclaimer .arrivalGreen {
+  color: var(--link);
+}
+
+.disclaimer b.arrivalRed {
+  color: var(--alarm);
+}
+
+.arrivalLink {
+  color: var(--link);
+}
+
+.arrivalRule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ed);
+  border-bottom: 1px solid var(--el);
+  margin: 2px 0;
+}
+
+/* The welcome: a night sky, and the moon. */
+.welcomeScrim {
+  background: radial-gradient(ellipse at 50% 30%, rgba(10, 12, 30, 0.6), rgba(0, 0, 0, 0.9));
+}
+
+.welcome {
+  width: min(520px, calc(100vw - 32px));
+  overflow: hidden;
+}
+
+.welcomeArt {
+  position: relative;
+  flex: none;
+  height: 150px;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 27% 61%, #dfe6ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 41% 18%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 55% 47%, #cfd8ff 99%, transparent),
+    radial-gradient(1px 1px at 63% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 72% 70%, #e8ecff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 58%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 93% 16%, #dfe6ff 99%, transparent),
+    radial-gradient(1px 1px at 6% 75%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 34% 84%, #cfd8ff 99%, transparent),
+    radial-gradient(ellipse at 80% 30%, rgba(90, 100, 170, 0.35), transparent 55%),
+    linear-gradient(#05061a, #14183a 70%, #232a4a);
+  border-bottom: 2px solid var(--ed);
+}
+
+.welcomeMoon {
+  position: absolute;
+  top: 26px;
+  right: 56px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffbe8 0 18%, #eee5c2 40%, #c9bd93 70%, #9d916a 100%);
+  box-shadow: 0 0 28px 8px rgba(255, 246, 210, 0.35), 0 0 80px 24px rgba(160, 170, 255, 0.15);
+}
+
+.welcomeMoon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 60%, rgba(120, 110, 80, 0.35) 0 9%, transparent 10%),
+    radial-gradient(circle at 42% 70%, rgba(120, 110, 80, 0.3) 0 6%, transparent 7%),
+    radial-gradient(circle at 58% 30%, rgba(120, 110, 80, 0.25) 0 5%, transparent 6%);
+}
+
+.welcomeBody {
+  padding: 14px 16px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.welcomeBody h2 {
+  margin: 0;
+  font: 400 22px var(--px);
+  color: var(--gold);
+}
+
+.welcomeBody p {
+  margin: 0;
+}
+
+.welcomeBody b {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+/* --- a phone: one pane at a time ------------------------------------------
+   Below 720px the tab's tree is drawn as one pane, full width. The splits
+   and cells stay in the page (nothing is remounted) but stop laying out:
+   `display: contents` hands every pane to the root, and the panes a phone
+   isn't showing are `hidden`. The bar's tools go into one Tools menu; a
+   strip under it lists the tab's panes. */
+
+.pane[hidden] {
+  display: none;
+}
+
+.phoneToolsBtn,
+.strip {
+  display: none;
+}
+
+.phone .toolGroups,
+.phone .bar > .vsep:not(:first-of-type) {
+  display: none;
+}
+
+.phone .phoneToolsBtn {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.phone .splitX,
+.phone .splitY,
+.phone .cell {
+  display: contents;
+}
+
+.phone .seamX,
+.phone .seamY {
+  display: none;
+}
+
+.phone .body {
+  padding: 0;
+}
+
+.phone .ph {
+  cursor: default;
+}
+
+.phone .grip {
+  display: none;
+}
+
+.phone .strip {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 3px 4px;
+  background: var(--tab);
+  border-bottom: 2px solid var(--ed);
+  scrollbar-width: none;
+}
+
+.stripItem {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--dim);
+  font: 400 15px var(--px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stripItem img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.stripItem[aria-current="true"] {
+  background: var(--stone);
+  color: var(--gold);
+  border-color: var(--el) var(--ed) var(--ed) var(--el);
+}
+
+.phoneToolsMenu {
+  position: absolute;
+  right: 6px;
+  top: 40px;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+}
+
+.phone .whoName {
+  display: none;
+}
+
+/* The Zanaris menu is its icon on a phone: the word is a text node. */
+.phone .appbtn {
+  font-size: 0;
+}
+
+.phone .tabsWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}

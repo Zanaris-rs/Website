@@ -20,6 +20,7 @@ import styles from "./Character.module.css";
 import CharacterTabs from "./CharacterTabs";
 import CharacterWorkspace from "./CharacterWorkspace";
 import { usePersonaStage } from "./PersonaStage";
+import { usePlaceNav } from "@/components/site/PlaceNav";
 
 const STAGE_URL = "/api/adventurer-log/persona/stage";
 
@@ -73,6 +74,7 @@ export default function CharacterLook({
   /** The owner's clan and rank, for the stage card's Clan row; null for none. */
   clan: ClanOf | null;
 }) {
+  const place = usePlaceNav();
   const [store] = useState(apiStore);
   const [outfits, setOutfits] = useState(initialOutfits);
   const [stage, setStage] = useState<StageInput>(() => stageOf(persona));
@@ -193,7 +195,9 @@ export default function CharacterLook({
             type="button"
             disabled={empty === null}
             onClick={() => {
-              if (empty !== null) window.location.assign(outfitImportHref(empty));
+              if (empty === null) return;
+              if (place) place.go(outfitImportHref(empty));
+              else window.location.assign(outfitImportHref(empty));
             }}
           >
             Import your in-game look

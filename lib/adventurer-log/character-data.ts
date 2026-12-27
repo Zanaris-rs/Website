@@ -1,6 +1,7 @@
 import "server-only";
 
 import { loadAccount } from "@/lib/account/profile-server";
+import type { Session } from "@/lib/account/session";
 import { requireSession } from "@/lib/account/session-server";
 import type { Look } from "@/lib/chathead/look";
 import type { SavedOutfits } from "@/lib/chathead/outfit-store";
@@ -44,6 +45,11 @@ export function loadCharacterPage(read?: { outfits?: false }): Promise<Character
 export async function loadCharacterPage(read: { outfits?: boolean } = {}): Promise<CharacterPage> {
   // Outside any try: it redirects a reader with no session, by throwing.
   const session = await requireSession();
+  return loadCharacterFor(session, read);
+}
+
+/** The same, for a session already read (the app's panes, which must not redirect). */
+export async function loadCharacterFor(session: Session, read: { outfits?: boolean } = {}): Promise<CharacterPage> {
   const loaded = await loadAccount(session);
   if (loaded.status !== "ok") return { status: loaded.status };
 

@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+
+import { PlaceNavProvider } from "@/components/site/PlaceNav";
+import { logHref } from "@/lib/adventurer-log/href";
+import type { PlayAccount } from "@/lib/play/account";
+import { linkTarget, type ViewResponse } from "@/lib/play/views";
+
+import s from "../Play.module.css";
+import v from "./Views.module.css";
+
+/**
+ * What a native view may ask of the window, bound to the pane it is in.
+ * Nothing in a view navigates the window: the game runs in it.
+ */
+export type ViewCtx = {
+  /** The address this pane shows. */
+  readonly address: string;
+  readonly account: PlayAccount | null;
+  /** Opens an address from this pane: one pane of each kind, so a second log replaces the first. */
+  open(address: string, opts?: { another?: boolean }): void;
+  /** This pane shows `address` instead, without a step on its back arrow. */
+  replace(address: string): void;
+  /** A page on this site with no view of its own, framed in a pane. */
+  openPage(address: string): void;
+  /** The app's own menu for a link to a view, at a point on the screen. */
+  linkMenu(address: string, x: number, y: number): void;
+  /** A link to the game: the window shows the game it has. True when it was one. */
+  gameLink(url: URL): boolean;
+  openLogin(): void;
+  say(text: React.ReactNode): void;
+  /**
+   * A form in this pane has finished and names where to go next: a place in
+   * the app, after the account is read again (it may have signed out).
+   */
+  go(address: string): void;
+  /**
+   * Changes when something this view shows may have changed elsewhere (a log
+   * saved in Edit your log): the view reads again, keeping what it shows
+   * until the new reading lands.
+   */
+  readonly stamp?: number;
+};
+
+type Loaded = { address: string; who: string | null; tries: number; state: { kind: "ok"; response: ViewResponse } | { kind: "failed" } };
+
+/**
+ * A view's data from `GET /api/play/view`, read again when the pane's address
+ * changes, with the loading and failed states every view shares. A directory
+ * search that names a log opens that log, and the directory goes back to its
+ * list.
+ */
+export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (response: ViewResponse) => React.ReactNode }) {
+  const [tries, setTries] = useState(0);
+  // Stored with the address and try it answers, as the hiscores table does,
+  // so a new address shows "Loading…" rather than the last one's data.
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  // Who is reading matters as much as where: signing in or out in the app
+  // reads the view again, so "Your log", gz and reply follow the account.
+  const who = ctx.account?.username ?? null;
+  // A pane read again for a form that saved keeps showing what it had until
+  // the new reading lands, so the form under the pointer isn't swapped for
+  // "Loading…" and back.
+  const current = loaded && loaded.address === ctx.address && loaded.who === who ? loaded.state : null;
+
+  // The forms' way back to this pane, one object for the pane's life: a form
+  // that waits on it (Records polls) must not start over on every render.
+  const goRef = useRef(ctx.go);
+  useEffect(() => {
+    goRef.current = ctx.go;
+  });
+  const place = useMemo(() => ({ reload: () => setTries((t) => t + 1), go: (href: string) => goRef.current(href) }), []);
+
+  const onFound = useEffectEvent((name: string) => {
+    const rest = new URL(ctx.address, "http://x");
+    rest.searchParams.delete("name");
+    ctx.replace(rest.pathname + rest.search);
+    ctx.open(logHref(name));
+  });
+
+  useEffect(() => {
+    const address = ctx.address;
+    let active = true;
+    void (async () => {
+      let state: Loaded["state"];
+      try {
+        const response = await fetch(`/api/play/view?at=${encodeURIComponent(address)}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        state = { kind: "ok", response: (await response.json()) as ViewResponse };
+      } catch {
+        state = { kind: "failed" };
+      }
+      if (!active) return;
+      if (state.kind === "ok" && state.response.view.kind === "logs" && state.response.view.found) {
+        const found = state.response.view.found;
+        // The list is drawn too: if this pane cannot go back to it (the plain
+        // directory is open in another pane), it shows that, not "Loading…".
+        setLoaded({ address, who, tries, state: { kind: "ok", response: { ...state.response, view: { ...state.response.view, found: null } } } });
+        onFound(found);
+        return;
+      }
+      setLoaded({ address, who, tries, state });
+    })();
+    return () => {
+      active = false;
+    };
+  }, [ctx.address, who, tries, ctx.stamp]);
+
+  if (current === null) return <div className={v.state}>Loading…</div>;
+  if (current.kind === "failed") {
+    return (
+      <div className={v.state}>
+        <p>Unavailable right now. Try again shortly.</p>
+        <button type="button" className={s.btn} onClick={() => setTries((t) => t + 1)}>
+          Try again
+        </button>
+      </div>
+    );
+  }
+  const { view } = current.response;
+  if (view.kind === "missing") return <div className={v.state}>{view.text}</div>;
+  return (
+    <PlaceNavProvider value={place}>
+      <ViewLinks key={ctx.address} ctx={ctx}>
+        {render(current.response)}
+      </ViewLinks>
+    </PlaceNavProvider>
+  );
+}
+
+/**
+ * Takes over every link and form inside a view, after the view's own handlers
+ * have had their turn: nothing in a pane may move the window, which holds the
+ * game. A link with a modifier, or a middle click, is the browser's.
+ */
+export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children: React.ReactNode; className?: string }) {
+  function go(href: string, root: HTMLElement) {
+    const target = linkTarget(href, ctx.address, window.location.origin);
+    switch (target.kind) {
+      case "here":
+        root.querySelector(`#${CSS.escape(target.hash)}`)?.scrollIntoView({ block: "start" });
+        return;
+      case "pane":
+        ctx.open(target.address);
+        return;
+      case "page":
+        ctx.openPage(target.address);
+        return;
+      case "outside":
+        if (!ctx.gameLink(new URL(target.url))) window.open(target.url, "_blank", "noopener,noreferrer");
+        return;
+      case "bad":
+        ctx.say("That link doesn’t lead anywhere in Zanaris.");
+    }
+  }
+
+  return (
+    <div
+      className={className ?? v.view}
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = (e.target as Element).closest?.("a[href]");
+        if (!a || !e.currentTarget.contains(a) || a.hasAttribute("download")) return;
+        e.preventDefault();
+        go(a.getAttribute("href") ?? "", e.currentTarget);
+      }}
+      onContextMenu={(e) => {
+        const a = (e.target as Element).closest?.("a[href]");
+        if (!a || !e.currentTarget.contains(a)) return;
+        const target = linkTarget(a.getAttribute("href") ?? "", ctx.address, window.location.origin);
+        if (target.kind !== "pane") return;
+        e.preventDefault();
+        ctx.linkMenu(target.address, e.clientX, e.clientY);
+      }}
+      onSubmit={(e) => {
+        if (e.defaultPrevented) return;
+        const form = e.target as HTMLFormElement;
+        e.preventDefault();
+        const action = form.getAttribute("action") ?? ctx.address;
+        if (form.method.toLowerCase() !== "get") {
+          // A form that posts would take the window with it: it opens on its own page instead.
+          ctx.openPage(new URL(action, window.location.origin + ctx.address).pathname);
+          return;
+        }
+        const url = new URL(action, window.location.origin + ctx.address);
+        url.search = new URLSearchParams(
+          [...new FormData(form)].filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+        ).toString();
+        go(url.pathname + url.search, e.currentTarget);
+      }}
+    >
+      {children}
+    </div>
+  );
+}

@@ -24,6 +24,10 @@ import Tile from "./Tile";
  * The corner tiles keep the original's *declared* sizes, not the images'
  * natural ones (the two footer tiles are 100x77 drawn at 100x82). Those
  * declared sizes are what produced the 2004 geometry.
+ *
+ * `data-play-chrome` marks the parts that are frame rather than page. `/play`
+ * shows a site page inside one of its panes and hides those there, so a pane
+ * is the page and not the website around it.
  */
 export default function Frame({
   children,
@@ -34,20 +38,20 @@ export default function Frame({
   disclaimerLink?: boolean;
 }) {
   return (
-    <div className={styles.page}>
-      <div className={styles.column}>
-        <div className={styles.edges}>
+    <div className={styles.page} data-play-chrome="page">
+      <div className={styles.column} data-play-chrome="column">
+        <div className={styles.edges} data-play-chrome="edges">
           <Tile src="/img/edge_a.jpg" width={100} height={43} />
           <div className={styles.chainStrip} />
           <Tile src="/img/edge_d.jpg" width={100} height={43} />
         </div>
 
-        <div className={styles.body}>
-          <div className={styles.cobble} aria-hidden="true" />
+        <div className={styles.body} data-play-chrome="body">
+          <div className={styles.cobble} aria-hidden="true" data-play-chrome="cobble" />
           <div className={styles.content}>{children}</div>
         </div>
 
-        <div className={styles.footer}>
+        <div className={styles.footer} data-play-chrome="footer">
           <Tile
             src="/img/edge_g2.jpg"
             width={100}

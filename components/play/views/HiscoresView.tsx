@@ -1,0 +1,125 @@
+"use client";
+
+import { logHref } from "@/lib/adventurer-log/href";
+import { INVALID_NAME, toSafeName } from "@/lib/base37";
+import { parseHiscoresResponse } from "@/lib/hiscores/api";
+import { categoryName } from "@/lib/hiscores/categories";
+import { formatNumber } from "@/lib/hiscores/format";
+import { apiQuery, DEFAULT_PROFILE, hiscoreRowHref, parseTableParams, tableHref } from "@/lib/hiscores/params";
+
+import s from "../Play.module.css";
+import { BoardStatus, CategoryList, useJson } from "./boards";
+import type { ViewCtx } from "./NativeView";
+import { ViewLinks } from "./NativeView";
+import v from "./Views.module.css";
+
+const MESSAGES: Record<string, string> = {
+  bad_category: "No such hiscore table.",
+  bad_rank: "Enter a rank between 1 and 2,000,000.",
+  bad_name: "That is not a name a player can have.",
+  bad_profile: "No such hiscore profile.",
+};
+
+/**
+ * The hiscores in the app's look: one 21-row window of one category, as the
+ * site's table shows it, from the same API. The address is the whole state.
+ * Finding a player by name opens their log, where the table sends it; a
+ * name with no log says so in the log's pane.
+ */
+export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
+  const parsed = parseTableParams(new URL(ctx.address, "http://x").searchParams);
+  const state = useJson(parsed.ok ? `/api/hiscores?${apiQuery(parsed.value)}` : null, parseHiscoresResponse);
+
+  const category = parsed.ok ? parsed.value.category : 0;
+  const profile = parsed.ok ? parsed.value.profile : DEFAULT_PROFILE;
+  const selection = parsed.ok ? parsed.value.selection : { kind: "top" as const };
+  const you = ctx.account?.username ?? null;
+
+  return (
+    <ViewLinks key={ctx.address} ctx={ctx}>
+      <div className={v.boardTop}>
+        <form className={v.boardSearch} action="/hiscores">
+          <input type="hidden" name="category" value={category} />
+          <input
+            className={s.input}
+            type="number"
+            name="rank"
+            min={1}
+            aria-label="Rank"
+            placeholder="Rank"
+            defaultValue={selection.kind === "rank" ? String(selection.rank) : ""}
+          />
+          <button type="submit" className={s.btn}>
+            Go
+          </button>
+        </form>
+        <form
+          className={v.boardSearch}
+          autoComplete="off"
+          onSubmit={(e) => {
+            // Straight to the log: the site goes by way of the directory's name
+            // box, which here would leave a directory pane open beside it.
+            e.preventDefault();
+            const typed = String(new FormData(e.currentTarget).get("name") ?? "").trim();
+            if (typed === "") return;
+            const username = toSafeName(typed);
+            if (username === INVALID_NAME) ctx.say(MESSAGES.bad_name);
+            else ctx.open(logHref(username));
+          }}
+        >
+          <input className={s.input} type="text" name="name" maxLength={12} aria-label="Player name" placeholder="Player name" autoComplete="off" />
+          <button type="submit" className={s.btn}>
+            Find
+          </button>
+        </form>
+        {you ? (
+          <a className={v.a} href={hiscoreRowHref(you, category)}>
+            Find me
+          </a>
+        ) : null}
+      </div>
+      <div className={v.board}>
+        <CategoryList current={category} href={(id) => tableHref({ profile, category: id })} onPick={(address) => ctx.open(address)} />
+        <div className={v.boardMain}>
+          <h3 className={s.h3}>{categoryName(category) ?? "Unknown"} Hiscores</h3>
+          <div className={s.well}>
+            {!parsed.ok ? (
+              <BoardStatus>{MESSAGES[parsed.error] ?? "That request makes no sense."}</BoardStatus>
+            ) : state.kind === "loading" ? (
+              <BoardStatus>Loading…</BoardStatus>
+            ) : state.kind === "failed" ? (
+              <BoardStatus>Hiscores unavailable right now. Try again shortly.</BoardStatus>
+            ) : state.data.rows.length === 0 ? (
+              <BoardStatus>No hiscores to show.</BoardStatus>
+            ) : (
+              <table className={s.table}>
+                <thead>
+                  <tr>
+                    <th className={s.r}>Rank</th>
+                    <th>Name</th>
+                    <th className={s.r}>Level</th>
+                    <th className={s.r}>XP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {state.data.rows.map((row) => (
+                    <tr key={row.username} className={row.username === state.data.highlight ? v.lit : undefined}>
+                      <td className={s.r}>{formatNumber(row.rank)}</td>
+                      <td>
+                        <a className={`${v.a} ${v.name}`} href={logHref(row.username)}>
+                          {row.name}
+                        </a>
+                      </td>
+                      <td className={s.r}>{formatNumber(row.level)}</td>
+                      <td className={s.r}>{formatNumber(row.xp)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      </div>
+    </ViewLinks>
+  );
+}
