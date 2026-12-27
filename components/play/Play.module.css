@@ -1318,15 +1318,6 @@ button.cropped:hover {
   width: min(620px, calc(100vw - 32px));
 }
 
-.mapFrame {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  border: 0;
-  background: #000;
-  display: block;
-}
-
 .sheetWide {
   width: min(720px, calc(100vw - 32px));
   height: min(760px, calc(100vh - 48px));

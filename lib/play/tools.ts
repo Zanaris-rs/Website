@@ -8,7 +8,7 @@
 
 /**
  * The tools the bar offers, in the bar's order: the community first, then
- * talk and news, then the game's helpers.
+ * talk and news, then the game's helpers and its reference tools.
  */
 export const BAR_TOOLS = [
   "community",
@@ -21,6 +21,8 @@ export const BAR_TOOLS = [
   "worlds",
   "timers",
   "map",
+  "grounditems",
+  "shops",
 ] as const;
 
 export type BarTool = (typeof BAR_TOOLS)[number];
@@ -39,6 +41,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/account/records": "Your records",
   "/account/adventurer-log": "Your Adventurer Log",
   "/worldmap": "Map",
+  "/grounditems": "Ground items",
+  "/shops": "Shops",
   "/clans": "Clans",
   "/rules": "Rules",
   "/register": "Register",
@@ -69,6 +73,10 @@ export function toolName(tool: ToolId): string {
       return "Timers";
     case "map":
       return "Map";
+    case "grounditems":
+      return "Ground items";
+    case "shops":
+      return "Shops";
     case "news":
       return "News";
     case "clans":
@@ -89,6 +97,7 @@ export function toolName(tool: ToolId): string {
       if (path.startsWith("/adventurer/")) return "Adventurer Log";
       if (path.startsWith("/clan/")) return "Clan";
       if (path.startsWith("/news/")) return "News";
+      if (path.startsWith("/shops/")) return "Shops";
       return "Page";
     }
   }

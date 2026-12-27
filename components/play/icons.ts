@@ -10,6 +10,8 @@ const ICONS: Record<string, string> = {
   worlds: "563", // a law rune: teleporting
   timers: "2575", // a watch
   map: "2795", // a world map
+  grounditems: "526", // bones: what lies on the ground
+  shops: "617", // a pile of coins
   news: "755", // a parchment
   clans: "2677", // a scroll
   you: "3844", // a book of your own
@@ -27,6 +29,8 @@ export function iconFor(tool: ToolId | "game"): string {
     if (path.startsWith("/hiscores/records") || path.startsWith("/account/records")) return "/play/img/26.png";
     if (path.startsWith("/clan")) return "/play/img/2677.png";
     if (path.startsWith("/worldmap")) return "/play/img/2795.png";
+    if (path.startsWith("/grounditems")) return "/play/img/526.png";
+    if (path.startsWith("/shops")) return "/play/img/617.png";
     if (path.startsWith("/hiscores")) return "/play/img/sideicons-1.png";
     if (path.startsWith("/news")) return "/play/img/755.png";
     return "/play/img/405.png";

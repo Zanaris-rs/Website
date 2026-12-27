@@ -33,7 +33,7 @@ export const APP_CSP =
 export type Entry = { kind: "app"; at: string } | { kind: "page" };
 
 /** Paths, and everything under them, that keep their own page. */
-const OWN_PAGES = ["/play", "/api", "/_next", "/_vercel", "/staff", "/dev", "/worldmap/full"];
+const OWN_PAGES = ["/play", "/api", "/_next", "/_vercel", "/staff", "/dev"];
 
 /** `/join/<code>`: an invite's door shows itself only to a top-level visit. */
 const INVITE = /^\/join\/[^/]+/;

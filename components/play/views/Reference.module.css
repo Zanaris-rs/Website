@@ -1,0 +1,273 @@
+/*
+ * The game's reference tools drawn in the app: the world map, ground items
+ * and shops. Colours are the app's own (`Play.module.css`), as in
+ * `Views.module.css`; nothing here comes from the website's chrome.
+ */
+
+/* --- map (MapPaneView.tsx) ------------------------------------------------
+   The applet is a fixed 635x503 and cannot reflow, but it remaps pointer
+   positions by the canvas's drawn size, so it is scaled to fit the pane,
+   never stretched; the letterbox is the applet's own black. */
+
+.mapHost {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  line-height: 0;
+}
+
+.mapCanvas {
+  display: block;
+  width: min(100cqw, calc(100cqh * 635 / 503));
+  height: auto;
+}
+
+.mapFailed {
+  position: absolute;
+  margin: 0;
+  color: var(--warn);
+  font: 13px Arial, sans-serif;
+  line-height: normal;
+}
+
+.mapElsewhere {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  background: #000;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* --- shared by ground items and shops ------------------------------------ */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.filters input[type="search"] {
+  width: 170px;
+}
+
+.select {
+  width: auto;
+  max-width: 190px;
+  height: 28px;
+  padding: 0 4px;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
+}
+
+.heading {
+  margin: 0 0 6px;
+  padding: 0 2px;
+  color: var(--dim);
+}
+
+/* Wide tables scroll sideways inside their well; the pane never does. */
+.scroll {
+  overflow-x: auto;
+}
+
+table.table {
+  font-size: 12px;
+}
+
+table.table th,
+table.table td {
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+table.table tbody tr:hover td {
+  background: var(--hov);
+}
+
+.icon {
+  width: 30px;
+  padding: 0 2px !important;
+  line-height: 0;
+  text-align: center;
+}
+
+.name {
+  white-space: nowrap;
+}
+
+.where {
+  white-space: normal !important;
+  min-width: 180px;
+  color: var(--dim);
+}
+
+.top td {
+  vertical-align: top;
+}
+
+.sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort:hover {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.sorted {
+  color: var(--gold);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.notes {
+  margin-top: 12px;
+  max-width: 720px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.notes summary {
+  color: var(--link);
+  cursor: pointer;
+}
+
+.notes p,
+.notes ul {
+  margin: 6px 0;
+}
+
+/* --- shops (ShopsView.tsx) ------------------------------------------------ */
+
+.shops {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sections {
+  margin-bottom: 8px;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0;
+  color: var(--dim);
+}
+
+.terms b {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.para {
+  margin: 4px 0 6px;
+  max-width: 720px;
+  line-height: 1.5;
+}
+
+.openers {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+.offers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offers li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+
+.price {
+  color: var(--gold);
+}
+
+/* The website's price chart, in the pane: its own colours are fixed, so only
+   the frame and the table under it are put in the app's look. */
+.chart {
+  --panel-border: var(--ed);
+  margin-top: 10px;
+  max-width: 560px;
+}
+
+.chart table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12px Arial, sans-serif;
+}
+
+.chart th,
+.chart td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--ed);
+  text-align: right;
+}
+
+.chart th:first-child,
+.chart td:first-child {
+  text-align: left;
+  color: var(--dim);
+}
+
+.prose {
+  max-width: 720px;
+  line-height: 1.55;
+}
+
+.prose p,
+.prose ul {
+  margin: 6px 0;
+}
+
+.proseHead {
+  margin: 14px 0 4px;
+  color: var(--gold);
+  font: 700 13px Arial, sans-serif;
+}
+
+.proseHead:first-child {
+  margin-top: 0;
+}
+
+.formula {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: var(--well);
+  border: 1px solid var(--ed);
+  color: var(--cream);
+  font: 12px/1.5 ui-monospace, Menlo, monospace;
+  white-space: pre;
+  overflow-x: auto;
+}

@@ -547,7 +547,6 @@ export function NewsPane({ ctx }: { ctx: PlayCtx }) {
 // ---------------------------------------------------------------- Pages
 
 export function pathFor(tool: ToolId): string | null {
-  if (tool === "map") return "/worldmap";
   return pagePath(tool);
 }
 

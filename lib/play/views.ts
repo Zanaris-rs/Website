@@ -47,7 +47,13 @@ export type ViewKind =
   /** Your log's own pages: records, settings, clan, character, outfits. One pane. */
   | "owner"
   /** Messages: the list, a message, a new ticket, a ticket. One pane. */
-  | "messages";
+  | "messages"
+  /** The world map: the client's own map applet, drawn in the pane. */
+  | "map"
+  /** Every item the map lays on the ground, searched in the pane. */
+  | "grounditems"
+  /** The shops: the list, one shop (`key` is its slug), the item finder (`items`), how prices work (`about`). */
+  | "shops";
 
 /**
  * `address` is normalised; `key` is the name or slug of a log or clan, the
@@ -199,6 +205,19 @@ const PATTERNS: readonly Pattern[] = [
       return slug === null ? null : { path: `/clan/${slug}`, key: slug };
     },
   },
+  // The tools whose data ships with the app. `/worldmap/full` was the map
+  // alone, framed by the old Map pane: it is the same place.
+  { test: /^\/worldmap(?:\/full)?$/, kind: "map", keep: [], canon: plain("/worldmap") },
+  {
+    test: /^\/grounditems$/,
+    kind: "grounditems",
+    keep: ["q", "area", "world", "level", "wild", "view", "sort", "dir", "page"],
+    canon: plain("/grounditems"),
+  },
+  { test: /^\/shops$/, kind: "shops", keep: ["q", "type", "world"], canon: plain("/shops") },
+  { test: /^\/shops\/items$/, kind: "shops", keep: ["q"], canon: () => ({ path: "/shops/items", key: "items" }) },
+  { test: /^\/shops\/about$/, kind: "shops", keep: [], canon: () => ({ path: "/shops/about", key: "about" }) },
+  { test: /^\/shops\/([a-z0-9-]{1,64})$/, kind: "shops", keep: ["item"], canon: (m) => ({ path: `/shops/${m[1]}`, key: m[1] }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
   // Your own places. Each group is one pane that moves between its pages.
@@ -254,6 +273,8 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   clans: "/clans",
   news: "/news",
   map: "/worldmap",
+  grounditems: "/grounditems",
+  shops: "/shops",
 };
 
 /**
@@ -331,6 +352,8 @@ export function nameOfView(address: string): string {
       return "Edit your log";
     case "messages":
       return "Messages";
+    case "shops":
+      return "Shops";
     default:
       return toolName(toolForAddress(address));
   }
