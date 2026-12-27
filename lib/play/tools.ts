@@ -25,21 +25,6 @@ export const BAR_TOOLS = [
 
 export type BarTool = (typeof BAR_TOOLS)[number];
 
-/** The bar's groups, drawn with a rule between them. */
-export const BAR_GROUPS: readonly (readonly BarTool[])[] = [
-  ["community", "hiscores", "records", "logs", "clans"],
-  ["chat", "news"],
-  ["worlds", "timers", "map"],
-];
-
-/** Tools the bar shows as an icon alone; their name is in the tooltip. */
-export const ICON_ONLY: ReadonlySet<BarTool> = new Set(["worlds", "timers", "map"]);
-
-/** A bar tool's label, where the bar has less room than a pane's title. */
-export function barLabel(tool: BarTool): string {
-  return tool === "logs" ? "Logs" : toolName(tool);
-}
-
 /**
  * Every tool id. `you` is the account tool (the Welcome box when signed out),
  * opened from the right end of the bar rather than from the strip. A page tool
@@ -69,7 +54,7 @@ const PAGE_TITLES: Record<string, string> = {
 export function toolName(tool: ToolId): string {
   switch (tool) {
     case "community":
-      return "Community";
+      return "The Square";
     case "records":
       return "Records";
     case "logs":

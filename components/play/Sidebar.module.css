@@ -1,0 +1,319 @@
+/* The sidebar: every kind of pane in one list, beside the panes. */
+
+.sidebar {
+  flex: none;
+  margin-right: 4px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  padding: 6px 4px;
+  background: var(--stone);
+  border-right: 2px solid var(--ed);
+}
+
+.sidebarSheet {
+  border-right: 0;
+  padding: 4px 0;
+}
+
+.sideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+
+.sideTitle {
+  padding: 2px 8px 3px;
+  color: var(--dim);
+  font: 11px Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sideRule {
+  height: 1px;
+  margin: 2px 6px 5px;
+  background: var(--ed);
+}
+
+.sideItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px !important;
+  color: var(--cream) !important;
+  font: 400 16px var(--px) !important;
+  text-align: left;
+}
+
+.sideItem img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.sideItem:hover {
+  background: var(--hov) !important;
+}
+
+.sideItem[aria-current="page"] {
+  color: var(--gold) !important;
+  background: var(--lit) !important;
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+
+.sideLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sideCount {
+  flex: none;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff;
+  font: 700 11px/16px Arial, sans-serif;
+  text-align: center;
+}
+
+.sideDot {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.sidebarFolded .sideItem {
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.sideHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.sidebarFolded .sideHead {
+  flex-direction: column;
+}
+
+.sideFind {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px !important;
+  color: var(--dim) !important;
+  font: 12px Arial, sans-serif !important;
+  background: var(--ed) !important;
+  border-radius: 3px;
+}
+
+.sideFind kbd {
+  margin-left: auto;
+  font: 11px Arial, sans-serif;
+  color: var(--faint);
+}
+
+.sideFind:hover {
+  color: var(--cream) !important;
+}
+
+.sidebarFolded .sideFind {
+  flex: none;
+  width: 32px;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.sideFold {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px !important;
+  color: var(--dim) !important;
+  font: 12px Arial, sans-serif !important;
+}
+
+.sidebarFolded .sideFold {
+  justify-content: center;
+  width: 32px;
+  padding: 0 !important;
+}
+
+.sideFold:hover:not(:disabled) {
+  color: var(--cream) !important;
+  background: var(--hov) !important;
+}
+
+.sideFold:disabled {
+  opacity: 0.4;
+}
+
+
+/* Go to anything (Ctrl+K), and the sheet of shortcuts. */
+
+.goScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: rgba(10, 8, 4, 0.55);
+}
+
+.goBox {
+  width: min(560px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.goField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--dim);
+  border-bottom: 2px solid var(--ed);
+}
+
+.goInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--cream);
+  font: 400 20px var(--px);
+}
+
+.goList {
+  max-height: min(420px, 55vh);
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.goItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--cream);
+  font: 400 16px var(--px);
+  cursor: pointer;
+}
+
+.goItem img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.goItem[aria-selected="true"] {
+  background: var(--lit);
+  color: var(--gold);
+}
+
+.goLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.goHint,
+.goNone,
+.goFoot {
+  color: var(--dim);
+  font: 12px Arial, sans-serif;
+}
+
+.goNone {
+  padding: 10px;
+}
+
+.goFoot {
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 2px solid var(--ed);
+}
+
+.goFoot kbd,
+.keys kbd {
+  padding: 0 4px;
+  border: 1px solid var(--el);
+  border-radius: 3px;
+  background: var(--ed);
+  color: var(--cream);
+  font: 11px Arial, sans-serif;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 10px 14px 14px;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
+}
+
+.keys dt {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.keys dd {
+  margin: 0;
+  color: var(--dim);
+}
+
+.keysHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 2px solid var(--ed);
+  color: var(--gold);
+  font: 400 20px var(--px);
+}
+
+.keysGroup {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--gold);
+  font: 400 16px var(--px);
+}

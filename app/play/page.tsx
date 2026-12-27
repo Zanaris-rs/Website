@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 const INVITE = /^[A-Za-z0-9_-]{6,64}$/;
 
 /**
- * `/play`: Zanaris Kit's window in a browser (`components/play/PlayApp.tsx`).
+ * `/play`: Zanaris Kit's window in a browser, the game and the community in panes (`components/play/PlayApp.tsx`).
  *
  * `?invite=<code>` opens on the Welcome box with that invite ready.
  * `?at=<address>` is the address the browser opened (`proxy.ts` rewrites

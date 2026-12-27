@@ -43,8 +43,12 @@ export type Zone = Side | "centre";
 /** The px a pane keeps at least, on each axis. The game asks for more so its canvas stays usable. */
 export const PANE_MIN = { x: 160, y: 96 } as const;
 export const GAME_MIN = { x: 400, y: 300 } as const;
-/** What the game's client draws at, with its controls under it: the size a fresh layout tries to give it. */
-export const GAME_FIT = { x: 765, y: 503 + 28 } as const;
+/**
+ * What the game's client draws at, with its controls under it: the size a
+ * fresh layout tries to give it. The pane's 2px borders are counted in, so
+ * they don't cut the client off.
+ */
+export const GAME_FIT = { x: 765 + 4, y: 503 + 28 } as const;
 /** What a column keeps when a new one takes room beside it, so its panes stay readable. */
 export const COLUMN_KEEP = 280;
 /** The gap between two panes, which is also the handle that resizes them. */

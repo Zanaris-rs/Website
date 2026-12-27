@@ -14,8 +14,12 @@
  * leaf is, so a move never reloads it. `layout.test.ts` holds every other
  * operation to leaving the game where it is.
  *
- * Opening a tool never replaces anything. `whereWouldOpen` says where it
- * would land, which the bar draws on hover before the click:
+ * Opening never replaces anything unless asked. A place (the Square, a log,
+ * a page) opens in a pane of its own (`openBeside`): it halves the biggest
+ * place pane, to the right when two readable panes fit across, else below,
+ * and never the game or chat; with no room, the caller opens it in a new
+ * tab. A link moves its own pane on only when asked (`openAddress`'s `into`).
+ * The game's helpers (chat, timers, worlds) go where `whereWouldOpen` says:
  *
  *   1. if it is already open in this tab, there (it is shown, not opened twice);
  *   2. an empty pane in this tab, if there is one;
@@ -95,7 +99,7 @@ const col = (...children: [Spec, number][]): Spec => ({ axis: "y", children });
 const row = (...children: [Spec, number][]): Spec => ({ axis: "x", children });
 
 export const LAYOUTS: readonly Layout[] = [
-  { id: "play", name: "Play", holds: "game, chat, you", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.74], ["you", 0.26]) },
+  { id: "play", name: "Play", holds: "game, chat, the Square", spec: row([col(["game", 0.72], ["chat", 0.28]), 0.6], ["community", 0.4]) },
   { id: "skilling", name: "Skilling", holds: "game, timers, hiscores", spec: row(["game", 0.7], [col(["timers", 0.5], ["hiscores", 0.5]), 0.3]) },
   { id: "exploring", name: "Exploring", holds: "game, chat, map", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.62], ["map", 0.38]) },
   { id: "community", name: "Community", holds: "community, logs, clans", spec: row(["community", 0.5], [col(["logs", 0.5], ["clans", 0.5]), 0.5]) },
@@ -186,6 +190,7 @@ function replaceLeaf(node: Node, id: string, by: Leaf): Node {
 export type Placement =
   | { readonly kind: "already"; readonly leafId: string }
   | { readonly kind: "fill"; readonly leafId: string }
+  | { readonly kind: "split"; readonly leafId: string; readonly side: "right" | "bottom" }
   | { readonly kind: "below"; readonly leafId: string }
   | { readonly kind: "column" }
   | { readonly kind: "full" };
@@ -265,49 +270,111 @@ export function openTool(state: State, tool: ToolId, size: Size): Opened {
       const root = appendColumn(tab.root, tool, size.width, { leafId, splitId: `s${ids[1]}` });
       return { state: replaceRoot(next, tab.id, root), placement, leafId };
     }
+    case "split":
     case "full":
       return { state, placement, leafId: null };
   }
 }
 
+/** The least a place pane is drawn at when it shares its room with a new one: still readable. */
+export const READ_MIN = { x: 320, y: 200 } as const;
+
+/** The game's helpers: they open where `whereWouldOpen` says, beside the game, not in a place's room. */
+const HELPERS: ReadonlySet<Content> = new Set(["game", "chat", "timers", "worlds"]);
+
+/** A pane that shows a place (the Square, a log, a page), as opposed to the game, its helpers, or nothing. */
+export function isPlace(content: Content): boolean {
+  return content !== "empty" && !HELPERS.has(content);
+}
+
 /**
- * Opens an address in the active tab. One pane of each kind of view: when a
- * pane already shows the same kind (a log, the directory on another page),
- * the address replaces what it shows, unless `another` asks for a second
- * pane. A link clicked in a pane of the same kind moves that pane on
- * (`into`), so two logs side by side each keep their own. Otherwise it opens
- * as `openTool` would, a bar tool's own address as that tool.
+ * Opens `tool` in a pane of its own (B: a click in the sidebar, Open in new
+ * pane). Shown, not opened twice, when the tab already has it; an empty pane
+ * takes it. Otherwise it halves a place pane, never the game or chat: the
+ * one `near` names, else the biggest. It goes to the right when that pane is
+ * wide enough for two readable panes, else below; `side` asks for one.
+ * "full" when it would leave a pane unreadable, so the caller opens it in a
+ * new tab. A tab with no place pane opens it as `openTool` would.
  */
-export function openAddress(state: State, address: string, size: Size, opts: { another?: boolean; into?: string } = {}): Opened {
+export function openBeside(state: State, tool: ToolId, size: Size, opts: { side?: "right" | "bottom"; near?: string } = {}): Opened {
+  const tab = activeTab(state);
+  const open = leafHolding(tab.root, tool);
+  if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
+  const empty = leafHolding(tab.root, "empty");
+  if (empty && !opts.side) return { state: replaceRoot(state, tab.id, setContent(tab.root, empty.id, tool)), placement: { kind: "fill", leafId: empty.id }, leafId: empty.id };
+
+  const rects = rectsOf(tab.root, { x: 0, y: 0, width: size.width, height: size.height });
+  const area = (l: Leaf) => {
+    const r = rects.get(l.id);
+    return r ? r.width * r.height : 0;
+  };
+  const fits = (l: Leaf, side: "right" | "bottom") => {
+    const r = rects.get(l.id);
+    if (!r) return false;
+    return side === "right" ? r.width >= READ_MIN.x * 2 + SEAM : r.height >= READ_MIN.y * 2 + SEAM;
+  };
+  const sideFor = (l: Leaf) => (opts.side ? (fits(l, opts.side) ? opts.side : null) : fits(l, "right") ? "right" : fits(l, "bottom") ? "bottom" : null);
+
+  const near = opts.near ? findLeaf(tab.root, opts.near) : null;
+  const places = leaves(tab.root).filter((l) => isPlace(l.content)).sort((a, b) => area(b) - area(a));
+  if (!near && places.length === 0) return openTool(state, tool, size);
+  const candidates = near && near.content !== "game" ? [near, ...places.filter((l) => l.id !== near.id)] : places;
+  for (const target of candidates) {
+    const side = sideFor(target);
+    if (!side) continue;
+    const { ids, state: next } = take(state, 2);
+    const leafId = `p${ids[0]}`;
+    const root = insertPane(tab.root, target.id, side, { leafId, splitId: `s${ids[1]}` }, tool);
+    return { state: replaceRoot(next, tab.id, root), placement: { kind: "split", leafId: target.id, side }, leafId };
+  }
+  return { state, placement: { kind: "full" }, leafId: null };
+}
+
+/**
+ * Opens an address in the active tab. Already open: shown. `into`, the pane
+ * a link was clicked in, moves on to it (its back arrow returns). The same
+ * place on another page (Records on another length) moves on in its own
+ * pane. Anything else opens as `openBeside`, in a pane of its own.
+ */
+export function openAddress(state: State, address: string, size: Size, opts: { into?: string; side?: "right" | "bottom"; near?: string } = {}): Opened {
   const tool = toolForAddress(address);
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
   if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
-  const kind = viewOf(address)?.kind;
-  if (kind && !opts.another) {
-    const into = opts.into ? findLeaf(tab.root, opts.into) : null;
-    const same = into && kindOf(into.content) === kind ? into : leaves(tab.root).find((l) => kindOf(l.content) === kind);
-    if (same) return { state: replaceRoot(state, tab.id, setContent(tab.root, same.id, tool)), placement: { kind: "fill", leafId: same.id }, leafId: same.id };
+  const fill = (l: Leaf): Opened => ({ state: replaceRoot(state, tab.id, setContent(tab.root, l.id, tool)), placement: { kind: "fill", leafId: l.id }, leafId: l.id });
+  const into = opts.into ? findLeaf(tab.root, opts.into) : null;
+  if (into && into.content !== "game") return fill(into);
+  const view = viewOf(address);
+  if (view && !opts.side && !opts.near) {
+    const same = leaves(tab.root).find((l) => {
+      const at = l.content === "game" || l.content === "empty" ? null : addressOfTool(l.content);
+      const shown = at === null ? null : viewOf(at);
+      return shown !== null && shown.kind === view.kind && shown.key === view.key;
+    });
+    if (same) return fill(same);
   }
-  return openTool(state, tool, size);
+  return openBeside(state, tool, size, { side: opts.side, near: opts.near });
 }
 
 /**
- * Where clicking `tool` in the bar puts it: as `openAddress` does for a tool
- * with a view (it may bring back the pane of its kind), else `whereWouldOpen`.
- * What the dashed box and the hints say, so they never disagree with the click.
+ * Where clicking `tool` in the sidebar puts it (`openFromList`): what the
+ * dashed box and the hints say, so they never disagree with the click.
  */
 export function whereOpens(state: State, tool: ToolId, size: Size): Placement {
-  const address = addressOfTool(tool);
-  if (address !== null && viewOf(address) !== null) return openAddress(state, address, size).placement;
-  return whereWouldOpen(state, tool, size);
+  return openFromList(state, tool, size).placement;
 }
 
-function kindOf(content: Content) {
-  if (content === "game" || content === "empty") return null;
-  const address = addressOfTool(content);
-  return address === null ? null : (viewOf(address)?.kind ?? null);
+/**
+ * Opens what a click in the sidebar (or a bar's button) names: a helper of
+ * the game beside it, a place in a pane of its own.
+ */
+export function openFromList(state: State, tool: ToolId, size: Size): Opened {
+  if (HELPERS.has(tool)) return openTool(state, tool, size);
+  const address = addressOfTool(tool);
+  if (address !== null && viewOf(address) !== null) return openAddress(state, address, size);
+  return openBeside(state, tool, size);
 }
+
 
 /**
  * Shows another tool in a pane that already holds one: a pane's back and
@@ -537,6 +604,40 @@ export function evenSplit(state: State, splitId: string): State {
   return replaceRoot(state, tab.id, evenOut(tab.root, splitId));
 }
 
+/** Every split of the active tab given even shares: Reset sizes. */
+export function evenAll(state: State): State {
+  const tab = activeTab(state);
+  const even = (n: Node): Node => (n.kind === "leaf" ? n : { ...n, fractions: n.children.map(() => 1 / n.children.length), children: n.children.map(even) });
+  return replaceRoot(state, tab.id, even(tab.root));
+}
+
+/** A copy of tab `id`, opened beside the others. The game stays where it is: its place in the copy is an empty pane. */
+export function duplicateTab(state: State, id: string): State {
+  const tab = tabById(state, id);
+  return tab ? newTab(state, { name: tab.name, spec: specOf(tab.root) }) : state;
+}
+
+/**
+ * Closes every tab but `id` (or only those right of it). The game's tab is
+ * kept, never closed from here: `keptGame` says so, for the caller to tell.
+ */
+export function closeOthers(state: State, id: string, rightOnly = false): { state: State; keptGame: boolean } {
+  const at = state.tabs.findIndex((t) => t.id === id);
+  if (at < 0) return { state, keptGame: false };
+  const holder = gameTab(state)?.id;
+  let keptGame = false;
+  const tabs = state.tabs.filter((t, i) => {
+    if (t.id === id || (rightOnly && i < at)) return true;
+    if (t.id === holder) {
+      keptGame = true;
+      return true;
+    }
+    return false;
+  });
+  const active = tabs.some((t) => t.id === state.active) ? state.active : id;
+  return { state: { ...state, tabs, active }, keptGame };
+}
+
 /** Moves a pane of the active tab into a new tab of its own. Not the game, which has its own move. */
 export function paneToNewTab(state: State, leafId: string): State {
   const tab = activeTab(state);
@@ -648,6 +749,7 @@ export function describeLayout(layout: { spec: Spec }): string {
   const walk = (s: Spec) => {
     if (typeof s === "string") {
       if (s === "game") parts.push("game");
+      else if (s === "community") parts.push("the Square");
       else if (s !== "empty") parts.push(toolName(s).toLowerCase());
     } else s.children.forEach(([c]) => walk(c));
   };
