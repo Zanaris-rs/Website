@@ -298,6 +298,8 @@ export default function PlayApp(props: Props) {
   const stateRef = useRef(state);
   /** Set on a first visit, until the window's size is known and the game has been given its room. */
   const fitPending = useRef(false);
+  /** The tabs as the browser holds them (or as a first visit drew them): nothing to write until they differ. */
+  const unchanged = useRef<string | null>(null);
   useEffect(() => {
     stateRef.current = state;
   });
@@ -364,7 +366,9 @@ export default function PlayApp(props: Props) {
     const raw = localStorage.getItem(STORAGE_KEY);
     fitPending.current = raw === null;
     const restored = restore(raw);
-    setStored({ ...restored, state: withTitles(restored.state) });
+    const loaded = { ...restored, state: withTitles(restored.state) };
+    unchanged.current = store(loaded);
+    setStored(loaded);
     const where = gameTabOf(restored.state);
     if (where && where.id !== restored.state.active) {
       setNote({ id: ++noteId, tone: "ok", text: <>The game is starting at its login screen in the <b>{where.name}</b> tab (the green dot).</> });
@@ -388,8 +392,14 @@ export default function PlayApp(props: Props) {
   }, [props.worlds, props.invite]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
+  // The tabs are written only once they differ from what was loaded: opening
+  // the page, reading it back and fitting a first visit's game are not changes.
   useEffect(() => {
-    if (ready) localStorage.setItem(STORAGE_KEY, store(stored));
+    if (!ready) return;
+    const now = store(stored);
+    if (now === unchanged.current) return;
+    unchanged.current = now;
+    localStorage.setItem(STORAGE_KEY, now);
   }, [ready, stored]);
 
   useEffect(() => {
@@ -431,7 +441,13 @@ export default function PlayApp(props: Props) {
       // A first visit's layout gives the game the room its client draws in, if the window allows.
       if (fitPending.current && r.width > 0 && r.height > 0) {
         fitPending.current = false;
-        setState((st) => fitGameExactly(st, { width: r.width, height: r.height }));
+        // Sizing the default to this window is not a change of the person's:
+        // until they make one, the next visit is a first visit again, fitted to its own window.
+        setStored((st) => {
+          const fitted = { ...st, state: withTitles(fitGameExactly(st.state, { width: r.width, height: r.height })) };
+          if (unchanged.current === store(st)) unchanged.current = store(fitted);
+          return fitted;
+        });
       }
     });
     observer.observe(el);
