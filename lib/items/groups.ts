@@ -3,7 +3,7 @@ import { allItemIds, baseIdOf, debugName } from "./objects";
 /**
  * The census, in categories.
  *
- * /economy counts every object in the game, which is 3,883 rows nobody will
+ * /economy counts every object in the game, which is 4,075 rows nobody will
  * read. These are the headings it groups them under — ores, bars, logs, runes
  * and so on — so a reader can ask "how much iron is there" and get an answer
  * without scrolling past nine hundred kinds of arrow.
@@ -25,7 +25,8 @@ import { allItemIds, baseIdOf, debugName } from "./objects";
  * 2004 data has laid a trap. Every one of these is real:
  *
  *   - `1dose2restore` ends in `ore`, so ores match `_ore` and not `ore`.
- *   - `chocolate_bar` is not a smithing bar.
+ *   - `chocolate_bar` is not a smithing bar, and nor is `mm_monkey_bar`, the
+ *     Monkey Madness snack drawn with the chocolate bar's model.
  *   - eleven `boardgames_runelink_*` pieces are not runes.
  *   - `ground_bat_bones` is a powdered ingredient, not bones.
  *   - `leather_gloves` and `dragonhide_body` are armour; this category is the
@@ -120,7 +121,7 @@ export const GROUPS: readonly Group[] = [
   { key: "coins", label: "Coins", headline: true, rule: { kind: "roster", ids: [995] } },
   { key: "rares", label: "Rares", rule: { kind: "roster", ids: RARES } },
   { key: "ores", label: "Ores", rule: { kind: "match", match: /^(.+_ore|coal|clay)$/ } },
-  { key: "bars", label: "Bars", rule: { kind: "match", match: /^.+_bar$/, except: /^chocolate_bar$/ } },
+  { key: "bars", label: "Bars", rule: { kind: "match", match: /^.+_bar$/, except: /^(chocolate_bar|mm_monkey_bar)$/ } },
   { key: "logs", label: "Logs", rule: { kind: "match", match: /^.*logs$/ } },
   { key: "runes", label: "Runes", rule: { kind: "match", match: /^.+rune$/, except: /^boardgames_/ } },
   { key: "fish", label: "Fish", rule: { kind: "match", match: new RegExp(`^(raw_|burnt_)?(${FISH})$`) } },

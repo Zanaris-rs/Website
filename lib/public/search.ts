@@ -10,7 +10,7 @@
  *
  * Pure, and it takes its catalogue as an argument, for `economyBlocks`'s
  * reason: the rules below are readable against five made-up objects and
- * unreadable against 3,883 real ones.
+ * unreadable against 4,075 real ones.
  */
 
 /** How much of a query is a query. Nobody types more than this. */

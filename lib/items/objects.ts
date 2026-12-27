@@ -64,10 +64,10 @@ export function baseIdOf(id: number): number {
  * that declares none.
  *
  * The distinction is the whole reason this file exists. `ObjType.cost` defaults
- * to **1** when a config omits the line, and 912 of the game's 3,883 named
+ * to **1** when a config omits the line, and 1,058 of the game's 4,075 named
  * objects omit it — every partyhat, the christmas cracker, bones, the grimy
  * herbs, the dragonhides. Reading that default as a price would put a shop
- * value of "912 gp" on a block holding nine hundred partyhats, so the generator
+ * value of "1,058 gp" on a block holding a thousand partyhats, so the generator
  * writes no entry at all for them and this returns `null`.
  *
  * `null` is not zero either: an unpriced object is one /economy **counts** and

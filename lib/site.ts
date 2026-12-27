@@ -11,11 +11,11 @@ export const SITE_NAME = "Zanaris";
 
 /**
  * The revision the fleet actually runs, not the newest one upstream has.
- * `ec2-setup/fleet.sh` pins `ENGINE_REVISION=274`; the engine branch is
- * `274-hosting` and the content branch is `274`. `scripts/update-worldmap.sh`
+ * `ec2-setup/fleet.sh` pins `ENGINE_REVISION=289`; the engine branch is
+ * `289-hosting` and the content branch is `289`. `scripts/update-worldmap.sh`
  * pins the matching client branch. Move all of them together.
  */
-export const GAME_VERSION = { revision: 274, date: "November 24, 2004" };
+export const GAME_VERSION = { revision: 289, date: "January 17, 2005" };
 
 /** The footer line under every page, in place of Jagex's 2004 copyright. */
 export const PRESERVED_LINE =
@@ -66,7 +66,7 @@ export const RULES_UPDATED = "5th September 2026";
  * `ec2-setup/fleet.sh` pins. Move it with the others.
  */
 export const ENGINE_URL = "https://github.com/Zanaris-rs/Engine-TS";
-export const ENGINE_BRANCH = "274-hosting";
+export const ENGINE_BRANCH = "289-hosting";
 
 /** A file in the engine, on the branch the fleet runs. */
 export function engineFile(path: string): string {

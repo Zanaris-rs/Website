@@ -15,9 +15,9 @@ import { allItemIds, baseIdOf, debugName, isNote, itemCost } from "./objects";
  */
 
 describe("the generated tables", () => {
-  it("name and debugname the same 3883 objects", () => {
+  it("name and debugname the same 4075 objects", () => {
     expect(Object.keys(debugnames)).toEqual(Object.keys(names));
-    expect(Object.keys(debugnames)).toHaveLength(3883);
+    expect(Object.keys(debugnames)).toHaveLength(4075);
   });
 
   it("prices a subset of them, and only with whole non-negative numbers", () => {
@@ -30,19 +30,19 @@ describe("the generated tables", () => {
     }
   });
 
-  it("leaves 912 of the 3883 unpriced, which is the fact /economy is built on", () => {
+  it("leaves 1058 of the 4075 unpriced, which is the fact /economy is built on", () => {
     // `ObjType.cost` defaults to 1 when a config omits the line, so an entry
-    // here has to mean "the config said so". If this number ever equals 3883,
+    // here has to mean "the config said so". If this number ever equals 4075,
     // the generator has started writing the default and every shop value on
     // /economy has quietly become fiction.
-    expect(Object.keys(costs)).toHaveLength(2971);
-    expect(3883 - Object.keys(costs).length).toBe(912);
+    expect(Object.keys(costs)).toHaveLength(3017);
+    expect(4075 - Object.keys(costs).length).toBe(1058);
   });
 
   it("keeps the `cert_` prefix, which is the only thing that marks a note", () => {
     expect(debugName(440)).toBe("iron_ore");
     expect(debugName(441)).toBe("cert_iron_ore");
-    expect(Object.values(debugnames).filter((name) => name.startsWith("cert_"))).toHaveLength(1265);
+    expect(Object.values(debugnames).filter((name) => name.startsWith("cert_"))).toHaveLength(1333);
   });
 });
 
@@ -118,8 +118,8 @@ describe("the content repo, when it is checked out beside this one", () => {
       .filter((line) => /^\d+=\S+$/.test(line.trim()))
       .length;
 
-    // 3894 in the pack, less the eleven placeholders with no model and no name.
-    expect(ids).toBe(3894);
-    expect(allItemIds()).toHaveLength(ids - 11);
+    // 4089 in the pack, less the fourteen placeholders with no model and no name.
+    expect(ids).toBe(4089);
+    expect(allItemIds()).toHaveLength(ids - 14);
   });
 });

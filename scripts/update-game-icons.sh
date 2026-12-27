@@ -24,7 +24,7 @@
 # object's 3D model the first time an inventory shows it, with the object's
 # own zoom, angles, recolours, outline and drop shadow, and a note drawn over
 # its paper. So this script does exactly what the client does: it loads the
-# revision-274 Client-TS source (the same clone update-worldmap.sh builds the
+# revision-289 Client-TS source (the same clone update-worldmap.sh builds the
 # map applet from) under bun and calls the client's own `ObjType.getSprite`
 # on every object, fed from the engine's pack:
 #

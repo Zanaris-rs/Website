@@ -6,6 +6,7 @@ exports[`what lands in each block > Bars holds what it says 1`] = `
   "Adamantite bar",
   "Bronze bar",
   "Elemental metal",
+  "Enchanted bar",
   "Gold bar",
   "Iron bar",
   "Mithril bar",
@@ -153,7 +154,7 @@ exports[`what lands in each block > Herbs holds what it says 1`] = `
 
 exports[`what lands in each block > Hides & leather holds what it says 1`] = `
 [
-  "Cow hide",
+  "Cowhide",
   "Dragon leather",
   "Dragon leather (black)",
   "Dragon leather (blue)",
