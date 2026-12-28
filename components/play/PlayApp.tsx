@@ -33,6 +33,7 @@ import {
   isPlace,
   openBeside,
   openFromList,
+  openOverStandIn,
   canDrop,
   closedFrom,
   fitGameExactly,
@@ -69,7 +70,6 @@ import {
   switchTab,
   tabById,
   toolInNewTab,
-  whereOpens,
 } from "@/lib/play/layout";
 import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
@@ -224,6 +224,14 @@ function subscribeNarrow(onChange: () => void) {
   const query = window.matchMedia(NARROW_QUERY);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
+}
+
+/**
+ * A click in the sidebar, as `openFromList`, except that signed out the
+ * Welcome is only standing in: the place you open takes its room.
+ */
+function openListed(state: State, tool: ToolId, size: Size, signedIn: boolean): Opened {
+  return openOverStandIn(state, signedIn ? null : "you", tool, (st) => openFromList(st, tool, size));
 }
 
 export default function PlayApp(props: Props) {
@@ -480,6 +488,8 @@ export default function PlayApp(props: Props) {
         say(<>The website is now signed in as <b>{displayName(body.account.username)}</b> (from another browser tab).</>);
       } else if (was && !body.account) {
         say("You were signed out of the website (in another browser tab). The game wasn’t touched.");
+      } else if (was && body.account && was.onlineWorld === 0 && body.account.onlineWorld > 0) {
+        say(<><b>{displayName(body.account.username)}</b> is in the game, on World {body.account.onlineWorld}.</>);
       }
       return body.account;
     } catch {
@@ -506,6 +516,17 @@ export default function PlayApp(props: Props) {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refreshSoon]);
+
+  // Signed in, the window keeps up with the game: logging in there shows here
+  // (the game header, the You pane) within a little while, with no reload.
+  const signedIn = account !== null;
+  useEffect(() => {
+    if (!signedIn) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refreshAccount();
+    }, 20_000);
+    return () => window.clearInterval(timer);
+  }, [signedIn, refreshAccount]);
 
   // An invite link lands on the Welcome pane.
   const invitedOnce = useRef(false);
@@ -725,10 +746,10 @@ export default function PlayApp(props: Props) {
     return found;
   }, [leafRect]);
 
-  /** The dashed box for a tool in the bar: the spot `whereOpens` names, drawn before the click. */
+  /** The dashed box for a tool in the bar: the spot a click would open it at, drawn before the click. */
   const ghostFor = useCallback(
     (tool: ToolId, st: State): Ghost | null => {
-      const p = whereOpens(st, tool, sizeNow());
+      const p = openListed(st, tool, sizeNow(), account !== null).placement;
       const name = nameOf(tool);
       const root = rootRef.current?.getBoundingClientRect();
       switch (p.kind) {
@@ -745,7 +766,7 @@ export default function PlayApp(props: Props) {
         case "split": {
           // Worked out on the tree, then drawn: the box is where it will really be.
           if (!root) return null;
-          const r = openFromList(st, tool, sizeNow());
+          const r = openListed(st, tool, sizeNow(), account !== null);
           const at = r.leafId ? rectsOf(activeTab(r.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(r.leafId) : undefined;
           return at ? { box: boxOf(new DOMRect(at.x, at.y, at.width, at.height)), label: `${name} opens here`, tone: "open" } : null;
         }
@@ -753,7 +774,7 @@ export default function PlayApp(props: Props) {
           return root ? { box: boxOf(root), label: `No room for another pane here: ${name} opens in a new tab`, tone: "no" } : null;
       }
     },
-    [sizeNow, nameOf, leafRect, boxOf],
+    [sizeNow, nameOf, leafRect, boxOf, account],
   );
 
   // The spot is measured from the panes as drawn, so after they are: and again
@@ -811,7 +832,8 @@ export default function PlayApp(props: Props) {
       setMenu(null);
       const before = stateRef.current;
       const match = opts.linkFrom ? { from: opts.linkFrom, used: { ...used.current }, you: account?.username ?? null } : undefined;
-      const r = openAddress(before, address, sizeNow(), { ...opts, match });
+      const tool = toolForAddress(address);
+      const r = openOverStandIn(before, account ? null : "you", tool, (st) => openAddress(st, address, sizeNow(), { ...opts, match }));
       // A pane with a form typed in and not saved is never replaced unasked.
       const replacing = r.placement.kind === "fill" ? r.leafId : null;
       const held = replacing ? findLeaf(activeTab(before).root, replacing)?.content : undefined;
@@ -960,9 +982,9 @@ export default function PlayApp(props: Props) {
           const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
           if (from && address && from !== address) setViewTrails((t) => ({ ...t, [into]: pushTrail(t[into], from, address) }));
         }
-        r = next === st ? openFromList(st, tool, sizeNow()) : { state: next, placement: { kind: "fill", leafId: into }, leafId: into };
+        r = next === st ? openListed(st, tool, sizeNow(), accountRef.current !== null) : { state: next, placement: { kind: "fill", leafId: into }, leafId: into };
       } else if (opts.how === "pane" || opts.side || opts.near) r = openBeside(st, tool, sizeNow(), { side: opts.side, near: opts.near });
-      else r = openFromList(st, tool, sizeNow());
+      else r = openListed(st, tool, sizeNow(), accountRef.current !== null);
       if (r.placement.kind === "full") {
         openInNewTab(tool, true);
         return;
@@ -1680,7 +1702,7 @@ export default function PlayApp(props: Props) {
 
   const ctx: PlayCtx = {
     say: (text: React.ReactNode) => say(text),
-    hint: (tool: ToolId) => placementWords(whereOpens(state, tool, size)),
+    hint: (tool: ToolId) => placementWords(openListed(state, tool, size, account !== null).placement),
     account,
     invite,
     gameTabName: gameTab?.name ?? null,
@@ -1904,6 +1926,11 @@ export default function PlayApp(props: Props) {
             <img src="/play/img/appicon.png" alt="" />
             <span className={s.pn}>Game</span>
             <span className={s.pm}>{world ? `${world.name} · ${world.region}` : "No world"}</span>
+            {account && world && account.onlineWorld === world.id ? (
+              <span className={s.pm} title="Your Zanaris account is logged in to the game on this world">
+                · as <b>{displayName(account.username)}</b>
+              </span>
+            ) : null}
             {rect && (rect.width < GAME_CLIENT.x - 1 || rect.height < GAME_CLIENT.y - 1.5) ? (
               <button type="button" className={s.cropped} onClick={fitTheGame} title="The game draws at 765×503, so part of it is cut off here. Click to fit this pane to the game, or choose Auto Sizing under the game to shrink it to fit.">
                 cropped · fit
@@ -2078,7 +2105,7 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  const hintFor = (tool: ToolId) => placementWords(whereOpens(state, tool, size));
+  const hintFor = (tool: ToolId) => placementWords(openListed(state, tool, size, account !== null).placement);
   const toolItem = (tool: ToolId, label?: React.ReactNode) =>
     <MenuItem icon={iconFor(tool)} label={label ?? nameOf(tool)} hint={hintFor(tool)} onClick={() => open(tool)} onPreview={previewOf(tool)} />;
   const clampX = (x: number, width: number) => Math.max(6, Math.min(x, (typeof window === "undefined" ? 1200 : window.innerWidth) - width - 6));
@@ -2543,6 +2570,9 @@ export default function PlayApp(props: Props) {
                 <span className={`${s.small} ${s.dim}`}>
                   {account.citizenNumber !== null ? `Citizen #${account.citizenNumber}` : "Citizen"}
                   {account.clan ? ` · ${account.clan.name}` : ""}
+                </span>
+                <span className={`${s.small} ${account.onlineWorld > 0 ? s.good : s.faint}`}>
+                  {account.onlineWorld > 0 ? `In the game, World ${account.onlineWorld}` : "Not in the game: Existing User on its screen"}
                 </span>
               </div>
             </div>

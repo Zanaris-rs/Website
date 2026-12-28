@@ -52,18 +52,20 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "news", label: "News", tool: "news", address: "/news" },
       ],
     },
+    // What you use while playing, opened beside the game...
     {
-      title: "Game",
+      title: "Play",
       entries: [
         { id: "game", label: "The game", tool: "worlds", helper: "game" },
         { id: "chat", label: "Chat", tool: "chat", helper: "chat" },
         { id: "worlds", label: "Worlds", tool: "worlds", helper: "worlds" },
+        { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
       ],
     },
+    // ...and what you look things up in, each a place of its own.
     {
-      title: "Tools",
+      title: "Look up",
       entries: [
-        { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
         { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },
         { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },

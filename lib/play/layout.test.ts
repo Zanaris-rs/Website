@@ -26,6 +26,7 @@ import {
   moveGameHere,
   newTab,
   openAddress,
+  openOverStandIn,
   phonePanes,
   withTitles,
   phoneShown,
@@ -705,5 +706,41 @@ describe("a tab's name", () => {
     expect(activeTab(state).name).toBe("Mine");
     const back = restore(store({ state, saved: [] })).state;
     expect(names(back)[1]).toBe("Mine");
+  });
+});
+
+describe("the signed-out Welcome gives up its room", () => {
+  const welcomed = () => replaceContent(initialState(), leafOf(initialState(), "community").id, "you");
+  const logs = toolForAddress("/adventurers");
+
+  it("lets the first place you open take the Welcome's pane, at its full size", () => {
+    const state = welcomed();
+    const was = leafOf(state, "you").id;
+    const r = openOverStandIn(state, "you", logs, (s) => openAddress(s, "/adventurers", SIZE));
+    expect(r.placement).toEqual({ kind: "fill", leafId: was });
+    expect(leafHolding(activeTab(r.state).root, "you")).toBeNull();
+    expect(leafOf(r.state, logs).id).toBe(was);
+    expect(leaves(activeTab(r.state).root)).toHaveLength(3);
+  });
+
+  it("halves it as before when signed in, since then it is your own pane", () => {
+    const r = openOverStandIn(welcomed(), null, logs, (s) => openAddress(s, "/adventurers", SIZE));
+    expect(r.placement.kind).toBe("split");
+    expect(leafHolding(activeTab(r.state).root, "you")).not.toBeNull();
+  });
+
+  it("is never taken by the game's helpers, nor by itself", () => {
+    const state = welcomed();
+    const timers = openOverStandIn(state, "you", "timers", (s) => openTool(s, "timers", SIZE));
+    expect(leafHolding(activeTab(timers.state).root, "you")).not.toBeNull();
+    const again = openOverStandIn(state, "you", "you", (s) => openTool(s, "you", SIZE));
+    expect(again.placement.kind).toBe("already");
+  });
+
+  it("stays when the place is already open elsewhere in the tab", () => {
+    const state = openAddress(welcomed(), "/adventurers", SIZE).state;
+    const r = openOverStandIn(state, "you", logs, (s) => openAddress(s, "/adventurers", SIZE));
+    expect(r.placement.kind).toBe("already");
+    expect(leafHolding(activeTab(r.state).root, "you")).not.toBeNull();
   });
 });

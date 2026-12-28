@@ -416,6 +416,21 @@ export function openAddress(state: State, address: string, size: Size, opts: { i
 }
 
 /**
+ * Opens with `run` as though the pane holding `standIn` were empty: the
+ * signed-out Welcome is there only until you open a place, which takes its
+ * room instead of halving it. Kept only when the place really lands in that
+ * pane; anything else (already open elsewhere, a link moving its own pane on)
+ * runs against the tab as it was, Welcome and all. Helpers never take it.
+ */
+export function openOverStandIn(state: State, standIn: ToolId | null, tool: ToolId, run: (state: State) => Opened): Opened {
+  const tab = activeTab(state);
+  const held = standIn && tool !== standIn && isPlace(tool) ? leafHolding(tab.root, standIn) : null;
+  if (!held || leafHolding(tab.root, tool)) return run(state);
+  const r = run(replaceRoot(state, tab.id, setContent(tab.root, held.id, "empty")));
+  return r.placement.kind === "fill" && r.leafId === held.id ? r : run(state);
+}
+
+/**
  * Where clicking `tool` in the sidebar puts it (`openFromList`): what the
  * dashed box and the hints say, so they never disagree with the click.
  */

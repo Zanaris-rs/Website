@@ -124,9 +124,16 @@ export function YouPane({ ctx }: { ctx: PlayCtx }) {
         <PaneLink ctx={ctx} path="/account" label="Account settings" note="password, email" />
       </div>
       <div className={s.well} style={{ padding: 8 }}>
-        <p className={`${s.p} ${s.small}`}>
-          <b>To play:</b> on the game screen choose <b>Existing User</b> and log in as <b>{name}</b> with the same password. Being signed in here doesn’t log the game in.
-        </p>
+        {a.onlineWorld > 0 ? (
+          <p className={`${s.p} ${s.small}`}>
+            <b className={s.good}>✓ In the game</b> as <b>{name}</b>, on World {a.onlineWorld}.
+            {ctx.gameRunning && a.onlineWorld !== ctx.world ? <> This window’s game is on World {ctx.world}, so that’s another tab or device.</> : null}
+          </p>
+        ) : (
+          <p className={`${s.p} ${s.small}`}>
+            <b>To play:</b> on the game screen choose <b>Existing User</b> and log in as <b>{name}</b> with the same password. The game logs in on its own screen; this pane ticks when it has.
+          </p>
+        )}
       </div>
       <div className={s.row}>
         <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={ctx.signOut}>
@@ -195,11 +202,20 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
         RuneScape as it was in 2004, free, in your browser.{" "}
         {ctx.gameTabName ? <>The game is open in the <b>{ctx.gameTabName}</b> tab.</> : null}
       </p>
-      <div className={s.well} style={{ padding: 8 }}>
-        <p className={`${s.p} ${s.small}`}>
-          <b>To play:</b> on the game screen choose <b>Existing User</b> and log in with your Zanaris username and password. <b>New User</b> doesn’t make accounts here: accounts are by invite.
-        </p>
-      </div>
+      <p className={`${s.p} ${s.small} ${s.dim}`}>One name and password, used in two places:</p>
+      <ol className={s.steps}>
+        <li>
+          <b>In the game.</b> On the game screen choose <b>Existing User</b>. That’s all you need to play.
+        </li>
+        <li>
+          <b>In this window.</b> Log in here too and your Adventurer Log, clan and messages open beside the game, and chat knows your name.
+          <div className={s.row} style={{ marginTop: 6 }}>
+            <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={ctx.openLogin}>
+              Log in
+            </button>
+          </div>
+        </li>
+      </ol>
       {ctx.invite ? (
         <div className={s.well} style={{ padding: 10 }}>
           <p className={s.p}>
@@ -215,18 +231,9 @@ function WelcomePane({ ctx }: { ctx: PlayCtx }) {
           </p>
         </div>
       ) : null}
-      <div className={s.well} style={{ padding: 10 }}>
-        <h3 className={s.h3}>Already have an account?</h3>
-        <p className={`${s.p} ${s.small} ${s.dim}`} style={{ margin: "4px 0 8px" }}>
-          Log in to the website too, to see your messages, invites and Adventurer Log here.
-        </p>
-        <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={ctx.openLogin}>
-          Log in
-        </button>
-      </div>
       <form className={`${s.well} ${s.col}`} style={{ padding: 10 }} onSubmit={openInvite}>
-        <h3 className={s.h3}>New here?</h3>
-        <p className={`${s.p} ${s.small} ${s.dim}`}>Accounts are by invite. Paste the link a friend sent you; it opens in a new browser tab.</p>
+        <h3 className={s.h3}>No account yet?</h3>
+        <p className={`${s.p} ${s.small} ${s.dim}`}>Accounts are by invite. Paste the link a friend sent you; it opens in a new browser tab. <b>New User</b> on the game screen doesn’t make accounts here.</p>
         <div className={s.row}>
           <input
             className={s.input}
@@ -305,6 +312,14 @@ export function ChatPane({ ctx }: { ctx: PlayCtx }) {
             </button>
           </form>
           {chat.error ? <p className={s.err}>{chat.error}</p> : null}
+          {!ctx.account && !typed ? (
+            <p className={`${s.p} ${s.small} ${s.faint}`}>
+              <button type="button" className={s.linkBtn} onClick={ctx.openLogin}>
+                Log in to Zanaris
+              </button>{" "}
+              and your own name goes here. Or pick any name for chat.
+            </p>
+          ) : null}
         </div>
       </div>
     );

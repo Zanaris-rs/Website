@@ -1819,6 +1819,20 @@ table.table tr:last-child td {
   color: var(--gold);
 }
 
+/* The Welcome's two places to log in: numbered, as steps, in the pane's own type. */
+.steps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.steps li::marker {
+  color: var(--gold);
+  font-family: var(--px);
+}
+
 .facts {
   display: grid;
   grid-template-columns: auto 1fr;
