@@ -8,7 +8,6 @@ import Panel from "@/components/site/Panel";
 import TitleBox from "@/components/site/TitleBox";
 import {
   AREAS,
-  type ItemRow,
   NAMED,
   PAGE_ROWS,
   type Query,
@@ -23,8 +22,6 @@ import {
   onFreeWorlds,
   parseQuery,
   queryHref,
-  rollup,
-  sortItems,
   sortSpawns,
 } from "@/lib/ground-items/spawns";
 import { formatNumber } from "@/lib/hiscores/format";
@@ -64,7 +61,7 @@ export default async function GroundItemsPage({ searchParams }: PageProps<"/grou
       </Panel>
 
       <Panel width="100%" align="left">
-        {query.view === "items" ? <ItemList query={query} matches={matches} /> : <SpawnList query={query} matches={matches} />}
+        <SpawnList query={query} matches={matches} />
       </Panel>
 
       <Panel width="min(100%, 760px)" align="left">
@@ -119,13 +116,6 @@ function SearchForm({ query }: { query: Query }) {
             <option value="out">Outside it</option>
           </select>
         </label>
-        <label className={styles.field}>
-          List
-          <select name="view" defaultValue={query.view}>
-            <option value="spawns">Every spawn</option>
-            <option value="items">By item</option>
-          </select>
-        </label>
         <input className={styles.submit} type="submit" value="Search" />
       </div>
     </form>
@@ -146,11 +136,11 @@ function SortHead({ query, sort, label, figure }: { query: Query; sort: string; 
   );
 }
 
-function Heading({ query, shown, of, noun }: { query: Query; shown: number; of: number; noun: [string, string] }) {
+function Heading({ query, shown, of }: { query: Query; shown: number; of: number }) {
   const filtered = Boolean(query.q || query.area || query.world || query.level !== null || query.wild);
   return (
     <div className={styles.heading}>
-      {formatNumber(shown)} {shown === 1 ? noun[0] : noun[1]}
+      {formatNumber(shown)} {shown === 1 ? "spawn" : "spawns"}
       {filtered ? ` of ${formatNumber(of)}` : ""}
       {query.q ? ` matching “${query.q}”` : ""}
       {query.area ? ` in ${query.area}` : ""}
@@ -194,7 +184,7 @@ function Pager({ query, total }: { query: Query; total: number }) {
   );
 }
 
-function pageOf<T>(rows: T[], query: Query): T[] {
+function pageOf(rows: Spawn[], query: Query): Spawn[] {
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_ROWS));
   const page = Math.min(query.page, pages);
   return rows.slice((page - 1) * PAGE_ROWS, page * PAGE_ROWS);
@@ -214,7 +204,7 @@ function SpawnList({ query, matches }: { query: Query; matches: Spawn[] }) {
   const rows = pageOf(sortSpawns(matches, query.sort, query.dir), query);
   return (
     <>
-      <Heading query={query} shown={matches.length} of={SPAWNS.length} noun={["spawn", "spawns"]} />
+      <Heading query={query} shown={matches.length} of={SPAWNS.length} />
       {matches.length === 0 ? (
         <p className={styles.muted}>Nothing lies on the ground that matches. Try fewer filters.</p>
       ) : (
@@ -270,66 +260,6 @@ function SpawnList({ query, matches }: { query: Query; matches: Spawn[] }) {
         </div>
       )}
       <Pager query={query} total={matches.length} />
-    </>
-  );
-}
-
-function ItemList({ query, matches }: { query: Query; matches: Spawn[] }) {
-  const all: ItemRow[] = sortItems(rollup(matches), query.sort, query.dir);
-  const rows = pageOf(all, query);
-  return (
-    <>
-      <Heading query={query} shown={all.length} of={ITEM_COUNT} noun={["item", "items"]} />
-      {all.length === 0 ? (
-        <p className={styles.muted}>Nothing lies on the ground that matches. Try fewer filters.</p>
-      ) : (
-        <div className={styles.scroll}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.icon} aria-label="Icon" />
-                <SortHead query={query} sort="item" label="Item" />
-                <SortHead query={query} sort="spawns" label="Spawns" figure />
-                <SortHead query={query} sort="total" label="Total qty" figure />
-                <SortHead query={query} sort="respawn" label="Respawn" figure />
-                <th>Worlds</th>
-                <SortHead query={query} sort="cost" label="Value" figure />
-                <SortHead query={query} sort="high" label="High" figure />
-                <SortHead query={query} sort="low" label="Low" figure />
-                <th>Where</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id}>
-                  <td className={styles.icon}>
-                    <ItemIcon id={row.id} />
-                  </td>
-                  <td>
-                    <a href={queryHref(query, { q: String(row.id), view: "spawns", sort: "area", dir: 1, page: 1 })} className={frame.link}>
-                      {row.item.name}
-                    </a>
-                    {row.item.note ? <span className={styles.muted}> (noted)</span> : null}
-                  </td>
-                  <td className={styles.figure}>{formatNumber(row.spawns)}</td>
-                  <td className={styles.figure}>{formatNumber(row.total)}</td>
-                  <td className={styles.figure}>
-                    <Respawn ticks={row.item.respawn} set={row.item.respawnSet} />
-                  </td>
-                  <td>{row.item.members ? <span className={styles.muted}>Members</span> : "All"}</td>
-                  <td className={styles.figure}>{formatNumber(row.item.cost)}</td>
-                  <td className={styles.figure}>{coins(row.item.high)}</td>
-                  <td className={styles.figure}>{coins(row.item.low)}</td>
-                  <td className={styles.where}>
-                    {row.areas.map(({ area, spawns }) => (spawns > 1 ? `${area} ×${spawns}` : area)).join("; ")}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      <Pager query={query} total={all.length} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import SkillIcon from "@/components/game/SkillIcon";
 import { statOfCategory } from "@/lib/skills/icons";
@@ -12,15 +12,18 @@ import {
   bonuses,
   boosted,
   GEAR,
+  gearFor,
   missing,
   NPCS,
   POTIONS,
   PRAYERS,
   rankWeapons,
+  SETS,
   special,
   spellbook,
   SPELLS,
   wear,
+  worth,
   type Gear,
   type Npc,
   type Outcome,
@@ -38,40 +41,25 @@ import v from "../views/Views.module.css";
 import c from "./Calc.module.css";
 import { count, duration, LevelsFrom, NumberBox, Picker } from "./parts";
 
-const SLOTS: readonly (readonly [Slot, string])[] = [
-  ["righthand", "Weapon"],
-  ["quiver", "Ammunition"],
-  ["lefthand", "Shield"],
+/** The slots as the game's worn equipment tab lays them out; null is a gap. */
+const SLOTS: readonly (readonly [Slot, string] | null)[] = [
+  null,
   ["hat", "Head"],
-  ["front", "Neck"],
+  null,
   ["back", "Cape"],
+  ["front", "Neck"],
+  ["quiver", "Ammo"],
+  ["righthand", "Weapon"],
   ["torso", "Body"],
+  ["lefthand", "Shield"],
+  null,
   ["legs", "Legs"],
+  null,
   ["hands", "Hands"],
   ["feet", "Feet"],
   ["ring", "Ring"],
 ];
-const BY_SLOT = new Map(SLOTS.map(([slot]) => [slot, GEAR.filter((g) => g.slot === slot)]));
-
-const KINDS: Readonly<Record<string, string>> = {
-  "2h_sword": "Two-handed swords",
-  axe: "Axes",
-  blunt: "Maces and hammers",
-  pickaxe: "Pickaxes",
-  scythe: "Scythes",
-  slash: "Longswords and scimitars",
-  claws: "Claws",
-  spear: "Spears",
-  spiked: "Spiked maces",
-  stab: "Daggers and swords",
-  staff: "Staffs",
-  polearm: "Halberds",
-  bow: "Bows",
-  crossbow: "Crossbows",
-  thrown: "Thrown",
-  javelin: "Javelins",
-  unarmed: "Held, fought with as fists",
-};
+const SLOT_NAMES = new Map<string, string>(SLOTS.flatMap((x) => (x ? [x] : [])));
 
 const category = (stat: CombatStat) => SKILLS.find(([key]) => key === stat)![2];
 const name = (stat: CombatStat) => SKILLS.find(([key]) => key === stat)![1];
@@ -126,7 +114,6 @@ function You({ q, set, ctx }: Part & { ctx: ViewCtx }) {
       <div className={c.stats}>
         {COMBAT_STATS.map((stat) => (
           <label key={stat} title={name(stat)}>
-            { }
             <SkillIcon stat={statOfCategory(category(stat))} />
             <NumberBox label={name(stat)} value={q.stats[stat]} low={1} high={MAX_LEVEL} onValue={(n) => set({ stats: { ...q.stats, [stat]: n } })} />
             {now[stat] !== q.stats[stat] ? <span className={s.good}>{now[stat]}</span> : null}
@@ -139,28 +126,32 @@ function You({ q, set, ctx }: Part & { ctx: ViewCtx }) {
         </p>
       ) : null}
       <div className={c.picks}>
-        <select className={s.input} aria-label="Potion" value={q.potion} onChange={(e) => set({ potion: e.target.value as Potion })}>
-          {POTIONS.map((p) => (
-            <option key={p.key} value={p.key}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-        {(["attack", "strength"] as const).map((which) => (
-          <select
-            key={which}
-            className={s.input}
-            aria-label={`${name(which)} prayer`}
-            value={which === "attack" ? q.attackPrayer : q.strengthPrayer}
-            onChange={(e) => set(which === "attack" ? { attackPrayer: Number(e.target.value) } : { strengthPrayer: Number(e.target.value) })}
-          >
-            {PRAYERS[which].map(([boost, label, level]) => (
-              <option key={boost} value={boost}>
-                {label}
-                {level > q.stats.prayer ? ` (${level} Prayer)` : ""}
+        <label>
+          <span className={s.dim}>Potion</span>
+          <select className={s.input} value={q.potion} onChange={(e) => set({ potion: e.target.value as Potion })}>
+            {POTIONS.map((p) => (
+              <option key={p.key} value={p.key}>
+                {p.name}
               </option>
             ))}
           </select>
+        </label>
+        {(["attack", "strength"] as const).map((which) => (
+          <label key={which}>
+            <span className={s.dim}>{name(which)} prayer</span>
+            <select
+              className={s.input}
+              value={which === "attack" ? q.attackPrayer : q.strengthPrayer}
+              onChange={(e) => set(which === "attack" ? { attackPrayer: Number(e.target.value) } : { strengthPrayer: Number(e.target.value) })}
+            >
+              {PRAYERS[which].map(([boost, label, level]) => (
+                <option key={boost} value={boost}>
+                  {label}
+                  {level > q.stats.prayer ? ` (${level} Prayer)` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
         ))}
       </div>
     </section>
@@ -170,9 +161,17 @@ function You({ q, set, ctx }: Part & { ctx: ViewCtx }) {
 function Worn({ q, set }: Part) {
   const total = bonuses(q.worn);
   const lacks = q.worn.map((g) => ({ g, needs: missing(g, q.stats) })).filter(({ needs }) => needs.length > 0);
-  const put = (slot: Slot, id: string) => {
-    const gear = BY_SLOT.get(slot)?.find((g) => String(g.id) === id);
-    set({ worn: gear ? wear(q.worn, gear) : q.worn.filter((g) => g.slot !== slot) });
+  const [slot, setSlot] = useState<Slot | null>(null);
+  const doll = useRef<HTMLDivElement>(null);
+  const on = (at: string) => q.worn.find((g) => g.slot === at);
+  /** Shuts the list, with the keyboard back on the slot it was for. */
+  const shut = () => {
+    doll.current?.querySelector<HTMLElement>(`[data-slot="${slot}"]`)?.focus();
+    setSlot(null);
+  };
+  const detail = (g: Gear) => {
+    const needs = missing(g, q.stats);
+    return needs.length > 0 ? <span className={s.warn}>{needs.join(", ")}</span> : worth(g);
   };
   return (
     <section className={c.box}>
@@ -185,79 +184,127 @@ function Worn({ q, set }: Part) {
         ) : null}
       </h2>
       <div className={c.gear}>
-        {SLOTS.map(([slot, label]) => {
-          const list = BY_SLOT.get(slot) ?? [];
-          const on = q.worn.find((g) => g.slot === slot);
-          if (list.length === 0) return null;
-          return (
-            <label key={slot}>
-              <span className={c.slot}>{on ? <ItemIcon id={on.id} size={24} /> : null}</span>
-              <select className={s.input} aria-label={label} value={on ? String(on.id) : ""} onChange={(e) => put(slot, e.target.value)}>
-                <option value="">{slot === "righthand" ? "No weapon" : `${label}: nothing`}</option>
-                {slot === "righthand"
-                  ? Object.entries(KINDS).map(([kind, title]) => (
-                      <optgroup key={kind} label={title}>
-                        {list.filter((g) => g.kind === kind).map((g) => gearOption(g, q))}
-                      </optgroup>
-                    ))
-                  : list.map((g) => gearOption(g, q))}
-              </select>
-            </label>
-          );
-        })}
+        <Picker
+          label="Put on an item"
+          placeholder="Put on an item"
+          items={GEAR}
+          id={(g) => String(g.id)}
+          text={(g) => g.name}
+          icon={(g) => <ItemIcon id={g.id} size={24} />}
+          detail={(g) => SLOT_NAMES.get(g.slot)}
+          onPick={(g) => set({ worn: wear(q.worn, g) })}
+        />
+        <select className={s.input} aria-label="Put on a set of armour" value="" onChange={(e) => set({ worn: SETS.find((x) => x.name === e.target.value)!.gear.reduce<readonly Gear[]>(wear, q.worn).slice() })}>
+          <option value="">Put on a set…</option>
+          {SETS.map((x) => (
+            <option key={x.name} value={x.name}>
+              {x.name}
+            </option>
+          ))}
+        </select>
       </div>
+      <div className={c.worn}>
+        <div ref={doll} className={c.doll}>
+          {SLOTS.map((x, i) => {
+            if (!x) return <span key={i} />;
+            const [key, label] = x;
+            const gear = on(key);
+            const text = gear ? `${label}: ${gear.name}` : `${label}: nothing`;
+            const none = !gear && !GEAR.some((g) => g.slot === key);
+            return (
+              <button key={key} type="button" data-slot={key} disabled={none} title={none ? `${label}: nothing here changes a fight` : text} aria-label={text} aria-expanded={slot === key} onClick={() => setSlot(slot === key ? null : key)}>
+                {gear ? <ItemIcon id={gear.id} size={32} /> : label}
+              </button>
+            );
+          })}
+        </div>
+        <table className={c.bonuses}>
+          <thead>
+            <tr>
+              <th aria-label="Bonus" />
+              <th>Att.</th>
+              <th>Def.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BONUSES.slice(0, 5).map((label, i) => (
+              <tr key={label}>
+                <th>{label}</th>
+                <td>{signed(total[i])}</td>
+                <td>{signed(total[i + 5])}</td>
+              </tr>
+            ))}
+            {([["Strength", 10], ["Rng. str", 12], ["Prayer", 11]] as const).map(([label, i]) => (
+              <tr key={label}>
+                <th>{label}</th>
+                <td>{signed(total[i])}</td>
+                <td />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {slot ? (
+        <div className={c.choose}>
+          <p>
+            <b>{SLOT_NAMES.get(slot)}</b>
+            {on(slot) ? (
+              <button
+                type="button"
+                className={s.linkBtn}
+                onClick={() => {
+                  set({ worn: q.worn.filter((g) => g.slot !== slot) });
+                  shut();
+                }}
+              >
+                Take off {on(slot)!.name}
+              </button>
+            ) : null}
+            <button type="button" className={s.linkBtn} onClick={shut}>
+              Close
+            </button>
+          </p>
+          <Picker
+            key={slot}
+            inline
+            label={`${SLOT_NAMES.get(slot)}: find one`}
+            placeholder="Type to narrow"
+            items={gearFor(slot, q.stats)}
+            id={(g) => String(g.id)}
+            text={(g) => g.name}
+            icon={(g) => <ItemIcon id={g.id} size={24} />}
+            detail={detail}
+            onPick={(g) => {
+              set({ worn: wear(q.worn, g) });
+              shut();
+            }}
+            onClose={shut}
+          />
+        </div>
+      ) : null}
       {lacks.map(({ g, needs }) => (
         <p key={g.id} className={`${c.note} ${s.warn}`}>
           {g.name} needs {needs.join(" and ")}.
         </p>
       ))}
-      <table className={c.bonuses}>
-        <thead>
-          <tr>
-            <th />
-            {BONUSES.slice(0, 5).map((label) => (
-              <th key={label}>{label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Attack</th>
-            {total.slice(0, 5).map((n, i) => (
-              <td key={i}>{signed(n)}</td>
-            ))}
-          </tr>
-          <tr>
-            <th>Defence</th>
-            {total.slice(5, 10).map((n, i) => (
-              <td key={i}>{signed(n)}</td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
-      <p className={c.note}>
-        Strength {signed(total[10])} · Ranged strength {signed(total[12])} · Prayer {signed(total[11])}
-      </p>
     </section>
   );
 }
 
 const signed = (n: number) => (n < 0 ? String(n) : `+${n}`);
 
-function gearOption(g: Gear, q: CombatQuery) {
-  const needs = missing(g, q.stats);
-  return (
-    <option key={g.id} value={g.id}>
-      {g.name}
-      {needs.length > 0 ? ` (${needs.join(", ")})` : ""}
-    </option>
-  );
-}
-
 function Target({ q, set }: Part) {
   const { npc } = q;
   return (
     <section className={c.box}>
+      <h2 className={c.title}>
+        {npc ? npc.name : "Monster"}
+        {npc ? (
+          <button type="button" className={s.linkBtn} onClick={() => set({ npc: null })}>
+            Clear
+          </button>
+        ) : null}
+      </h2>
       <div className={c.target}>
         <Picker
           label="Monster"
@@ -270,12 +317,6 @@ function Target({ q, set }: Part) {
         />
         {npc ? (
           <div>
-            <h2 className={c.title}>
-              {npc.name}
-              <button type="button" className={s.linkBtn} onClick={() => set({ npc: null })}>
-                Clear
-              </button>
-            </h2>
             <p className={c.note}>
               Level {npc.level || "hidden"} · {npc.hp} hitpoints · {npc.def} Defence · {npc.mag} Magic
               {npc.undead ? " · undead" : ""}
@@ -312,23 +353,28 @@ function OutcomeRows({ rows, top, npc, onPick }: { rows: readonly Outcome[]; top
         )}
       </td>
       {o.cannot ? (
-        <td colSpan={npc ? 6 : 2} className={s.dim}>
+        <td colSpan={npc ? 5 : 2} className={s.dim}>
           {o.cannot}
         </td>
       ) : (
         <>
-          <td className={s.r}>{o.max}</td>
-          <td className={s.r}>{(o.speed * 0.6).toFixed(1)} s</td>
           {npc ? (
             <>
-              <td className={s.r}>{percent(o.chance)}</td>
-              <td className={s.r}>{o.dps?.toFixed(2)}</td>
-              <td className={s.r}>{duration(o.kill ?? Infinity)}</td>
-              <td className={s.r} title={xpTitle(o)}>
-                {o.xp && o.kill && Number.isFinite(o.kill) ? count((trained(o) * 360) / o.kill) : "–"}
+              <td className={`${s.r} ${c.key}`}>{o.dps?.toFixed(2)}</td>
+              <td className={`${s.r} ${c.key}`} title={xpTitle(o)}>
+                {xpAnHour(o)}
               </td>
             </>
           ) : null}
+          <td className={s.r}>{o.max}</td>
+          {npc ? (
+            <>
+              <td className={s.r}>{percent(o.chance)}</td>
+              <td className={s.r}>{duration(o.kill ?? Infinity)}</td>
+            </>
+          ) : (
+            <td className={s.r}>{(o.speed * 0.6).toFixed(1)} s</td>
+          )}
         </>
       )}
     </tr>
@@ -337,6 +383,7 @@ function OutcomeRows({ rows, top, npc, onPick }: { rows: readonly Outcome[]; top
 
 /** XP a kill outside Hitpoints, in tenths. */
 const trained = (o: Outcome) => Object.entries(o.xp ?? {}).reduce((sum, [stat, xp]) => (stat === "hitpoints" ? sum : sum + xp), 0);
+const xpAnHour = (o: Outcome) => (o.xp && o.kill && Number.isFinite(o.kill) ? count((trained(o) * 360) / o.kill) : "–");
 const xpTitle = (o: Outcome) =>
   o.xp && Number.isFinite(o.kill)
     ? `A kill: ${Object.entries(o.xp)
@@ -349,22 +396,63 @@ function Head({ first, npc }: { first: string; npc: Npc | null }) {
     <thead>
       <tr>
         <th>{first}</th>
-        <th className={s.r}>Max hit</th>
-        <th className={s.r}>Every</th>
         {npc ? (
           <>
-            <th className={s.r}>Hits</th>
             <th className={s.r} title="Damage a second">
               DPS
             </th>
-            <th className={s.r}>To kill</th>
             <th className={s.r} title="In the skill you train, while fighting">
               XP an hour
             </th>
           </>
         ) : null}
+        <th className={s.r}>Max hit</th>
+        {npc ? (
+          <>
+            <th className={s.r}>Hits</th>
+            <th className={s.r}>To kill</th>
+          </>
+        ) : (
+          <th className={s.r}>Every</th>
+        )}
       </tr>
     </thead>
+  );
+}
+
+/** The best attack, in the figures people come for. */
+function Figures({ top, npc }: { top: Outcome; npc: Npc | null }) {
+  return (
+    <dl className={c.figures}>
+      {npc ? (
+        <>
+          <div className={c.big}>
+            <dt>Damage a second</dt>
+            <dd>{top.dps?.toFixed(2)}</dd>
+          </div>
+          <div className={c.big} title={xpTitle(top)}>
+            <dt>XP an hour</dt>
+            <dd>{xpAnHour(top)}</dd>
+          </div>
+        </>
+      ) : null}
+      <div>
+        <dt>Max hit</dt>
+        <dd>{top.max}</dd>
+      </div>
+      {npc ? (
+        <>
+          <div>
+            <dt>Hits</dt>
+            <dd>{percent(top.chance)}</dd>
+          </div>
+          <div>
+            <dt>To kill</dt>
+            <dd>{duration(top.kill ?? Infinity)}</dd>
+          </div>
+        </>
+      ) : null}
+    </dl>
   );
 }
 
@@ -374,6 +462,13 @@ function Results({ q }: { q: CombatQuery }) {
   const spec = special(q, q.npc);
   return (
     <section>
+      <h2 className={c.title}>
+        Your attacks
+        {top && rows.length > 1 ? <span>
+            best: {top.label.toLowerCase()}, every {(top.speed * 0.6).toFixed(1)} s
+          </span> : null}
+      </h2>
+      {top ? <Figures top={top} npc={q.npc} /> : null}
       <div className={`${s.well} ${r.scroll}`}>
         <table className={`${s.table} ${r.table}`}>
           <Head first="Attack" npc={q.npc} />
@@ -392,7 +487,7 @@ function Results({ q }: { q: CombatQuery }) {
   );
 }
 
-const SHOWN = 10;
+const SHOWN = 5;
 
 function Weapons({ q, npc, set }: Part & { npc: Npc }) {
   const [free, setFree] = useState(false);
@@ -412,11 +507,14 @@ function Weapons({ q, npc, set }: Part & { npc: Npc }) {
             <tr>
               <th aria-label="Icon" />
               <th>Weapon</th>
-              <th>Style</th>
+              <th className={s.r} title="Damage a second">
+                DPS
+              </th>
+              <th className={s.r}>XP an hour</th>
               <th className={s.r}>Max hit</th>
               <th className={s.r}>Hits</th>
-              <th className={s.r}>DPS</th>
               <th className={s.r}>To kill</th>
+              <th>Style</th>
             </tr>
           </thead>
           <tbody>
@@ -431,11 +529,14 @@ function Weapons({ q, npc, set }: Part & { npc: Npc }) {
                   </button>
                   {ammo ? <span className={s.dim}> with {ammo.name.toLowerCase()}</span> : null}
                 </td>
-                <td>{top.label}</td>
+                <td className={`${s.r} ${c.key}`}>{top.dps?.toFixed(2)}</td>
+                <td className={`${s.r} ${c.key}`} title={xpTitle(top)}>
+                  {xpAnHour(top)}
+                </td>
                 <td className={s.r}>{top.max}</td>
                 <td className={s.r}>{percent(top.chance)}</td>
-                <td className={s.r}>{top.dps?.toFixed(2)}</td>
                 <td className={s.r}>{duration(top.kill ?? Infinity)}</td>
+                <td>{top.label}</td>
               </tr>
             ))}
           </tbody>
@@ -443,7 +544,7 @@ function Weapons({ q, npc, set }: Part & { npc: Npc }) {
       </div>
       {ranked.length === 0 ? <p className={v.quiet}>Nothing you can wield hurts it.</p> : null}
       {ranked.length > SHOWN ? (
-        <button type="button" className={s.linkBtn} onClick={() => setAll(!all)}>
+        <button type="button" className={`${s.linkBtn} ${c.all}`} onClick={() => setAll(!all)}>
           {all ? "Show fewer" : `Show all ${ranked.length}`}
         </button>
       ) : null}

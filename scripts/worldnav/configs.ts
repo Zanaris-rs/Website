@@ -77,3 +77,34 @@ export function paramsOf(block: Block | undefined): Map<string, string> {
   }
   return params;
 }
+
+export type Placed = { kind: "loc" | "npc"; name: string; x: number; z: number; level: number };
+
+/** Everything the map files stand on the ground, but for items. */
+export function* placed(content: string): Generator<Placed> {
+  const names = { LOC: readPack(content, "loc"), NPC: readPack(content, "npc") };
+  const maps = path.join(content, "maps");
+  for (const file of readdirSync(maps).filter((f) => f.endsWith(".jm2")).sort()) {
+    const [, mx, mz] = file.match(/^m(\d+)_(\d+)\.jm2$/)!.map(Number);
+    const bridges = new Set<number>();
+    let section = "";
+    for (const line of readFileSync(path.join(maps, file), "utf8").split("\n")) {
+      if (line.startsWith("====")) {
+        section = line.replaceAll("=", "").trim();
+        continue;
+      }
+      const m = line.match(/^(\d) (\d+) (\d+): (.*)$/);
+      if (!m) continue;
+      const [level, x, z] = [Number(m[1]), Number(m[2]), Number(m[3])];
+      if (section === "MAP") {
+        const flag = m[4].match(/(?:^| )f(\d+)/);
+        if (level === 1 && flag && Number(flag[1]) & 2) bridges.add(x * 64 + z);
+      } else if (section === "LOC" || section === "NPC") {
+        const name = names[section][parseInt(m[4])];
+        // A loc over a bridge is drawn, and walked, a floor down.
+        const down = section === "LOC" && bridges.has(x * 64 + z) ? 1 : 0;
+        if (name !== undefined) yield { kind: section === "LOC" ? "loc" : "npc", name, x: mx * 64 + x, z: mz * 64 + z, level: Math.max(0, level - down) };
+      }
+    }
+  }
+}

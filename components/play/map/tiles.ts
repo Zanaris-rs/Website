@@ -11,6 +11,8 @@ export type MapInfo = {
   names: string[];
   places: { symbol: number; x: number; z: number }[];
   labels: { name: string; x: number; z: number; size: number }[];
+  /** Each symbol's own picture, and the same as an address for an `<img>`. */
+  symbols: { picture: HTMLCanvasElement; src: string }[];
 };
 
 type Waiting = { done: (result: unknown) => void; failed: (error: Error) => void };
@@ -141,7 +143,17 @@ let info: Promise<MapInfo[]> | null = null;
 
 /** The key and the place names of all three sheets. */
 export function mapInfo(): Promise<MapInfo[]> {
-  info ??= Promise.all([0, 1, 2].map((area) => ask<MapInfo>({ kind: "info", area }).result)).catch((error) => {
+  info ??= Promise.all([0, 1, 2].map((area) => ask<Omit<MapInfo, "symbols"> & { symbols: Raw[] }>({ kind: "info", area }).result))
+    .then((sheets) =>
+      sheets.map((sheet) => ({
+        ...sheet,
+        symbols: sheet.symbols.map((raw) => {
+          const drawn = picture(raw);
+          return { picture: drawn, src: drawn.toDataURL() };
+        }),
+      })),
+    )
+    .catch((error) => {
     info = null;
     throw error;
   });

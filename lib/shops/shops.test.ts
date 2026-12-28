@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { ITEMS, SHOPS, parseShopFilter, searchItems, searchShops, shopBySlug, shopsHref, ticks } from "./shops";
+import { ITEMS, SHOPS, parseShopFilter, searchItems, searchOffers, searchShops, shopArea, shopBySlug, shopsHref, ticks, type ShopFilter } from "./shops";
+
+const ALL: ShopFilter = { query: "", type: "all", world: "all", area: "", sort: "shop", dir: 1, page: 1 };
 
 describe("the shop table", () => {
   it("has every shop once, with a stock and an opener", () => {
@@ -45,18 +47,41 @@ describe("the reverse lookup", () => {
 
 describe("filters", () => {
   it("reads only the values it knows", () => {
-    expect(parseShopFilter({ type: "general", world: "x", q: ["rune", "b"] })).toEqual({ query: "rune", type: "general", world: "all" });
+    expect(parseShopFilter({ type: "general", world: "x", q: ["rune", "b"] })).toEqual({ query: "rune", type: "general", world: "all", area: "", sort: "shop", dir: 1, page: 1 });
   });
 
   it("round-trips through the address", () => {
-    expect(shopsHref({ query: "", type: "all", world: "all" })).toBe("/shops");
-    expect(shopsHref({ query: "rune", type: "specialist", world: "free" })).toBe("/shops?q=rune&type=specialist&world=free");
+    expect(shopsHref(ALL)).toBe("/shops");
+    expect(shopsHref({ ...ALL, query: "rune", type: "specialist", world: "free" })).toBe("/shops?q=rune&type=specialist&world=free");
   });
 
   it("matches on stock as well as names", () => {
-    const found = searchShops({ query: "death rune", type: "all", world: "all" });
+    const found = searchShops({ ...ALL, query: "death rune" });
     expect(found.some((shop) => shop.inv === "runeshop")).toBe(true);
-    expect(searchShops({ query: "", type: "general", world: "all" }).every((shop) => shop.general)).toBe(true);
+    expect(searchShops({ ...ALL, type: "general" }).every((shop) => shop.general)).toBe(true);
+  });
+});
+
+describe("the item list", () => {
+  const items = { ...ALL, sort: "item" };
+
+  it("has a row for each shop that sells it, cheapest first", () => {
+    const rows = searchOffers({ ...items, query: "chocolate bar" });
+    expect(rows.length).toBeGreaterThan(1);
+    expect(new Set(rows.map((row) => row.item.name))).toEqual(new Set(["Chocolate bar"]));
+    expect(rows.map((row) => row.buy)).toEqual(rows.map((row) => row.buy).sort((a, b) => a - b));
+  });
+
+  it("leaves members' items out of a free world", () => {
+    const rows = searchOffers({ ...items, world: "free" });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => row.shop.members === false && !row.item.members)).toBe(true);
+  });
+
+  it("keeps to one place", () => {
+    const rows = searchOffers({ ...items, area: "Varrock" });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => shopArea(row.shop) === "Varrock")).toBe(true);
   });
 });
 

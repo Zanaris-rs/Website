@@ -80,12 +80,10 @@ export const AREAS: readonly string[] = [...new Set(SPAWNS.map((spawn) => spawn.
 
 /* --- the query: what the form sends ---------------------------------- */
 
-export type View = "spawns" | "items";
 export type World = "" | "free" | "members";
 export type Wild = "" | "in" | "out";
 
 export type SpawnSort = "item" | "count" | "area" | "x" | "z" | "level" | "wild" | "respawn" | "high" | "low";
-export type ItemSort = "item" | "spawns" | "total" | "respawn" | "cost" | "high" | "low";
 
 export type Query = {
   q: string;
@@ -93,7 +91,6 @@ export type Query = {
   world: World;
   level: number | null;
   wild: Wild;
-  view: View;
   sort: string;
   /** 1 ascending, -1 descending. */
   dir: 1 | -1;
@@ -103,10 +100,9 @@ export type Query = {
 export const PAGE_ROWS = 100;
 
 const SPAWN_SORTS: readonly SpawnSort[] = ["item", "count", "area", "x", "z", "level", "wild", "respawn", "high", "low"];
-const ITEM_SORTS: readonly ItemSort[] = ["item", "spawns", "total", "respawn", "cost", "high", "low"];
 
 /** Sorts that start biggest first: a reader asking for "value" wants the most. */
-const DESCENDING_FIRST: ReadonlySet<string> = new Set(["count", "wild", "respawn", "high", "low", "spawns", "total", "cost"]);
+const DESCENDING_FIRST: ReadonlySet<string> = new Set(["count", "wild", "respawn", "high", "low"]);
 
 export function defaultDir(sort: string): 1 | -1 {
   return DESCENDING_FIRST.has(sort) ? -1 : 1;
@@ -121,10 +117,8 @@ function one(params: Params, key: string): string {
 
 /** Anything the form did not offer is read as "not set", never as an error. */
 export function parseQuery(params: Params): Query {
-  const view: View = one(params, "view") === "items" ? "items" : "spawns";
-  const sorts: readonly string[] = view === "items" ? ITEM_SORTS : SPAWN_SORTS;
   const sortParam = one(params, "sort");
-  const sort = sorts.includes(sortParam) ? sortParam : view === "items" ? "spawns" : "item";
+  const sort = (SPAWN_SORTS as readonly string[]).includes(sortParam) ? sortParam : "item";
   const dirParam = one(params, "dir");
   const levelParam = one(params, "level");
   const level = /^[0-3]$/.test(levelParam) ? Number(levelParam) : null;
@@ -138,7 +132,6 @@ export function parseQuery(params: Params): Query {
     world: world === "free" || world === "members" ? world : "",
     level,
     wild: wild === "in" || wild === "out" ? wild : "",
-    view,
     sort,
     dir: dirParam === "asc" ? 1 : dirParam === "desc" ? -1 : defaultDir(sort),
     page: Number.isInteger(page) && page > 1 ? page : 1,
@@ -154,22 +147,22 @@ export function queryHref(query: Query, patch: Partial<Query> = {}): string {
   if (next.world) params.set("world", next.world);
   if (next.level !== null) params.set("level", String(next.level));
   if (next.wild) params.set("wild", next.wild);
-  if (next.view !== "spawns") params.set("view", next.view);
-  const defaultSort = next.view === "items" ? "spawns" : "item";
-  if (next.sort !== defaultSort) params.set("sort", next.sort);
+  if (next.sort !== "item") params.set("sort", next.sort);
   if (next.dir !== defaultDir(next.sort)) params.set("dir", next.dir === 1 ? "asc" : "desc");
   if (next.page > 1) params.set("page", String(next.page));
   const search = params.toString();
   return search ? `/grounditems?${search}` : "/grounditems";
 }
 
-/** The spawns the filters keep. An item matches by name or by exact obj id. */
+/** Whether what is typed finds this item: part of its name, or its exact obj id. */
+export function isCalled(spawn: Spawn, text: string): boolean {
+  return text === "" || text === String(spawn.id) || itemOf(spawn).name.toLowerCase().includes(text.toLowerCase());
+}
+
+/** The spawns the filters keep. */
 export function filterSpawns(query: Query, spawns: readonly Spawn[] = SPAWNS): Spawn[] {
-  const text = query.q.toLowerCase();
-  const id = /^\d+$/.test(text) ? Number(text) : null;
   return spawns.filter((spawn) => {
-    const item = itemOf(spawn);
-    if (text && !(id === spawn.id || item.name.toLowerCase().includes(text))) return false;
+    if (!isCalled(spawn, query.q)) return false;
     if (query.area && spawn.area !== query.area) return false;
     if (query.world === "free" && !onFreeWorlds(spawn)) return false;
     if (query.world === "members" && onFreeWorlds(spawn)) return false;
@@ -178,36 +171,6 @@ export function filterSpawns(query: Query, spawns: readonly Spawn[] = SPAWNS): S
     if (query.wild === "out" && spawn.wild > 0) return false;
     return true;
   });
-}
-
-export type ItemRow = {
-  id: number;
-  item: Item;
-  spawns: number;
-  total: number;
-  /** Areas with how many spawns each, most first. */
-  areas: { area: string; spawns: number }[];
-};
-
-/** One row per item, over whatever spawns the filters kept. */
-export function rollup(spawns: readonly Spawn[]): ItemRow[] {
-  const rows = new Map<number, ItemRow & { byArea: Map<string, number> }>();
-  for (const spawn of spawns) {
-    let row = rows.get(spawn.id);
-    if (!row) {
-      row = { id: spawn.id, item: itemOf(spawn), spawns: 0, total: 0, areas: [], byArea: new Map() };
-      rows.set(spawn.id, row);
-    }
-    row.spawns += 1;
-    row.total += spawn.count;
-    row.byArea.set(spawn.area, (row.byArea.get(spawn.area) ?? 0) + 1);
-  }
-  return [...rows.values()].map(({ byArea, ...row }) => ({
-    ...row,
-    areas: [...byArea]
-      .map(([area, count]) => ({ area, spawns: count }))
-      .sort((a, b) => b.spawns - a.spawns || a.area.localeCompare(b.area, "en-GB")),
-  }));
 }
 
 const byName = (a: Item, b: Item) => a.name.localeCompare(b.name, "en-GB");
@@ -234,25 +197,6 @@ export function sortSpawns(spawns: Spawn[], sort: string, dir: 1 | -1): Spawn[] 
     const [ka, kb] = [key(a), key(b)];
     const order = typeof ka === "string" ? ka.localeCompare(kb as string, "en-GB") : ka - (kb as number);
     return dir * order || byName(itemOf(a), itemOf(b)) || a.x - b.x || a.z - b.z || a.level - b.level;
-  });
-}
-
-export function sortItems(rows: ItemRow[], sort: string, dir: 1 | -1): ItemRow[] {
-  const key = (row: ItemRow): number | string => {
-    switch (sort as ItemSort) {
-      case "spawns": return row.spawns;
-      case "total": return row.total;
-      case "respawn": return row.item.respawn;
-      case "cost": return row.item.cost;
-      case "high": return price(row.item.high, dir);
-      case "low": return price(row.item.low, dir);
-      default: return row.item.name;
-    }
-  };
-  return rows.sort((a, b) => {
-    const [ka, kb] = [key(a), key(b)];
-    const order = typeof ka === "string" ? ka.localeCompare(kb as string, "en-GB") : ka - (kb as number);
-    return dir * order || byName(a.item, b.item) || a.id - b.id;
   });
 }
 

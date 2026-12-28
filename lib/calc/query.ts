@@ -89,7 +89,22 @@ export const SKILLS = [
 ] as const;
 export type SkillKey = (typeof SKILLS)[number][0];
 
-export type XpQuery = { skill: SkillKey; xp: number; to: number | null; q: string };
+export const XP_SORTS = ["level", "name", "xp"] as const;
+
+export type XpQuery = {
+  skill: SkillKey;
+  xp: number;
+  to: number | null;
+  q: string;
+  /** One group of the skill's actions, or "". */
+  kind: string;
+  /** What a free world can do, or only what it can't. */
+  world: "" | "free" | "members";
+  /** Only what the level reached can do. */
+  can: boolean;
+  sort: (typeof XP_SORTS)[number];
+  dir: 1 | -1;
+};
 
 export function parseXp(params: URLSearchParams): XpQuery {
   const skill = SKILLS.find(([key]) => key === params.get("skill"))?.[0] ?? "woodcutting";
@@ -98,6 +113,11 @@ export function parseXp(params: URLSearchParams): XpQuery {
     xp: whole(params.get("xp"), 0, MAX_XP) ?? 0,
     to: whole(params.get("to"), 2, MAX_LEVEL),
     q: (params.get("q") ?? "").trim().slice(0, 40),
+    kind: (params.get("kind") ?? "").slice(0, 40),
+    world: params.get("world") === "free" ? "free" : params.get("world") === "members" ? "members" : "",
+    can: params.get("can") === "1",
+    sort: XP_SORTS.find((sort) => sort === params.get("sort")) ?? "level",
+    dir: params.get("dir") === "desc" ? -1 : 1,
   };
 }
 
@@ -107,5 +127,10 @@ export function xpHref(q: XpQuery): string {
     ["xp", q.xp > 0 ? String(q.xp) : ""],
     ["to", q.to === null ? "" : String(q.to)],
     ["q", q.q],
+    ["kind", q.kind],
+    ["world", q.world],
+    ["can", q.can ? "1" : ""],
+    ["sort", q.sort === "level" ? "" : q.sort],
+    ["dir", q.dir === -1 ? "desc" : ""],
   ]);
 }

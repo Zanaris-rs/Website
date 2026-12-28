@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { actionsFor, actionsLeft } from "./actions";
-import { ammoProblem, attacks, attacksToKill, best, bonuses, DEFAULT_STATS, GEAR, hitChance, NPCS, npcOf, rankWeapons, special, SPELLS, wear, type Gear, type Setup } from "./combat";
+import { actionsFor, actionsLeft, chosenActions } from "./actions";
+import { ammoProblem, attacks, attacksToKill, best, bonuses, DEFAULT_STATS, GEAR, gearFor, hitChance, missing, NPCS, npcOf, rankWeapons, SETS, special, SPELLS, wear, type Gear, type Setup } from "./combat";
 import { combatLevel, levelForXp, toNextCombat, xpForLevel, type Stats } from "./levels";
 import { combatHref, parseCombat, parseXp, SKILLS, xpHref } from "./query";
 
@@ -170,6 +170,44 @@ describe("addresses", () => {
     expect(q.worn).toHaveLength(1);
     expect(combatHref(parseCombat(new URLSearchParams()))).toBe("/calculators/combat");
     expect(xpHref(parseXp(new URLSearchParams("skill=dancing&xp=-4&to=500")))).toBe("/calculators/xp");
+  });
+});
+
+describe("choosing gear", () => {
+  it("has every piece of every set, one to a slot", () => {
+    for (const { name, gear } of SETS) {
+      expect(gear.length, name).toBeGreaterThanOrEqual(4);
+      expect(new Set(gear.map((g) => g.slot)).size, name).toBe(gear.length);
+    }
+    expect(SETS.find((x) => x.name === "Splitbark")!.gear.length).toBe(5);
+  });
+
+  it("offers what can be worn before what can't", () => {
+    const stats = { ...MAXED, defence: 30 };
+    const can = gearFor("torso", stats).map((g) => missing(g, stats).length === 0);
+    expect(can.indexOf(false)).toBeGreaterThan(0);
+    expect(can.slice(can.indexOf(false)).every((x) => !x)).toBe(true);
+  });
+});
+
+describe("the XP list", () => {
+  const read = (text: string) => parseXp(new URLSearchParams(text));
+
+  it("narrows by kind, world and level, and says so in its address", () => {
+    const q = read("skill=thieving&kind=Doors&can=1&sort=xp&dir=desc");
+    expect(read(xpHref(q).split("?")[1])).toEqual(q);
+    const doors = chosenActions(q, 40);
+    expect(doors.length).toBeGreaterThan(3);
+    expect(doors.every((a) => a.group === "Doors" && a.level <= 40)).toBe(true);
+    expect(doors.map((a) => a.xp)).toEqual(doors.map((a) => a.xp).sort((a, b) => b - a));
+    expect(chosenActions(read("skill=cooking&world=free"), 1).every((a) => !a.members)).toBe(true);
+  });
+
+  it("knows the ways that aren't in a table", () => {
+    const find = (skill: string, name: string) => chosenActions(read(`skill=${skill}&q=${name}`), 99)[0];
+    expect(find("cooking", "jug of wine")).toMatchObject({ level: 35, xp: 1100 });
+    expect(find("smithing", "cannonball")).toMatchObject({ level: 35, xp: 375 });
+    expect(find("agility", "1,000 arena tickets")).toMatchObject({ xp: 3200000 });
   });
 });
 

@@ -5,12 +5,14 @@ import { useState } from "react";
 import SkillIcon from "@/components/game/SkillIcon";
 import { statOfCategory } from "@/lib/skills/icons";
 import ItemIcon from "@/components/game/ItemIcon";
-import { actionsFor, actionsLeft, type Action } from "@/lib/calc/actions";
+import { actionsFor, actionsLeft, chosenActions, type Action } from "@/lib/calc/actions";
 import { levelForXp, MAX_LEVEL, MAX_XP, xpForLevel } from "@/lib/calc/levels";
 import { parseXp, SKILLS, xpHref, type SkillKey, type XpQuery } from "@/lib/calc/query";
 import type { PlayerResponse } from "@/lib/hiscores/api";
+import { mapHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
+import { Choice, Finder, Heading, SortHead } from "../views/Finder";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import r from "../views/Reference.module.css";
@@ -19,6 +21,9 @@ import c from "./Calc.module.css";
 import { count, fromTenths, LevelsFrom, NumberBox } from "./parts";
 
 const FIGHTING = new Set<SkillKey>(["attack", "strength", "defence", "hitpoints", "ranged"]);
+
+const WORLDS = [["", "All worlds"], ["free", "Free worlds"], ["members", "Members only"]] as const;
+const LEVELS = [["", "Any level"], ["1", "Up to mine"]] as const;
 
 /**
  * How many of anything reach a level. The address holds the skill, the XP and
@@ -38,16 +43,21 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
   const part = goal > from ? Math.min(1, (query.xp - from) / (goal - from)) : 1;
 
   const xpOf = (skill: SkillKey, skills = known) => skills.find((k) => k.category === SKILLS.find(([key]) => key === skill)![2])?.xp;
-  const text = query.q.toLowerCase();
-  const actions = actionsFor(query.skill).filter((a) => !text || a.name.toLowerCase().includes(text) || a.group?.toLowerCase().includes(text));
-  const grouped = actions.some((a) => a.group);
+  const fighting = FIGHTING.has(query.skill);
+  const actions = chosenActions(query, level);
+  const kinds = [...new Set(actionsFor(query.skill).flatMap((a) => a.group ?? []))];
+  const grouped = kinds.length > 1;
+  const on = [query.kind, query.world, query.can].filter(Boolean).length;
+  const words = [query.q ? `matching “${query.q}”` : "", query.kind ? `in ${query.kind.toLowerCase()}` : "", query.world === "free" ? "on free worlds" : query.world === "members" ? "for members only" : "", query.can ? "at your level" : ""].filter(Boolean).join(", ");
+  const head = (sort: XpQuery["sort"], label: string, right = false) => (
+    <SortHead by={query} sort={sort} label={label} right={right} first={sort === "xp" ? -1 : 1} set={(order) => set({ sort: order.sort as XpQuery["sort"], dir: order.dir })} />
+  );
 
   return (
     <ViewLinks ctx={ctx}>
       <div className={c.skills} role="tablist" aria-label="Skill">
         {SKILLS.map(([key, name, category]) => (
-          <button key={key} type="button" role="tab" aria-selected={key === query.skill} title={name} aria-label={name} onClick={() => set({ skill: key, xp: xpOf(key) ?? 0, to: null, q: "" })}>
-            { }
+          <button key={key} type="button" role="tab" aria-selected={key === query.skill} title={name} aria-label={name} onClick={() => set({ skill: key, xp: xpOf(key) ?? 0, to: null, q: "", kind: "" })}>
             <SkillIcon stat={statOfCategory(category)} />
           </button>
         ))}
@@ -90,32 +100,42 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
         <p className={c.left}>Level {level}, with nothing left to train.</p>
       )}
 
-      <form className={r.filters} onSubmit={(e) => e.preventDefault()}>
-        <input className={s.input} type="search" value={query.q} maxLength={40} onChange={(e) => set({ q: e.target.value })} placeholder={FIGHTING.has(query.skill) ? "Monster" : "Find a way to train"} aria-label="Find" autoComplete="off" />
-      </form>
+      <Finder value={query.q} label={fighting ? "Monster" : "Find a way to train"} max={40} on={on} onSearch={(q) => set({ q })}>
+        {fighting ? null : (
+          <>
+            {grouped ? <Choice label="Kind" value={query.kind} options={[["", "Every kind"], ...kinds.map((kind) => [kind, kind] as const)]} onPick={(kind) => set({ kind })} /> : null}
+            <Choice label="Worlds" value={query.world} options={WORLDS} onPick={(world) => set({ world })} />
+            <Choice label="Level" value={query.can ? "1" : ""} options={LEVELS} onPick={(can) => set({ can: can === "1" })} />
+          </>
+        )}
+      </Finder>
+      <Heading onClear={words ? () => set({ q: "", kind: "", world: "", can: false }) : null}>
+        {actions.length} {fighting ? (actions.length === 1 ? "monster" : "monsters") : actions.length === 1 ? "way to train" : "ways to train"}
+        {words ? ` ${words}` : ""}
+      </Heading>
 
       {actions.length === 0 ? (
-        <p className={v.quiet}>Nothing here is called that.</p>
+        <p className={v.quiet}>Nothing matches. Try fewer filters.</p>
       ) : (
         <div className={`${s.well} ${r.scroll}`}>
           <table className={`${s.table} ${r.table}`}>
             <thead>
               <tr>
-                {FIGHTING.has(query.skill) ? null : (
+                {fighting ? null : (
                   <>
                     <th aria-label="Icon" />
-                    <th className={s.r}>Level</th>
+                    {head("level", "Level", true)}
                   </>
                 )}
-                <th>{FIGHTING.has(query.skill) ? "Kill" : "Action"}</th>
+                {head("name", fighting ? "Kill" : "Action")}
                 {grouped ? <th>Kind</th> : null}
-                <th className={s.r}>XP each</th>
+                {head("xp", "XP each", true)}
                 <th className={s.r}>To level {to}</th>
               </tr>
             </thead>
             <tbody>
               {actions.map((a, i) => (
-                <Row key={`${a.name}-${a.level}-${i}`} action={a} fighting={FIGHTING.has(query.skill)} grouped={grouped} level={level} left={actionsLeft(query.xp, goal, a)} />
+                <Row key={`${a.name}-${a.level}-${i}`} action={a} fighting={fighting} onKind={grouped ? (kind) => set({ kind }) : null} level={level} left={actionsLeft(query.xp, goal, a)} />
               ))}
             </tbody>
           </table>
@@ -133,13 +153,14 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
         ) : null}
         {query.skill === "magic" ? <p>A combat spell pays the XP shown on every cast, hit or miss, and 2 more for each point of damage.</p> : null}
         {query.skill === "agility" ? <p>A lap counts every obstacle and the bonus for finishing, with no falls.</p> : null}
+        {query.skill === "firemaking" || query.skill === "prayer" ? <p>A shade on a pyre pays both: Firemaking by the logs, Prayer by the remains, and a little more Prayer for better logs.</p> : null}
         {query.skill === "runecraft" ? <p>Counted for each essence, however many runes it makes.</p> : null}
       </details>
     </ViewLinks>
   );
 }
 
-function Row({ action, fighting, grouped, level, left }: { action: Action; fighting: boolean; grouped: boolean; level: number; left: number }) {
+function Row({ action, fighting, onKind, level, left }: { action: Action; fighting: boolean; onKind: ((kind: string) => void) | null; level: number; left: number }) {
   return (
     <tr className={action.level > level ? c.above : undefined}>
       {fighting ? null : (
@@ -149,7 +170,13 @@ function Row({ action, fighting, grouped, level, left }: { action: Action; fight
         </>
       )}
       <td className={r.name}>
-        {action.name}
+        {action.at ? (
+          <a className={v.a} title="See it on the map" href={mapHref({ at: { x: action.at[0], z: action.at[1], zoom: 8 } })}>
+            {action.name}
+          </a>
+        ) : (
+          action.name
+        )}
         {action.members ? (
           <span className={s.faint} title="Members only">
             {" "}
@@ -157,7 +184,15 @@ function Row({ action, fighting, grouped, level, left }: { action: Action; fight
           </span>
         ) : null}
       </td>
-      {grouped ? <td className={s.dim}>{action.group}</td> : null}
+      {onKind ? (
+        <td>
+          {action.group ? (
+            <button type="button" className={r.sort} title={`Only ${action.group.toLowerCase()}`} onClick={() => onKind(action.group!)}>
+              {action.group}
+            </button>
+          ) : null}
+        </td>
+      ) : null}
       <td className={s.r}>{fromTenths(action.xp)}</td>
       <td className={s.r}>{count(left)}</td>
     </tr>

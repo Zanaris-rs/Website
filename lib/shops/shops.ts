@@ -231,43 +231,90 @@ export const ITEMS: readonly ItemEntry[] = buildItems();
 export function searchItems(query: string): ItemEntry[] {
   const q = query.trim().toLowerCase();
   if (!q) return [...ITEMS];
-  return ITEMS.filter((item) => item.name.toLowerCase().includes(q) || item.obj.includes(q.replace(/ /g, "_")));
+  return ITEMS.filter((item) => String(item.id) === q || item.name.toLowerCase().includes(q) || item.obj.includes(q.replace(/ /g, "_")));
 }
 
-export type ShopFilter = { readonly query: string; readonly type: "all" | "general" | "specialist"; readonly world: "all" | "free" | "members" };
+/** Every place a shop is, A to Z. */
+export const SHOP_AREAS: readonly string[] = [...new Set(SHOPS.map(shopArea))].sort((a, b) => a.localeCompare(b, "en-GB"));
+
+export const ITEM_SORTS = ["item", "shop", "area", "count", "price"] as const;
+export const SHOP_SORTS = ["shop", "area", "items"] as const;
+
+/** What both lists are narrowed by, so moving between them keeps it. */
+export type ShopFilter = {
+  readonly query: string;
+  readonly type: "all" | "general" | "specialist";
+  readonly world: "all" | "free" | "members";
+  readonly area: string;
+  readonly sort: string;
+  readonly dir: 1 | -1;
+  readonly page: number;
+};
+
+function shopFits(shop: Shop, filter: ShopFilter): boolean {
+  if (filter.type === "general" && !shop.general) return false;
+  if (filter.type === "specialist" && shop.general) return false;
+  return filter.area === "" || shopArea(shop) === filter.area;
+}
+
+const compare = (a: string | number, b: string | number) => (typeof a === "string" ? a.localeCompare(b as string, "en-GB") : a - (b as number));
 
 /** Shops matching a query on title, keeper, area or any item they stock. */
 export function searchShops(filter: ShopFilter): Shop[] {
   const q = filter.query.trim().toLowerCase();
+  const key = (shop: Shop) => (filter.sort === "area" ? shopArea(shop) : filter.sort === "items" ? shop.stock.length : shopName(shop));
   return SHOPS.filter((shop) => {
-    if (filter.type === "general" && !shop.general) return false;
-    if (filter.type === "specialist" && shop.general) return false;
+    if (!shopFits(shop, filter)) return false;
     if (filter.world === "free" && shop.members !== false) return false;
     if (filter.world === "members" && shop.members !== true) return false;
     if (!q) return true;
     const hay = [shop.title, shop.inv, shopArea(shop), ...keepers(shop), ...shop.stock.map((line) => line.name)].join("\n").toLowerCase();
     return hay.includes(q);
-  });
+  }).sort((a, b) => filter.dir * compare(key(a), key(b)) || compare(shopName(a), shopName(b)));
 }
 
-/** The query-string values /shops accepts, anything else read as "all". */
-export function parseShopFilter(params: Record<string, string | string[] | undefined>): ShopFilter {
+/** One row for each shop that sells a matching item: cheapest first, item by item, unless sorted otherwise. */
+export function searchOffers(filter: ShopFilter): (Offer & { readonly item: ItemEntry })[] {
+  type Row = Offer & { readonly item: ItemEntry };
+  const rows: Row[] = searchItems(filter.query).flatMap((item) =>
+    item.offers
+      .filter(({ shop }) => {
+        // A free world's shop sells its members' items to nobody there.
+        const free = shop.members === false && !item.members;
+        return shopFits(shop, filter) && (filter.world === "all" || (filter.world === "free") === free);
+      })
+      .map((offer) => ({ ...offer, item })),
+  );
+  const key = (row: Row) => (filter.sort === "shop" ? shopName(row.shop) : filter.sort === "area" ? shopArea(row.shop) : filter.sort === "count" ? row.line.count : filter.sort === "price" ? row.buy : row.item.name);
+  // They come item by item, cheapest first, and a stable sort keeps that.
+  return rows.sort((a, b) => filter.dir * compare(key(a), key(b)));
+}
+
+/** The query-string values the lists accept, anything else read as not set. */
+export function parseShopFilter(params: Record<string, string | string[] | undefined>, sorts: readonly string[] = SHOP_SORTS): ShopFilter {
   const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
-  const type = one(params.type);
-  const world = one(params.world);
+  const [type, world, area, sort, page] = [one(params.type), one(params.world), one(params.area), one(params.sort), Number(one(params.page))];
   return {
-    query: one(params.q).slice(0, 64),
+    query: one(params.q).trim().slice(0, 64),
     type: type === "general" || type === "specialist" ? type : "all",
     world: world === "free" || world === "members" ? world : "all",
+    area: SHOP_AREAS.includes(area) ? area : "",
+    sort: sorts.includes(sort) ? sort : sorts[0],
+    dir: one(params.dir) === "desc" ? -1 : 1,
+    page: Number.isInteger(page) && page > 1 ? page : 1,
   };
 }
 
-/** The address of /shops with a filter, dropping whatever is at its default. */
-export function shopsHref(filter: ShopFilter): string {
+/** The address of a list with a filter, dropping whatever is at its default. */
+export function shopsHref(filter: ShopFilter, path: "/shops" | "/shops/items" = "/shops"): string {
   const params = new URLSearchParams();
   if (filter.query) params.set("q", filter.query);
   if (filter.type !== "all") params.set("type", filter.type);
   if (filter.world !== "all") params.set("world", filter.world);
+  if (filter.area) params.set("area", filter.area);
+  if (filter.sort !== (path === "/shops" ? SHOP_SORTS : ITEM_SORTS)[0]) params.set("sort", filter.sort);
+  if (filter.dir === -1) params.set("dir", "desc");
+  if (filter.page > 1) params.set("page", String(filter.page));
   const qs = params.toString();
-  return qs ? `/shops?${qs}` : "/shops";
+  return qs ? `${path}?${qs}` : path;
 }

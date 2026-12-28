@@ -6,22 +6,54 @@
 
 /* --- shared by ground items and shops ------------------------------------ */
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   margin-bottom: 8px;
 }
 
-.filters input[type="search"] {
-  width: 170px;
+.finderTop {
+  display: flex;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.finderTop input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.finderTop button {
+  flex: none;
+}
+
+.finderTop button[aria-expanded="true"] {
+  background: var(--lit) !important;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px 10px;
+  max-width: 720px;
+}
+
+.choices[hidden] {
+  display: none;
+}
+
+.choice {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 12px;
 }
 
 .select {
-  width: auto;
-  max-width: 190px;
-  height: 28px;
+  width: 100%;
+  min-width: 0;
   padding: 0 4px;
   color: var(--cream);
   font: 13px Arial, sans-serif;
@@ -61,16 +93,6 @@ table.table tbody tr:hover td {
 
 .name {
   white-space: nowrap;
-}
-
-.where {
-  white-space: normal !important;
-  min-width: 180px;
-  color: var(--dim);
-}
-
-.top td {
-  vertical-align: top;
 }
 
 .sort {
@@ -153,20 +175,9 @@ table.table tbody tr:hover td {
   line-height: 1.5;
 }
 
-.offers {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.offers li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 10px;
-}
-
 .price {
-  color: var(--gold);
+  color: var(--gold) !important;
+  font-weight: 700;
 }
 
 /* The website's price chart, in the pane: its own colours are fixed, so only

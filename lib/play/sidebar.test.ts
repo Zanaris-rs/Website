@@ -30,7 +30,7 @@ describe("the sidebar's list", () => {
 
   it("opens the game and its helpers as panes beside the game, and the reference tools as places", () => {
     const game = sidebarSections(null)[1].entries;
-    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops", "/calculators/xp", "/calculators/combat"]);
+    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops/items", "/calculators/xp", "/calculators/combat"]);
   });
 });
 
