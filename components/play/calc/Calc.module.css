@@ -1,0 +1,283 @@
+/*
+ * The XP and combat calculators, in the app's own colours
+ * (`Play.module.css`). A pane is any width, so the layout asks the pane.
+ */
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 4px;
+  color: var(--gold);
+  font: 400 17px var(--px);
+}
+
+.title button,
+.title label {
+  font: 13px Arial, sans-serif;
+}
+
+.note {
+  margin: 4px 0;
+  max-width: 640px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+.note:empty {
+  display: none;
+}
+
+.note b {
+  color: var(--cream);
+}
+
+.number {
+  width: 62px !important;
+  text-align: right;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 10px;
+  color: var(--cream);
+}
+
+.above td {
+  color: var(--faint);
+}
+
+.above td img {
+  opacity: 0.55;
+}
+
+.best td {
+  background: var(--hov);
+}
+
+.best td:first-child {
+  box-shadow: inset 2px 0 var(--gold);
+}
+
+/* --- XP ------------------------------------------------------------------ */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.skills button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.skills button:hover {
+  background: var(--hov);
+}
+
+.skills button[aria-selected="true"] {
+  background: var(--lit);
+}
+
+.skills button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.xpTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.xpTop > .title {
+  align-self: center;
+  min-width: 100px;
+  margin: 0;
+}
+
+.xpTop label:nth-of-type(2) .number {
+  width: 104px !important;
+}
+
+.left {
+  margin: 10px 0 4px;
+}
+
+.left b {
+  color: var(--gold);
+}
+
+.bar {
+  height: 8px;
+  max-width: 480px;
+  margin-bottom: 12px;
+  background: var(--ed);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--good);
+}
+
+/* --- combat -------------------------------------------------------------- */
+
+.combat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+:global(*):has(> .combat) {
+  container-type: inline-size;
+}
+
+@container (min-width: 720px) {
+  .combat {
+    grid-template-columns: 290px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.side,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.box {
+  min-width: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 4px 6px;
+  margin: 6px 0;
+}
+
+.stats label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats .number {
+  width: 40px !important;
+  padding: 0 5px;
+}
+
+.picks {
+  display: grid;
+  gap: 4px;
+}
+
+.picks select,
+.gear select {
+  padding: 0 4px;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
+}
+
+.gear {
+  display: grid;
+  gap: 3px;
+}
+
+.gear label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  line-height: 0;
+}
+
+.bonuses {
+  margin-top: 8px;
+  border-spacing: 0;
+  font: 12px Arial, sans-serif;
+}
+
+.bonuses th {
+  padding: 1px 10px 1px 0;
+  color: var(--dim);
+  font-weight: 400;
+  text-align: left;
+}
+
+.bonuses td {
+  padding: 1px 10px 1px 0;
+}
+
+.target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 18px;
+}
+
+.target > :last-child {
+  flex: 1 1 260px;
+}
+
+.picker {
+  position: relative;
+  width: 210px;
+}
+
+.found {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  width: max(100%, 280px);
+  max-height: 300px;
+  margin: 2px 0 0;
+  padding: 0;
+  overflow: auto;
+  background: var(--menu);
+  border: 1px solid var(--el);
+  list-style: none;
+}
+
+.found li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.found li[aria-selected="true"] {
+  background: var(--lit);
+}
+
+.found .more {
+  color: var(--dim);
+  cursor: default;
+}
+
+.spells summary {
+  color: var(--link);
+  cursor: pointer;
+}

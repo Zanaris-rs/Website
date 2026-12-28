@@ -1,53 +1,8 @@
 /*
- * The game's reference tools drawn in the app: the world map, ground items
+ * The game's reference tools drawn in the app: ground items
  * and shops. Colours are the app's own (`Play.module.css`), as in
  * `Views.module.css`; nothing here comes from the website's chrome.
  */
-
-/* --- map (MapPaneView.tsx) ------------------------------------------------
-   The applet is a fixed 635x503 and cannot reflow, but it remaps pointer
-   positions by the canvas's drawn size, so it is scaled to fit the pane,
-   never stretched; the letterbox is the applet's own black. */
-
-.mapHost {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  container-type: size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #000;
-  line-height: 0;
-}
-
-.mapCanvas {
-  display: block;
-  width: min(100cqw, calc(100cqh * 635 / 503));
-  height: auto;
-}
-
-.mapFailed {
-  position: absolute;
-  margin: 0;
-  color: var(--warn);
-  font: 13px Arial, sans-serif;
-  line-height: normal;
-}
-
-.mapElsewhere {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 18px;
-  background: #000;
-  color: var(--dim);
-  text-align: center;
-}
 
 /* --- shared by ground items and shops ------------------------------------ */
 

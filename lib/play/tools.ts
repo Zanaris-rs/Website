@@ -23,6 +23,8 @@ export const BAR_TOOLS = [
   "map",
   "grounditems",
   "shops",
+  "xpcalc",
+  "combatcalc",
 ] as const;
 
 export type BarTool = (typeof BAR_TOOLS)[number];
@@ -43,6 +45,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/worldmap": "Map",
   "/grounditems": "Ground items",
   "/shops": "Shops",
+  "/calculators/xp": "XP calculator",
+  "/calculators/combat": "Combat calculator",
   "/clans": "Clans",
   "/rules": "Rules",
   "/register": "Register",
@@ -77,6 +81,10 @@ export function toolName(tool: ToolId): string {
       return "Ground items";
     case "shops":
       return "Shops";
+    case "xpcalc":
+      return "XP calculator";
+    case "combatcalc":
+      return "Combat calculator";
     case "news":
       return "News";
     case "clans":

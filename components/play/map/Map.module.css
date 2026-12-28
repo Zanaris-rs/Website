@@ -1,0 +1,280 @@
+/* The world map pane (`MapView.tsx`), in the app's own colours. */
+
+.pane {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
+  scrollbar-color: var(--lit) var(--well);
+  container-type: inline-size;
+}
+
+.bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 5px 7px;
+}
+
+.bar > :last-child {
+  margin-left: auto;
+}
+
+.bar input[type="search"] {
+  width: 150px;
+}
+
+.bar > div:first-child,
+.items > div {
+  width: 150px;
+}
+
+.bar [aria-pressed="true"] {
+  background: var(--lit) !important;
+}
+
+.select {
+  width: auto !important;
+  max-width: 170px;
+  padding: 0 4px;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
+}
+
+.items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.items label,
+.toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.picking {
+  cursor: crosshair;
+}
+
+.canvas:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -1px;
+}
+
+.zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  gap: 3px;
+}
+
+.zoom button {
+  width: 28px;
+  padding: 0 !important;
+}
+
+.failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.failed p {
+  margin: 0;
+  color: var(--warn);
+}
+
+/* --- what the pointer is on ---------------------------------------------- */
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 240px;
+  padding: 6px 8px;
+  background: var(--menu);
+  border: 1px solid var(--el);
+  pointer-events: none;
+}
+
+.tip p {
+  margin: 0;
+}
+
+.menu {
+  display: grid;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.spawn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.spawn > span {
+  display: grid;
+}
+
+/* --- the route ----------------------------------------------------------- */
+
+.route {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 280px;
+  padding: 8px 10px;
+  overflow: auto;
+  background: var(--stone);
+  border-right: 2px solid var(--ed);
+}
+
+.route p {
+  margin: 6px 0;
+}
+
+.end {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.end > div {
+  width: auto;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 6px 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.chips button {
+  padding: 2px 6px;
+  border: 1px solid var(--el);
+  background: var(--well);
+  color: var(--cream);
+  font: 12px Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chips button:hover {
+  background: var(--lit);
+}
+
+.total b {
+  color: var(--gold);
+  font: 400 19px var(--px);
+}
+
+.steps {
+  margin: 0 0 8px;
+  padding: 0;
+  background: var(--well);
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 7px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.steps li > span {
+  flex: none;
+  font-size: 12px;
+}
+
+.steps button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.steps button:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.about {
+  margin-top: 8px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+.about summary {
+  color: var(--link);
+  cursor: pointer;
+}
+
+/* A narrow pane keeps some map in sight: the route goes under it. */
+@container (max-width: 560px) {
+  .route {
+    top: auto;
+    right: 0;
+    width: auto;
+    max-height: 55%;
+    border-top: 2px solid var(--ed);
+    border-right: 0;
+  }
+
+  .zoom {
+    top: 8px;
+    bottom: auto;
+  }
+}

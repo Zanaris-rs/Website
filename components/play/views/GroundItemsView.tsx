@@ -23,6 +23,7 @@ import {
   type Query,
 } from "@/lib/ground-items/spawns";
 import { formatNumber } from "@/lib/hiscores/format";
+import { spawnHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
 import type { ViewCtx } from "./NativeView";
@@ -248,7 +249,9 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
                     </td>
                     <td className={s.r}>{formatNumber(spawn.count)}</td>
                     <td className={r.name} title={spawn.dist === null ? NAMED[spawn.area] : `${spawn.dist} tiles from the label on the world map`}>
-                      {spawn.area}
+                      <a className={v.a} href={spawnHref(spawn)}>
+                        {spawn.area}
+                      </a>
                     </td>
                     <td className={s.r}>{spawn.x}</td>
                     <td className={s.r}>{spawn.z}</td>

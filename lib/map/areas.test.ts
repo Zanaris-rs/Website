@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+
+import { SPAWNS } from "@/lib/ground-items/spawns";
+import { normaliseAddress, viewOf } from "@/lib/play/views";
+
+import { AREAS, areaOf, keepOn, mapHref, parseMap, spawnHref, toScreen, toWorld, zoomAbout, type MapQuery } from "./areas";
+
+const read = (address: string) => parseMap(new URL(address, "http://x").searchParams);
+
+describe("the map's address", () => {
+  it("carries everything there and back, through the app's own spelling of it", () => {
+    const q: MapQuery = {
+      at: { x: 3222, z: 3218, zoom: 4 },
+      items: "526",
+      from: { x: 3222, z: 3218, level: 0 },
+      to: { x: 2965, z: 3378, level: 1 },
+      off: ["run", "spells"],
+      avoid: ["Prince Ali Rescue", "agility 5", "Grips' keyring"],
+    };
+    const address = normaliseAddress(mapHref(q));
+    expect(address).not.toBeNull();
+    expect(viewOf(address!)?.kind).toBe("map");
+    expect(read(address!)).toEqual(q);
+  });
+
+  it("reads nonsense as not set", () => {
+    expect(read("/worldmap?at=1.1.4&items=x&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", from: null, to: null, off: [], avoid: [] });
+    expect(read("/worldmap?at=3222.3218.5").at).toBeNull();
+    expect(mapHref({})).toBe("/worldmap");
+  });
+
+  it("has a place on a sheet for every ground item", () => {
+    for (const spawn of SPAWNS) expect(read(spawnHref(spawn)).at, `${spawn.x},${spawn.z}`).not.toBeNull();
+  });
+});
+
+describe("the camera", () => {
+  const c = { x: 3200.5, z: 3200.25, zoom: 4 };
+
+  it("puts north at the top", () => {
+    expect(toScreen(c, 800, 600, 3210, 3210)[1]).toBeLessThan(300);
+    const [x, z] = toWorld(c, 800, 600, ...toScreen(c, 800, 600, 3190, 3240));
+    expect(x).toBeCloseTo(3190, 0);
+    expect(z).toBeCloseTo(3240, 0);
+  });
+
+  it("zooms about the pointer", () => {
+    const before = toWorld(c, 800, 600, 100, 500);
+    const after = toWorld(zoomAbout(c, 800, 600, 12, 100, 500), 800, 600, 100, 500);
+    expect(after[0]).toBeCloseTo(before[0], 6);
+    expect(after[1]).toBeCloseTo(before[1], 6);
+  });
+
+  it("stays on its sheet", () => {
+    AREAS.forEach((a, i) => {
+      const k = keepOn(i, { x: -5, z: 99999, zoom: 1 });
+      expect([k.x, k.z]).toEqual([a.x, a.z + a.h]);
+      expect(areaOf(...a.home)).toBe(i);
+    });
+  });
+});
