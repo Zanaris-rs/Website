@@ -2,65 +2,59 @@
 
 import { useId, useState } from "react";
 
-import type { PlayAccount } from "@/lib/play/account";
-import type { PlayerResponse } from "@/lib/hiscores/api";
-
 import s from "../Play.module.css";
-import v from "../views/Views.module.css";
 import c from "./Calc.module.css";
+import type { Levels } from "./useLevels";
 
 /** Whole numbers in the app's grouping, from XP held in tenths. */
 export const fromTenths = (tenths: number) => (Math.round(tenths) / 10).toLocaleString("en-GB", { maximumFractionDigits: 1 });
 export const count = (n: number) => Math.round(n).toLocaleString("en-GB");
 
+/** Its spaces don't break, so a narrow column keeps a time on one line. */
 export function duration(seconds: number): string {
   if (!Number.isFinite(seconds)) return "never";
-  if (seconds < 59.95) return `${seconds.toFixed(1)} s`;
-  const whole = Math.round(seconds);
-  const minutes = Math.floor(whole / 60);
-  return minutes < 60 ? `${minutes} min ${whole % 60} s` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  const text = (() => {
+    if (seconds < 59.95) return `${seconds.toFixed(1)} s`;
+    const whole = Math.round(seconds);
+    const minutes = Math.floor(whole / 60);
+    return minutes < 60 ? `${minutes} min ${whole % 60} s` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  })();
+  return text.replaceAll(" ", "\u00a0");
 }
 
-type Skills = PlayerResponse["skills"];
-
 /**
- * Fills a calculator from a player's hiscores. It starts with your own name,
- * and asks only when told to: the numbers in the boxes may be ones you typed.
+ * Whose levels a tool is using, and the way to use somebody else's. Yours are
+ * there from the start when you are signed in. `changed`: some were typed
+ * over, so going back to them is worth a button.
  */
-export function LevelsFrom({ account, onSkills }: { account: PlayAccount | null; onSkills: (skills: Skills) => void }) {
-  const [name, setName] = useState(account?.username.replaceAll("_", " ") ?? "");
-  const [state, setState] = useState<{ busy: boolean; text: string }>({ busy: false, text: "" });
-
-  async function look(event: React.FormEvent) {
-    event.preventDefault();
-    const wanted = name.trim();
-    if (!wanted || state.busy) return;
-    setState({ busy: true, text: "" });
-    try {
-      const response = await fetch(`/api/hiscores/player/${encodeURIComponent(wanted.toLowerCase().replaceAll(" ", "_"))}?profile=main`);
-      if (response.status === 404 || response.status === 400) {
-        setState({ busy: false, text: `${wanted} isn’t on the hiscores.` });
-        return;
-      }
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const player = (await response.json()) as PlayerResponse;
-      onSkills(player.skills);
-      setState({ busy: false, text: `Using ${player.name}’s levels. Skills too low for the hiscores are left as they were.` });
-    } catch {
-      setState({ busy: false, text: "The hiscores aren’t answering. Try again shortly." });
-    }
-  }
-
+export function LevelsFrom({ levels, changed = false, onWho }: { levels: Levels; changed?: boolean; onWho: (name: string) => void }) {
+  const shown = levels.who?.replaceAll("_", " ") ?? "";
+  const [typed, setTyped] = useState<string | null>(null);
+  const text = {
+    nobody: "Log in or name a player to fill these in.",
+    looking: "Reading the hiscores…",
+    failed: "The hiscores aren’t answering. Try again shortly.",
+    none: levels.own ? "You aren’t on the hiscores yet." : `${shown} isn’t on the hiscores.`,
+    found: "",
+  }[levels.state];
   return (
-    <div>
-      <form className={v.boardSearch} onSubmit={look}>
-        <input className={s.input} type="search" value={name} maxLength={12} onChange={(e) => setName(e.target.value)} placeholder="Player name" aria-label="Player name" autoComplete="off" />
-        <button type="submit" className={s.btn} disabled={state.busy}>
-          Use their levels
+    <div className={c.who}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const name = (typed ?? shown).trim();
+          setTyped(null);
+          onWho(name);
+          levels.again();
+        }}
+      >
+        <input className={s.input} type="search" value={typed ?? shown} maxLength={12} onChange={(e) => setTyped(e.target.value)} placeholder="Player name" aria-label="Whose levels" autoComplete="off" />
+        <button type="submit" className={s.btn}>
+          {changed && levels.who !== null ? "Use these levels" : "Look up"}
         </button>
       </form>
       <p className={c.note} role="status">
-        {state.text}
+        {text}
       </p>
     </div>
   );
@@ -102,12 +96,12 @@ export function NumberBox({ value, low, high, label, onValue }: { value: number;
  * A search box over a long list: type, then pick. `inline` lays the list out
  * under the box and shows it before anything is typed.
  */
-export function Picker<T>({ label, placeholder, items, text, detail, id, onPick, icon, inline = false, onClose }: { icon?: (item: T) => React.ReactNode; inline?: boolean; onClose?: () => void; label: string; placeholder: string; items: readonly T[]; text: (item: T) => string; detail: (item: T) => React.ReactNode; id: (item: T) => string; onPick: (item: T) => void }) {
+export function Picker<T>({ label, placeholder, items, text, detail, id, onPick, icon, inline = false, onClose, all = items }: { /** What typing searches, when that is more than the list shows. */ all?: readonly T[]; icon?: (item: T) => React.ReactNode; inline?: boolean; onClose?: () => void; label: string; placeholder: string; items: readonly T[]; text: (item: T) => string; detail: (item: T) => React.ReactNode; id: (item: T) => string; onPick: (item: T) => void }) {
   const [typed, setTyped] = useState("");
   const [at, setAt] = useState(0);
   const list = useId();
   const q = typed.trim().toLowerCase();
-  const found = q ? items.filter((i) => text(i).toLowerCase().includes(q)).sort((a, b) => Number(!text(a).toLowerCase().startsWith(q)) - Number(!text(b).toLowerCase().startsWith(q))) : inline ? items : [];
+  const found = q ? all.filter((i) => text(i).toLowerCase().includes(q)).sort((a, b) => Number(!text(a).toLowerCase().startsWith(q)) - Number(!text(b).toLowerCase().startsWith(q))) : inline ? items : [];
   const shown = found.slice(0, inline ? 60 : 12);
   const pick = (item: T) => {
     onPick(item);

@@ -3,7 +3,8 @@
  *
  *   lib/calc/xp.json     what each action in each skill pays, and its level
  *   lib/calc/gear.json   everything worn or wielded, with its bonuses
- *   lib/calc/npcs.json   everything that can be attacked, with its stats
+ *   lib/calc/npcs.json   everything that can be attacked: its stats, where it
+ *                        stands and what it drops on average (./loot.ts)
  *   lib/calc/spells.json combat spells: level, max hit, base XP
  *
  * The formulas are in lib/calc/combat.ts; the check at the end fails if the
@@ -16,6 +17,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
+import { lootOf } from "./loot";
 import { first, paramsOf, placed, readBlocks, readConstants, readPack, walk, type Block } from "./worldnav/configs";
 
 const CONTENT = path.resolve(process.env.CONTENT_DIR ?? "../Content");
@@ -410,7 +412,7 @@ for (const block of walk(SCRIPTS, ".rs2").flatMap((f) => readFileSync(f, "utf8")
 
 type Gear = { id: number; name: string; slot: string; b: number[]; members?: true; two?: true; speed?: number; kind?: string; needs?: Record<string, number>; tier?: number; spec?: number; kp?: true; key?: string };
 /** Items a formula asks after by name. */
-const NAMED = ["silverlight", "crystalshard_necklace", "holy_water", "gauntlets_of_chaos", "guthix_cape", "guthix_staff", "saradomin_cape", "saradomin_staff", "zamorak_cape", "zamorak_staff", "dragon_dagger", "dragon_dagger_p", "dragon_longsword", "dragon_mace", "magic_shortbow", "magic_longbow", "rune_thrownaxe", "rune_claws", "dragon_halberd", "ogre_bow", "ibanstaff", "ice_arrow"];
+const NAMED = ["ring_of_recoil", "ring_of_life", "ring_of_wealth", "silverlight", "crystalshard_necklace", "holy_water", "gauntlets_of_chaos", "guthix_cape", "guthix_staff", "saradomin_cape", "saradomin_staff", "zamorak_cape", "zamorak_staff", "dragon_dagger", "dragon_dagger_p", "dragon_longsword", "dragon_mace", "magic_shortbow", "magic_longbow", "rune_thrownaxe", "rune_claws", "dragon_halberd", "ogre_bow", "ibanstaff", "ice_arrow"];
 const gear: Gear[] = [];
 const seenGear = new Set<string>();
 for (const [name, obj] of objs) {
@@ -420,7 +422,8 @@ for (const [name, obj] of objs) {
   const b = BONUSES.map((key) => number(p.get(key) ?? "0", name));
   const category = first(obj, "category") ?? "";
   const kind = slot === "righthand" ? (category.startsWith("weapon_") ? category.slice(7) : "unarmed") : slot === "quiver" ? category : undefined;
-  if (b.every((n) => n === 0) && !NAMED.includes(name)) continue;
+  // A ring adds no bonus, and people still want to put theirs on.
+  if (b.every((n) => n === 0) && !NAMED.includes(name) && slot !== "ring") continue;
   const id = idOf(name);
   const item: Gear = { id, name: names[id] ?? nameOf(name), slot, b };
   if (members(name)) item.members = true;
@@ -452,9 +455,24 @@ for (const key of NAMED) if (!gear.some((g) => g.key === key)) throw new Error(`
 
 /* --- npcs ----------------------------------------------------------------- */
 
-type Npc = { id?: string; name: string; level: number; hp: number; def: number; mag: number; size?: number; d: number[]; undead?: true; demon?: true; cap?: number; xp?: number; key?: string };
+type Npc = { id?: string; name: string; level: number; hp: number; def: number; mag: number; size?: number; d: number[]; undead?: true; demon?: true; cap?: number; xp?: number; key?: string; /** Coins, on average. */ loot?: number; /** How many stand in the world, and one in the thick of them. */ n?: number; at?: [number, number]; /** Some stand where a free world goes. */ free?: true };
 const NPC_KEYS = ["count_draynor", "nezikchened", "salarin_the_twisted", "black_knight_titan", "horror_dagganoth_air", "horror_dagganoth_water", "horror_dagganoth_earth", "horror_dagganoth_fire", "horror_dagganoth_melee", "horror_dagganoth_ranged", "tbwt_beast", "ikov_firewarrior", "delrith"];
 const foes = new Map<string, Npc>();
+const loot = lootOf({ scripts: SCRIPTS, objs, npcs });
+const standing = new Map<string, [number, number][]>();
+for (const p of placed(CONTENT)) {
+  if (p.kind !== "npc") continue;
+  if (!standing.has(p.name)) standing.set(p.name, []);
+  standing.get(p.name)!.push([p.x, p.z]);
+}
+// A rock crab stands as a rock until somebody walks by.
+for (const [name, spots] of [...standing]) if (/_rockcrab(_small)?_inactive$/.test(name)) standing.set(name.replace(/_inactive$/, ""), spots);
+const freeZones = new Set(readFileSync(path.join(CONTENT, "maps/free2play.csv"), "utf8").split("\n").filter((l) => /^\d+(_\d+){4}/.test(l)).map((l) => {
+  const [, mx, mz, x, z] = l.trim().split("_").map(Number);
+  return `${(mx * 64 + x) >> 3}_${(mz * 64 + z) >> 3}`;
+}));
+/** The configs that come to the same monster: one goblin has a dozen faces. */
+const faces = new Map<string, string[]>();
 for (const [name, npc] of npcs) {
   if (first(npc, "op2") !== "Attack" || !first(npc, "name")) continue;
   const p = paramsOf(npc);
@@ -472,7 +490,22 @@ for (const [name, npc] of npcs) {
   if (p.has("max_dealt")) foe.cap = number(p.get("max_dealt"), name);
   if (p.has("combat_xp_multiplier")) foe.xp = number(p.get("combat_xp_multiplier"), name);
   if (NPC_KEYS.includes(name)) foe.key = name;
-  foes.set(JSON.stringify(foe), foe);
+  const key = JSON.stringify(foe);
+  if (!foes.has(key)) foes.set(key, foe);
+  faces.set(key, [...(faces.get(key) ?? []), name]);
+}
+for (const [key, foe] of foes) {
+  const all = faces.get(key)!;
+  const spots = all.flatMap((name) => standing.get(name) ?? []);
+  // By how many of each face there are, when they don't all drop the same.
+  const weight = (name: string) => (spots.length > 0 ? (standing.get(name)?.length ?? 0) : 1);
+  const worth = all.reduce((sum, name) => sum + weight(name) * loot(name), 0) / all.reduce((sum, name) => sum + weight(name), 0);
+  if (worth >= 1) foe.loot = Math.round(worth);
+  if (spots.length === 0) continue;
+  const near = ([x, z]: [number, number]) => spots.filter(([a, b]) => Math.max(Math.abs(a - x), Math.abs(b - z)) <= 16).length;
+  foe.n = spots.length;
+  if (spots.some(([x, z]) => freeZones.has(`${x >> 3}_${z >> 3}`))) foe.free = true;
+  foe.at = spots.reduce((best, spot) => (near(spot) > near(best) ? spot : best));
 }
 const list = [...foes.values()].sort((a, b) => (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : a.level - b.level || a.hp - b.hp));
 

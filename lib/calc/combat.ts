@@ -56,6 +56,13 @@ export type Npc = {
   /** Combat XP, in thousandths of the usual. */
   xp?: number;
   key?: string;
+  /** What it drops, in coins, on average. */
+  loot?: number;
+  /** How many stand in the world, and one in the thick of them. */
+  n?: number;
+  at?: readonly [number, number];
+  /** Some stand where a free world goes. */
+  free?: boolean;
 };
 
 export type Spell = { key: string; name: string; level: number; xp: number; max: number; members: boolean; staff: number | null };
@@ -456,50 +463,139 @@ export function wear(worn: readonly Gear[], gear: Gear): Gear[] {
   ];
 }
 
-const METAL = ["full helm", "platebody", "platelegs", "kiteshield"];
-const metal = (name: string) => [name, METAL.map((piece) => `${name} ${piece}`)] as const;
+/** What a build is for, its name, its pieces by name and the spell it casts. */
+type Build = readonly [group: "Melee" | "Ranged" | "Magic", name: string, pieces: readonly string[], spell?: string];
 
-/** Armour worn together, by the names of its pieces. */
-export const SETS: readonly { readonly name: string; readonly gear: readonly Gear[] }[] = (
-  [
-    ...["Bronze", "Iron", "Steel", "Black", "Mithril", "Adamant", "Rune"].map(metal),
-    ["Dragon", ["Dragon med helm", "Dragon chainbody", "Dragon platelegs", "Dragon sq shield"]],
-    ["Leather", ["Leather cowl", "Leather body", "Leather chaps", "Leather vambraces", "Leather boots"]],
-    ["Studded leather", ["Coif", "Studded body", "Studded chaps", "Leather vambraces"]],
-    ["Green dragonhide", ["Coif", "Dragonhide body", "Dragonhide chaps", "Dragon vambraces"]],
-    ...["blue", "red", "black"].map((c) => [`${c[0].toUpperCase()}${c.slice(1)} dragonhide`, ["Coif", `Dragonhide body (${c})`, `Dragonhide chaps (${c})`, `Dragon vambraces (${c})`]] as const),
-    ["Splitbark", ["Splitbark helm", "Splitbark body", "Splitbark legs", "Splitbark gauntlets", "Splitbark greaves"]],
-  ] as (readonly [string, readonly string[]])[]
-).map(([name, pieces]) => ({ name, gear: pieces.flatMap((piece) => GEAR.find((g) => g.name === piece) ?? []) }));
+const metal = (name: string, extras: readonly string[]) => [`${name} full helm`, `${name} platebody`, `${name} platelegs`, `${name} kiteshield`, `${name} scimitar`, ...extras];
+const hide = (colour: string, bow: string, arrow: string) => ["Coif", `Dragonhide body${colour}`, `Dragonhide chaps${colour}`, `Dragon vambraces${colour}`, "Ranger boots", "Amulet of glory", bow, arrow];
 
-/** What a piece is worn for, in a few words. */
-export function worth(gear: Gear): string {
-  const [attack, defence] = [Math.max(...gear.b.slice(0, 5)), Math.max(...gear.b.slice(5, 10))];
-  const parts = [
-    [attack, "att"],
-    [gear.b[B.strength], "str"],
-    [gear.b[B.rangedStrength], "ranged str"],
-    [defence, "def"],
-    [gear.b[B.prayer], "prayer"],
-  ] as const;
-  return parts
-    .filter(([n]) => n > 0)
-    .slice(0, 2)
-    .map(([n, what]) => `+${n} ${what}`)
-    .join(", ");
+/**
+ * Whole outfits people train and fight in, by the builds players know them
+ * as. Pieces are the best this game has for the build's Defence level: the
+ * strength boots, gauntlets and helm for melee, and nothing that needs Defence
+ * for a pure.
+ */
+const BUILDS: readonly Build[] = [
+  ["Melee", "Max strength (60 Defence)", ["Berserker helm", "Dragon chainbody", "Dragon platelegs", "Dragon sq shield", "Dragon longsword", "Amulet of glory", "Cape of legends", "Steel gauntlets", "Climbing boots", "Ring of recoil"]],
+  ["Melee", "Dragon tank (60 Defence)", ["Dragon med helm", "Dragon chainbody", "Dragon platelegs", "Dragon sq shield", "Dragon longsword", "Amulet of glory", "Cape of legends", "Steel gauntlets", "Climbing boots", "Ring of recoil"]],
+  ["Melee", "Berserker (45 Defence)", ["Berserker helm", "Rune platebody", "Rune platelegs", "Rune kiteshield", "Dragon longsword", "Amulet of glory", "Cape of legends", "Steel gauntlets", "Climbing boots", "Ring of recoil"]],
+  ["Melee", "Rune (40 Defence)", metal("Rune", ["Amulet of glory", "Steel gauntlets", "Climbing boots", "Ring of recoil"])],
+  ["Melee", "Strength pure (1 Defence)", ["Iron full helm", "Iron platebody", "Dragonhide chaps", "Unholy book", "Rune scimitar", "Amulet of glory", "Steel gauntlets", "Climbing boots", "Ring of recoil"]],
+  ["Melee", "Rune, free worlds (40 Defence)", metal("Rune", ["Amulet of power", "Leather gloves", "Leather boots"])],
+  ["Melee", "Adamant, free worlds (30 Defence)", metal("Adamant", ["Amulet of power", "Leather gloves", "Leather boots"])],
+  ["Melee", "Mithril, free worlds (20 Defence)", metal("Mithril", ["Amulet of power", "Leather gloves", "Leather boots"])],
+  ["Melee", "Steel, free worlds (5 Defence)", metal("Steel", ["Amulet of strength", "Leather gloves", "Leather boots"])],
+  ["Melee", "Iron, just starting out", metal("Iron", ["Amulet of strength", "Leather gloves", "Leather boots"])],
+  ["Ranged", "Black dragonhide (70 Ranged)", ["Archer helm", ...hide(" (black)", "Magic shortbow", "Rune arrow").slice(1), "Ring of recoil"]],
+  ["Ranged", "Red dragonhide (60 Ranged)", hide(" (red)", "Magic shortbow", "Rune arrow")],
+  ["Ranged", "Blue dragonhide (50 Ranged)", hide(" (blue)", "Magic shortbow", "Rune arrow")],
+  ["Ranged", "Green dragonhide (40 Ranged)", hide("", "Yew shortbow", "Rune arrow")],
+  ["Ranged", "Ranged pure (1 Defence)", ["Robin hood hat", "Leather body", "Dragonhide chaps (black)", "Dragon vambraces (black)", "Ranger boots", "Amulet of glory", "Magic shortbow", "Rune arrow", "Ring of recoil"]],
+  ["Ranged", "Rune knives (40 Ranged)", ["Coif", "Dragonhide body", "Dragonhide chaps", "Dragon vambraces", "Ranger boots", "Amulet of glory", "Unholy book", "Rune knife"]],
+  ["Ranged", "Studded leather (20 Ranged)", ["Coif", "Studded body", "Studded chaps", "Leather vambraces", "Leather boots", "Amulet of power", "Willow shortbow", "Adamant arrow"]],
+  ["Ranged", "Leather, just starting out", ["Leather cowl", "Leather body", "Leather chaps", "Leather vambraces", "Leather boots", "Amulet of accuracy", "Shortbow", "Iron arrow"]],
+  ["Magic", "God mage (60 Magic)", ["Farseer helm", "Splitbark body", "Splitbark legs", "Splitbark gauntlets", "Wizard's boots", "Amulet of glory", "Cape of saradomin", "Staff of saradomin", "Unholy book"], "saradomin_strike"],
+  ["Magic", "Splitbark (40 Defence and Magic)", ["Splitbark helm", "Splitbark body", "Splitbark legs", "Splitbark gauntlets", "Splitbark greaves", "Amulet of glory", "Unholy book", "Staff of fire"], "fire_bolt"],
+  ["Magic", "Iban’s blast (50 Magic)", ["Farseer helm", "Splitbark body", "Splitbark legs", "Splitbark gauntlets", "Wizard's boots", "Amulet of glory", "Unholy book", "Staff of iban"], "iban_blast"],
+  ["Magic", "Mage pure (1 Defence, 59 Magic)", ["Fremennik hat", "Wizards robe", "Robe of zamorak", "Wizard's boots", "Amulet of glory", "Unholy book", "Staff of fire"], "fire_blast"],
+  ["Magic", "Wizard robes, just starting out", ["Wizards hat", "Wizards robe", "Amulet of magic", "Staff of fire", "Leather gloves", "Leather boots"], "fire_strike"],
+];
+
+const plain = (name: string) => name.replace(/\s*\([a-z][^()]*\)$/, "");
+/** The item of that name: the one that is called just that, or the first whose name only adds which it is. */
+const called = (name: string) => GEAR.find((g) => g.name === name) ?? GEAR.find((g) => plain(g.name) === name && !g.name.includes("robetop"));
+
+export type Preset = { readonly group: Build[0]; readonly name: string; readonly gear: readonly Gear[]; readonly spell: Spell | null };
+
+/** Outfits put on whole: whatever was worn before comes off. */
+export const PRESETS: readonly Preset[] = BUILDS.map(([group, name, pieces, spell]) => ({
+  group,
+  name,
+  gear: pieces.map((piece) => {
+    const gear = called(piece);
+    if (!gear) throw new Error(`${name}: no ${piece}`);
+    return gear;
+  }),
+  spell: SPELLS.find((x) => x.key === spell) ?? null,
+}));
+
+/** The outfit that is worn, piece for piece, or null. */
+export function presetWorn(worn: readonly Gear[], spell: Spell | null): Preset | null {
+  const ids = (gear: readonly Gear[]) => gear.map((g) => g.id).sort((a, b) => a - b).join();
+  return PRESETS.find((p) => ids(p.gear) === ids(worn) && p.spell?.key === spell?.key) ?? null;
 }
 
-/** What a slot can hold: what you can wear first, then by what it adds. */
-export function gearFor(slot: string, stats: Stats): Gear[] {
-  const sum = (g: Gear) => (slot === "righthand" ? Math.max(...g.b.slice(0, 5)) + g.b[B.strength] : g.b.reduce((a, b) => a + b, 0));
-  // A colour, a trim or a charge changes nothing here: one of each will do.
+/** What a ring does, as none of them adds a bonus. */
+const RINGS: Readonly<Record<string, string>> = {
+  ring_of_recoil: "hits back 1, and a tenth of what hits you",
+  ring_of_life: "teleports you out at a tenth of your hitpoints",
+  ring_of_wealth: "better odds of rare drops",
+};
+
+/** What a piece is worn for, naming the bonuses it adds: a +4 to Ranged is no help to a sword. */
+export function worth(gear: Gear): string {
+  const { b } = gear;
+  const melee = Math.max(...b.slice(0, 3));
+  const defence = Math.max(...b.slice(5, 10));
+  const same = melee > 0 && b.slice(0, 5).every((n) => n === melee);
+  const parts: [number, string][] = [
+    [melee, same ? "all attack" : "melee attack"],
+    [b[B.strength], "strength"],
+    [same ? 0 : b[B.ranged], "ranged attack"],
+    [b[B.rangedStrength], "ranged strength"],
+    [same ? 0 : b[B.magic], "magic attack"],
+    [defence, "defence"],
+    [b[B.prayer], "prayer"],
+  ];
+  const said = parts.filter(([n]) => n > 0).slice(0, 3);
+  return said.length > 0 ? said.map(([n, what]) => `+${n} ${what}`).join(", ") : (RINGS[gear.key ?? ""] ?? "no bonuses");
+}
+
+type Fighting = "melee" | "ranged" | "magic";
+
+/** How somebody holding this fights. */
+export function fightingWith(worn: readonly Gear[], spell: Spell | null): Fighting {
+  if (spell) return "magic";
+  const weapon = worn.find((g) => g.slot === "righthand");
+  return MODES[weapon?.kind ?? ""]?.[0][1] === "ranged" ? "ranged" : "melee";
+}
+
+const ARROWS = 49;
+/** A weapon by hit and speed together, so a slow heavy one doesn't outrank a better one. */
+function weaponPower(g: Gear): number {
+  const ranged = MODES[g.kind ?? ""]?.[0][1] === "ranged";
+  // A bow's strength is its arrows': the best it can fire, near enough by its level.
+  const strength = !ranged ? g.b[B.strength] : g.kind === "bow" ? Math.min(ARROWS, g.b[B.ranged]) : g.kind === "crossbow" ? 10 : g.b[B.rangedStrength];
+  return ((Math.max(...(ranged ? [g.b[B.ranged]] : g.b.slice(0, 3))) + 64) * (strength + 64)) / (g.speed ?? 4);
+}
+
+function armourPower(g: Gear, how: Fighting): number {
+  const attack = how === "melee" ? Math.max(...g.b.slice(0, 3)) : how === "ranged" ? g.b[B.ranged] : g.b[B.magic];
+  const strength = how === "melee" ? g.b[B.strength] : how === "ranged" ? g.b[B.rangedStrength] : 0;
+  return g.b.slice(5, 10).reduce((a, b) => a + b, 0) / 5 + attack * 2 + strength * 4 + g.b[B.prayer];
+}
+
+export const HOW: readonly Fighting[] = ["melee", "ranged", "magic"];
+/** Which list a weapon belongs in. A staff is for casting, whatever it hits for. */
+export const weaponFor = (g: Gear): Fighting => (g.kind === "staff" ? "magic" : MODES[g.kind ?? ""]?.[0][1] === "ranged" ? "ranged" : "melee");
+
+/**
+ * What a slot can hold, best first for the way you fight, whether or not you
+ * have the levels: weapons by hit and speed, ammunition by its strength, the
+ * rest by what it adds to that way of fighting and its defence.
+ */
+export function gearFor(slot: string, how: Fighting = "melee"): Gear[] {
+  const power = (g: Gear) =>
+    slot === "righthand" ? weaponPower(g) + (how === "magic" ? g.b[B.magic] * 1000 : 0) : slot === "quiver" ? g.b[B.rangedStrength] : slot === "ring" ? (g.key ? 2 : 0) + (g.key === "ring_of_recoil" ? 1 : 0) : armourPower(g, how);
+  // A colour, a trim or a charge changes nothing here: one of each will do, the plain one.
   const seen = new Set<string>();
-  const once = GEAR.filter((g) => {
-    if (g.slot !== slot) return false;
-    const key = `${g.name.replace(/\s*\(.*$/, "")}|${g.b}|${g.kp ?? ""}`;
-    return !seen.has(key) && seen.add(key);
-  });
-  return once.sort((a, b) => Number(missing(a, stats).length > 0) - Number(missing(b, stats).length > 0) || sum(b) - sum(a));
+  return GEAR.filter((g) => g.slot === slot && (slot !== "righthand" || weaponFor(g) === how))
+    .sort((a, b) => a.id - b.id)
+    .filter((g) => {
+      const key = `${g.name.replace(/\s*\(.*$/, "")}|${g.b}|${g.kp ?? ""}`;
+      return !seen.has(key) && seen.add(key);
+    })
+    .sort((a, b) => power(b) - power(a));
 }
 
 export type Choice = { weapon: Gear; worn: Gear[]; ammo: Gear | null; best: Outcome };

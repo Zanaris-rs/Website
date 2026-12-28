@@ -9,16 +9,20 @@ import {
   attacks,
   best,
   BONUSES,
+  DEFAULT_STATS,
   bonuses,
   boosted,
-  GEAR,
   gearFor,
   missing,
   NPCS,
   POTIONS,
   PRAYERS,
   rankWeapons,
-  SETS,
+  HOW,
+  fightingWith,
+  PRESETS,
+  presetWorn,
+  weaponFor,
   special,
   spellbook,
   SPELLS,
@@ -31,15 +35,19 @@ import {
   type Slot,
 } from "@/lib/calc/combat";
 import { COMBAT_STATS, combatLevel, MAX_LEVEL, toNextCombat, type CombatStat } from "@/lib/calc/levels";
-import { combatHref, parseCombat, SKILLS, type CombatQuery } from "@/lib/calc/query";
+import { combatHref, nameIn, parseCombat, SKILLS, type CombatQuery } from "@/lib/calc/query";
 
 import s from "../Play.module.css";
+import { Tabs } from "../views/Finder";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import r from "../views/Reference.module.css";
 import v from "../views/Views.module.css";
 import c from "./Calc.module.css";
 import { count, duration, LevelsFrom, NumberBox, Picker } from "./parts";
+import { useLevels, type Levels } from "./useLevels";
+
+const KINDS = [["melee", "Melee"], ["ranged", "Ranged"], ["magic", "Staffs"]] as const;
 
 /** The slots as the game's worn equipment tab lays them out; null is a gap. */
 const SLOTS: readonly (readonly [Slot, string] | null)[] = [
@@ -70,13 +78,16 @@ const percent = (chance: number | null) => (chance === null ? "–" : `${(chance
  * game's own formulas (`lib/calc/combat.ts`). The address is the setup.
  */
 export default function CombatCalcView({ ctx }: { ctx: ViewCtx }) {
-  const q = useMemo(() => parseCombat(new URL(ctx.address, "http://x").searchParams), [ctx.address]);
+  const named = nameIn(new URL(ctx.address, "http://x").searchParams.get("who"));
+  const levels = useLevels(ctx.account, named);
+  const mine = JSON.stringify(levels.stats ?? DEFAULT_STATS);
+  const q = useMemo(() => parseCombat(new URL(ctx.address, "http://x").searchParams, JSON.parse(mine)), [ctx.address, mine]);
   const set = (patch: Partial<CombatQuery>) => ctx.replace(combatHref({ ...q, ...patch }));
   return (
     <ViewLinks ctx={ctx}>
       <div className={c.combat}>
         <div className={c.side}>
-          <You q={q} set={set} ctx={ctx} />
+          <You q={q} set={set} levels={levels} />
           <Worn q={q} set={set} />
         </div>
         <div className={c.main}>
@@ -93,29 +104,19 @@ export default function CombatCalcView({ ctx }: { ctx: ViewCtx }) {
 
 type Part = { q: CombatQuery; set: (patch: Partial<CombatQuery>) => void };
 
-function You({ q, set, ctx }: Part & { ctx: ViewCtx }) {
+function You({ q, set, levels }: Part & { levels: Levels }) {
   const now = boosted(q);
   const next = toNextCombat(q.stats);
   const ways = COMBAT_STATS.filter((stat) => next[stat] !== null);
   return (
     <section className={c.box}>
       <h2 className={c.title}>Combat level {combatLevel(q.stats)}</h2>
-      <LevelsFrom
-        account={ctx.account}
-        onSkills={(skills) => {
-          const stats = { ...q.stats };
-          for (const stat of COMBAT_STATS) {
-            const level = skills.find((k) => k.category === category(stat))?.level;
-            if (level !== undefined) stats[stat] = Math.min(MAX_LEVEL, Math.max(1, level));
-          }
-          set({ stats });
-        }}
-      />
+      <LevelsFrom levels={levels} changed={q.typed} onWho={(who) => set({ who, typed: false })} />
       <div className={c.stats}>
         {COMBAT_STATS.map((stat) => (
           <label key={stat} title={name(stat)}>
             <SkillIcon stat={statOfCategory(category(stat))} />
-            <NumberBox label={name(stat)} value={q.stats[stat]} low={1} high={MAX_LEVEL} onValue={(n) => set({ stats: { ...q.stats, [stat]: n } })} />
+            <NumberBox label={name(stat)} value={q.stats[stat]} low={1} high={MAX_LEVEL} onValue={(n) => n !== q.stats[stat] && set({ stats: { ...q.stats, [stat]: n }, typed: true })} />
             {now[stat] !== q.stats[stat] ? <span className={s.good}>{now[stat]}</span> : null}
           </label>
         ))}
@@ -163,6 +164,9 @@ function Worn({ q, set }: Part) {
   const lacks = q.worn.map((g) => ({ g, needs: missing(g, q.stats) })).filter(({ needs }) => needs.length > 0);
   const [slot, setSlot] = useState<Slot | null>(null);
   const doll = useRef<HTMLDivElement>(null);
+  const how = fightingWith(q.worn, q.spell);
+  const [kind, setKind] = useState<(typeof HOW)[number]>(how);
+  const preset = presetWorn(q.worn, q.spell);
   const on = (at: string) => q.worn.find((g) => g.slot === at);
   /** Shuts the list, with the keyboard back on the slot it was for. */
   const shut = () => {
@@ -177,32 +181,34 @@ function Worn({ q, set }: Part) {
     <section className={c.box}>
       <h2 className={c.title}>
         Worn
-        {q.worn.length > 0 ? (
-          <button type="button" className={s.linkBtn} onClick={() => set({ worn: [] })}>
-            Take it all off
+        {q.worn.length > 0 || q.spell ? (
+          <button type="button" className={s.linkBtn} onClick={() => (set({ worn: [], spell: null }), setSlot(null))}>
+            Reset
           </button>
         ) : null}
       </h2>
-      <div className={c.gear}>
-        <Picker
-          label="Put on an item"
-          placeholder="Put on an item"
-          items={GEAR}
-          id={(g) => String(g.id)}
-          text={(g) => g.name}
-          icon={(g) => <ItemIcon id={g.id} size={24} />}
-          detail={(g) => SLOT_NAMES.get(g.slot)}
-          onPick={(g) => set({ worn: wear(q.worn, g) })}
-        />
-        <select className={s.input} aria-label="Put on a set of armour" value="" onChange={(e) => set({ worn: SETS.find((x) => x.name === e.target.value)!.gear.reduce<readonly Gear[]>(wear, q.worn).slice() })}>
-          <option value="">Put on a set…</option>
-          {SETS.map((x) => (
-            <option key={x.name} value={x.name}>
-              {x.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <select
+        className={`${s.input} ${c.preset}`}
+        aria-label="Wear a preset"
+        value={preset?.name ?? ""}
+        onChange={(e) => {
+          const chosen = PRESETS.find((p) => p.name === e.target.value);
+          if (!chosen) return;
+          set({ worn: [...chosen.gear], spell: chosen.spell });
+          setSlot(null);
+        }}
+      >
+        <option value="">{q.worn.length > 0 ? "Your own mix" : "Wear a preset…"}</option>
+        {(["Melee", "Ranged", "Magic"] as const).map((group) => (
+          <optgroup key={group} label={group}>
+            {PRESETS.filter((p) => p.group === group).map((p) => (
+              <option key={p.name} value={p.name}>
+                {p.name}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
       <div className={c.worn}>
         <div ref={doll} className={c.doll}>
           {SLOTS.map((x, i) => {
@@ -210,9 +216,12 @@ function Worn({ q, set }: Part) {
             const [key, label] = x;
             const gear = on(key);
             const text = gear ? `${label}: ${gear.name}` : `${label}: nothing`;
-            const none = !gear && !GEAR.some((g) => g.slot === key);
             return (
-              <button key={key} type="button" data-slot={key} disabled={none} title={none ? `${label}: nothing here changes a fight` : text} aria-label={text} aria-expanded={slot === key} onClick={() => setSlot(slot === key ? null : key)}>
+              <button key={key} type="button" data-slot={key} title={text} aria-label={text} aria-expanded={slot === key} onClick={() => {
+                setSlot(slot === key ? null : key);
+                const worn = on("righthand");
+                setKind(worn ? weaponFor(worn) : how);
+              }}>
                 {gear ? <ItemIcon id={gear.id} size={32} /> : label}
               </button>
             );
@@ -264,12 +273,14 @@ function Worn({ q, set }: Part) {
               Close
             </button>
           </p>
+          {slot === "righthand" ? <Tabs label="Kind of weapon" value={kind} options={KINDS} onPick={setKind} /> : null}
           <Picker
             key={slot}
             inline
             label={`${SLOT_NAMES.get(slot)}: find one`}
             placeholder="Type to narrow"
-            items={gearFor(slot, q.stats)}
+            items={gearFor(slot, slot === "righthand" ? kind : how)}
+            all={slot === "righthand" ? HOW.flatMap((h) => gearFor(slot, h)) : undefined}
             id={(g) => String(g.id)}
             text={(g) => g.name}
             icon={(g) => <ItemIcon id={g.id} size={24} />}
@@ -361,7 +372,7 @@ function OutcomeRows({ rows, top, npc, onPick }: { rows: readonly Outcome[]; top
           {npc ? (
             <>
               <td className={`${s.r} ${c.key}`}>{o.dps?.toFixed(2)}</td>
-              <td className={`${s.r} ${c.key}`} title={xpTitle(o)}>
+              <td className={`${s.r} ${c.key} ${r.mid}`} title={xpTitle(o)}>
                 {xpAnHour(o)}
               </td>
             </>
@@ -369,8 +380,8 @@ function OutcomeRows({ rows, top, npc, onPick }: { rows: readonly Outcome[]; top
           <td className={s.r}>{o.max}</td>
           {npc ? (
             <>
-              <td className={s.r}>{percent(o.chance)}</td>
-              <td className={s.r}>{duration(o.kill ?? Infinity)}</td>
+              <td className={`${s.r} ${r.low}`}>{percent(o.chance)}</td>
+              <td className={`${s.r} ${r.slim}`}>{duration(o.kill ?? Infinity)}</td>
             </>
           ) : (
             <td className={s.r}>{(o.speed * 0.6).toFixed(1)} s</td>
@@ -401,7 +412,7 @@ function Head({ first, npc }: { first: string; npc: Npc | null }) {
             <th className={s.r} title="Damage a second">
               DPS
             </th>
-            <th className={s.r} title="In the skill you train, while fighting">
+            <th className={`${s.r} ${r.mid}`} title="In the skill you train, while fighting">
               XP an hour
             </th>
           </>
@@ -409,8 +420,8 @@ function Head({ first, npc }: { first: string; npc: Npc | null }) {
         <th className={s.r}>Max hit</th>
         {npc ? (
           <>
-            <th className={s.r}>Hits</th>
-            <th className={s.r}>To kill</th>
+            <th className={`${s.r} ${r.low}`}>Hits</th>
+            <th className={`${s.r} ${r.slim}`}>To kill</th>
           </>
         ) : (
           <th className={s.r}>Every</th>
@@ -510,11 +521,11 @@ function Weapons({ q, npc, set }: Part & { npc: Npc }) {
               <th className={s.r} title="Damage a second">
                 DPS
               </th>
-              <th className={s.r}>XP an hour</th>
+              <th className={`${s.r} ${r.mid}`}>XP an hour</th>
               <th className={s.r}>Max hit</th>
-              <th className={s.r}>Hits</th>
-              <th className={s.r}>To kill</th>
-              <th>Style</th>
+              <th className={`${s.r} ${r.low}`}>Hits</th>
+              <th className={`${s.r} ${r.low}`}>To kill</th>
+              <th className={r.mid}>Style</th>
             </tr>
           </thead>
           <tbody>
@@ -530,13 +541,13 @@ function Weapons({ q, npc, set }: Part & { npc: Npc }) {
                   {ammo ? <span className={s.dim}> with {ammo.name.toLowerCase()}</span> : null}
                 </td>
                 <td className={`${s.r} ${c.key}`}>{top.dps?.toFixed(2)}</td>
-                <td className={`${s.r} ${c.key}`} title={xpTitle(top)}>
+                <td className={`${s.r} ${c.key} ${r.mid}`} title={xpTitle(top)}>
                   {xpAnHour(top)}
                 </td>
                 <td className={s.r}>{top.max}</td>
-                <td className={s.r}>{percent(top.chance)}</td>
-                <td className={s.r}>{duration(top.kill ?? Infinity)}</td>
-                <td>{top.label}</td>
+                <td className={`${s.r} ${r.low}`}>{percent(top.chance)}</td>
+                <td className={`${s.r} ${r.low}`}>{duration(top.kill ?? Infinity)}</td>
+                <td className={r.mid}>{top.label}</td>
               </tr>
             ))}
           </tbody>
@@ -589,7 +600,7 @@ function Notes() {
         yours is higher; a hit then does anything from 0 to your max.
       </p>
       <p>
-        Time to kill counts the damage your last hit wastes. It doesn’t count the first swing’s wait, the monster healing, poison, special attacks, or walking to the next one, so XP an hour is the most you
+        Time to kill counts the damage your last hit wastes. It doesn’t count the first swing’s wait, the monster healing, poison, special attacks, a ring of recoil, or walking to the next one, so XP an hour is the most you
         could get. Runes and ammunition are assumed not to run out.
       </p>
       <p>It assumes a members world: on a free one a members’ weapon fights as bare fists.</p>

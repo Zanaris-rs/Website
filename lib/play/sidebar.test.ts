@@ -13,7 +13,8 @@ describe("the sidebar's list", () => {
     expect(ids(me())).toEqual([
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
-      ["Game", ["game", "chat", "worlds", "timers", "map", "grounditems", "shops", "xpcalc", "combatcalc"]],
+      ["Game", ["game", "chat", "worlds"]],
+      ["Tools", ["timers", "map", "grounditems", "shops", "xpcalc", "combatcalc"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -25,12 +26,12 @@ describe("the sidebar's list", () => {
   });
 
   it("leaves logging in to the bar's own button when you're signed out", () => {
-    expect(ids(null).map(([title]) => title)).toEqual(["Community", "Game"]);
+    expect(ids(null).map(([title]) => title)).toEqual(["Community", "Game", "Tools"]);
   });
 
   it("opens the game and its helpers as panes beside the game, and the reference tools as places", () => {
-    const game = sidebarSections(null)[1].entries;
-    expect(game.map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops/items", "/calculators/xp", "/calculators/combat"]);
+    const [, game, tools] = sidebarSections(null);
+    expect([...game.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops/items", "/calculators/xp", "/calculators/combat"]);
   });
 });
 

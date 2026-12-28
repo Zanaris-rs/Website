@@ -441,43 +441,6 @@
 }
 
 /* The kit's segmented control, made of links. */
-.segLinks {
-  margin-right: 0;
-}
-
-.segLinks a {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  color: var(--dim);
-  font: 700 12px Arial, Helvetica, sans-serif;
-  text-decoration: none;
-}
-
-.segLinks a:hover {
-  color: var(--cream);
-  background: var(--hov);
-}
-
-.segLinks a:active {
-  background: var(--tab-down);
-}
-
-.segLinks a[aria-current="page"] {
-  color: var(--cream);
-  background: var(--lit);
-}
-
-.segLinks a[aria-current="page"]:hover {
-  background: var(--lit-hov);
-}
-
-.segLinks a:focus-visible {
-  outline: 1px solid var(--gold);
-  outline-offset: -2px;
-}
-
 .boardSearch {
   display: flex;
   gap: 4px;

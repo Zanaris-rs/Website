@@ -24,15 +24,18 @@ export type MapQuery = {
   items: string | null;
   /** The kinds of place ringed, by name. */
   mark: readonly string[];
-  from: Spot | null;
-  to: Spot | null;
-  /** What the route does without: "run", "members", "spells", "jewellery". */
+  /** The route's stops, in order: two or more make one. */
+  stops: readonly Spot[];
+  /** The player whose levels it goes by, or "" for the reader. */
+  who: string;
+  /** What the route does without: "run", "members", "spells", "jewellery"; or "levels", to take any level as met. */
   off: readonly string[];
   avoid: readonly string[];
 };
 
-export const MAP_KEYS = ["at", "items", "mark", "from", "to", "off", "avoid"] as const;
-export const OFF = ["run", "members", "spells", "jewellery"] as const;
+export const MAP_KEYS = ["at", "items", "mark", "stops", "from", "to", "who", "off", "avoid"] as const;
+export const OFF = ["run", "members", "spells", "jewellery", "levels"] as const;
+export const MAX_STOPS = 12;
 
 function numbers(text: string | null, count: number): number[] | null {
   if (!text || !/^\d{1,5}(\.\d{1,5})*$/.test(text)) return null;
@@ -48,13 +51,16 @@ function spot(text: string | null): Spot | null {
 export function parseMap(params: URLSearchParams): MapQuery {
   const at = numbers(params.get("at"), 3);
   const items = params.get("items") ?? "";
+  // Two ends were once all a route had, each under its own key.
+  const stops = params.has("stops") ? params.get("stops")!.split("_") : [params.get("from"), params.get("to")];
+  const who = params.get("who") ?? "";
   const names = (key: string) => (params.get(key) ?? "").split("_").map((a) => a.trim().slice(0, 60)).filter(Boolean).slice(0, 30);
   return {
     at: at && areaOf(at[0], at[1]) >= 0 && (ZOOMS as readonly number[]).includes(at[2]) ? { x: at[0], z: at[1], zoom: at[2] } : null,
     items: items === "-" ? null : items.trim().slice(0, 60),
     mark: names("mark"),
-    from: spot(params.get("from")),
-    to: spot(params.get("to")),
+    stops: stops.flatMap((text) => spot(text) ?? []).slice(0, MAX_STOPS),
+    who: /^[a-z0-9_ ]{1,12}$/i.test(who) ? who.trim() : "",
     off: OFF.filter((o) => (params.get("off") ?? "").split(".").includes(o)),
     avoid: names("avoid"),
   };
@@ -66,8 +72,8 @@ export function mapHref(q: Partial<MapQuery>): string {
   if (q.items === null) params.set("items", "-");
   else if (q.items) params.set("items", q.items);
   if (q.mark?.length) params.set("mark", q.mark.join("_"));
-  if (q.from) params.set("from", `${q.from.x}.${q.from.z}.${q.from.level}`);
-  if (q.to) params.set("to", `${q.to.x}.${q.to.z}.${q.to.level}`);
+  if (q.stops?.length) params.set("stops", q.stops.map((stop) => `${stop.x}.${stop.z}.${stop.level}`).join("_"));
+  if (q.who) params.set("who", q.who);
   if (q.off?.length) params.set("off", q.off.join("."));
   if (q.avoid?.length) params.set("avoid", q.avoid.join("_"));
   const text = params.toString();

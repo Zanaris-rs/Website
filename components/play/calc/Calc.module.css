@@ -38,6 +38,26 @@
   color: var(--cream);
 }
 
+.who {
+  min-width: 0;
+}
+
+.who form {
+  display: flex;
+  gap: 4px;
+  max-width: 270px;
+}
+
+.who input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.who button {
+  flex: none;
+}
+
 .number {
   width: 62px !important;
   text-align: right;
@@ -101,20 +121,43 @@
 }
 
 .xpTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 104px) 62px;
   gap: 8px 12px;
+  align-items: end;
 }
 
-.xpTop > .title {
-  align-self: center;
-  min-width: 100px;
+.xpTop > .title,
+.xpTop > .who {
+  grid-column: 1 / -1;
   margin: 0;
 }
 
-.xpTop label:nth-of-type(2) .number {
-  width: 104px !important;
+.xpTop .number {
+  width: 100% !important;
+}
+
+:global(*):has(> .xpTop) {
+  container-type: inline-size;
+}
+
+@container (min-width: 620px) {
+  .xpTop {
+    grid-template-columns: 110px 62px 104px 62px minmax(0, 270px);
+  }
+
+  .xpTop > .title,
+  .xpTop > .who {
+    grid-column: auto;
+  }
+
+  .xpTop > .title {
+    align-self: center;
+  }
+
+  .xpTop .note {
+    position: absolute;
+  }
 }
 
 .left {
@@ -215,8 +258,7 @@
   align-items: center;
 }
 
-.picks select,
-.gear select {
+.picks select {
   width: 100%;
   min-width: 0;
   padding: 0 4px;
@@ -224,18 +266,17 @@
   font: 13px Arial, sans-serif;
 }
 
-.gear {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 6px;
-}
-
-.gear > div {
-  width: auto;
+.preset {
+  width: 100%;
+  min-width: 0;
+  padding: 0 4px;
+  color: var(--cream);
+  font: 13px Arial, sans-serif;
 }
 
 .worn {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px;
   margin-top: 8px;
@@ -369,6 +410,7 @@ td.key {
 .picker {
   position: relative;
   width: 210px;
+  max-width: 100%;
 }
 
 .found {

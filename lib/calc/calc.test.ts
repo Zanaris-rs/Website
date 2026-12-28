@@ -1,7 +1,8 @@
+import { isFighting, preyFor } from "./training";
 import { describe, expect, it } from "vitest";
 
 import { actionsFor, actionsLeft, chosenActions } from "./actions";
-import { ammoProblem, attacks, attacksToKill, best, bonuses, DEFAULT_STATS, GEAR, gearFor, hitChance, missing, NPCS, npcOf, rankWeapons, SETS, special, SPELLS, wear, type Gear, type Setup } from "./combat";
+import { ammoProblem, attacks, attacksToKill, best, bonuses, DEFAULT_STATS, GEAR, gearFor, hitChance, missing, NPCS, npcOf, rankWeapons, PRESETS, special, SPELLS, wear, type Gear, type Setup, presetWorn, worth } from "./combat";
 import { combatLevel, levelForXp, toNextCombat, xpForLevel, type Stats } from "./levels";
 import { combatHref, parseCombat, parseXp, SKILLS, xpHref } from "./query";
 
@@ -164,6 +165,14 @@ describe("addresses", () => {
     expect(parseCombat(new URL(combatHref(q), "http://x").searchParams)).toEqual(q);
   });
 
+  it("leaves the levels out unless they were typed", () => {
+    const mine = { ...MAXED, attack: 42 };
+    const q = parseCombat(new URLSearchParams("who=lynx titan&npc=lesser-demon-82"), mine);
+    expect(q).toMatchObject({ who: "lynx titan", typed: false, stats: mine });
+    expect(combatHref(q)).not.toContain("lv=");
+    expect(parseXp(new URLSearchParams("skill=magic")).xp).toBeNull();
+  });
+
   it("reads nonsense as not set", () => {
     const q = parseCombat(new URLSearchParams("lv=0.200.x&wear=99999.-1.1333.1333&npc=nobody&cast=x&pot=x&pray=300"));
     expect(q).toMatchObject({ stats: DEFAULT_STATS, npc: null, spell: null, potion: "", attackPrayer: 100 });
@@ -174,19 +183,54 @@ describe("addresses", () => {
 });
 
 describe("choosing gear", () => {
-  it("has every piece of every set, one to a slot", () => {
-    for (const { name, gear } of SETS) {
-      expect(gear.length, name).toBeGreaterThanOrEqual(4);
+  it("puts on whole outfits: one to a slot, and nothing a pure can't wear", () => {
+    for (const { name, gear } of PRESETS) {
+      expect(gear.length, name).toBeGreaterThanOrEqual(6);
       expect(new Set(gear.map((g) => g.slot)).size, name).toBe(gear.length);
+      // No shield beside a weapon that needs both hands.
+      expect(gear.reduce<readonly Gear[]>(wear, []).length, name).toBe(gear.length);
+      const levels = Object.fromEntries(Object.entries({ Defence: "defence", Ranged: "ranged", Magic: "magic" }).map(([word, stat]) => [stat, Number(new RegExp(`(\\d+) ${word}`).exec(name)?.[1] ?? 99)]));
+      if (levels.defence < 99) for (const g of gear) expect(missing(g, { ...MAXED, defence: levels.defence }), `${name}: ${g.name}`).toEqual([]);
+      if (/free worlds/.test(name)) expect(gear.filter((g) => g.members).map((g) => g.name), name).toEqual([]);
     }
-    expect(SETS.find((x) => x.name === "Splitbark")!.gear.length).toBe(5);
+    const max = PRESETS[0];
+    expect(presetWorn([...max.gear].reverse(), null)).toBe(max);
+    expect(presetWorn(max.gear.slice(1), null)).toBeNull();
   });
 
-  it("offers what can be worn before what can't", () => {
-    const stats = { ...MAXED, defence: 30 };
-    const can = gearFor("torso", stats).map((g) => missing(g, stats).length === 0);
-    expect(can.indexOf(false)).toBeGreaterThan(0);
-    expect(can.slice(can.indexOf(false)).every((x) => !x)).toBe(true);
+  it("lists the best first", () => {
+    const names = (how: "melee" | "ranged" | "magic") => gearFor("righthand", how).map((g) => g.name);
+    expect(names("melee")[0]).toBe("Dragon longsword");
+    expect(names("melee").filter((n) => n.includes("longsword"))[0]).toBe("Dragon longsword");
+    expect(names("melee").indexOf("Decorative sword")).toBeGreaterThan(10);
+    expect(names("ranged")[0]).toBe("Magic shortbow");
+    expect(gearFor("hands", "ranged")[0].name).toBe("Dragon vambraces (black)");
+    expect(gearFor("ring")[0].name).toBe("Ring of recoil");
+  });
+
+  it("says which attack a piece helps", () => {
+    expect(worth(item("Leather vambraces"))).toMatch(/^\+4 ranged attack/);
+    expect(worth(item("Climbing boots"))).toMatch(/^\+2 strength/);
+  });
+});
+
+describe("what to fight", () => {
+  const at = (level: number) => ({ ...MAXED, ...Object.fromEntries(Object.keys(MAXED).map((k) => [k, level])) }) as typeof MAXED;
+
+  it("puts easy things first, and hard ones last", () => {
+    const prey = preyFor("attack", at(20));
+    expect(prey.length).toBeGreaterThan(200);
+    const tough = prey.map((p) => p.tough);
+    expect(tough.slice(tough.indexOf(true)).every(Boolean)).toBe(true);
+    expect(prey.slice(0, 10).every((p) => p.npc.level < 40)).toBe(true);
+  });
+
+  it("knows blue dragons are good for magic, but not the best", () => {
+    const magic = preyFor("magic", at(85));
+    const dragon = magic.findIndex((p) => p.npc.name === "Blue dragon");
+    expect(magic[dragon].weak).toEqual(["magic"]);
+    expect(dragon).toBeGreaterThan(0);
+    expect(dragon).toBeLessThan(20);
   });
 });
 
@@ -214,6 +258,7 @@ describe("the XP list", () => {
 describe("XP actions", () => {
   it("has something for every skill, each paying XP", () => {
     for (const [skill] of SKILLS) {
+      if (isFighting(skill) && skill !== "magic") continue;
       const actions = actionsFor(skill);
       expect(actions.length, skill).toBeGreaterThan(0);
       for (const a of actions) expect(a.xp, a.name).toBeGreaterThan(0);

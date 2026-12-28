@@ -67,6 +67,7 @@
 
 /* Wide tables scroll sideways inside their well; the pane never does. */
 .scroll {
+  container-type: inline-size;
   overflow-x: auto;
 }
 
@@ -84,15 +85,51 @@ table.table tbody tr:hover td {
   background: var(--hov);
 }
 
+.name {
+  text-wrap: pretty;
+}
+
+/* What a narrow pane does without: the columns marked wide, then low, mid and slim. */
+@container (max-width: 699px) {
+  .wide {
+    display: none;
+  }
+}
+
+@container (max-width: 579px) {
+  .low {
+    display: none;
+  }
+}
+
+@container (max-width: 459px) {
+  .mid {
+    display: none;
+  }
+
+  table.table td {
+    white-space: normal;
+  }
+}
+
+@container (max-width: 239px) {
+  .slim {
+    display: none;
+  }
+}
+
+@container (max-width: 279px) {
+  .icon,
+  .table th[aria-label="Icon"] {
+    display: none;
+  }
+}
+
 .icon {
   width: 30px;
   padding: 0 2px !important;
   line-height: 0;
   text-align: center;
-}
-
-.name {
-  white-space: nowrap;
 }
 
 .sort {
@@ -115,6 +152,7 @@ table.table tbody tr:hover td {
 
 .pager {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 8px;
@@ -234,6 +272,5 @@ table.table tbody tr:hover td {
   border: 1px solid var(--ed);
   color: var(--cream);
   font: 12px/1.5 ui-monospace, Menlo, monospace;
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
 }

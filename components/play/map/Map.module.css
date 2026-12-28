@@ -133,6 +133,29 @@
   pointer-events: auto;
 }
 
+.acts {
+  display: grid;
+  margin: 0 -8px -6px;
+  border-top: 1px solid var(--ed);
+}
+
+.acts button {
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acts button:hover,
+.acts button:focus-visible {
+  outline: none;
+  background: var(--hov);
+}
+
 .spawn {
   display: flex;
   align-items: center;
@@ -166,22 +189,106 @@
   margin: 6px 0;
 }
 
-.end {
+.stops {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.end > div {
+.stops li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+
+.stops li > div {
+  flex: 1;
   width: auto;
+  min-width: 0;
+}
+
+.stops input {
+  width: 100%;
+}
+
+.stop {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 3px;
+  border: 1px solid var(--el);
+  border-radius: 50%;
+  background: var(--well);
+  color: var(--cream);
+  font: 700 11px Arial, sans-serif;
+}
+
+.first {
+  background: #047800;
+}
+
+.last {
+  background: #c00000;
+}
+
+.stopName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.small {
+  flex: none;
+  display: grid !important;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.small:hover:enabled {
+  background: var(--hov);
+  color: var(--cream);
+}
+
+.small:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.leg {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 3px;
+  color: var(--gold);
+  font: 700 12px Arial, sans-serif;
 }
 
 .toggles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 4px 10px;
   margin: 6px 0;
 }
 
@@ -267,7 +374,18 @@
   margin: 0 0 3px;
 }
 
-.kinds button {
+.kinds > div {
+  display: flex;
+  align-items: center;
+}
+
+.kinds > .on {
+  background: var(--lit);
+}
+
+.kinds .kind {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -281,16 +399,15 @@
   cursor: pointer;
 }
 
-.kinds button:hover {
+.kinds .kind:hover {
   background: var(--hov);
 }
 
-.kinds button[aria-pressed="true"] {
-  background: var(--lit);
+.kinds .on .kind {
   color: var(--gold);
 }
 
-.kinds button > :last-child {
+.kinds .kind > :last-child {
   margin-left: auto;
   font-size: 12px;
 }
@@ -321,5 +438,41 @@
   .zoom {
     top: 8px;
     bottom: auto;
+  }
+}
+
+/* The levels a route goes by, always in sight while one is planned. */
+.can {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid var(--ed);
+  background: var(--well);
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0;
+}
+
+.levels span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.levels img {
+  max-width: 18px;
+  max-height: 18px;
+}
+
+@container (max-width: 239px) {
+  .items {
+    flex-wrap: wrap;
+  }
+
+  .stops .small:not(:last-child) {
+    display: none;
   }
 }

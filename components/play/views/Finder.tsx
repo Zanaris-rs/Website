@@ -62,6 +62,19 @@ export function Finder({ value, label, max, on, onSearch, children }: { value: s
   );
 }
 
+/** Which of a few lists, or ways of looking, a pane shows: drawn the same in every tool. */
+export function Tabs<T extends string>({ label, value, options, onPick }: { label: string; value: T; options: readonly (readonly [T, string])[]; onPick: (value: T) => void }) {
+  return (
+    <div className={s.seg} role="group" aria-label={label}>
+      {options.map(([key, text]) => (
+        <button key={key} type="button" aria-pressed={key === value} onClick={() => onPick(key)}>
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Choice<T extends string>({ label, value, options, onPick }: { label: string; value: T; options: readonly (readonly [T, string])[]; onPick: (value: T) => void }) {
   return (
     <label className={r.choice}>
@@ -96,10 +109,10 @@ export function Heading({ children, onClear }: { children: React.ReactNode; onCl
 
 export type Order = { readonly sort: string; readonly dir: 1 | -1 };
 
-export function SortHead({ by, sort, label, right, first = 1, set }: { by: Order; sort: string; label: string; right?: boolean; first?: 1 | -1; set: (order: Order) => void }) {
+export function SortHead({ by, sort, label, right, className = "", first = 1, set }: { className?: string; by: Order; sort: string; label: string; right?: boolean; first?: 1 | -1; set: (order: Order) => void }) {
   const current = by.sort === sort;
   return (
-    <th className={right ? s.r : undefined} aria-sort={current ? (by.dir === 1 ? "ascending" : "descending") : undefined}>
+    <th className={`${right ? s.r : ""} ${className}`} aria-sort={current ? (by.dir === 1 ? "ascending" : "descending") : undefined}>
       <button type="button" className={`${r.sort} ${current ? r.sorted : ""}`} onClick={() => set({ sort, dir: current ? (by.dir === 1 ? -1 : 1) : first })}>
         {label}
         {current ? (by.dir === 1 ? " ▲" : " ▼") : null}
