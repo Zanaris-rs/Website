@@ -3,17 +3,20 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import ItemIcon from "@/components/game/ItemIcon";
-import { formatRespawn, itemOf, ITEMS, onFreeWorlds, queryHref, parseQuery, SPAWNS, type Spawn } from "@/lib/ground-items/spawns";
+import { formatRespawn, isCalled, itemOf, onFreeWorlds, queryHref, parseQuery, SPAWNS, type Spawn } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";
 import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, parseMap, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
+import { kindsOf, sortsAt, type Kind, type Point } from "@/lib/map/kinds";
 import type { Options, Route } from "@/lib/nav/route";
 
 import { Picker } from "../calc/parts";
 import s from "../Play.module.css";
+import { LiveSearch } from "../views/Finder";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import v from "../views/Views.module.css";
 import m from "./Map.module.css";
+import PlacesPanel from "./PlacesPanel";
 import RoutePanel, { nameSpot, type End } from "./RoutePanel";
 import { hasFailed, labelsAt, mapInfo, onlyZoom, onTiles, retry, spanAt, tile, type MapInfo } from "./tiles";
 import { useRoute } from "./useRoute";
@@ -28,16 +31,15 @@ import { useRoute } from "./useRoute";
  * from Ground items) moves the map.
  */
 
-const SPAWNED = [...new Set(SPAWNS.map((spawn) => spawn.id))]
-  .map((id) => ({ id, item: ITEMS.get(id)!, count: SPAWNS.filter((spawn) => spawn.id === id).length }))
-  .sort((a, b) => a.item.name.localeCompare(b.item.name, "en-GB"));
-
 const ICON = 24;
-const icons = new Map<number, HTMLImageElement>();
+const icons = new Map<string, HTMLImageElement>();
+/** The zoom the client starts drawing its symbols at. */
+const SYMBOLS_FROM = 3;
 
 /** Beside a point of the map, on whichever side has room. */
 type Beside = React.CSSProperties;
-type Menu = { at: Beside; spot: Spot; spawns: Spawn[] };
+type Under = { spawns: Spawn[]; place: { kind: Kind; at: Point } | null };
+type Menu = Under & { at: Beside; spot: Spot };
 
 export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const query = useMemo(() => parseMap(new URL(ctx.address, "http://x").searchParams), [ctx.address]);
@@ -55,21 +57,27 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const frame = useRef(0);
 
   const [info, setInfo] = useState<MapInfo[] | null>(null);
-  const [opened, setRouting] = useState<boolean | null>(null);
+  const [opened, setPanel] = useState<"route" | "places" | "none" | null>(null);
   // Open for a route the address brings, until it is opened or shut by hand.
-  const routing = opened ?? (query.from !== null || query.to !== null);
+  const panel = opened ?? (query.from !== null || query.to !== null ? "route" : "none");
   const [picking, setPicking] = useState<End | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
-  const [hover, setHover] = useState<{ at: Beside; spawn: Spawn; more: number } | null>(null);
-  const [symbol, setSymbol] = useState<number | null>(null);
+  const [hover, setHover] = useState<(Under & { at: Beside }) | null>(null);
   const [levels, setLevels] = useState<Options["levels"]>({});
   const [tries, setTries] = useState(0);
   const failed = useSyncExternalStore(onTiles, hasFailed, () => false);
 
   const found = useRoute(query, levels, tries);
   const route = found.kind === "found" ? found.route : null;
-  const spawns = useMemo(() => (query.items === "" ? [] : SPAWNS.filter((x) => areaOf(x.x, x.z) === area && (query.items === "all" || String(x.id) === query.items))), [query.items, area]);
+  const matches = useMemo(() => (query.items === null ? [] : SPAWNS.filter((x) => isCalled(x, query.items!))), [query.items]);
+  const spawns = useMemo(() => matches.filter((x) => areaOf(x.x, x.z) === area), [matches, area]);
+  // Item pictures would cover the whole world from high up, so a long list is dots there.
+  const dotted = (zoom: number) => zoom < 4 && matches.length > 150;
+  const kinds = useMemo(() => (info ? kindsOf(info) : []), [info]);
+  const marked = kinds.filter((k) => query.mark.includes(k.name));
   const places = useMemo(() => (info ?? []).flatMap((i, n) => i.labels.filter((l) => areaOf(l.x, l.z) === n)), [info]);
+
+  const finds = useMemo<(Kind | (typeof places)[number])[]>(() => [...kinds, ...places], [kinds, places]);
 
   /** What `paint` is this render; asked for through `redraw`, at most once a frame. */
   const painter = useRef(() => {});
@@ -105,14 +113,9 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     for (const [end, spot] of [["from", query.from], ["to", query.to]] as const) {
       if (spot && areaOf(spot.x, spot.z) === area) drawEnd(g, toScreen(cam, w, h, spot.x + 0.5, spot.z + 0.5), end);
     }
+    drawPlaces(g, cam, w, h);
     drawSpawns(g, cam, w, h);
-    if (symbol !== null && info) {
-      for (const p of info[area].places) {
-        if (p.symbol !== symbol) continue;
-        const [x, y] = toScreen(cam, w, h, p.x + 0.5, p.z + 0.5);
-        ring(g, x, y, 11, "#ffff00");
-      }
-    }
+    drawMarked(g, cam, w, h);
     for (const label of labelsAt(area, cam.zoom) ?? []) {
       const [x, y] = toScreen(cam, w, h, label.x, label.z);
       if (x > -200 && y > -100 && x < w + 200 && y < h + 100) g.drawImage(label.picture, x + label.dx, y + label.dy);
@@ -142,7 +145,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   }
 
   function drawSpawns(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
-    const small = cam.zoom < 4 && query.items === "all";
+    const small = dotted(cam.zoom);
     for (const spawn of spawns) {
       const [x, y] = toScreen(cam, w, h, spawn.x + 0.5, spawn.z + 0.5);
       if (x < -ICON || y < -ICON || x > w + ICON || y > h + ICON) continue;
@@ -155,14 +158,51 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         g.fillRect(x - 1, y - 1, 3, 3);
         continue;
       }
-      let icon = icons.get(spawn.id);
-      if (!icon) {
-        icon = new Image();
-        icon.onload = redraw;
-        icon.src = src;
-        icons.set(spawn.id, icon);
+      drawIcon(g, src, x, y, ICON);
+    }
+  }
+
+  function drawIcon(g: CanvasRenderingContext2D, src: string, x: number, y: number, size: number) {
+    let icon = icons.get(src);
+    if (!icon) {
+      icon = new Image();
+      icon.onload = redraw;
+      icon.src = src;
+      icons.set(src, icon);
+    }
+    if (icon.complete && icon.naturalWidth > 0) g.drawImage(icon, x - size / 2, y - size / 2, size, size);
+  }
+
+  const drawSymbol = (g: CanvasRenderingContext2D, symbol: number, x: number, y: number) => {
+    const picture = info?.[area].symbols[symbol]?.picture;
+    if (picture) g.drawImage(picture, x - Math.floor(picture.width / 2), y - Math.floor(picture.height / 2));
+  };
+
+  /** The places the client's map has no symbol on, with the symbol it would have; like the rest, not from high up. */
+  function drawPlaces(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    if (cam.zoom < SYMBOLS_FROM) return;
+    for (const kind of kinds) {
+      for (const p of kind.added) {
+        const [x, y] = toScreen(cam, w, h, p.x + 0.5, p.z + 0.5);
+        if (areaOf(p.x, p.z) === area && x > -10 && y > -10 && x < w + 10 && y < h + 10) drawSymbol(g, kind.symbol!, x, y);
       }
-      if (icon.complete && icon.naturalWidth > 0) g.drawImage(icon, x - ICON / 2, y - ICON / 2, ICON, ICON);
+    }
+  }
+
+  function drawMarked(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    for (const kind of marked) {
+      const src = kind.item === null ? null : itemIconSrc(kind.item);
+      for (const p of kind.at) {
+        const [x, y] = toScreen(cam, w, h, p.x + 0.5, p.z + 0.5);
+        if (areaOf(p.x, p.z) !== area || x < -14 || y < -14 || x > w + 14 || y > h + 14) continue;
+        g.fillStyle = "rgba(0, 0, 0, 0.55)";
+        g.beginPath();
+        g.arc(x, y, 12, 0, Math.PI * 2);
+        g.fill();
+        if (src) drawIcon(g, src, x, y, 20);
+        else drawSymbol(g, kind.symbol!, x, y);
+        ring(g, x, y, 12, "#ffff00");
+      }
     }
   }
 
@@ -228,13 +268,13 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     [redraw],
   );
 
-  /** The part of the map the route panel leaves in sight: left, top, right, bottom. */
+  /** The part of the map an open panel leaves in sight: left, top, right, bottom. */
   const inSight = (): [number, number, number, number] => {
     const body = host.current!;
     const [w, h] = [body.clientWidth, body.clientHeight];
-    const panel = body.querySelector<HTMLElement>("[data-route]");
-    if (!panel) return [0, 0, w, h];
-    return panel.offsetTop > 0 ? [0, 0, w, panel.offsetTop] : [panel.offsetWidth, 0, w, h];
+    const over = body.querySelector<HTMLElement>("[data-panel]");
+    if (!over) return [0, 0, w, h];
+    return over.offsetTop > 0 ? [0, 0, w, over.offsetTop] : [over.offsetWidth, 0, w, h];
   };
 
   const show = (spot: { x: number; z: number }, zoom = Math.max(4, camera.current.zoom)) => {
@@ -250,7 +290,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     // Compared as read, since the pane keeps addresses in its own spelling.
     if (mapHref(query) === mapHref(parseMap(new URL(written.current, "http://x").searchParams))) return;
     written.current = ctx.address;
-    if (query.from || query.to) setRouting(null);
+    if (query.from || query.to) setPanel(null);
     if (query.at) move({ x: query.at.x + 0.5, z: query.at.z + 0.5, zoom: query.at.zoom }, areaOf(query.at.x, query.at.z));
   });
   useEffect(() => {
@@ -293,12 +333,24 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const drag = useRef({ moved: 0, spread: 0 });
 
-  const spawnsUnder = (px: number, py: number): Spawn[] => {
+  const whatIsAt = (px: number, py: number): Under => {
     const c = canvas.current!;
-    return spawns.filter((spawn) => {
-      const [x, y] = toScreen(camera.current, c.clientWidth, c.clientHeight, spawn.x + 0.5, spawn.z + 0.5);
-      return Math.max(Math.abs(x - px), Math.abs(y - py)) <= (camera.current.zoom < 4 && query.items === "all" ? 4 : 10);
-    });
+    const cam = camera.current;
+    const off = (p: { x: number; z: number }) => {
+      const [x, y] = toScreen(cam, c.clientWidth, c.clientHeight, p.x + 0.5, p.z + 0.5);
+      return Math.max(Math.abs(x - px), Math.abs(y - py));
+    };
+    let place: Under["place"] = null;
+    let best = 11;
+    for (const kind of kinds) {
+      const ringed = query.mark.includes(kind.name);
+      if (!ringed && (kind.symbol === null || cam.zoom < SYMBOLS_FROM)) continue;
+      for (const at of kind.at) {
+        const d = areaOf(at.x, at.z) === area ? off(at) : 99;
+        if (d < best) [place, best] = [{ kind, at }, d];
+      }
+    }
+    return { spawns: spawns.filter((spawn) => off(spawn) <= (dotted(cam.zoom) ? 4 : 10)), place };
   };
 
   function onPointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -320,8 +372,8 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     const [px, py] = [e.clientX - box.left, e.clientY - box.top];
     const was = pointers.current.get(e.pointerId);
     if (!was) {
-      const on = spawnsUnder(px, py);
-      if (on.length > 0) setHover({ at: beside(px, py, e.currentTarget), spawn: on[0], more: on.length - 1 });
+      const on = whatIsAt(px, py);
+      if (on.spawns.length > 0 || on.place) setHover({ at: beside(px, py, e.currentTarget), ...on });
       else if (hover) setHover(null);
       return;
     }
@@ -361,8 +413,9 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       setMenu(null);
       return;
     }
-    const on = spawnsUnder(px, py);
-    setMenu({ at: beside(px, py, c), spot: on[0] ? { x: on[0].x, z: on[0].z, level: on[0].level } : spot, spawns: on });
+    const on = whatIsAt(px, py);
+    const item = on.spawns[0];
+    setMenu({ at: beside(px, py, c), spot: item ? { x: item.x, z: item.z, level: item.level } : spot, ...on });
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -401,19 +454,29 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
 
   /* --- the pane ---------------------------------------------------------- */
 
-  const shownItem = query.items !== "" && query.items !== "all" ? ITEMS.get(Number(query.items)) : null;
   const near = (list: { x: number; z: number }[]) => {
     const { x, z } = camera.current;
     return list.reduce<{ x: number; z: number } | null>((best, p) => (!best || Math.hypot(p.x - x, p.z - z) < Math.hypot(best.x - x, best.z - z) ? p : best), null);
   };
-  const itemsOn = (items: string) => {
-    set({ items });
-    if (items === "" || items === "all") return;
-    // Somewhere to look: the nearest one here, or wherever there is one.
-    const all = SPAWNS.filter((x) => String(x.id) === items);
-    const to = near(all.filter((x) => areaOf(x.x, x.z) === area)) ?? all[0];
-    if (to) show(to);
+  /** To the nearest of some places: here first, else on another sheet. Stays put when one is in sight already. */
+  const goNear = (all: readonly { x: number; z: number }[], evenIfSeen = false) => {
+    const here = all.filter((p) => areaOf(p.x, p.z) === area);
+    const c = canvas.current!;
+    const [l, t, r, b] = inSight();
+    const seen = here.some((p) => {
+      const [x, y] = toScreen(camera.current, c.clientWidth, c.clientHeight, p.x, p.z);
+      return x > l && y > t && x < r && y < b;
+    });
+    const to = near(here) ?? all[0];
+    if (to && (evenIfSeen || !seen)) show(to);
   };
+  const toggle = (kind: Kind) => {
+    const on = query.mark.includes(kind.name);
+    set({ mark: on ? query.mark.filter((name) => name !== kind.name) : [...query.mark, kind.name] });
+    if (!on) goNear(kind.at);
+  };
+  const press = (which: "route" | "places") => setPanel(panel === which ? "none" : which);
+  const symbols = info?.[area].symbols.map((x) => x.src) ?? [];
 
   return (
     <ViewLinks ctx={ctx} className={m.pane}>
@@ -421,12 +484,20 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         <Picker
           label="Find a place"
           placeholder="Find a place"
-          items={places}
-          id={(p) => `${p.name}-${p.x}-${p.z}`}
+          items={finds}
+          id={(p) => ("at" in p ? p.name : `${p.name}-${p.x}-${p.z}`)}
           text={(p) => p.name}
-          detail={(p) => AREAS[areaOf(p.x, p.z)]?.name.toLowerCase()}
-          onPick={(p) => show(p)}
+          detail={(p) => ("at" in p ? `mark all ${p.at.length}` : AREAS[areaOf(p.x, p.z)]?.name.toLowerCase())}
+          onPick={(p) => ("at" in p ? query.mark.includes(p.name) ? goNear(p.at, true) : toggle(p) : show(p))}
         />
+        <div className={m.panels}>
+          <button type="button" className={s.btn} aria-pressed={panel === "places"} onClick={() => press("places")}>
+            Places{marked.length > 0 ? ` (${marked.length})` : ""}
+          </button>
+          <button type="button" className={s.btn} aria-pressed={panel === "route"} onClick={() => press("route")}>
+            Route
+          </button>
+        </div>
         <div className={s.seg} role="tablist" aria-label="Part of the world">
           {AREAS.map((a, i) => (
             <button
@@ -446,37 +517,21 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
             </button>
           ))}
         </div>
-        <select
-          className={`${s.input} ${m.select}`}
-          aria-label="Map key"
-          value={symbol ?? ""}
-          onChange={(e) => {
-            const n = e.target.value === "" ? null : Number(e.target.value);
-            setSymbol(n);
-            const to = n === null || !info ? null : near(info[area].places.filter((p) => p.symbol === n));
-            if (to) show(to);
-          }}
-        >
-          <option value="">Key: mark a symbol</option>
-          {(info?.[area].names ?? []).map((name, i) => (info![area].places.some((p) => p.symbol === i) ? <option key={i} value={i}>{name}</option> : null))}
-        </select>
         <div className={m.items}>
           <label>
-            <input type="checkbox" checked={query.items !== ""} onChange={(e) => itemsOn(e.target.checked ? "all" : "")} /> Ground items
+            <input type="checkbox" checked={query.items !== null} onChange={(e) => set({ items: e.target.checked ? "" : null })} /> Ground items
           </label>
-          {query.items !== "" ? (
-            shownItem ? (
-              <button type="button" className={s.linkBtn} title="Show every item" onClick={() => itemsOn("all")}>
-                {shownItem.name} ×
+          {query.items !== null ? <LiveSearch value={query.items} label="Filter items" max={60} onSearch={(items) => set({ items })} onEnter={(text) => goNear(SPAWNS.filter((x) => isCalled(x, text)), true)} /> : null}
+          {query.items ? (
+            matches.length > 0 ? (
+              <button type="button" className={s.linkBtn} title="Go to the nearest" onClick={() => goNear(matches, true)}>
+                {matches.length} found
               </button>
             ) : (
-              <Picker label="Only one item" placeholder="Only one item" items={SPAWNED} id={(x) => String(x.id)} text={(x) => x.item.name} detail={(x) => `${x.count} spawn${x.count === 1 ? "" : "s"}`} onPick={(x) => itemsOn(String(x.id))} />
+              <span className={s.dim}>None found</span>
             )
           ) : null}
         </div>
-        <button type="button" className={s.btn} aria-pressed={routing} onClick={() => setRouting(!routing)}>
-          Route
-        </button>
       </div>
 
       <div ref={host} className={m.body}>
@@ -493,7 +548,8 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
           onPointerLeave={() => setHover(null)}
           onKeyDown={onKeyDown}
         />
-        {routing ? (
+        {panel === "places" ? <PlacesPanel kinds={kinds} marked={query.mark} symbols={symbols} onToggle={toggle} onClear={() => set({ mark: [] })} /> : null}
+        {panel === "route" ? (
           <RoutePanel
             query={query}
             set={set}
@@ -533,21 +589,23 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         ) : null}
         {hover && !menu ? (
           <div className={m.tip} style={hover.at}>
-            <SpawnLine spawn={hover.spawn} />
-            {hover.more > 0 ? <p className={s.dim}>and {hover.more} more here</p> : null}
+            {hover.place ? <PlaceLine place={hover.place} kinds={kinds} /> : null}
+            {hover.spawns.length > 0 ? <SpawnLine spawn={hover.spawns[0]} /> : null}
+            {hover.spawns.length > 1 ? <p className={s.dim}>and {hover.spawns.length - 1} more here</p> : null}
           </div>
         ) : null}
         {menu ? (
           <div className={`${m.tip} ${m.menu}`} style={menu.at}>
+            {menu.place ? <PlaceLine place={menu.place} kinds={kinds} /> : null}
             {menu.spawns.slice(0, 5).map((spawn, i) => (
               <div key={i}>
                 <SpawnLine spawn={spawn} />
-                <a className={v.a} href={queryHref(parseQuery({}), { q: String(spawn.id), sort: "area", dir: 1 })}>
+                <a className={v.a} href={queryHref(parseQuery({}), { q: itemOf(spawn).name, sort: "area", dir: 1 })}>
                   Everywhere it lies
                 </a>
               </div>
             ))}
-            {menu.spawns.length === 0 ? <p>{nameSpot(menu.spot, places)}</p> : null}
+            {menu.spawns.length === 0 && !menu.place ? <p>{nameSpot(menu.spot, places)}</p> : null}
             <p className={s.dim}>
               {menu.spot.x}, {menu.spot.z}
             </p>
@@ -558,7 +616,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
                 className={s.linkBtn}
                 onClick={() => {
                   set({ [end]: menu.spot });
-                  setRouting(true);
+                  setPanel("route");
                   setMenu(null);
                 }}
               >
@@ -578,6 +636,19 @@ function beside(px: number, py: number, c: HTMLCanvasElement): Beside {
     ...(px > w / 2 ? { right: w - px + 12 } : { left: px + 12 }),
     ...(py > h / 2 ? { bottom: h - py + 8 } : { top: py + 8 }),
   };
+}
+
+function PlaceLine({ place, kinds }: { place: NonNullable<Under["place"]>; kinds: readonly Kind[] }) {
+  const sorts = sortsAt(kinds, place.kind, place.at);
+  return (
+    <p>
+      <b>
+        {place.kind.name}
+        {place.kind.symbol === null && place.at.count > 1 ? ` ×${place.at.count}` : ""}
+      </b>
+      {sorts.length > 0 ? <span className={s.dim}>: {sorts.join(", ")}</span> : null}
+    </p>
+  );
 }
 
 function SpawnLine({ spawn }: { spawn: Spawn }) {

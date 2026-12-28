@@ -1,24 +1,24 @@
 "use client";
 
-import { useState } from "react";
-
 import ItemIcon from "@/components/game/ItemIcon";
 import PriceChart from "@/components/shops/PriceChart";
 import PriceRules from "@/components/shops/PriceRules";
 import { formatNumber } from "@/lib/hiscores/format";
+import { mapHref } from "@/lib/map/areas";
 import { viewOf } from "@/lib/play/views";
 import { buyPrice, buyTotal, PERCENT_FLOOR, sellPrice } from "@/lib/shops/price";
 import {
-  ITEMS,
+  ITEM_SORTS,
   OTHER_STOCKRATE,
-  SHOPS,
+  SHOP_AREAS,
+  SHOP_SORTS,
   areaName,
   contentLink,
   keepers,
   openersDisagree,
   parseShopFilter,
   percent,
-  searchItems,
+  searchOffers,
   searchShops,
   shopArea,
   shopBySlug,
@@ -30,230 +30,213 @@ import {
 } from "@/lib/shops/shops";
 
 import s from "../Play.module.css";
+import { Choice, Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
 /**
- * The shops as a tool: every shop, one shop's stock and price curve, the item
- * finder, and how prices work, all in one pane that moves between them. The
- * shop table ships with the app (`lib/shops/shops.json`, the table `/shops`
- * reads) and every price comes from `lib/shops/price.ts`, so the pane and the
- * website can never disagree and there is nothing to fetch.
+ * The shops as a tool: an item and who sells it, every shop, and one shop's
+ * stock and price curve, in one pane that moves between them. The shop table
+ * ships with the app (`lib/shops/shops.json`, the table `/shops` reads) and
+ * every price comes from `lib/shops/price.ts`, so the pane and the website
+ * can never disagree and there is nothing to fetch.
  *
- * The address is the whole state. Going to a shop or a section is a step on
- * the pane's back arrow; a filter, a search or picking another item's curve
- * replaces the address instead.
+ * The address is the whole state. The two lists take the same filters, and
+ * moving between them keeps what was typed. Going to a shop or a list is a
+ * step on the pane's back arrow; a filter, a search or picking another item's
+ * curve replaces the address instead.
  */
 export default function ShopsView({ ctx }: { ctx: ViewCtx }) {
   const params = Object.fromEntries(new URL(ctx.address, "http://x").searchParams);
   const key = viewOf(ctx.address)?.key ?? null;
-  const section = key === "items" ? "items" : key === "about" ? "about" : key === null ? "shops" : null;
-  const shop = section === null && key !== null ? shopBySlug(key) : null;
+  const list = key === "items" ? "items" : key === null ? "shops" : null;
+  const shop = list === null && key !== null && key !== "about" ? shopBySlug(key) : null;
+  const filter = parseShopFilter(params, list === "items" ? ITEM_SORTS : SHOP_SORTS);
+  // Each list has columns of its own, so a sort does not carry over.
+  const kept = { ...filter, sort: "", dir: 1, page: 1 } as const;
+  const other = (path: "/shops" | "/shops/items") => shopsHref({ ...kept, sort: path === "/shops" ? SHOP_SORTS[0] : ITEM_SORTS[0] }, path);
 
   return (
-    <ViewLinks key={ctx.address} ctx={ctx}>
+    <ViewLinks ctx={ctx}>
       <div className={r.shops}>
         <nav className={`${s.seg} ${v.segLinks} ${r.sections}`} aria-label="Shops">
-          <a href="/shops" aria-current={section === "shops" ? "page" : undefined}>
-            Every shop
-          </a>
-          <a href="/shops/items" aria-current={section === "items" ? "page" : undefined}>
+          <a href={other("/shops/items")} aria-current={list === "items" ? "page" : undefined}>
             Find an item
           </a>
-          <a href="/shops/about" aria-current={section === "about" ? "page" : undefined}>
-            How prices work
+          <a href={other("/shops")} aria-current={list === "shops" ? "page" : undefined}>
+            Every shop
           </a>
         </nav>
-        {section === "shops" ? (
-          <ShopList filter={parseShopFilter(params)} ctx={ctx} />
-        ) : section === "items" ? (
-          <ItemFinder query={(params.q ?? "").slice(0, 64)} ctx={ctx} />
-        ) : section === "about" ? (
-          <div className={r.prose}>
-            <PriceRules c={{ heading: r.proseHead, formula: r.formula, link: v.a }} />
-          </div>
-        ) : shop ? (
+        {list ? (
+          <Lists list={list} filter={filter} ctx={ctx} />
+        ) : key === "about" ? null : shop ? (
           <ShopPage shop={shop} item={params.item ?? null} ctx={ctx} />
         ) : (
           <p className={v.quiet}>There is no such shop.</p>
         )}
+        {/* The website has a page for this; here it is a note like the other tools'. */}
+        <details key={key === "about" ? "about" : "list"} className={r.notes} open={key === "about"}>
+          <summary>How prices work</summary>
+          <div className={r.prose}>
+            <PriceRules c={{ heading: r.proseHead, formula: r.formula, link: v.a }} />
+          </div>
+        </details>
       </div>
     </ViewLinks>
   );
 }
 
-/** A search box that changes the address only when it is sent. */
-function SearchBox({ value, placeholder, onSearch }: { value: string; placeholder: string; onSearch(text: string): void }) {
-  const [text, setText] = useState(value);
-  return (
-    <form
-      className={v.boardSearch}
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSearch(text.trim().slice(0, 64));
-      }}
-    >
-      <input
-        className={s.input}
-        type="search"
-        value={text}
-        maxLength={64}
-        onChange={(e) => setText(e.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        autoComplete="off"
-      />
-      <button type="submit" className={s.btn}>
-        Search
-      </button>
-    </form>
-  );
-}
+const TYPES = [["all", "Any shop"], ["general", "General stores"], ["specialist", "Specialists"]] as const;
+const WORLDS = [["all", "All worlds"], ["free", "Free worlds"], ["members", "Members only"]] as const;
+const PLACES = [["", "Anywhere"], ...SHOP_AREAS.map((area) => [area, area] as const)] as const;
 
-const TYPES: { value: ShopFilter["type"]; text: string }[] = [
-  { value: "all", text: "All" },
-  { value: "general", text: "General" },
-  { value: "specialist", text: "Specialist" },
-];
-
-const WORLDS: { value: ShopFilter["world"]; text: string }[] = [
-  { value: "all", text: "Any world" },
-  { value: "free", text: "Free" },
-  { value: "members", text: "Members" },
-];
-
-function ShopList({ filter, ctx }: { filter: ShopFilter; ctx: ViewCtx }) {
-  const shops = searchShops(filter);
-  const set = (patch: Partial<ShopFilter>) => ctx.replace(shopsHref({ ...filter, ...patch }));
-  const filtered = filter.query !== "" || filter.type !== "all" || filter.world !== "all";
+/** Both lists: the same box and filters over a table of items or of shops. */
+function Lists({ list, filter, ctx }: { list: "items" | "shops"; filter: ShopFilter; ctx: ViewCtx }) {
+  const path = list === "items" ? "/shops/items" : "/shops";
+  const set = (patch: Partial<ShopFilter>) => ctx.replace(shopsHref({ ...filter, page: 1, ...patch }, path));
+  const on = [filter.area, filter.world !== "all", filter.type !== "all"].filter(Boolean).length;
+  const words = [
+    filter.query ? `matching “${filter.query}”` : "",
+    filter.area ? `in ${filter.area}` : "",
+    filter.world === "free" ? "on free worlds" : filter.world === "members" ? "for members only" : "",
+    filter.type === "general" ? "at general stores" : filter.type === "specialist" ? "at specialists" : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const clear = words ? () => set({ query: "", area: "", world: "all", type: "all" }) : null;
   return (
     <>
-      <div className={r.filters}>
-        <SearchBox value={filter.query} placeholder="Shop, keeper, town or item" onSearch={(query) => set({ query })} />
-        <Seg label="Type" options={TYPES} value={filter.type} onPick={(type) => set({ type })} />
-        <Seg label="World" options={WORLDS} value={filter.world} onPick={(world) => set({ world })} />
-      </div>
-      <p className={r.heading}>
-        {!filtered
-          ? `${SHOPS.length} shops, ${SHOPS.filter((x) => x.general).length} of them general stores`
-          : shops.length === 0
-            ? `No shop matches${filter.query ? ` “${filter.query}”` : ""}`
-            : `${shops.length} of ${SHOPS.length} shops${filter.query ? ` match “${filter.query}”` : ""}`}
-      </p>
-      {shops.length === 0 ? (
-        <p className={v.quiet}>
-          <a className={v.a} href={`/shops/items${filter.query ? `?q=${encodeURIComponent(filter.query)}` : ""}`}>
-            Find an item
-          </a>{" "}
-          lists every shop that stocks a thing, cheapest first.
-        </p>
-      ) : (
-        <div className={`${s.well} ${r.scroll}`}>
-          <table className={`${s.table} ${r.table}`}>
-            <thead>
-              <tr>
-                <th>Shop</th>
-                <th>Kept by</th>
-                <th>Where</th>
-                <th>World</th>
-                <th className={s.r}>Items</th>
-              </tr>
-            </thead>
-            <tbody>
-              {shops.map((x) => (
-                <tr key={x.slug}>
-                  <td className={r.name}>
-                    <a className={v.a} href={shopHref(x)}>
-                      {x.title}
-                    </a>
-                    {x.general ? <span className={s.dim}> general</span> : null}
-                    {x.worldGate ? <span className={s.dim}> ({x.worldGate} worlds)</span> : null}
-                  </td>
-                  <td>{keepers(x).join(", ")}</td>
-                  <td className={r.name}>{shopArea(x)}</td>
-                  <td>{x.members === null ? "?" : x.members ? "Members" : "Free"}</td>
-                  <td className={s.r}>{x.stock.length}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <Finder value={filter.query} label={list === "items" ? "Item name or ID" : "Shop, keeper, town or item"} on={on} onSearch={(query) => set({ query })}>
+        <Choice label="Where" value={filter.area} options={PLACES} onPick={(area) => set({ area })} />
+        <Choice label="Worlds" value={filter.world} options={WORLDS} onPick={(world) => set({ world })} />
+        <Choice label="Kind of shop" value={filter.type} options={TYPES} onPick={(type) => set({ type })} />
+      </Finder>
+      {list === "items" ? <OfferList filter={filter} words={words} clear={clear} set={set} /> : <ShopList filter={filter} words={words} clear={clear} set={set} />}
     </>
   );
 }
 
-function Seg<T extends string>({ label, options, value, onPick }: { label: string; options: { value: T; text: string }[]; value: T; onPick(v: T): void }) {
-  return (
-    <div className={s.seg} role="tablist" aria-label={label}>
-      {options.map((o) => (
-        <button key={o.value} type="button" role="tab" aria-selected={o.value === value} onClick={() => o.value !== value && onPick(o.value)}>
-          {o.text}
-        </button>
-      ))}
-    </div>
+type ListProps = { filter: ShopFilter; words: string; clear: (() => void) | null; set: (patch: Partial<ShopFilter>) => void };
+
+/** Where a shop is, and the way to it on the map when its keeper has a fixed spot. */
+function Where({ shop }: { shop: Shop }) {
+  const spot = shop.openers.flatMap((o) => o.spawns)[0];
+  return spot ? (
+    <a className={v.a} href={mapHref({ at: { x: spot.x, z: spot.z, zoom: 8 } })}>
+      {shopArea(shop)}
+    </a>
+  ) : (
+    <>{shopArea(shop)}</>
   );
 }
 
-function ItemFinder({ query, ctx }: { query: string; ctx: ViewCtx }) {
-  const items = searchItems(query);
+function OfferList({ filter, words, clear, set }: ListProps) {
+  const offers = searchOffers(filter);
+  const items = new Set(offers.map((offer) => offer.item.obj)).size;
+  const head = (sort: (typeof ITEM_SORTS)[number], label: string, right = false) => (
+    <SortHead by={filter} sort={sort} label={label} right={right} first={sort === "count" ? -1 : 1} set={set} />
+  );
   return (
     <>
-      <div className={r.filters}>
-        <SearchBox value={query} placeholder="Item name" onSearch={(q) => ctx.replace(q ? `/shops/items?q=${encodeURIComponent(q)}` : "/shops/items")} />
-      </div>
-      <p className={r.heading}>
-        {query
-          ? items.length === 0
-            ? `No shop sells anything matching “${query}”`
-            : `${items.length} ${items.length === 1 ? "item matches" : "items match"} “${query}”`
-          : `All ${formatNumber(ITEMS.length)} items the shops sell, each with the shops that sell it, cheapest first`}
-      </p>
-      {items.length === 0 ? (
-        <p className={v.quiet}>Only what a shop stocks is here. A general store also buys almost anything, and sells it back until it wears away.</p>
+      <Heading onClear={clear}>
+        {formatNumber(items)} {items === 1 ? "item" : "items"}
+        {words ? ` ${words}` : " sold in shops"}
+      </Heading>
+      {offers.length === 0 ? (
+        <p className={v.quiet}>No shop stocks that. A general store also buys almost anything, and sells it back until it wears away.</p>
       ) : (
         <div className={`${s.well} ${r.scroll}`}>
           <table className={`${s.table} ${r.table}`}>
             <thead>
               <tr>
                 <th aria-label="Icon" />
-                <th>Item</th>
-                <th className={s.r}>Cost</th>
-                <th>Sold at, cheapest first</th>
+                {head("item", "Item")}
+                {head("price", "You pay", true)}
+                {head("count", "Stock", true)}
+                {head("shop", "Shop")}
+                {head("area", "Where")}
+                <th>Worlds</th>
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
-                <tr key={item.obj} className={r.top}>
+              {pageOf(offers, filter.page).map(({ item, shop, line, buy }, index) => (
+                <tr key={`${item.obj}-${shop.slug}-${index}`}>
                   <td className={r.icon}>{item.id === null ? null : <ItemIcon id={item.id} size={24} />}</td>
-                  <td className={r.name}>
-                    {item.name}
-                    {item.members ? <span className={s.dim}> (m)</span> : null}
-                  </td>
-                  <td className={s.r}>{formatNumber(item.cost)}</td>
+                  <td>{item.name}</td>
+                  <td className={`${s.r} ${r.price}`}>{formatNumber(buy)}</td>
+                  <td className={s.r}>{formatNumber(line.count)}</td>
                   <td>
-                    <ul className={r.offers}>
-                      {item.offers.map((offer, index) => (
-                        <li key={`${offer.shop.slug}-${index}`}>
-                          <a className={v.a} href={`${shopHref(offer.shop)}?item=${encodeURIComponent(item.obj)}`}>
-                            {offer.shop.title}
-                          </a>
-                          {offer.shop.worldGate ? <span className={s.dim}> ({offer.shop.worldGate} worlds)</span> : null}
-                          <span className={r.price}>{formatNumber(offer.buy)} gp</span>
-                          <span className={s.dim}>{formatNumber(offer.line.count)} in stock</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <a className={v.a} href={`${shopHref(shop)}?item=${encodeURIComponent(item.obj)}`}>
+                      {shop.title}
+                    </a>
+                    {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
                   </td>
+                  <td>
+                    <Where shop={shop} />
+                  </td>
+                  <td>{shop.members === null ? "?" : shop.members || item.members ? <span className={s.dim}>Members</span> : "All"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-      <p className={v.boardNote}>Prices are what you pay for the first one at the shop’s default stock.</p>
+      <Pager page={filter.page} total={offers.length} onPage={(page) => set({ page })} />
+      <p className={v.boardNote}>You pay this for the first one, at the shop’s default stock.</p>
+    </>
+  );
+}
+
+function ShopList({ filter, words, clear, set }: ListProps) {
+  const shops = searchShops(filter);
+  const head = (sort: (typeof SHOP_SORTS)[number], label: string, right = false) => (
+    <SortHead by={filter} sort={sort} label={label} right={right} first={sort === "items" ? -1 : 1} set={set} />
+  );
+  return (
+    <>
+      <Heading onClear={clear}>
+        {shops.length} {shops.length === 1 ? "shop" : "shops"}
+        {words ? ` ${words}` : ""}
+      </Heading>
+      {shops.length === 0 ? (
+        <p className={v.quiet}>No shop matches. Try fewer filters.</p>
+      ) : (
+        <div className={`${s.well} ${r.scroll}`}>
+          <table className={`${s.table} ${r.table}`}>
+            <thead>
+              <tr>
+                {head("shop", "Shop")}
+                {head("items", "Items", true)}
+                <th>Kept by</th>
+                {head("area", "Where")}
+                <th>Worlds</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pageOf(shops, filter.page).map((shop) => (
+                <tr key={shop.slug}>
+                  <td>
+                    <a className={v.a} href={shopHref(shop)}>
+                      {shop.title}
+                    </a>
+                    {shop.general ? <span className={s.dim}> general</span> : null}
+                    {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
+                  </td>
+                  <td className={s.r}>{shop.stock.length}</td>
+                  <td>{keepers(shop).join(", ")}</td>
+                  <td>
+                    <Where shop={shop} />
+                  </td>
+                  <td>{shop.members === null ? "?" : shop.members ? <span className={s.dim}>Members</span> : "All"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <Pager page={filter.page} total={shops.length} onPage={(page) => set({ page })} />
     </>
   );
 }

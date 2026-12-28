@@ -11,7 +11,8 @@ describe("the map's address", () => {
   it("carries everything there and back, through the app's own spelling of it", () => {
     const q: MapQuery = {
       at: { x: 3222, z: 3218, zoom: 4 },
-      items: "526",
+      items: "raw chicken",
+      mark: ["Mining Site", "Pub/Bar", "Shrimps, sardine, herring"],
       from: { x: 3222, z: 3218, level: 0 },
       to: { x: 2965, z: 3378, level: 1 },
       off: ["run", "spells"],
@@ -24,13 +25,18 @@ describe("the map's address", () => {
   });
 
   it("reads nonsense as not set", () => {
-    expect(read("/worldmap?at=1.1.4&items=x&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", from: null, to: null, off: [], avoid: [] });
+    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], from: null, to: null, off: [], avoid: [] });
     expect(read("/worldmap?at=3222.3218.5").at).toBeNull();
     expect(mapHref({})).toBe("/worldmap");
   });
 
+  it("shows ground items unless told not to", () => {
+    expect(read("/worldmap").items).toBe("");
+    expect(read(mapHref({ items: null })).items).toBeNull();
+  });
+
   it("has a place on a sheet for every ground item", () => {
-    for (const spawn of SPAWNS) expect(read(spawnHref(spawn)).at, `${spawn.x},${spawn.z}`).not.toBeNull();
+    for (const spawn of SPAWNS) expect(read(spawnHref(spawn, "Bones")).at, `${spawn.x},${spawn.z}`).not.toBeNull();
   });
 });
 

@@ -44,7 +44,7 @@ describe("the reference tools", () => {
   });
 
   it("keeps a ground item search and drops anything else", () => {
-    expect(viewOf("/grounditems?view=items&q=bones&x=1")).toEqual({ kind: "grounditems", address: "/grounditems?q=bones&view=items", key: null });
+    expect(viewOf("/grounditems?view=items&q=bones&x=1")).toEqual({ kind: "grounditems", address: "/grounditems?q=bones", key: null });
     expect(toolForAddress("/grounditems")).toBe("grounditems");
   });
 
@@ -59,7 +59,8 @@ describe("the reference tools", () => {
     expect(viewOf("/shops/about")).toEqual({ kind: "shops", address: "/shops/about", key: "about" });
     expect(viewOf("/shops/bakery?item=cake&z=2")).toEqual({ kind: "shops", address: "/shops/bakery?item=cake", key: "bakery" });
     expect(nameOfView("/shops/bakery")).toBe("Shops");
-    expect(toolForAddress("/shops")).toBe("shops");
+    expect(toolForAddress("/shops/items")).toBe("shops");
+    expect(viewOf("/shops/items?q=rune&area=Varrock&sort=price&x=1")?.address).toBe("/shops/items?area=Varrock&q=rune&sort=price");
   });
 
   it("opens their links in a pane, never framed", () => {

@@ -12,8 +12,6 @@ import {
   onFreeWorlds,
   parseQuery,
   queryHref,
-  rollup,
-  sortItems,
   sortSpawns,
 } from "./spawns";
 
@@ -42,7 +40,7 @@ describe("spawns.json", () => {
 describe("parseQuery", () => {
   it("reads nothing as the default view", () => {
     const query = parseQuery({});
-    expect(query).toMatchObject({ q: "", area: "", world: "", level: null, wild: "", view: "spawns", sort: "item", dir: 1, page: 1 });
+    expect(query).toMatchObject({ q: "", area: "", world: "", level: null, wild: "", sort: "item", dir: 1, page: 1 });
   });
 
   it("ignores values the form never offers", () => {
@@ -59,7 +57,7 @@ describe("parseQuery", () => {
 describe("queryHref", () => {
   it("leaves defaults out of the URL and round-trips the rest", () => {
     expect(queryHref(parseQuery({}))).toBe("/grounditems");
-    const query = parseQuery({ q: "bones", world: "free", level: "0", view: "items", sort: "total", page: "2" });
+    const query = parseQuery({ q: "bones", world: "free", level: "0", sort: "high", page: "2" });
     const href = queryHref(query);
     const params = Object.fromEntries(new URLSearchParams(href.split("?")[1]));
     expect(parseQuery(params)).toEqual(query);
@@ -89,21 +87,12 @@ describe("filterSpawns", () => {
   });
 });
 
-describe("rollup and sorting", () => {
-  it("counts each item once, with its spawns and their total", () => {
-    const rows = rollup(SPAWNS);
-    expect(rows.reduce((sum, row) => sum + row.spawns, 0)).toBe(SPAWNS.length);
-    expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
-  });
-
+describe("sorting", () => {
   it("puts unalchable items last whichever way the price runs", () => {
-    const tail = (prices: (number | null)[]) => prices.slice(prices.findIndex((price) => price === null));
     for (const dir of [1, -1] as const) {
-      const items = sortItems(rollup(SPAWNS), "high", dir).map((row) => row.item.high);
-      expect(items).toContain(null);
-      expect(tail(items).every((price) => price === null)).toBe(true);
-      const spawns = sortSpawns([...SPAWNS], "low", dir).map((spawn) => itemOf(spawn).low);
-      expect(tail(spawns).every((price) => price === null)).toBe(true);
+      const prices = sortSpawns([...SPAWNS], "low", dir).map((spawn) => itemOf(spawn).low);
+      expect(prices).toContain(null);
+      expect(prices.slice(prices.indexOf(null)).every((price) => price === null)).toBe(true);
     }
   });
 });

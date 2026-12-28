@@ -20,8 +20,10 @@ export const HOME_ZOOM = 4;
 export type Spot = { x: number; z: number; level: number };
 export type MapQuery = {
   at: { x: number; z: number; zoom: number } | null;
-  /** "all", an item's id, or "" for no ground items. */
-  items: string;
+  /** What the ground items are narrowed to, "" for all of them, or null for none. */
+  items: string | null;
+  /** The kinds of place ringed, by name. */
+  mark: readonly string[];
   from: Spot | null;
   to: Spot | null;
   /** What the route does without: "run", "members", "spells", "jewellery". */
@@ -29,7 +31,7 @@ export type MapQuery = {
   avoid: readonly string[];
 };
 
-export const MAP_KEYS = ["at", "items", "from", "to", "off", "avoid"] as const;
+export const MAP_KEYS = ["at", "items", "mark", "from", "to", "off", "avoid"] as const;
 export const OFF = ["run", "members", "spells", "jewellery"] as const;
 
 function numbers(text: string | null, count: number): number[] | null {
@@ -46,20 +48,24 @@ function spot(text: string | null): Spot | null {
 export function parseMap(params: URLSearchParams): MapQuery {
   const at = numbers(params.get("at"), 3);
   const items = params.get("items") ?? "";
+  const names = (key: string) => (params.get(key) ?? "").split("_").map((a) => a.trim().slice(0, 60)).filter(Boolean).slice(0, 30);
   return {
     at: at && areaOf(at[0], at[1]) >= 0 && (ZOOMS as readonly number[]).includes(at[2]) ? { x: at[0], z: at[1], zoom: at[2] } : null,
-    items: items === "all" || /^\d{1,5}$/.test(items) ? items : "",
+    items: items === "-" ? null : items.trim().slice(0, 60),
+    mark: names("mark"),
     from: spot(params.get("from")),
     to: spot(params.get("to")),
     off: OFF.filter((o) => (params.get("off") ?? "").split(".").includes(o)),
-    avoid: (params.get("avoid") ?? "").split("_").map((a) => a.trim().slice(0, 60)).filter(Boolean).slice(0, 30),
+    avoid: names("avoid"),
   };
 }
 
 export function mapHref(q: Partial<MapQuery>): string {
   const params = new URLSearchParams();
   if (q.at) params.set("at", `${q.at.x}.${q.at.z}.${q.at.zoom}`);
-  if (q.items) params.set("items", q.items);
+  if (q.items === null) params.set("items", "-");
+  else if (q.items) params.set("items", q.items);
+  if (q.mark?.length) params.set("mark", q.mark.join("_"));
   if (q.from) params.set("from", `${q.from.x}.${q.from.z}.${q.from.level}`);
   if (q.to) params.set("to", `${q.to.x}.${q.to.z}.${q.to.level}`);
   if (q.off?.length) params.set("off", q.off.join("."));
@@ -68,9 +74,9 @@ export function mapHref(q: Partial<MapQuery>): string {
   return text ? `/worldmap?${text}` : "/worldmap";
 }
 
-/** The map, at a ground spawn, with every spawn of that item marked. */
-export function spawnHref(spawn: { id: number; x: number; z: number }): string {
-  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: String(spawn.id) });
+/** The map, at a ground spawn, with only items of that name on it. */
+export function spawnHref(spawn: { x: number; z: number }, name: string): string {
+  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: name });
 }
 
 export type Camera = { x: number; z: number; zoom: number };

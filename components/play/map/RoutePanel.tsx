@@ -70,7 +70,7 @@ export default function RoutePanel({
   onRetry: () => void;
 }) {
   return (
-    <div className={m.route} data-route>
+    <div className={m.panel} data-panel>
       {(["from", "to"] as const).map((end) => {
         const spot = query[end];
         return (

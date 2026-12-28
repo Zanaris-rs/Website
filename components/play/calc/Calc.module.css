@@ -8,14 +8,19 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   color: var(--gold);
   font: 400 17px var(--px);
 }
 
+.title span,
 .title button,
 .title label {
   font: 13px Arial, sans-serif;
+}
+
+.title span {
+  color: var(--dim);
 }
 
 .note {
@@ -138,16 +143,32 @@
 .combat {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 18px 22px;
 }
 
 :global(*):has(> .combat) {
   container-type: inline-size;
 }
 
-@container (min-width: 720px) {
+/* In one column: the monster and the answer, then what goes into it. */
+@container (max-width: 639px) {
+  .side,
+  .main {
+    display: contents !important;
+  }
+
+  .side > * {
+    order: 1;
+  }
+
+  .main > :nth-child(n + 3) {
+    order: 2;
+  }
+}
+
+@container (min-width: 640px) {
   .combat {
-    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-columns: 270px minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -156,7 +177,7 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   min-width: 0;
 }
 
@@ -166,7 +187,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
   gap: 4px 6px;
   margin: 6px 0;
 }
@@ -178,17 +199,26 @@
 }
 
 .stats .number {
-  width: 40px !important;
+  width: 34px !important;
   padding: 0 5px;
 }
 
 .picks {
   display: grid;
   gap: 4px;
+  margin-top: 8px;
+}
+
+.picks label {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
 }
 
 .picks select,
 .gear select {
+  width: 100%;
+  min-width: 0;
   padding: 0 4px;
   color: var(--cream);
   font: 13px Arial, sans-serif;
@@ -196,43 +226,139 @@
 
 .gear {
   display: grid;
-  gap: 3px;
-}
-
-.gear label {
-  display: flex;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
 }
 
-.slot {
+.gear > div {
+  width: auto;
+}
+
+.worn {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* The worn equipment tab. */
+.doll {
   flex: none;
-  width: 26px;
-  height: 26px;
-  line-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 4px;
+}
+
+.doll button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ed);
+  background: var(--well);
+  color: var(--dim);
+  font: 11px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.doll button:hover:enabled {
+  border-color: var(--el);
+  color: var(--cream);
+}
+
+.doll button[aria-expanded="true"] {
+  border-color: var(--gold);
+  background: var(--lit);
+}
+
+.doll button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.doll button:focus-visible {
+  outline: 1px solid var(--gold);
 }
 
 .bonuses {
-  margin-top: 8px;
+  flex: 1;
+  max-width: 170px;
   border-spacing: 0;
   font: 12px Arial, sans-serif;
 }
 
 .bonuses th {
-  padding: 1px 10px 1px 0;
+  white-space: nowrap;
+  padding: 3px 0;
   color: var(--dim);
   font-weight: 400;
   text-align: left;
 }
 
+.bonuses thead th,
 .bonuses td {
-  padding: 1px 10px 1px 0;
+  text-align: right;
+}
+
+.bonuses thead th,
+.bonuses td {
+  padding: 3px 0 3px 8px;
+}
+
+.choose {
+  margin-top: 8px;
+}
+
+.choose p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 4px;
+}
+
+.choose p > :last-child {
+  margin-left: auto;
+}
+
+.all {
+  margin-top: 6px !important;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 20px;
+  margin: 0 0 8px;
+}
+
+.figures dt {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.figures .big dd {
+  color: var(--gold);
+  font: 400 26px/30px var(--px);
+}
+
+td.key {
+  color: var(--gold);
+  font-weight: 700;
 }
 
 .target {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px 18px;
 }
 
@@ -260,9 +386,27 @@
   list-style: none;
 }
 
+.pickerInline .found {
+  position: static;
+  width: auto;
+}
+
+.foundIcon {
+  flex: none;
+  width: 24px;
+  line-height: 0;
+}
+
+.found li > :last-child:not(:first-child) {
+  flex: none;
+  max-width: 60%;
+  margin-left: auto;
+  text-align: right;
+}
+
 .found li {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   padding: 5px 8px;
   cursor: pointer;

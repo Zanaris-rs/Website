@@ -98,25 +98,29 @@ export function NumberBox({ value, low, high, label, onValue }: { value: number;
   );
 }
 
-/** A search box over a long list: type, then pick. */
-export function Picker<T>({ label, placeholder, items, text, detail, id, onPick }: { label: string; placeholder: string; items: readonly T[]; text: (item: T) => string; detail: (item: T) => React.ReactNode; id: (item: T) => string; onPick: (item: T) => void }) {
+/**
+ * A search box over a long list: type, then pick. `inline` lays the list out
+ * under the box and shows it before anything is typed.
+ */
+export function Picker<T>({ label, placeholder, items, text, detail, id, onPick, icon, inline = false, onClose }: { icon?: (item: T) => React.ReactNode; inline?: boolean; onClose?: () => void; label: string; placeholder: string; items: readonly T[]; text: (item: T) => string; detail: (item: T) => React.ReactNode; id: (item: T) => string; onPick: (item: T) => void }) {
   const [typed, setTyped] = useState("");
   const [at, setAt] = useState(0);
   const list = useId();
   const q = typed.trim().toLowerCase();
-  const found = q ? items.filter((i) => text(i).toLowerCase().includes(q)).sort((a, b) => Number(!text(a).toLowerCase().startsWith(q)) - Number(!text(b).toLowerCase().startsWith(q))) : [];
-  const shown = found.slice(0, 12);
+  const found = q ? items.filter((i) => text(i).toLowerCase().includes(q)).sort((a, b) => Number(!text(a).toLowerCase().startsWith(q)) - Number(!text(b).toLowerCase().startsWith(q))) : inline ? items : [];
+  const shown = found.slice(0, inline ? 60 : 12);
   const pick = (item: T) => {
     onPick(item);
     setTyped("");
     setAt(0);
   };
   return (
-    <div className={c.picker}>
+    <div className={inline ? c.pickerInline : c.picker}>
       <input
         className={s.input}
         type="search"
         role="combobox"
+        autoFocus={inline}
         aria-expanded={shown.length > 0}
         aria-controls={list}
         aria-activedescendant={shown[at] ? `${list}-${at}` : undefined}
@@ -131,17 +135,23 @@ export function Picker<T>({ label, placeholder, items, text, detail, id, onPick 
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
-            setAt((n) => Math.min(shown.length - 1, Math.max(0, n + (e.key === "ArrowDown" ? 1 : -1))));
+            const next = Math.min(shown.length - 1, Math.max(0, at + (e.key === "ArrowDown" ? 1 : -1)));
+            setAt(next);
+            document.getElementById(`${list}-${next}`)?.scrollIntoView({ block: "nearest" });
           } else if (e.key === "Enter" && shown[at]) {
             e.preventDefault();
             pick(shown[at]);
-          } else if (e.key === "Escape") setTyped("");
+          } else if (e.key === "Escape") {
+            if (typed) setTyped("");
+            else onClose?.();
+          }
         }}
       />
-      {q ? (
+      {q || inline ? (
         <ul id={list} role="listbox" aria-label={label} className={c.found}>
           {shown.map((item, i) => (
             <li key={id(item)} id={`${list}-${i}`} role="option" aria-selected={i === at} onMouseDown={(e) => e.preventDefault()} onMouseEnter={() => setAt(i)} onClick={() => pick(item)}>
+              {icon ? <span className={c.foundIcon}>{icon(item)}</span> : null}
               <span>{text(item)}</span>
               <span className={s.dim}>{detail(item)}</span>
             </li>

@@ -61,7 +61,7 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
         { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },
-        { id: "shops", label: "Shops", tool: "shops", address: "/shops" },
+        { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },
         { id: "xpcalc", label: "XP calculator", tool: "xpcalc", address: "/calculators/xp" },
         { id: "combatcalc", label: "Combat calculator", tool: "combatcalc", address: "/calculators/combat" },
       ],

@@ -188,6 +188,9 @@ type Pattern = {
   canon(match: RegExpMatchArray): { path: string; key: string | null } | null;
 };
 
+/** The filters both shop lists are narrowed by. */
+const SHOP_KEYS = ["q", "type", "world", "area", "sort", "dir", "page"];
+
 const plain = (path: string) => () => ({ path, key: null });
 
 const logOf = (match: RegExpMatchArray) => {
@@ -217,13 +220,13 @@ const PATTERNS: readonly Pattern[] = [
   {
     test: /^\/grounditems$/,
     kind: "grounditems",
-    keep: ["q", "area", "world", "level", "wild", "view", "sort", "dir", "page"],
+    keep: ["q", "area", "world", "level", "wild", "sort", "dir", "page"],
     canon: plain("/grounditems"),
   },
   { test: /^\/calculators\/xp$/, kind: "xpcalc", keep: XP_KEYS, canon: plain("/calculators/xp") },
   { test: /^\/calculators\/combat$/, kind: "combatcalc", keep: COMBAT_KEYS, canon: plain("/calculators/combat") },
-  { test: /^\/shops$/, kind: "shops", keep: ["q", "type", "world"], canon: plain("/shops") },
-  { test: /^\/shops\/items$/, kind: "shops", keep: ["q"], canon: () => ({ path: "/shops/items", key: "items" }) },
+  { test: /^\/shops$/, kind: "shops", keep: SHOP_KEYS, canon: plain("/shops") },
+  { test: /^\/shops\/items$/, kind: "shops", keep: SHOP_KEYS, canon: () => ({ path: "/shops/items", key: "items" }) },
   { test: /^\/shops\/about$/, kind: "shops", keep: [], canon: () => ({ path: "/shops/about", key: "about" }) },
   { test: /^\/shops\/([a-z0-9-]{1,64})$/, kind: "shops", keep: ["item"], canon: (m) => ({ path: `/shops/${m[1]}`, key: m[1] }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
@@ -282,7 +285,8 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   news: "/news",
   map: "/worldmap",
   grounditems: "/grounditems",
-  shops: "/shops",
+  // Most who come want a thing, not a shop.
+  shops: "/shops/items",
   xpcalc: "/calculators/xp",
   combatcalc: "/calculators/combat",
 };

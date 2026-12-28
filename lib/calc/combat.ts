@@ -70,7 +70,7 @@ export const gearOf = (id: number) => gearById.get(id);
 export const npcOf = (id: string) => npcById.get(id);
 
 export const BONUSES = ["Stab", "Slash", "Crush", "Magic", "Range", "Stab", "Slash", "Crush", "Magic", "Range", "Strength", "Prayer", "Ranged strength"] as const;
-const B = { stab: 0, slash: 1, crush: 2, magic: 3, ranged: 4, strength: 10, rangedStrength: 12 } as const;
+const B = { stab: 0, slash: 1, crush: 2, magic: 3, ranged: 4, strength: 10, prayer: 11, rangedStrength: 12 } as const;
 
 export type DamageType = "stab" | "slash" | "crush" | "ranged" | "magic";
 const DEFENCE: Record<DamageType, number> = { stab: 0, slash: 1, crush: 2, ranged: 3, magic: 4 };
@@ -454,6 +454,52 @@ export function wear(worn: readonly Gear[], gear: Gear): Gear[] {
     ...worn.filter((g) => g.slot !== gear.slot && !(gear.two && g.slot === "lefthand") && !(gear.slot === "lefthand" && g.two)),
     gear,
   ];
+}
+
+const METAL = ["full helm", "platebody", "platelegs", "kiteshield"];
+const metal = (name: string) => [name, METAL.map((piece) => `${name} ${piece}`)] as const;
+
+/** Armour worn together, by the names of its pieces. */
+export const SETS: readonly { readonly name: string; readonly gear: readonly Gear[] }[] = (
+  [
+    ...["Bronze", "Iron", "Steel", "Black", "Mithril", "Adamant", "Rune"].map(metal),
+    ["Dragon", ["Dragon med helm", "Dragon chainbody", "Dragon platelegs", "Dragon sq shield"]],
+    ["Leather", ["Leather cowl", "Leather body", "Leather chaps", "Leather vambraces", "Leather boots"]],
+    ["Studded leather", ["Coif", "Studded body", "Studded chaps", "Leather vambraces"]],
+    ["Green dragonhide", ["Coif", "Dragonhide body", "Dragonhide chaps", "Dragon vambraces"]],
+    ...["blue", "red", "black"].map((c) => [`${c[0].toUpperCase()}${c.slice(1)} dragonhide`, ["Coif", `Dragonhide body (${c})`, `Dragonhide chaps (${c})`, `Dragon vambraces (${c})`]] as const),
+    ["Splitbark", ["Splitbark helm", "Splitbark body", "Splitbark legs", "Splitbark gauntlets", "Splitbark greaves"]],
+  ] as (readonly [string, readonly string[]])[]
+).map(([name, pieces]) => ({ name, gear: pieces.flatMap((piece) => GEAR.find((g) => g.name === piece) ?? []) }));
+
+/** What a piece is worn for, in a few words. */
+export function worth(gear: Gear): string {
+  const [attack, defence] = [Math.max(...gear.b.slice(0, 5)), Math.max(...gear.b.slice(5, 10))];
+  const parts = [
+    [attack, "att"],
+    [gear.b[B.strength], "str"],
+    [gear.b[B.rangedStrength], "ranged str"],
+    [defence, "def"],
+    [gear.b[B.prayer], "prayer"],
+  ] as const;
+  return parts
+    .filter(([n]) => n > 0)
+    .slice(0, 2)
+    .map(([n, what]) => `+${n} ${what}`)
+    .join(", ");
+}
+
+/** What a slot can hold: what you can wear first, then by what it adds. */
+export function gearFor(slot: string, stats: Stats): Gear[] {
+  const sum = (g: Gear) => (slot === "righthand" ? Math.max(...g.b.slice(0, 5)) + g.b[B.strength] : g.b.reduce((a, b) => a + b, 0));
+  // A colour, a trim or a charge changes nothing here: one of each will do.
+  const seen = new Set<string>();
+  const once = GEAR.filter((g) => {
+    if (g.slot !== slot) return false;
+    const key = `${g.name.replace(/\s*\(.*$/, "")}|${g.b}|${g.kp ?? ""}`;
+    return !seen.has(key) && seen.add(key);
+  });
+  return once.sort((a, b) => Number(missing(a, stats).length > 0) - Number(missing(b, stats).length > 0) || sum(b) - sum(a));
 }
 
 export type Choice = { weapon: Gear; worn: Gear[]; ammo: Gear | null; best: Outcome };

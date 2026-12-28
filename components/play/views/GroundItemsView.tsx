@@ -1,14 +1,10 @@
 "use client";
 
-import { useState } from "react";
-
 import ItemIcon from "@/components/game/ItemIcon";
 import {
   AREAS,
   NAMED,
-  PAGE_ROWS,
   RULES,
-  SPAWNS,
   busyRespawn,
   defaultDir,
   filterSpawns,
@@ -17,8 +13,6 @@ import {
   onFreeWorlds,
   parseQuery,
   queryHref,
-  rollup,
-  sortItems,
   sortSpawns,
   type Query,
 } from "@/lib/ground-items/spawns";
@@ -26,12 +20,11 @@ import { formatNumber } from "@/lib/hiscores/format";
 import { spawnHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
+import { Choice, Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
-
-const ITEM_COUNT = new Set(SPAWNS.map((spawn) => spawn.id)).size;
 
 /**
  * Ground items as a tool: every spawn the map files lay down, searched in the
@@ -41,8 +34,7 @@ const ITEM_COUNT = new Set(SPAWNS.map((spawn) => spawn.id)).size;
  *
  * The address is the whole state, as on the website page, so a search can be
  * copied and shared. Changing a filter, a sort or a page puts the new address
- * in place (`ctx.replace`) rather than stepping the pane's back arrow; opening
- * an item's spawns from the item list is a step, so back returns to the list.
+ * in place (`ctx.replace`) rather than stepping the pane's back arrow.
  */
 export default function GroundItemsView({ ctx }: { ctx: ViewCtx }) {
   const query = parseQuery(Object.fromEntries(new URL(ctx.address, "http://x").searchParams));
@@ -50,9 +42,9 @@ export default function GroundItemsView({ ctx }: { ctx: ViewCtx }) {
   const matches = filterSpawns(query);
 
   return (
-    <ViewLinks key={ctx.address} ctx={ctx}>
+    <ViewLinks ctx={ctx}>
       <Filters query={query} set={set} />
-      {query.view === "items" ? <ItemList query={query} matches={matches} set={set} /> : <SpawnList query={query} matches={matches} set={set} />}
+      <SpawnList query={query} matches={matches} set={set} />
       <Notes />
     </ViewLinks>
   );
@@ -60,143 +52,34 @@ export default function GroundItemsView({ ctx }: { ctx: ViewCtx }) {
 
 type Patch = (patch: Partial<Query>) => void;
 
+const FLOORS = [["", "Any floor"], ["0", "Ground"], ["1", "1st floor"], ["2", "2nd floor"], ["3", "3rd floor"]] as const;
+const WORLDS = [["", "All worlds"], ["free", "On free worlds"], ["members", "Members only"]] as const;
+const WILD = [["", "In or out"], ["in", "In the Wilderness"], ["out", "Outside it"]] as const;
+const PLACES = [["", "Anywhere"], ...AREAS.map((area) => [area, area] as const)] as const;
+
 function Filters({ query, set }: { query: Query; set: Patch }) {
-  // The box is typed into freely and searched on Enter; the address only
-  // changes then, so typing never steps anything.
-  const [text, setText] = useState(query.q);
+  const on = [query.area, query.world, query.level === null ? "" : "floor", query.wild].filter(Boolean).length;
   return (
-    <div className={r.filters}>
-      <form
-        className={v.boardSearch}
-        onSubmit={(e) => {
-          e.preventDefault();
-          set({ q: text.trim().slice(0, 64) });
-        }}
-      >
-        <input
-          className={s.input}
-          type="search"
-          value={text}
-          maxLength={64}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Item name or id"
-          aria-label="Item name or id"
-          autoComplete="off"
-        />
-        <button type="submit" className={s.btn}>
-          Search
-        </button>
-      </form>
-      <select className={`${s.input} ${r.select}`} aria-label="Area" value={query.area} onChange={(e) => set({ area: e.target.value })}>
-        <option value="">Anywhere</option>
-        {AREAS.map((area) => (
-          <option key={area} value={area}>
-            {area}
-          </option>
-        ))}
-      </select>
-      <select className={`${s.input} ${r.select}`} aria-label="Worlds" value={query.world} onChange={(e) => set({ world: e.target.value as Query["world"] })}>
-        <option value="">All worlds</option>
-        <option value="free">On free worlds</option>
-        <option value="members">Members only</option>
-      </select>
-      <select
-        className={`${s.input} ${r.select}`}
-        aria-label="Floor"
-        value={query.level === null ? "" : String(query.level)}
-        onChange={(e) => set({ level: e.target.value === "" ? null : Number(e.target.value) })}
-      >
-        <option value="">Any floor</option>
-        <option value="0">Ground</option>
-        <option value="1">1st floor</option>
-        <option value="2">2nd floor</option>
-        <option value="3">3rd floor</option>
-      </select>
-      <select className={`${s.input} ${r.select}`} aria-label="Wilderness" value={query.wild} onChange={(e) => set({ wild: e.target.value as Query["wild"] })}>
-        <option value="">Wilderness or not</option>
-        <option value="in">In the Wilderness</option>
-        <option value="out">Outside it</option>
-      </select>
-      <div className={s.seg} role="tablist" aria-label="List">
-        {(
-          [
-            ["spawns", "Every spawn"],
-            ["items", "By item"],
-          ] as const
-        ).map(([view, label]) => (
-          <button
-            key={view}
-            type="button"
-            role="tab"
-            aria-selected={query.view === view}
-            onClick={() => {
-              if (query.view !== view) set({ view, sort: view === "items" ? "spawns" : "item", dir: defaultDir(view === "items" ? "spawns" : "item") });
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
+    <Finder value={query.q} label="Item name or ID" on={on} onSearch={(q) => set({ q })}>
+      <Choice label="Where" value={query.area} options={PLACES} onPick={(area) => set({ area })} />
+      <Choice label="Worlds" value={query.world} options={WORLDS} onPick={(world) => set({ world })} />
+      <Choice label="Floor" value={query.level === null ? "" : (String(query.level) as "0")} options={FLOORS} onPick={(level) => set({ level: level === "" ? null : Number(level) })} />
+      <Choice label="Wilderness" value={query.wild} options={WILD} onPick={(wild) => set({ wild })} />
+    </Finder>
   );
 }
 
-function SortHead({ query, sort, label, right, set }: { query: Query; sort: string; label: string; right?: boolean; set: Patch }) {
-  const current = query.sort === sort;
-  const dir = current ? (query.dir === 1 ? -1 : 1) : defaultDir(sort);
-  return (
-    <th className={right ? s.r : undefined} aria-sort={current ? (query.dir === 1 ? "ascending" : "descending") : undefined}>
-      <button type="button" className={`${r.sort} ${current ? r.sorted : ""}`} onClick={() => set({ sort, dir })}>
-        {label}
-        {current ? (query.dir === 1 ? " ▲" : " ▼") : null}
-      </button>
-    </th>
-  );
-}
-
-function Heading({ query, shown, of, noun, set }: { query: Query; shown: number; of: number; noun: [string, string]; set: Patch }) {
-  const filtered = Boolean(query.q || query.area || query.world || query.level !== null || query.wild);
-  return (
-    <p className={r.heading}>
-      {formatNumber(shown)} {shown === 1 ? noun[0] : noun[1]}
-      {filtered ? ` of ${formatNumber(of)}` : ""}
-      {query.q ? ` matching “${query.q}”` : ""}
-      {query.area ? ` in ${query.area}` : ""}
-      {filtered ? (
-        <>
-          {" · "}
-          <button type="button" className={s.linkBtn} onClick={() => set({ q: "", area: "", world: "", level: null, wild: "" })}>
-            Clear
-          </button>
-        </>
-      ) : null}
-    </p>
-  );
-}
-
-function Pager({ query, total, set }: { query: Query; total: number; set: Patch }) {
-  const pages = Math.max(1, Math.ceil(total / PAGE_ROWS));
-  if (pages === 1) return null;
-  const page = Math.min(query.page, pages);
-  return (
-    <div className={r.pager}>
-      <button type="button" className={s.btn} disabled={page <= 1} onClick={() => set({ page: page - 1 })}>
-        Previous
-      </button>
-      <span className={s.dim}>
-        Page {page} of {pages}
-      </span>
-      <button type="button" className={s.btn} disabled={page >= pages} onClick={() => set({ page: page + 1 })}>
-        Next
-      </button>
-    </div>
-  );
-}
-
-function pageOf<T>(rows: T[], query: Query): T[] {
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE_ROWS));
-  const page = Math.min(query.page, pages);
-  return rows.slice((page - 1) * PAGE_ROWS, page * PAGE_ROWS);
+/** The filters in words, since they may be out of sight. */
+function inWords(query: Query): string {
+  return [
+    query.q ? `matching “${query.q}”` : "",
+    query.area ? `in ${query.area}` : "",
+    query.world === "free" ? "on free worlds" : query.world === "members" ? "on members worlds only" : "",
+    query.level === null ? "" : query.level === 0 ? "on the ground floor" : `on floor ${query.level}`,
+    query.wild === "in" ? "in the Wilderness" : query.wild === "out" ? "outside the Wilderness" : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
 }
 
 const coins = (value: number | null) => (value === null ? <span className={s.faint}>–</span> : formatNumber(value));
@@ -210,10 +93,15 @@ function Respawn({ ticks, own }: { ticks: number; own: boolean }) {
 }
 
 function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<typeof filterSpawns>; set: Patch }) {
-  const rows = pageOf(sortSpawns(matches, query.sort, query.dir), query);
+  const rows = pageOf(sortSpawns(matches, query.sort, query.dir), query.page);
+  const words = inWords(query);
+  const head = (sort: string, label: string, right = false) => <SortHead by={query} sort={sort} label={label} right={right} first={defaultDir(sort)} set={set} />;
   return (
     <>
-      <Heading query={query} shown={matches.length} of={SPAWNS.length} noun={["spawn", "spawns"]} set={set} />
+      <Heading onClear={words ? () => set({ q: "", area: "", world: "", level: null, wild: "" }) : null}>
+        {formatNumber(matches.length)} {matches.length === 1 ? "spawn" : "spawns"}
+        {words ? ` ${words}` : " on the ground"}
+      </Heading>
       {matches.length === 0 ? (
         <p className={v.quiet}>Nothing lies on the ground that matches. Try fewer filters.</p>
       ) : (
@@ -222,17 +110,17 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
             <thead>
               <tr>
                 <th aria-label="Icon" />
-                <SortHead query={query} sort="item" label="Item" set={set} />
-                <SortHead query={query} sort="count" label="Qty" right set={set} />
-                <SortHead query={query} sort="area" label="Where" set={set} />
-                <SortHead query={query} sort="x" label="X" right set={set} />
-                <SortHead query={query} sort="z" label="Y" right set={set} />
-                <SortHead query={query} sort="level" label="Floor" right set={set} />
-                <SortHead query={query} sort="wild" label="Wild" right set={set} />
-                <SortHead query={query} sort="respawn" label="Respawn" right set={set} />
+                {head("item", "Item")}
+                {head("count", "Qty", true)}
+                {head("area", "Where")}
+                {head("x", "X", true)}
+                {head("z", "Y", true)}
+                {head("level", "Floor", true)}
+                {head("wild", "Wild", true)}
+                {head("respawn", "Respawn", true)}
                 <th>Worlds</th>
-                <SortHead query={query} sort="high" label="High" right set={set} />
-                <SortHead query={query} sort="low" label="Low" right set={set} />
+                {head("high", "High", true)}
+                {head("low", "Low", true)}
               </tr>
             </thead>
             <tbody>
@@ -249,7 +137,7 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
                     </td>
                     <td className={s.r}>{formatNumber(spawn.count)}</td>
                     <td className={r.name} title={spawn.dist === null ? NAMED[spawn.area] : `${spawn.dist} tiles from the label on the world map`}>
-                      <a className={v.a} href={spawnHref(spawn)}>
+                      <a className={v.a} href={spawnHref(spawn, item.name)}>
                         {spawn.area}
                       </a>
                     </td>
@@ -270,66 +158,7 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
           </table>
         </div>
       )}
-      <Pager query={query} total={matches.length} set={set} />
-    </>
-  );
-}
-
-function ItemList({ query, matches, set }: { query: Query; matches: ReturnType<typeof filterSpawns>; set: Patch }) {
-  const all = sortItems(rollup(matches), query.sort, query.dir);
-  const rows = pageOf(all, query);
-  return (
-    <>
-      <Heading query={query} shown={all.length} of={ITEM_COUNT} noun={["item", "items"]} set={set} />
-      {all.length === 0 ? (
-        <p className={v.quiet}>Nothing lies on the ground that matches. Try fewer filters.</p>
-      ) : (
-        <div className={`${s.well} ${r.scroll}`}>
-          <table className={`${s.table} ${r.table}`}>
-            <thead>
-              <tr>
-                <th aria-label="Icon" />
-                <SortHead query={query} sort="item" label="Item" set={set} />
-                <SortHead query={query} sort="spawns" label="Spawns" right set={set} />
-                <SortHead query={query} sort="total" label="Total" right set={set} />
-                <SortHead query={query} sort="respawn" label="Respawn" right set={set} />
-                <th>Worlds</th>
-                <SortHead query={query} sort="cost" label="Value" right set={set} />
-                <SortHead query={query} sort="high" label="High" right set={set} />
-                <SortHead query={query} sort="low" label="Low" right set={set} />
-                <th>Where</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id}>
-                  <td className={r.icon}>
-                    <ItemIcon id={row.id} size={24} />
-                  </td>
-                  <td className={r.name}>
-                    {/* A step, not a change of filter: back returns to this list. */}
-                    <a className={v.a} href={queryHref(query, { q: String(row.id), view: "spawns", sort: "area", dir: 1, page: 1 })}>
-                      {row.item.name}
-                    </a>
-                    {row.item.note ? <span className={s.dim}> (noted)</span> : null}
-                  </td>
-                  <td className={s.r}>{formatNumber(row.spawns)}</td>
-                  <td className={s.r}>{formatNumber(row.total)}</td>
-                  <td className={s.r}>
-                    <Respawn ticks={row.item.respawn} own={row.item.respawnSet} />
-                  </td>
-                  <td>{row.item.members ? <span className={s.dim}>Members</span> : "All"}</td>
-                  <td className={s.r}>{formatNumber(row.item.cost)}</td>
-                  <td className={s.r}>{coins(row.item.high)}</td>
-                  <td className={s.r}>{coins(row.item.low)}</td>
-                  <td className={r.where}>{row.areas.map(({ area, spawns }) => (spawns > 1 ? `${area} ×${spawns}` : area)).join("; ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      <Pager query={query} total={all.length} set={set} />
+      <Pager page={query.page} total={matches.length} onPage={(page) => set({ page })} />
     </>
   );
 }
