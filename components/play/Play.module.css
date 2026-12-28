@@ -1048,6 +1048,20 @@
   border: 0;
 }
 
+/* A phone's full screen: over the bars, under the app's menus and boxes. */
+.gameFull {
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+}
+
+/* The game never fills a phone's shape, so this corner is clear of it either way up. */
+.gameFullExit {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+
 /* an empty pane: what can go in it */
 .launch {
   flex: 1;
