@@ -13,8 +13,8 @@ describe("the map's address", () => {
       at: { x: 3222, z: 3218, zoom: 4 },
       items: "raw chicken",
       mark: ["Mining Site", "Pub/Bar", "Shrimps, sardine, herring"],
-      from: { x: 3222, z: 3218, level: 0 },
-      to: { x: 2965, z: 3378, level: 1 },
+      stops: [{ x: 3222, z: 3218, level: 0 }, { x: 2965, z: 3378, level: 1 }, { x: 3222, z: 3218, level: 0 }],
+      who: "lynx titan",
       off: ["run", "spells"],
       avoid: ["Prince Ali Rescue", "agility 5", "Grips' keyring"],
     };
@@ -25,9 +25,13 @@ describe("the map's address", () => {
   });
 
   it("reads nonsense as not set", () => {
-    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], from: null, to: null, off: [], avoid: [] });
+    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], stops: [], who: "", off: [], avoid: [] });
     expect(read("/worldmap?at=3222.3218.5").at).toBeNull();
     expect(mapHref({})).toBe("/worldmap");
+  });
+
+  it("still reads the two ends a route used to have", () => {
+    expect(read("/worldmap?from=3222.3218.0&to=2965.3378.1").stops).toEqual([{ x: 3222, z: 3218, level: 0 }, { x: 2965, z: 3378, level: 1 }]);
   });
 
   it("shows ground items unless told not to", () => {

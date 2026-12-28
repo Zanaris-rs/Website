@@ -267,7 +267,9 @@ function nickClass(nick: string, me: string | null): string {
 
 export function ChatPane({ ctx }: { ctx: PlayCtx }) {
   const chat = ctx.chat;
-  const [nick, setNick] = useState(ctx.settings.nick || (ctx.account ? displayName(ctx.account.username) : ""));
+  // Until one is typed it is your own name, which logging in brings.
+  const [typed, setNick] = useState<string | null>(ctx.settings.nick || null);
+  const nick = typed ?? (ctx.account ? displayName(ctx.account.username) : "");
   const [text, setText] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const lines = chat.lines[chat.room] ?? [];

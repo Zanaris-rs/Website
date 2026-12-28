@@ -43,7 +43,7 @@ const ICON_OF = (entry: SidebarEntry) => (entry.helper === "game" ? "/play/img/a
 export default function Sidebar({ sections, lit, folded, foldedForRoom, counts, onPick, onMenu, onHover, onFold, onFind, sheet = false }: Props) {
   const small = folded && !sheet;
   return (
-    <nav className={`${sb.sidebar} ${small ? sb.sidebarFolded : ""} ${sheet ? sb.sidebarSheet : ""}`} style={sheet ? undefined : { width: small ? 48 : 196 }} aria-label="Everything you can open">
+    <nav className={`${sb.sidebar} ${small ? sb.sidebarFolded : ""} ${sheet ? sb.sidebarSheet : ""}`} style={sheet ? undefined : { width: small ? 48 : 208 }} aria-label="Everything you can open">
       <div className={sb.sideHead}>
         <button type="button" className={sb.sideFind} title="Go to anything: a player, a clan, a page (Ctrl+K)" aria-label="Go to anything" onClick={onFind}>
           <I.Search size={14} />

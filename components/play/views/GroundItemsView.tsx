@@ -95,7 +95,7 @@ function Respawn({ ticks, own }: { ticks: number; own: boolean }) {
 function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<typeof filterSpawns>; set: Patch }) {
   const rows = pageOf(sortSpawns(matches, query.sort, query.dir), query.page);
   const words = inWords(query);
-  const head = (sort: string, label: string, right = false) => <SortHead by={query} sort={sort} label={label} right={right} first={defaultDir(sort)} set={set} />;
+  const head = (sort: string, label: string, right = false, className = "") => <SortHead by={query} sort={sort} label={label} right={right} className={className} first={defaultDir(sort)} set={set} />;
   return (
     <>
       <Heading onClear={words ? () => set({ q: "", area: "", world: "", level: null, wild: "" }) : null}>
@@ -111,16 +111,16 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
               <tr>
                 <th aria-label="Icon" />
                 {head("item", "Item")}
-                {head("count", "Qty", true)}
+                {head("count", "Qty", true, r.mid)}
                 {head("area", "Where")}
-                {head("x", "X", true)}
-                {head("z", "Y", true)}
-                {head("level", "Floor", true)}
-                {head("wild", "Wild", true)}
-                {head("respawn", "Respawn", true)}
-                <th>Worlds</th>
-                {head("high", "High", true)}
-                {head("low", "Low", true)}
+                {head("x", "X", true, r.wide)}
+                {head("z", "Y", true, r.wide)}
+                {head("level", "Floor", true, r.low)}
+                {head("wild", "Wild", true, r.low)}
+                {head("respawn", "Respawn", true, r.slim)}
+                <th className={r.mid}>Worlds</th>
+                {head("high", "High", true, r.low)}
+                {head("low", "Low", true, r.low)}
               </tr>
             </thead>
             <tbody>
@@ -135,22 +135,22 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
                       {item.name}
                       {item.note ? <span className={s.dim}> (noted)</span> : null}
                     </td>
-                    <td className={s.r}>{formatNumber(spawn.count)}</td>
+                    <td className={`${s.r} ${r.mid}`}>{formatNumber(spawn.count)}</td>
                     <td className={r.name} title={spawn.dist === null ? NAMED[spawn.area] : `${spawn.dist} tiles from the label on the world map`}>
                       <a className={v.a} href={spawnHref(spawn, item.name)}>
                         {spawn.area}
                       </a>
                     </td>
-                    <td className={s.r}>{spawn.x}</td>
-                    <td className={s.r}>{spawn.z}</td>
-                    <td className={s.r}>{spawn.level}</td>
-                    <td className={s.r}>{spawn.wild || <span className={s.faint}>–</span>}</td>
-                    <td className={s.r}>
+                    <td className={`${s.r} ${r.wide}`}>{spawn.x}</td>
+                    <td className={`${s.r} ${r.wide}`}>{spawn.z}</td>
+                    <td className={`${s.r} ${r.low}`}>{spawn.level}</td>
+                    <td className={`${s.r} ${r.low}`}>{spawn.wild || <span className={s.faint}>–</span>}</td>
+                    <td className={`${s.r} ${r.slim}`}>
                       <Respawn ticks={item.respawn} own={item.respawnSet} />
                     </td>
-                    <td>{onFreeWorlds(spawn) ? "All" : <span className={s.dim}>Members</span>}</td>
-                    <td className={s.r}>{coins(item.high)}</td>
-                    <td className={s.r}>{coins(item.low)}</td>
+                    <td className={r.mid}>{onFreeWorlds(spawn) ? "All" : <span className={s.dim}>Members</span>}</td>
+                    <td className={`${s.r} ${r.low}`}>{coins(item.high)}</td>
+                    <td className={`${s.r} ${r.low}`}>{coins(item.low)}</td>
                   </tr>
                 );
               })}

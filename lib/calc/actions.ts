@@ -1,4 +1,3 @@
-import { NPCS } from "./combat";
 import type { SkillKey, XpQuery } from "./query";
 import data from "./xp.json";
 
@@ -7,24 +6,13 @@ export type Action = { name: string; item: number | null; level: number; xp: num
 
 const ACTIONS = data as Readonly<Record<string, readonly Action[]>>;
 
-/**
- * A skill's actions. The fighting skills' are kills: 4 XP for each point of
- * damage in the skill being trained, 1.33 in Hitpoints whatever the style.
- */
+/** A skill's actions; the fighting skills have none, but monsters (`training.ts`). */
 export function actionsFor(skill: SkillKey): readonly Action[] {
-  if (skill in ACTIONS) return ACTIONS[skill];
-  const rate = skill === "hitpoints" ? 13.3 : 40;
-  return NPCS.filter((n) => n.key !== "black_knight_titan").map((n) => ({
-    name: `${n.name}${n.level > 0 ? ` (level ${n.level})` : ""}`,
-    item: null,
-    level: 1,
-    xp: (n.hp * rate * (n.xp ?? 1000)) / 1000,
-    members: false,
-  }));
+  return ACTIONS[skill] ?? [];
 }
 
 /** A skill's actions as the address narrows and sorts them; `level` is the one its XP reaches. */
-export function chosenActions(q: XpQuery, level: number): Action[] {
+export function chosenActions(q: Omit<XpQuery, "xp">, level: number): Action[] {
   const text = q.q.toLowerCase();
   const key = (a: Action) => (q.sort === "xp" ? a.xp : q.sort === "name" ? a.name : a.level);
   return actionsFor(q.skill)

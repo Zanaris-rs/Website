@@ -1,24 +1,27 @@
 "use client";
 
-import { useState } from "react";
-
-import { AREAS, areaOf, OFF, type MapQuery, type Spot } from "@/lib/map/areas";
-import type { Leg, Options, Route } from "@/lib/nav/route";
-import { TICK_MS } from "@/lib/nav/route";
-import type { PlayAccount } from "@/lib/play/account";
+import SkillIcon from "@/components/game/SkillIcon";
 import { SKILLS } from "@/lib/calc/query";
+import { AREAS, areaOf, MAX_STOPS, OFF, type MapQuery, type Spot } from "@/lib/map/areas";
+import { statOfCategory } from "@/lib/skills/icons";
+import type { Leg, Route } from "@/lib/nav/route";
+import { TICK_MS } from "@/lib/nav/route";
 
 import { duration, LevelsFrom, Picker } from "../calc/parts";
+import type { Levels } from "../calc/useLevels";
 import s from "../Play.module.css";
 import m from "./Map.module.css";
 import type { MapInfo } from "./tiles";
 import type { RouteState } from "./useRoute";
 
+/** The skills a way can ask for. */
+const ROUTE_SKILLS = SKILLS.filter(([key]) => ["agility", "magic", "thieving", "mining", "strength", "ranged", "prayer", "cooking", "crafting", "fishing"].includes(key));
+
 type Place = MapInfo["labels"][number];
-export type End = "from" | "to";
 
 const time = (ticks: number) => duration((ticks * TICK_MS) / 1000);
-const OFF_LABELS: Readonly<Record<(typeof OFF)[number], string>> = { run: "Run", members: "Members", spells: "Teleport spells", jewellery: "Teleport jewellery" };
+const OFF_LABELS: Readonly<Record<(typeof OFF)[number], string>> = { run: "Run", members: "Members", spells: "Teleport spells", jewellery: "Teleport jewellery", levels: "Only at these levels" };
+const sum = (routes: readonly Route[], of: "ticks" | "tiles") => routes.reduce((n, r) => n + r[of], 0);
 
 /** Where a spot is: the map's own label nearest it, when one is near. */
 export function nameSpot(spot: Spot, places: readonly Place[]): string {
@@ -44,98 +47,118 @@ function stepText(leg: Leg, next: Leg | undefined, run: boolean, places: readonl
   return `${leg.verb.replaceAll("-", " ")} ${leg.thing}${where && !/^\d/.test(where) ? `, to ${where.replace(/^Near /, "near ")}` : ""}`;
 }
 
-export default function RoutePanel({
-  query,
-  set,
-  state,
-  places,
-  picking,
-  setPicking,
-  onShow,
-  onLevels,
-  haveLevels,
-  account,
-  onRetry,
-}: {
+type Props = {
   query: MapQuery;
   set: (patch: Partial<MapQuery>) => void;
   state: RouteState;
   places: readonly Place[];
-  picking: End | null;
-  setPicking: (end: End | null) => void;
+  levels: Levels;
   onShow: (spot: Spot) => void;
-  onLevels: (levels: Options["levels"]) => void;
-  haveLevels: boolean;
-  account: PlayAccount | null;
+  onStop: (spot: Spot) => void;
   onRetry: () => void;
-}) {
+};
+
+/**
+ * The route planner. While it is open a click on the map adds a stop, so a
+ * route is as many clicks as it has stops; they are listed here in order.
+ */
+export default function RoutePanel({ query, set, state, places, levels, onShow, onStop, onRetry }: Props) {
+  const { stops } = query;
+  const swap = (i: number, j: number) => {
+    const next = [...stops];
+    [next[i], next[j]] = [next[j], next[i]];
+    set({ stops: next });
+  };
+  const routes = state.kind === "found" ? state.routes : null;
+  const needs = [...new Map((routes ?? []).flatMap((r) => r.needs.map((n) => [n.key, n] as const))).values()];
+  const toggle = (o: (typeof OFF)[number]) => (
+    <label key={o}>
+      <input type="checkbox" checked={!query.off.includes(o)} onChange={(e) => set({ off: e.target.checked ? query.off.filter((x) => x !== o) : [...query.off, o] })} /> {OFF_LABELS[o]}
+    </label>
+  );
   return (
     <div className={m.panel} data-panel>
-      {(["from", "to"] as const).map((end) => {
-        const spot = query[end];
-        return (
-          <div key={end} className={m.end}>
-            <span className={s.dim}>{end === "from" ? "From" : "To"}</span>
-            {spot ? (
-              <>
-                <button type="button" className={s.linkBtn} onClick={() => onShow(spot)}>
-                  {nameSpot(spot, places)}
-                </button>
-                <button type="button" className={s.linkBtn} aria-label={`Clear ${end}`} onClick={() => set({ [end]: null })}>
-                  Clear
-                </button>
-              </>
-            ) : (
-              <>
-                <Picker
-                  label={end === "from" ? "Start of the route" : "End of the route"}
-                  placeholder="Place name"
-                  items={places}
-                  id={(p) => `${p.name}-${p.x}-${p.z}`}
-                  text={(p) => p.name}
-                  detail={(p) => AREAS[areaOf(p.x, p.z)]?.name.toLowerCase()}
-                  onPick={(p) => {
-                    const to = { x: p.x, z: p.z, level: 0 };
-                    set({ [end]: to });
-                    onShow(to);
-                  }}
-                />
-                <button type="button" className={s.linkBtn} aria-pressed={picking === end} onClick={() => setPicking(picking === end ? null : end)}>
-                  {picking === end ? "Click the map…" : "On the map"}
-                </button>
-              </>
-            )}
-          </div>
-        );
-      })}
-      {query.from && query.to ? (
-        <button type="button" className={s.linkBtn} onClick={() => set({ from: query.to, to: query.from })}>
-          Swap them
-        </button>
-      ) : null}
-
-      <div className={m.toggles}>
-        {OFF.map((o) => (
-          <label key={o}>
-            <input type="checkbox" checked={!query.off.includes(o)} onChange={(e) => set({ off: e.target.checked ? query.off.filter((x) => x !== o) : [...query.off, o] })} /> {OFF_LABELS[o]}
-          </label>
-        ))}
-      </div>
-
-      {query.avoid.length > 0 ? (
-        <p className={m.chips}>
-          <span className={s.dim}>Without:</span>
-          {query.avoid.map((a) => (
-            <button key={a} type="button" title="Allow it again" onClick={() => set({ avoid: query.avoid.filter((x) => x !== a) })}>
-              {a} ×
+      <ol className={m.stops}>
+        {stops.map((stop, i) => (
+          <li key={i}>
+            <span className={`${m.stop} ${i === 0 ? m.first : i === stops.length - 1 ? m.last : ""}`}>{i + 1}</span>
+            <button type="button" className={`${s.linkBtn} ${m.stopName}`} title="Show it on the map" onClick={() => onShow(stop)}>
+              {nameSpot(stop, places)}
             </button>
-          ))}
+            <button type="button" className={m.small} aria-label={`Move stop ${i + 1} up`} title="Sooner" disabled={i === 0} onClick={() => swap(i, i - 1)}>
+              ▲
+            </button>
+            <button type="button" className={m.small} aria-label={`Move stop ${i + 1} down`} title="Later" disabled={i === stops.length - 1} onClick={() => swap(i, i + 1)}>
+              ▼
+            </button>
+            <button type="button" className={m.small} aria-label={`Remove stop ${i + 1}`} title="Remove" onClick={() => set({ stops: stops.filter((_, j) => j !== i) })}>
+              ×
+            </button>
+          </li>
+        ))}
+        {stops.length < MAX_STOPS ? (
+          <li>
+            <span className={m.stop}>{stops.length + 1}</span>
+            <Picker
+              label={stops.length === 0 ? "Where the route starts" : "Next stop"}
+              placeholder={stops.length === 0 ? "Start: click the map, or a name" : "Next: click the map, or a name"}
+              items={places}
+              id={(p) => `${p.name}-${p.x}-${p.z}`}
+              text={(p) => p.name}
+              detail={(p) => AREAS[areaOf(p.x, p.z)]?.name.toLowerCase()}
+              onPick={(p) => {
+                const spot = { x: p.x, z: p.z, level: 0 };
+                onStop(spot);
+                onShow(spot);
+              }}
+            />
+          </li>
+        ) : null}
+      </ol>
+      {stops.length > 0 ? (
+        <p className={m.links}>
+          {stops.length > 1 ? (
+            <>
+              <button type="button" className={s.linkBtn} onClick={() => set({ stops: [...stops].reverse() })}>
+                Turn it round
+              </button>
+              {stops.length < MAX_STOPS && String(Object.values(stops[0])) !== String(Object.values(stops.at(-1)!)) ? (
+                <button type="button" className={s.linkBtn} onClick={() => set({ stops: [...stops, stops[0]] })}>
+                  And back
+                </button>
+              ) : null}
+            </>
+          ) : null}
+          <button type="button" className={s.linkBtn} onClick={() => set({ stops: [], avoid: [] })}>
+            Clear
+          </button>
         </p>
       ) : null}
 
+      <section className={m.can}>
+        <h3 className={s.h3}>What you can use</h3>
+        <LevelsFrom levels={levels} onWho={(who) => set({ who })} />
+        {levels.level && !query.off.includes("levels") ? (
+          <p className={m.levels}>
+            {ROUTE_SKILLS.map(([skill, name, category]) => (
+              <span key={skill} title={name}>
+                <SkillIcon stat={statOfCategory(category)} />
+                {levels.level!(skill)}
+              </span>
+            ))}
+          </p>
+        ) : null}
+        <div className={m.toggles}>{OFF.map(toggle)}</div>
+      </section>
+
       <div aria-live="polite">
         {state.kind === "looking" ? <p className={s.dim}>Finding the quickest way…</p> : null}
-        {state.kind === "nowhere" ? <p>No way there{query.avoid.length > 0 || query.off.length > 0 || haveLevels ? " with these settings" : " that this map knows of"}.</p> : null}
+        {state.kind === "nowhere" ? (
+          <p className={s.warn}>
+            No way from {state.leg + 1} to {state.leg + 2}
+            {query.avoid.length > 0 || query.off.length > 0 || (levels.level !== null && !query.off.includes("levels")) ? " with these settings" : " that this map knows of"}.
+          </p>
+        ) : null}
         {state.kind === "failed" ? (
           <p>
             The route data didn’t load.{" "}
@@ -144,10 +167,43 @@ export default function RoutePanel({
             </button>
           </p>
         ) : null}
-        {state.kind === "found" ? <Steps places={places} route={state.route} run={!query.off.includes("run")} onShow={onShow} onAvoid={(key) => set({ avoid: [...query.avoid, key] })} /> : null}
+        {routes ? (
+          <p className={m.total}>
+            <b>{time(sum(routes, "ticks"))}</b> <span className={s.dim}>{sum(routes, "tiles").toLocaleString("en-GB")} tiles on foot</span>
+          </p>
+        ) : null}
+        {needs.length > 0 ? (
+          <p className={m.chips}>
+            <span className={s.dim}>You need:</span>
+            {needs.map((n) => (
+              <button key={n.key} type="button" title="Find a way without it" onClick={() => set({ avoid: [...query.avoid, n.key] })}>
+                {n.label} ×
+              </button>
+            ))}
+          </p>
+        ) : null}
+        {query.avoid.length > 0 ? (
+          <p className={m.chips}>
+            <span className={s.dim}>Without:</span>
+            {query.avoid.map((a) => (
+              <button key={a} type="button" title="Allow it again" onClick={() => set({ avoid: query.avoid.filter((x) => x !== a) })}>
+                {a} ×
+              </button>
+            ))}
+          </p>
+        ) : null}
+        {routes?.map((route, i) => (
+          <section key={i}>
+            {routes.length > 1 ? (
+              <h3 className={m.leg}>
+                {i + 1} to {i + 2} <span>{time(route.ticks)}</span>
+              </h3>
+            ) : null}
+            <Steps places={places} route={route} run={!query.off.includes("run")} onShow={onShow} />
+          </section>
+        ))}
       </div>
 
-      <Levels account={account} onLevels={onLevels} haveLevels={haveLevels} />
       <details className={m.about}>
         <summary>What this counts</summary>
         <p>
@@ -159,61 +215,17 @@ export default function RoutePanel({
   );
 }
 
-function Steps({ places, route, run, onShow, onAvoid }: { places: readonly Place[]; route: Route; run: boolean; onShow: (spot: Spot) => void; onAvoid: (key: string) => void }) {
+function Steps({ places, route, run, onShow }: { places: readonly Place[]; route: Route; run: boolean; onShow: (spot: Spot) => void }) {
   return (
-    <>
-      <p className={m.total}>
-        <b>{time(route.ticks)}</b> <span className={s.dim}>({route.tiles.toLocaleString("en-GB")} tiles on foot)</span>
-      </p>
-      {route.needs.length > 0 ? (
-        <p className={m.chips}>
-          <span className={s.dim}>You need:</span>
-          {route.needs.map((n) => (
-            <button key={n.key} type="button" title="Find a way without it" onClick={() => onAvoid(n.key)}>
-              {n.label} ×
-            </button>
-          ))}
-        </p>
-      ) : null}
-      <ol className={m.steps}>
-        {route.legs.map((leg, i) => (
-          <li key={i}>
-            <button type="button" onClick={() => onShow(leg.kind === "walk" ? leg.from : leg.to)}>
-              {stepText(leg, route.legs[i + 1], run, places)}
-            </button>
-            <span className={s.dim}>{time(leg.ticks)}</span>
-          </li>
-        ))}
-      </ol>
-    </>
-  );
-}
-
-function Levels({ account, onLevels, haveLevels }: { account: PlayAccount | null; onLevels: (levels: Options["levels"]) => void; haveLevels: boolean }) {
-  const [open, setOpen] = useState(false);
-  if (!open) {
-    return (
-      <button type="button" className={s.linkBtn} onClick={() => setOpen(true)}>
-        {haveLevels ? "Levels are being checked" : "Only shortcuts I have the levels for"}
-      </button>
-    );
-  }
-  return (
-    <div>
-      <LevelsFrom
-        account={account}
-        onSkills={(skills) => {
-          const levels: Record<string, number> = {};
-          // Off the hiscores means too low to be ranked: taken as level 1.
-          for (const [key, , category] of SKILLS) levels[key] = skills.find((k) => k.category === category)?.level ?? 1;
-          onLevels(levels);
-        }}
-      />
-      {haveLevels ? (
-        <button type="button" className={s.linkBtn} onClick={() => onLevels({})}>
-          Stop checking levels
-        </button>
-      ) : null}
-    </div>
+    <ol className={m.steps}>
+      {route.legs.map((leg, i) => (
+        <li key={i}>
+          <button type="button" onClick={() => onShow(leg.kind === "walk" ? leg.from : leg.to)}>
+            {stepText(leg, route.legs[i + 1], run, places)}
+          </button>
+          <span className={s.dim}>{time(leg.ticks)}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

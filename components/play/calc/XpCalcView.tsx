@@ -1,39 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import SkillIcon from "@/components/game/SkillIcon";
 import { statOfCategory } from "@/lib/skills/icons";
 import ItemIcon from "@/components/game/ItemIcon";
 import { actionsFor, actionsLeft, chosenActions, type Action } from "@/lib/calc/actions";
-import { levelForXp, MAX_LEVEL, MAX_XP, xpForLevel } from "@/lib/calc/levels";
-import { parseXp, SKILLS, xpHref, type SkillKey, type XpQuery } from "@/lib/calc/query";
-import type { PlayerResponse } from "@/lib/hiscores/api";
+import { COMBAT_STATS, levelForXp, MAX_LEVEL, MAX_XP, xpForLevel, type Stats } from "@/lib/calc/levels";
+import { combatHref, parseXp, SKILLS, xpHref, type XpQuery } from "@/lib/calc/query";
+import { chosenPrey, isFighting, kitFor, preyFor, type FightingSkill, type Prey } from "@/lib/calc/training";
 import { mapHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
-import { Choice, Finder, Heading, SortHead } from "../views/Finder";
+import { Choice, Finder, Heading, SortHead, Tabs } from "../views/Finder";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import r from "../views/Reference.module.css";
 import v from "../views/Views.module.css";
 import c from "./Calc.module.css";
 import { count, fromTenths, LevelsFrom, NumberBox } from "./parts";
+import { useLevels } from "./useLevels";
 
-const FIGHTING = new Set<SkillKey>(["attack", "strength", "defence", "hitpoints", "ranged"]);
-
+const WAYS = [["spells", "Spells"], ["monsters", "Monsters"]] as const;
 const WORLDS = [["", "All worlds"], ["free", "Free worlds"], ["members", "Members only"]] as const;
 const LEVELS = [["", "Any level"], ["1", "Up to mine"]] as const;
 
 /**
- * How many of anything reach a level. The address holds the skill, the XP and
- * the goal; a player's other skills are kept here, so changing skill after a
- * look-up brings that skill's XP with it.
+ * How many of anything reach a level. Your own XP is there from the start
+ * when you are signed in, for whichever skill is chosen; the address holds
+ * the skill, the goal, and an XP that was typed over it.
  */
 export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
-  const query = parseXp(new URL(ctx.address, "http://x").searchParams);
-  const [known, setKnown] = useState<PlayerResponse["skills"]>([]);
-  const set = (patch: Partial<XpQuery>) => ctx.replace(xpHref({ ...query, ...patch }));
+  const asked = parseXp(new URL(ctx.address, "http://x").searchParams);
+  const levels = useLevels(ctx.account, asked.who);
+  const skill = asked.skill;
+  const query = { ...asked, xp: asked.xp ?? levels.xp(skill) ?? (skill === "hitpoints" ? xpForLevel(10) : 0) };
+  const set = (patch: Partial<XpQuery>) => ctx.replace(xpHref({ ...asked, ...patch }));
 
   const level = levelForXp(query.xp);
   const to = Math.max(query.to ?? 0, Math.min(MAX_LEVEL, level + 1));
@@ -42,9 +44,9 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
   const from = xpForLevel(level);
   const part = goal > from ? Math.min(1, (query.xp - from) / (goal - from)) : 1;
 
-  const xpOf = (skill: SkillKey, skills = known) => skills.find((k) => k.category === SKILLS.find(([key]) => key === skill)![2])?.xp;
-  const fighting = FIGHTING.has(query.skill);
-  const actions = chosenActions(query, level);
+  // Magic is trained both ways, so it has both lists.
+  const fighting = isFighting(skill) && (skill !== "magic" || asked.fight);
+  const actions = fighting ? [] : chosenActions(query, level);
   const kinds = [...new Set(actionsFor(query.skill).flatMap((a) => a.group ?? []))];
   const grouped = kinds.length > 1;
   const on = [query.kind, query.world, query.can].filter(Boolean).length;
@@ -57,7 +59,7 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
     <ViewLinks ctx={ctx}>
       <div className={c.skills} role="tablist" aria-label="Skill">
         {SKILLS.map(([key, name, category]) => (
-          <button key={key} type="button" role="tab" aria-selected={key === query.skill} title={name} aria-label={name} onClick={() => set({ skill: key, xp: xpOf(key) ?? 0, to: null, q: "", kind: "" })}>
+          <button key={key} type="button" role="tab" aria-selected={key === query.skill} title={name} aria-label={name} onClick={() => set({ skill: key, xp: null, to: null, q: "", kind: "", sort: "level", dir: 1 })}>
             <SkillIcon stat={statOfCategory(category)} />
           </button>
         ))}
@@ -77,14 +79,7 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
           To level
           <NumberBox label="The level you want" value={to} low={2} high={MAX_LEVEL} onValue={(n) => set({ to: n })} />
         </label>
-        <LevelsFrom
-          account={ctx.account}
-          onSkills={(skills) => {
-            setKnown(skills);
-            const xp = xpOf(query.skill, skills);
-            if (xp !== undefined) set({ xp, to: query.to !== null && query.to > levelForXp(xp) ? query.to : null });
-          }}
-        />
+        <LevelsFrom levels={levels} changed={asked.xp !== null} onWho={(who) => set({ who, xp: null, to: null })} />
       </div>
 
       {left > 0 ? (
@@ -100,17 +95,18 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
         <p className={c.left}>Level {level}, with nothing left to train.</p>
       )}
 
-      <Finder value={query.q} label={fighting ? "Monster" : "Find a way to train"} max={40} on={on} onSearch={(q) => set({ q })}>
-        {fighting ? null : (
-          <>
+      {skill === "magic" ? <Tabs label="Train by" value={fighting ? "monsters" : "spells"} options={WAYS} onPick={(way) => set({ fight: way === "monsters", q: "", kind: "", sort: "level", dir: 1 })} /> : null}
+      {fighting ? (
+        <Monsters q={query} level={level} left={left} to={to} stats={levels.stats} set={set} typed={asked.xp !== null} />
+      ) : (
+        <>
+      <Finder value={query.q} label="Find a way to train" max={40} on={on} onSearch={(q) => set({ q })}>
             {grouped ? <Choice label="Kind" value={query.kind} options={[["", "Every kind"], ...kinds.map((kind) => [kind, kind] as const)]} onPick={(kind) => set({ kind })} /> : null}
             <Choice label="Worlds" value={query.world} options={WORLDS} onPick={(world) => set({ world })} />
             <Choice label="Level" value={query.can ? "1" : ""} options={LEVELS} onPick={(can) => set({ can: can === "1" })} />
-          </>
-        )}
       </Finder>
       <Heading onClear={words ? () => set({ q: "", kind: "", world: "", can: false }) : null}>
-        {actions.length} {fighting ? (actions.length === 1 ? "monster" : "monsters") : actions.length === 1 ? "way to train" : "ways to train"}
+        {actions.length} {actions.length === 1 ? "way to train" : "ways to train"}
         {words ? ` ${words}` : ""}
       </Heading>
 
@@ -121,31 +117,37 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
           <table className={`${s.table} ${r.table}`}>
             <thead>
               <tr>
-                {fighting ? null : (
-                  <>
-                    <th aria-label="Icon" />
-                    {head("level", "Level", true)}
-                  </>
-                )}
-                {head("name", fighting ? "Kill" : "Action")}
-                {grouped ? <th>Kind</th> : null}
+                <th aria-label="Icon" />
+                {head("level", "Level", true)}
+                {head("name", "Action")}
+                {grouped ? <th className={r.low}>Kind</th> : null}
                 {head("xp", "XP each", true)}
-                <th className={s.r}>To level {to}</th>
+                <th className={`${s.r} ${r.slim}`}>To level {to}</th>
               </tr>
             </thead>
             <tbody>
               {actions.map((a, i) => (
-                <Row key={`${a.name}-${a.level}-${i}`} action={a} fighting={fighting} onKind={grouped ? (kind) => set({ kind }) : null} level={level} left={actionsLeft(query.xp, goal, a)} />
+                <Row key={`${a.name}-${a.level}-${i}`} action={a} onKind={grouped ? (kind) => set({ kind }) : null} level={level} left={actionsLeft(query.xp, goal, a)} />
               ))}
             </tbody>
           </table>
         </div>
       )}
 
+        </>
+      )}
+
       <details className={r.notes}>
         <summary>Where these numbers come from</summary>
         <p>Every level and XP amount is read from the game’s own content, so it is what this server pays. Dimmed rows are above your level.</p>
-        {FIGHTING.has(query.skill) ? (
+        {fighting ? (
+          <p>
+            Monsters are listed best first: by the XP an hour they pay somebody at your levels, fighting with the usual gear for them and no prayer or potion, with up to half as much again for good
+            drops. It counts a few seconds to reach the next one, and longer where only a few stand; not food, or the walk there. Loot is the average kill at the game’s own prices, without clue scrolls.
+            Dimmed monsters are well above your combat level.
+          </p>
+        ) : null}
+        {fighting ? (
           <p>
             A kill pays for the damage it takes: 4 XP a hitpoint in the skill you train, 1.33 in Hitpoints. Training on Controlled splits it three ways, and Longrange splits it between Ranged and
             Defence.
@@ -160,15 +162,11 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
   );
 }
 
-function Row({ action, fighting, onKind, level, left }: { action: Action; fighting: boolean; onKind: ((kind: string) => void) | null; level: number; left: number }) {
+function Row({ action, onKind, level, left }: { action: Action; onKind: ((kind: string) => void) | null; level: number; left: number }) {
   return (
     <tr className={action.level > level ? c.above : undefined}>
-      {fighting ? null : (
-        <>
-          <td className={r.icon}>{action.item === null ? null : <ItemIcon id={action.item} size={24} />}</td>
-          <td className={s.r}>{action.level}</td>
-        </>
-      )}
+      <td className={r.icon}>{action.item === null ? null : <ItemIcon id={action.item} size={24} />}</td>
+      <td className={s.r}>{action.level}</td>
       <td className={r.name}>
         {action.at ? (
           <a className={v.a} title="See it on the map" href={mapHref({ at: { x: action.at[0], z: action.at[1], zoom: 8 } })}>
@@ -185,7 +183,7 @@ function Row({ action, fighting, onKind, level, left }: { action: Action; fighti
         ) : null}
       </td>
       {onKind ? (
-        <td>
+        <td className={r.low}>
           {action.group ? (
             <button type="button" className={r.sort} title={`Only ${action.group.toLowerCase()}`} onClick={() => onKind(action.group!)}>
               {action.group}
@@ -194,7 +192,100 @@ function Row({ action, fighting, onKind, level, left }: { action: Action; fighti
         </td>
       ) : null}
       <td className={s.r}>{fromTenths(action.xp)}</td>
-      <td className={s.r}>{count(left)}</td>
+      <td className={`${s.r} ${r.slim}`}>{count(left)}</td>
     </tr>
+  );
+}
+
+const PAGE = 40;
+const plural = (n: number) => (n === 1 ? "monster" : "monsters");
+
+/** What to fight for a skill, best to train on first. */
+function Monsters({ q, level, left, to, stats, typed, set }: { q: XpQuery; level: number; left: number; to: number; stats: Stats | null; typed: boolean; set: (patch: Partial<XpQuery>) => void }) {
+  const skill = q.skill as FightingSkill;
+  // With nobody's levels to go by, the others are taken to be as high.
+  const you = JSON.stringify(Object.fromEntries(COMBAT_STATS.map((stat) => [stat, stat === skill ? level : (stats?.[stat] ?? Math.max(stat === "hitpoints" ? 10 : 1, level))])));
+  const all = useMemo(() => preyFor(skill, JSON.parse(you) as Stats), [skill, you]);
+  const kit = useMemo(() => kitFor(skill, JSON.parse(you) as Stats), [skill, you]);
+  const [shown, setShown] = useState(PAGE);
+  const prey = chosenPrey(all, q);
+  const on = [q.world, q.can].filter(Boolean).length;
+  const words = [q.q ? `matching “${q.q}”` : "", q.world === "free" ? "on free worlds" : q.world === "members" ? "for members only" : "", q.can ? "at your level" : ""].filter(Boolean).join(", ");
+  const head = (sort: XpQuery["sort"], label: string, className = "", first: 1 | -1 = -1) => (
+    <SortHead by={q} sort={sort} label={label} right={sort !== "name"} className={className} first={first} set={(order) => set({ sort: order.sort as XpQuery["sort"], dir: order.dir })} />
+  );
+  const fight = (p: Prey) =>
+    combatHref({ stats: JSON.parse(you) as Stats, typed: typed || stats === null, who: q.who, potion: "", attackPrayer: 100, strengthPrayer: 100, charge: false, garlic: false, ...kit, npc: p.npc });
+  return (
+    <>
+      <Finder value={q.q} label="Find a monster" max={40} on={on} onSearch={(text) => set({ q: text })}>
+        <Choice label="Worlds" value={q.world} options={WORLDS} onPick={(world) => set({ world })} />
+        <Choice label="Level" value={q.can ? "1" : ""} options={LEVELS} onPick={(can) => set({ can: can === "1" })} />
+      </Finder>
+      <Heading onClear={words ? () => set({ q: "", world: "", can: false }) : null}>
+        {prey.length} {plural(prey.length)}
+        {words ? ` ${words}` : ""}
+        {q.sort === "level" ? (
+          ", best first"
+        ) : (
+          <>
+            {" · "}
+            <button type="button" className={s.linkBtn} onClick={() => set({ sort: "level", dir: 1 })}>
+              Best first
+            </button>
+          </>
+        )}
+      </Heading>
+      {prey.length === 0 ? (
+        <p className={v.quiet}>Nothing matches. Try fewer filters.</p>
+      ) : (
+        <div className={`${s.well} ${r.scroll}`}>
+          <table className={`${s.table} ${r.table}`}>
+            <thead>
+              <tr>
+                {head("name", "Monster", "", 1)}
+                {head("hour", "XP an hour")}
+                <th className={r.mid}>Weakest to</th>
+                {head("hp", "Hp", r.low, 1)}
+                {head("loot", "Loot an hour", r.mid)}
+                {head("xp", "XP each", r.low)}
+                <th className={`${s.r} ${r.slim}`}>To level {to}</th>
+                <th className={r.low} aria-label="Map" />
+              </tr>
+            </thead>
+            <tbody>
+              {prey.slice(0, shown).map((p) => (
+                <tr key={p.npc.id} className={p.tough ? c.above : undefined}>
+                  <td className={r.name}>
+                    <a className={v.a} title="Work out the fight" href={fight(p)}>
+                      {p.npc.name}
+                    </a>{" "}
+                    <span className={s.dim}>{p.npc.level}</span>
+                  </td>
+                  <td className={`${s.r} ${c.key}`}>{count(p.hour)}</td>
+                  <td className={r.mid}>{p.weak.length === 0 ? <span className={s.faint}>any</span> : p.weak.length > 3 ? "all but magic" : p.weak.join(", ")}</td>
+                  <td className={`${s.r} ${r.low}`}>{p.npc.hp}</td>
+                  <td className={`${s.r} ${r.mid}`}>{p.loot < 1 ? "–" : `${count(p.loot)} gp`}</td>
+                  <td className={`${s.r} ${r.low}`}>{fromTenths(p.xp)}</td>
+                  <td className={`${s.r} ${r.slim}`}>{count(Math.ceil((left * 10) / p.xp))}</td>
+                  <td className={r.low}>
+                    {p.npc.at ? (
+                      <a className={v.a} href={mapHref({ at: { x: p.npc.at[0], z: p.npc.at[1], zoom: 4 } })}>
+                        Map
+                      </a>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {prey.length > shown ? (
+        <button type="button" className={`${s.linkBtn} ${c.all}`} onClick={() => setShown(prey.length)}>
+          Show all {prey.length}
+        </button>
+      ) : null}
+    </>
   );
 }

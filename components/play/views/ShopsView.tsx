@@ -61,7 +61,7 @@ export default function ShopsView({ ctx }: { ctx: ViewCtx }) {
   return (
     <ViewLinks ctx={ctx}>
       <div className={r.shops}>
-        <nav className={`${s.seg} ${v.segLinks} ${r.sections}`} aria-label="Shops">
+        <nav className={`${s.seg} ${r.sections}`} aria-label="Shops">
           <a href={other("/shops/items")} aria-current={list === "items" ? "page" : undefined}>
             Find an item
           </a>
@@ -135,8 +135,8 @@ function Where({ shop }: { shop: Shop }) {
 function OfferList({ filter, words, clear, set }: ListProps) {
   const offers = searchOffers(filter);
   const items = new Set(offers.map((offer) => offer.item.obj)).size;
-  const head = (sort: (typeof ITEM_SORTS)[number], label: string, right = false) => (
-    <SortHead by={filter} sort={sort} label={label} right={right} first={sort === "count" ? -1 : 1} set={set} />
+  const head = (sort: (typeof ITEM_SORTS)[number], label: string, right = false, className = "") => (
+    <SortHead by={filter} sort={sort} label={label} right={right} className={className} first={sort === "count" ? -1 : 1} set={set} />
   );
   return (
     <>
@@ -154,10 +154,10 @@ function OfferList({ filter, words, clear, set }: ListProps) {
                 <th aria-label="Icon" />
                 {head("item", "Item")}
                 {head("price", "You pay", true)}
-                {head("count", "Stock", true)}
+                {head("count", "Stock", true, r.mid)}
                 {head("shop", "Shop")}
-                {head("area", "Where")}
-                <th>Worlds</th>
+                {head("area", "Where", false, r.low)}
+                <th className={r.wide}>Worlds</th>
               </tr>
             </thead>
             <tbody>
@@ -166,17 +166,17 @@ function OfferList({ filter, words, clear, set }: ListProps) {
                   <td className={r.icon}>{item.id === null ? null : <ItemIcon id={item.id} size={24} />}</td>
                   <td>{item.name}</td>
                   <td className={`${s.r} ${r.price}`}>{formatNumber(buy)}</td>
-                  <td className={s.r}>{formatNumber(line.count)}</td>
+                  <td className={`${s.r} ${r.mid}`}>{formatNumber(line.count)}</td>
                   <td>
                     <a className={v.a} href={`${shopHref(shop)}?item=${encodeURIComponent(item.obj)}`}>
                       {shop.title}
                     </a>
                     {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
                   </td>
-                  <td>
+                  <td className={r.low}>
                     <Where shop={shop} />
                   </td>
-                  <td>{shop.members === null ? "?" : shop.members || item.members ? <span className={s.dim}>Members</span> : "All"}</td>
+                  <td className={r.wide}>{shop.members === null ? "?" : shop.members || item.members ? <span className={s.dim}>Members</span> : "All"}</td>
                 </tr>
               ))}
             </tbody>
@@ -191,8 +191,8 @@ function OfferList({ filter, words, clear, set }: ListProps) {
 
 function ShopList({ filter, words, clear, set }: ListProps) {
   const shops = searchShops(filter);
-  const head = (sort: (typeof SHOP_SORTS)[number], label: string, right = false) => (
-    <SortHead by={filter} sort={sort} label={label} right={right} first={sort === "items" ? -1 : 1} set={set} />
+  const head = (sort: (typeof SHOP_SORTS)[number], label: string, right = false, className = "") => (
+    <SortHead by={filter} sort={sort} label={label} right={right} className={className} first={sort === "items" ? -1 : 1} set={set} />
   );
   return (
     <>
@@ -209,9 +209,9 @@ function ShopList({ filter, words, clear, set }: ListProps) {
               <tr>
                 {head("shop", "Shop")}
                 {head("items", "Items", true)}
-                <th>Kept by</th>
+                <th className={r.low}>Kept by</th>
                 {head("area", "Where")}
-                <th>Worlds</th>
+                <th className={r.wide}>Worlds</th>
               </tr>
             </thead>
             <tbody>
@@ -225,11 +225,11 @@ function ShopList({ filter, words, clear, set }: ListProps) {
                     {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
                   </td>
                   <td className={s.r}>{shop.stock.length}</td>
-                  <td>{keepers(shop).join(", ")}</td>
+                  <td className={r.low}>{keepers(shop).join(", ")}</td>
                   <td>
                     <Where shop={shop} />
                   </td>
-                  <td>{shop.members === null ? "?" : shop.members ? <span className={s.dim}>Members</span> : "All"}</td>
+                  <td className={r.wide}>{shop.members === null ? "?" : shop.members ? <span className={s.dim}>Members</span> : "All"}</td>
                 </tr>
               ))}
             </tbody>
@@ -312,10 +312,10 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
               <th>Item</th>
               <th className={s.r}>Cost</th>
               <th className={s.r}>Stock</th>
-              <th className={s.r}>+1 every</th>
+              <th className={`${s.r} ${r.low}`}>+1 every</th>
               <th className={s.r}>You pay</th>
-              <th className={s.r}>Shop pays</th>
-              <th className={s.r}>Last one</th>
+              <th className={`${s.r} ${r.mid}`}>Shop pays</th>
+              <th className={`${s.r} ${r.wide}`}>Last one</th>
             </tr>
           </thead>
           <tbody>
@@ -333,10 +333,10 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
                   {x.costDeclared ? "" : "†"}
                 </td>
                 <td className={s.r}>{formatNumber(x.count)}</td>
-                <td className={`${s.r} ${r.name}`}>{ticks(x.rate)}</td>
+                <td className={`${s.r} ${r.name} ${r.low}`}>{ticks(x.rate)}</td>
                 <td className={s.r}>{formatNumber(buyPrice(x.cost, shop, x.count, x.count))}</td>
-                <td className={s.r}>{formatNumber(sellPrice(x.cost, shop, x.count, x.count))}</td>
-                <td className={s.r}>{formatNumber(buyPrice(x.cost, shop, 1, x.count))}</td>
+                <td className={`${s.r} ${r.mid}`}>{formatNumber(sellPrice(x.cost, shop, x.count, x.count))}</td>
+                <td className={`${s.r} ${r.wide}`}>{formatNumber(buyPrice(x.cost, shop, 1, x.count))}</td>
               </tr>
             ))}
           </tbody>

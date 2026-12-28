@@ -5,19 +5,22 @@ import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useS
 import ItemIcon from "@/components/game/ItemIcon";
 import { formatRespawn, isCalled, itemOf, onFreeWorlds, queryHref, parseQuery, SPAWNS, type Spawn } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";
-import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, parseMap, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
+import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, MAX_STOPS, parseMap, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
 import { kindsOf, sortsAt, type Kind, type Point } from "@/lib/map/kinds";
-import type { Options, Route } from "@/lib/nav/route";
+import type { Route } from "@/lib/nav/route";
+
+import { SKILLS } from "@/lib/calc/query";
 
 import { Picker } from "../calc/parts";
+import { useLevels } from "../calc/useLevels";
 import s from "../Play.module.css";
-import { LiveSearch } from "../views/Finder";
+import { LiveSearch, Tabs } from "../views/Finder";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import v from "../views/Views.module.css";
 import m from "./Map.module.css";
 import PlacesPanel from "./PlacesPanel";
-import RoutePanel, { nameSpot, type End } from "./RoutePanel";
+import RoutePanel, { nameSpot } from "./RoutePanel";
 import { hasFailed, labelsAt, mapInfo, onlyZoom, onTiles, retry, spanAt, tile, type MapInfo } from "./tiles";
 import { useRoute } from "./useRoute";
 
@@ -59,16 +62,17 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const [info, setInfo] = useState<MapInfo[] | null>(null);
   const [opened, setPanel] = useState<"route" | "places" | "none" | null>(null);
   // Open for a route the address brings, until it is opened or shut by hand.
-  const panel = opened ?? (query.from !== null || query.to !== null ? "route" : "none");
-  const [picking, setPicking] = useState<End | null>(null);
+  const panel = opened ?? (query.stops.length > 0 ? "route" : "none");
   const [menu, setMenu] = useState<Menu | null>(null);
   const [hover, setHover] = useState<(Under & { at: Beside }) | null>(null);
-  const [levels, setLevels] = useState<Options["levels"]>({});
   const [tries, setTries] = useState(0);
   const failed = useSyncExternalStore(onTiles, hasFailed, () => false);
 
-  const found = useRoute(query, levels, tries);
-  const route = found.kind === "found" ? found.route : null;
+  const levels = useLevels(ctx.account, query.who);
+  const known = levels.level ? JSON.stringify(SKILLS.map(([key]) => [key, levels.level!(key)])) : "[]";
+  const can = useMemo(() => Object.fromEntries(JSON.parse(known) as [string, number][]), [known]);
+  const found = useRoute(query, can, tries);
+  const routes = found.kind === "found" ? found.routes : null;
   const matches = useMemo(() => (query.items === null ? [] : SPAWNS.filter((x) => isCalled(x, query.items!))), [query.items]);
   const spawns = useMemo(() => matches.filter((x) => areaOf(x.x, x.z) === area), [matches, area]);
   // Item pictures would cover the whole world from high up, so a long list is dots there.
@@ -109,13 +113,14 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     const cam = camera.current;
     if (under.current !== cam.zoom) drawLand(g, cam, w, h, under.current, true);
     if (drawLand(g, cam, w, h, cam.zoom, false)) under.current = cam.zoom;
-    if (route) drawRoute(g, cam, w, h, route, area);
-    for (const [end, spot] of [["from", query.from], ["to", query.to]] as const) {
-      if (spot && areaOf(spot.x, spot.z) === area) drawEnd(g, toScreen(cam, w, h, spot.x + 0.5, spot.z + 0.5), end);
-    }
+    for (const route of routes ?? []) drawRoute(g, cam, w, h, route, area);
     drawPlaces(g, cam, w, h);
     drawSpawns(g, cam, w, h);
     drawMarked(g, cam, w, h);
+    drawFlash(g, cam, w, h);
+    query.stops.forEach((stop, i) => {
+      if (areaOf(stop.x, stop.z) === area) drawStop(g, toScreen(cam, w, h, stop.x + 0.5, stop.z + 0.5), i, query.stops.length);
+    });
     for (const label of labelsAt(area, cam.zoom) ?? []) {
       const [x, y] = toScreen(cam, w, h, label.x, label.z);
       if (x > -200 && y > -100 && x < w + 200 && y < h + 100) g.drawImage(label.picture, x + label.dx, y + label.dy);
@@ -206,6 +211,29 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     }
   }
 
+  /** Rings that close in on what was just picked, for a moment, so it is found without the map moving. */
+  const flash = useRef<{ at: readonly { x: number; z: number }[]; from: number } | null>(null);
+  const FLASH = 900;
+  const flashAt = (at: readonly { x: number; z: number }[]) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    flash.current = { at, from: performance.now() };
+    redraw();
+  };
+  function drawFlash(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    if (!flash.current) return;
+    const part = (performance.now() - flash.current.from) / FLASH;
+    if (part >= 1) {
+      flash.current = null;
+      return;
+    }
+    g.globalAlpha = 1 - part * 0.6;
+    for (const p of flash.current.at) {
+      if (areaOf(p.x, p.z) === area) ring(g, ...toScreen(cam, w, h, p.x + 0.5, p.z + 0.5), 12 + 30 * (1 - part) ** 2, "#ffff00");
+    }
+    g.globalAlpha = 1;
+    requestAnimationFrame(redraw);
+  }
+
   useEffect(() => {
     painter.current = paint;
     redraw();
@@ -290,7 +318,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     // Compared as read, since the pane keeps addresses in its own spelling.
     if (mapHref(query) === mapHref(parseMap(new URL(written.current, "http://x").searchParams))) return;
     written.current = ctx.address;
-    if (query.from || query.to) setPanel(null);
+    if (query.stops.length > 0) setPanel(null);
     if (query.at) move({ x: query.at.x + 0.5, z: query.at.z + 0.5, zoom: query.at.zoom }, areaOf(query.at.x, query.at.z));
   });
   useEffect(() => {
@@ -403,20 +431,29 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     const [x, z] = toWorld(camera.current, c.clientWidth, c.clientHeight, px, py).map(Math.floor);
     const spot = { x, z, level: 0 };
     if (areaOf(x, z) !== area) return;
-    if (picking) {
-      set({ [picking]: spot });
-      setPicking(null);
-      setMenu(null);
-      return;
-    }
     if (menu) {
       setMenu(null);
       return;
     }
-    const on = whatIsAt(px, py);
-    const item = on.spawns[0];
-    setMenu({ at: beside(px, py, c), spot: item ? { x: item.x, z: item.z, level: item.level } : spot, ...on });
+    // With the route planner open, a click is a stop.
+    if (panel === "route") addStop(whatIsAt(px, py).spawns[0] ?? spot);
+    else openMenu(c, px, py);
   }
+
+  function openMenu(c: HTMLCanvasElement, px: number, py: number) {
+    const [x, z] = toWorld(camera.current, c.clientWidth, c.clientHeight, px, py).map(Math.floor);
+    if (areaOf(x, z) !== area) return;
+    const on = whatIsAt(px, py);
+    const { level, ...at } = on.spawns[0] ?? { x, z, level: 0 };
+    setHover(null);
+    setMenu({ at: beside(px, py, c), spot: { x: at.x, z: at.z, level }, ...on });
+  }
+
+  const addStop = ({ x, z, level }: Spot) => {
+    if (query.stops.length < MAX_STOPS) set({ stops: [...query.stops, { x, z, level }] });
+    setPanel("route");
+    setMenu(null);
+  };
 
   function onKeyDown(e: React.KeyboardEvent) {
     const { x, z, zoom } = camera.current;
@@ -429,28 +466,29 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       "+": () => zoomBy(1),
       "=": () => zoomBy(1),
       "-": () => zoomBy(-1),
-      Escape: () => (setMenu(null), setPicking(null)),
+      Escape: () => setMenu(null),
     };
     if (e.ctrlKey || e.metaKey || !steps[e.key]) return;
     e.preventDefault();
     steps[e.key]();
   }
 
-  // The whole route, once, when it is found and none of it is on screen.
-  const reveal = useEffectEvent((r: Route) => {
+  // The route, once, when it is found and none of its stops is on screen.
+  const reveal = useEffectEvent((stops: readonly Spot[]) => {
     const c = canvas.current;
     if (!c) return;
-    const seen = [r.from, r.to].some((t) => {
+    const seen = stops.some((t) => {
       if (areaOf(t.x, t.z) !== areaRef.current) return false;
       const [px, py] = toScreen(camera.current, c.clientWidth, c.clientHeight, t.x, t.z);
       const [l, top, right, b] = inSight();
       return px > l && py > top && px < right && py < b;
     });
-    if (!seen) show(r.from);
+    if (!seen && stops.length > 0) show(stops[0]);
   });
   useEffect(() => {
-    if (route) reveal(route);
-  }, [route]);
+    if (routes) reveal(query.stops);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when a route is found
+  }, [routes]);
 
   /* --- the pane ---------------------------------------------------------- */
 
@@ -468,12 +506,32 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       return x > l && y > t && x < r && y < b;
     });
     const to = near(here) ?? all[0];
-    if (to && (evenIfSeen || !seen)) show(to);
+    if (to && (evenIfSeen || !seen)) show(to, camera.current.zoom);
   };
+  /** Marks a kind, or stops marking it. The map stays where it is: the rings flash, and the panel's arrows go to them. */
   const toggle = (kind: Kind) => {
     const on = query.mark.includes(kind.name);
     set({ mark: on ? query.mark.filter((name) => name !== kind.name) : [...query.mark, kind.name] });
-    if (!on) goNear(kind.at);
+    if (!on) flashAt(kind.at);
+    // Marked again later, it starts from the nearest again.
+    else setStepped(Object.fromEntries(Object.entries(stepped).filter(([name]) => name !== kind.name)));
+  };
+  /** Each kind's places in the order they are gone through: from the nearest, on this part of the map first. */
+  const tours = useRef(new Map<string, readonly Point[]>());
+  const [stepped, setStepped] = useState<Readonly<Record<string, number>>>({});
+  const step = (kind: Kind, by: 1 | -1) => {
+    const { x, z } = camera.current;
+    let tour = tours.current.get(kind.name);
+    if (!tour || stepped[kind.name] === undefined) {
+      const far = (p: Point) => (areaOf(p.x, p.z) === area ? 0 : 1e6) + Math.hypot(p.x - x, p.z - z);
+      tour = [...kind.at].sort((a, b) => far(a) - far(b));
+      tours.current.set(kind.name, tour);
+    }
+    const was = stepped[kind.name] ?? (by === 1 ? -1 : 0);
+    const now = (was + by + tour.length) % tour.length;
+    setStepped({ ...stepped, [kind.name]: now });
+    show(tour[now], camera.current.zoom);
+    flashAt([tour[now]]);
   };
   const press = (which: "route" | "places") => setPanel(panel === which ? "none" : which);
   const symbols = info?.[area].symbols.map((x) => x.src) ?? [];
@@ -498,25 +556,19 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
             Route
           </button>
         </div>
-        <div className={s.seg} role="tablist" aria-label="Part of the world">
-          {AREAS.map((a, i) => (
-            <button
-              key={a.name}
-              type="button"
-              role="tab"
-              aria-selected={i === area}
-              onClick={() => {
-                if (i === area) return;
-                // Dungeons lie 6400 north of what is above them.
-                const { x, z, zoom } = camera.current;
-                const same = area + i === 1 ? { x, z: z + (i === 1 ? 6400 : -6400) } : { x: a.home[0], z: a.home[1] };
-                move({ ...same, zoom }, i);
-              }}
-            >
-              {a.name}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          label="Part of the world"
+          value={String(area)}
+          options={AREAS.map((a, i) => [String(i), a.name] as const)}
+          onPick={(key) => {
+            const i = Number(key);
+            if (i === area) return;
+            // Dungeons lie 6400 north of what is above them.
+            const { x, z, zoom } = camera.current;
+            const same = area + i === 1 ? { x, z: z + (i === 1 ? 6400 : -6400) } : { x: AREAS[i].home[0], z: AREAS[i].home[1] };
+            move({ ...same, zoom }, i);
+          }}
+        />
         <div className={m.items}>
           <label>
             <input type="checkbox" checked={query.items !== null} onChange={(e) => set({ items: e.target.checked ? "" : null })} /> Ground items
@@ -537,7 +589,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       <div ref={host} className={m.body}>
         <canvas
           ref={canvas}
-          className={`${m.canvas} ${picking ? m.picking : ""}`}
+          className={`${m.canvas} ${panel === "route" ? m.picking : ""}`}
           tabIndex={0}
           role="application"
           aria-label="World map. Arrow keys move it, plus and minus zoom."
@@ -546,21 +598,25 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onPointerLeave={() => setHover(null)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            const box = e.currentTarget.getBoundingClientRect();
+            // A press held on a touch screen asks for this too, and is no longer a drag or a tap.
+            pointers.current.clear();
+            openMenu(e.currentTarget, e.clientX - box.left, e.clientY - box.top);
+          }}
           onKeyDown={onKeyDown}
         />
-        {panel === "places" ? <PlacesPanel kinds={kinds} marked={query.mark} symbols={symbols} onToggle={toggle} onClear={() => set({ mark: [] })} /> : null}
+        {panel === "places" ? <PlacesPanel kinds={kinds} marked={query.mark} symbols={symbols} onToggle={toggle} onStep={step} at={stepped} onClear={() => set({ mark: [] })} /> : null}
         {panel === "route" ? (
           <RoutePanel
             query={query}
             set={set}
             state={found}
             places={places}
-            picking={picking}
-            setPicking={setPicking}
-            onShow={show}
-            onLevels={setLevels}
-            haveLevels={Object.keys(levels).length > 0}
-            account={ctx.account}
+            levels={levels}
+            onShow={(spot) => (show(spot), flashAt([spot]))}
+            onStop={addStop}
             onRetry={() => setTries((n) => n + 1)}
           />
         ) : null}
@@ -609,20 +665,28 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
             <p className={s.dim}>
               {menu.spot.x}, {menu.spot.z}
             </p>
-            {(["from", "to"] as const).map((end) => (
+            <div className={m.acts}>
+              {query.stops.length > 0 && query.stops.length < MAX_STOPS ? (
+                <button type="button" onClick={() => addStop(menu.spot)}>
+                  {query.stops.length === 1 ? "Route to here" : "Add as the last stop"}
+                </button>
+              ) : null}
               <button
-                key={end}
                 type="button"
-                className={s.linkBtn}
                 onClick={() => {
-                  set({ [end]: menu.spot });
+                  set({ stops: [menu.spot, ...query.stops.slice(1)] });
                   setPanel("route");
                   setMenu(null);
                 }}
               >
-                Route {end} here
+                {query.stops.length === 0 ? "Start a route here" : "Start the route here instead"}
               </button>
-            ))}
+              {query.stops.length > 0 ? (
+                <button type="button" onClick={() => (set({ stops: [], avoid: [] }), setMenu(null))}>
+                  Clear the route
+                </button>
+              ) : null}
+            </div>
           </div>
         ) : null}
       </div>
@@ -680,12 +744,18 @@ function ring(g: CanvasRenderingContext2D, x: number, y: number, radius: number,
   }
 }
 
-function drawEnd(g: CanvasRenderingContext2D, [x, y]: [number, number], end: End) {
-  g.fillStyle = end === "from" ? "#04a800" : "#ff0000";
+/** A stop, by its number: green to start, red to finish. */
+function drawStop(g: CanvasRenderingContext2D, [x, y]: [number, number], i: number, count: number) {
+  g.fillStyle = i === 0 ? "#047800" : i === count - 1 ? "#c00000" : "#5a4a20";
   g.beginPath();
-  g.arc(x, y, 5, 0, Math.PI * 2);
+  g.arc(x, y, 9, 0, Math.PI * 2);
   g.fill();
-  ring(g, x, y, 6, "#fff");
+  ring(g, x, y, 9, "#fff");
+  g.fillStyle = "#fff";
+  g.font = "700 11px Arial, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(String(i + 1), x, y + 0.5);
 }
 
 function drawRoute(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number, route: Route, area: number) {

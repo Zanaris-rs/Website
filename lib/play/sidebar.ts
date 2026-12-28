@@ -58,6 +58,11 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "game", label: "The game", tool: "worlds", helper: "game" },
         { id: "chat", label: "Chat", tool: "chat", helper: "chat" },
         { id: "worlds", label: "Worlds", tool: "worlds", helper: "worlds" },
+      ],
+    },
+    {
+      title: "Tools",
+      entries: [
         { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
         { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },

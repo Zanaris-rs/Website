@@ -35,7 +35,7 @@ export default function RecordsView({ ctx }: { ctx: ViewCtx }) {
   return (
     <ViewLinks key={ctx.address} ctx={ctx}>
       <div className={v.boardTop}>
-        <nav className={`${s.seg} ${v.segLinks}`} aria-label="Record length">
+        <nav className={s.seg} aria-label="Record length">
           {RECORD_DURATIONS.map((entry) => (
             <a key={entry.seconds} href={boardHref({ durationSeconds: entry.seconds, category })} aria-current={entry.seconds === durationSeconds ? "page" : undefined}>
               {entry.label}
