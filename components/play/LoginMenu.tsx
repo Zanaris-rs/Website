@@ -118,7 +118,7 @@ export default function LoginMenu({
       <div className={s.menuH}>Log in to zanaris.rs</div>
       <form onSubmit={onSubmit} className={s.col} style={{ padding: "4px 14px 10px" }}>
         <p className={`${s.p} ${s.small} ${s.dim}`}>
-          For your messages, invites and Adventurer Log. The game asks for your password again on its own screen.
+          The same name and password as the game. It opens your Adventurer Log, clan and messages here and names you in chat; the game still logs in on its own screen.
         </p>
         <label className={s.lbl}>
           Username
