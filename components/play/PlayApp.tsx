@@ -11,6 +11,7 @@ import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
 import { watchLogWrites } from "@/lib/play/log-writes";
+import { PHONE_QUERY, SHRINK_QUERY, placeGame } from "@/lib/play/game-frame";
 import { installRefreshGuard } from "@/lib/play/refresh-guard";
 import { ARRIVAL_KEY, type ArrivalStep, arrivalAfter, arrivalStep } from "@/lib/play/arrival";
 import {
@@ -209,11 +210,17 @@ const OWNER_PAGE_NAMES: Record<string, string> = {
   settings: "Log settings",
 };
 
-/** Below this width the app shows one pane at a time. */
-const PHONE_QUERY = "(max-width: 719.98px)";
+/** A phone, either way up: the app shows one pane at a time. */
 const isPhoneNow = () => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches;
 function subscribePhone(onChange: () => void) {
   const query = window.matchMedia(PHONE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+/** The game is shrunk to its pane, never cropped: a finger can't scroll it. */
+const isShrinkNow = () => typeof window !== "undefined" && window.matchMedia(SHRINK_QUERY).matches;
+function subscribeShrink(onChange: () => void) {
+  const query = window.matchMedia(SHRINK_QUERY);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
@@ -290,6 +297,9 @@ export default function PlayApp(props: Props) {
     setPhoneAsked((was) => [leafId, ...was.filter((id) => id !== leafId)].slice(0, 40));
   }, []);
   const phoneLeaf = phone ? phoneShown(tab, phoneAsked) : null;
+  const shrink = useSyncExternalStore(subscribeShrink, isShrinkNow, () => false);
+  /** On a phone, the game asked to cover the whole app. Only styles change, so it keeps running. */
+  const [gameFull, setGameFull] = useState(false);
   const narrow = useSyncExternalStore(subscribeNarrow, isNarrowNow, () => false);
   const stripRef = useRef<HTMLElement>(null);
   const phoneLeafId = phoneLeaf?.id ?? null;
@@ -653,12 +663,15 @@ export default function PlayApp(props: Props) {
 
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [rect, setRect] = useState<Box | null>(null);
+  /** The app's own size, which the game has when it covers it. */
+  const [appSize, setAppSize] = useState<Size>({ width: 0, height: 0 });
 
   const measure = useCallback(() => {
     const app = appRef.current;
     if (!app || !slot) return;
     const a = app.getBoundingClientRect();
     const r = slot.getBoundingClientRect();
+    setAppSize((cur) => (cur.width === a.width && cur.height === a.height ? cur : { width: a.width, height: a.height }));
     const next = { left: r.left - a.left, top: r.top - a.top, width: r.width, height: r.height };
     setRect((cur) =>
       cur && cur.left === next.left && cur.top === next.top && cur.width === next.width && cur.height === next.height ? cur : next,
@@ -1865,6 +1878,17 @@ export default function PlayApp(props: Props) {
     (!phone || phoneLeaf?.content === "game") &&
     // Another pane filling the tab covers the game's.
     (maximised === null || maximised.content === "game");
+  const gameCovers = gameFull && phone && gameVisible;
+  const gameAt = rect ? placeGame(gameCovers ? appSize : rect, shrink) : null;
+  const gameStyle: React.CSSProperties | undefined =
+    gameAt && gameAt.scale < 1
+      ? {
+          width: gameAt.width,
+          height: gameAt.height,
+          transform: `translate(${gameAt.left}px, ${gameAt.top}px) scale(${gameAt.scale})`,
+          transformOrigin: "0 0",
+        }
+      : undefined;
 
   const trailMenuAt = (leafId: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -1931,12 +1955,17 @@ export default function PlayApp(props: Props) {
                 · as <b>{displayName(account.username)}</b>
               </span>
             ) : null}
-            {rect && (rect.width < GAME_CLIENT.x - 1 || rect.height < GAME_CLIENT.y - 1.5) ? (
+            {!shrink && rect && (rect.width < GAME_CLIENT.x - 1 || rect.height < GAME_CLIENT.y - 1.5) ? (
               <button type="button" className={s.cropped} onClick={fitTheGame} title="The game draws at 765×503, so part of it is cut off here. Click to fit this pane to the game, or choose Auto Sizing under the game to shrink it to fit.">
                 cropped · fit
               </button>
             ) : null}
             <span className={s.psp} />
+            {phone ? (
+              <button type="button" className={s.paneTextBtn} title="Show only the game" onClick={() => setGameFull(true)}>
+                Full screen
+              </button>
+            ) : null}
             <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
               <img src={iconFor("worlds")} alt="" />
             </button>
@@ -2657,9 +2686,9 @@ export default function PlayApp(props: Props) {
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && !arriving && game && gameSrc ? (
         <div
-          className={s.gameFrame}
+          className={`${s.gameFrame} ${gameCovers ? s.gameFull : ""}`}
           style={
-            rect
+            gameCovers ? undefined : rect
               ? {
                   left: rect.left,
                   top: rect.top,
@@ -2673,7 +2702,12 @@ export default function PlayApp(props: Props) {
           aria-hidden={!gameVisible}
         >
           {/* Keyed on the address: a world switch is a new frame, never a navigation of this one. */}
-          <iframe key={gameSrc} src={gameSrc} title="The game" allow="autoplay; fullscreen" tabIndex={gameVisible ? 0 : -1} />
+          <iframe key={gameSrc} src={gameSrc} title="The game" allow="autoplay; fullscreen" tabIndex={gameVisible ? 0 : -1} style={gameStyle} />
+          {gameCovers ? (
+            <button type="button" className={`${s.btn} ${s.gameFullExit}`} onClick={() => setGameFull(false)}>
+              Exit full screen
+            </button>
+          ) : null}
         </div>
       ) : null}
 
