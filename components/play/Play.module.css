@@ -6,6 +6,11 @@
  * edge above and left, near-black below and right), sunk wells, gold pixel
  * headings, Arial for data. The pixel face is for names and buttons only: in
  * it a 5 reads as an S, so numbers stay in Arial.
+ *
+ * The colours in `.app` are 2004 stone's. A theme (`lib/play/themes.ts`)
+ * puts its own over them from a style element of its own, so every colour
+ * here is one of those variables, or follows one, and never a literal stone
+ * shade; black and white are the exceptions, as in the kit.
  */
 
 @font-face {
@@ -37,18 +42,33 @@
   --menu: #2a2620;
   --tab-down: #332d24;
   --outline: #3a3428;
+  /* What the game's frame sits on, as the kit paints its window before a page draws. */
+  --window: #17120d;
   /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
   --hov: rgba(101, 92, 75, 0.4);
   --lit-hov: #726853;
   --red-hov: #bd1408;
   --px: "Pixelify Sans", "Trebuchet MS", Arial, sans-serif;
+  /* A theme's picture (`lib/play/themes.ts`), shown under the ink; none in every built-in. */
+  --picture: none;
+  --picture-size: auto;
+  --picture-repeat: no-repeat;
 
   position: fixed;
   inset: 0;
   z-index: 0;
   display: flex;
   flex-direction: column;
-  background: var(--ink);
+  /*
+   * The ink over the picture over the window colour. Without a picture the
+   * ink is solid and this is just the ink; with one, every surface is
+   * see-through by the theme's amount, and the picture shows through them.
+   */
+  background-color: var(--window);
+  background-image: linear-gradient(var(--ink), var(--ink)), var(--picture);
+  background-size: auto, var(--picture-size);
+  background-repeat: repeat, var(--picture-repeat);
+  background-position: center;
   color: var(--cream);
   font: 13px/1.4 Arial, Helvetica, sans-serif;
   text-shadow: 1px 1px 0 #000;
@@ -526,7 +546,7 @@
   height: 1px;
   margin: 4px 0;
   background: #000;
-  border-bottom: 1px solid #3a352c;
+  border-bottom: 1px solid var(--outline);
 }
 
 .menuNote {
@@ -608,7 +628,7 @@
 
 .mini .miniNone {
   background: transparent;
-  outline: 1px dashed #4a4235;
+  outline: 1px dashed color-mix(in srgb, var(--el) 50%, var(--ed));
   outline-offset: -1px;
 }
 
@@ -1026,11 +1046,15 @@
   overflow: hidden;
 }
 
-/* the game's place in its pane: black, the frame is laid over it */
+/*
+ * the game's place in its pane, the frame laid over it: the theme's window
+ * colour, as the kit's game page wears it. Solid, so a theme's picture never
+ * reaches the game.
+ */
 .gameSlot {
   flex: 1;
   min-height: 0;
-  background: #000;
+  background: var(--window);
   position: relative;
 }
 
@@ -1038,7 +1062,7 @@
   position: absolute;
   z-index: 5;
   border: 0;
-  background: #000;
+  background: var(--window);
 }
 
 .gameFrame iframe {
@@ -1505,8 +1529,8 @@ button.cropped:hover {
 
 .btnRed:disabled {
   background: var(--red-edge) !important;
-  color: #e3c4bf !important;
-  border-color: #3d0500 !important;
+  color: color-mix(in srgb, var(--red-lit) 30%, var(--cream)) !important;
+  border-color: color-mix(in srgb, var(--red-edge) 70%, #000) !important;
 }
 
 .btnRed[aria-expanded="true"] {

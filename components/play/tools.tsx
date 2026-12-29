@@ -17,7 +17,9 @@ import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
 import type { WorldEntry } from "@/lib/worlds";
 
+import { ThemeSection } from "./Appearance";
 import { Close, NavArrow, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
+import type { AppearanceCtx } from "./useAppearance";
 import type { Chat } from "./useChat";
 import { formatClock, secondsLeft, type Timers } from "./useTimers";
 import s from "./Play.module.css";
@@ -50,6 +52,10 @@ export type PlayCtx = {
   setSettings(next: Partial<Settings>): void;
   /** Puts the window's arrangement back as it started (asks first); absent where there is none to reset. */
   resetLayout?(): void;
+  /** The window's theme: what Settings' Theme section shows and changes. */
+  readonly look: AppearanceCtx;
+  /** Asks before a theme of the player's own is deleted, then deletes it. */
+  confirmDeleteTheme(name: string, wearing: boolean, go: () => void): void;
 };
 
 export type NewsItem = { readonly slug: string; readonly title: string; readonly date: string; readonly category: string };
@@ -716,8 +722,12 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
 
 export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
   const st = ctx.settings;
+  // The editor takes the whole pane while it is open, as it takes the kit's Appearance section.
+  if (ctx.look.editing) return <ThemeSection look={ctx.look} onDelete={ctx.confirmDeleteTheme} />;
   return (
     <div className={s.col}>
+      <ThemeSection look={ctx.look} onDelete={ctx.confirmDeleteTheme} />
+      <h3 className={s.h3}>The window</h3>
       <label className={s.lbl}>
         World the game opens on
         <select
