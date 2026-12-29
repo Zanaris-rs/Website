@@ -1,9 +1,11 @@
 /**
- * Themes for `/play`, the same themes Zanaris Kit has (its
+ * Themes for `/play`, the themes Zanaris Kit has (its
  * `src/shared/themes.ts`): the same tokens, the same six built-ins derived by
- * the same rule from the same floor samples, the same ids, and the same
- * readers, so a theme made in the kit opens here and one made here opens in
- * the kit. `themes.test.ts` holds every built-in to the kit's values.
+ * the same rule, the same ids, and the same readers, so a theme made in the
+ * kit opens here and one made here opens in the kit. Five built-ins come
+ * from the kit's floor samples and `themes.test.ts` holds them to the kit's
+ * values. Zanaris is the one the site makes its own: here it is the moon
+ * (see `THEMES`), while the kit's keeps the 274 floors.
  *
  * A theme dresses the window's frame: the bar, the sidebar, pane headers,
  * the native views and Settings, and the ground the game's frame sits on.
@@ -211,8 +213,17 @@ const STONE_THEME: Theme = { id: DEFAULT_THEME, name: "2004 stone", colors: STON
  */
 export const THEMES: readonly Theme[] = [
   STONE_THEME,
-  /* Zanaris as it was in 274: brown floors (`l_brownfloor1`) and bright grass (`lightgrass`). */
-  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#6d5b2b", "#6cac10"), background: null },
+  /*
+   * Zanaris is the moon now (the welcome box says so), so on the site its
+   * theme is the moon's: the same rule, fed from `/play`'s own moon art
+   * (`.welcomeArt` and `.welcomeMoon` in `Play.module.css`) rather than the
+   * map. Ground is the night sky's lower blue, #232a4a, which darkens the
+   * frame as the Wilderness's rock does; trim is the moon's lit cream,
+   * #eee5c2. The site's own choice, made 2026-12-29: the kit's Zanaris keeps
+   * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
+   * either still opens in both.
+   */
+  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
