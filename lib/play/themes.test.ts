@@ -14,6 +14,7 @@ import {
   addTheme,
   contrastWarnings,
   declarations,
+  deriveTheme,
   deleteTheme,
   draftOf,
   playVars,
@@ -34,8 +35,19 @@ describe("the built-in themes", () => {
   // `src/shared/themes.ts`. A theme file names colours, not ids, but the
   // player picks a theme by name in both places: the same name must be the
   // same colours.
-  it("are Zanaris Kit's, id for id and colour for colour", () => {
-    expect(Object.fromEntries(THEMES.map((t) => [t.id, t.colors]))).toEqual(kit);
+  it("are Zanaris Kit's, id for id and colour for colour, but for the site's Zanaris", () => {
+    expect(THEMES.map((t) => t.id)).toEqual(Object.keys(kit));
+    const kitRest = Object.fromEntries(Object.entries(kit).filter(([id]) => id !== "zanaris"));
+    const ours = Object.fromEntries(THEMES.filter((t) => t.id !== "zanaris").map((t) => [t.id, t.colors]));
+    expect(ours).toEqual(kitRest);
+  });
+
+  // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.
+  it("makes Zanaris the moon: the night sky's blue and the moon's cream", () => {
+    const zanaris = THEMES.find((t) => t.id === "zanaris")!;
+    expect(zanaris.colors).toEqual(deriveTheme("#232a4a", "#eee5c2"));
+    expect(zanaris.colors.stone).toBe("#132439");
+    expect(zanaris.colors).not.toEqual(kit.zanaris);
   });
 
   it("all read as well as 2004 stone does", () => {
