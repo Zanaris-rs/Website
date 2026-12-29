@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PlayApp from "@/components/play/PlayApp";
 import { latest } from "@/lib/news";
 import { loadPlayAccount } from "@/lib/play/account-server";
+import { earlyLookScript } from "@/lib/play/themes";
 import { worldList } from "@/lib/title/fetch";
 
 export const metadata: Metadata = {
@@ -41,7 +42,10 @@ export default async function Play(props: PageProps<"/play">) {
   }));
 
   return (
-    <PlayApp
+    <>
+      {/* The theme last worn, on the window before it draws, so a reload never flashes stone (`lib/play/themes.ts`). */}
+      <script dangerouslySetInnerHTML={{ __html: earlyLookScript() }} />
+      <PlayApp
       account={account}
       worlds={worldList()}
       news={news}
@@ -49,6 +53,7 @@ export default async function Play(props: PageProps<"/play">) {
       start={start}
       gameUrl={process.env.NEXT_PUBLIC_PLAY_GAME_URL?.trim() || null}
       chatMode={process.env.NEXT_PUBLIC_PLAY_CHAT === "demo" ? "demo" : "irc"}
-    />
+      />
+    </>
   );
 }

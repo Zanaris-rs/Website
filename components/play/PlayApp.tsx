@@ -104,6 +104,8 @@ import {
   type PlayCtx,
   type Settings,
 } from "./tools";
+import { Swatch } from "./Appearance";
+import { useAppearance } from "./useAppearance";
 import { type ChatMode, useChat } from "./useChat";
 import { type Timer, useTimers } from "./useTimers";
 import { useWriteWhenChanged } from "./useWriteWhenChanged";
@@ -161,7 +163,9 @@ type Menu =
   | { kind: "trail"; leafId: string; x: number; y: number }
   | { kind: "seam"; splitId: string; x: number; y: number }
   /** A phone's list of everything, from the bar. */
-  | { kind: "places" };
+  | { kind: "places" }
+  /** The bar's Theme menu. */
+  | { kind: "theme"; x: number };
 
 /**
  * How an opening was asked for: a click's own way, a new pane, a new tab,
@@ -624,6 +628,7 @@ export default function PlayApp(props: Props) {
   // ---- chat and timers live here so a pane closing never drops them
 
   const chat = useChat(props.chatMode);
+  const look = useAppearance();
   const chatHere = leafHolding(tab.root, "chat") !== null;
   const { setVisible: setChatVisible } = chat;
   useEffect(() => setChatVisible(chatHere), [chatHere, setChatVisible]);
@@ -1734,13 +1739,20 @@ export default function PlayApp(props: Props) {
     settings,
     setSettings,
     resetLayout,
+    look,
+    confirmDeleteTheme: (name, wearing, go) =>
+      ask({
+        title: `Delete ${name}?`,
+        body: <p className={s.p}>{wearing ? "The window goes back to 2004 stone. " : ""}This can’t be undone.</p>,
+        actions: [{ label: "Cancel", tone: "quiet" }, { label: "Delete", tone: "red", run: go }],
+      }),
   };
 
   // ---- drawing
 
   if (nested) {
     return (
-      <div className={`${s.app} ${s.nested}`}>
+      <div className={`${s.app} ${s.nested}`} data-play-app="">
         <div className={s.col} style={{ alignItems: "center" }}>
           <h2 className={s.h3}>This window is already open</h2>
           <p className={s.p}>Zanaris is open around this pane, so it won’t open a second game inside itself.</p>
@@ -2139,6 +2151,59 @@ export default function PlayApp(props: Props) {
     <MenuItem icon={iconFor(tool)} label={label ?? nameOf(tool)} hint={hintFor(tool)} onClick={() => open(tool)} onPreview={previewOf(tool)} />;
   const clampX = (x: number, width: number) => Math.max(6, Math.min(x, (typeof window === "undefined" ? 1200 : window.innerWidth) - width - 6));
 
+  /**
+   * The bar's Theme menu, the kit's: each theme with its swatch and a tick on
+   * the one the window wears, the player's own after the built-ins, then
+   * Customise (or Edit) and All themes. While the editor holds a draft the
+   * window wears the draft, so a pick would change nothing on screen: the
+   * themes are greyed and Customise becomes Back to editing.
+   */
+  function themeMenu(x: number) {
+    const drafting = look.editing?.draft.name ?? null;
+    const item = (theme: (typeof look.themes)[number]) => (
+      <MenuItem
+        key={theme.id}
+        icon={<Swatch colors={theme.colors} />}
+        label={theme.name}
+        hint={theme.id === look.chosen.id ? <I.Check size={16} /> : undefined}
+        disabled={drafting !== null}
+        onClick={() => {
+          setMenu(null);
+          look.choose(theme.id);
+        }}
+      />
+    );
+    const builtIns = look.themes.filter((theme) => !theme.id.startsWith("custom-"));
+    const own = look.themes.filter((theme) => theme.id.startsWith("custom-"));
+    const editLabel = drafting !== null ? `Back to editing ${drafting}…` : `${own.includes(look.chosen) ? "Edit" : "Customise"} ${look.chosen.name}…`;
+    return (
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(x, 240), top: 40, minWidth: 240 }}>
+        {builtIns.map(item)}
+        {own.length ? <div className={s.menuS} /> : null}
+        {own.map(item)}
+        <div className={s.menuS} />
+        <MenuItem
+          icon={<I.Pencil />}
+          label={editLabel}
+          onClick={() => {
+            setMenu(null);
+            look.edit(look.chosen);
+            open("settings");
+          }}
+        />
+        <MenuItem
+          icon={<I.Gear />}
+          label="All themes…"
+          hint={hintFor("settings")}
+          onClick={() => {
+            setMenu(null);
+            open("settings");
+          }}
+        />
+      </div>
+    );
+  }
+
   function paneMenu(m: Extract<Menu, { kind: "pane" }>) {
     const target = findLeaf(tab.root, m.leafId);
     if (!target) return null;
@@ -2338,7 +2403,7 @@ export default function PlayApp(props: Props) {
   };
 
   return (
-    <div className={`${s.app} ${phone ? s.phone : ""}`} ref={appRef}>
+    <div className={`${s.app} ${phone ? s.phone : ""}`} ref={appRef} data-play-app="">
       {/* ---------------- the top row ---------------- */}
       <div className={s.bar}>
         <button type="button" className={`${s.flatBtn} ${s.appbtn}`} data-menu-trigger aria-haspopup="menu" aria-expanded={menu?.kind === "app"} onClick={() => setMenu((m) => (m?.kind === "app" ? null : { kind: "app" }))}>
@@ -2416,6 +2481,22 @@ export default function PlayApp(props: Props) {
             <I.Caret compact />
           </button>
         ) : null}
+        {phone ? null : (
+          <button
+            type="button"
+            className={s.flatBtn}
+            data-menu-trigger
+            aria-haspopup="menu"
+            aria-expanded={menu?.kind === "theme"}
+            onClick={(e) => {
+              const x = e.currentTarget.getBoundingClientRect().left;
+              setMenu((m) => (m?.kind === "theme" ? null : { kind: "theme", x }));
+            }}
+          >
+            Theme
+            <I.Caret compact />
+          </button>
+        )}
         {account ? (
           <button
             type="button"
@@ -2465,6 +2546,8 @@ export default function PlayApp(props: Props) {
             <MenuItem icon={<I.Reload />} label="Reset tabs and layout…" hint="asks first" onClick={resetLayout} />
           </div>
         ) : null}
+
+        {menu?.kind === "theme" ? themeMenu(menu.x) : null}
 
         {menu?.kind === "places" ? (
           <div className={`${s.menu} ${s.phoneToolsMenu}`} data-menu>

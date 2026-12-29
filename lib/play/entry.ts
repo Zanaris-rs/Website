@@ -24,11 +24,13 @@ export type EntryRequest = {
  * logs with their owners' stylesheets, so it holds the log pages' backstop
  * (pictures and fonts from this site only, no stylesheet from anywhere
  * else); `data:` pictures as well, for the stylesheet editor's lint marks
- * (the sanitiser lets an owner's stylesheet use /img/ and nothing else). It
- * is never framed: it holds signed-in panes.
+ * (the sanitiser lets an owner's stylesheet use /img/ and nothing else);
+ * and `blob:` ones, for a theme's picture, which the player's own browser
+ * keeps and only this page's own script can make a URL for. It is never
+ * framed: it holds signed-in panes.
  */
 export const APP_CSP =
-  "frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'";
+  "frame-ancestors 'none'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'";
 
 export type Entry = { kind: "app"; at: string } | { kind: "page" };
 

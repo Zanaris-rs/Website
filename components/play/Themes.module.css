@@ -1,0 +1,275 @@
+/*
+ * Settings' Theme section and its editor (`Appearance.tsx`), and the theme
+ * swatch the bar's Theme menu shows: Zanaris Kit's Appearance section, in
+ * /play's own tokens. A card sets its theme's variables on itself, so
+ * everything in it is drawn in that theme.
+ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 8px;
+}
+
+.cardWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* The card is the window's own stone: a raised panel, its picture under it. */
+.card {
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px !important;
+  text-align: left;
+  color: var(--cream) !important;
+  background-color: var(--window) !important;
+  background-image: linear-gradient(var(--stone), var(--stone)), var(--picture) !important;
+  background-size: auto, var(--picture-size) !important;
+  background-repeat: repeat, var(--picture-repeat) !important;
+  background-position: center !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+}
+
+.card:hover .cardName {
+  text-decoration: underline;
+}
+
+/* The theme the window wears, marked gold over the bevel, as the kit marks it. */
+.chosen {
+  border-color: var(--gold) !important;
+}
+
+.cardTabs {
+  display: flex;
+  gap: 3px;
+}
+
+.miniTab {
+  width: 22px;
+  height: 14px;
+  background: var(--tab);
+  border: 1px solid var(--ed);
+}
+
+.miniTabOn {
+  background: var(--lit);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.cardName {
+  font: 400 14px/1 var(--px);
+  color: var(--gold);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cardLine {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.cardWell {
+  display: flex;
+  gap: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  background: var(--well);
+  border: 1px solid var(--el);
+  border-top-color: var(--ed);
+  border-left-color: var(--ed);
+}
+
+.cardEdit {
+  height: 24px !important;
+  font-size: 13px !important;
+  color: var(--cream) !important;
+}
+
+.cardEdit:hover:not(:disabled) {
+  color: var(--gold) !important;
+}
+
+/* The section's quieter buttons: raised stone, cream words; Save is the one gold. */
+.quiet {
+  height: 24px !important;
+  font-size: 13px !important;
+  color: var(--cream) !important;
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.warnList {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+.swatch {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+}
+
+/* ---- the editor ---- */
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* The whole pane, past its padding, so the bar stays pinned to its foot. */
+  height: calc(100% + 18px);
+  margin: -9px;
+}
+
+.editorBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+}
+
+.editorBar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px 9px;
+  border-top: 1px solid var(--ed);
+  background: var(--stone);
+}
+
+.h4 {
+  margin: 6px 0 0;
+  font: 400 14px var(--px);
+  color: var(--gold);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.thumb {
+  display: block !important;
+  aspect-ratio: 1;
+  width: 100%;
+  background-position: center !important;
+  border: 2px solid var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.thumb:hover:not(:disabled),
+.thumb[aria-pressed="true"] {
+  border-color: var(--gold) !important;
+}
+
+.thumbName {
+  font-size: 11px;
+  color: var(--dim);
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fieldLabel {
+  flex: none;
+  width: 104px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--gold);
+}
+
+.percent {
+  flex: none;
+  width: 36px;
+  text-align: right;
+  font-size: 12px;
+}
+
+.colors {
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+}
+
+.colorLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.colorWell {
+  flex: none;
+  width: 34px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.hex {
+  flex: none;
+  width: 84px !important;
+  height: 24px !important;
+  font: 13px ui-monospace, Menlo, monospace !important;
+}
+
+.delete {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.delete:hover:not(:disabled) {
+  color: var(--alarm);
+  text-decoration: underline;
+}
