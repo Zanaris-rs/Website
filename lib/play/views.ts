@@ -99,7 +99,11 @@ export type ViewData =
   | MessagesView
   /** A place of your own, asked for signed out: what it is, and the app's Log in. */
   | { kind: "signin"; what: string }
-  | { kind: "missing"; text: string };
+  /** Nothing to show: why, and where to look instead, so a pane is never a dead end. */
+  | { kind: "missing"; text: string; next?: readonly PlaceLink[] };
+
+/** A link a view offers to another place in the app. */
+export type PlaceLink = { readonly href: string; readonly label: string };
 
 /** Your account's pages, as the website's pages read them. */
 export type AccountView =

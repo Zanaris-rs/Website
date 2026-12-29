@@ -106,7 +106,14 @@ describe("GET /api/play/view", () => {
   it("says when there is no such log", async () => {
     state.log = { result: "not_found" };
     const { body } = await view("/adventurer/zezima");
-    expect(body.view).toEqual({ kind: "missing", text: "There is no Adventurer Log for Zezima." });
+    expect(body.view).toEqual({
+      kind: "missing",
+      text: "There is no Adventurer Log for Zezima.",
+      next: [
+        { href: "/adventurers", label: "Find a player's log" },
+        { href: "/hiscores", label: "Hiscores" },
+      ],
+    });
   });
 
   it("sanitises the owner's stylesheet", async () => {
@@ -150,7 +157,7 @@ describe("GET /api/play/view", () => {
 
   it("says when a clan does not exist", async () => {
     const { body } = await view("/clan/nobody");
-    expect(body.view).toEqual({ kind: "missing", text: "There is no such clan." });
+    expect(body.view).toEqual({ kind: "missing", text: "There is no such clan.", next: [{ href: "/clans", label: "All clans" }] });
   });
 
   it("refuses an address with no native view", async () => {
