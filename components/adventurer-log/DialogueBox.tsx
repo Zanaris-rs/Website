@@ -4,8 +4,11 @@ import Chathead from "@/components/game/Chathead";
 import { tables } from "@/lib/chathead/load";
 import type { DialoguePage } from "@/lib/adventurer-log/persona";
 import type { Look } from "@/lib/chathead/look";
+import { defaultLook } from "@/lib/chathead/validate";
 
 import { usePersonaStage } from "./PersonaStage";
+
+const NEW_CHARACTER: Look = defaultLook(0);
 
 /**
  * The chatbox's own head is a fixed 96 frame-pixels wide - `Chathead`'s
@@ -52,7 +55,8 @@ export default function DialogueBox({
   const page = pages[stage.page];
   // A reader trying on an outfit from the Wardrobe sees the chathead in it
   // too: the Wardrobe's own look object, so the head's drawing is kept.
-  const head = stage.tryOn ?? look;
+  // No saved look: the game's new-character face, never an empty frame.
+  const head = stage.tryOn ?? look ?? NEW_CHARACTER;
   return (
     <section className="al-dialogue al-box" aria-label={`${name} says`}>
       <div className="al-dialogue-head al-chathead">

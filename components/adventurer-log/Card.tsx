@@ -6,6 +6,7 @@ import { CHARACTER_HREF, logHref } from "@/lib/adventurer-log/href";
 import type { Persona } from "@/lib/adventurer-log/persona";
 import type { WardrobeOutfit } from "@/lib/adventurer-log/wardrobe";
 import type { Look } from "@/lib/chathead/look";
+import { defaultLook } from "@/lib/chathead/validate";
 import { clanHref } from "@/lib/clans/href";
 import type { ClanOf } from "@/lib/clans/queries";
 import { sceneOf } from "@/lib/scenes/spots";
@@ -48,6 +49,9 @@ function sheetRow(row: SheetRow) {
  * hides that box (`chatheadInCard`), the card draws it under the strip
  * instead, so the card still shows who they are.
  */
+/** A player who has never saved a look gets the game's new-character face, as `ChatheadFace` does, not an empty frame. */
+const NEW_CHARACTER: Look = defaultLook(0);
+
 export default function Card({
   name,
   username,
@@ -81,7 +85,7 @@ export default function Card({
   const scene = sceneOf(persona.scene);
   const chathead = (
     <div className="al-chathead">
-      <Chathead look={headLook} label={`${name}'s chathead`} />
+      <Chathead look={headLook ?? NEW_CHARACTER} label={`${name}'s chathead`} />
     </div>
   );
   return (

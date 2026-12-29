@@ -1505,9 +1505,17 @@ export default function PlayApp(props: Props) {
     [openPlace, pickEntry],
   );
 
+  // The disclaimer and welcome sit over everything: no shortcut opens a box
+  // under them, where it would take keys the reader can't see going.
+  const arrivalUp = useRef(false);
+  useEffect(() => {
+    arrivalUp.current = arrival !== null;
+  }, [arrival]);
+
   // Ctrl+K (⌘K) finds anything; ? lists the shortcuts, outside a field.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (arrivalUp.current) return;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setMenu(null);
