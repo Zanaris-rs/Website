@@ -43,11 +43,11 @@ describe("the built-in themes", () => {
     expect(ours).toEqual(kitRest);
   });
 
-  // The kit's Zanaris, from Zanaris's own floors, lives on the site as Nexus.
-  it("makes Nexus the kit's Zanaris, right after the site's", () => {
+  // Nexus is the other Zanaris: the moon's colours, the fairy ring's scene.
+  it("gives Nexus the site's Zanaris colours, right after it", () => {
     const ids = THEMES.map((t) => t.id);
     expect(ids.indexOf("nexus")).toBe(ids.indexOf("zanaris") + 1);
-    expect(THEMES.find((t) => t.id === "nexus")!.colors).toEqual(kit.zanaris);
+    expect(THEMES.find((t) => t.id === "nexus")!.colors).toEqual(THEMES.find((t) => t.id === "zanaris")!.colors);
   });
 
   // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.

@@ -239,11 +239,10 @@ export const THEMES: readonly Theme[] = [
   /*
    * The site's other Zanaris: not the moon but the nexus, where the fairy
    * rings begin and from which every place is reached. Its colours are
-   * Zanaris's own floors, the kit's Zanaris (`l_brownfloor1` and
-   * `lightgrass`), and a fairy ring stands on its grass at the foot of the
-   * sidebar.
+   * the night sky's, the same as Zanaris's, and a fairy ring stands at
+   * Zanaris's rim at the foot of the sidebar, the void past it.
    */
-  { id: "nexus", name: "Nexus", colors: deriveTheme("#6d5b2b", "#6cac10"), background: null, art: "nexus" },
+  { id: "nexus", name: "Nexus", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "nexus" },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */

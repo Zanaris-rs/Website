@@ -97,33 +97,7 @@ function stars(c: Canvas, seed: number, count: number, tints: readonly number[])
   }
 }
 
-/** A sparkle, as the game's spell sparkles: a white heart and four arms in `arm`, the long ones on the bigger sparkles. */
-function sparkle(c: Canvas, x: number, y: number, arm: number, big: boolean) {
-  c.put(x, y, 0xffffff, true);
-  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    c.put(x + dx, y + dy, arm, true);
-    if (big) c.put(x + 2 * dx, y + 2 * dy, arm, true);
-  }
-}
 
-/** Where `with` differs from `without`: the box a prop drew. */
-function boxOf(withIt: Int32Array, without: Int32Array) {
-  let left = WIDTH;
-  let top = HEIGHT;
-  let right = -1;
-  let bottom = -1;
-  for (let i = 0; i < withIt.length; i++) {
-    if (withIt[i] === without[i]) continue;
-    const x = i % WIDTH;
-    const y = (i / WIDTH) | 0;
-    left = Math.min(left, x);
-    right = Math.max(right, x);
-    top = Math.min(top, y);
-    bottom = Math.max(bottom, y);
-  }
-  if (right < 0) throw new Error("the prop drew nothing: it is out of the frame or behind something");
-  return { left, top, right, bottom };
-}
 
 // --- Zanaris: the shed at night --------------------------------------------
 
@@ -172,8 +146,8 @@ for (let y = -MR - 9; y <= MR + 9; y++) {
 
 // --- Nexus: a fairy ring at the edge of Zanaris ----------------------------
 
-/** Past Zanaris's rim, the void where the realities meet: near-black overhead, violet toward the rim. */
-const voidSky = banded([6, 3, 14], [58, 28, 92]);
+/** Past Zanaris's rim the client draws nothing: black, as it is in game. */
+const voidSky = () => 0;
 
 const RING_X = 3255;
 const RING_Z = 9554;
@@ -181,33 +155,13 @@ const ring: Prop[] = Array.from({ length: 12 }, (_, i) => {
   const angle = (2 * Math.PI * i) / 12;
   return { x: RING_X + 1.5 * Math.cos(angle), z: RING_Z + 1.5 * Math.sin(angle), model: 1579, yaw: (i * 347) % 2048, scale: 100 };
 });
-// The eye stands to the ring's west, low, looking east across it to the torches on Zanaris's rim and the void past them.
+// The eye stands to the ring's west, low, looking east across it to the torches on Zanaris's rim and the dark past them.
 const YAW = 1472;
 const zanaris: SpotInput = { key: "lumbridge", name: "Zanaris", x: RING_X, z: RING_Z, level: 0, pitch: 34, yaw: YAW, dist: 1350, lift: 165 };
-// The Fairy Queen (`fairy_queen`, model_2858_npc) hangs in the ring's middle, facing the eye, and a fairy (`fairy`) flies at its far side.
-const facing = (2048 - YAW) & 2047;
-const queen: Prop = { x: RING_X, z: RING_Z, model: 2858, yaw: facing, lift: 20 };
-const fairy: Prop = { x: RING_X + 1.2, z: RING_Z + 1.6, model: 2857, yaw: (facing + 300) & 2047, lift: 110 };
-const nexus = canvas(studio.view(zanaris, [...ring, queen, fairy], voidSky), voidSky);
-const seen = boxOf(nexus.pixels, studio.view(zanaris, [...ring, fairy], voidSky));
-
-// Zanaris under the void's light: what the world drew dims a step and leans violet.
-for (let i = 0; i < nexus.pixels.length; i++) {
-  const x = i % WIDTH;
-  const y = (i / WIDTH) | 0;
-  if (nexus.sky(x, y)) continue;
-  const [r, g, b] = channels(nexus.pixels[i]);
-  nexus.pixels[i] = rgb(r * 0.84 + 8, g * 0.8 + 2, Math.min(255, b * 0.86 + 18));
-}
-
-stars(nexus, 289, 120, [0xe8d0ff, 0xa080d0, 0x6a4c98]);
-// Sparkles round the queen, as the game's own sparkle: some white and violet, some white and the ring's gold.
-const random = seeded(2005);
-for (let n = 0; n < 9; n++) {
-  const x = Math.round(seen.left - 14 + random() * (seen.right - seen.left + 28));
-  const y = Math.round(seen.top - 10 + random() * (seen.bottom - seen.top + 34));
-  sparkle(nexus, x, y, n % 3 === 0 ? 0xffe139 : 0xc8a8ff, n % 4 === 0);
-}
+// The Fairy Queen (`fairy_queen`, model_2858_npc) in the ring's middle, facing the eye, off the ground as the fairies' own stance holds them.
+const queen: Prop = { x: RING_X, z: RING_Z, model: 2858, yaw: (2048 - YAW) & 2047, lift: 20 };
+// Nothing is added to the frame: it is the client's, as drawn.
+const nexus = canvas(studio.view(zanaris, [...ring, queen], voidSky), voidSky);
 
 for (const [name, { pixels }] of [
   ["moonrise", night],
