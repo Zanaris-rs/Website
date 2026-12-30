@@ -37,6 +37,7 @@ export function iconFor(tool: ToolId | "game"): string {
     if (path.startsWith("/calculators/combat")) return "/play/img/1333.png";
     if (path.startsWith("/hiscores")) return "/play/img/sideicons-1.png";
     if (path.startsWith("/news")) return "/play/img/755.png";
+    if (path.startsWith("/wiki")) return "/play/img/757.png"; // a book: the wiki
     return "/play/img/405.png";
   }
   return `/play/img/${ICONS[tool] ?? "405"}.png`;

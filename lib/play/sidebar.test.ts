@@ -14,7 +14,7 @@ describe("the sidebar's list", () => {
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
       ["Play", ["game", "chat", "worlds", "timers"]],
-      ["Look up", ["map", "grounditems", "shops", "xpcalc", "combatcalc"]],
+      ["Look up", ["map", "grounditems", "shops", "xpcalc", "combatcalc", "wiki"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -31,7 +31,7 @@ describe("the sidebar's list", () => {
 
   it("opens the game and its helpers as panes beside the game, and the reference tools as places", () => {
     const [, game, tools] = sidebarSections(null);
-    expect([...game.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops/items", "/calculators/xp", "/calculators/combat"]);
+    expect([...game.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/grounditems", "/shops/items", "/calculators/xp", "/calculators/combat", "/wiki"]);
   });
 });
 
@@ -59,6 +59,9 @@ describe("the lit entry", () => {
     ["/shops", "shops"],
     ["/shops/items?q=rune", "shops"],
     ["/shops/bakery?item=cake", "shops"],
+    ["/wiki", "wiki"],
+    ["/wiki/kharzul#drops", "wiki"],
+    ["/wikipedia", null],
     ["/shopsy", null],
     ["/economy", null],
   ];

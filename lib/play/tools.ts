@@ -53,6 +53,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/hiscores": "Hiscores",
   "/hiscores/records": "Records",
   "/news": "News",
+  "/wiki": "Wiki",
   "/adventurers": "Adventurer Logs",
   "/community": "Community",
   "/serverlist": "Worlds",
@@ -106,6 +107,7 @@ export function toolName(tool: ToolId): string {
       if (path.startsWith("/clan/")) return "Clan";
       if (path.startsWith("/news/")) return "News";
       if (path.startsWith("/shops/")) return "Shops";
+      if (path.startsWith("/wiki/")) return "Wiki";
       return "Page";
     }
   }
