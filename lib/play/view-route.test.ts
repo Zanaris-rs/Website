@@ -160,6 +160,13 @@ describe("GET /api/play/view", () => {
     expect(body.view).toEqual({ kind: "missing", text: "There is no such clan.", next: [{ href: "/clans", label: "All clans" }] });
   });
 
+  it("reads the news from the repository's posts", async () => {
+    const { status, body } = await view("/news/welcome-to-zanaris");
+    expect(status).toBe(200);
+    expect(body.view).toMatchObject({ kind: "news", page: "post", post: { slug: "welcome-to-zanaris", category: { slug: "website" } } });
+    expect(body.view.post.html).toContain("stone-button");
+  });
+
   it("refuses an address with no native view", async () => {
     expect((await view("/economy")).status).toBe(400);
   });

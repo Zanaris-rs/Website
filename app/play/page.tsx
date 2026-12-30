@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import PlayApp from "@/components/play/PlayApp";
-import { latest } from "@/lib/news";
 import { loadPlayAccount } from "@/lib/play/account-server";
 import { earlyLookScript } from "@/lib/play/themes";
 import { worldList } from "@/lib/title/fetch";
@@ -34,12 +33,6 @@ export default async function Play(props: PageProps<"/play">) {
   const start = at && at.startsWith("/") && !at.startsWith("//") && at.length <= 512 ? at : null;
 
   const account = await loadPlayAccount();
-  const news = latest(12).map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    date: post.date,
-    category: post.category.name,
-  }));
 
   return (
     <>
@@ -48,7 +41,6 @@ export default async function Play(props: PageProps<"/play">) {
       <PlayApp
       account={account}
       worlds={worldList()}
-      news={news}
       invite={invite}
       start={start}
       gameUrl={process.env.NEXT_PUBLIC_PLAY_GAME_URL?.trim() || null}

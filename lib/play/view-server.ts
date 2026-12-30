@@ -11,6 +11,7 @@ import type { Look } from "@/lib/chathead/look";
 import { loadClan, loadClanDirectory, loadPhotoSitters, type PhotoSitter } from "@/lib/clans/page-data";
 import { loadHub, loadYourLook } from "@/lib/community/hub";
 import { query } from "@/lib/db";
+import { readAllPosts } from "@/lib/news";
 import { chatheadLooks } from "@/lib/outfits/looks";
 
 import {
@@ -29,6 +30,7 @@ import {
   loadTicket,
   type Personal,
 } from "./personal-data";
+import { newsView } from "./news";
 import { type PlaceLink, viewOf, type ViewData, type ViewResponse } from "./views";
 
 const missing = (title: string, text: string, next?: readonly PlaceLink[]): ViewResponse => ({
@@ -122,6 +124,14 @@ export async function loadView(address: string, session: Session | null): Promis
       }
       return { title: loaded.clan.name, view: { kind: "clan", loaded, looks, sitters, leaderScene, viewer } };
     }
+
+    case "news":
+      try {
+        return newsView(readAllPosts(), view.address);
+      } catch (error) {
+        console.error("[play] news read failed", error);
+        return missing("News", "The news is unavailable right now. Try again shortly.");
+      }
 
     case "account":
     case "owner":

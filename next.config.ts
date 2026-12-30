@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   // image`). The page's own trace picks the files up too, because the page
   // imports the image module for its `og:image` size and alt.
   outputFileTracingIncludes: {
+    // The News pane reads the posts on a request (`lib/play/view-server.ts`),
+    // where the news pages read them while building.
+    "/api/play/view": ["./content/news/*.md"],
     "/adventurer/*/opengraph-image*": [
       "./public/game/chathead/renderer.js",
       "./public/game/chathead/models.bin",

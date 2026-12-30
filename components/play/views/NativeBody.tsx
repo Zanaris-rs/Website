@@ -11,6 +11,7 @@ import HiscoresView from "./HiscoresView";
 import LogPaneView from "./LogPaneView";
 import LogsView from "./LogsView";
 import NativeView, { type ViewCtx } from "./NativeView";
+import NewsView from "./NewsView";
 import { AccountPane, MessagesPane, OwnerPane, SignInView } from "./PersonalView";
 import RecordsView from "./RecordsView";
 import v from "./Views.module.css";
@@ -42,6 +43,7 @@ export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
   "shops",
   "xpcalc",
   "combatcalc",
+  "news",
 ]);
 
 /** A native view, by kind. */
@@ -57,6 +59,8 @@ export default function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "log" ? <LogPaneView data={view} /> : null)} />;
     case "clan":
       return <NativeView ctx={ctx} render={({ view }) => (view.kind === "clan" ? <ClanView data={view} /> : null)} />;
+    case "news":
+      return <NativeView ctx={ctx} render={({ view }) => (view.kind === "news" ? <NewsView data={view} /> : null)} />;
     // The boards ask the APIs the site's own tables ask.
     case "records":
       return <RecordsView ctx={ctx} />;

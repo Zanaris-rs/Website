@@ -709,3 +709,101 @@ tr.lit td {
   border-top: 1px solid var(--ed);
   border-bottom: 1px solid var(--el);
 }
+
+/* --- News ------------------------------------------------------------------ */
+
+.newsFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+.newsFilter [aria-current="page"] {
+  color: var(--gold);
+}
+
+.newsPost {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+/* A post's Markdown: the site's HTML, in the kit's colours. Its own classes
+   (`green`, `stone-button`) are global because a Markdown file cannot name a
+   module's hashed class. */
+.newsBody {
+  margin-top: 6px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.newsBody > :first-child {
+  margin-top: 0;
+}
+
+.newsBody > :last-child {
+  margin-bottom: 0;
+}
+
+.newsBody a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.newsBody a:hover {
+  text-decoration: underline;
+}
+
+.newsBody :global(.green) {
+  color: var(--link);
+}
+
+.newsBody img {
+  max-width: 100%;
+  height: auto;
+}
+
+.newsBody pre {
+  overflow-x: auto;
+}
+
+.newsBody table {
+  border-collapse: collapse;
+}
+
+.newsBody th,
+.newsBody td {
+  border: 1px solid var(--ed);
+  padding: 2px 6px;
+}
+
+.newsBody th {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+/* A post's one call to action: the kit's red button, on a line of its own. */
+.newsBody :global(.stone-button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: 28px;
+  margin: 12px auto;
+  padding: 0 14px;
+  border: 2px solid var(--red-edge);
+  border-top-color: var(--red-lit);
+  border-left-color: var(--red-lit);
+  background: var(--red);
+  color: #fff;
+  font: 400 15px var(--px);
+  text-decoration: none;
+}
+
+.newsBody :global(.stone-button):hover {
+  background: var(--red-hov);
+  text-decoration: none;
+}

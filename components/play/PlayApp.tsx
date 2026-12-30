@@ -94,13 +94,11 @@ import {
   ChatPane,
   HelpOverlay,
   RulesOverlay,
-  NewsPane,
   SettingsPane,
   TimersPane,
   WorldsPane,
   YouPane,
   pathFor,
-  type NewsItem,
   type PlayCtx,
   type Settings,
 } from "./tools";
@@ -138,7 +136,6 @@ import s from "./Play.module.css";
 type Props = {
   account: PlayAccount | null;
   worlds: readonly WorldEntry[];
-  news: readonly NewsItem[];
   invite: string | null;
   /** The address the browser opened, when it was not /play itself. */
   start: string | null;
@@ -1741,7 +1738,6 @@ export default function PlayApp(props: Props) {
     world: world?.id ?? 1,
     gameRunning,
     switchWorld,
-    news: props.news,
     chat,
     timers,
     settings,
@@ -1831,8 +1827,6 @@ export default function PlayApp(props: Props) {
         return <div className={s.pb}><WorldsPane ctx={ctx} /></div>;
       case "timers":
         return <div className={s.pb}><TimersPane ctx={ctx} /></div>;
-      case "news":
-        return <NewsPane ctx={ctx} />;
       case "settings":
         return <div className={s.pb}><SettingsPane ctx={ctx} /></div>;
       default: {
