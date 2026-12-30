@@ -51,9 +51,31 @@ describe("the built-in themes", () => {
   // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.
   it("makes Zanaris the moon: the night sky's blue and the moon's cream", () => {
     const zanaris = THEMES.find((t) => t.id === "zanaris")!;
-    expect(zanaris.colors).toEqual(deriveTheme("#232a4a", "#eee5c2"));
-    expect(zanaris.colors.stone).toBe("#132439");
+    expect(zanaris.colors).toEqual(deriveTheme("#424a6d", "#eee5c2"));
+    expect(zanaris.colors.stone).toBe("#2e3f56");
     expect(zanaris.colors).not.toEqual(kit.zanaris);
+  });
+
+  // The sky's own #232a4a made a near-black frame that glared under the text.
+  // Lifted to the reference's lightness, Zanaris reads as stone reads.
+  it("keeps Zanaris's text as easy on the eye as stone's", () => {
+    const luminance = (c: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => {
+        const v = parseInt(c.slice(i, i + 2), 16) / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const contrast = (a: string, b: string) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi! + 0.05) / (lo! + 0.05);
+    };
+    const zanaris = THEMES.find((t) => t.id === "zanaris")!.colors;
+    for (const text of ["cream", "dim", "faint", "gold"] as const) {
+      for (const ground of ["stone", "tab", "well", "window"] as const) {
+        expect(contrast(zanaris[text], zanaris[ground])).toBeCloseTo(contrast(STONE[text], STONE[ground]), 0);
+      }
+    }
   });
 
   it("gives Zanaris its scene, and a copy of it none", () => {
