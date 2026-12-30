@@ -53,8 +53,9 @@
   --picture: none;
   --picture-size: auto;
   --picture-repeat: no-repeat;
-  /* The moon at the foot of the sidebar (`.sideMoon`): block in Zanaris alone. */
-  --moonrise: none;
+  /* The scenes at the foot of the sidebar (`.sideArt`): block in the theme that has one. */
+  --art-moonrise: none;
+  --art-nexus: none;
 
   position: fixed;
   inset: 0;

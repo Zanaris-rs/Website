@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -7,6 +7,7 @@ import { checkPicture, pictureType, readThemeFile, themeFileName, writeThemeFile
 import {
   CUSTOM_MAX,
   PLAY_VARS,
+  SIDE_ARTS,
   SAFE_DECLARATIONS,
   STONE,
   THEMES,
@@ -35,11 +36,18 @@ describe("the built-in themes", () => {
   // `src/shared/themes.ts`. A theme file names colours, not ids, but the
   // player picks a theme by name in both places: the same name must be the
   // same colours.
-  it("are Zanaris Kit's, id for id and colour for colour, but for the site's Zanaris", () => {
-    expect(THEMES.map((t) => t.id)).toEqual(Object.keys(kit));
+  it("are Zanaris Kit's, id for id and colour for colour, but for the site's Zanaris and its Nexus", () => {
+    expect(THEMES.map((t) => t.id).filter((id) => id !== "nexus")).toEqual(Object.keys(kit));
     const kitRest = Object.fromEntries(Object.entries(kit).filter(([id]) => id !== "zanaris"));
-    const ours = Object.fromEntries(THEMES.filter((t) => t.id !== "zanaris").map((t) => [t.id, t.colors]));
+    const ours = Object.fromEntries(THEMES.filter((t) => t.id !== "zanaris" && t.id !== "nexus").map((t) => [t.id, t.colors]));
     expect(ours).toEqual(kitRest);
+  });
+
+  // The kit's Zanaris, from Zanaris's own floors, lives on the site as Nexus.
+  it("makes Nexus the kit's Zanaris, right after the site's", () => {
+    const ids = THEMES.map((t) => t.id);
+    expect(ids.indexOf("nexus")).toBe(ids.indexOf("zanaris") + 1);
+    expect(THEMES.find((t) => t.id === "nexus")!.colors).toEqual(kit.zanaris);
   });
 
   // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.
@@ -50,12 +58,21 @@ describe("the built-in themes", () => {
     expect(zanaris.colors).not.toEqual(kit.zanaris);
   });
 
-  it("gives Zanaris alone the moonrise, and a copy of it none", () => {
-    expect(THEMES.filter((t) => t.moonrise).map((t) => t.id)).toEqual(["zanaris"]);
-    const zanaris = THEMES.find((t) => t.id === "zanaris")!;
-    expect(playVars(zanaris, null)["--moonrise"]).toBe("block");
-    expect(playVars(draftOf(zanaris, false), null)["--moonrise"]).toBe("none");
-    expect(playVars({ colors: STONE, background: null }, null)["--moonrise"]).toBe("none");
+  it("gives the two Zanaris themes their scenes, each its own, and a copy none", () => {
+    expect(THEMES.filter((t) => t.art).map((t) => [t.id, t.art])).toEqual([
+      ["zanaris", "moonrise"],
+      ["nexus", "nexus"],
+    ]);
+    const zanaris = playVars(THEMES.find((t) => t.id === "zanaris")!, null);
+    expect([zanaris["--art-moonrise"], zanaris["--art-nexus"]]).toEqual(["block", "none"]);
+    const nexus = playVars(THEMES.find((t) => t.id === "nexus")!, null);
+    expect([nexus["--art-moonrise"], nexus["--art-nexus"]]).toEqual(["none", "block"]);
+    const copy = playVars(draftOf(THEMES.find((t) => t.id === "nexus")!, false), null);
+    expect([copy["--art-moonrise"], copy["--art-nexus"]]).toEqual(["none", "none"]);
+  });
+
+  it("has a picture for every scene", () => {
+    for (const art of SIDE_ARTS) expect(existsSync(new URL(`../../public/play/img/${art}.png`, import.meta.url)), art).toBe(true);
   });
 
   it("all read as well as 2004 stone does", () => {

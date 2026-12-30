@@ -17,22 +17,20 @@
 }
 
 /*
- * Zanaris's moon, rising at the foot of the list over the shed in the swamp
- * (`moonrise` in lib/play/themes.ts; the art is public/play/img/moonrise.jpg,
- * drawn from the welcome's sky and moon). The anchor is a sticky line with no
- * height at the list's end, so the art hangs from the bottom of what shows
- * and stays there while the list scrolls. It sits behind the list's words
- * (the anchor's z-index, under the list's isolation), and the stone fades
- * into its sky.
+ * The scene at the foot of the list in the two Zanaris themes: the shed in
+ * the swamp under the moon, or a fairy ring in Zanaris (`art` in
+ * lib/play/themes.ts). Each is a frame the game client drew, 240 by 300
+ * (scripts/scenes/theme-art.ts), shown at its own size, pixel for pixel, its
+ * sides cut to the list's width.
  *
- * The list's names end about 625px down the window. The art takes what is
- * left below them, letting its faded top 30% lie under the last names, up to
- * 380px tall. The picture is twice as wide as the list, so a shorter one
- * still fills the list's width and loses only sky at the sides; a window too
- * short to show a moon worth the name shows none.
+ * The anchor is a sticky line with no height at the list's end, so a scene
+ * hangs from the bottom of what shows and stays there while the list
+ * scrolls. It sits behind the list's words (the anchor's z-index, under the
+ * list's isolation), and the stone fades into its top. The names end about
+ * 625px down the window, so a window under 760px tall, which would put the
+ * scene behind them, shows none.
  */
-.sideMoon {
-  display: var(--moonrise, none);
+.sideArt {
   position: sticky;
   bottom: 0;
   z-index: -1;
@@ -43,23 +41,30 @@
 }
 
 /* Down through the list's bottom padding, to its edge. */
-.sideMoonArt {
+.sideArtScene {
+  display: none;
   position: absolute;
   left: 0;
   right: 0;
   bottom: -6px;
-  height: clamp(0px, calc((100dvh - 625px) * 1.4), 380px);
-  background: url("/play/img/moonrise.jpg") center bottom / auto 100% no-repeat;
-  mask-image: linear-gradient(transparent, #000 45%);
+  height: 300px;
+  background: center bottom / 240px 300px no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, #000 22%);
 }
 
-/* The phone's sheet is only as tall as its list: no room below it for a moon. */
-.sidebarSheet .sideMoon {
-  display: none;
+.sideArtMoonrise {
+  display: var(--art-moonrise, none);
+  background-image: url("/play/img/moonrise.png");
+}
+
+.sideArtNexus {
+  display: var(--art-nexus, none);
+  background-image: url("/play/img/nexus.png");
 }
 
 @media (max-height: 760px) {
-  .sideMoon {
+  .sideArt {
     display: none;
   }
 }

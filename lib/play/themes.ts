@@ -76,15 +76,20 @@ export type Theme = {
   /** Null for every built-in. */
   readonly background: Background | null;
   /**
-   * The moon rising at the foot of the sidebar (`.sideMoon`): Zanaris's
-   * alone, the site's, as the welcome's art is. Not a colour or a picture,
-   * so no theme file carries it, and a copy of Zanaris is without it.
+   * The scene at the foot of the sidebar (`.sideArt`), drawn by the game
+   * client (`scripts/scenes/theme-art.ts`): the site's own, for its two
+   * Zanaris themes. Not a colour or a picture, so no theme file carries it,
+   * and a copy of either is without it.
    */
-  readonly moonrise?: true;
+  readonly art?: SideArt;
 };
 
 /** What the window wears: a theme without its name and id. */
-export type ThemeLook = Pick<Theme, "colors" | "background" | "moonrise">;
+export type ThemeLook = Pick<Theme, "colors" | "background" | "art">;
+
+/** The sidebar's scenes: each is `public/play/img/<art>.png`, and shown while `--art-<art>` is block. */
+export const SIDE_ARTS = ["moonrise", "nexus"] as const;
+export type SideArt = (typeof SIDE_ARTS)[number];
 
 /** What this browser keeps: the theme the window wears, and the player's own themes. */
 export type Appearance = {
@@ -228,9 +233,17 @@ export const THEMES: readonly Theme[] = [
    * #eee5c2. The site's own choice, made 2026-12-29: the kit's Zanaris keeps
    * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
    * either still opens in both. And the moon itself rises at the foot of the
-   * sidebar, over the shed in the swamp that was once the way in.
+   * sidebar, behind the shed in the swamp that was once the way in.
    */
-  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, moonrise: true },
+  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "moonrise" },
+  /*
+   * The site's other Zanaris: not the moon but the nexus, where the fairy
+   * rings begin and from which every place is reached. Its colours are
+   * Zanaris's own floors, the kit's Zanaris (`l_brownfloor1` and
+   * `lightgrass`), and a fairy ring stands on its grass at the foot of the
+   * sidebar.
+   */
+  { id: "nexus", name: "Nexus", colors: deriveTheme("#6d5b2b", "#6cac10"), background: null, art: "nexus" },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
@@ -525,7 +538,8 @@ function rgb(hex: string, alpha: number): string {
  * A look as `/play`'s stylesheet variables, as the kit's `themeVars`: every
  * token, the colours that follow one, the hover wash, the picture as
  * `--picture`, `--picture-size` and `--picture-repeat`, which `.app` paints
- * under its ink, and `--moonrise`, which shows the sidebar's moon or not.
+ * under its ink, and `--art-<art>` for each of the sidebar's scenes, block
+ * for the look's own and none for the rest.
  *
  * `pictureUrl` is where the page can draw the stored picture from, or null
  * while it is not loaded yet; until it is, the look is solid, rather than
@@ -546,7 +560,7 @@ export function playVars(look: ThemeLook, pictureUrl: string | null): Record<str
   vars["--picture"] = background && pictureUrl ? `url("${pictureUrl}")` : "none";
   vars["--picture-size"] = background && background.fit !== "tile" ? background.fit : "auto";
   vars["--picture-repeat"] = background?.fit === "tile" ? "repeat" : "no-repeat";
-  vars["--moonrise"] = look.moonrise ? "block" : "none";
+  for (const art of SIDE_ARTS) vars[`--art-${art}`] = look.art === art ? "block" : "none";
   return vars;
 }
 

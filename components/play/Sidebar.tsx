@@ -104,9 +104,10 @@ export default function Sidebar({ sections, lit, folded, foldedForRoom, counts, 
           })}
         </div>
       ))}
-      {small ? null : (
-        <div className={sb.sideMoon} aria-hidden>
-          <div className={sb.sideMoonArt} />
+      {small || sheet ? null : (
+        <div className={sb.sideArt} aria-hidden>
+          <div className={`${sb.sideArtScene} ${sb.sideArtMoonrise}`} />
+          <div className={`${sb.sideArtScene} ${sb.sideArtNexus}`} />
         </div>
       )}
     </nav>
