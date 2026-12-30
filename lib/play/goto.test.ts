@@ -23,7 +23,7 @@ describe("go to anything", () => {
       players: toPlayers([{ username: "fish_eye", level: 625 }]),
       clans: [{ slug: "fishers", name: "Fishers", members: 1 }],
     };
-    const items = goItems(sidebarSections(null), "fish", names).filter((i) => i.address);
+    const items = goItems(sidebarSections(null), "fish", names).filter((i) => i.address && !i.key.startsWith("place:"));
     expect(items.map((i) => [i.label, i.hint, i.address])).toEqual([
       ["Fish Eye", "a player · total 625", "/adventurer/fish_eye"],
       ["Fishers", "a clan · 1 member", "/clan/fishers"],
@@ -40,6 +40,28 @@ describe("go to anything", () => {
 
   it("offers no player for what can't be a name", () => {
     expect(goItems(sidebarSections(null), "a name far too long").every((i) => !i.address)).toBe(true);
+  });
+
+  it("offers the places on the map called that, opening the map on them", () => {
+    const items = goItems(sidebarSections(null), "lumbridge");
+    expect(items.map((i) => [i.label, i.hint, i.address])).toEqual([
+      ["Lumbridge", "on the map", "/worldmap?at=3239.3233.4"],
+      ["Lumbridge Swamp", "on the map · near Lumbridge", "/worldmap?at=3195.3183.6"],
+      ["Find “lumbridge” in the logs", "a player", "/adventurers?name=lumbridge"],
+    ]);
+  });
+
+  it("finds a place by any word of its name, even one too long for a player", () => {
+    const items = goItems(sidebarSections(null), "Swamp");
+    expect(items.filter((i) => i.key.startsWith("place:")).map((i) => i.label)).toEqual(["Mort Myre Swamp", "Lumbridge Swamp", "Swamp"]);
+    expect(goItems(sidebarSections(null), "Tree Gnome Strong").map((i) => i.label)).toEqual(["Tree Gnome Stronghold"]);
+  });
+
+  it("tells two places of one name apart", () => {
+    const hints = goItems(sidebarSections(null), "Chaos Temple")
+      .filter((i) => i.label === "Chaos Temple")
+      .map((i) => i.hint);
+    expect(hints).toEqual(["on the map · near Burthorpe", "on the map · in the Wilderness, level 12"]);
   });
 });
 

@@ -7,6 +7,7 @@
 #   public/js/worldmap-tiles.js  the applet's drawing code alone, as a worker,
 #                                for the map in the app (scripts/worldmap/)
 #   public/worldmap.jag          the map data, packed by the engine from content
+#   lib/map/labels.json          the place names in it, for the app's Go to
 #
 # All are committed. The applet only changes when the client does; the jag
 # goes stale whenever the content maps change, which is why this is a script
@@ -53,6 +54,9 @@ if [ ! -f "$JAG" ]; then
 fi
 cp "$JAG" public/worldmap.jag
 echo "wrote    public/worldmap.jag"
+
+# The place names in it, for the app's Go to.
+CLIENT_DIR="$CACHE_DIR" bun scripts/worldmap/labels.ts
 
 echo
 ls -l public/js/mapview.js public/worldmap.jag
