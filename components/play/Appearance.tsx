@@ -257,7 +257,7 @@ function ThemeEditor({ look, onDelete }: { look: AppearanceCtx; onDelete: (name:
 
         {warnings.length > 0 ? (
           <div role="status" className={`${s.small} ${t.warn}`}>
-            <p className={s.p}>Hard to read:</p>
+            <p className={s.p}>Hard on the eyes:</p>
             <ul className={t.warnList}>
               {warnings.map((w) => (
                 <li key={w}>{w}</li>

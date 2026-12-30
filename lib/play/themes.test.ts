@@ -15,6 +15,7 @@ import {
   THEMES,
   THEME_TOKENS,
   addTheme,
+  contrastRatio,
   contrastWarnings,
   declarations,
   deriveTheme,
@@ -51,31 +52,27 @@ describe("the built-in themes", () => {
   // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.
   it("makes Zanaris the moon: the night sky's blue and the moon's cream", () => {
     const zanaris = THEMES.find((t) => t.id === "zanaris")!;
-    expect(zanaris.colors).toEqual(deriveTheme("#424a6d", "#eee5c2"));
-    expect(zanaris.colors.stone).toBe("#2e3f56");
+    expect(zanaris.colors).toEqual(deriveTheme("#232a4a", "#eee5c2"));
+    expect(zanaris.colors.stone).toBe("#2d3f56");
     expect(zanaris.colors).not.toEqual(kit.zanaris);
   });
 
-  // The sky's own #232a4a made a near-black frame that glared under the text.
-  // Lifted to the reference's lightness, Zanaris reads as stone reads.
-  it("keeps Zanaris's text as easy on the eye as stone's", () => {
-    const luminance = (c: string) => {
-      const [r, g, b] = [1, 3, 5].map((i) => {
-        const v = parseInt(c.slice(i, i + 2), 16) / 255;
-        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-      });
-      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-    };
-    const contrast = (a: string, b: string) => {
-      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-      return (hi! + 0.05) / (lo! + 0.05);
-    };
-    const zanaris = THEMES.find((t) => t.id === "zanaris")!.colors;
-    for (const text of ["cream", "dim", "faint", "gold"] as const) {
-      for (const ground of ["stone", "tab", "well", "window"] as const) {
-        expect(contrast(zanaris[text], zanaris[ground])).toBeCloseTo(contrast(STONE[text], STONE[ground]), 0);
+  // The sky's own #232a4a once made a near-black frame that glared under the
+  // text. The rule keeps stone's light now, so every built-in reads as stone reads.
+  it("keeps every built-in's text as easy on the eye as stone's", () => {
+    for (const theme of THEMES) {
+      for (const text of ["cream", "dim", "faint", "gold"] as const) {
+        for (const ground of ["stone", "tab", "well", "window"] as const) {
+          const share = contrastRatio(theme.colors[text], theme.colors[ground]) / contrastRatio(STONE[text], STONE[ground]);
+          expect(share, `${theme.id} ${text}/${ground}`).toBeGreaterThan(0.9);
+          expect(share, `${theme.id} ${text}/${ground}`).toBeLessThan(1 / 0.9);
+        }
       }
     }
+  });
+
+  it("names a pair that glares past stone's", () => {
+    expect(contrastWarnings({ ...STONE, cream: "#ffffff", stone: "#000000" })).toContain("Cream text glares on panels");
   });
 
   it("gives Zanaris its scene, and a copy of it none", () => {
@@ -120,7 +117,7 @@ describe("the built-in themes", () => {
     for (const art of SIDE_ARTS) expect(existsSync(new URL(`../../public/play/img/${art}.png`, import.meta.url)), art).toBe(true);
   });
 
-  it("all read as well as 2004 stone does", () => {
+  it("all read as well as 2004 stone does, and none glares past it", () => {
     for (const theme of THEMES) expect(contrastWarnings(theme.colors), theme.id).toEqual([]);
   });
 
