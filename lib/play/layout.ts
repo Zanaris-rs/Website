@@ -105,7 +105,10 @@ export const LAYOUTS: readonly Layout[] = [
   { id: "play", name: "Play", holds: "game, chat, the Square", spec: row([col(["game", 0.72], ["chat", 0.28]), 0.6], ["community", 0.4]) },
   { id: "skilling", name: "Skilling", holds: "game, timers, hiscores", spec: row(["game", 0.7], [col(["timers", 0.5], ["hiscores", 0.5]), 0.3]) },
   { id: "exploring", name: "Exploring", holds: "game, chat, map", spec: row([col(["game", 0.75], ["chat", 0.25]), 0.62], ["map", 0.38]) },
-  { id: "community", name: "Community", holds: "community, logs, clans", spec: row(["community", 0.5], [col(["logs", 0.5], ["clans", 0.5]), 0.5]) },
+  // The Square already shows the top of the hiscores, the records, recent
+  // logs and clans, each with a link to the whole list: beside it go the two
+  // things it doesn't show.
+  { id: "community", name: "Community", holds: "the Square, chat, news", spec: row(["community", 0.55], [col(["chat", 0.6], ["news", 0.4]), 0.45]) },
   { id: "empty", name: "Empty", holds: "nothing yet", spec: "empty" },
 ];
 
