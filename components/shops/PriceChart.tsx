@@ -15,7 +15,7 @@ const HEIGHT = 110;
  * where the price stops moving.
  *
  * Drawn the census's way and with its pieces (`EconomyChart`): an inline SVG
- * on the server, `chartPath` doing the scaling, the scale printed underneath
+ * on the server, `chartPath` doing the scaling, the ends labelled underneath
  * rather than inside a stretched viewBox, and the census's crosshair over the
  * top for a reading at any stock. Both lines share one range, so the gap
  * between them is the real gap. The table under it gives the same curve at
@@ -74,10 +74,13 @@ export default function PriceChart({
           </svg>
         </ChartCrosshair>
 
+        {/* Each end of the line, under it: what you pay with the shop empty
+            on the left and at the last stock drawn on the right. The census's
+            "low · high" pairing reads wrongly here, where the price falls. */}
         <div className={styles.chartScale}>
-          <span>0 in stock &middot; {formatNumber(range.min)} gp low</span>
+          <span>0 in stock: you pay {formatNumber(curve[0].buy)} gp</span>
           <span>
-            {formatNumber(range.max)} gp high &middot; {formatNumber(end)} in stock
+            {formatNumber(end)} in stock: {formatNumber(curve[curve.length - 1].buy)} gp
           </span>
         </div>
 

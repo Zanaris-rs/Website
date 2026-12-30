@@ -296,8 +296,8 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
                 : "no fixed spot on the map"}
               {openersDisagree(shop) ? ` · ${o.buy} / ${o.sell} / ${o.delta}` : ""}
               {" · "}
-              <a className={v.a} href={contentLink(o.src)}>
-                {o.src.replace(/^scripts\//, "")}
+              <a className={v.a} href={contentLink(o.src)} title={o.src.replace(/^scripts\//, "")}>
+                source
               </a>
             </span>
           </li>

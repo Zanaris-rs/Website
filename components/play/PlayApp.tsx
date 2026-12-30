@@ -10,6 +10,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import ChatheadFace from "@/components/game/ChatheadFace";
 import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
+import { useModKey } from "@/lib/play/keys";
 import { watchLogWrites } from "@/lib/play/log-writes";
 import { PHONE_QUERY, SHRINK_QUERY, placeGame } from "@/lib/play/game-frame";
 import { installRefreshGuard } from "@/lib/play/refresh-guard";
@@ -248,6 +249,7 @@ export default function PlayApp(props: Props) {
   const [nested, setNested] = useState(false);
   const [account, setAccount] = useState(props.account);
   const [invite, setInvite] = useState(props.invite);
+  const mod = useModKey();
   const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true, linkTo: "match" }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -2296,7 +2298,7 @@ export default function PlayApp(props: Props) {
             <MenuItem icon={<I.SplitIcon down />} label="Open in a new pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
           </>
         )}
-        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" hint="Ctrl-click" onClick={() => openPlace(m.address, { how: "tab" })} />
+        <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" hint={`${mod}-click`} onClick={() => openPlace(m.address, { how: "tab" })} />
         <div className={s.menuS} />
         {player ? <MenuItem icon={<I.Copy />} label="Copy their name" onClick={() => copy(displayName(player), "name")} /> : null}
         <MenuItem icon={<I.Copy />} label="Copy link" onClick={() => copy(`${window.location.origin}${historyUrl(m.address)}`, "link")} />
@@ -2535,7 +2537,7 @@ export default function PlayApp(props: Props) {
         {/* ---------------- menus that hang from the bar ---------------- */}
         {menu?.kind === "app" ? (
           <div className={s.menu} data-menu role="menu" style={{ left: 6, top: 40 }}>
-            <MenuItem icon={<I.Search />} label="Go to anything…" hint="Ctrl K" onClick={() => { setMenu(null); setFinding(true); }} />
+            <MenuItem icon={<I.Search />} label="Go to anything…" hint={`${mod} K`} onClick={() => { setMenu(null); setFinding(true); }} />
             <MenuItem icon={<I.Keyboard />} label="Keyboard shortcuts" hint="?" onClick={() => { setMenu(null); setSheet("keys"); }} />
             <MenuItem icon={<I.Info />} label="How this window works" onClick={() => { setMenu(null); setSheet("help"); }} />
             {toolItem("settings")}
@@ -2903,15 +2905,16 @@ export default function PlayApp(props: Props) {
 
 /** Every shortcut, for those who'd rather not reach for the mouse (?). */
 function KeysSheet({ onClose }: { onClose: () => void }) {
+  const mod = useModKey();
   const rows: [string, React.ReactNode[]][] = [
     ["Finding", []],
-    ["Ctrl K", ["Go to anything: a place, a player, a clan"]],
-    ["Enter · Shift Enter · Ctrl Enter", ["…in the pane you were reading · a new pane · a new tab"]],
+    [`${mod} K`, ["Go to anything: a place, a player, a clan"]],
+    [`Enter · Shift Enter · ${mod} Enter`, ["…in the pane you were reading · a new pane · a new tab"]],
     ["?", ["This list"]],
     ["Opening", []],
     ["Click", ["In the sidebar: a pane of its own. In a pane: that pane moves on (Settings can change this)"]],
     ["Shift-click · middle-click", ["A new pane"]],
-    ["Ctrl-click (⌘ on a Mac)", ["A new tab"]],
+    [`${mod}-click`, ["A new tab"]],
     ["Right-click", ["Every choice: here, a new pane right or below, a new tab, copy the link or name"]],
     ["Panes", []],
     ["Double-click a pane’s bar", ["It fills the tab; again to restore"]],

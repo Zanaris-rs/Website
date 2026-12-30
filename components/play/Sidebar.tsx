@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- the kit's pixel sprites, at their exact size */
 
+import { useModKey } from "@/lib/play/keys";
 import type { SidebarEntry, SidebarSection } from "@/lib/play/sidebar";
 
 import * as I from "./Glyphs";
@@ -42,15 +43,16 @@ const ICON_OF = (entry: SidebarEntry) => (entry.helper === "game" ? "/play/img/a
  */
 export default function Sidebar({ sections, lit, folded, foldedForRoom, counts, onPick, onMenu, onHover, onFold, onFind, sheet = false }: Props) {
   const small = folded && !sheet;
+  const mod = useModKey();
   return (
     <nav className={`${sb.sidebar} ${small ? sb.sidebarFolded : ""} ${sheet ? sb.sidebarSheet : ""}`} style={sheet ? undefined : { width: small ? 48 : 208 }} aria-label="Everything you can open">
       <div className={sb.sideHead}>
-        <button type="button" className={sb.sideFind} title="Go to anything: a player, a clan, a page (Ctrl+K)" aria-label="Go to anything" onClick={onFind}>
+        <button type="button" className={sb.sideFind} title={`Go to anything: a player, a clan, a page (${mod}${mod === "Ctrl" ? "+" : ""}K)`} aria-label="Go to anything" onClick={onFind}>
           <I.Search size={14} />
           {small ? null : (
             <>
               <span>Go to…</span>
-              <kbd>Ctrl K</kbd>
+              <kbd>{mod} K</kbd>
             </>
           )}
         </button>
