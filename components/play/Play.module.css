@@ -44,10 +44,11 @@
   --outline: #3a3428;
   /* What the game's frame sits on, as the kit paints its window before a page draws. */
   --window: #17120d;
-  /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
+  /* Hover: lit stone at 40%, as the kit's renderer washes its own controls; a theme's is in its stone's hue (`hoverWash`). */
   --hov: rgba(101, 92, 75, 0.4);
   /*
-   * A raised stone button's hover (+, the tab list, Theme): the stone
+   * A raised stone button's hover (+, the tab list, Theme), and a flat
+   * one's open state (the Zanaris and account menus, a pane's ⋯): the stone
    * itself lightened toward the cream, not the trim laid over it. In a
    * theme whose trim is another hue (Zanaris's is the moon's warm brown on
    * navy) that overlay reads as a stain. Declared here, on the element the
@@ -218,8 +219,9 @@
   background: var(--tab-down) !important;
 }
 
+/* Open: the stone lightened a step past hover, in its own hue (`--stone-hov`), not the trim. */
 .flatBtn[aria-expanded="true"] {
-  background: var(--lit) !important;
+  background: var(--stone-hov) !important;
 }
 
 .flatBtn[aria-expanded="true"] svg {
@@ -1083,7 +1085,7 @@
 
 .iconBtn[aria-expanded="true"] {
   color: var(--cream) !important;
-  background: var(--lit) !important;
+  background: var(--stone-hov) !important;
 }
 
 .iconBtn:disabled,

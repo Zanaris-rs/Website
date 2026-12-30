@@ -21,6 +21,7 @@ import {
   deleteTheme,
   draftOf,
   earlyLookScript,
+  hoverWash,
   playVars,
   readAppearance,
   saveTheme,
@@ -61,6 +62,16 @@ describe("the built-in themes", () => {
     expect(playVars(zanaris, null)["--art-moonrise"]).toBe("block");
     expect(playVars(THEMES[0]!, null)["--art-moonrise"]).toBe("none");
     expect(playVars(draftOf(zanaris, false), null)["--art-moonrise"]).toBe("none");
+  });
+
+  // Hover lightens a control in its own hue: the kit's wash in stone, navy in Zanaris, never the moon's brown.
+  it("washes a control under the pointer in the stone's own hue", () => {
+    const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    const stone = hex(hoverWash(STONE));
+    hex(STONE["stone-lit"]).forEach((v, i) => expect(Math.abs(v - stone[i]!)).toBeLessThanOrEqual(2));
+    const [r, , b] = hex(hoverWash(THEMES.find((t) => t.id === "zanaris")!.colors));
+    expect(b).toBeGreaterThan(r!);
+    expect(playVars(THEMES.find((t) => t.id === "zanaris")!, null)["--hov"]).toBe(`rgb(${hex(hoverWash(THEMES.find((t) => t.id === "zanaris")!.colors)).join(" ")} / 0.4)`);
   });
 
   // A window with nothing kept wears Zanaris, from the first paint: `.app`'s own block is stone.

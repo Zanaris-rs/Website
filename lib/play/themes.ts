@@ -547,14 +547,25 @@ export function playVars(look: ThemeLook, pictureUrl: string | null): Record<str
   for (const f of FOLLOWERS) solid[f.name] = follow(look.colors, f.from, f.stone);
   const vars: Record<string, string> = {};
   for (const [name, value] of Object.entries(solid)) vars[name] = show > 0 && SURFACES.includes(name) ? rgb(value, 1 - show) : value;
-  // The kit's renderer washes a control under the pointer with lit stone at 40%.
-  vars["--hov"] = rgb(look.colors["stone-lit"], 0.4);
+  vars["--hov"] = rgb(hoverWash(look.colors), 0.4);
   const background = show > 0 ? look.background : null;
   vars["--picture"] = background && pictureUrl ? `url("${pictureUrl}")` : "none";
   vars["--picture-size"] = background && background.fit !== "tile" ? background.fit : "auto";
   vars["--picture-repeat"] = background?.fit === "tile" ? "repeat" : "no-repeat";
   for (const art of SIDE_ARTS) vars[`--art-${art}`] = look.art === art ? "block" : "none";
   return vars;
+}
+
+/**
+ * What a control under the pointer is washed with, at 40%: the kit's lit
+ * stone, but in the stone's own hue. In 2004 stone the two hues are 2°
+ * apart, so it is the kit's wash; in a theme whose trim is another hue
+ * (Zanaris's is the moon's brown on navy) the trim's own would stain each
+ * control it crosses, where this lightens it.
+ */
+export function hoverWash(colors: ThemeColors): string {
+  const lit = toLch(colors["stone-lit"]);
+  return fromLch({ l: lit.l, c: lit.c, h: toLch(colors.stone).h });
 }
 
 /** The variables as declarations, for the window's style element. */
