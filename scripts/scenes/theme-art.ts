@@ -1,16 +1,12 @@
 /**
- * The art at the foot of `/play`'s sidebar in the two Zanaris themes, drawn
+ * The art at the foot of `/play`'s sidebar in the Zanaris theme, drawn
  * by the game client's own World, ClientBuild and Pix3D (`render.ts`'s
  * `view`), as the character card's scenes are:
  *
  *   public/play/img/moonrise.png  Zanaris: the shed in Lumbridge swamp that
  *                                 was the way in, at night, under the moon
- *   public/play/img/nexus.png     Nexus: Zanaris itself, and a fairy ring
- *                                 on its grass, the way to every other place
  *
- * 289 has no fairy ring (they came later in 2005), so the ring is the
- * game's own red mushroom (`plants_mushroom2`) set round in a circle, as
- * the rings were later drawn. The night is the game's frame darkened toward
+ * The night is the game's frame darkened toward
  * blue, under a sky and a moon put in pixel by pixel, at the frame's own
  * scale, as a 2004 sprite is.
  *
@@ -26,7 +22,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { encodePng } from "../game-icons/png.ts";
-import { HEIGHT, openStudio, type Prop, WIDTH } from "./render.ts";
+import { HEIGHT, openStudio, WIDTH } from "./render.ts";
 import type { SpotInput } from "./spots.ts";
 
 function required(name: string): string {
@@ -144,28 +140,8 @@ for (let y = -MR - 9; y <= MR + 9; y++) {
   }
 }
 
-// --- Nexus: a fairy ring at the edge of Zanaris ----------------------------
-
-/** Past Zanaris's rim the client draws nothing: black, as it is in game. */
-const voidSky = () => 0;
-
-const RING_X = 3255;
-const RING_Z = 9554;
-const ring: Prop[] = Array.from({ length: 12 }, (_, i) => {
-  const angle = (2 * Math.PI * i) / 12;
-  return { x: RING_X + 1.5 * Math.cos(angle), z: RING_Z + 1.5 * Math.sin(angle), model: 1579, yaw: (i * 347) % 2048, scale: 100 };
-});
-// The eye stands to the ring's west, low, looking east across it to the torches on Zanaris's rim and the dark past them.
-const YAW = 1472;
-const zanaris: SpotInput = { key: "lumbridge", name: "Zanaris", x: RING_X, z: RING_Z, level: 0, pitch: 34, yaw: YAW, dist: 1350, lift: 165 };
-// The Fairy Queen (`fairy_queen`, model_2858_npc) in the ring's middle, facing the eye, off the ground as the fairies' own stance holds them.
-const queen: Prop = { x: RING_X, z: RING_Z, model: 2858, yaw: (2048 - YAW) & 2047, lift: 20 };
-// Nothing is added to the frame: it is the client's, as drawn.
-const nexus = canvas(studio.view(zanaris, [...ring, queen], voidSky), voidSky);
-
 for (const [name, { pixels }] of [
   ["moonrise", night],
-  ["nexus", nexus],
 ] as const) {
   // encodePng writes 0 as transparent; nothing here is meant to be.
   for (let i = 0; i < pixels.length; i++) if (pixels[i] === 0) pixels[i] = 0x010101;

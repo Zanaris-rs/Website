@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 #
-# Draw the scenes at the foot of /play's sidebar in the two Zanaris themes,
+# Draw the scene at the foot of /play's sidebar in the Zanaris theme,
 # with the game client's own World, ClientBuild and Pix3D:
 #
 #   public/play/img/moonrise.png  Zanaris: the swamp shed at night, under the moon
-#   public/play/img/nexus.png     Nexus: a fairy ring on Zanaris's grass
 #
-# Both are committed. scripts/scenes/theme-art.ts says how each is drawn.
+# It is committed. scripts/scenes/theme-art.ts says how each is drawn.
 # Re-run after a content bump that moves the shed or Zanaris, and look at
-# both before committing.
+# it before committing.
 #
 # Usage:  npm run theme-art:update
 #         ENGINE_DIR=/path/to/engine bash scripts/update-theme-art.sh

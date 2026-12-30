@@ -6,6 +6,8 @@ import kit from "./kit-themes.fixture.json";
 import { checkPicture, pictureType, readThemeFile, themeFileName, writeThemeFile } from "./theme-file";
 import {
   CUSTOM_MAX,
+  DEFAULT_THEME,
+  LOOK_KEY,
   PLAY_VARS,
   SIDE_ARTS,
   SAFE_DECLARATIONS,
@@ -18,9 +20,11 @@ import {
   deriveTheme,
   deleteTheme,
   draftOf,
+  earlyLookScript,
   playVars,
   readAppearance,
   saveTheme,
+  themeById,
   uniqueName,
   type Appearance,
 } from "./themes";
@@ -36,18 +40,11 @@ describe("the built-in themes", () => {
   // `src/shared/themes.ts`. A theme file names colours, not ids, but the
   // player picks a theme by name in both places: the same name must be the
   // same colours.
-  it("are Zanaris Kit's, id for id and colour for colour, but for the site's Zanaris and its Nexus", () => {
-    expect(THEMES.map((t) => t.id).filter((id) => id !== "nexus")).toEqual(Object.keys(kit));
+  it("are Zanaris Kit's, id for id and colour for colour, but for the site's Zanaris", () => {
+    expect(THEMES.map((t) => t.id)).toEqual(Object.keys(kit));
     const kitRest = Object.fromEntries(Object.entries(kit).filter(([id]) => id !== "zanaris"));
-    const ours = Object.fromEntries(THEMES.filter((t) => t.id !== "zanaris" && t.id !== "nexus").map((t) => [t.id, t.colors]));
+    const ours = Object.fromEntries(THEMES.filter((t) => t.id !== "zanaris").map((t) => [t.id, t.colors]));
     expect(ours).toEqual(kitRest);
-  });
-
-  // Nexus is the other Zanaris: the moon's colours, the fairy ring's scene.
-  it("gives Nexus the site's Zanaris colours, right after it", () => {
-    const ids = THEMES.map((t) => t.id);
-    expect(ids.indexOf("nexus")).toBe(ids.indexOf("zanaris") + 1);
-    expect(THEMES.find((t) => t.id === "nexus")!.colors).toEqual(THEMES.find((t) => t.id === "zanaris")!.colors);
   });
 
   // The site's Zanaris is the moon: the kit's rule, fed from /play's moon art.
@@ -58,17 +55,32 @@ describe("the built-in themes", () => {
     expect(zanaris.colors).not.toEqual(kit.zanaris);
   });
 
-  it("gives the two Zanaris themes their scenes, each its own, and a copy none", () => {
-    expect(THEMES.filter((t) => t.art).map((t) => [t.id, t.art])).toEqual([
-      ["zanaris", "moonrise"],
-      ["nexus", "nexus"],
-    ]);
-    const zanaris = playVars(THEMES.find((t) => t.id === "zanaris")!, null);
-    expect([zanaris["--art-moonrise"], zanaris["--art-nexus"]]).toEqual(["block", "none"]);
-    const nexus = playVars(THEMES.find((t) => t.id === "nexus")!, null);
-    expect([nexus["--art-moonrise"], nexus["--art-nexus"]]).toEqual(["none", "block"]);
-    const copy = playVars(draftOf(THEMES.find((t) => t.id === "nexus")!, false), null);
-    expect([copy["--art-moonrise"], copy["--art-nexus"]]).toEqual(["none", "none"]);
+  it("gives Zanaris its scene, and a copy of it none", () => {
+    const zanaris = THEMES.find((t) => t.id === "zanaris")!;
+    expect(THEMES.filter((t) => t.art).map((t) => [t.id, t.art])).toEqual([["zanaris", "moonrise"]]);
+    expect(playVars(zanaris, null)["--art-moonrise"]).toBe("block");
+    expect(playVars(THEMES[0]!, null)["--art-moonrise"]).toBe("none");
+    expect(playVars(draftOf(zanaris, false), null)["--art-moonrise"]).toBe("none");
+  });
+
+  // A window with nothing kept wears Zanaris, from the first paint: `.app`'s own block is stone.
+  it("makes Zanaris the default, and the early script wears it when nothing is kept", () => {
+    expect(DEFAULT_THEME).toBe("zanaris");
+    expect(themeById("no-such-theme").id).toBe("zanaris");
+    const script = earlyLookScript();
+    expect(script).toContain(JSON.stringify(declarations(playVars(THEMES.find((t) => t.id === "zanaris")!, null))));
+    const sheets: string[] = [];
+    const store = new Map<string, string>();
+    const run = () =>
+      new Function("localStorage", "document", script)(
+        { getItem: (k: string) => store.get(k) ?? null },
+        { head: { appendChild: (e: { textContent: string }) => sheets.push(e.textContent) }, createElement: () => ({}) },
+      );
+    run();
+    expect(sheets.pop()).toContain("--art-moonrise:block");
+    store.set(LOOK_KEY, declarations(playVars(THEMES[0]!, null)));
+    run();
+    expect(sheets.pop()).toContain("--art-moonrise:none");
   });
 
   it("has a picture for every scene", () => {
@@ -117,6 +129,7 @@ describe("playVars", () => {
 
 describe("the player's own themes", () => {
   const none: Appearance = { theme: "stone", custom: [] };
+  const fresh: Appearance = { theme: "zanaris", custom: [] };
 
   it("saves a new theme with an id and a free name, and wears it", () => {
     const placed = saveTheme(none, draftOf(THEMES[1]!, false), counter());
@@ -137,7 +150,7 @@ describe("the player's own themes", () => {
     expect(edited.appearance.custom).toHaveLength(1);
     expect(edited.theme.name).toBe("Ice");
     const gone = deleteTheme(edited.appearance, edited.theme.id);
-    expect(gone).toEqual({ theme: "stone", custom: [] });
+    expect(gone).toEqual(fresh);
     expect(saveTheme(gone, draftOf(edited.theme, true), counter())).toHaveProperty("error");
   });
 
@@ -159,16 +172,17 @@ describe("the player's own themes", () => {
     expect(addTheme(appearance, { name: "T", colors: STONE, background: null }, random)).toHaveProperty("error");
   });
 
-  it("reads back strictly: a broken theme is dropped and an unknown id is stone", () => {
+  it("reads back strictly: a broken theme is dropped and an unknown id is the default", () => {
     const read = readAppearance({
       theme: "custom-0000000a",
       custom: [{ id: "custom-00000001", name: "Fine", colors: { ink: "#000000" } }, { id: "custom-00000002", name: "Bad", colors: { ink: "red" } }],
     });
-    expect(read.theme).toBe("stone");
+    expect(read.theme).toBe("zanaris");
     expect(read.custom.map((t) => t.name)).toEqual(["Fine"]);
     expect(read.custom[0]!.colors.ink).toBe("#000000");
     expect(read.custom[0]!.colors.stone).toBe(STONE.stone);
-    expect(readAppearance("nonsense")).toEqual({ theme: "stone", custom: [] });
+    expect(readAppearance("nonsense")).toEqual(fresh);
+    expect(readAppearance({ theme: "nexus" }).theme).toBe("zanaris");
   });
 
   it("shortens a name to make room for its number", () => {

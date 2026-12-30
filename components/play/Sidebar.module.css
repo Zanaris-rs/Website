@@ -17,9 +17,9 @@
 }
 
 /*
- * The scene at the foot of the list in the two Zanaris themes: the shed in
- * the swamp under the moon, or a fairy ring in Zanaris (`art` in
- * lib/play/themes.ts). Each is a frame the game client drew, 240 by 300
+ * The scene at the foot of the list in the Zanaris theme: the shed in the
+ * swamp under the moon (`art` in lib/play/themes.ts). It is a frame the
+ * game client drew, 240 by 300
  * (scripts/scenes/theme-art.ts), shown at its own size, pixel for pixel, its
  * sides cut to the list's width.
  *
@@ -58,10 +58,6 @@
   background-image: url("/play/img/moonrise.png");
 }
 
-.sideArtNexus {
-  display: var(--art-nexus, none);
-  background-image: url("/play/img/nexus.png");
-}
 
 @media (max-height: 760px) {
   .sideArt {

@@ -77,9 +77,9 @@ export type Theme = {
   readonly background: Background | null;
   /**
    * The scene at the foot of the sidebar (`.sideArt`), drawn by the game
-   * client (`scripts/scenes/theme-art.ts`): the site's own, for its two
-   * Zanaris themes. Not a colour or a picture, so no theme file carries it,
-   * and a copy of either is without it.
+   * client (`scripts/scenes/theme-art.ts`): the site's own, for its
+   * Zanaris theme. Not a colour or a picture, so no theme file carries it,
+   * and a copy is without it.
    */
   readonly art?: SideArt;
 };
@@ -88,7 +88,7 @@ export type Theme = {
 export type ThemeLook = Pick<Theme, "colors" | "background" | "art">;
 
 /** The sidebar's scenes: each is `public/play/img/<art>.png`, and shown while `--art-<art>` is block. */
-export const SIDE_ARTS = ["moonrise", "nexus"] as const;
+export const SIDE_ARTS = ["moonrise"] as const;
 export type SideArt = (typeof SIDE_ARTS)[number];
 
 /** What this browser keeps: the theme the window wears, and the player's own themes. */
@@ -107,7 +107,7 @@ export const PICTURE_NAME = /^[0-9a-f]{64}\.(?:png|jpg|webp|gif)$/;
 const CUSTOM_ID = /^custom-[0-9a-f]{8}$/;
 const COLOR = /^#[0-9a-f]{6}$/i;
 
-export const DEFAULT_THEME = "stone";
+export const DEFAULT_THEME = "zanaris";
 
 /** The client's own, sampled off it. `Play.module.css`'s `.app` block holds the same values, and `themes.test.ts` keeps the two one list. */
 export const STONE: ThemeColors = {
@@ -214,7 +214,7 @@ export function deriveTheme(ground: string, trim: string): ThemeColors {
 
 // ── the themes ────────────────────────────────────────────────────────────
 
-const STONE_THEME: Theme = { id: DEFAULT_THEME, name: "2004 stone", colors: STONE, background: null };
+const STONE_THEME: Theme = { id: "stone", name: "2004 stone", colors: STONE, background: null };
 
 /**
  * The kit's six, with the kit's samples (its `scripts/sample-floors.mjs`, off
@@ -233,16 +233,10 @@ export const THEMES: readonly Theme[] = [
    * #eee5c2. The site's own choice, made 2026-12-29: the kit's Zanaris keeps
    * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
    * either still opens in both. And the moon itself rises at the foot of the
-   * sidebar, behind the shed in the swamp that was once the way in.
+   * sidebar, behind the shed in the swamp that was once the way in. It is
+   * what a window wears until its player picks another (`DEFAULT_THEME`).
    */
   { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "moonrise" },
-  /*
-   * The site's other Zanaris: not the moon but the nexus, where the fairy
-   * rings begin and from which every place is reached. Its colours are
-   * the night sky's, the same as Zanaris's, and a fairy ring stands at
-   * Zanaris's rim at the foot of the sidebar, the void past it.
-   */
-  { id: "nexus", name: "Nexus", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "nexus" },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
@@ -260,9 +254,9 @@ export function isThemeId(x: unknown, custom: readonly Theme[] = []): x is strin
   return typeof x === "string" && (THEMES.some((theme) => theme.id === x) || custom.some((theme) => theme.id === x));
 }
 
-/** The theme with that id, or stone for one this page does not know: an unknown id costs only that one choice. */
+/** The theme with that id, or the default for one this page does not know: an unknown id costs only that one choice. */
 export function themeById(id: string, custom: readonly Theme[] = []): Theme {
-  return THEMES.find((theme) => theme.id === id) ?? custom.find((theme) => theme.id === id) ?? STONE_THEME;
+  return THEMES.find((theme) => theme.id === id) ?? custom.find((theme) => theme.id === id) ?? THEMES.find((theme) => theme.id === DEFAULT_THEME)!;
 }
 
 export const NO_APPEARANCE: Appearance = { theme: DEFAULT_THEME, custom: [] };
@@ -270,7 +264,7 @@ export const NO_APPEARANCE: Appearance = { theme: DEFAULT_THEME, custom: [] };
 /**
  * What this browser kept, read as strictly as the kit reads state.json: a
  * custom theme that cannot be read is dropped, never guessed at, and a theme
- * id that names nothing falls back to stone.
+ * id that names nothing falls back to the default, Zanaris.
  */
 export function readAppearance(x: unknown): Appearance {
   if (typeof x !== "object" || x === null) return NO_APPEARANCE;
@@ -404,7 +398,7 @@ export function addTheme(appearance: Appearance, from: Omit<ThemeDraft, "id">, r
   return { appearance: { ...placed.appearance, theme: appearance.theme }, theme: placed.theme };
 }
 
-/** Delete: the theme goes, and a window wearing it goes back to 2004 stone. */
+/** Delete: the theme goes, and a window wearing it goes back to the default, Zanaris. */
 export function deleteTheme(appearance: Appearance, id: string): Appearance {
   return {
     theme: appearance.theme === id ? DEFAULT_THEME : appearance.theme,
@@ -582,7 +576,7 @@ export const SAFE_DECLARATIONS = /^(?:--[a-z-]+:(?:#[0-9a-f]{6}|rgb\([0-9 ./]+\)
 
 /** This browser's appearance: what `readAppearance` reads. */
 export const APPEARANCE_KEY = "zanaris.play.appearance.v1";
-/** The chosen theme's look as declarations, with no picture, for the page's first script. Absent while the window wears stone. */
+/** The chosen theme's look as declarations, with no picture, for the page's first script. Absent while the window wears the default. */
 export const LOOK_KEY = "zanaris.play.look.v1";
 /** The style element that holds the window's look. */
 export const LOOK_STYLE_ID = "play-look";
@@ -590,10 +584,13 @@ export const LOOK_STYLE_ID = "play-look";
 export const LOOK_SELECTOR = "[data-play-app][data-play-app]";
 
 /**
- * The script `/play` runs before it draws: the look last worn, put on the
- * window before React has drawn it, so a reload in a theme never flashes
- * stone first. Only declarations `SAFE_DECLARATIONS` takes are used.
+ * The script `/play` runs before it draws: the look last worn, or the
+ * default's when none is kept, put on the window before React has drawn it.
+ * `.app`'s own block is stone, so without this a first visit or a reload
+ * would flash stone first. Only declarations `SAFE_DECLARATIONS` takes are
+ * used.
  */
 export function earlyLookScript(): string {
-  return `try{var c=localStorage.getItem(${JSON.stringify(LOOK_KEY)});if(c&&${SAFE_DECLARATIONS.toString()}.test(c)){var e=document.createElement("style");e.id=${JSON.stringify(LOOK_STYLE_ID)};e.textContent=${JSON.stringify(LOOK_SELECTOR)}+"{"+c+"}";document.head.appendChild(e)}}catch(e){}`;
+  const fallback = declarations(playVars(themeById(DEFAULT_THEME), null));
+  return `try{var c=localStorage.getItem(${JSON.stringify(LOOK_KEY)})||${JSON.stringify(fallback)};if(c&&${SAFE_DECLARATIONS.toString()}.test(c)){var e=document.createElement("style");e.id=${JSON.stringify(LOOK_STYLE_ID)};e.textContent=${JSON.stringify(LOOK_SELECTOR)}+"{"+c+"}";document.head.appendChild(e)}}catch(e){}`;
 }
