@@ -2484,7 +2484,7 @@ export default function PlayApp(props: Props) {
         {phone ? null : (
           <button
             type="button"
-            className={s.flatBtn}
+            className={s.themeBtn}
             data-menu-trigger
             aria-haspopup="menu"
             aria-label={`Theme: ${look.chosen.name}`}

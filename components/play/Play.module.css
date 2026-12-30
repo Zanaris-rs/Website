@@ -222,12 +222,60 @@
   padding: 0 6px 0 3px !important;
 }
 
-/* Theme, and under it in small type the theme the window wears. */
+/*
+ * Theme: a raised stone button, as + and the tab list are, so it reads as
+ * one beside the red Log in. The word, and under it in small type the theme
+ * the window wears. Hover lightens the stone itself, toward the theme's
+ * cream, rather than laying the trim over it: in a theme whose trim is
+ * another hue (Zanaris's is the moon's warm brown on navy) that overlay
+ * reads as a stain. Pressed and open sink it into the darker stone, the
+ * bevel's edges trading places.
+ */
+.themeBtn {
+  flex: none;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px 0 10px !important;
+  color: var(--cream);
+  font: 700 13px Arial, sans-serif;
+  background: var(--stone) !important;
+  border: 2px solid var(--ed) !important;
+  border-top-color: var(--el) !important;
+  border-left-color: var(--el) !important;
+}
+
+.themeBtn svg {
+  color: var(--dim);
+}
+
+.themeBtn:hover {
+  background: color-mix(in oklab, var(--stone) 84%, var(--cream)) !important;
+}
+
+.themeBtn:hover svg,
+.themeBtn[aria-expanded="true"] svg {
+  color: var(--cream);
+}
+
+.themeBtn:active,
+.themeBtn[aria-expanded="true"] {
+  border-color: var(--el) !important;
+  border-top-color: var(--ed) !important;
+  border-left-color: var(--ed) !important;
+}
+
+.themeBtn:active,
+.themeBtn[aria-expanded="true"] {
+  background: var(--tab-down) !important;
+}
+
 .themeBtnText {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  line-height: 14px;
+  line-height: 13px;
 }
 
 .themeBtnName {
@@ -235,8 +283,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 400 11px/13px Arial, sans-serif;
-  color: var(--dim);
+  font: 400 11px/12px Arial, sans-serif;
+  color: var(--gold);
 }
 
 .appbtn img {
