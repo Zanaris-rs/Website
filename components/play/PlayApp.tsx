@@ -822,13 +822,22 @@ export default function PlayApp(props: Props) {
     else window.history.replaceState({ playAt: address }, "", url);
   }, []);
 
+  /**
+   * The pane you are reading, where Go to's Enter opens: the place pane last
+   * pressed, or the last one a place was opened in (it flashed "Opened here",
+   * and that is where you looked).
+   */
+  const lastPlace = useRef<string | null>(null);
+
   /** Opens `tool` in a tab of its own: asked for, or when this tab has no room for another pane. */
   const openInNewTab = useCallback(
     (tool: ToolId, noRoom: boolean) => {
       const next = toolInNewTab(stateRef.current, tool);
       stateRef.current = next;
       setState(next);
-      flashOn(leafHolding(activeTab(next).root, tool)?.id, "Opened here");
+      const opened = leafHolding(activeTab(next).root, tool)?.id;
+      if (opened && isPlace(tool)) lastPlace.current = opened;
+      flashOn(opened, "Opened here");
       if (noRoom) say(<>No room for another pane in that tab, so <b>{nameOf(tool)}</b> opened in a new one.</>);
     },
     [setState, flashOn, say, nameOf],
@@ -899,6 +908,7 @@ export default function PlayApp(props: Props) {
       if (ownPane) used.current[leafId] = ++useSeq.current;
       else if (r.placement.kind === "fill" && r.placement.matched) flashOn(leafId, "", true);
       else flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+      if (leafId) lastPlace.current = leafId;
       if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
     [setState, flashOn, sizeNow, showAddress, openInNewTab, ask, nameOf, account],
@@ -1476,8 +1486,6 @@ export default function PlayApp(props: Props) {
     [openPlace, replaceHere, flashOn],
   );
 
-  /** The pane last pressed that shows a place: where Go to's Enter opens. */
-  const lastPlace = useRef<string | null>(null);
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
