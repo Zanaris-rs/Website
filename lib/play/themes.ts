@@ -1,9 +1,9 @@
 /**
  * Themes for `/play`, the themes Zanaris Kit has (its
- * `src/shared/themes.ts`): the same tokens, the same six built-ins derived by
+ * `src/shared/themes.ts`): the same tokens, the same built-ins derived by
  * the same rule, the same ids, and the same readers, so a theme made in the
- * kit opens here and one made here opens in the kit. Five built-ins come
- * from the kit's floor samples and `themes.test.ts` holds them to the kit's
+ * kit opens here and one made here opens in the kit. Every built-in but one
+ * comes from the kit's floor samples and `themes.test.ts` holds them to the kit's
  * values. Zanaris is the one the site makes its own: here it is the moon
  * (see `THEMES`), while the kit's keeps the 274 floors.
  *
@@ -13,7 +13,7 @@
  * page shown in a pane, which keeps the site's own look, as a reference page
  * keeps its own in the kit.
  *
- * Beside the six, a player can make their own: every colour theirs to set,
+ * Beside the built-ins, a player can make their own: every colour theirs to set,
  * and a picture that shows through the stone across the whole window. Those
  * live in this browser (`components/play/useAppearance.ts`) and travel
  * between people, and between here and the kit, as theme files
@@ -190,25 +190,25 @@ const TEXT: readonly ThemeToken[] = ["cream", "dim", "faint"];
  * Every token starts from stone's own value. Ground tokens turn their hue by
  * the angle from the reference's hue to the ground's, trim tokens by the
  * angle to the trim's, and both scale their chroma by how much more saturated
- * the place is than the reference, capped. Lightness stays stone's, so
- * contrast stays close to stone's; a place darker than the reference darkens
- * the frame by that much, and a lighter one never lightens it. Text turns
- * with the ground but is never more tinted than stone's. Gold, the links and
+ * the place is than the reference, capped. Lightness stays stone's, token
+ * by token, whatever the place's, so contrast stays at stone's both ways. A
+ * darker place once darkened the frame by that much while the text kept its
+ * light, and near-white words on near-black glared. Text turns with the
+ * ground but is never more tinted than stone's. Gold, the links and
  * the red button are the client's voice in every place and stay stone's.
  */
 export function deriveTheme(ground: string, trim: string): ThemeColors {
   const g = toLch(ground);
   const t = toLch(trim);
-  const dark = Math.min(1, g.l / REFERENCE.l);
   const saturation = (from: Lch): number => Math.min(CHROMA_CAP, from.c / REFERENCE.c);
-  const turn = (token: ThemeToken, from: Lch, lightness: number, chroma: number): string => {
+  const turn = (token: ThemeToken, from: Lch, chroma: number): string => {
     const own = toLch(STONE[token]);
-    return fromLch({ l: own.l * lightness, c: own.c * chroma, h: own.h + from.h - REFERENCE.h });
+    return fromLch({ l: own.l, c: own.c * chroma, h: own.h + from.h - REFERENCE.h });
   };
   const colors: ThemeColors = { ...STONE };
-  for (const token of GROUND) colors[token] = turn(token, g, dark, saturation(g));
-  for (const token of TRIM) colors[token] = turn(token, t, dark, saturation(t));
-  for (const token of TEXT) colors[token] = turn(token, g, 1, Math.min(1, saturation(g)));
+  for (const token of GROUND) colors[token] = turn(token, g, saturation(g));
+  for (const token of TRIM) colors[token] = turn(token, t, saturation(t));
+  for (const token of TEXT) colors[token] = turn(token, g, Math.min(1, saturation(g)));
   return colors;
 }
 
@@ -217,7 +217,7 @@ export function deriveTheme(ground: string, trim: string): ThemeColors {
 const STONE_THEME: Theme = { id: "stone", name: "2004 stone", colors: STONE, background: null };
 
 /**
- * The kit's six, with the kit's samples (its `scripts/sample-floors.mjs`, off
+ * The kit's built-ins, with the kit's samples (its `scripts/sample-floors.mjs`, off
  * the 274 content pin). Each place's ground and trim are the floors that
  * cover more of it than of the whole map; the kit's file says which squares
  * and how many tiles.
@@ -228,27 +228,31 @@ export const THEMES: readonly Theme[] = [
    * Zanaris is the moon now (the welcome box says so), so on the site its
    * theme is the moon's: the same rule, fed from `/play`'s own moon art
    * (`.welcomeArt` and `.welcomeMoon` in `Play.module.css`) rather than the
-   * map. Ground is the night sky's lower blue, #232a4a, lifted to the
-   * reference's lightness with its hue and chroma kept: #424a6d, the sky
-   * where the moon lights it. Taken as it is, #232a4a darkened the whole
-   * frame to near black under undimmed text, about 12.7:1 against stone's
-   * 8.7:1, and that glared; lifted, the frame keeps stone's own contrast,
-   * token for token. Trim is the moon's lit cream, #eee5c2. The site's own
+   * map. Ground is the night sky's lower blue, #232a4a, which gives the
+   * frame its hue; the rule keeps stone's light, so the frame is a moonlit
+   * slate rather than the sky's near black. Trim is the moon's lit cream,
+   * #eee5c2. The site's own
    * choice, made 2026-12-29: the kit's Zanaris keeps
    * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
    * either still opens in both. And the moon itself rises at the foot of the
    * sidebar, behind the shed in the swamp that was once the way in. It is
    * what a window wears until its player picks another (`DEFAULT_THEME`).
    */
-  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#424a6d", "#eee5c2"), background: null, art: "moonrise" },
-  /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
-  { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
+  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "moonrise" },
+  /* The scorched earth, `mud4_skew`, and `lava`. Until 2026-12-30 its ground was `verydarkrock`, which darkened the frame. */
+  { id: "wilderness", name: "Wilderness", colors: deriveTheme("#663300", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
   { id: "alkharid", name: "Al Kharid", colors: deriveTheme("#d0c074", "#b79767"), background: null },
   /* `swamp2` and `gungywater`. */
   { id: "morytania", name: "Morytania", colors: deriveTheme("#125841", "#348266"), background: null },
   /* The town's `road` and the castle's `woodenfloor`. */
   { id: "lumbridge", name: "Lumbridge", colors: deriveTheme("#505050", "#58351a"), background: null },
+  /* The manor's carpet, `redfloor`, and its `darkstone` floors. */
+  { id: "draynormanor", name: "Draynor Manor", colors: deriveTheme("#993333", "#222222"), background: null },
+  /* `waterfallblue`, laid nowhere else on the map, and the banks' `mudfloor`. */
+  { id: "baxtorian", name: "Baxtorian Falls", colors: deriveTheme("#3f6181", "#3d2b0b"), background: null },
+  /* The pine slopes' `darkgrass` and the mountain's rock, `mountain_overlay`. */
+  { id: "whitewolf", name: "White Wolf Mountain", colors: deriveTheme("#38562f", "#5c5444"), background: null },
 ];
 
 // ── resolution ────────────────────────────────────────────────────────────
@@ -453,11 +457,14 @@ const GROUNDS: readonly [ThemeToken, string][] = [
 ];
 /** A pair may read down to this share of 2004 stone's own ratio. */
 const FLOOR = 0.9;
+/** And up to this many times it: past it, light words on a dark ground glare. */
+const CEILING = 1 / FLOOR;
 
 /**
  * Every pair that reads worse than 2004 stone's own, by name: each text
  * token on each surface, and each chat name colour on the wells, held to 90%
- * of stone's ratio for that pair. Stone's ratios are the floors, not a
+ * of stone's ratio for that pair; a text token is held to 1/0.9 of it the
+ * other way, since far more contrast than stone's glares. Stone's ratios are the floors, not a
  * general standard: some of them are under WCAG AA, so a general standard
  * would fail the look the client has always had. Measured on solid colours;
  * a picture showing through can lower contrast where nothing here can see.
@@ -466,7 +473,10 @@ export function contrastWarnings(colors: ThemeColors): string[] {
   const warnings: string[] = [];
   for (const [text, words] of TEXT_ON) {
     for (const [ground, where] of GROUNDS) {
-      if (contrastRatio(colors[text], colors[ground]) < FLOOR * contrastRatio(STONE[text], STONE[ground])) warnings.push(`${words} on ${where}`);
+      const ratio = contrastRatio(colors[text], colors[ground]);
+      const stoneRatio = contrastRatio(STONE[text], STONE[ground]);
+      if (ratio < FLOOR * stoneRatio) warnings.push(`${words} on ${where}`);
+      else if (ratio > CEILING * stoneRatio) warnings.push(`${words} glares on ${where}`);
     }
   }
   for (const nick of NICK_COLOURS) {
