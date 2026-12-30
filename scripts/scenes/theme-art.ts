@@ -52,84 +52,164 @@ function seeded(seed: number) {
   };
 }
 
-// --- Zanaris: the shed at night --------------------------------------------
+/** A frame and the sky it was drawn over, to tell what the world drew from what it left. */
+function canvas(pixels: Int32Array, skyRow: (y: number) => number) {
+  const sky = (x: number, y: number) => pixels[y * WIDTH + x] === skyRow(y);
+  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT;
+  return {
+    pixels,
+    sky,
+    /** Paint one pixel: only on the sky, unless `anywhere`. */
+    put(x: number, y: number, c: number, anywhere = false) {
+      if (inside(x, y) && (anywhere || sky(x, y))) pixels[y * WIDTH + x] = c;
+    },
+    /** Raise a sky pixel's every channel by `lift`. */
+    glow(x: number, y: number, lift: number) {
+      if (!inside(x, y) || !sky(x, y)) return;
+      const [r, g, b] = channels(pixels[y * WIDTH + x]);
+      pixels[y * WIDTH + x] = rgb(Math.min(255, r + lift), Math.min(255, g + lift), Math.min(255, b + lift * 1.3));
+    },
+  };
+}
+type Canvas = ReturnType<typeof canvas>;
 
-/** The night: from near-black at the top to the theme's blue at the horizon, in steps of 12 rows, as the client's own gradients band. */
-const nightSky = (y: number) => {
-  const t = Math.floor(y / 12) / (HEIGHT / 12);
-  return rgb(5 + 30 * t, 6 + 36 * t, 26 + 48 * t);
-};
-
-const shed: SpotInput = { key: "lumbridge", name: "the shed in the swamp", x: 3200, z: 3166, level: 0, pitch: 24, yaw: 1792, dist: 1150, lift: 260 };
-const night = studio.view(shed, [], nightSky);
-
-const sky = (i: number) => night[i] === nightSky((i / WIDTH) | 0);
-// Everything the world drew goes dark and blue, as moonlight leaves it.
-for (let i = 0; i < night.length; i++) {
-  if (sky(i)) continue;
-  const [r, g, b] = channels(night[i]);
-  night[i] = rgb(r * 0.4, g * 0.46, Math.min(255, b * 0.62 + 18));
+/** A night sky in bands of 10 rows, as the client's own gradients band: `top` at the top, `bottom` at the frame's foot. */
+function banded(top: readonly [number, number, number], bottom: readonly [number, number, number]) {
+  return (y: number) => {
+    const t = Math.floor(y / 10) / Math.floor(HEIGHT / 10);
+    return rgb(top[0] + (bottom[0] - top[0]) * t, top[1] + (bottom[1] - top[1]) * t, top[2] + (bottom[2] - top[2]) * t);
+  };
 }
 
-const put = (x: number, y: number, c: number, onlySky = true) => {
-  if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT) return;
-  const i = y * WIDTH + x;
-  if (onlySky && !sky(i)) return;
-  night[i] = c;
-};
-
-// Stars: single pixels, a few brighter ones with a cross.
-const random = seeded(274);
-for (let n = 0; n < 70; n++) {
-  const x = (random() * WIDTH) | 0;
-  const y = (random() ** 1.4 * HEIGHT * 0.7) | 0;
-  const bright = random() > 0.85;
-  put(x, y, bright ? 0xffffff : random() > 0.5 ? 0xc8d0ff : 0x8890c0);
-  if (bright) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(x + dx, y + dy, 0x6870a8);
-}
-
-// The moon: a disc of the welcome's creams in three bands, lit from the upper left, with its seas.
-const MX = 168;
-const MY = 104;
-const MR = 17;
-for (let y = -MR - 3; y <= MR + 3; y++) {
-  for (let x = -MR - 3; x <= MR + 3; x++) {
-    const d = Math.hypot(x + 0.5, y + 0.5);
-    if (d > MR + 3) continue;
-    if (d > MR) {
-      // A ring of glow, one step brighter than the sky, then another.
-      const i = (MY + y) * WIDTH + MX + x;
-      if (i >= 0 && i < night.length && sky(i)) {
-        const [r, g, b] = channels(night[i]);
-        const lift = d > MR + 1.5 ? 14 : 30;
-        night[i] = rgb(r + lift, g + lift, b + lift + 10);
-      }
-      continue;
+/** Stars: single pixels in three brightnesses, thinning toward the horizon, and a few bright ones with a cross. */
+function stars(c: Canvas, seed: number, count: number, tints: readonly number[]) {
+  const random = seeded(seed);
+  for (let n = 0; n < count; n++) {
+    const x = (random() * WIDTH) | 0;
+    const y = (random() ** 1.6 * HEIGHT * 0.75) | 0;
+    const roll = random();
+    if (roll > 0.9) {
+      c.put(x, y, 0xffffff);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) c.put(x + dx, y + dy, tints[1]);
+    } else {
+      c.put(x, y, tints[roll > 0.5 ? 0 : roll > 0.2 ? 1 : 2]);
     }
-    const lit = Math.hypot(x + MR * 0.35, y + MR * 0.35) / (MR * 1.6);
-    let c = lit < 0.42 ? 0xfffbe8 : lit < 0.72 ? 0xeee5c2 : lit < 0.95 ? 0xc9bd93 : 0x9d916a;
-    const sea = (cx: number, cy: number, r: number) => Math.hypot(x - cx, y - cy) < r;
-    if (sea(4, 3, 5) || sea(-5, 7, 3.5) || sea(3, -8, 3) || sea(-7, -3, 2.5)) c = lit < 0.72 ? 0xc9bd93 : 0x9d916a;
-    put(MX + x, MY + y, c);
   }
 }
 
-// --- Nexus: a fairy ring in Zanaris ----------------------------------------
+/** A sparkle, as the game's spell sparkles: a white heart and four arms in `arm`, the long ones on the bigger sparkles. */
+function sparkle(c: Canvas, x: number, y: number, arm: number, big: boolean) {
+  c.put(x, y, 0xffffff, true);
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    c.put(x + dx, y + dy, arm, true);
+    if (big) c.put(x + 2 * dx, y + 2 * dy, arm, true);
+  }
+}
 
-/** Zanaris is under the world: where the frame leaves the clear colour, the void, faintly violet. */
-const voidSky = (y: number) => rgb(14 + (y / HEIGHT) * 10, 8 + (y / HEIGHT) * 6, 24 + (y / HEIGHT) * 14);
+/** Where `with` differs from `without`: the box a prop drew. */
+function boxOf(withIt: Int32Array, without: Int32Array) {
+  let left = WIDTH;
+  let top = HEIGHT;
+  let right = -1;
+  let bottom = -1;
+  for (let i = 0; i < withIt.length; i++) {
+    if (withIt[i] === without[i]) continue;
+    const x = i % WIDTH;
+    const y = (i / WIDTH) | 0;
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  if (right < 0) throw new Error("the prop drew nothing: it is out of the frame or behind something");
+  return { left, top, right, bottom };
+}
 
-const RING_X = 3234;
-const RING_Z = 9541;
+// --- Zanaris: the shed at night --------------------------------------------
+
+const nightSky = banded([4, 5, 20], [38, 46, 86]);
+// From the swamp's south-east, through its dead trees, the shed beyond them and the moon over its roof.
+const shed: SpotInput = { key: "lumbridge", name: "the shed in the swamp", x: 3199, z: 3167, level: 0, pitch: 20, yaw: 1664, dist: 2200, lift: 300 };
+const night = canvas(studio.view(shed, [], nightSky), nightSky);
+
+// Moonlight: what the world drew keeps its own shading, laid over a cold blue
+// scale from the shadows to the moon's cream, so the swamp reads by its shapes.
+for (let y = 0; y < HEIGHT; y++) {
+  for (let x = 0; x < WIDTH; x++) {
+    if (night.sky(x, y)) continue;
+    const [r, g, b] = channels(night.pixels[y * WIDTH + x]);
+    const l = Math.min(1, ((0.3 * r + 0.59 * g + 0.11 * b) / 255) * 1.35);
+    const cold = [10 + 150 * l, 14 + 162 * l, 34 + 178 * l];
+    night.pixels[y * WIDTH + x] = rgb(cold[0] * 0.7 + r * 0.18, cold[1] * 0.7 + g * 0.18, cold[2] * 0.7 + b * 0.22);
+  }
+}
+
+stars(night, 274, 110, [0xc8d0ff, 0x8890c0, 0x5860a0]);
+
+// The moon: the welcome's creams in bands, lit from the upper left, with its seas, and three rings of glow round it.
+const MX = 150;
+const MY = 96;
+const MR = 22;
+for (let y = -MR - 9; y <= MR + 9; y++) {
+  for (let x = -MR - 9; x <= MR + 9; x++) {
+    const d = Math.hypot(x + 0.5, y + 0.5);
+    if (d > MR) {
+      if (d <= MR + 2) night.glow(MX + x, MY + y, 34);
+      else if (d <= MR + 5) night.glow(MX + x, MY + y, 18);
+      else if (d <= MR + 9) night.glow(MX + x, MY + y, 8);
+      continue;
+    }
+    const lit = Math.hypot(x + MR * 0.35, y + MR * 0.35) / (MR * 1.6);
+    let c = lit < 0.38 ? 0xfffbe8 : lit < 0.66 ? 0xeee5c2 : lit < 0.9 ? 0xc9bd93 : 0x9d916a;
+    const sea = (cx: number, cy: number, r: number) => Math.hypot(x - cx, y - cy) < r;
+    if (sea(6, 4, 6) || sea(-6, 9, 4.5) || sea(4, -10, 4) || sea(-9, -4, 3) || sea(12, -2, 2.5)) {
+      c = lit < 0.38 ? 0xeee5c2 : lit < 0.66 ? 0xc9bd93 : 0x9d916a;
+    }
+    if (d > MR - 1 && lit > 0.66) c = 0x7d7356; // the dark limb, one pixel
+    night.put(MX + x, MY + y, c);
+  }
+}
+
+// --- Nexus: a fairy ring at the edge of Zanaris ----------------------------
+
+/** Past Zanaris's rim, the void where the realities meet: near-black overhead, violet toward the rim. */
+const voidSky = banded([6, 3, 14], [58, 28, 92]);
+
+const RING_X = 3255;
+const RING_Z = 9554;
 const ring: Prop[] = Array.from({ length: 12 }, (_, i) => {
   const angle = (2 * Math.PI * i) / 12;
   return { x: RING_X + 1.5 * Math.cos(angle), z: RING_Z + 1.5 * Math.sin(angle), model: 1579, yaw: (i * 347) % 2048, scale: 100 };
 });
-// The eye looks past the ring, a little west of north, so the ring sits low in the frame with Zanaris's trees and torches behind it.
-const zanaris: SpotInput = { key: "lumbridge", name: "Zanaris", x: RING_X, z: RING_Z + 1.4, level: 0, pitch: 250, yaw: 1920, dist: 1500, lift: 40 };
-const nexus = studio.view(zanaris, ring, voidSky);
+// The eye stands to the ring's west, low, looking east across it to the torches on Zanaris's rim and the void past them.
+const YAW = 1472;
+const zanaris: SpotInput = { key: "lumbridge", name: "Zanaris", x: RING_X, z: RING_Z, level: 0, pitch: 34, yaw: YAW, dist: 1350, lift: 165 };
+// The Fairy Queen (`fairy_queen`, model_2858_npc) hangs in the ring's middle, facing the eye, and a fairy (`fairy`) flies at its far side.
+const facing = (2048 - YAW) & 2047;
+const queen: Prop = { x: RING_X, z: RING_Z, model: 2858, yaw: facing, lift: 20 };
+const fairy: Prop = { x: RING_X + 1.2, z: RING_Z + 1.6, model: 2857, yaw: (facing + 300) & 2047, lift: 110 };
+const nexus = canvas(studio.view(zanaris, [...ring, queen, fairy], voidSky), voidSky);
+const seen = boxOf(nexus.pixels, studio.view(zanaris, [...ring, fairy], voidSky));
 
-for (const [name, pixels] of [
+// Zanaris under the void's light: what the world drew dims a step and leans violet.
+for (let i = 0; i < nexus.pixels.length; i++) {
+  const x = i % WIDTH;
+  const y = (i / WIDTH) | 0;
+  if (nexus.sky(x, y)) continue;
+  const [r, g, b] = channels(nexus.pixels[i]);
+  nexus.pixels[i] = rgb(r * 0.84 + 8, g * 0.8 + 2, Math.min(255, b * 0.86 + 18));
+}
+
+stars(nexus, 289, 120, [0xe8d0ff, 0xa080d0, 0x6a4c98]);
+// Sparkles round the queen, as the game's own sparkle: some white and violet, some white and the ring's gold.
+const random = seeded(2005);
+for (let n = 0; n < 9; n++) {
+  const x = Math.round(seen.left - 14 + random() * (seen.right - seen.left + 28));
+  const y = Math.round(seen.top - 10 + random() * (seen.bottom - seen.top + 34));
+  sparkle(nexus, x, y, n % 3 === 0 ? 0xffe139 : 0xc8a8ff, n % 4 === 0);
+}
+
+for (const [name, { pixels }] of [
   ["moonrise", night],
   ["nexus", nexus],
 ] as const) {

@@ -239,10 +239,10 @@ export type Studio = {
 /**
  * A cache model set on the map for a `view`, lit as a loc with no lighting
  * of its own is (`LocType.getModel`): `x` and `z` are world tiles, which may
- * be fractional, and it stands on the ground there. `scale` is a loc's
- * `resize`, 128 its own size.
+ * be fractional, and it stands on the ground there, or `lift` scene units
+ * above it. `scale` is a loc's `resize`, 128 its own size.
  */
-export type Prop = { x: number; z: number; model: number; yaw: number; scale?: number };
+export type Prop = { x: number; z: number; model: number; yaw: number; scale?: number; lift?: number };
 
 /**
  * Load the client and the cache once, for any number of shots. `clientDir`
@@ -840,7 +840,8 @@ export async function openStudio(clientDir: string, engineDir: string, outDir: s
           model.calculateNormals(64, 768, -50, -10, -50, true);
           const x = Math.round((prop.x - region.baseX) * 128 + 64);
           const z = Math.round((prop.z - region.baseZ) * 128 + 64);
-          region.world.addDynamic(input.level, x, groundHeight(region.groundh, region.mapl, x, z, input.level), z, model, 0, prop.yaw, 60, false);
+          const y = groundHeight(region.groundh, region.mapl, x, z, input.level) - (prop.lift ?? 0);
+          region.world.addDynamic(input.level, x, y, z, model, 0, prop.yaw, 60, false);
         }
         region.world.renderAll(eye.x, eye.y, eye.z, 3, input.yaw, input.pitch);
         region.world.removeSprites();
