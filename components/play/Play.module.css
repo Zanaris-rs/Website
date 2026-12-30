@@ -46,6 +46,14 @@
   --window: #17120d;
   /* Hover: lit stone at 40%, as the kit's renderer washes its own controls. */
   --hov: rgba(101, 92, 75, 0.4);
+  /*
+   * A raised stone button's hover (+, the tab list, Theme): the stone
+   * itself lightened toward the cream, not the trim laid over it. In a
+   * theme whose trim is another hue (Zanaris's is the moon's warm brown on
+   * navy) that overlay reads as a stain. Declared here, on the element the
+   * theme's look also sets, so it takes the theme's stone and cream.
+   */
+  --stone-hov: color-mix(in oklab, var(--stone) 84%, var(--cream));
   --lit-hov: #726853;
   --red-hov: #bd1408;
   --px: "Pixelify Sans", "Trebuchet MS", Arial, sans-serif;
@@ -225,11 +233,8 @@
 /*
  * Theme: a raised stone button, as + and the tab list are, so it reads as
  * one beside the red Log in. The word, and under it in small type the theme
- * the window wears. Hover lightens the stone itself, toward the theme's
- * cream, rather than laying the trim over it: in a theme whose trim is
- * another hue (Zanaris's is the moon's warm brown on navy) that overlay
- * reads as a stain. Pressed and open sink it into the darker stone, the
- * bevel's edges trading places.
+ * the window wears. Hover lightens the stone (`--stone-hov`). Pressed and
+ * open sink it into the darker stone, the bevel's edges trading places.
  */
 .themeBtn {
   flex: none;
@@ -251,7 +256,7 @@
 }
 
 .themeBtn:hover {
-  background: color-mix(in oklab, var(--stone) 84%, var(--cream)) !important;
+  background: var(--stone-hov) !important;
 }
 
 .themeBtn:hover svg,
@@ -293,7 +298,7 @@
   image-rendering: pixelated;
 }
 
-/* A raised square button: + and the tab list. */
+/* A raised square button: + and the tab list. Hover and open as Theme's. */
 .squareBtn {
   flex: none;
   display: inline-grid !important;
@@ -308,7 +313,7 @@
 }
 
 .squareBtn:hover {
-  background: linear-gradient(var(--hov), var(--hov)) var(--stone) !important;
+  background: var(--stone-hov) !important;
   color: var(--cream);
 }
 
@@ -320,12 +325,9 @@
   border-left-color: var(--ed) !important;
 }
 
-.squareBtn:active {
-  background: var(--tab-down) !important;
-}
-
+.squareBtn:active,
 .squareBtn[aria-expanded="true"] {
-  background: var(--lit) !important;
+  background: var(--tab-down) !important;
 }
 
 .tabsWrap {
