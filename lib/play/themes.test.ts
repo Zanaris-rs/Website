@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -6,7 +6,10 @@ import kit from "./kit-themes.fixture.json";
 import { checkPicture, pictureType, readThemeFile, themeFileName, writeThemeFile } from "./theme-file";
 import {
   CUSTOM_MAX,
+  DEFAULT_THEME,
+  LOOK_KEY,
   PLAY_VARS,
+  SIDE_ARTS,
   SAFE_DECLARATIONS,
   STONE,
   THEMES,
@@ -17,9 +20,12 @@ import {
   deriveTheme,
   deleteTheme,
   draftOf,
+  earlyLookScript,
+  hoverWash,
   playVars,
   readAppearance,
   saveTheme,
+  themeById,
   uniqueName,
   type Appearance,
 } from "./themes";
@@ -48,6 +54,48 @@ describe("the built-in themes", () => {
     expect(zanaris.colors).toEqual(deriveTheme("#232a4a", "#eee5c2"));
     expect(zanaris.colors.stone).toBe("#132439");
     expect(zanaris.colors).not.toEqual(kit.zanaris);
+  });
+
+  it("gives Zanaris its scene, and a copy of it none", () => {
+    const zanaris = THEMES.find((t) => t.id === "zanaris")!;
+    expect(THEMES.filter((t) => t.art).map((t) => [t.id, t.art])).toEqual([["zanaris", "moonrise"]]);
+    expect(playVars(zanaris, null)["--art-moonrise"]).toBe("block");
+    expect(playVars(THEMES[0]!, null)["--art-moonrise"]).toBe("none");
+    expect(playVars(draftOf(zanaris, false), null)["--art-moonrise"]).toBe("none");
+  });
+
+  // Hover lightens a control in its own hue: the kit's wash in stone, navy in Zanaris, never the moon's brown.
+  it("washes a control under the pointer in the stone's own hue", () => {
+    const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    const stone = hex(hoverWash(STONE));
+    hex(STONE["stone-lit"]).forEach((v, i) => expect(Math.abs(v - stone[i]!)).toBeLessThanOrEqual(2));
+    const [r, , b] = hex(hoverWash(THEMES.find((t) => t.id === "zanaris")!.colors));
+    expect(b).toBeGreaterThan(r!);
+    expect(playVars(THEMES.find((t) => t.id === "zanaris")!, null)["--hov"]).toBe(`rgb(${hex(hoverWash(THEMES.find((t) => t.id === "zanaris")!.colors)).join(" ")} / 0.4)`);
+  });
+
+  // A window with nothing kept wears Zanaris, from the first paint: `.app`'s own block is stone.
+  it("makes Zanaris the default, and the early script wears it when nothing is kept", () => {
+    expect(DEFAULT_THEME).toBe("zanaris");
+    expect(themeById("no-such-theme").id).toBe("zanaris");
+    const script = earlyLookScript();
+    expect(script).toContain(JSON.stringify(declarations(playVars(THEMES.find((t) => t.id === "zanaris")!, null))));
+    const sheets: string[] = [];
+    const store = new Map<string, string>();
+    const run = () =>
+      new Function("localStorage", "document", script)(
+        { getItem: (k: string) => store.get(k) ?? null },
+        { head: { appendChild: (e: { textContent: string }) => sheets.push(e.textContent) }, createElement: () => ({}) },
+      );
+    run();
+    expect(sheets.pop()).toContain("--art-moonrise:block");
+    store.set(LOOK_KEY, declarations(playVars(THEMES[0]!, null)));
+    run();
+    expect(sheets.pop()).toContain("--art-moonrise:none");
+  });
+
+  it("has a picture for every scene", () => {
+    for (const art of SIDE_ARTS) expect(existsSync(new URL(`../../public/play/img/${art}.png`, import.meta.url)), art).toBe(true);
   });
 
   it("all read as well as 2004 stone does", () => {
@@ -92,6 +140,7 @@ describe("playVars", () => {
 
 describe("the player's own themes", () => {
   const none: Appearance = { theme: "stone", custom: [] };
+  const fresh: Appearance = { theme: "zanaris", custom: [] };
 
   it("saves a new theme with an id and a free name, and wears it", () => {
     const placed = saveTheme(none, draftOf(THEMES[1]!, false), counter());
@@ -112,7 +161,7 @@ describe("the player's own themes", () => {
     expect(edited.appearance.custom).toHaveLength(1);
     expect(edited.theme.name).toBe("Ice");
     const gone = deleteTheme(edited.appearance, edited.theme.id);
-    expect(gone).toEqual({ theme: "stone", custom: [] });
+    expect(gone).toEqual(fresh);
     expect(saveTheme(gone, draftOf(edited.theme, true), counter())).toHaveProperty("error");
   });
 
@@ -134,16 +183,17 @@ describe("the player's own themes", () => {
     expect(addTheme(appearance, { name: "T", colors: STONE, background: null }, random)).toHaveProperty("error");
   });
 
-  it("reads back strictly: a broken theme is dropped and an unknown id is stone", () => {
+  it("reads back strictly: a broken theme is dropped and an unknown id is the default", () => {
     const read = readAppearance({
       theme: "custom-0000000a",
       custom: [{ id: "custom-00000001", name: "Fine", colors: { ink: "#000000" } }, { id: "custom-00000002", name: "Bad", colors: { ink: "red" } }],
     });
-    expect(read.theme).toBe("stone");
+    expect(read.theme).toBe("zanaris");
     expect(read.custom.map((t) => t.name)).toEqual(["Fine"]);
     expect(read.custom[0]!.colors.ink).toBe("#000000");
     expect(read.custom[0]!.colors.stone).toBe(STONE.stone);
-    expect(readAppearance("nonsense")).toEqual({ theme: "stone", custom: [] });
+    expect(readAppearance("nonsense")).toEqual(fresh);
+    expect(readAppearance({ theme: "nexus" }).theme).toBe("zanaris");
   });
 
   it("shortens a name to make room for its number", () => {

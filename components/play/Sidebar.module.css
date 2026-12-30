@@ -13,6 +13,56 @@
   padding: 6px 4px;
   background: var(--stone);
   border-right: 2px solid var(--ed);
+  isolation: isolate;
+}
+
+/*
+ * The scene at the foot of the list in the Zanaris theme: the shed in the
+ * swamp under the moon (`art` in lib/play/themes.ts). It is a frame the
+ * game client drew, 240 by 300
+ * (scripts/scenes/theme-art.ts), shown at its own size, pixel for pixel, its
+ * sides cut to the list's width.
+ *
+ * The anchor is a sticky line with no height at the list's end, so a scene
+ * hangs from the bottom of what shows and stays there while the list
+ * scrolls. It sits behind the list's words (the anchor's z-index, under the
+ * list's isolation), and the stone fades into its top. The names end about
+ * 625px down the window, so a window under 760px tall, which would put the
+ * scene behind them, shows none.
+ */
+.sideArt {
+  position: sticky;
+  bottom: 0;
+  z-index: -1;
+  flex: none;
+  height: 0;
+  margin: auto -4px 0;
+  pointer-events: none;
+}
+
+/* Down through the list's bottom padding, to its edge. */
+.sideArtScene {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 300px;
+  background: center bottom / 240px 300px no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+.sideArtMoonrise {
+  display: var(--art-moonrise, none);
+  background-image: url("/play/img/moonrise.png");
+}
+
+
+@media (max-height: 760px) {
+  .sideArt {
+    display: none;
+  }
 }
 
 .sidebarSheet {

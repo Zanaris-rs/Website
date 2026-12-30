@@ -232,7 +232,17 @@ export type Studio = {
   shoot(input: SpotInput): Promise<Shot>;
   /** Lay frames out side by side with a label on each, for looking at. */
   sheet(frames: { pixels: Int32Array; label: string }[], columns: number): { pixels: Int32Array; width: number; height: number };
+  /** A spot with no one in it, no proofs, and `props` set in it, over `skyRow`'s sky: for art, not a card. */
+  view(input: SpotInput, props: readonly Prop[], skyRow?: (y: number) => number): Int32Array;
 };
+
+/**
+ * A cache model set on the map for a `view`, lit as a loc with no lighting
+ * of its own is (`LocType.getModel`): `x` and `z` are world tiles, which may
+ * be fractional, and it stands on the ground there, or `lift` scene units
+ * above it. `scale` is a loc's `resize`, 128 its own size.
+ */
+export type Prop = { x: number; z: number; model: number; yaw: number; scale?: number; lift?: number };
 
 /**
  * Load the client and the cache once, for any number of shots. `clientDir`
@@ -377,14 +387,15 @@ export async function openStudio(clientDir: string, engineDir: string, outDir: s
    * shows wherever the world leaves the clear colour — above the horizon
    * and past the draw distance.
    */
-  function sky(): Int32Array {
+  function sky(row: (y: number) => number = daySky): Int32Array {
     const pixels = new Int32Array(DRAWN * HEIGHT);
-    for (let y = 0; y < HEIGHT; y++) {
-      const t = y / HEIGHT;
-      const rgb = (((96 + 120 * t) | 0) << 16) | (((150 + 80 * t) | 0) << 8) | ((220 + 30 * t) | 0);
-      pixels.fill(rgb, y * DRAWN, (y + 1) * DRAWN);
-    }
+    for (let y = 0; y < HEIGHT; y++) pixels.fill(row(y), y * DRAWN, (y + 1) * DRAWN);
     return pixels;
+  }
+
+  function daySky(y: number): number {
+    const t = y / HEIGHT;
+    return (((96 + 120 * t) | 0) << 16) | (((150 + 80 * t) | 0) << 8) | ((220 + 30 * t) | 0);
   }
 
   /** A `DRAWN`-wide picture cut to the frame. */
@@ -794,5 +805,61 @@ export async function openStudio(clientDir: string, engineDir: string, outDir: s
     return { pixels, width, height };
   }
 
-  return { versions: { bodies: bodies.version, anims: anims.version }, shoot, sheet };
+  type Loadable = {
+    load(id: number):
+      | (Drawable & {
+          numPoints: number;
+          pointX: Int32Array;
+          pointY: Int32Array;
+          pointZ: Int32Array;
+          calculateNormals(...args: [number, number, number, number, number, boolean]): void;
+        })
+      | null;
+  };
+
+  function view(input: SpotInput, props: readonly Prop[], skyRow: (y: number) => number = daySky): Int32Array {
+    return frame(
+      pinnedSync(() => {
+        const region = buildRegion(input);
+        const fx = (input.x - region.baseX) * 128 + 64;
+        const fz = (input.z - region.baseZ) * 128 + 64;
+        const fy = groundHeight(region.groundh, region.mapl, fx, fz, input.level);
+        const eye = camFollow(input.pitch, input.yaw, fx, fy - input.lift, fz, input.dist);
+        const drawn = sky(skyRow);
+        Pix2D.setPixels(drawn, DRAWN, HEIGHT);
+        Pix3D.setClipping(DRAWN, HEIGHT);
+        for (const prop of props) {
+          const model = (Model as unknown as Loadable).load(prop.model);
+          if (!model) throw new Error(`${input.key}: model ${prop.model} is not in the cache`);
+          const scale = prop.scale ?? 128;
+          for (let i = 0; i < model.numPoints; i++) {
+            model.pointX[i] = ((model.pointX[i] * scale) / 128) | 0;
+            model.pointY[i] = ((model.pointY[i] * scale) / 128) | 0;
+            model.pointZ[i] = ((model.pointZ[i] * scale) / 128) | 0;
+          }
+          model.calculateNormals(64, 768, -50, -10, -50, true);
+          const x = Math.round((prop.x - region.baseX) * 128 + 64);
+          const z = Math.round((prop.z - region.baseZ) * 128 + 64);
+          const y = groundHeight(region.groundh, region.mapl, x, z, input.level) - (prop.lift ?? 0);
+          region.world.addDynamic(input.level, x, y, z, model, 0, prop.yaw, 60, false);
+        }
+        region.world.renderAll(eye.x, eye.y, eye.z, 3, input.yaw, input.pitch);
+        region.world.removeSprites();
+        return drawn;
+      }),
+    );
+  }
+
+  /** `pinned`, for a body that is not async. */
+  function pinnedSync<T>(fn: () => T): T {
+    const random = Math.random;
+    Math.random = () => 0.5;
+    try {
+      return fn();
+    } finally {
+      Math.random = random;
+    }
+  }
+
+  return { versions: { bodies: bodies.version, anims: anims.version }, shoot, sheet, view };
 }

@@ -2494,16 +2494,20 @@ export default function PlayApp(props: Props) {
         {phone ? null : (
           <button
             type="button"
-            className={s.flatBtn}
+            className={s.themeBtn}
             data-menu-trigger
             aria-haspopup="menu"
+            aria-label={`Theme: ${look.chosen.name}`}
             aria-expanded={menu?.kind === "theme"}
             onClick={(e) => {
               const x = e.currentTarget.getBoundingClientRect().left;
               setMenu((m) => (m?.kind === "theme" ? null : { kind: "theme", x }));
             }}
           >
-            Theme
+            <span className={s.themeBtnText}>
+              Theme
+              <span className={s.themeBtnName}>{look.chosen.name}</span>
+            </span>
             <I.Caret compact />
           </button>
         )}
