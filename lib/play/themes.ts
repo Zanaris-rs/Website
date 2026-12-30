@@ -228,15 +228,19 @@ export const THEMES: readonly Theme[] = [
    * Zanaris is the moon now (the welcome box says so), so on the site its
    * theme is the moon's: the same rule, fed from `/play`'s own moon art
    * (`.welcomeArt` and `.welcomeMoon` in `Play.module.css`) rather than the
-   * map. Ground is the night sky's lower blue, #232a4a, which darkens the
-   * frame as the Wilderness's rock does; trim is the moon's lit cream,
-   * #eee5c2. The site's own choice, made 2026-12-29: the kit's Zanaris keeps
+   * map. Ground is the night sky's lower blue, #232a4a, lifted to the
+   * reference's lightness with its hue and chroma kept: #424a6d, the sky
+   * where the moon lights it. Taken as it is, #232a4a darkened the whole
+   * frame to near black under undimmed text, about 12.7:1 against stone's
+   * 8.7:1, and that glared; lifted, the frame keeps stone's own contrast,
+   * token for token. Trim is the moon's lit cream, #eee5c2. The site's own
+   * choice, made 2026-12-29: the kit's Zanaris keeps
    * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
    * either still opens in both. And the moon itself rises at the foot of the
    * sidebar, behind the shed in the swamp that was once the way in. It is
    * what a window wears until its player picks another (`DEFAULT_THEME`).
    */
-  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, art: "moonrise" },
+  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#424a6d", "#eee5c2"), background: null, art: "moonrise" },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
