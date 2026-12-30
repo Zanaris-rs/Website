@@ -70,6 +70,30 @@ describe("the reference tools", () => {
   });
 });
 
+describe("the news", () => {
+  it("is one pane for the list, a category and a post", () => {
+    expect(viewOf("/news")).toEqual({ kind: "news", address: "/news", key: null });
+    expect(viewOf("/news/page/1")).toEqual({ kind: "news", address: "/news", key: null });
+    expect(viewOf("/news/page/2?x=1")).toEqual({ kind: "news", address: "/news/page/2", key: null });
+    expect(viewOf("/news/category/website")).toEqual({ kind: "news", address: "/news/category/website", key: null });
+    expect(viewOf("/news/category/website/page/3")?.address).toBe("/news/category/website/page/3");
+    expect(viewOf("/news/hello-world")).toEqual({ kind: "news", address: "/news/hello-world", key: "hello-world" });
+  });
+
+  it("leaves what no post can be called to the website", () => {
+    expect(viewOf("/news/page")).toBeNull();
+    expect(viewOf("/news/category")).toBeNull();
+    expect(viewOf("/news/Hello")).toBeNull();
+    expect(viewOf("/news/page/0")).toBeNull();
+  });
+
+  it("is the bar's News, and its links stay in panes", () => {
+    expect(toolForAddress("/news/page/1")).toBe("news");
+    expect(nameOfView("/news/hello-world")).toBe("News");
+    expect(linkTarget("/news/hello-world", "/news", "https://zanaris.rs")).toEqual({ kind: "pane", address: "/news/hello-world" });
+  });
+});
+
 describe("normaliseAddress", () => {
   it("refuses what pageTool refuses", () => {
     expect(normaliseAddress("//evil.example/x")).toBeNull();

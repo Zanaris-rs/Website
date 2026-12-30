@@ -143,6 +143,19 @@ describe("opening a tool", () => {
   });
 });
 
+describe("the layouts", () => {
+  it("never puts beside the Square a place it already shows a box of", () => {
+    // The Square's boxes: Top of the hiscores, Records, Recent activity, Clans.
+    const boxed = new Set(["hiscores", "records", "logs", "clans"]);
+    for (const l of LAYOUTS) {
+      const t = newTab(initialState(), l);
+      const contents = leaves(activeTab(t).root).map((leaf) => leaf.content);
+      if (!contents.includes("community")) continue;
+      expect(contents.filter((c) => boxed.has(c)), l.id).toEqual([]);
+    }
+  });
+});
+
 describe("dragging", () => {
   it("drops a pane on an edge, keeping its id", () => {
     const state = initialState();

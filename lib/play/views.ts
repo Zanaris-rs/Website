@@ -59,7 +59,9 @@ export type ViewKind =
   /** What it takes to reach a level. */
   | "xpcalc"
   /** Max hits, accuracy and time to kill. */
-  | "combatcalc";
+  | "combatcalc"
+  /** The news: the list (all, or one category) and a post (`key` is its slug). */
+  | "news";
 
 /**
  * `address` is normalised; `key` is the name or slug of a log or clan, the
@@ -97,9 +99,48 @@ export type ViewData =
   | AccountView
   | OwnerView
   | MessagesView
+  | NewsView
   /** A place of your own, asked for signed out: what it is, and the app's Log in. */
   | { kind: "signin"; what: string }
-  | { kind: "missing"; text: string };
+  /** Nothing to show: why, and where to look instead, so a pane is never a dead end. */
+  | { kind: "missing"; text: string; next?: readonly PlaceLink[] };
+
+/** A link a view offers to another place in the app. */
+export type PlaceLink = { readonly href: string; readonly label: string };
+
+/** A news post as a list shows it. */
+export type NewsEntry = {
+  readonly slug: string;
+  readonly title: string;
+  /** `YYYY-MM-DD`. */
+  readonly date: string;
+  readonly category: NewsCategoryLink;
+};
+
+export type NewsCategoryLink = { readonly slug: string; readonly name: string };
+
+/** The news, from the same Markdown files the website's news pages render. */
+export type NewsView =
+  | {
+      kind: "news";
+      page: "list";
+      /** The category the list is narrowed to, or null for all of them. */
+      category: NewsCategoryLink | null;
+      /** The categories that have a post, for the filter line. */
+      categories: readonly NewsCategoryLink[];
+      posts: readonly NewsEntry[];
+      /** Which page of the list, from 1, and how many there are. */
+      at: number;
+      pages: number;
+    }
+  | {
+      kind: "news";
+      page: "post";
+      post: NewsEntry & { readonly html: string };
+      /** Its neighbours across all the news, newest first: `newer` is above it. */
+      newer: NewsEntry | null;
+      older: NewsEntry | null;
+    };
 
 /** Your account's pages, as the website's pages read them. */
 export type AccountView =
@@ -193,6 +234,9 @@ const SHOP_KEYS = ["q", "type", "world", "area", "sort", "dir", "page"];
 
 const plain = (path: string) => () => ({ path, key: null });
 
+/** `/news/page/1` is `/news`: one address for each page of a list. */
+const newsList = (base: string, page: string | undefined) => (page && page !== "1" ? `${base}/page/${page}` : base);
+
 const logOf = (match: RegExpMatchArray) => {
   const name = nameFrom(match[1]);
   return name === null ? null : { path: `/adventurer/${name}`, key: name };
@@ -231,6 +275,21 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/shops\/([a-z0-9-]{1,64})$/, kind: "shops", keep: ["item"], canon: (m) => ({ path: `/shops/${m[1]}`, key: m[1] }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
+  // The news. A post's slug is its file's (`lib/news/parse.ts`), and `page`
+  // and `category` are the lists' own.
+  { test: /^\/news(?:\/page\/([1-9]\d{0,3}))?$/, kind: "news", keep: [], canon: (m) => ({ path: newsList("/news", m[1]), key: null }) },
+  {
+    test: /^\/news\/category\/([a-z0-9-]{1,64})(?:\/page\/([1-9]\d{0,3}))?$/,
+    kind: "news",
+    keep: [],
+    canon: (m) => ({ path: newsList(`/news/category/${m[1]}`, m[2]), key: null }),
+  },
+  {
+    test: /^\/news\/([a-z0-9]+(?:-[a-z0-9]+)*)$/,
+    kind: "news",
+    keep: [],
+    canon: (m) => (m[1] === "page" || m[1] === "category" ? null : { path: `/news/${m[1]}`, key: m[1] }),
+  },
   // Your own places. Each group is one pane that moves between its pages.
   ...personal("account", [
     ["/account", "centre"],
@@ -374,6 +433,8 @@ export function nameOfView(address: string): string {
       return "XP calculator";
     case "combatcalc":
       return "Combat calculator";
+    case "news":
+      return "News";
     default:
       return toolName(toolForAddress(address));
   }

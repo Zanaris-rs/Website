@@ -11,6 +11,7 @@ import type { Look } from "@/lib/chathead/look";
 import { loadClan, loadClanDirectory, loadPhotoSitters, type PhotoSitter } from "@/lib/clans/page-data";
 import { loadHub, loadYourLook } from "@/lib/community/hub";
 import { query } from "@/lib/db";
+import { readAllPosts } from "@/lib/news";
 import { chatheadLooks } from "@/lib/outfits/looks";
 
 import {
@@ -29,9 +30,20 @@ import {
   loadTicket,
   type Personal,
 } from "./personal-data";
-import { viewOf, type ViewData, type ViewResponse } from "./views";
+import { newsView } from "./news";
+import { type PlaceLink, viewOf, type ViewData, type ViewResponse } from "./views";
 
-const missing = (title: string, text: string): ViewResponse => ({ title, view: { kind: "missing", text } });
+const missing = (title: string, text: string, next?: readonly PlaceLink[]): ViewResponse => ({
+  title,
+  view: next ? { kind: "missing", text, next } : { kind: "missing", text },
+});
+
+/** Where to look for a player whose log isn't there, or a clan that isn't. */
+const LOOK_FOR_PLAYER: readonly PlaceLink[] = [
+  { href: "/adventurers", label: "Find a player's log" },
+  { href: "/hiscores", label: "Hiscores" },
+];
+const LOOK_FOR_CLAN: readonly PlaceLink[] = [{ href: "/clans", label: "All clans" }];
 
 /**
  * The data behind the native view at `address`, read for `viewer` (the signed
@@ -65,7 +77,7 @@ export async function loadView(address: string, session: Session | null): Promis
         return missing("Adventurer Log", "Adventurer Logs are unavailable right now. Try again shortly.");
       }
       if (data.result === "banned") return missing("Adventurer Log", "This Adventurer Log is not available.");
-      if (data.result !== "ok") return missing("Adventurer Log", `There is no Adventurer Log for ${toDisplayName(username)}.`);
+      if (data.result !== "ok") return missing("Adventurer Log", `There is no Adventurer Log for ${toDisplayName(username)}.`, LOOK_FOR_PLAYER);
       // As the log's page: the owner's stylesheet unless staff turned it off,
       // sanitised on every read.
       const styled = data.header.customCss.trim() !== "" && !data.header.cssDisabled;
@@ -95,7 +107,7 @@ export async function loadView(address: string, session: Session | null): Promis
         console.error("[play] clan read failed", error);
         return missing("Clan", "Clans are unavailable right now. Try again shortly.");
       }
-      if (!loaded) return missing("Clan", "There is no such clan.");
+      if (!loaded) return missing("Clan", "There is no such clan.", LOOK_FOR_CLAN);
       // The chatheads and the photo are niceties, as on the clan's page.
       let looks: Record<string, Look> = {};
       try {
@@ -112,6 +124,14 @@ export async function loadView(address: string, session: Session | null): Promis
       }
       return { title: loaded.clan.name, view: { kind: "clan", loaded, looks, sitters, leaderScene, viewer } };
     }
+
+    case "news":
+      try {
+        return newsView(readAllPosts(), view.address);
+      } catch (error) {
+        console.error("[play] news read failed", error);
+        return missing("News", "The news is unavailable right now. Try again shortly.");
+      }
 
     case "account":
     case "owner":

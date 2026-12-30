@@ -94,13 +94,11 @@ import {
   ChatPane,
   HelpOverlay,
   RulesOverlay,
-  NewsPane,
   SettingsPane,
   TimersPane,
   WorldsPane,
   YouPane,
   pathFor,
-  type NewsItem,
   type PlayCtx,
   type Settings,
 } from "./tools";
@@ -138,7 +136,6 @@ import s from "./Play.module.css";
 type Props = {
   account: PlayAccount | null;
   worlds: readonly WorldEntry[];
-  news: readonly NewsItem[];
   invite: string | null;
   /** The address the browser opened, when it was not /play itself. */
   start: string | null;
@@ -825,13 +822,22 @@ export default function PlayApp(props: Props) {
     else window.history.replaceState({ playAt: address }, "", url);
   }, []);
 
+  /**
+   * The pane you are reading, where Go to's Enter opens: the place pane last
+   * pressed, or the last one a place was opened in (it flashed "Opened here",
+   * and that is where you looked).
+   */
+  const lastPlace = useRef<string | null>(null);
+
   /** Opens `tool` in a tab of its own: asked for, or when this tab has no room for another pane. */
   const openInNewTab = useCallback(
     (tool: ToolId, noRoom: boolean) => {
       const next = toolInNewTab(stateRef.current, tool);
       stateRef.current = next;
       setState(next);
-      flashOn(leafHolding(activeTab(next).root, tool)?.id, "Opened here");
+      const opened = leafHolding(activeTab(next).root, tool)?.id;
+      if (opened && isPlace(tool)) lastPlace.current = opened;
+      flashOn(opened, "Opened here");
       if (noRoom) say(<>No room for another pane in that tab, so <b>{nameOf(tool)}</b> opened in a new one.</>);
     },
     [setState, flashOn, say, nameOf],
@@ -902,6 +908,7 @@ export default function PlayApp(props: Props) {
       if (ownPane) used.current[leafId] = ++useSeq.current;
       else if (r.placement.kind === "fill" && r.placement.matched) flashOn(leafId, "", true);
       else flashOn(leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
+      if (leafId) lastPlace.current = leafId;
       if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
     [setState, flashOn, sizeNow, showAddress, openInNewTab, ask, nameOf, account],
@@ -1479,8 +1486,6 @@ export default function PlayApp(props: Props) {
     [openPlace, replaceHere, flashOn],
   );
 
-  /** The pane last pressed that shows a place: where Go to's Enter opens. */
-  const lastPlace = useRef<string | null>(null);
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -1505,9 +1510,17 @@ export default function PlayApp(props: Props) {
     [openPlace, pickEntry],
   );
 
+  // The disclaimer and welcome sit over everything: no shortcut opens a box
+  // under them, where it would take keys the reader can't see going.
+  const arrivalUp = useRef(false);
+  useEffect(() => {
+    arrivalUp.current = arrival !== null;
+  }, [arrival]);
+
   // Ctrl+K (⌘K) finds anything; ? lists the shortcuts, outside a field.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (arrivalUp.current) return;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setMenu(null);
@@ -1733,7 +1746,6 @@ export default function PlayApp(props: Props) {
     world: world?.id ?? 1,
     gameRunning,
     switchWorld,
-    news: props.news,
     chat,
     timers,
     settings,
@@ -1823,8 +1835,6 @@ export default function PlayApp(props: Props) {
         return <div className={s.pb}><WorldsPane ctx={ctx} /></div>;
       case "timers":
         return <div className={s.pb}><TimersPane ctx={ctx} /></div>;
-      case "news":
-        return <NewsPane ctx={ctx} />;
       case "settings":
         return <div className={s.pb}><SettingsPane ctx={ctx} /></div>;
       default: {

@@ -126,7 +126,25 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
     );
   }
   const { view } = current.response;
-  if (view.kind === "missing") return <div className={v.state}>{view.text}</div>;
+  if (view.kind === "missing") {
+    if (!view.next?.length) return <div className={v.state}>{view.text}</div>;
+    // Its links are the app's, like any view's: they open in this pane.
+    return (
+      <ViewLinks key={ctx.address} ctx={ctx} className={v.state}>
+        <p>{view.text}</p>
+        <p className={v.stateNext}>
+          {view.next.map((link, i) => (
+            <span key={link.href}>
+              {i > 0 ? " · " : null}
+              <a className={v.a} href={link.href}>
+                {link.label}
+              </a>
+            </span>
+          ))}
+        </p>
+      </ViewLinks>
+    );
+  }
   return (
     <PlaceNavProvider value={place}>
       <ViewLinks key={ctx.address} ctx={ctx}>

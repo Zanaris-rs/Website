@@ -2,14 +2,43 @@
 
 /* eslint-disable @next/next/no-img-element -- the kit's pixel sprites, at their exact size */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { type GoItem, goItems } from "@/lib/play/goto";
+import { nameFragment, type Names } from "@/lib/play/names";
 import type { SidebarSection } from "@/lib/play/sidebar";
 
 import * as I from "./Glyphs";
 import { iconFor } from "./icons";
 import sb from "./Sidebar.module.css";
+
+/** How long typing rests before the names are asked for. */
+const REST_MS = 150;
+
+/**
+ * The players and clans whose names hold what was typed, from
+ * `/api/play/names`; null until they come for this very text, so a slow
+ * answer for "fi" never lands under "fish".
+ */
+function useNames(typed: string): Names | null {
+  const wanted = nameFragment(typed) === null ? null : typed.trim();
+  const [got, setGot] = useState<{ q: string; names: Names } | null>(null);
+  useEffect(() => {
+    if (wanted === null) return;
+    const abort = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetch(`/api/play/names?q=${encodeURIComponent(wanted)}`, { signal: abort.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<Names>) : null))
+        .then((names) => names && setGot({ q: wanted, names }))
+        .catch(() => {});
+    }, REST_MS);
+    return () => {
+      window.clearTimeout(timer);
+      abort.abort();
+    };
+  }, [wanted]);
+  return got && got.q === wanted ? got.names : null;
+}
 
 /** Where a choice opens: the pane you were reading, a new pane, or a new tab. */
 export type GoHow = "here" | "pane" | "tab";
@@ -22,7 +51,8 @@ export type GoHow = "here" | "pane" | "tab";
 export default function GoTo({ sections, onGo, onClose }: { sections: readonly SidebarSection[]; onGo(item: GoItem, how: GoHow): void; onClose(): void }) {
   const [typed, setTyped] = useState("");
   const [at, setAt] = useState(0);
-  const items = useMemo(() => goItems(sections, typed), [sections, typed]);
+  const names = useNames(typed);
+  const items = useMemo(() => goItems(sections, typed, names ?? undefined), [sections, typed, names]);
   const shown = Math.min(at, Math.max(0, items.length - 1));
 
   return (

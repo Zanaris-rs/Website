@@ -18,7 +18,7 @@ import { SITE_NAME } from "@/lib/site";
 import type { WorldEntry } from "@/lib/worlds";
 
 import { ThemeSection } from "./Appearance";
-import { Close, NavArrow, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
+import { Close, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
 import type { AppearanceCtx } from "./useAppearance";
 import type { Chat } from "./useChat";
 import { formatClock, secondsLeft, type Timers } from "./useTimers";
@@ -45,7 +45,6 @@ export type PlayCtx = {
   switchWorld(id: number, offline?: boolean): void;
   /** Says something, briefly, in a note over the window. */
   say(text: React.ReactNode): void;
-  readonly news: readonly NewsItem[];
   readonly chat: Chat;
   readonly timers: Timers;
   readonly settings: Settings;
@@ -57,8 +56,6 @@ export type PlayCtx = {
   /** Asks before a theme of the player's own is deleted, then deletes it. */
   confirmDeleteTheme(name: string, wearing: boolean, go: () => void): void;
 };
-
-export type NewsItem = { readonly slug: string; readonly title: string; readonly date: string; readonly category: string };
 
 export type Settings = {
   readonly world: number;
@@ -528,40 +525,6 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
             {label}
           </button>
         ))}
-      </div>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------- News
-
-export function NewsPane({ ctx }: { ctx: PlayCtx }) {
-  const [reading, setReading] = useState<string | null>(null);
-  if (reading) {
-    return (
-      <div className={s.pbFlush}>
-        <div className={s.row} style={{ padding: "5px 8px", borderBottom: "1px solid var(--ed)" }}>
-          <button type="button" className={s.pbtn} onClick={() => setReading(null)}>
-            <NavArrow /> <span className={s.pbtnText}>All news</span>
-          </button>
-        </div>
-        <iframe className={s.pageFrame} src={`/news/${reading}`} title="News post" />
-      </div>
-    );
-  }
-  return (
-    <div className={s.pb} style={{ padding: 0 }}>
-      <div className={s.items}>
-        {ctx.news.map((n) => (
-          <button key={n.slug} type="button" style={{ textAlign: "left", display: "block", width: "100%" }} onClick={() => setReading(n.slug)}>
-            <b>{n.title}</b>
-            <br />
-            <span className={`${s.small} ${s.faint}`}>
-              {day(n.date)} · {n.category}
-            </span>
-          </button>
-        ))}
-        {ctx.news.length === 0 ? <p className={s.p}>No news yet.</p> : null}
       </div>
     </div>
   );
