@@ -13,6 +13,55 @@
   padding: 6px 4px;
   background: var(--stone);
   border-right: 2px solid var(--ed);
+  isolation: isolate;
+}
+
+/*
+ * Zanaris's moon, rising at the foot of the list over the shed in the swamp
+ * (`moonrise` in lib/play/themes.ts; the art is public/play/img/moonrise.jpg,
+ * drawn from the welcome's sky and moon). The anchor is a sticky line with no
+ * height at the list's end, so the art hangs from the bottom of what shows
+ * and stays there while the list scrolls. It sits behind the list's words
+ * (the anchor's z-index, under the list's isolation), and the stone fades
+ * into its sky.
+ *
+ * The list's names end about 625px down the window. The art takes what is
+ * left below them, letting its faded top 30% lie under the last names, up to
+ * 380px tall. The picture is twice as wide as the list, so a shorter one
+ * still fills the list's width and loses only sky at the sides; a window too
+ * short to show a moon worth the name shows none.
+ */
+.sideMoon {
+  display: var(--moonrise, none);
+  position: sticky;
+  bottom: 0;
+  z-index: -1;
+  flex: none;
+  height: 0;
+  margin: auto -4px 0;
+  pointer-events: none;
+}
+
+/* Down through the list's bottom padding, to its edge. */
+.sideMoonArt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: clamp(0px, calc((100dvh - 625px) * 1.4), 380px);
+  background: url("/play/img/moonrise.jpg") center bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+/* The phone's sheet is only as tall as its list: no room below it for a moon. */
+.sidebarSheet .sideMoon {
+  display: none;
+}
+
+@media (max-height: 760px) {
+  .sideMoon {
+    display: none;
+  }
 }
 
 .sidebarSheet {

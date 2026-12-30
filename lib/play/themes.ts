@@ -75,10 +75,16 @@ export type Theme = {
   readonly colors: ThemeColors;
   /** Null for every built-in. */
   readonly background: Background | null;
+  /**
+   * The moon rising at the foot of the sidebar (`.sideMoon`): Zanaris's
+   * alone, the site's, as the welcome's art is. Not a colour or a picture,
+   * so no theme file carries it, and a copy of Zanaris is without it.
+   */
+  readonly moonrise?: true;
 };
 
 /** What the window wears: a theme without its name and id. */
-export type ThemeLook = Pick<Theme, "colors" | "background">;
+export type ThemeLook = Pick<Theme, "colors" | "background" | "moonrise">;
 
 /** What this browser keeps: the theme the window wears, and the player's own themes. */
 export type Appearance = {
@@ -221,9 +227,10 @@ export const THEMES: readonly Theme[] = [
    * frame as the Wilderness's rock does; trim is the moon's lit cream,
    * #eee5c2. The site's own choice, made 2026-12-29: the kit's Zanaris keeps
    * the 274 floors (`l_brownfloor1` and `lightgrass`), so a theme file of
-   * either still opens in both.
+   * either still opens in both. And the moon itself rises at the foot of the
+   * sidebar, over the shed in the swamp that was once the way in.
    */
-  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null },
+  { id: "zanaris", name: "Zanaris", colors: deriveTheme("#232a4a", "#eee5c2"), background: null, moonrise: true },
   /* `verydarkrock`, dark enough to darken the frame, and `lava`. */
   { id: "wilderness", name: "Wilderness", colors: deriveTheme("#2e2e2e", "#f8902e"), background: null },
   /* `desert2` and the duel arena's own floor. */
@@ -516,9 +523,9 @@ function rgb(hex: string, alpha: number): string {
 
 /**
  * A look as `/play`'s stylesheet variables, as the kit's `themeVars`: every
- * token, the colours that follow one, the hover wash, and the picture as
+ * token, the colours that follow one, the hover wash, the picture as
  * `--picture`, `--picture-size` and `--picture-repeat`, which `.app` paints
- * under its ink.
+ * under its ink, and `--moonrise`, which shows the sidebar's moon or not.
  *
  * `pictureUrl` is where the page can draw the stored picture from, or null
  * while it is not loaded yet; until it is, the look is solid, rather than
@@ -539,6 +546,7 @@ export function playVars(look: ThemeLook, pictureUrl: string | null): Record<str
   vars["--picture"] = background && pictureUrl ? `url("${pictureUrl}")` : "none";
   vars["--picture-size"] = background && background.fit !== "tile" ? background.fit : "auto";
   vars["--picture-repeat"] = background?.fit === "tile" ? "repeat" : "no-repeat";
+  vars["--moonrise"] = look.moonrise ? "block" : "none";
   return vars;
 }
 
@@ -555,7 +563,7 @@ export function declarations(vars: Readonly<Record<string, string>>): string {
  * shape `playVars` writes with no picture. Anything else in storage — a
  * brace, a `url(` — is refused whole.
  */
-export const SAFE_DECLARATIONS = /^(?:--[a-z-]+:(?:#[0-9a-f]{6}|rgb\([0-9 ./]+\)|none|auto|no-repeat|repeat|cover|contain)(?:;|$))*$/;
+export const SAFE_DECLARATIONS = /^(?:--[a-z-]+:(?:#[0-9a-f]{6}|rgb\([0-9 ./]+\)|none|block|auto|no-repeat|repeat|cover|contain)(?:;|$))*$/;
 
 // ── where the look is kept ────────────────────────────────────────────────
 

@@ -50,6 +50,14 @@ describe("the built-in themes", () => {
     expect(zanaris.colors).not.toEqual(kit.zanaris);
   });
 
+  it("gives Zanaris alone the moonrise, and a copy of it none", () => {
+    expect(THEMES.filter((t) => t.moonrise).map((t) => t.id)).toEqual(["zanaris"]);
+    const zanaris = THEMES.find((t) => t.id === "zanaris")!;
+    expect(playVars(zanaris, null)["--moonrise"]).toBe("block");
+    expect(playVars(draftOf(zanaris, false), null)["--moonrise"]).toBe("none");
+    expect(playVars({ colors: STONE, background: null }, null)["--moonrise"]).toBe("none");
+  });
+
   it("all read as well as 2004 stone does", () => {
     for (const theme of THEMES) expect(contrastWarnings(theme.colors), theme.id).toEqual([]);
   });
