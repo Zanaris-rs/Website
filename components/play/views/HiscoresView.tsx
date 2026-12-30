@@ -90,7 +90,17 @@ export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
             ) : state.kind === "failed" ? (
               <BoardStatus>Hiscores unavailable right now. Try again shortly.</BoardStatus>
             ) : state.data.rows.length === 0 ? (
-              <BoardStatus>No hiscores to show.</BoardStatus>
+              selection.kind === "rank" ? (
+                // Past the last player: say so, rather than an empty table.
+                <BoardStatus>
+                  Nobody is ranked {formatNumber(selection.rank)} on this table yet.{" "}
+                  <a className={v.a} href={tableHref({ profile, category })}>
+                    Back to the top
+                  </a>
+                </BoardStatus>
+              ) : (
+                <BoardStatus>No hiscores to show.</BoardStatus>
+              )
             ) : (
               <table className={s.table}>
                 <thead>

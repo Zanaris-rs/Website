@@ -12,6 +12,7 @@ import Clarifications, { type RulesLink } from "@/components/rules/Clarification
 import { RANK_NAMES, type Rank } from "@/lib/clans/ranks";
 import { displayName } from "@/lib/hiscores/format";
 import type { PlayAccount } from "@/lib/play/account";
+import { useModKey } from "@/lib/play/keys";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
@@ -444,7 +445,8 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
           );
         })}
       </div>
-      <p className={`${s.p} ${s.small} ${s.faint}`}>Switching world reloads the game, so it asks first.</p>
+      {/* Only worth saying when there is a world to switch to. */}
+      {ctx.worlds.length > 1 ? <p className={`${s.p} ${s.small} ${s.faint}`}>Switching world reloads the game, so it asks first.</p> : null}
     </div>
   );
 }
@@ -633,6 +635,7 @@ export function RulesOverlay({ onClose, openPage }: { onClose(): void; openPage(
 
 /** How the window works. */
 export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLayout(): void }) {
+  const mod = useModKey();
   return (
     <Sheet title="How this window works" onClose={onClose}>
         <div className={`${s.dialogBody} ${s.help}`}>
@@ -644,7 +647,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Point at one to see where it would open (a dashed box); click to open it in a pane of its own. A lit one is already open: clicking it shows it. Fold the list to icons with the arrow at its top.
             </li>
             <li>
-              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, and you (or <span className={s.kbd}>Log in</span>). <span className={s.kbd}>Ctrl K</span> goes to anything: a place, a player, a clan. <span className={s.kbd}>?</span> lists every shortcut.
+              <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, and you (or <span className={s.kbd}>Log in</span>). <span className={s.kbd}>{mod} K</span> goes to anything: a place, a player, a clan. <span className={s.kbd}>?</span> lists every shortcut.
             </li>
             <li>
               <b>Drag a pane by its title</b> onto another pane: drop on an edge to put it beside that one, in the middle to swap the two. <b>Drag the gap between two panes</b> to resize them; double-click a gap to make them even.
@@ -653,7 +656,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Right-click anything for every choice</b>: a link or a list entry (here, a new pane, a new tab, copy it), a pane’s title (fill the tab, split, reset sizes, move it to a tab), a tab (duplicate, close others, reopen one you closed), a back arrow (every step that pane has been). Double-click a pane’s title to fill the tab with it.
             </li>
             <li>
-              <b>A link inside a pane moves that pane on.</b> Its back and forward arrows step in that pane alone. Shift-click or middle-click opens a new pane instead, Ctrl-click a new tab; Settings can make every link open a new pane. A link to another site opens a new browser tab.
+              <b>A link inside a pane moves that pane on.</b> Its back and forward arrows step in that pane alone. Shift-click or middle-click opens a new pane instead, {mod}-click a new tab; Settings can make every link open a new pane. A link to another site opens a new browser tab.
             </li>
             <li>
               <b>Tabs are arrangements you keep.</b> The green dot marks your game’s tab. You can move the game into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
@@ -685,6 +688,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
 
 export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
   const st = ctx.settings;
+  const mod = useModKey();
   // The editor takes the whole pane while it is open, as it takes the kit's Appearance section.
   if (ctx.look.editing) return <ThemeSection look={ctx.look} onDelete={ctx.confirmDeleteTheme} />;
   return (
@@ -726,7 +730,7 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
         </select>
       </label>
       <p className={`${s.p} ${s.small} ${s.dim}`}>
-        Either way: Shift-click or middle-click opens a new pane, Ctrl-click (⌘ on a Mac) a new tab, and right-click asks.
+        Either way: Shift-click or middle-click opens a new pane, {mod}-click a new tab, and right-click asks.
       </p>
       <div className={s.well} style={{ padding: 8 }}>
         <p className={`${s.p} ${s.small} ${s.dim}`}>

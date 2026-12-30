@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { type GoItem, goItems } from "@/lib/play/goto";
+import { useModKey } from "@/lib/play/keys";
 import { nameFragment, type Names } from "@/lib/play/names";
 import type { SidebarSection } from "@/lib/play/sidebar";
 
@@ -51,6 +52,7 @@ export type GoHow = "here" | "pane" | "tab";
 export default function GoTo({ sections, onGo, onClose }: { sections: readonly SidebarSection[]; onGo(item: GoItem, how: GoHow): void; onClose(): void }) {
   const [typed, setTyped] = useState("");
   const [at, setAt] = useState(0);
+  const mod = useModKey();
   const names = useNames(typed);
   const items = useMemo(() => goItems(sections, typed, names ?? undefined), [sections, typed, names]);
   const shown = Math.min(at, Math.max(0, items.length - 1));
@@ -105,7 +107,7 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
           ))}
         </div>
         <p className={sb.goFoot}>
-          <kbd>Enter</kbd> the pane you were reading · <kbd>Shift</kbd>+<kbd>Enter</kbd> a new pane · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> a new tab
+          <kbd>Enter</kbd> the pane you were reading · <kbd>Shift</kbd>+<kbd>Enter</kbd> a new pane · <kbd>{mod}</kbd>+<kbd>Enter</kbd> a new tab
         </p>
       </div>
     </div>
