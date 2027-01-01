@@ -402,8 +402,24 @@ async function main(): Promise<void> {
     "accounts.adventure_persona_save_words(text, text, jsonb)",
     "accounts.adventure_persona_save_sheet(text, text, text, text, jsonb, text, text, text)",
     "accounts.adventure_log_save_shows(text, int, int)",
+    // 19_public_genealogy: the invite tree, for everyone.
+    "accounts.public_invite_genealogy()",
+    // 20_market: the board of buy and sell offers.
+    "accounts.market_post(text, int, int, int, int, text)",
+    "accounts.market_bump(text, bigint)",
+    "accounts.market_edit(text, bigint, int, int, text)",
+    "accounts.market_delete(text, bigint)",
+    "accounts.market_mine(text)",
+    "accounts.market_offers(int, int, int[], int)",
+    "accounts.staff_market_remove(text, bigint, text)",
   ];
   const withheld = [
+    // 20_market's helpers, which the granted functions call as the definer.
+    "accounts.market_author(text)",
+    "accounts.market_clean_note(text)",
+    "accounts.market_live_count(int, bigint)",
+    "accounts.market_purge()",
+    "accounts.market_own(text, bigint)",
     "accounts.throttled(text, text)",
     "accounts.record_failure(text, text)",
     // The staff check itself. It is a helper the staff functions call while
