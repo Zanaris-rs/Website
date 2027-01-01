@@ -673,7 +673,7 @@ export default function PlayApp(props: Props) {
   // ---- the game
 
   // In Zanaris Kit, your home server is a world too (`lib/play/kit.ts`).
-  const { kit, home } = useKit();
+  const { kit, home, update: kitUpdate } = useKit();
   const worlds = useMemo(() => (kit ? [...props.worlds, HOME_WORLD] : props.worlds), [kit, props.worlds]);
   const world = worlds.find((w) => w.id === settings.world) ?? worlds[0] ?? null;
   const onHome = kit !== null && world?.id === HOME_WORLD_ID;
@@ -2629,6 +2629,11 @@ export default function PlayApp(props: Props) {
           >
             Open
             <I.Caret compact />
+          </button>
+        ) : null}
+        {kit && kitUpdate ? (
+          <button type="button" className={`${s.btn} ${s.updateBtn}`} title={kitUpdate.title} onClick={() => void kit.update?.press()}>
+            {kitUpdate.label}
           </button>
         ) : null}
         {phone ? null : (
