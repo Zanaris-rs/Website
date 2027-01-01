@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { requestCardFiles } from "./lib/og/files";
+import { TROPHY_ITEMS } from "./lib/og/trophy-items";
 import { APP_CSP } from "./lib/play/entry";
 
 const nextConfig: NextConfig = {
@@ -19,6 +21,10 @@ const nextConfig: NextConfig = {
   // The key matches the image route (`/adventurer/[username]/opengraph-
   // image`). The page's own trace picks the files up too, because the page
   // imports the image module for its `og:image` size and alt.
+  //
+  // Every card drawn on a request also reads the game fonts, the frame, the
+  // cobbles and its sprites from disk (`lib/og/files.ts` lists them). The
+  // drop-table cards are drawn while building, so they need nothing here.
   outputFileTracingIncludes: {
     // The News pane reads the posts on a request (`lib/play/view-server.ts`),
     // where the news pages read them while building.
@@ -26,6 +32,14 @@ const nextConfig: NextConfig = {
     "/adventurer/*/opengraph-image*": [
       "./public/game/chathead/renderer.js",
       "./public/game/chathead/models.bin",
+      ...requestCardFiles(TROPHY_ITEMS),
+    ],
+    // A shared hiscores address's card (`app/api/og/hiscores`): the same
+    // player card, so the same files.
+    "/api/og/hiscores": [
+      "./public/game/chathead/renderer.js",
+      "./public/game/chathead/models.bin",
+      ...requestCardFiles(TROPHY_ITEMS),
     ],
   },
 

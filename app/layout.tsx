@@ -39,6 +39,10 @@ export const metadata: Metadata = {
   title: { default: "Zanaris", template: "%s | Zanaris" },
   description:
     "A free Lost City (2004scape) server. Play RuneScape as it was in 2004, in your browser.",
+  // Link previews: a page with a card (`lib/og/card.tsx`) shows it large, as
+  // Discord and the rest only do when they are told to. A page that sets its
+  // own `twitter` replaces this, so those say it again.
+  twitter: { card: "summary_large_image" },
 };
 
 /*
