@@ -274,3 +274,32 @@ table.table tbody tr:hover td {
   font: 12px/1.5 ui-monospace, Menlo, monospace;
   white-space: pre-wrap;
 }
+
+/* --- drop tables (DropsView.tsx) ------------------------------------------ */
+
+/* The chance is the column people read down. */
+.rate {
+  color: var(--gold) !important;
+}
+
+.always {
+  color: var(--link) !important;
+}
+
+.dropSection {
+  margin-top: 10px;
+}
+
+.dropSection:first-of-type {
+  margin-top: 4px;
+}
+
+.dropHead {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font: 700 13px Arial, sans-serif;
+}
+
+.dropKind {
+  margin-top: 18px;
+}

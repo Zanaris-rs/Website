@@ -1,0 +1,59 @@
+/*
+ * The few things the drop pages need that the census and shop pages do not.
+ * Tables, the search box and the titles come from
+ * `components/public/Public.module.css`.
+ */
+
+.dim {
+  color: #9db8c3;
+  font-size: 11px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.words {
+  overflow-wrap: normal;
+}
+
+/* Four figures across the top of a monster: big, because they are the monster. */
+.terms {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 4px 0 8px;
+  text-align: center;
+}
+
+.termValue {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffe139;
+}
+
+.termLabel {
+  font-size: 11px;
+}
+
+/* A shared table's line under its heading: its chance, then what it is. */
+.section {
+  margin: 10px 0 4px;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+/* The chance is the column people read down. */
+.rate {
+  color: #ffe139;
+  white-space: nowrap;
+}
+
+.always {
+  color: #90c040;
+  white-space: nowrap;
+}
