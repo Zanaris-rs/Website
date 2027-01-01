@@ -6,6 +6,7 @@ import ItemIcon from "@/components/game/ItemIcon";
 import styles from "@/components/public/Public.module.css";
 import frame from "@/components/site/Frame.module.css";
 import { itemName } from "@/lib/items/names";
+import { parseMineBody } from "@/lib/market/client";
 import { marketMessage } from "@/lib/market/messages";
 import type { MyOffer } from "@/lib/market/queries";
 import {
@@ -18,6 +19,7 @@ import {
 } from "@/lib/market/rules";
 
 import m from "./Market.module.css";
+import { sendMarket } from "./send";
 
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -33,33 +35,18 @@ export default function MineList({ initial }: { initial: MyOffer[] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function send(url: string, method: string, body?: unknown) {
+  async function send(url: string, method: "POST" | "PATCH" | "DELETE", body?: unknown) {
     if (busy) return;
     setBusy(true);
     setError(null);
+    const sent = await sendMarket(url, method, body);
+    setBusy(false);
+    if (!sent.ok) return setError(sent.error);
     try {
-      const response = await fetch(url, {
-        method,
-        headers:
-          body === undefined
-            ? undefined
-            : { "Content-Type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      });
-      const answer = (await response.json().catch(() => null)) as {
-        mine?: MyOffer[];
-        error?: string;
-      } | null;
-      if (response.ok && answer?.mine) {
-        setMine(answer.mine);
-        setEditing(null);
-      } else {
-        setError(marketMessage(answer?.error ?? "unavailable"));
-      }
+      setMine(parseMineBody(sent.body));
+      setEditing(null);
     } catch {
       setError(marketMessage("unavailable"));
-    } finally {
-      setBusy(false);
     }
   }
 

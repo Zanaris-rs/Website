@@ -27,6 +27,7 @@ const GroundItemsView = dynamic(() => import("./GroundItemsView"), { ssr: false,
 const ShopsView = dynamic(() => import("./ShopsView"), { ssr: false, loading });
 const DropsView = dynamic(() => import("./DropsView"), { ssr: false, loading });
 const QuestsView = dynamic(() => import("./QuestsView"), { ssr: false, loading });
+const MarketView = dynamic(() => import("./MarketView"), { ssr: false, loading });
 
 /** The kinds of view the app draws itself; every other address frames its page. */
 export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
@@ -43,6 +44,7 @@ export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
   "map",
   "grounditems",
   "shops",
+  "market",
   "drops",
   "quests",
   "xpcalc",
@@ -70,6 +72,8 @@ export default function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx
       return <RecordsView ctx={ctx} />;
     case "hiscores":
       return <HiscoresView ctx={ctx} />;
+    case "market":
+      return <MarketView ctx={ctx} />;
     // The reference tools: their data ships with the app, nothing is fetched.
     case "map":
       return <MapView ctx={ctx} />;

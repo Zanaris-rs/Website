@@ -10,6 +10,7 @@ import { marketMessage } from "@/lib/market/messages";
 import { formatGp, marketHref, NOTE_MAX, parseAmount, type Side } from "@/lib/market/rules";
 
 import m from "./Market.module.css";
+import { sendMarket } from "./send";
 
 type Other = { count: number; best: number | null } | null;
 
@@ -64,18 +65,8 @@ export default function OfferForm({ initialItem, initialSide }: { initialItem: n
     if (p === null) return setState({ kind: "failed", error: marketMessage("bad_price") });
 
     setState({ kind: "sending" });
-    try {
-      const response = await fetch("/api/market/offers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ side, item, quantity: q, price: p, note }),
-      });
-      if (response.ok) return setState({ kind: "done", item });
-      const body = (await response.json().catch(() => null)) as { error?: string } | null;
-      setState({ kind: "failed", error: marketMessage(body?.error ?? "unavailable") });
-    } catch {
-      setState({ kind: "failed", error: marketMessage("unavailable") });
-    }
+    const sent = await sendMarket("/api/market/offers", "POST", { side, item, quantity: q, price: p, note });
+    setState(sent.ok ? { kind: "done", item } : { kind: "failed", error: sent.error });
   }
 
   if (state.kind === "done") {
