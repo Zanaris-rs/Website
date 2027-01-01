@@ -166,6 +166,11 @@ export default async function Title() {
               blurb="Every item in the game, counted every hour."
             />
             <MenuTile
+              href="/market"
+              caption="Market"
+              blurb="Who is buying and selling what, and whether they are in the game now."
+            />
+            <MenuTile
               href="/genealogy"
               image={titleTileSrc("guthix-helm") ?? undefined}
               caption="Genealogy"

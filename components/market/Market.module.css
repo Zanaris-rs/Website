@@ -1,0 +1,167 @@
+/* The market's own bits; tables and search come from Public.module.css. */
+
+.sides {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.note {
+  font-size: 11px;
+  font-style: italic;
+  padding-top: 1px;
+}
+
+.online {
+  color: #04a800;
+  white-space: nowrap;
+}
+
+.offline {
+  color: #a0a0a0;
+  white-space: nowrap;
+}
+
+.sell {
+  color: #90c040;
+  white-space: nowrap;
+}
+
+.buy {
+  color: #e0b040;
+  white-space: nowrap;
+}
+
+.headline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  padding-bottom: 4px;
+}
+
+.best {
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.links {
+  text-align: center;
+  font-size: 11px;
+  padding-top: 6px;
+}
+
+.form {
+  width: min(420px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.fields input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.radios {
+  display: flex;
+  gap: 12px;
+}
+
+.picker {
+  position: relative;
+}
+
+.matches {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 1px solid #555;
+  background: #000;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.matches button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 1px 4px;
+  cursor: pointer;
+}
+
+.matches button:hover,
+.matches button:focus {
+  background: #222;
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.other {
+  font-size: 11px;
+  padding: 8px 0 0;
+}
+
+.actions {
+  padding-top: 12px;
+  text-align: center;
+}
+
+.submit {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  padding: 2px 12px;
+}
+
+.small {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  padding: 0 6px;
+  margin-right: 4px;
+}
+
+.error {
+  color: #ff6b6b;
+  padding: 8px 0 0;
+}
+
+.success {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.hint {
+  font-size: 11px;
+  padding: 6px 0 0;
+}
+
+.editRow input {
+  width: 7em;
+}
+
+.editRow input.noteInput {
+  width: 14em;
+}
+
+.dim {
+  color: #a0a0a0;
+}

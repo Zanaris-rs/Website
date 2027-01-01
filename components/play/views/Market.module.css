@@ -1,0 +1,85 @@
+/* The market pane: the form's grid, the item picker, and the two sides' colours. */
+
+.market {
+  display: grid;
+  gap: 8px;
+}
+
+.sell {
+  color: var(--good);
+  white-space: nowrap;
+}
+
+.buy {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--dim);
+  font-style: italic;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  max-width: 460px;
+}
+
+.picker {
+  position: relative;
+}
+
+.matches {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.matches button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+}
+
+.matches button:hover,
+.matches button:focus-visible {
+  background: var(--hov);
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.best {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.edit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 4px;
+  align-items: center;
+}

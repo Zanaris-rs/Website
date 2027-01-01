@@ -53,6 +53,17 @@ describe("the reference tools", () => {
     expect(normaliseAddress("/grounditems?q=raw+chicken")).toBe("/grounditems?q=raw%20chicken");
   });
 
+  it("puts every market place in one market pane, named Market", () => {
+    expect(viewOf("/market?side=sell&q=lob&x=1")).toEqual({ kind: "market", address: "/market?q=lob&side=sell", key: null });
+    expect(viewOf("/market/mine")).toEqual({ kind: "market", address: "/market/mine", key: "mine" });
+    expect(viewOf("/market/about")).toEqual({ kind: "market", address: "/market/about", key: "about" });
+    expect(viewOf("/market/post?item=379&side=buy&q=x")).toEqual({ kind: "market", address: "/market/post?item=379&side=buy", key: "post" });
+    expect(viewOf("/market/lobster-379?q=x")).toEqual({ kind: "market", address: "/market/lobster-379", key: "lobster-379" });
+    expect(viewOf("/market/Lobster")).toBeNull();
+    expect(nameOfView("/market/lobster-379")).toBe("Market");
+    expect(toolForAddress("/market")).toBe("market");
+  });
+
   it("puts every shop place in one shops pane, named Shops", () => {
     expect(viewOf("/shops?type=general")).toEqual({ kind: "shops", address: "/shops?type=general", key: null });
     expect(viewOf("/shops/items?q=rune")).toEqual({ kind: "shops", address: "/shops/items?q=rune", key: "items" });

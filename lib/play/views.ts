@@ -56,6 +56,11 @@ export type ViewKind =
   | "grounditems"
   /** The shops: the list, one shop (`key` is its slug), the item finder (`items`), how prices work (`about`). */
   | "shops"
+  /**
+   * The market: the board (`q`, `side`), one item (`key` is its slug), the
+   * form (`post`), your offers (`mine`), how it works (`about`).
+   */
+  | "market"
   /** Drop tables: every monster, who drops an item (`items`), one monster (`key` is its id). */
   | "drops"
   /** Quest guides: every quest, or one (`key` is its quest tab id). */
@@ -280,6 +285,11 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/shops\/items$/, kind: "shops", keep: SHOP_KEYS, canon: () => ({ path: "/shops/items", key: "items" }) },
   { test: /^\/shops\/about$/, kind: "shops", keep: [], canon: () => ({ path: "/shops/about", key: "about" }) },
   { test: /^\/shops\/([a-z0-9-]{1,64})$/, kind: "shops", keep: ["item"], canon: (m) => ({ path: `/shops/${m[1]}`, key: m[1] }) },
+  { test: /^\/market$/, kind: "market", keep: ["q", "side"], canon: plain("/market") },
+  { test: /^\/market\/(mine|about)$/, kind: "market", keep: [], canon: (m) => ({ path: `/market/${m[1]}`, key: m[1] }) },
+  { test: /^\/market\/post$/, kind: "market", keep: ["item", "side"], canon: () => ({ path: "/market/post", key: "post" }) },
+  // An item's slug is `lib/market/rules.ts`'s `itemSlug`: words, then its id.
+  { test: /^\/market\/((?:[a-z0-9]+-){0,12}\d{1,5})$/, kind: "market", keep: [], canon: (m) => ({ path: `/market/${m[1]}`, key: m[1] }) },
   { test: /^\/drops$/, kind: "drops", keep: DROP_KEYS, canon: plain("/drops") },
   { test: /^\/drops\/items$/, kind: "drops", keep: DROP_KEYS, canon: () => ({ path: "/drops/items", key: "items" }) },
   // A monster's id is the combat calculator's: `goblin-5`, `man-2.2`.
@@ -360,6 +370,7 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   grounditems: "/grounditems",
   // Most who come want a thing, not a shop.
   shops: "/shops/items",
+  market: "/market",
   drops: "/drops",
   quests: "/quests",
   xpcalc: "/calculators/xp",
@@ -443,6 +454,8 @@ export function nameOfView(address: string): string {
       return "Messages";
     case "shops":
       return "Shops";
+    case "market":
+      return "Market";
     case "drops":
       return "Drop tables";
     case "quests":
