@@ -21,8 +21,8 @@ import {
 import m from "./Market.module.css";
 import { sendMarket } from "./send";
 
-const day = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+// In UTC, so the server's render and the browser's agree.
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /**
  * Your offers, live first, then expired (renew within thirty days), then
@@ -145,9 +145,9 @@ export default function MineList({ initial }: { initial: MyOffer[] }) {
                     type="button"
                     className={m.small}
                     disabled={busy}
-                    onClick={() =>
-                      send(`/api/market/offers/${offer.id}`, "DELETE")
-                    }
+                    onClick={() => {
+                      if (window.confirm(`Take down your offer to ${offer.side} ${itemName(offer.item)}?`)) void send(`/api/market/offers/${offer.id}`, "DELETE");
+                    }}
                   >
                     Take down
                   </button>

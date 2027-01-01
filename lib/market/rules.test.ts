@@ -17,6 +17,7 @@ import {
   presenceText,
   sideNumber,
   sideOf,
+  staffQuery,
 } from "./rules";
 
 const good = { side: "sell", item: 379, quantity: 100, price: 250, note: "at Draynor" };
@@ -78,6 +79,34 @@ describe("checkEdit", () => {
   });
 });
 
+describe("invisible format characters", () => {
+  it("are refused in a note, where they could reorder the names beside it", () => {
+    expect(checkOffer({ ...good, note: "abc\u202edef" })).toEqual({ ok: false, error: "bad_note" });
+    expect(checkOffer({ ...good, note: "a\u200bb" })).toEqual({ ok: false, error: "bad_note" });
+    expect(checkEdit({ quantity: 1, price: 1, note: "x\u2066y" })).toEqual({ ok: false, error: "bad_note" });
+  });
+
+  it("are refused in a staff reason", () => {
+    expect(checkReason("scam\u202e")).toBeNull();
+  });
+});
+
+describe("staffQuery", () => {
+  it("is the two hundred newest without a search", () => {
+    expect(staffQuery(new URLSearchParams())).toEqual({ limit: 200 });
+  });
+
+  it("narrows to the items a name matches, two hundred at most", () => {
+    const query = staffQuery(new URLSearchParams("q=lobster"));
+    expect(query?.limit).toBe(200);
+    expect(query?.items).toContain(379);
+  });
+
+  it("is null for a name that matches nothing", () => {
+    expect(staffQuery(new URLSearchParams("q=zzzqqq"))).toBeNull();
+  });
+});
+
 describe("checkReason", () => {
   it("trims, and wants 1 to 200 characters", () => {
     expect(checkReason("  Scam  ")).toBe("Scam");
@@ -113,6 +142,10 @@ describe("item slugs", () => {
     expect(itemFromSlug("lobster-379")).toEqual({ id: 379, slug: "lobster-379" });
     expect(itemFromSlug("anything-379")).toEqual({ id: 379, slug: "lobster-379" });
     expect(itemFromSlug("379")).toEqual({ id: 379, slug: "lobster-379" });
+  });
+
+  it("fold a bank note's id to its item", () => {
+    expect(itemFromSlug("lobster-380")).toEqual({ id: 379, slug: "lobster-379" });
   });
 
   it("refuse an item that cannot be listed, or no id", () => {

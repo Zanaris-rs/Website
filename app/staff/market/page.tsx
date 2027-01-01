@@ -14,7 +14,7 @@ import { displayName } from "@/lib/hiscores/format";
 import { itemName } from "@/lib/items/names";
 import type { Offer } from "@/lib/market/queries";
 import { readOffers } from "@/lib/market/route";
-import { formatGp, marketHref } from "@/lib/market/rules";
+import { formatGp, marketHref, readBoard, staffQuery } from "@/lib/market/rules";
 import { staffLinks } from "@/lib/staff/links";
 import { loadStaff } from "@/lib/staff/staff-server";
 
@@ -23,19 +23,29 @@ export const metadata: Metadata = { title: "Market", description: "The newest ma
 export const dynamic = "force-dynamic";
 
 /**
- * `/staff/market` — the two hundred newest live offers, each with a Remove
- * and a reason its owner will see. Removing holds the owner's slot for that
- * item and side for seven days.
+ * `/staff/market?q=` — the two hundred newest live offers, or every live
+ * offer for the items a name matches (however old), each with a Remove and a
+ * reason its owner will see. Removing holds the owner's slot for that item
+ * and side for seven days.
  */
-export default async function StaffMarket() {
+export default async function StaffMarket({ searchParams }: PageProps<"/staff/market">) {
+  const raw = (await searchParams).q;
+  const params = new URLSearchParams();
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  if (first) params.set("q", first);
+  const q = readBoard(params).q;
+  const wanted = staffQuery(params);
+
   const session = await requireSession();
   const staff = await loadStaff(session);
   if (staff.status === "signed_out" || staff.status === "forbidden") redirect("/account/login");
 
   let offers: Offer[] | null = null;
-  if (staff.status === "ok") {
+  if (staff.status === "ok" && wanted === null) {
+    offers = [];
+  } else if (staff.status === "ok" && wanted !== null) {
     try {
-      offers = await readOffers({ limit: 200 });
+      offers = await readOffers(wanted);
     } catch (error) {
       console.error("[staff] market read failed", error);
     }
@@ -45,10 +55,31 @@ export default async function StaffMarket() {
     <Frame>
       <TitleBox title="Market" links={staffLinks("/staff/market")} />
       <Panel align="left" width="100%">
+        <form action="/staff/market" className={styles.search}>
+          <div className={frame.stone}>
+            <b>Find an item&rsquo;s offers</b>
+            <br />
+            <input type="text" name="q" size={24} maxLength={64} defaultValue={q} autoComplete="off" aria-label="Item name" />
+            <br />
+            <input className={styles.searchButton} type="submit" value="Search" />
+          </div>
+        </form>
+        <p>
+          {q ? (
+            <>
+              Every live offer for items matching &ldquo;{q}&rdquo;.{" "}
+              <a className={frame.link} href="/staff/market">
+                The newest instead
+              </a>
+            </>
+          ) : (
+            "The two hundred newest live offers. Search for an item to reach any offer for it, however old."
+          )}
+        </p>
         {offers === null ? (
           <p>The market is unavailable right now. Try again shortly.</p>
         ) : offers.length === 0 ? (
-          <p>No live offers.</p>
+          <p>{q ? "No live offers for that." : "No live offers."}</p>
         ) : (
           <div className={styles.scroll}>
             <table className={styles.table}>

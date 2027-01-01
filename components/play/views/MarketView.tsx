@@ -3,11 +3,11 @@
 import { Fragment, useEffect, useState } from "react";
 
 import ItemIcon from "@/components/game/ItemIcon";
-import { sendMarket } from "@/components/market/send";
+import { fresh, sendMarket } from "@/components/market/send";
 import { logHref } from "@/lib/adventurer-log/href";
 import { displayName } from "@/lib/hiscores/format";
 import { itemName } from "@/lib/items/names";
-import { marketPane, parseMineBody, parseOffersBody } from "@/lib/market/client";
+import { marketPane, ownOffer, parseMineBody, parseOffersBody } from "@/lib/market/client";
 import { searchListable } from "@/lib/market/items";
 import { marketMessage } from "@/lib/market/messages";
 import type { MyOffer, Offer } from "@/lib/market/queries";
@@ -35,7 +35,7 @@ const SIDES = [
   ["buy", "Buying"],
 ] as const;
 
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /**
  * The market in the app's look: the same board, item pages, form and list of
@@ -63,7 +63,7 @@ export default function MarketView({ ctx }: { ctx: ViewCtx }) {
           <ItemMarket item={pane.item} canonical={pane.canonical} ctx={ctx} />
         ) : pane.section === "post" ? (
           ctx.account ? (
-            <PostForm key={`${pane.item}-${pane.side}`} initialItem={pane.item} initialSide={pane.side} />
+            <PostForm key={`${pane.item}-${pane.side}`} initialItem={pane.item} initialSide={pane.side} username={ctx.account.username} />
           ) : (
             <SignedOut what="post an offer" ctx={ctx} />
           )
@@ -114,7 +114,7 @@ function boardUrl(board: Board): string {
 
 /** The newest offers, or those for items matching a name, on one side or both. */
 function BoardList({ board, ctx }: { board: Board; ctx: ViewCtx }) {
-  const state = useJson(boardUrl(board), parseOffersBody);
+  const state = useJson(fresh(boardUrl(board)), parseOffersBody);
   const now = useClock();
   const set = (patch: Partial<Board>) => {
     const next = { ...board, ...patch };
@@ -178,7 +178,7 @@ function BoardList({ board, ctx }: { board: Board; ctx: ViewCtx }) {
 
 /** One item: who sells it, cheapest first, beside who buys it, highest first. */
 function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string; ctx: ViewCtx }) {
-  const state = useJson(`/api/market/offers?item=${item}`, parseOffersBody);
+  const state = useJson(fresh(`/api/market/offers?item=${item}`), parseOffersBody);
   const now = useClock();
   const here = new URL(ctx.address, "http://x").pathname;
   useEffect(() => {
@@ -258,7 +258,7 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
 type PostState = { kind: "editing" } | { kind: "sending" } | { kind: "failed"; error: string } | { kind: "done"; item: number };
 
 /** The offer form: an item by name, a side, how many, how much each, a note. */
-function PostForm({ initialItem, initialSide }: { initialItem: number | null; initialSide: Side }) {
+function PostForm({ initialItem, initialSide, username }: { initialItem: number | null; initialSide: Side; username: string }) {
   const [item, setItem] = useState(initialItem);
   const [search, setSearch] = useState("");
   const [side, setSide] = useState<Side>(initialSide);
@@ -266,9 +266,18 @@ function PostForm({ initialItem, initialSide }: { initialItem: number | null; in
   const [price, setPrice] = useState("");
   const [note, setNote] = useState("");
   const [state, setState] = useState<PostState>({ kind: "editing" });
-  const others = useJson(item === null ? null : `/api/market/offers?item=${item}`, parseOffersBody);
+  const others = useJson(item === null ? null : fresh(`/api/market/offers?item=${item}`), parseOffersBody);
   const otherSide: Side = side === "sell" ? "buy" : "sell";
   const wanted = others.kind === "ok" ? others.data.filter((offer) => offer.side === otherSide) : null;
+  // Posting again updates your offer: start from what it says now, note and all.
+  const own = others.kind === "ok" ? ownOffer(others.data, username, side) : undefined;
+  const [filled, setFilled] = useState<number | null>(null);
+  if (own && filled !== own.id) {
+    setFilled(own.id);
+    setQuantity(String(own.quantity));
+    setPrice(String(own.price));
+    setNote(own.note);
+  }
   const matches = item === null ? searchListable(search, 12) : [];
 
   async function submit(event: React.FormEvent) {
@@ -402,7 +411,7 @@ function PostForm({ initialItem, initialSide }: { initialItem: number | null; in
         <button type="submit" className={s.btn} disabled={state.kind === "sending"}>
           {state.kind === "sending" ? "Posting…" : "Post offer"}
         </button>
-        <p className={s.dim}>If you already have an offer to {side} this item, this updates it.</p>
+        <p className={s.dim}>{own ? "You already have this offer up: posting updates it." : `If you already have an offer to ${side} this item, this updates it.`}</p>
       </div>
     </form>
   );
@@ -498,7 +507,9 @@ function Mine() {
                               <button type="button" className={s.linkBtn} disabled={busy} onClick={() => setEditing(offer.id)}>
                                 Edit
                               </button>
-                              <button type="button" className={s.linkBtn} disabled={busy} onClick={() => send(`/api/market/offers/${offer.id}`, "DELETE")}>
+                              <button type="button" className={s.linkBtn} disabled={busy} onClick={() => {
+                                  if (window.confirm(`Take down your offer to ${offer.side} ${itemName(offer.item)}?`)) void send(`/api/market/offers/${offer.id}`, "DELETE");
+                                }}>
                                 Take down
                               </button>
                             </div>

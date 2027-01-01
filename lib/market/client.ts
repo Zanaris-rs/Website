@@ -63,3 +63,23 @@ export function marketPane(address: string): MarketPane {
   const found = itemFromSlug(path.slice("/market/".length));
   return found ? { section: "item", item: found.id, canonical: `/market/${found.slug}` } : { section: "missing" };
 }
+
+/** How long after a write a read asks past the shared cache: the board's `s-maxage` with room to spare. */
+const FRESH_MS = 60_000;
+
+/**
+ * The board's answers are cached by the edge for a little while. For a
+ * minute after this browser wrote to the market, its reads carry the time of
+ * that write, a new address the edge has not cached, so a player sees their
+ * own change at once.
+ */
+export function withFreshness(url: string, lastWrite: number | null, now: number): string {
+  if (lastWrite === null || now - lastWrite > FRESH_MS) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}fresh=${lastWrite}`;
+}
+
+/** Your own offer on one side of an item's market, if the board shows one. */
+export function ownOffer(offers: readonly Offer[], username: string, side: Side): Offer | undefined {
+  const me = username.toLowerCase();
+  return offers.find((offer) => offer.side === side && offer.username.toLowerCase() === me);
+}

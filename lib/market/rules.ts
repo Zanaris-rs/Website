@@ -42,12 +42,21 @@ export function sideOf(n: unknown): Side {
 
 const isCount = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= MAX_INT;
 
+/**
+ * No control characters, and none of the invisible format characters (bidi
+ * overrides and isolates, zero-width spaces) that would let a note reorder
+ * or hide the names shown beside it on the board.
+ */
+function isPlain(text: string): boolean {
+  return !/[\u0000-\u001f\u007f]|\p{Cf}/u.test(text);
+}
+
 /** The note as it will be stored, or null when it cannot be one. */
 function cleanNote(raw: unknown): string | null {
   if (raw === undefined || raw === null) return "";
   if (typeof raw !== "string") return null;
   const note = raw.trim();
-  if (note.length > NOTE_MAX || /[\u0000-\u001f\u007f]/.test(note)) return null;
+  if (note.length > NOTE_MAX || !isPlain(note)) return null;
   return note;
 }
 
@@ -86,7 +95,7 @@ export function checkEdit(body: unknown): Checked<"edit", EditInput> {
 export function checkReason(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const reason = raw.trim();
-  if (reason.length < 1 || reason.length > REASON_MAX || /[\u0000-\u001f\u007f]/.test(reason)) return null;
+  if (reason.length < 1 || reason.length > REASON_MAX || !isPlain(reason)) return null;
   return reason;
 }
 
@@ -121,8 +130,9 @@ export function itemSlug(id: number): string {
 export function itemFromSlug(slug: string): { id: number; slug: string } | null {
   const match = /(?:^|-)([1-9]\d{0,4}|0)$/.exec(slug);
   if (!match) return null;
-  const id = Number(match[1]);
-  if (listableId(id) !== id) return null;
+  // A bank note's id finds its item: the same market.
+  const id = listableId(Number(match[1]));
+  if (id === null) return null;
   return { id, slug: itemSlug(id) };
 }
 
@@ -191,6 +201,18 @@ export function boardQuery(board: Board): { item?: number; side?: Side; items?: 
     query.items = items;
   }
   return query;
+}
+
+/**
+ * What `/staff/market` reads: the two hundred newest live offers, or, with
+ * `q`, those for the items a name matches, so staff can reach any offer a
+ * player points at however old it is. Null when the name matches nothing.
+ */
+export function staffQuery(params: URLSearchParams): { items?: number[]; item?: number; limit: number } | null {
+  const board = readBoard(params);
+  if (board.q === "" && board.item === null) return { limit: 200 };
+  const query = boardQuery({ ...board, side: "all" });
+  return query === null ? null : { item: query.item, items: query.items, limit: 200 };
 }
 
 const SUFFIX: Record<string, number> = { "": 1, k: 1_000, m: 1_000_000, b: 1_000_000_000 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { marketPane, parseMineBody, parseOffersBody } from "./client";
+import { marketPane, ownOffer, parseMineBody, parseOffersBody, withFreshness } from "./client";
 
 const offer = {
   id: 7,
@@ -70,5 +70,28 @@ describe("marketPane", () => {
   it("is your offers and the notes at their own addresses", () => {
     expect(marketPane("/market/mine").section).toBe("mine");
     expect(marketPane("/market/about").section).toBe("about");
+  });
+});
+
+describe("withFreshness", () => {
+  it("leaves the address alone when nothing was written lately", () => {
+    expect(withFreshness("/api/market/offers?item=379", null, 1_000_000)).toBe("/api/market/offers?item=379");
+    expect(withFreshness("/api/market/offers?item=379", 1_000, 1_000 + 60_001)).toBe("/api/market/offers?item=379");
+  });
+
+  it("asks past the shared cache for a minute after a write", () => {
+    expect(withFreshness("/api/market/offers?item=379", 5_000, 6_000)).toBe("/api/market/offers?item=379&fresh=5000");
+    expect(withFreshness("/api/market/offers", 5_000, 6_000)).toBe("/api/market/offers?fresh=5000");
+  });
+});
+
+describe("ownOffer", () => {
+  it("finds your offer on one side of an item's market", () => {
+    const mine = parseOffersBody({ offers: [offer] })[0];
+    const buy = { ...mine, id: 8, side: "buy" as const };
+    const theirs = { ...mine, id: 9, username: "lynx_titan" };
+    expect(ownOffer([theirs, mine, buy], "Zezima", "sell")?.id).toBe(7);
+    expect(ownOffer([theirs, mine, buy], "zezima", "buy")?.id).toBe(8);
+    expect(ownOffer([theirs], "zezima", "sell")).toBeUndefined();
   });
 });

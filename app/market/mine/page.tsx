@@ -4,6 +4,7 @@ import MarketSections from "@/components/market/MarketSections";
 import MineList from "@/components/market/MineList";
 import frame from "@/components/site/Frame.module.css";
 import Panel from "@/components/site/Panel";
+import { loadAccount } from "@/lib/account/profile-server";
 import { readSession } from "@/lib/account/session-server";
 import { isConfigured } from "@/lib/db";
 import type { MyOffer } from "@/lib/market/queries";
@@ -15,7 +16,10 @@ export const dynamic = "force-dynamic";
 
 /** `/market/mine` — your offers, to bump, change, renew or take down. */
 export default async function MyOffersPage() {
-  const session = await readSession();
+  // loadAccount checks the cookie is still good (a password change ends it),
+  // as every page that reads an account's own things does.
+  const cookie = await readSession();
+  const session = cookie && (await loadAccount(cookie)).status === "ok" ? cookie : null;
   let mine: MyOffer[] | null = null;
   if (session && isConfigured()) {
     try {

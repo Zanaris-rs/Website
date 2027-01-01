@@ -20,7 +20,7 @@ export const NO_STORE = { "Cache-Control": "no-store" } as const;
  * The public board: short, because it carries who is in the game now, and
  * "Online" a few minutes stale is a wasted walk to the bank.
  */
-export const BOARD_CACHE = { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=30" } as const;
+export const BOARD_CACHE = { "Cache-Control": "public, s-maxage=30" } as const;
 
 export function fail(error: string, status: number): Response {
   return Response.json({ error }, { status, headers: NO_STORE });

@@ -28,7 +28,7 @@ export default async function PostOfferPage({ searchParams }: PageProps<"/market
       <MarketSections current="post" />
       <Panel>
         {session ? (
-          <OfferForm initialItem={board.item} initialSide={board.side === "buy" ? "buy" : "sell"} />
+          <OfferForm initialItem={board.item} initialSide={board.side === "buy" ? "buy" : "sell"} username={session.u} />
         ) : (
           <p>
             <a className={frame.link} href="/account/login">

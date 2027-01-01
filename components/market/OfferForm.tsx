@@ -5,14 +5,14 @@ import { useEffect, useState } from "react";
 import ItemIcon from "@/components/game/ItemIcon";
 import frame from "@/components/site/Frame.module.css";
 import { itemName } from "@/lib/items/names";
+import { ownOffer, parseOffersBody } from "@/lib/market/client";
 import { searchListable } from "@/lib/market/items";
+import type { Offer } from "@/lib/market/queries";
 import { marketMessage } from "@/lib/market/messages";
 import { formatGp, marketHref, NOTE_MAX, parseAmount, type Side } from "@/lib/market/rules";
 
 import m from "./Market.module.css";
-import { sendMarket } from "./send";
-
-type Other = { count: number; best: number | null } | null;
+import { fresh, sendMarket } from "./send";
 
 type State = { kind: "editing" } | { kind: "sending" } | { kind: "failed"; error: string } | { kind: "done"; item: number };
 
@@ -25,7 +25,7 @@ type State = { kind: "editing" } | { kind: "sending" } | { kind: "failed"; error
  * Posting again for the same item and side updates your offer: the API
  * answers the same either way.
  */
-export default function OfferForm({ initialItem, initialSide }: { initialItem: number | null; initialSide: Side }) {
+export default function OfferForm({ initialItem, initialSide, username }: { initialItem: number | null; initialSide: Side; username: string }) {
   const [item, setItem] = useState<number | null>(initialItem);
   const [search, setSearch] = useState("");
   const [side, setSide] = useState<Side>(initialSide);
@@ -33,27 +33,37 @@ export default function OfferForm({ initialItem, initialSide }: { initialItem: n
   const [price, setPrice] = useState("");
   const [note, setNote] = useState("");
   const [state, setState] = useState<State>({ kind: "editing" });
-  const [other, setOther] = useState<Other>(null);
+  const [offers, setOffers] = useState<{ item: number; list: Offer[] } | null>(null);
+  const [filled, setFilled] = useState<number | null>(null);
 
   const matches = item === null ? searchListable(search, 12) : [];
   const otherSide: Side = side === "sell" ? "buy" : "sell";
+  const list = offers !== null && offers.item === item ? offers.list : null;
+  const wanted = list?.filter((offer) => offer.side === otherSide) ?? null;
+  const other = wanted === null ? null : { count: wanted.length, best: wanted[0]?.price ?? null };
+
+  // Posting again updates your offer: start from what it says now, note and all.
+  const own = list === null ? undefined : ownOffer(list, username, side);
+  if (own && filled !== own.id) {
+    setFilled(own.id);
+    setQuantity(String(own.quantity));
+    setPrice(String(own.price));
+    setNote(own.note);
+  }
 
   useEffect(() => {
     if (item === null) return;
     let live = true;
-    fetch(`/api/market/offers?item=${item}`)
+    fetch(fresh(`/api/market/offers?item=${item}`))
       .then((response) => (response.ok ? response.json() : null))
-      .then((body: { offers?: { side: Side; price: number }[] } | null) => {
-        if (!live || !body?.offers) return;
-        const wanted = body.offers.filter((offer) => offer.side === otherSide);
-        setOther({ count: wanted.length, best: wanted[0]?.price ?? null });
+      .then((body: unknown) => {
+        if (live && body !== null) setOffers({ item, list: parseOffersBody(body) });
       })
       .catch(() => undefined);
     return () => {
       live = false;
-      setOther(null);
     };
-  }, [item, otherSide]);
+  }, [item]);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -199,7 +209,7 @@ export default function OfferForm({ initialItem, initialSide }: { initialItem: n
         </button>
       </div>
       <p className={m.hint}>
-        If you already have an offer to {side} this item, this updates it. Your name and whether you are in the game are shown with it.
+        {own ? "You already have this offer up: posting updates it." : `If you already have an offer to ${side} this item, this updates it.`} Your name and whether you are in the game are shown with it.
       </p>
     </form>
   );
