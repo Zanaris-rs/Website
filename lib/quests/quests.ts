@@ -136,8 +136,10 @@ export function spotText([x, z, level]: Spot): string {
   return level > 0 ? `${place}, ${FLOORS[level]}` : place;
 }
 
+/** The script on GitHub at the checked commit; a `path:40` source links to line 40. */
 export function scriptLink(src: string): string {
-  return `https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/${encodeURI(src)}`;
+  const [, file, line] = /^(.*?)(?::(\d+))?$/.exec(src)!;
+  return `https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/${encodeURI(file)}${line ? `#L${line}` : ""}`;
 }
 
 /** A short line of what a quest asks for before it starts. */

@@ -198,7 +198,12 @@
         "Yep lets go!"
       ],
       "npc": "dragonslayer_ned",
-      "stage": "8"
+      "stage": "8",
+      "at": [
+        3047,
+        3204,
+        0
+      ]
     },
     {
       "title": "Slay Elvarg",

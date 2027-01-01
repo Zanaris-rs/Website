@@ -84,7 +84,7 @@
   "enemies": [
     {
       "npc": "viking_draugen",
-      "note": "Level 69, 60 hitpoints. Only you can attack the Draugen your talisman finds."
+      "note": "60 hitpoints. Only you can attack the Draugen your talisman finds."
     },
     {
       "npc": "viking_enemy1",

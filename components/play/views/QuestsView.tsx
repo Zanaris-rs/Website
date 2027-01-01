@@ -37,7 +37,7 @@ export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
               <a href="/quests">Every quest</a>
             </nav>
             <h3 className={s.h3}>{quest.name}</h3>
-            <QuestGuide quest={quest} link={v.a} />
+            <QuestGuide quest={quest} link={v.a} heading="h4" />
           </>
         ) : (
           <p className={v.quiet}>There is no such quest.</p>

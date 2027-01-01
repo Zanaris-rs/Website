@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { QUESTS, TOTAL_POINTS, chainOf, needsText, parseQuestFilter, questById, questsHref, searchQuests, spotText, unlocks } from "./quests";
+import { CONTENT_SHA, QUESTS, TOTAL_POINTS, chainOf, needsText, parseQuestFilter, questById, questsHref, scriptLink, searchQuests, spotText, unlocks } from "./quests";
 
 const GUIDES = path.join(__dirname, "../../content/quests");
 
@@ -63,5 +63,12 @@ describe("finding a quest", () => {
     expect(searchQuests({ query: "cooks", show: "" }).map((q) => q.id)).toContain("cook");
     expect(searchQuests({ query: "romeo and juliet", show: "" }).map((q) => q.id)).toEqual(["romeojuliet"]);
     expect(searchQuests({ query: "", show: "free" }).every((q) => !q.members)).toBe(true);
+  });
+});
+
+describe("script links", () => {
+  it("links a file at the checked commit, and a line when given", () => {
+    expect(scriptLink("scripts/quests/quest_cook/scripts/cook.rs2")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/quests/quest_cook/scripts/cook.rs2`);
+    expect(scriptLink("scripts/a b.rs2:40")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/a%20b.rs2#L40`);
   });
 });

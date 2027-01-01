@@ -10,7 +10,7 @@ import q from "./Quests.module.css";
  * the Quests pane; each passes its own link class, and the pane's link
  * handler picks the links up as it does everywhere else.
  */
-export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Quest; link: string; heading?: "h2" | "h3" }) {
+export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Quest; link: string; heading?: "h2" | "h3" | "h4" }) {
   const H = heading;
   const steps = quest.steps ?? [];
   const chain = chainOf(quest.id);
@@ -143,8 +143,8 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
             <>
               <H className={q.head}>What you will fight</H>
               <ul className={q.plain}>
-                {quest.enemies.map((e) => (
-                  <li key={`${e.name}-${e.level}`}>
+                {quest.enemies.map((e, i) => (
+                  <li key={i}>
                     {e.calc ? a(`/drops/${e.calc}`, e.name) : e.name}
                     {e.level ? ` (level ${e.level})` : ""}
                     {e.note ? <span className={q.dim}> · {e.note}</span> : null}
@@ -220,7 +220,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
               {quest.sources.map((src, i) => (
                 <span key={src}>
                   {i ? ", " : ""}
-                  {a(scriptLink(src), src.replace(/^scripts\//, "").split("/").pop()!)}
+                  {a(scriptLink(src), src.replace(/:\d+$/, "").split("/").pop()!)}
                 </span>
               ))}
             </p>

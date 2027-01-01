@@ -149,7 +149,8 @@ function spotOfPlace(quest: string, place: Place): [number, number, number] | nu
   // Apart: the one nearest the guide's last place, when that is close enough to be the same trip.
   if (lastSpot) {
     const [lx, lz] = lastSpot;
-    const far = ([x, z]: [number, number, number]) => Math.max(Math.abs(x - lx), Math.abs(z - lz) % 6400);
+    const fold = (z: number) => (z >= 6400 ? z - 6400 : z);
+    const far = ([x, z]: [number, number, number]) => Math.max(Math.abs(x - lx), Math.abs(fold(z) - fold(lz)));
     const best = found.reduce((a, b) => (far(b) < far(a) ? b : a));
     if (far(best) <= 160) return best;
   }
