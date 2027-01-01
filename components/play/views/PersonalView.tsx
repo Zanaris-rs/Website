@@ -1,5 +1,6 @@
 "use client";
 
+import account from "@/components/account/Account.module.css";
 import AccountCentre from "@/components/account/AccountCentre";
 import ChangeEmailForm from "@/components/account/ChangeEmailForm";
 import ChangePasswordForm from "@/components/account/ChangePasswordForm";
@@ -53,7 +54,11 @@ const KIT_LOOK = `
   background: none; border: 0; border-bottom: 2px solid var(--ed); padding: 0 0 6px;
 }
 .${v.personal} .${site.titleBox} > .${frame.panel} > b:first-child {
-  font: 400 18px var(--px); color: var(--gold); text-shadow: 1px 1px 0 #000;
+  font: 400 16px var(--px); color: var(--gold); text-shadow: 1px 1px 0 #000;
+}
+.${v.personal} .${account.heading} { text-align: left; padding-bottom: 6px; }
+.${v.personal} .${account.heading} > b:first-child {
+  color: var(--dim); font: 700 12px Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
 }
 .${v.personal} .${site.titleBox} > .${frame.panel} > br:first-of-type { display: none; }
 .${v.personal} .${site.titleBox} > .${frame.panel} > a[href="/title"] { display: none; }

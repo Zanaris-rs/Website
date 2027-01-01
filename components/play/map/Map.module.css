@@ -35,10 +35,48 @@
   background: var(--lit) !important;
 }
 
+/* On the map's top left: which part of the world, and the ground items. */
+.over {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100% - 52px);
+  pointer-events: none;
+}
+
+.over > * {
+  pointer-events: auto;
+}
+
+/* Beside an open panel, which takes the map's left edge in a wide pane. */
+.overBeside {
+  left: 288px;
+  max-width: calc(100% - 332px);
+}
+
 .items {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+
+.over .items {
+  padding: 3px 7px;
+  background: var(--menu);
+  border: 1px solid var(--el);
+  border-right-color: var(--ed);
+  border-bottom-color: var(--ed);
+}
+
+.over .items input[type="search"] {
+  width: 130px;
 }
 
 .items label,
@@ -438,6 +476,12 @@
   .zoom {
     top: 8px;
     bottom: auto;
+  }
+
+  /* The panel is under the map here, so the controls keep the top left. */
+  .overBeside {
+    left: 8px;
+    max-width: calc(100% - 52px);
   }
 }
 

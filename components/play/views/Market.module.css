@@ -15,9 +15,82 @@
   white-space: nowrap;
 }
 
+/* A player's note is their own words: upright, as the game's chat is, not italic. */
 .note {
+  max-width: 100%;
+  overflow: hidden;
   color: var(--dim);
-  font-style: italic;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A player's name and whether they are in the game now. */
+.player {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--faint);
+  border: 1px solid var(--ed);
+  border-radius: 50%;
+}
+
+.dot.online {
+  background: var(--good);
+}
+
+.price {
+  white-space: nowrap !important;
+}
+
+/* The item cell can shrink; the note under it cuts off rather than wrapping the row. */
+.item {
+  max-width: 0;
+  width: 100%;
+  white-space: normal !important;
+}
+
+/* Side, quantity and player: their own columns in a wide pane, a second line
+   under the item in a narrow one. */
+.meta {
+  display: none;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+@container (max-width: 479px) {
+  .wideOnly {
+    display: none;
+  }
+
+  .meta {
+    display: block;
+  }
+}
+
+/* Take down, asked twice in its own row: the kit's buttons, not the browser's dialog. */
+.confirmRow td {
+  background: var(--lit);
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 3px 0;
+  white-space: normal;
+}
+
+.confirm > span {
+  flex: 1 1 160px;
 }
 
 .form {
@@ -66,8 +139,19 @@
 
 .actions {
   display: flex;
-  gap: 6px;
+  gap: 2px 6px;
   flex-wrap: wrap;
+}
+
+.actions > * {
+  white-space: nowrap;
+}
+
+/* In a table with room, a row's actions stay on one line. */
+@container (min-width: 480px) {
+  .actions {
+    flex-wrap: nowrap;
+  }
 }
 
 .best {

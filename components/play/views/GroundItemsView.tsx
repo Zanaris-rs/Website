@@ -21,6 +21,7 @@ import { spawnHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
 import { Choice, Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
+import ItemName from "./ItemName";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
@@ -42,7 +43,7 @@ export default function GroundItemsView({ ctx }: { ctx: ViewCtx }) {
   const matches = filterSpawns(query);
 
   return (
-    <ViewLinks ctx={ctx}>
+    <ViewLinks ctx={ctx} className={`${v.view} ${v.full}`}>
       <Filters query={query} set={set} />
       <SpawnList query={query} matches={matches} set={set} />
       <Notes />
@@ -132,7 +133,7 @@ function SpawnList({ query, matches, set }: { query: Query; matches: ReturnType<
                       <ItemIcon id={spawn.id} size={24} />
                     </td>
                     <td className={r.name}>
-                      {item.name}
+                      <ItemName id={spawn.id}>{item.name}</ItemName>
                       {item.note ? <span className={s.dim}> (noted)</span> : null}
                     </td>
                     <td className={`${s.r} ${r.mid}`}>{formatNumber(spawn.count)}</td>
@@ -168,7 +169,7 @@ function Notes() {
   const [lowNum, lowDen] = RULES.low;
   return (
     <details className={r.notes}>
-      <summary>How this list works</summary>
+      <summary>How this works</summary>
       <p>
         Every row is an item the game’s map files lay on the ground when the server starts, generated from the game’s own content
         and engine. A members item is only there on members worlds, and a free world also skips any spawn outside the free part of
