@@ -99,7 +99,33 @@
         "Tinsay: banana in Karamjan rum",
         "Tiadeche: catch a Karambwan"
       ],
-      "stage": "3"
+      "stage": "3",
+      "places": [
+        {
+          "label": "Tamayu",
+          "at": [
+            2844,
+            3042,
+            0
+          ]
+        },
+        {
+          "label": "Tinsay",
+          "at": [
+            2764,
+            2976,
+            0
+          ]
+        },
+        {
+          "label": "Tiadeche",
+          "at": [
+            2912,
+            3118,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Give Tinsay the banana in rum",
@@ -116,7 +142,12 @@
     {
       "title": "Net Karambwanji",
       "text": "Fish with a small fishing net at the Karambwanji shoals in the Holy Lake, south of Tai Bwo Wannai. Catch at least 23: 20 for Lubufu, one to bait a vessel and at least one for paste. Some casts bring up shrimps instead.",
-      "stage": "3"
+      "stage": "3",
+      "at": [
+        2801,
+        3010,
+        0
+      ]
     },
     {
       "title": "Become Lubufu's apprentice",
@@ -133,7 +164,12 @@
     {
       "title": "Make a Karambwan-poisoned spear",
       "text": "Cook the raw Karambwan on a fire or range. Until the quest is finished you can only cook it poorly, which is what you want. Use a pestle and mortar on the poorly cooked Karambwan to make poisonous Karambwan paste, then use the paste on your iron (or better) spear.",
-      "stage": "3"
+      "stage": "3",
+      "at": [
+        2789,
+        3048,
+        0
+      ]
     },
     {
       "title": "Go on a hunt, then prepare Tamayu",
@@ -162,7 +198,25 @@
         "Use the raw paste on the burnt bones",
         "Cook them on a fire or range"
       ],
-      "stage": "3"
+      "stage": "3",
+      "places": [
+        {
+          "label": "Jogres",
+          "at": [
+            2924,
+            3056,
+            0
+          ]
+        },
+        {
+          "label": "Fire in Tai Bwo Wannai",
+          "at": [
+            2789,
+            3048,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Give Tinsay the bones",
@@ -191,7 +245,21 @@
     {
       "title": "Collect the sons' rewards",
       "text": "After the quest, talk to Tamayu, Tinsay and Tiadeche, who are now back in Tai Bwo Wannai. Each trains you and gives you a reward.",
-      "stage": "6"
+      "stage": "6",
+      "places": [
+        {
+          "label": "Tamayu",
+          "npc": "tbwt_tamayu_final"
+        },
+        {
+          "label": "Tinsay",
+          "npc": "tbwt_tinsay_final"
+        },
+        {
+          "label": "Tiadeche",
+          "npc": "tbwt_tiadeche_final"
+        }
+      ]
     }
   ],
   "rewards": [

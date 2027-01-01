@@ -1,14 +1,21 @@
 {
   "id": "romeojuliet",
   "summary": "Romeo is pining in Varrock Square for Juliet, whose father forbids their marriage. Carry messages between the lovers and help Father Lawrence's plan to get Juliet away.",
-  "start": { "text": "Talk to Romeo in Varrock Square. You can also start by talking to Juliet, in her house on the western edge of Varrock.", "npc": "romeo" },
+  "start": {
+    "text": "Talk to Romeo in Varrock Square. You can also start by talking to Juliet, in her house on the western edge of Varrock.",
+    "npc": "romeo"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "cadavaberries", "count": 1, "note": "Cadava berries lie on the ground south-east of Varrock, near the mine, and imps sometimes drop them. You need them only after talking to the Apothecary." }
+    {
+      "obj": "cadavaberries",
+      "count": 1,
+      "note": "Cadava berries lie on the ground south-east of Varrock, near the mine, and imps sometimes drop them. You need them only after talking to the Apothecary."
+    }
   ],
   "recommended": [],
   "enemies": [],
@@ -46,7 +53,12 @@
     {
       "title": "Get Cadava berries",
       "text": "Pick up some Cadava berries. A few lie on the ground south-east of Varrock, near the mine, and imps drop them now and then.",
-      "stage": "50"
+      "stage": "50",
+      "at": [
+        3277,
+        3370,
+        0
+      ]
     },
     {
       "title": "Have the potion made",
@@ -67,7 +79,9 @@
       "stage": "60"
     }
   ],
-  "rewards": ["No experience or items: the quest gives only its quest points"],
+  "rewards": [
+    "No experience or items: the quest gives only its quest points"
+  ],
   "notes": [
     "You can start with Juliet instead of Romeo: if you agree to carry her message before you have met Romeo, the quest starts at the message step.",
     "Romeo takes Juliet's message when you talk to him without checking that you still have it, so losing the message after Juliet hands it over does not hold you up.",

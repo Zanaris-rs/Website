@@ -97,8 +97,8 @@
     {
       "title": "Receive the King's summons",
       "text": "The messenger only comes once you have finished Underground Pass. He is sent on a timer that starts when you log in, so if he has not appeared, log out and back in and wait: he turns up between about 4 and 12 minutes later, walks up to you and gives you the King's summons. If you walk off before he speaks, talk to him.",
-      "npc": "regicide_kings_messenger",
-      "stage": "0"
+      "stage": "0",
+      "anywhere": true
     },
     {
       "title": "Talk to King Lathas",
@@ -120,7 +120,12 @@
     {
       "title": "Meet the elves",
       "text": "Walk around the woods near the cave exit. After a short while an elven city guard called Idris stops you. Two more elves, Essyllt and Morvran, shoot at him, then tell you they were expecting you. They send you to Lord Iorwerth, whose camp is in the north-west of the forest.",
-      "stage": "2"
+      "stage": "2",
+      "at": [
+        2312,
+        3216,
+        0
+      ]
     },
     {
       "title": "Talk to Lord Iorwerth",
@@ -225,7 +230,8 @@
     {
       "title": "Mix the explosive",
       "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. The barrel is sealed once both are in.",
-      "stage": "11"
+      "stage": "11",
+      "anywhere": true
     },
     {
       "title": "Make a fuse",

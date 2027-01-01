@@ -65,7 +65,12 @@
       "list": [
         "Pot of flour on an item, then Flypaper on the floury item, then the print on the Unknown print"
       ],
-      "stage": "1"
+      "stage": "1",
+      "at": [
+        2734,
+        3581,
+        0
+      ]
     },
     {
       "title": "Ask the poison salesman",
@@ -88,7 +93,12 @@
         "Elizabeth: the mosquitos under the fountain",
         "Frank: the family crest outside"
       ],
-      "stage": "1"
+      "stage": "1",
+      "at": [
+        2742,
+        3577,
+        0
+      ]
     },
     {
       "title": "Show the lie",
@@ -101,7 +111,12 @@
         "Elizabeth: Sinclair family fountain",
         "Frank: Sinclair family crest"
       ],
-      "stage": "1"
+      "stage": "1",
+      "at": [
+        2739,
+        3572,
+        0
+      ]
     },
     {
       "title": "Tell the guard",

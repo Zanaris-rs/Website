@@ -31,6 +31,10 @@ export type Step = {
   /** A picture from the game, under `/img/quests/`. */
   readonly shot?: string;
   readonly shotAlt?: string;
+  /** Where each thing the step needs is found, when that is several places. */
+  readonly places?: readonly { readonly label: string; readonly at: Spot }[];
+  /** Done from the pack, wherever you stand. */
+  readonly anywhere?: boolean;
 };
 
 export type Quest = {

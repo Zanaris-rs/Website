@@ -96,7 +96,12 @@ for (const p of placed(CONTENT)) {
 /* --- reading a guide ------------------------------------------------------ */
 
 type Place = { npc?: string; loc?: string; at?: [number, number, number] };
-type GuideStep = Place & { title: string; text: string; list?: string[]; stage?: string; shot?: string; shotAlt?: string };
+/**
+ * A step happens at one place (`npc`, `loc` or `at`), at several (`places`:
+ * where each thing it needs is found), or `anywhere`: something done from the
+ * pack, like joining map pieces. A step with none of these is warned about.
+ */
+type GuideStep = Place & { title: string; text: string; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
 type Guide = {
   id: string;
   summary: string;
@@ -234,6 +239,22 @@ const quests = lines
         ...(() => {
           const at = spotOf(q, step);
           return at ? { at, ...(step.npc ? { who: displayNpc(step.npc) } : {}) } : {};
+        })(),
+        ...(step.places?.length
+          ? {
+              places: step.places.flatMap((p, j) => {
+                const at = spotOf(q, p);
+                if (!at) problems.push(`${q}: step ${i + 1} place ${j + 1} has no spot`);
+                return at ? [{ label: text(q, `step ${i + 1} place ${j + 1} label`, p.label), at }] : [];
+              }),
+            }
+          : {}),
+        ...(step.anywhere ? { anywhere: true } : {}),
+        ...(() => {
+          const placed = step.at || step.npc || step.loc || step.places?.length;
+          if (step.anywhere && placed) problems.push(`${q}: step ${i + 1} is both anywhere and placed`);
+          if (!step.anywhere && !placed) warnings.push(`${q}: step ${i + 1} has no place; give "at", "places" or "anywhere"`);
+          return {};
         })(),
         ...(step.stage !== undefined ? { stage: String(step.stage) } : {}),
         // A picture from the game, `public/img/quests/<file>`, taken with 04bot watching the real client.

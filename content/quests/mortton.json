@@ -99,7 +99,8 @@
     {
       "title": "Make serum 207",
       "text": "Identify a tarromin and add it to a vial of water, then add ashes (or add the ashes to the water first and then the tarromin). This makes serum 207 and needs Herblore 15. You cannot make it until you have read the whole diary.",
-      "stage": "5"
+      "stage": "5",
+      "anywhere": true
     },
     {
       "title": "Cure Razmire and accept his task",
@@ -115,13 +116,23 @@
       "title": "Kill five Loar Shades",
       "text": "Kill five Loar Shades around Mort'ton and pick up the Loar remains each one drops. Keep all five.",
       "npc": "shade_level1",
-      "stage": "15-35"
+      "stage": "15-35",
+      "at": [
+        3493,
+        3293,
+        0
+      ]
     },
     {
       "title": "Bring the remains to Razmire",
       "text": "Use serum on Razmire if needed and tell him you have killed the shades. He takes two Loar remains and opens his general store and building store to you. He suggests showing the remains to Ulsquire.",
       "npc": "razmire_keelgan",
-      "stage": "40"
+      "stage": "40",
+      "at": [
+        3489,
+        3296,
+        0
+      ]
     },
     {
       "title": "Show the remains to Ulsquire",
@@ -137,7 +148,12 @@
         "What did you find out about the remains."
       ],
       "npc": "ulsquire_shauncy",
-      "stage": "47"
+      "stage": "47",
+      "at": [
+        3496,
+        3289,
+        0
+      ]
     },
     {
       "title": "Rebuild the temple",
@@ -149,7 +165,12 @@
       "title": "Light the sacred flame",
       "text": "Use a tinderbox on the fire altar in the middle of the temple. The temple needs at least 10% sanctity, which you build up by repairing walls and killing shades there; it drains away over time. It may take a few tries to light.",
       "loc": "templefire_altar_nofire",
-      "stage": "60"
+      "stage": "60",
+      "at": [
+        3506,
+        3316,
+        0
+      ]
     },
     {
       "title": "Make sacred oil",
@@ -158,12 +179,18 @@
         "What should I do when the temple is built?"
       ],
       "loc": "templefire_altar",
-      "stage": "60"
+      "stage": "60",
+      "at": [
+        3506,
+        3316,
+        0
+      ]
     },
     {
       "title": "Make pyre logs",
       "text": "Use the sacred oil on ordinary logs. It takes two doses and turns them into pyre logs.",
-      "stage": "65"
+      "stage": "65",
+      "anywhere": true
     },
     {
       "title": "Cremate a shade",
@@ -175,7 +202,12 @@
       "title": "Tell Ulsquire",
       "text": "Use serum on Ulsquire if needed and tell him you have put a shade's spirit to rest.",
       "npc": "ulsquire_shauncy",
-      "stage": "80"
+      "stage": "80",
+      "at": [
+        3496,
+        3289,
+        0
+      ]
     }
   ],
   "rewards": [

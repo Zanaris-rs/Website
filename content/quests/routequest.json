@@ -7,32 +7,76 @@
   },
   "requirements": {
     "skills": [
-      { "skill": "agility", "level": 25, "note": "Checked when you squeeze past the Stalagmite into the Myreque's chamber." }
+      {
+        "skill": "agility",
+        "level": 25,
+        "note": "Checked when you squeeze past the Stalagmite into the Myreque's chamber."
+      }
     ],
-    "quests": ["druidspirit"],
+    "quests": [
+      "druidspirit"
+    ],
     "other": [
       "Must be able to defeat a level 97 Skeleton Hellhound.",
       "A druid pouch (from Nature Spirit) holding at least 5 charges."
     ]
   },
   "items": [
-    { "obj": "steel_longsword", "count": 1, "note": "Must be in your inventory, not wielded, whenever someone checks the weapons." },
-    { "obj": "steel_sword", "count": 2 },
-    { "obj": "steel_dagger", "count": 1 },
-    { "obj": "steel_mace", "count": 1 },
-    { "obj": "steel_warhammer", "count": 1 },
-    { "obj": "woodplank", "count": 6, "note": "You must have all six when you hand them over. The boatman takes three; the other three mend the rope bridge." },
-    { "obj": "nails", "count": 30, "note": "Ten for each of the three broken parts of the rope bridge." },
-    { "obj": "hammer", "count": 1 },
-    { "obj": "druid_pouch", "count": 5, "note": "A druid pouch with at least 5 charges. Fill it with Mort Myre fungus, stems or pears as taught in Nature Spirit." },
-    { "obj": "coins", "count": 10, "note": "The fee each time you borrow the boat from Mort'ton." }
+    {
+      "obj": "steel_longsword",
+      "count": 1,
+      "note": "Must be in your inventory, not wielded, whenever someone checks the weapons."
+    },
+    {
+      "obj": "steel_sword",
+      "count": 2
+    },
+    {
+      "obj": "steel_dagger",
+      "count": 1
+    },
+    {
+      "obj": "steel_mace",
+      "count": 1
+    },
+    {
+      "obj": "steel_warhammer",
+      "count": 1
+    },
+    {
+      "obj": "woodplank",
+      "count": 6,
+      "note": "You must have all six when you hand them over. The boatman takes three; the other three mend the rope bridge."
+    },
+    {
+      "obj": "nails",
+      "count": 30,
+      "note": "Ten for each of the three broken parts of the rope bridge."
+    },
+    {
+      "obj": "hammer",
+      "count": 1
+    },
+    {
+      "obj": "druid_pouch",
+      "count": 5,
+      "note": "A druid pouch with at least 5 charges. Fill it with Mort Myre fungus, stems or pears as taught in Nature Spirit."
+    },
+    {
+      "obj": "coins",
+      "count": 10,
+      "note": "The fee each time you borrow the boat from Mort'ton."
+    }
   ],
   "recommended": [
     "Food and armour for the Skeleton Hellhound, which hits hard and crushes.",
     "Spare druid pouch charges for ghasts in Mort Myre."
   ],
   "enemies": [
-    { "npc": "skeleton_hellhound", "note": "Level 97. Summoned by Vanstrom to attack you; only you can fight it." }
+    {
+      "npc": "skeleton_hellhound",
+      "note": "Level 97. Summoned by Vanstrom to attack you; only you can fight it."
+    }
   ],
   "steps": [
     {
@@ -67,14 +111,18 @@
     {
       "title": "Show the druid pouch and hand over the planks",
       "text": "Cyreg won't take you himself, but will lend you his boat if you can defend yourself against ghasts. Talk to him with a druid pouch holding at least 5 charges and six planks in your inventory. When asked, choose to give him the planks. He takes three and leaves you the other three for the bridge. If you have fewer than six planks, fetch more and talk to him again.",
-      "list": ["Give wooden planks to Cyreg."],
+      "list": [
+        "Give wooden planks to Cyreg."
+      ],
       "npc": "route_cyreg_paddlehorn",
       "stage": "15"
     },
     {
       "title": "Sail to the Hollows",
       "text": "Board the Swamp Boaty beside Cyreg in Mort'ton. Pay the ten gold and the boat carries you through Mort Myre to the Hollows.",
-      "list": ["Yes, I'll pay ten gold."],
+      "list": [
+        "Yes, I'll pay ten gold."
+      ],
       "loc": "route_rowboat",
       "stage": "20"
     },
@@ -113,7 +161,13 @@
     {
       "title": "Introduce yourself to the Myreque",
       "text": "Talk to each of the other five members in the chamber, in any order. Then talk to Veliaf again with all six weapons in your inventory (not wielded). He takes the weapons.",
-      "list": ["Sani Piliu", "Harold Evans", "Radigad Ponfit", "Polmafi Ferdygris", "Ivan Strom"],
+      "list": [
+        "Sani Piliu",
+        "Harold Evans",
+        "Radigad Ponfit",
+        "Polmafi Ferdygris",
+        "Ivan Strom"
+      ],
       "npc": "route_veliaf_hurtz",
       "stage": "65"
     },
@@ -127,12 +181,19 @@
       "title": "Kill the Skeleton Hellhound",
       "text": "Kill the level 97 Skeleton Hellhound that Vanstrom summoned. If you leave, it appears again when you next squeeze past the Stalagmite. It drops four big bones and two uncut rubies.",
       "npc": "skeleton_hellhound",
-      "stage": "80"
+      "stage": "80",
+      "at": [
+        3506,
+        9834,
+        0
+      ]
     },
     {
       "title": "Ask Veliaf the way out",
       "text": "Talk to Veliaf and choose \"How do I get out of here?\". He tells you the main corridor leads down towards the basement of an inn, through a wall you can move.",
-      "list": ["How do I get out of here?"],
+      "list": [
+        "How do I get out of here?"
+      ],
       "npc": "route_veliaf_hurtz",
       "stage": "85"
     },
@@ -152,7 +213,12 @@
       "title": "Confront the stranger",
       "text": "Go into the Hair of the Dog and talk to the man where Vanstrom sat; he is now just called Stranger. Tell him who you thought he was and the quest is complete.",
       "npc": "canafis_stranger",
-      "stage": "97-100"
+      "stage": "97-100",
+      "at": [
+        3503,
+        3477,
+        0
+      ]
     }
   ],
   "rewards": [

@@ -86,7 +86,12 @@
     {
       "title": "Cast the bloom spell and pick a fungus",
       "text": "Go back into Mort Myre and stand next to a Rotting log (there are many all over the swamp). Cast the Druidic spell. If a log is next to you, Fungi grow on it; if nothing happens, move next to another log and cast again. Pick a Mort myre fungi from the log. The spell turns into A used spell, which you still need.",
-      "stage": "40-45"
+      "stage": "40-45",
+      "at": [
+        3406,
+        3390,
+        0
+      ]
     },
     {
       "title": "Show Filliman the fungus",
@@ -120,13 +125,23 @@
     {
       "title": "Make the swamp bloom and fill the pouch",
       "text": "In Mort Myre, stand next to rotting logs, rotting branches or small bushes and use Cast Bloom on the Silver sickle(b). It uses a few Prayer points each time. Pick what grows: Mort myre fungi from logs, Mort myre stems from budding branches, Mort myre pears from golden pear bushes. With three of these in your inventory, use Fill on the Druid pouch. Each fungus is worth 1 charge, each stem 2 and each pear 3.",
-      "stage": "75-85"
+      "stage": "75-85",
+      "at": [
+        3406,
+        3390,
+        0
+      ]
     },
     {
       "title": "Kill three Ghasts",
       "text": "Walk around Mort Myre with the filled Druid pouch. When an invisible Ghast attacks you, the pouch uses a charge and makes it visible; you can also use the pouch on a Ghast. Attack and kill the visible Ghast. Kill three in total; the game counts them for you.",
       "npc": "ghast_vis",
-      "stage": "90-100"
+      "stage": "90-100",
+      "at": [
+        3406,
+        3386,
+        0
+      ]
     },
     {
       "title": "Report to the Nature Spirit",

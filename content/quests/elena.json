@@ -181,7 +181,8 @@
         "Chocolate dust on bucket of milk: Chocolaty milk",
         "Snape grass on Chocolaty milk: Hangover cure"
       ],
-      "stage": "26"
+      "stage": "26",
+      "anywhere": true
     },
     {
       "title": "Cure Bravek and get the warrant",
@@ -213,7 +214,8 @@
     {
       "title": "Read the scroll",
       "text": "Read A magic scroll to memorise it. From then on you can cast the Ardougne Teleport spell, as long as you have the runes and Magic level it needs.",
-      "stage": "29"
+      "stage": "29",
+      "anywhere": true
     }
   ],
   "rewards": [

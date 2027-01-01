@@ -61,7 +61,8 @@
     {
       "title": "Translate the scroll",
       "text": "Read the Scroll and translate it with the Translation book. It reads \"Es lemanto meso pro eis prit ta Cinqo mond. Mi lovos ta lemanto Daconia arpos et Daconia arpos eto meriz ta priw!\", which means: A man came to me with the King's seal. I gave the man Daconia rocks, and Daconia rocks will kill the tree!",
-      "stage": "20"
+      "stage": "20",
+      "anywhere": true
     },
     {
       "title": "Tell the King what Hazelmere said",
@@ -74,7 +75,12 @@
         "And Daconia rocks will kill the tree!"
       ],
       "npc": "grandtree_narnode",
-      "stage": "20"
+      "stage": "20",
+      "at": [
+        2466,
+        3497,
+        0
+      ]
     },
     {
       "title": "Warn Glough",
@@ -117,12 +123,22 @@
     {
       "title": "Fly to Karamja",
       "text": "Talk to the gnome glider pilot on the top floor of the Grand Tree and choose \"Take me to Karamja please!\". The glider crash-lands in Karamja; the shipyard is to the east.",
-      "stage": "80"
+      "stage": "80",
+      "at": [
+        2464,
+        3501,
+        3
+      ]
     },
     {
       "title": "Get into the shipyard",
       "text": "Try to open the shipyard gate. A worker stops you. Choose \"Glough sent me.\", then give the password one part at a time: \"Ka.\", \"Lu.\", \"Min.\". Any other answer and he attacks you.",
-      "stage": "80"
+      "stage": "80",
+      "at": [
+        2944,
+        3041,
+        0
+      ]
     },
     {
       "title": "Fool the foreman",

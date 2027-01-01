@@ -1,21 +1,70 @@
 {
   "id": "legends",
   "summary": "Radimus Erkle, Grand Vizier of the Legends' Guild, will admit you if you map the unexplored Kharazi Jungle in southern Karamja and bring back a token of friendship from its native tribe. The tribe's troubles turn out to be the work of a demon.",
-  "start": { "text": "Talk to a guard at the gates of the Legends' Guild, north of East Ardougne, then see Radimus Erkle in his study in the building on the left, inside the grounds.", "npc": "radimus_erkle" },
+  "start": {
+    "text": "Talk to a guard at the gates of the Legends' Guild, north of East Ardougne, then see Radimus Erkle in his study in the building on the left, inside the grounds.",
+    "npc": "radimus_erkle"
+  },
   "requirements": {
     "skills": [
-      { "skill": "agility", "level": 50, "note": "To crawl into the Shaman caves and to jump the crumbled wall" },
-      { "skill": "crafting", "level": 50, "note": "To map the jungle and to use the lava furnace" },
-      { "skill": "herblore", "level": 45, "note": "To plant the Yommi tree" },
-      { "skill": "magic", "level": 56, "note": "To cast Charge Water Orb (or a higher Charge orb spell) on the magic gate" },
-      { "skill": "mining", "level": 52, "note": "To mine through the boulders in the Shaman caves" },
-      { "skill": "prayer", "level": 42, "note": "For Gujuo to help you bless the gold bowl" },
-      { "skill": "smithing", "level": 50, "note": "To make the gold bowl" },
-      { "skill": "strength", "level": 50, "note": "To force open the metal doors in the Shaman caves" },
-      { "skill": "thieving", "level": 50, "note": "To pick the lock of the ancient doors in the Shaman caves" },
-      { "skill": "woodcutting", "level": 50, "note": "To fell the Yommi tree" }
+      {
+        "skill": "agility",
+        "level": 50,
+        "note": "To crawl into the Shaman caves and to jump the crumbled wall"
+      },
+      {
+        "skill": "crafting",
+        "level": 50,
+        "note": "To map the jungle and to use the lava furnace"
+      },
+      {
+        "skill": "herblore",
+        "level": 45,
+        "note": "To plant the Yommi tree"
+      },
+      {
+        "skill": "magic",
+        "level": 56,
+        "note": "To cast Charge Water Orb (or a higher Charge orb spell) on the magic gate"
+      },
+      {
+        "skill": "mining",
+        "level": 52,
+        "note": "To mine through the boulders in the Shaman caves"
+      },
+      {
+        "skill": "prayer",
+        "level": 42,
+        "note": "For Gujuo to help you bless the gold bowl"
+      },
+      {
+        "skill": "smithing",
+        "level": 50,
+        "note": "To make the gold bowl"
+      },
+      {
+        "skill": "strength",
+        "level": 50,
+        "note": "To force open the metal doors in the Shaman caves"
+      },
+      {
+        "skill": "thieving",
+        "level": 50,
+        "note": "To pick the lock of the ancient doors in the Shaman caves"
+      },
+      {
+        "skill": "woodcutting",
+        "level": 50,
+        "note": "To fell the Yommi tree"
+      }
     ],
-    "quests": ["hero", "crest", "zombiequeen", "upass", "waterfall"],
+    "quests": [
+      "hero",
+      "crest",
+      "zombiequeen",
+      "upass",
+      "waterfall"
+    ],
     "other": [
       "107 quest points",
       "Able to defeat Nezikchened, a level 187 demon, three times",
@@ -23,32 +72,123 @@
     ]
   },
   "items": [
-    { "obj": "rune_axe", "count": 1, "note": "Any axe you can use gets you through the jungle, but only a rune axe will fell, trim and carve the Yommi tree." },
-    { "obj": "papyrus", "count": 3, "note": "One per section of the map, more if you botch it. Sold by Jiminua's jungle store, the Shilo Village store and the adventurers' store in East Ardougne." },
-    { "obj": "charcoal", "count": 3, "note": "One per section of the map, more if you snap a stick. Sold by Jiminua's jungle store and the Shilo Village store." },
-    { "obj": "knife", "count": 1, "note": "To cut hollow reeds; the machete works as well." },
-    { "obj": "gold_bar", "count": 2, "note": "Bring spares: a failed attempt at the bowl wastes one or both bars." },
-    { "obj": "hammer", "count": 1 },
-    { "obj": "lockpick", "count": 1 },
-    { "obj": "bronze_pickaxe", "count": 1, "note": "Any pickaxe you can use. If you have none, a dwarf's remains in the Shaman caves offer a bronze one." },
-    { "obj": "soulrune", "count": 1 },
-    { "obj": "mindrune", "count": 1 },
-    { "obj": "earthrune", "count": 1 },
-    { "obj": "lawrune", "count": 2 },
-    { "obj": "opal", "count": 1, "note": "Cut gems. All seven are used up in the puzzle." },
-    { "obj": "jade", "count": 1 },
-    { "obj": "red_topaz", "count": 1 },
-    { "obj": "sapphire", "count": 1 },
-    { "obj": "emerald", "count": 1 },
-    { "obj": "ruby", "count": 1 },
-    { "obj": "diamond", "count": 1 },
-    { "obj": "stafforb", "count": 2, "note": "Unpowered orbs, one for each time you pass the magic gate. Bring runes for the Charge orb spell too (Charge Water Orb: 30 water runes and 3 cosmic runes per cast)." },
-    { "obj": "waterrune", "count": 60, "note": "For two casts of Charge Water Orb." },
-    { "obj": "cosmicrune", "count": 6, "note": "For two casts of Charge Water Orb." },
-    { "obj": "rope", "count": 1 },
-    { "obj": "vial_water", "count": 1, "note": "For the bravery potion." },
-    { "obj": "snake_weed", "count": 1, "note": "Pick from the snake vines in the marsh south of Tai Bwo Wannai, then identify it." },
-    { "obj": "ardrigal", "count": 1, "note": "Pick from the palms east of Tai Bwo Wannai, then identify it." }
+    {
+      "obj": "rune_axe",
+      "count": 1,
+      "note": "Any axe you can use gets you through the jungle, but only a rune axe will fell, trim and carve the Yommi tree."
+    },
+    {
+      "obj": "papyrus",
+      "count": 3,
+      "note": "One per section of the map, more if you botch it. Sold by Jiminua's jungle store, the Shilo Village store and the adventurers' store in East Ardougne."
+    },
+    {
+      "obj": "charcoal",
+      "count": 3,
+      "note": "One per section of the map, more if you snap a stick. Sold by Jiminua's jungle store and the Shilo Village store."
+    },
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "To cut hollow reeds; the machete works as well."
+    },
+    {
+      "obj": "gold_bar",
+      "count": 2,
+      "note": "Bring spares: a failed attempt at the bowl wastes one or both bars."
+    },
+    {
+      "obj": "hammer",
+      "count": 1
+    },
+    {
+      "obj": "lockpick",
+      "count": 1
+    },
+    {
+      "obj": "bronze_pickaxe",
+      "count": 1,
+      "note": "Any pickaxe you can use. If you have none, a dwarf's remains in the Shaman caves offer a bronze one."
+    },
+    {
+      "obj": "soulrune",
+      "count": 1
+    },
+    {
+      "obj": "mindrune",
+      "count": 1
+    },
+    {
+      "obj": "earthrune",
+      "count": 1
+    },
+    {
+      "obj": "lawrune",
+      "count": 2
+    },
+    {
+      "obj": "opal",
+      "count": 1,
+      "note": "Cut gems. All seven are used up in the puzzle."
+    },
+    {
+      "obj": "jade",
+      "count": 1
+    },
+    {
+      "obj": "red_topaz",
+      "count": 1
+    },
+    {
+      "obj": "sapphire",
+      "count": 1
+    },
+    {
+      "obj": "emerald",
+      "count": 1
+    },
+    {
+      "obj": "ruby",
+      "count": 1
+    },
+    {
+      "obj": "diamond",
+      "count": 1
+    },
+    {
+      "obj": "stafforb",
+      "count": 2,
+      "note": "Unpowered orbs, one for each time you pass the magic gate. Bring runes for the Charge orb spell too (Charge Water Orb: 30 water runes and 3 cosmic runes per cast)."
+    },
+    {
+      "obj": "waterrune",
+      "count": 60,
+      "note": "For two casts of Charge Water Orb."
+    },
+    {
+      "obj": "cosmicrune",
+      "count": 6,
+      "note": "For two casts of Charge Water Orb."
+    },
+    {
+      "obj": "rope",
+      "count": 1
+    },
+    {
+      "obj": "vial_water",
+      "count": 1,
+      "note": "For the bravery potion."
+    },
+    {
+      "obj": "snake_weed",
+      "count": 1,
+      "note": "Pick from the snake vines in the marsh south of Tai Bwo Wannai, then identify it."
+    },
+    {
+      "obj": "ardrigal",
+      "count": 1,
+      "note": "Pick from the palms east of Tai Bwo Wannai, then identify it."
+    }
   ],
   "recommended": [
     "Good food and armour for three fights with Nezikchened (level 187), who casts magic if you stand back and drains your Prayer",
@@ -58,10 +198,22 @@
     "Coins: Radimus charges 30 gold for a fresh copy of his notes if you lose them"
   ],
   "enemies": [
-    { "npc": "nezikchened", "note": "Fought three times. He can only be hurt while the quest expects the fight; otherwise attacks pass through him." },
-    { "npc": "san_tojalon", "note": "Kill in the Viyeldi caves for the Chunk of crystal." },
-    { "npc": "irvig_senay", "note": "Kill in the Viyeldi caves for the Hunk of crystal." },
-    { "npc": "ranalph_devere", "note": "Kill in the Viyeldi caves for the Lump of crystal." }
+    {
+      "npc": "nezikchened",
+      "note": "Fought three times. He can only be hurt while the quest expects the fight; otherwise attacks pass through him."
+    },
+    {
+      "npc": "san_tojalon",
+      "note": "Kill in the Viyeldi caves for the Chunk of crystal."
+    },
+    {
+      "npc": "irvig_senay",
+      "note": "Kill in the Viyeldi caves for the Hunk of crystal."
+    },
+    {
+      "npc": "ranalph_devere",
+      "note": "Kill in the Viyeldi caves for the Lump of crystal."
+    }
   ],
   "steps": [
     {
@@ -85,18 +237,54 @@
     {
       "title": "Map the Kharazi Jungle",
       "text": "Travel to the far south of Karamja. To hack into the jungle you need the Radimus notes, an axe and a machete to cut your way through the jungle trees and bushes. The jungle has three sections: western, middle and eastern. In each, carrying papyrus and charcoal, pick \"Start Mapping Kharazi Jungle.\" on the Radimus notes. Each success uses one papyrus. A failure can waste your papyrus or charcoal, or just make a mess. When all three are done, the notes become a completed map. If you get stuck in the dense jungle you are offered a way to scrabble out.",
-      "stage": "1"
+      "stage": "1",
+      "places": [
+        {
+          "label": "Western jungle",
+          "at": [
+            2784,
+            2908,
+            0
+          ]
+        },
+        {
+          "label": "Middle jungle",
+          "at": [
+            2837,
+            2918,
+            0
+          ]
+        },
+        {
+          "label": "Eastern jungle",
+          "at": [
+            2916,
+            2914,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Show the map to a jungle forester",
       "text": "Find one of the jungle foresters at the northern edge of the Kharazi Jungle and use the completed Radimus notes on them. Pick \"Yes, go ahead make a copy!\" and they give you a Bull roarer in return.",
       "npc": "jungleforester_m",
-      "stage": "2"
+      "stage": "2",
+      "at": [
+        2863,
+        2941,
+        0
+      ]
     },
     {
       "title": "Attract Gujuo with the bull roarer",
       "text": "Inside the Kharazi Jungle, swing the Bull roarer. Usually Gujuo, a native of the Kharazi tribe, comes to you; sometimes nothing happens, or a nearby jungle creature attacks instead. Swing it again as needed. Pick \"I was hoping to attract the attention of a native.\", \"I want to develop friendly relations with your people.\", \"Can you get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\" and finally \"I will release Ungadulu...\". He tells you the shaman Ungadulu is held in caves in the north-west of the jungle. Whenever you need Gujuo later, swing the bull roarer in the jungle again.",
-      "stage": "3-4"
+      "stage": "3-4",
+      "at": [
+        2859,
+        2923,
+        0
+      ]
     },
     {
       "title": "Find the Shaman caves",
@@ -113,17 +301,32 @@
     {
       "title": "Ask Gujuo about pure water",
       "text": "Go back up into the jungle and swing the bull roarer. Tell Gujuo \"I need some pure water to douse some magic flames.\" He tells you of a sacred pool in the middle of the jungle whose water can only be kept in a blessed vessel made from the metal of the sun. Pick \"What kind of a vessel?\" if you want his sketch of a bowl.",
-      "stage": "7"
+      "stage": "7",
+      "at": [
+        2781,
+        2934,
+        0
+      ]
     },
     {
       "title": "Make a gold bowl",
       "text": "Use a gold bar on an anvil with a hammer and two gold bars in your inventory, and pick Yes to make a golden bowl (Smithing 50). If you make a mistake you lose one or both bars, so bring spares. This only works once Gujuo has told you about the vessel.",
-      "stage": "8"
+      "stage": "8",
+      "at": [
+        2789,
+        3101,
+        0
+      ]
     },
     {
       "title": "Have Gujuo bless the bowl",
       "text": "Swing the bull roarer in the jungle and, when Gujuo comes, use the Gold bowl on him (or talk to him) and pick \"Yes, I'd like you to bless my gold bowl.\" You need Prayer 42. If you don't go into a deep enough trance you lose 5 Prayer and can try again.",
-      "stage": "8"
+      "stage": "8",
+      "at": [
+        2859,
+        2923,
+        0
+      ]
     },
     {
       "title": "Collect sacred water",
@@ -134,19 +337,51 @@
     {
       "title": "Get through the trials for the Book of Binding",
       "text": "Back in the Shaman caves you need the Book of Binding. The way on is through a small crevice behind the bamboo bookcase: search the bookcase and squeeze through (you may get stuck and have to try again). Then work through the trials: pick the lock on the huge ancient doors with a lockpick (Thieving 50); mine through the boulders (Mining 52; a dwarf's remains nearby offer a bronze pickaxe if you have none); force open the two huge metal doors with brute strength (Strength 50); and jump the crumbled wall (Agility 50). Each can fail and hurt you or drain the skill a little; just try again.",
-      "stage": "10"
+      "stage": "10",
+      "places": [
+        {
+          "label": "Ancient doors",
+          "loc": "lglockpickgatebottomr"
+        },
+        {
+          "label": "Boulders",
+          "loc": "mine_test_boulder1"
+        },
+        {
+          "label": "Metal doors",
+          "loc": "lgstrengthtrialgater"
+        },
+        {
+          "label": "Crumbled wall",
+          "loc": "crumbled_wall"
+        }
+      ]
     },
     {
       "title": "Open the marked wall",
       "text": "You reach a wall with five round depressions and a riddle. Use the runes on it in this order: Soul rune, Mind rune, Earth rune, Law rune, Law rune. They spell SMELL, and a door opens; pick \"Yes, I'll go through!\" A rune used out of order burns you and drops to the floor.",
-      "list": ["Soul rune", "Mind rune", "Earth rune", "Law rune", "Law rune"],
+      "list": [
+        "Soul rune",
+        "Mind rune",
+        "Earth rune",
+        "Law rune",
+        "Law rune"
+      ],
       "loc": "lgancientwalldoor",
       "stage": "10"
     },
     {
       "title": "Solve the gem puzzle",
       "text": "You come out in a large cavern filled with pools, with seven carved rocks around it. Each rock takes one particular cut gem. Use the gem on the right rock and it spins above it and fades; on the wrong rock nothing happens, and you keep the gem. Going clockwise from the rock nearest the north: opal, jade, red topaz, sapphire, diamond, ruby, emerald (the emerald rock is the one to the west). When all seven are placed you are lifted into the air and a Book of binding appears in the middle of the room. Pick it up quickly: it only stays for a few minutes.",
-      "list": ["North: Opal", "North-east: Jade", "East: Red topaz", "Far east: Sapphire", "South-east: Diamond", "South: Ruby", "West: Emerald"],
+      "list": [
+        "North: Opal",
+        "North-east: Jade",
+        "East: Red topaz",
+        "Far east: Sapphire",
+        "South-east: Diamond",
+        "South: Ruby",
+        "West: Emerald"
+      ],
       "loc": "lg_gemplacerock",
       "stage": "10"
     },
@@ -159,7 +394,12 @@
     {
       "title": "Defeat Nezikchened",
       "text": "Kill Nezikchened. He vows to return, strikes you with a parting bolt and crumbles to ashes. Ungadulu is freed and can now pass you through the flames whenever you like.",
-      "stage": "11"
+      "stage": "11",
+      "at": [
+        2792,
+        9328,
+        0
+      ]
     },
     {
       "title": "Get and germinate the Yommi tree seeds",
@@ -176,12 +416,18 @@
     {
       "title": "Ask Gujuo for help",
       "text": "Swing the bull roarer and tell Gujuo \"The water pool has dried up and I need more water.\" Then pick \"Where is the source of the spring of pure water?\" and \"If I went, could you help me?\" He gives you the recipe for a bravery potion: Snake weed and Ardrigal in a vial of water.",
-      "stage": "14"
+      "stage": "14",
+      "at": [
+        2837,
+        2918,
+        0
+      ]
     },
     {
       "title": "Make and drink the bravery potion",
       "text": "Identify the Snake weed and Ardrigal (Herblore 3), add one to a vial of water and the other to the mixture to make a Bravery potion. It can only be made after Gujuo has given you the recipe. Drink it (\"Yes, I'll bravely drink the bravery potion.\") before you go down into the Viyeldi caves; the effect lasts for the rest of the quest.",
-      "stage": "15"
+      "stage": "15",
+      "anywhere": true
     },
     {
       "title": "Pass the magic gate",
@@ -198,8 +444,38 @@
     {
       "title": "Defeat the three heroes",
       "text": "In the Viyeldi caves, crossing rocky ledges and climbing rocks can make you fall. A pile of clothes with a blue hat lies near where you arrive: touching the hat makes the spirit of Viyeldi rise and recite a warning about Tojalon, Senay and Devere. Fight San Tojalon, Irvig Senay and Ranalph Devere. Each leaves a piece of crystal: a Chunk, a Hunk and a Lump of crystal.",
-      "list": ["San Tojalon: Chunk of crystal", "Irvig Senay: Hunk of crystal", "Ranalph Devere: Lump of crystal"],
-      "stage": "16"
+      "list": [
+        "San Tojalon: Chunk of crystal",
+        "Irvig Senay: Hunk of crystal",
+        "Ranalph Devere: Lump of crystal"
+      ],
+      "stage": "16",
+      "places": [
+        {
+          "label": "San Tojalon",
+          "at": [
+            2393,
+            4713,
+            0
+          ]
+        },
+        {
+          "label": "Irvig Senay",
+          "at": [
+            2405,
+            4712,
+            0
+          ]
+        },
+        {
+          "label": "Ranalph Devere",
+          "at": [
+            2417,
+            4699,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Fuse the crystal in the lava furnace",
@@ -216,7 +492,12 @@
     {
       "title": "Meet Echned Zekin",
       "text": "Go through the barrier and push the boulder. A spirit, Echned Zekin, rises from the water. Pick \"Er... me?\", \"Yes, I need it for my quest.\", \"What can I do about that?\" and \"I'll do what I must to get the water.\" He gives you a Black dagger and asks you to kill Viyeldi with it. Pick \"Ok, I'll do it.\"",
-      "stage": "18-19"
+      "stage": "18-19",
+      "at": [
+        2386,
+        4689,
+        0
+      ]
     },
     {
       "title": "Get the Holy Force spell from Ungadulu",
@@ -227,36 +508,73 @@
     {
       "title": "Defeat Nezikchened again",
       "text": "Return to the boulder (cast a Charge orb spell on the magic gate again, then climb down) and push it to summon Echned Zekin. Don't pick \"I have to be going...\", which sends him away. Read the Holy Force spell while he is close by: he is revealed as Nezikchened. Kill him. Here he sometimes throws a dark dagger at you that can hit hard.",
-      "stage": "20"
+      "stage": "20",
+      "at": [
+        2386,
+        4689,
+        0
+      ]
     },
     {
       "title": "Collect water from the source",
       "text": "Push the boulder from the east side: it rolls aside and a pool of sparkling water appears. Be quick, as the boulder soon rolls back: use your empty Blessed gold bowl on the pool to fill it with sacred water. The pool above ground works again now too.",
-      "stage": "22"
+      "stage": "22",
+      "at": [
+        2388,
+        4689,
+        0
+      ]
     },
     {
       "title": "Grow the Yommi tree and carve the totem",
       "text": "Find a patch of fertile soil in the Kharazi Jungle (if a rotten tree or totem stands on one, clear it with a rune axe). With a Golden bowl of sacred water in your inventory, use a germinated Yommi tree seed on the soil (Herblore 45, Woodcutting 50). You may plant it wrongly and lose the seed. Then work quickly, as each stage rots in about half a minute: use the bowl on the sapling to water it, then use your rune axe on the grown tree to fell it, again to trim the branches, and again to carve the totem pole. Pick up the Yommi totem.",
-      "list": ["Plant a germinated seed in fertile soil", "Water the sapling with the Golden bowl", "Use the rune axe to fell the tree", "Use the rune axe to trim the branches", "Use the rune axe to carve the totem", "Pick up the Yommi totem"],
+      "list": [
+        "Plant a germinated seed in fertile soil",
+        "Water the sapling with the Golden bowl",
+        "Use the rune axe to fell the tree",
+        "Use the rune axe to trim the branches",
+        "Use the rune axe to carve the totem",
+        "Pick up the Yommi totem"
+      ],
       "loc": "fertilesoil",
-      "stage": "25"
+      "stage": "25",
+      "at": [
+        2831,
+        2921,
+        0
+      ]
     },
     {
       "title": "Face Nezikchened at the evil totem",
       "text": "Use the Yommi totem on one of the corrupted totem poles in the Kharazi Jungle. Nezikchened appears for the last time, draining most of your Prayer. Kill him.",
       "loc": "lg_ord_totem_pole",
-      "stage": "30-32"
+      "stage": "30-32",
+      "at": [
+        2852,
+        2917,
+        0
+      ]
     },
     {
       "title": "Replace the evil totem pole",
       "text": "Use the Yommi totem on the corrupted totem pole again. You replace it with your own, and Gujuo comes to you.",
       "loc": "lg_ord_totem_pole",
-      "stage": "35"
+      "stage": "35",
+      "at": [
+        2852,
+        2917,
+        0
+      ]
     },
     {
       "title": "Receive the tribe's gift",
       "text": "Talk to Gujuo. He gives you a Gilded totem as a token of his people's thanks. (If you lose it, Gujuo will give you another.)",
-      "stage": "40"
+      "stage": "40",
+      "at": [
+        2851,
+        2917,
+        0
+      ]
     },
     {
       "title": "Return to Radimus Erkle",

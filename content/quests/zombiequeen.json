@@ -1,22 +1,58 @@
 {
   "id": "zombiequeen",
   "summary": "Shilo Village in southern Karamja has been overrun by the undead of Rashiliyia, the Queen of the Dead. Uncover her legend in the lost temple of Ah Za Rhoon, find her tomb and put her spirit to rest.",
-  "start": { "text": "Talk to Mosol Rei outside Shilo Village in the far south of Karamja.", "npc": "mosol_rei" },
+  "start": {
+    "text": "Talk to Mosol Rei outside Shilo Village in the far south of Karamja.",
+    "npc": "mosol_rei"
+  },
   "requirements": {
     "skills": [
-      { "skill": "agility", "level": 32, "note": "To climb down the fissure into Ah Za Rhoon and crawl into Bervirius' tomb" },
-      { "skill": "crafting", "level": 20, "note": "To carve the bone key (the beads need 15 and 16)" }
+      {
+        "skill": "agility",
+        "level": 32,
+        "note": "To climb down the fissure into Ah Za Rhoon and crawl into Bervirius' tomb"
+      },
+      {
+        "skill": "crafting",
+        "level": 20,
+        "note": "To carve the bone key (the beads need 15 and 16)"
+      }
     ],
-    "quests": ["junglepotion"],
-    "other": ["Be able to defeat Nazastarool, who fights in three forms one after another (levels 91, 68 and 93)"]
+    "quests": [
+      "junglepotion"
+    ],
+    "other": [
+      "Be able to defeat Nazastarool, who fights in three forms one after another (levels 91, 68 and 93)"
+    ]
   },
   "items": [
-    { "obj": "spade", "count": 1 },
-    { "obj": "lit_candle", "count": 1, "note": "A lit black candle or a lit torch also works. It is used up." },
-    { "obj": "rope", "count": 1 },
-    { "obj": "chisel", "count": 1 },
-    { "obj": "bronzecraftwire", "count": 1, "note": "Bronze wire, for the Beads of the Dead." },
-    { "obj": "bones", "count": 3, "note": "Ordinary bones, for the door in Rashiliyia's tomb." }
+    {
+      "obj": "spade",
+      "count": 1
+    },
+    {
+      "obj": "lit_candle",
+      "count": 1,
+      "note": "A lit black candle or a lit torch also works. It is used up."
+    },
+    {
+      "obj": "rope",
+      "count": 1
+    },
+    {
+      "obj": "chisel",
+      "count": 1
+    },
+    {
+      "obj": "bronzecraftwire",
+      "count": 1,
+      "note": "Bronze wire, for the Beads of the Dead."
+    },
+    {
+      "obj": "bones",
+      "count": 3,
+      "note": "Ordinary bones, for the door in Rashiliyia's tomb."
+    }
   ],
   "recommended": [
     "Prayer level 10, to use the Locating Crystal (finding the tomb without it is possible)",
@@ -25,7 +61,10 @@
     "A spare candle or torch and spare bones"
   ],
   "enemies": [
-    { "npc": "zq_mainzombie1", "note": "Nazastarool's first form (level 91). When it dies it rises again as a skeleton (level 68) and then a ghost (level 93); you must be the last one fighting each form." }
+    {
+      "npc": "zq_mainzombie1",
+      "note": "Nazastarool's first form (level 91). When it dies it rises again as a skeleton (level 68) and then a ghost (level 93); you must be the last one fighting each form."
+    }
   ],
   "steps": [
     {
@@ -97,7 +136,8 @@
     {
       "title": "Make the Beads of the Dead",
       "text": "Use a chisel on the sword pommel to carve Bone beads (Crafting level 15). Then use Bronze wire on the beads to make the Beads of the Dead (Crafting level 16; you must have read the crumpled scroll first). Wear them whenever you are in Rashiliyia's tomb.",
-      "stage": "9"
+      "stage": "9",
+      "anywhere": true
     },
     {
       "title": "Find Rashiliyia's tomb",
@@ -114,12 +154,22 @@
     {
       "title": "Pass the gate with the beads on",
       "text": "Wear the Beads of the Dead and go into the tomb. Open the ancient gate; the beads start to glow. Without the beads Rashiliyia appears, chokes you and summons her minions, and you cannot climb down the rocks beyond the gate.",
-      "stage": "10"
+      "stage": "10",
+      "at": [
+        2928,
+        9517,
+        0
+      ]
     },
     {
       "title": "Fill the bone door",
       "text": "Climb down the rocks and make your way to the large carved door. Do not pick up the coins on the floor: they are a trap that raises the undead. Use three Bones on the door, one at a time, to fill its recesses. Two skeletal warriors step out and push the doors open.",
-      "stage": "11"
+      "stage": "11",
+      "at": [
+        2892,
+        9479,
+        0
+      ]
     },
     {
       "title": "Defeat Nazastarool",
@@ -130,7 +180,12 @@
     {
       "title": "Leave the tomb",
       "text": "To get out, use the Bone key on the doors at the entrance. While you carry the key, simply opening them does not work; without the key they open normally.",
-      "stage": "14"
+      "stage": "14",
+      "at": [
+        2929,
+        9526,
+        0
+      ]
     },
     {
       "title": "Lay Rashiliyia to rest",

@@ -100,13 +100,21 @@
     {
       "title": "Talk to a male slave",
       "text": "Find a Male slave chained to a rock, such as the ones at the east end of the compound. Pick \"I've just arrived.\", \"Oh yes, that sounds interesting.\", \"What's that then?\" and \"I can try to undo them for you.\". Then pick \"It's funny you should say that...\": he agrees to swap his clothes for a set of desert clothes if you free him.",
-      "at": [3302, 3030, 0],
+      "at": [
+        3302,
+        3030,
+        0
+      ],
       "stage": "5"
     },
     {
       "title": "Pick the slave's locks",
       "text": "Pick \"Yeah, okay, let's give it a go.\" to try the lock. It is a Thieving roll, so it may take several tries (\"Yeah I'll give it another go.\"). From the third failure on, a guard nearby may spot you and throw you in a cell. When it works, pick \"Yes, I'll trade.\" with your desert shirt, robe and boots in your inventory or worn. You get a Slaves' shirt, Slave robe and Slave boots, and the slave escapes.",
-      "at": [3302, 3030, 0],
+      "at": [
+        3302,
+        3030,
+        0
+      ],
       "stage": "6-7"
     },
     {
@@ -118,7 +126,11 @@
     {
       "title": "Ask the cave guards about another area",
       "text": "Underground, two Mercenaries block the way further into the caves. Talk to one and pick \"I'd like to mine in a different area.\" and then \"Yes sir, you're quite right sir.\". He hints that a fresh Tenti pineapple would get you through.",
-      "at": [3279, 9414, 0],
+      "at": [
+        3279,
+        9414,
+        0
+      ],
       "stage": "9"
     },
     {
@@ -154,7 +166,8 @@
     {
       "title": "Finish the prototype dart",
       "text": "Use feathers on the Prototype dart tip. You need 10 feathers and Fletching 10. A failure wastes all 10 feathers, so try again with more. Success gives you a Prototype dart.",
-      "stage": "14"
+      "stage": "14",
+      "anywhere": true
     },
     {
       "title": "Give Al Shabim the dart",
@@ -165,13 +178,21 @@
     {
       "title": "Bribe the cave guard",
       "text": "Go back into the camp, put the slave clothes back on and go down the mine. Use the Tenti pineapple on one of the Mercenaries blocking the cave (or just talk to him while you carry it). He lets you through. An ordinary pineapple will not do.",
-      "at": [3279, 9414, 0],
+      "at": [
+        3279,
+        9414,
+        0
+      ],
       "stage": "16"
     },
     {
       "title": "Ride the mine cart to the deep mine",
       "text": "Walk through the Mine cave past the guards. In the barrel loading room, search one of the empty barrels and pick \"Yeah, cool!\" to take one. Then search the Mine Cart there and pick \"Yes, of course.\" to squeeze in. It is an Agility roll; if you fail you take a little damage and can try again. The cart takes you to a rough part of the mine.",
-      "at": [3303, 9417, 0],
+      "at": [
+        3303,
+        9417,
+        0
+      ],
       "stage": "17"
     },
     {
@@ -183,13 +204,21 @@
     {
       "title": "Send Ana back on the cart",
       "text": "Use Ana in a barrel on the Mine Cart you arrived by. It takes her back to the barrel loading room and returns empty. Then search that cart yourself and pick \"Yes, of course.\" to ride back too. You cannot fit in the cart with her.",
-      "at": [3318, 9430, 0],
+      "at": [
+        3318,
+        9430,
+        0
+      ],
       "stage": "19"
     },
     {
       "title": "Pick Ana up again",
       "text": "In the barrel loading room, search the empty barrels right next to the cart. One of them holds Ana. You must not already be carrying an empty barrel, and you need a free inventory space.",
-      "at": [3303, 9415, 0],
+      "at": [
+        3303,
+        9415,
+        0
+      ],
       "stage": "20"
     },
     {
@@ -207,7 +236,11 @@
     {
       "title": "Take the barrel from beside the winch",
       "text": "Search the barrel right next to the winch to get Ana in a barrel again. You need a free inventory space.",
-      "at": [3278, 3017, 0],
+      "at": [
+        3278,
+        3017,
+        0
+      ],
       "stage": "23"
     },
     {

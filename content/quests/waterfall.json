@@ -1,17 +1,36 @@
 {
   "id": "waterfall",
   "summary": "Almera's son Hudon has gone off looking for treasure in the river by the Baxtorian Falls, and he cannot even swim. Go after him, and you may find the lost treasure of the elf king Baxtorian yourself.",
-  "start": { "text": "Talk to Almera in her house next to the Baxtorian Falls, north-west of Hemenster and the fishing contest.", "npc": "almera_waterfall_quest" },
+  "start": {
+    "text": "Talk to Almera in her house next to the Baxtorian Falls, north-west of Hemenster and the fishing contest.",
+    "npc": "almera_waterfall_quest"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "rope", "count": 1, "note": "To cross the river and let yourself down to the ledge. It is not used up." },
-    { "obj": "airrune", "count": 6, "note": "One for each of the six pillars in the puzzle room." },
-    { "obj": "earthrune", "count": 6, "note": "One for each of the six pillars." },
-    { "obj": "waterrune", "count": 6, "note": "One for each of the six pillars." }
+    {
+      "obj": "rope",
+      "count": 1,
+      "note": "To cross the river and let yourself down to the ledge. It is not used up."
+    },
+    {
+      "obj": "airrune",
+      "count": 6,
+      "note": "One for each of the six pillars in the puzzle room."
+    },
+    {
+      "obj": "earthrune",
+      "count": 6,
+      "note": "One for each of the six pillars."
+    },
+    {
+      "obj": "waterrune",
+      "count": 6,
+      "note": "One for each of the six pillars."
+    }
   ],
   "recommended": [
     "Food, and armour for the trip behind the waterfall, where there are fire giants (level 86), skeletons and shadow spiders",
@@ -22,7 +41,9 @@
     {
       "title": "Talk to Almera",
       "text": "Talk to Almera and offer to help. She tells you her son Hudon is looking for treasure in the river and says you may use the small raft out the back.",
-      "list": ["How can I help?"],
+      "list": [
+        "How can I help?"
+      ],
       "npc": "almera_waterfall_quest",
       "stage": "0"
     },
@@ -59,7 +80,10 @@
     {
       "title": "Take the urn and the amulet",
       "text": "Inside the tomb, search Glarial's coffin to take an urn full of ashes, and open and search the chest to find Glarial's amulet. Moss giants, skeletons and zombies live in the tomb, and you have no weapon, so be quick.",
-      "list": ["Glarial's urn (from the coffin)", "Glarial's amulet (from the chest)"],
+      "list": [
+        "Glarial's urn (from the coffin)",
+        "Glarial's amulet (from the chest)"
+      ],
       "loc": "glarials_chest_closed_waterfall_quest",
       "stage": "4"
     },
@@ -72,7 +96,12 @@
     {
       "title": "Enter the waterfall",
       "text": "With Glarial's amulet worn or in your inventory, open the door on the ledge and walk in. Without the amulet the corridor floods and you are washed over the falls for 8 damage.",
-      "stage": "4"
+      "stage": "4",
+      "at": [
+        2511,
+        3463,
+        0
+      ]
     },
     {
       "title": "Find Baxtorian's key",
