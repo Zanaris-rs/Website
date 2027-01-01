@@ -1144,6 +1144,24 @@
 }
 
 /* A phone's full screen: over the bars, under the app's menus and boxes. */
+/* Your home server getting ready where the game will be (Zanaris Kit only). */
+.homeWait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  color: var(--dim);
+}
+.homeWait b {
+  color: var(--gold);
+  font-size: 15px;
+}
+
 .gameFull {
   inset: 0;
   z-index: 35;
