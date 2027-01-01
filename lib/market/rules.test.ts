@@ -91,6 +91,13 @@ describe("invisible format characters", () => {
   });
 });
 
+describe("a broad name search", () => {
+  it("covers every item the name matches, not only the first two hundred", () => {
+    // "a" matches hundreds of items; the rune platebody sorts near the end.
+    expect(boardQuery({ q: "a", side: "all", item: null })?.items).toContain(1127);
+  });
+});
+
 describe("staffQuery", () => {
   it("is the two hundred newest without a search", () => {
     expect(staffQuery(new URLSearchParams())).toEqual({ limit: 200 });

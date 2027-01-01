@@ -1,6 +1,6 @@
 import { itemName } from "@/lib/items/names";
 
-import { listableId, searchListable } from "./items";
+import { LISTABLE_IDS, listableId, searchListable } from "./items";
 
 /**
  * The market's rules as the website keeps them: what a listing may say, how
@@ -184,8 +184,12 @@ export function readBoard(params: URLSearchParams): Board {
   };
 }
 
-/** How many items a name search narrows the board to. */
-export const SEARCH_ITEMS = 200;
+/**
+ * How many items a name search narrows the board to: every listable one, so
+ * a broad search ("a") drops no offers. At most some fifteen hundred ids, a
+ * small array for Postgres.
+ */
+export const SEARCH_ITEMS = LISTABLE_IDS.length;
 
 /**
  * The read a board needs, or null when its search names no item (so there is
