@@ -1,0 +1,73 @@
+{
+  "id": "runemysteries",
+  "summary": "The Duke of Lumbridge has found a strange, mystical talisman and wants it taken to the head wizard at the Wizards' Tower. It turns out to be the key to a secret lost when the old tower burned.",
+  "start": { "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle.", "npc": "duke_of_lumbridge" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [],
+  "recommended": ["An empty inventory slot for each item you are handed (talisman, package, notes)"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Ask the Duke for a quest",
+      "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle and pick \"Have you any quests for me?\" He shows you a strange talisman. Pick \"Sure, no problem.\" and he hands you an Air talisman to take to the head wizard at the Wizards' Tower, south-west of Lumbridge.",
+      "npc": "duke_of_lumbridge",
+      "stage": "0"
+    },
+    {
+      "title": "Give the talisman to Sedridor",
+      "text": "Go to the Wizards' Tower and climb down to the cellar, where Sedridor is searching the ruins of the old tower. Talk to him and pick \"I'm looking for the head wizard.\", then \"Ok, here you are.\" (If you pick \"No, I'll only give it to the head wizard.\" he proves who he is and you hand it over anyway.) You must have the Air talisman with you.",
+      "npc": "head_wizard",
+      "stage": "1"
+    },
+    {
+      "title": "Agree to carry the research package",
+      "text": "Sedridor is amazed by the talisman and asks you to take his research to the owner of the rune shop in Varrock. Pick \"Yes, certainly.\" and he gives you a Research package. If you pick \"No, I'm busy.\" just talk to him again later to get the same offer.",
+      "npc": "head_wizard",
+      "stage": "2"
+    },
+    {
+      "title": "Deliver the package to Aubury",
+      "text": "Take the Research package to Aubury in his rune shop in south-east Varrock. Talk to him and pick \"I have been sent here with a package for you.\" (or use the package on him). He hands it over, looks at it, and asks you to talk to him again in a moment.",
+      "npc": "aubury",
+      "stage": "3"
+    },
+    {
+      "title": "Collect Aubury's notes",
+      "text": "Talk to Aubury again. He gives you his Research notes to take back to the head wizard.",
+      "npc": "aubury",
+      "stage": "4"
+    },
+    {
+      "title": "Return the notes to Sedridor",
+      "text": "Go back down to Sedridor in the cellar of the Wizards' Tower and talk to him (or use the notes on him) with the Research notes in your inventory. He explains the secret of the Rune Essence and the elemental altars, takes the notes and gives you back the Air talisman. The quest is complete.",
+      "npc": "head_wizard",
+      "stage": "5"
+    }
+  ],
+  "rewards": [
+    "Air talisman",
+    "Sedridor and Aubury will teleport you to the Rune Essence mine (ask them, or use Teleport on them); Wizard Distentor at the Magicians' Guild, Wizard Cromperty in East Ardougne and Brimstail in the Tree Gnome Stronghold will too",
+    "Runecraft can be picked as the skill on experience lamps"
+  ],
+  "notes": [
+    "The quest gives no experience.",
+    "If you lose the Air talisman before handing it over, Duke Horacio gives you another. If you lose the Research package, Sedridor teleports it back to you. If you lose the Research notes, Aubury has duplicates.",
+    "Sedridor asks for the notes from your inventory; if they are only in your bank he sends you to fetch them."
+  ],
+  "sources": [
+    "scripts/quests/quest_runemysteries/scripts/quest_runemysteries.rs2",
+    "scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2",
+    "scripts/areas/area_lumbridge/scripts/duke_horacio.rs2",
+    "scripts/areas/area_wizard_tower/scripts/sedridor.rs2",
+    "scripts/areas/area_varrock/scripts/aubury.rs2",
+    "scripts/skill_runecraft/scripts/essence_mine.rs2",
+    "scripts/areas/area_yanille/scripts/wizard_distentor.rs2",
+    "scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2",
+    "scripts/areas/area_gnome/scripts/brimstail.rs2",
+    "scripts/general/scripts/xplamp/xplamp.rs2"
+  ]
+}

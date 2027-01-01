@@ -1,0 +1,81 @@
+{
+  "id": "fortress",
+  "summary": "The Black Knights are threatening to invade Falador and boast of a powerful new secret weapon. Sir Amik Varze, leader of the White Knights, needs someone the Black Knights don't know to sneak into their fortress, find out what the weapon is and sabotage it.",
+  "start": { "text": "Talk to Sir Amik Varze on the second floor of the White Knights' Castle in Falador.", "npc": "sir_amik_varze" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "At least 12 Quest Points. Sir Amik will not give you the task with fewer.",
+      "Be able to survive the level 33 Black Knights, who attack you inside the fortress."
+    ]
+  },
+  "items": [
+    { "obj": "bronze_med_helm", "count": 1, "note": "Part of the guard uniform. It must be worn to get past the Fortress Guard at the entrance." },
+    { "obj": "iron_chainbody", "count": 1, "note": "The other part of the guard uniform. It must be worn as well." },
+    { "obj": "cabbage", "count": 1, "note": "An ordinary cabbage, picked from any cabbage field. A cabbage from Draynor Manor will not work: the game tells you it is the wrong sort." }
+  ],
+  "recommended": [
+    "Food, as Black Knights inside the fortress attack you on sight in some rooms.",
+    "A Falador teleport or a short walk back, since the fortress is on the Ice Mountain plateau north of Falador."
+  ],
+  "enemies": [
+    { "npc": "aggressive_black_knight", "note": "Level 33. The knights guarding the ladder down to the grate, and the ones in the meeting room, attack you. You do not have to kill any." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Sir Amik Varze",
+      "text": "Talk to Sir Amik Varze in the White Knights' Castle in Falador. Choose \"I seek a quest!\", then \"I laugh in the face of danger!\" (or \"I go and cower in a corner at the first sign of danger!\" followed by \"Oh, I suppose I'll give it a go then.\"). He asks you to get inside the Black Knights' Fortress, find out what their secret weapon is and sabotage it.",
+      "npc": "sir_amik_varze",
+      "stage": "0"
+    },
+    {
+      "title": "Get into the fortress in disguise",
+      "text": "Wear a bronze medium helmet and an iron chainbody, the Fortress Guard's uniform, and go to the Black Knights' Fortress on Ice Mountain. Open the guards' entrance door. Without the uniform the Fortress Guard stops you and the door stays shut. Don't go through the door the guard inside warns you about: the Black Knights holding a meeting in that room will attack you.",
+      "loc": "bkfortressdoor1",
+      "stage": "1"
+    },
+    {
+      "title": "Reach the grate",
+      "text": "Inside the entrance hall, push the wall on the north side to find a secret passage, then climb the ladders up to the second floor. Cross the second floor and climb down to the first floor, go through the door into the room where Black Knights guard a ladder (they attack you as you come through), and climb down that ladder to the ground floor. You come out next to a grate in the floor.",
+      "at": [3016, 3517, 0],
+      "stage": "1"
+    },
+    {
+      "title": "Listen at the grate",
+      "text": "Listen at the grate. You overhear a Black Knight and a Witch talking: the secret weapon is an invincibility potion that is almost ready, and its last ingredient is a specially grown cabbage from Draynor Manor. The Witch warns Greldo the goblin that any other cabbage would ruin the potion.",
+      "loc": "witchgrill",
+      "stage": "1"
+    },
+    {
+      "title": "Drop a cabbage into the cauldron",
+      "text": "Climb back up the ladder to the first floor. Push the wall on the east side of that room to find another secret passage, which leads to a hole in the floor above the Witch's cauldron. Use an ordinary cabbage on the hole. It lands in the cauldron, the mixture froths and bubbles and the potion is ruined.",
+      "loc": "blackknighthole",
+      "stage": "2"
+    },
+    {
+      "title": "Claim your reward",
+      "text": "Return to Sir Amik Varze in the White Knights' Castle and tell him you have ruined the potion. He has just had word that the Black Knights have withdrawn their demands, and pays you.",
+      "npc": "sir_amik_varze",
+      "stage": "3"
+    }
+  ],
+  "rewards": [
+    "2500 coins"
+  ],
+  "notes": [
+    "The guard uniform is only checked when you open the entrance door from outside. Both pieces must be worn, not just carried.",
+    "Listening at the grate only works after Sir Amik has given you the task; before that you hear nothing.",
+    "Using the cabbage on the hole does nothing until you have listened at the grate. Using a Draynor Manor cabbage (also called Cabbage) gives a message that it is the wrong sort and is not used up.",
+    "No experience is given for this quest, only the coins."
+  ],
+  "sources": [
+    "scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2",
+    "scripts/quests/quest_blackknight/scripts/blackknight_journal.rs2",
+    "scripts/quests/quest_blackknight/scripts/fortress_guard.rs2",
+    "scripts/quests/quest_blackknight/configs/quest_blackknight.npc",
+    "scripts/areas/area_falador/scripts/sir_amik_varze.rs2",
+    "scripts/general/configs/quest.constant",
+    "maps/m47_54.jm2"
+  ]
+}

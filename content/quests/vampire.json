@@ -1,0 +1,97 @@
+{
+  "id": "vampire",
+  "summary": "Draynor Village is being terrorised by a vampire who lives in the basement of the manor to the north. Morgan wants someone to get rid of him once and for all.",
+  "start": {
+    "text": "Talk to Morgan in his house in Draynor Village.",
+    "npc": "morgan"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "Must be able to kill a level 34 vampire (Count Draynor)"
+    ]
+  },
+  "items": [
+    {
+      "obj": "coins",
+      "count": 2,
+      "note": "To buy Dr Harlow a beer from the Bartender in the Jolly Boar Inn (2 coins). Or bring a beer with you."
+    },
+    {
+      "obj": "hammer",
+      "count": 1,
+      "note": "Any general store sells them. It must be in your inventory when the vampire is beaten."
+    },
+    {
+      "obj": "garlic",
+      "count": 1,
+      "note": "Optional but recommended. Search the cupboard upstairs in Morgan's house."
+    }
+  ],
+  "recommended": [
+    "Food",
+    "The best weapon and armour you can use: Count Draynor has 35 hitpoints and hits fairly hard for his level"
+  ],
+  "enemies": [
+    {
+      "npc": "count_draynor",
+      "note": "Level 34. You must deal the most damage to him, and have the stake and a hammer in your inventory when his hitpoints reach 0, or he regenerates to full health."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Morgan",
+      "text": "Talk to Morgan in Draynor Village. Pick \"Ok, I'm up for an adventure.\" (or \"Have you got any tips on killing the vampire?\"). He tells you to see his friend Dr Harlow, a retired vampire hunter who drinks in the Jolly Boar Inn in Varrock.",
+      "npc": "morgan",
+      "stage": "0"
+    },
+    {
+      "title": "Get the garlic",
+      "text": "While you are in Morgan's house, go upstairs and search the cupboard for a clove of garlic.",
+      "loc": "garliccupboardshut"
+    },
+    {
+      "title": "Find Dr Harlow",
+      "text": "Go to the Jolly Boar Inn, north-east of Varrock, and talk to Dr Harlow. Pick \"Morgan needs your help\". He wants a beer before he will say anything.",
+      "npc": "dr_harlow",
+      "stage": "1"
+    },
+    {
+      "title": "Buy Dr Harlow a beer",
+      "text": "Buy a beer from the Bartender in the inn (pick \"I'll have a beer please.\"; it costs 2 coins) and talk to Dr Harlow again. He takes the beer, sobers up slightly and hands you a stake. He tells you to bring a hammer to drive it in, and some garlic to weaken the vampire.",
+      "npc": "dr_harlow",
+      "stage": "2"
+    },
+    {
+      "title": "Kill Count Draynor",
+      "text": "Go to Draynor Manor, north of Draynor Village, and down to the basement. With the stake and a hammer in your inventory, open the coffin. After a moment Count Draynor appears and attacks you. Fight him. If you have garlic in your inventory while he is at full health, the vampire seems to weaken (he loses some attack, strength, defence and hitpoints). When his hitpoints reach 0 you hammer the stake into his chest and the quest is complete.",
+      "list": [
+        "Without the stake, or without the hammer, he regenerates to full health and keeps fighting.",
+        "If you walk more than 10 squares away or leave the basement, he disappears. Open the coffin again to bring him back.",
+        "The stake is only used up when it works."
+      ],
+      "loc": "loc_2614",
+      "stage": "1-2"
+    }
+  ],
+  "rewards": [
+    "4,825 Attack experience"
+  ],
+  "notes": [
+    "Dr Harlow is the only source of the stake. He only gives it out after Morgan has sent you to him and you have bought him a beer. If you come back with the stake already in your inventory he will still take a beer, but will not give you another.",
+    "The coffin works as soon as Morgan has given you the quest, so make sure you have the stake before opening it.",
+    "Garlic only needs to be in your inventory; you do not use it on him.",
+    "The Jolly Boar Inn's Bartender sells beer for 2 coins."
+  ],
+  "sources": [
+    "scripts/quests/quest_vampire/scripts/quest_vampire.rs2",
+    "scripts/quests/quest_vampire/scripts/count_draynor.rs2",
+    "scripts/quests/quest_vampire/scripts/vampire_journal.rs2",
+    "scripts/areas/area_draynor/scripts/morgan.rs2",
+    "scripts/areas/area_varrock/scripts/harlow.rs2",
+    "scripts/areas/area_varrock/scripts/bartender.rs2",
+    "scripts/general_use/scripts/cupboards.rs2",
+    "scripts/skill_combat/scripts/npc/npc_combat.rs2"
+  ]
+}

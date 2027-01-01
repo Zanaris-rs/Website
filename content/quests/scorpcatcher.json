@@ -1,0 +1,87 @@
+{
+  "id": "scorpcatcher",
+  "summary": "Thormac the sorcerer left the cage door open and his three rare lesser Kharid scorpions have escaped all over RuneScape. Track them down with the help of the Seers and bring them home.",
+  "start": { "text": "Talk to Thormac on the top floor of the Sorcerer's Tower, south of Seers' Village.", "npc": "thormac" },
+  "requirements": {
+    "skills": [
+      { "skill": "prayer", "level": 31, "note": "Base level, to join the monks' order at the Edgeville Monastery so you can climb to the upstairs room where the third scorpion is." }
+    ],
+    "quests": [],
+    "other": ["Able to get through Taverley Dungeon to the room with the spiders and two coffins"]
+  },
+  "items": [],
+  "recommended": ["Food and armour for Taverley Dungeon", "Teleports to Camelot and Edgeville"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Thormac",
+      "text": "Climb to the top floor of the Sorcerer's Tower and talk to Thormac. Pick \"What do you need assistance with?\", then \"So how would I go about catching them then?\" He gives you a Scorpion cage and tells you to ask the Seers in the village to the north. Pick \"Ok, I will do it then\" to start the quest.",
+      "npc": "thormac",
+      "stage": "0"
+    },
+    {
+      "title": "Ask a Seer",
+      "text": "Go to Seers' Village and talk to any of the Seers. Pick \"I need to locate some scorpions.\" (or \"Your friend Thormac sent me to speak to you.\"). The seer looks into his mirror: the first scorpion is near some nasty spiders and two coffins, and has gone through a crack in the wall into a secret room.",
+      "npc": "seer",
+      "stage": "1"
+    },
+    {
+      "title": "Catch the first scorpion in Taverley Dungeon",
+      "text": "Go down into Taverley Dungeon and find the spiders and the two coffins. Search the wall there: you find a secret door into a small room. Use the Scorpion cage on the Kharid Scorpion inside to catch it.",
+      "list": [
+        "The wall is just a wall until a Seer has told you about this scorpion.",
+        "Only use the cage on a scorpion. Attacking or picking Talk on it just gets you stung."
+      ],
+      "loc": "scorpionwall",
+      "stage": "2"
+    },
+    {
+      "title": "Show the Seer the first scorpion",
+      "text": "Go back to any Seer with the caged scorpion and talk to him. He tells you the second scorpion was picked up by a merchant in a little village in the east, full of uncivilised-looking warriors, and that the last scorpion is in an upstairs room with brown clothing lying on a table.",
+      "npc": "seer",
+      "stage": "2"
+    },
+    {
+      "title": "Ask Peksa about the second scorpion",
+      "text": "Go to Barbarian Village and talk to Peksa in the helmet shop. Pick \"I've heard you have a small scorpion in your possession.\" He no longer has it: he hid it in his brother Ivor's bed at the barbarian outpost north-west of Camelot.",
+      "npc": "peksa",
+      "stage": "3"
+    },
+    {
+      "title": "Catch the second scorpion at the barbarian outpost",
+      "text": "Go to the barbarian outpost north-west of Camelot, find the Kharid Scorpion and use your cage on it.",
+      "npc": "questscorpionb",
+      "stage": "3"
+    },
+    {
+      "title": "Catch the third scorpion in the Edgeville Monastery",
+      "text": "Go to the monastery north of Edgeville. If you are not already a member of the order, talk to Abbot Langley, who walks the halls of the monastery. Pick \"How do I get further into the monastery?\", then \"Well can I join your order?\" (you need a base Prayer level of 31). Climb the ladder to the upstairs room with the brown clothing on the table, and use your cage on the Kharid Scorpion there.",
+      "npc": "questscorpionc",
+      "stage": "3"
+    },
+    {
+      "title": "Return the scorpions to Thormac",
+      "text": "With all three scorpions in the cage, talk to Thormac at the top of the Sorcerer's Tower. He takes the cage and the quest is complete.",
+      "npc": "thormac",
+      "stage": "1-3"
+    }
+  ],
+  "rewards": [
+    "6,625 Strength experience",
+    "Thormac will enchant battlestaffs into mystic staffs for 40,000 coins each (talk to him after the quest and pick \"You said you'd enchant my battlestaff for me.\")"
+  ],
+  "notes": [
+    "All three scorpions go in the same cage, and you can catch them in any order; only the Taverley Dungeon secret door and Peksa's hint depend on quest progress. If you already know where a scorpion is, you can catch it straight away.",
+    "If you lose the cage (not in your inventory or bank), Thormac gives you another when you pick \"I've lost my cage.\" Any scorpions caught in the old cage are gone with it.",
+    "The full cage must be in your inventory when you talk to Thormac, not in the bank.",
+    "The Prayer requirement is not checked by Thormac; it is only needed to get up the monastery ladder, and only if you are not already a member of the order."
+  ],
+  "sources": [
+    "scripts/quests/quest_scorpcatcher/scripts/quest_scorpcatcher.rs2",
+    "scripts/quests/quest_scorpcatcher/scripts/scorpcatcher_journal.rs2",
+    "scripts/areas/area_seers/scripts/thormac.rs2",
+    "scripts/areas/area_seers/scripts/seer.rs2",
+    "scripts/areas/area_barbarian_village/scripts/peksa.rs2",
+    "scripts/areas/monastery/scripts/prayer_guild.rs2"
+  ]
+}

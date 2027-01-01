@@ -1,0 +1,80 @@
+{
+  "id": "sheepherder",
+  "summary": "Four sheep have escaped from a farm north of Ardougne and the mourners believe they carry the plague. Councillor Halgrive needs someone to herd them into a safe enclosure, kill them and burn their remains.",
+  "start": { "text": "Talk to Councillor Halgrive near the zoo in East Ardougne, pick \"What's wrong?\" and then \"I can do that for you.\"", "npc": "councillor_halgrive" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "coins", "count": 100, "note": "To buy the protective suit from Doctor Orbon. You get the 100 coins back at the end." }
+  ],
+  "recommended": ["Empty inventory space for the Prod, the suit and the four sets of bones", "Take off any gloves and boots first: the Plague jacket also covers the hands and the Plague trousers also cover the feet"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Agree to help Councillor Halgrive",
+      "text": "Talk to Councillor Halgrive near the zoo in East Ardougne. Pick \"What's wrong?\" and then \"I can do that for you.\" He tells you about the enclosure on Farmer Brumty's land north of the city, sends you to Doctor Orbon for protective clothing and gives you some poisoned sheep feed (the Feed).",
+      "npc": "councillor_halgrive",
+      "stage": "0"
+    },
+    {
+      "title": "Buy a protective suit from Doctor Orbon",
+      "text": "Go to the chapel just north of the zoo and talk to Doctor Orbon. He offers to sell you his only suit for 100 coins; pick \"Ok, I'll take it.\" You hand over 100 coins and get a Plague jacket and Plague trousers. Wear both.",
+      "npc": "doctor_orbon",
+      "stage": "1"
+    },
+    {
+      "title": "Fetch the Prod from the barn",
+      "text": "Walk north out of Ardougne to Farmer Brumty's farm. The enclosure has a gate on its west side; you can only go in while wearing both the Plague jacket and the Plague trousers. Inside, pick up the Prod lying in the barn next to Farmer Brumty and wield it. Then leave through the gate again: the sheep are all outside.",
+      "npc": "farmer_brumty",
+      "stage": "2"
+    },
+    {
+      "title": "Herd each diseased sheep into the enclosure",
+      "text": "Find the four diseased sheep (Diseased sheep 1, 2, 3 and 4) wandering around the farm. With the suit worn and the Prod wielded, use the Prod option on a sheep to push it one square directly away from you. Keep prodding it until it reaches the squares just outside the enclosure gate; it then jumps over the gate and into the enclosure by itself (\"The sheep obligingly jumps over the gate and into the enclosure.\"). Stand on the far side of the sheep from where you want it to go.",
+      "list": [
+        "Diseased sheep 1 roams south-east of the enclosure",
+        "Diseased sheep 2 roams to the east",
+        "Diseased sheep 3 roams far to the north-west",
+        "Diseased sheep 4 roams to the north"
+      ],
+      "loc": "plaguesheep_gatel",
+      "stage": "2"
+    },
+    {
+      "title": "Poison the sheep and burn the bones",
+      "text": "Go into the enclosure and use the Feed on the sheep you herded. It eats it and drops dead, leaving Bones. Pick the Bones up and use them on the Furnace inside the enclosure (\"The remains burn to dust.\"). Repeat the herding, poisoning and burning for all four sheep. Each sheep leaves its own Bones, and you can carry one set of each at a time.",
+      "loc": "plaguesheep_furnace",
+      "stage": "2"
+    },
+    {
+      "title": "Claim your reward",
+      "text": "Once all four sheep have been killed and their bones burnt, go back to Councillor Halgrive and talk to him. He repays the 100 coins for the suit and gives you 3000 coins more.",
+      "npc": "councillor_halgrive",
+      "stage": "2"
+    }
+  ],
+  "rewards": ["3,100 coins (100 to cover the protective suit plus a 3,000 coin reward)"],
+  "notes": [
+    "A sheep herded into the enclosure only stays there for a short while (about a minute and a half) before it disappears and goes back to where it roams, so poison it straight away.",
+    "The Feed is not used up, so one is enough for all four sheep. If you lose it, Councillor Halgrive gives you another when you talk to him.",
+    "You cannot kill a sheep outside the enclosure, and you cannot prod a sheep with your bare hands, with the Prod only in your inventory, or with another weapon: it has to be wielded.",
+    "Poisoning a sheep that is inside the enclosure works even if it wandered in by itself; what counts is that it is inside the fence.",
+    "If you lose the suit, Doctor Orbon sells you another for 100 coins. Only the first 100 coins are refunded.",
+    "There is no combat and no experience reward in this quest."
+  ],
+  "sources": [
+    "scripts/quests/quest_sheepherder/scripts/quest_sheepherder.rs2",
+    "scripts/quests/quest_sheepherder/scripts/sheepherder_journal.rs2",
+    "scripts/quests/quest_sheepherder/scripts/npcs/councillor_halgrive.rs2",
+    "scripts/quests/quest_sheepherder/scripts/npcs/doctor_orbon.rs2",
+    "scripts/quests/quest_sheepherder/scripts/npcs/farmer_brumty.rs2",
+    "scripts/quests/quest_sheepherder/scripts/npcs/diseased_sheep.rs2",
+    "scripts/quests/quest_sheepherder/scripts/locs/sheepherder_gate.rs2",
+    "scripts/quests/quest_sheepherder/scripts/locs/sheepherder_furnace.rs2",
+    "scripts/quests/quest_sheepherder/configs/sheepherder_sheep_data.dbrow",
+    "scripts/quests/quest_sheepherder/configs/sheepherder_area.dbrow"
+  ]
+}

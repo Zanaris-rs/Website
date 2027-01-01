@@ -1,0 +1,284 @@
+{
+  "id": "upass",
+  "summary": "King Lathas wants a way through the mountains west of Ardougne so he can move against his brother, King Tyras. His scouts have found the ancient Underground Pass, but the caverns below have been taken over by Iban, a madman who claims to be the son of Zamorak. Only once Iban is destroyed can the old Well of Voyage be restored.",
+  "start": {
+    "text": "Talk to King Lathas in his castle in East Ardougne.",
+    "npc": "kinglathas"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "ranged",
+        "level": 25,
+        "note": "King Lathas checks your base Ranged level before giving you the quest."
+      }
+    ],
+    "quests": [
+      "biohazard"
+    ],
+    "other": [
+      "Members only.",
+      "Be able to kill three level 62 Paladins, the level 89 spider Kalrag and three level 91 demons.",
+      "Survive Iban's magic bolts while wearing nothing but a Zamorak robe top and bottom."
+    ]
+  },
+  "items": [
+    {
+      "obj": "shortbow",
+      "count": 1,
+      "note": "Any bow, to shoot a burning arrow at the bridge rope near the start."
+    },
+    {
+      "obj": "bronze_arrow",
+      "count": 5,
+      "note": "Any bronze to rune arrows. Only one is used per shot, but you may miss."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "To light the arrow. Klank the dwarf gives you one much later, but you need one at the start."
+    }
+  ],
+  "recommended": [
+    "Lots of food, and armour for the fights. The caverns are full of traps and obstacles that hurt when you fail them.",
+    "A rope, if you want to take the rope swing across the chasm in the first cavern.",
+    "A spade, to dig through a mud pile in the lower cavern.",
+    "Good Agility and Thieving levels: rock slides, ledges, rope swings and collapsed bridges roll against Agility, and traps and cage locks roll against Thieving. Failing usually costs hitpoints or drops you somewhere lower down.",
+    "A Zamorak robe top and bottom, or kill an Iban disciple in the caverns for a set."
+  ],
+  "enemies": [
+    {
+      "npc": "upass_paladin1",
+      "note": "Sir Jerro, level 62. Kill him for his Paladin's badge."
+    },
+    {
+      "npc": "upass_paladin2",
+      "note": "Sir Carl, level 62. Kill him for his Paladin's badge."
+    },
+    {
+      "npc": "upass_paladin3",
+      "note": "Sir Harry, level 62. Kill him for his Paladin's badge."
+    },
+    {
+      "npc": "kalrag",
+      "note": "Level 89. Kill it while carrying the Doll of Iban. Its blessed spiders attack you when it dies."
+    },
+    {
+      "npc": "othainian",
+      "note": "Level 91. Drops its amulet once you have the doll."
+    },
+    {
+      "npc": "doomion",
+      "note": "Level 91. Drops its amulet once you have the doll."
+    },
+    {
+      "npc": "holthion",
+      "note": "Level 91. Drops its amulet once you have the doll."
+    },
+    {
+      "npc": "ibanmonk",
+      "note": "Iban disciple, level 13. Attacks you unless you wear Zamorak robes, and drops a robe top and bottom."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to King Lathas",
+      "text": "Talk to King Lathas in East Ardougne castle. He tells you about Iban and sends you to his tracker Koftik, who waits by a cave entrance at the far west side of West Ardougne.",
+      "npc": "kinglathas",
+      "stage": "0"
+    },
+    {
+      "title": "Meet Koftik",
+      "text": "Talk to Koftik outside the cave entrance in the far west of West Ardougne (trying to enter the cave also starts the conversation). He warns you the caves are filled with the spirit of Zamorak and says he'll catch up with you by the bridge.",
+      "npc": "caveguide1",
+      "stage": "0"
+    },
+    {
+      "title": "Get a damp cloth from Koftik",
+      "text": "Enter the cave and head west to an underground river crossed by a raised drawbridge. Talk to Koftik there. He gives you a damp cloth he found among some charred arrows, and can show you the remains of Randas's diary.",
+      "npc": "caveguide2",
+      "stage": "1"
+    },
+    {
+      "title": "Shoot the bridge rope",
+      "text": "Use the damp cloth on an arrow to wrap it, then use a tinderbox on the arrow to light it. Wield a bow and the lit arrow, then fire at the guide rope holding up the bridge from this east bank. If you are told you can't get a clear shot, move a little further north. If the arrow hits, the bridge falls and you rush across. If it misses you lose the arrow: get another cloth from Koftik and try again.",
+      "loc": "oldbridge_guiderope",
+      "stage": "1"
+    },
+    {
+      "title": "Meet the Paladins",
+      "text": "Across the bridge (a lever on this side lowers it again whenever you need to cross back) are three Paladins: Sir Jerro, Sir Carl and Sir Harry. Talk to Sir Jerro for some food and potions. You will need each Paladin's badge later, so kill all three at some point. Each drops his own badge if you don't already have it. Once you have passed through Iban's door, they attack you on sight.",
+      "npc": "upass_paladin1",
+      "stage": "2"
+    },
+    {
+      "title": "Collect the four orbs of light",
+      "text": "Randas left Spheres of Light in the tunnels, and their holy energy blocks the well that leads deeper. You need all four Orbs of light. Three lie on the ground in the tunnels west of the bridge. The fourth sits on a flat rock that is a log trap: search it and choose to disarm it, and if you succeed (a Thieving roll) you take the orb. Koftik, further on, stands where the cavern splits into several routes, with a rope swing (use a rope on the rock), a grid of trapped stepping squares beyond a portcullis lever, spear traps you can try to disarm, and a swamp that drops you into a crevasse. Some flat rocks are spring traps with no way to disarm them: use a wooden plank on the flat rock to walk over it safely. A plank lies on the ground near the Paladins.",
+      "list": [
+        "Orb of light on the log-trap flat rock (disarm it)",
+        "Three Orbs of light on the ground in the western tunnels"
+      ],
+      "stage": "2"
+    },
+    {
+      "title": "Destroy the orbs in the furnace",
+      "text": "Use each Orb of light on the furnace in the first cavern. Each one dims and dies. You can only carry one of each orb, but you can destroy them one at a time.",
+      "loc": "furnace_upass",
+      "stage": "2"
+    },
+    {
+      "title": "Climb into the well",
+      "text": "With all four orbs destroyed, climb into the well near the stone tablet. Icy hands drag you down into a lower cavern. (If any orb is left, a force blasts you back out and hurts you.) An old journal by the well tells the story of the orbs.",
+      "loc": "cave_well",
+      "stage": "2"
+    },
+    {
+      "title": "Reach the caged unicorn",
+      "text": "You land in a lower cavern; search the crate nearby for food, and the rock pile next to it climbs back up to the first cavern. Work your way south past the locked cages (use Pick-lock; a Thieving roll), or dig through the pile of mud with a spade, then over the narrow ledge and rock bridges. In the south a unicorn is locked in a cage beneath a boulder.",
+      "stage": "3"
+    },
+    {
+      "title": "Drop the boulder on the unicorn",
+      "text": "Search the cage by the unicorn to find a loose piece of railing. Use the piece of railing on the boulder to lever it off; you hear something breaking as it crushes the cage. Search the smashed cage to take the damaged unicorn horn.",
+      "list": [
+        "Search the cage: Piece of railing",
+        "Use the railing on the boulder",
+        "Search the smashed cage: Unicorn horn"
+      ],
+      "npc": "boulder_upass",
+      "stage": "3-4"
+    },
+    {
+      "title": "Feed the well and open Iban's door",
+      "text": "Go through the door near the smashed cage, which leads back up into the first cavern, and find the old well beside a large skull-topped door at the far west of the first cavern. Its inscription asks for three crests and a creature's remains. Use the unicorn horn and each of the three Paladin's badges on the well; a howl sounds each time. When all four are in, you hear a click from the skull above the door. Go through the door into Iban's great cavern.",
+      "list": [
+        "Unicorn horn",
+        "Paladin's badge (Sir Jerro)",
+        "Paladin's badge (Sir Carl)",
+        "Paladin's badge (Sir Harry)"
+      ],
+      "loc": "bloodwell_upass",
+      "stage": "4"
+    },
+    {
+      "title": "Find the dwarves",
+      "text": "The great cavern is a maze of platforms joined by crumbling bridges; failing to jump a collapsed bridge drops you to the level below, where you may meet Koftik, now half-mad. The last free dwarves live in the south of the lower level, reached by a tunnel at the south end of the upper platforms. Talk to Nilhoof. He tells you Iban has turned the Well of Voyage into a pit of the damned and that only Iban's witch, Kardia, who lives on the platforms above, knows how to destroy him. He gives you food. Klank the blacksmith, nearby, gives you a tinderbox if you need one.",
+      "npc": "upassdwarf1",
+      "stage": "5"
+    },
+    {
+      "title": "Distract the witch with her cat",
+      "text": "Go back up to the platforms. Don't open Kardia's door: she blasts you for a quarter of your hitpoints. Instead find her cat wandering on the platforms and pick it up. Use the cat on the witch's door (or knock on the door while carrying it). You leave the cat and hide, and the witch takes it inside.",
+      "npc": "cavewitchcat",
+      "stage": "6"
+    },
+    {
+      "title": "Search the witch's chest",
+      "text": "Now open the door; the witch is too busy with her cat to notice. Search the chest inside. You find the Doll of Iban, a book called History of Iban, and two potions. The book and Nilhoof both explain that the doll needs Iban's four elements: his blood, his shadow, his conscience and his flesh.",
+      "loc": "cavewitchchest",
+      "stage": "6"
+    },
+    {
+      "title": "Get Klank's gauntlets",
+      "text": "Talk to Klank the dwarf again. Now that you have the doll he gives you a pair of gauntlets that protect you from the Soulless's bite.",
+      "npc": "upassdwarf2",
+      "stage": "7"
+    },
+    {
+      "title": "Iban's blood: kill Kalrag",
+      "text": "Kalrag, a huge spider, lives on the lower level in the north, reached by the tunnel from the north-west of the upper platforms. Kill it with the doll in your inventory. As it dies you smear the doll in its poisoned blood. The blessed spiders around it then attack you.",
+      "npc": "kalrag",
+      "stage": "7"
+    },
+    {
+      "title": "Iban's shadow: the three demons",
+      "text": "Kill the demons Othainian, Doomion and Holthion on the platforms near the witch's house. With the doll found, each drops its amulet. With all three amulets in your inventory, open the sealed chest nearby; the amulets open it and you find Iban's shadow, a strange dark liquid. Use it on the doll.",
+      "loc": "upassshutchest1",
+      "stage": "7"
+    },
+    {
+      "title": "Iban's conscience: the dove",
+      "text": "Wear Klank's gauntlets and find the Soulless man's cage on the north-west platforms. Search it to find Iban's dove among the bones. The Soulless bites you as you search, for 10 damage unless you wear the gauntlets. Use the dove on the doll to crumble it in.",
+      "loc": "upass_cage_dummy",
+      "stage": "7"
+    },
+    {
+      "title": "Iban's flesh: burn his tomb",
+      "text": "Use an empty bucket on the barrel of dwarf brew in the dwarves' camp (a bucket lies on the ground nearby). Use the bucket of dwarf brew on Iban's tomb, east of the dwarves, then use a tinderbox on the tomb. It bursts into flames and you find Iban's ashes in the remains. Use the ashes on the doll.",
+      "loc": "ibantomb_left",
+      "stage": "7"
+    },
+    {
+      "title": "Dress as a disciple and enter the temple",
+      "text": "Kill an Iban disciple near Iban's temple for a Zamorak robe top and bottom, or bring your own. Take off everything you are wearing and wear only the robe top and bottom: the temple door refuses to open if you wear anything else. With the completed doll in your inventory, open the temple door. Iban senses the witch's magic and starts raining magic bolts down on you.",
+      "loc": "upass_templedoor_closed_right",
+      "stage": "7"
+    },
+    {
+      "title": "Throw the doll into the well",
+      "text": "Run to the Well in the temple (the pit of the damned) and use the Doll of Iban on it. Iban collapses and dies. Among his remains you find his staff, 15 death runes and 30 fire runes. The temple then collapses and you are thrown from the platform.",
+      "loc": "cave_temple_altar",
+      "stage": "8"
+    },
+    {
+      "title": "Leave with Koftik",
+      "text": "Find Koftik by the cave nearby. He has come to his senses and leads you back out to the cave entrance.",
+      "npc": "caveguide5",
+      "stage": "9"
+    },
+    {
+      "title": "Report to King Lathas",
+      "text": "Go back to King Lathas in East Ardougne and tell him Iban is dead to complete the quest.",
+      "npc": "kinglathas",
+      "stage": "9"
+    }
+  ],
+  "rewards": [
+    "3000 Agility experience",
+    "3000 Attack experience",
+    "Iban's staff, with 120 charges of the Iban Blast spell. Use the staff on the well where you threw the badges to recharge it to 120.",
+    "15 death runes and 30 fire runes",
+    "If you lose Iban's staff, Iban disciples may drop a broken one, which the Dark Mage in West Ardougne repairs for 200,000 coins"
+  ],
+  "notes": [
+    "The caverns are a large maze with more than one way past most obstacles. This guide lists what you must do at each place; the in-game map and the stone tablets on the walls help with finding your way.",
+    "The grid of stepping squares has one safe path, chosen at random for each player when you start the quest. In each of its three trapped columns only one row is safe, and the safe row in one column is never more than one row away from the safe row in the next. A wrong step drops you onto spikes for 15 damage; climb out by the hand holds and try again.",
+    "Kalrag's blood, the demons' amulets and Iban's ashes can only be collected once you have the Doll of Iban. If you kill them before that, you have to kill them again.",
+    "If you lose the doll, Nilhoof gives you another.",
+    "Two cage doors in the lower cavern need Thieving 50 to pick. The other locked cages have no level requirement, only a Thieving roll.",
+    "King Lathas's Ranged 25 check is marked in the scripts as possibly not being in the original game.",
+    "Iban's bolts hit for 5 to 10 damage each and can knock you back, so bring plenty of food in your inventory.",
+    "The Paladin's badges are called coats of arms in the messages when you throw them into the well.",
+    "If you lose Klank's gauntlets, Klank gives you another pair while you are collecting the doll's elements. From the time you enter the temple onwards, he sells them for 5000 coins."
+  ],
+  "sources": [
+    "scripts/quests/quest_upass/scripts/quest_upass.rs2",
+    "scripts/quests/quest_upass/scripts/upass_journal.rs2",
+    "scripts/quests/quest_upass/scripts/koftik.rs2",
+    "scripts/quests/quest_upass/scripts/upass_bridge.rs2",
+    "scripts/quests/quest_upass/scripts/upass_obstacles.rs2",
+    "scripts/quests/quest_upass/scripts/upass_grid.rs2",
+    "scripts/quests/quest_upass/scripts/sir_jerro.rs2",
+    "scripts/quests/quest_upass/scripts/sir_carl.rs2",
+    "scripts/quests/quest_upass/scripts/sir_harry.rs2",
+    "scripts/quests/quest_upass/scripts/nilhoof.rs2",
+    "scripts/quests/quest_upass/scripts/klank.rs2",
+    "scripts/quests/quest_upass/scripts/kamen.rs2",
+    "scripts/quests/quest_upass/scripts/kardia.rs2",
+    "scripts/quests/quest_upass/scripts/kalrag.rs2",
+    "scripts/quests/quest_upass/scripts/doomion.rs2",
+    "scripts/quests/quest_upass/scripts/holthion.rs2",
+    "scripts/quests/quest_upass/scripts/othainian.rs2",
+    "scripts/quests/quest_upass/scripts/iban_disciple.rs2",
+    "scripts/quests/quest_upass/scripts/lord_iban.rs2",
+    "scripts/quests/quest_upass/scripts/old_journal.rs2",
+    "scripts/quests/quest_upass/configs/quest_upass.constant",
+    "scripts/quests/quest_upass/configs/upass.npc",
+    "scripts/quests/quest_upass/configs/upass.obj",
+    "scripts/quests/quest_upass/configs/upass.loc",
+    "scripts/areas/area_ardougne_east/scripts/king_lathas.rs2",
+    "scripts/areas/area_ardougne_west/scripts/darkmage.rs2",
+    "scripts/skill_smithing/scripts/smelting/smelting.rs2",
+    "scripts/skill_combat/scripts/player/spells/scripts/ibans_blast.rs2"
+  ]
+}

@@ -23,6 +23,7 @@
     "worldmap:update": "bash scripts/update-worldmap.sh",
     "calculators:update": "bun scripts/calculators.ts",
     "places:update": "bun scripts/map-places.ts",
+    "quests:update": "bun scripts/quests.ts",
     "worldnav:update": "bash scripts/update-worldnav.sh"
   },
   "dependencies": {

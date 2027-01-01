@@ -1,0 +1,251 @@
+{
+  "id": "dragon",
+  "summary": "Oziach will only sell his rune plate mail to a proven hero. Prove yourself by slaying Elvarg, the dragon of the lost Isle of Crandor.",
+  "start": {
+    "text": "Talk to the Guildmaster inside the Champions' Guild, south-west of Varrock.",
+    "npc": "guildmaster"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "32 quest points, to get into the Champions' Guild",
+      "Must be able to defeat Elvarg (level 83) and a Lesser demon (level 82)"
+    ]
+  },
+  "items": [
+    {
+      "obj": "coins",
+      "count": 2000,
+      "note": "To buy the ship. Another 10,000 if you would rather buy Wormbrain's map piece than kill him."
+    },
+    {
+      "obj": "woodplank",
+      "count": 3,
+      "note": "To patch the ship's hull."
+    },
+    {
+      "obj": "nails",
+      "count": 12,
+      "note": "Four per plank."
+    },
+    {
+      "obj": "hammer",
+      "count": 1
+    },
+    {
+      "obj": "wizards_mind_bomb",
+      "count": 1,
+      "note": "Sold in the Falador pub. Used up at the magic door."
+    },
+    {
+      "obj": "silk",
+      "count": 1,
+      "note": "Used up at the magic door."
+    },
+    {
+      "obj": "lobster_pot",
+      "count": 1,
+      "note": "Used up at the magic door."
+    },
+    {
+      "obj": "bowl_unfired",
+      "count": 1,
+      "note": "Make one from soft clay on a potter's wheel, but do not fire it. Used up at the magic door."
+    }
+  ],
+  "recommended": [
+    "Ranged or Magic to kill Wormbrain through the bars of his cell (or 10,000 coins to buy his map piece)",
+    "Your best armour, food, and Protect from Magic if you have it, for Elvarg",
+    "Antifire potions, which reduce Elvarg's fire further"
+  ],
+  "enemies": [
+    {
+      "npc": "elvarg",
+      "note": "Level 83. Wear the Anti-dragon breath shield. You must land the killing blow yourself."
+    },
+    {
+      "npc": "dragonslayer_demon",
+      "note": "Level 82, in the basement of Melzar's Maze. Drops the green key."
+    },
+    {
+      "npc": "melzar_the_mad",
+      "note": "Level 43, in the basement of Melzar's Maze. Casts spells and throws cabbages. Drops the magenta key."
+    },
+    {
+      "npc": "wormbrain",
+      "note": "Level 2, in Port Sarim jail. Kill him with Ranged or Magic for his map piece."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to the Guildmaster",
+      "text": "Enter the Champions' Guild (you need 32 quest points) and talk to the Guildmaster. Ask him about rune plate mail. He sends you to his friend Oziach, who lives in a hut by the cliffs west of Edgeville.",
+      "list": [
+        "Do you know where I could get a Rune Plate mail body?"
+      ],
+      "npc": "guildmaster",
+      "stage": "0"
+    },
+    {
+      "title": "Talk to Oziach",
+      "text": "Talk to Oziach and ask to buy rune plate mail. He says you must prove you are a hero by slaying Elvarg, the dragon of Crandor. Then ask him every question: where the dragon is, where each of the three map pieces is, and where to get an antidragon shield. Each question unlocks something later in the quest, so do not skip any. When you ask about the first piece he gives you the key to Melzar's Maze.",
+      "list": [
+        "Can you sell me some Rune plate mail?",
+        "The guildmaster of the Champions' Guild told me.",
+        "So how am I meant to prove that?",
+        "So where can I find this dragon?",
+        "Where is the first piece of the map?",
+        "Where is the second piece of the map?",
+        "Where is the third piece of the map?",
+        "Where can I get an antidragon shield?"
+      ],
+      "npc": "oziach",
+      "stage": "1"
+    },
+    {
+      "title": "Get the Anti-dragon breath shield",
+      "text": "Go to Lumbridge Castle and talk to the Duke of Lumbridge on the first floor. Ask for a shield against the dragon's breath and he gives you an Anti-dragon breath shield.",
+      "list": [
+        "I seek a shield that will protect me from the dragon's breath."
+      ],
+      "npc": "duke_of_lumbridge",
+      "stage": "2"
+    },
+    {
+      "title": "Map piece: Melzar's Maze",
+      "text": "Go to Melzar's Maze, north-west of Rimmington, and use Oziach's key on the front door. Each coloured door needs the key of the same colour, and each key disappears when you use it. The keys are dropped by the monsters in the maze: Giant rats on the ground floor drop the red key, Ghosts on the first floor drop the orange key, and Skeletons on the second floor drop the yellow key. Then make your way down to the basement, where Zombies drop the blue key, Melzar the Mad drops the magenta key and the Lesser demon drops the green key. Behind the green door, open the chest and search it to take a map piece.",
+      "list": [
+        "Red door: Giant rat",
+        "Orange door: Ghost",
+        "Yellow door: Skeleton",
+        "Blue door: Zombie",
+        "Magenta door: Melzar the Mad",
+        "Green door: Lesser demon"
+      ],
+      "loc": "funchestshut",
+      "stage": "2-6"
+    },
+    {
+      "title": "Map piece: Wormbrain",
+      "text": "Wormbrain, the goblin who stole a map piece, is locked in the jail in Port Sarim. (General Bentnoze in the Goblin Village will tell you this if you ask.) Either ask Wormbrain for the map piece and offer to pay him 10,000 coins, or kill him through the bars with Ranged or Magic and pick up the map piece he drops.",
+      "list": [
+        "I believe you've got a piece of map that I need.",
+        "I suppose I could pay you for the map piece...",
+        "Alright then, 10,000 it is."
+      ],
+      "npc": "wormbrain",
+      "stage": "2-6"
+    },
+    {
+      "title": "Map piece: the Oracle",
+      "text": "Climb Ice Mountain, north of Falador, and talk to the Oracle. Ask about the map piece. She answers in a riddle: you need a wizard's mind bomb, some silk, a lobster pot and an unfired bowl.",
+      "list": [
+        "I seek a piece of the map to the island of Crandor."
+      ],
+      "npc": "oracle",
+      "stage": "2-6"
+    },
+    {
+      "title": "Open the magic door",
+      "text": "Go down into the Dwarven Mine beneath Ice Mountain and find the magic door. With a wizard's mind bomb, silk, a lobster pot and an unfired bowl in your inventory, open the door; all four items are used up and the door opens. Inside, open the chest and search it to take the last map piece. Once you have been through, the door opens freely for you.",
+      "loc": "dragon_slayer_magic_door",
+      "stage": "2-6"
+    },
+    {
+      "title": "Assemble the map",
+      "text": "Use any one map piece on another while you have all three to join them into the Map of Crandor.",
+      "stage": "2-6"
+    },
+    {
+      "title": "Hire Ned",
+      "text": "Go to Draynor Village and talk to Ned. Ask him to take you to Crandor. He misses the sea and will sail you anywhere if you can get him a ship.",
+      "list": [
+        "You're a sailor? Could you take me to the island of Crandor?"
+      ],
+      "npc": "ned",
+      "stage": "2-6"
+    },
+    {
+      "title": "Buy the Lady Lumbridge",
+      "text": "Go to the docks in Port Sarim and talk to Klarense. Ask to buy his ship, the Lady Lumbridge, for 2,000 coins.",
+      "list": [
+        "I don't suppose I could buy it?",
+        "Yep, sounds good."
+      ],
+      "npc": "klarense",
+      "stage": "2"
+    },
+    {
+      "title": "Repair the hull",
+      "text": "Board the ship and climb down the ladder into the hold. Use a wooden plank on the hole three times; each plank needs 4 nails and a hammer in your inventory. When the hole is patched you are moved up out of the hold.",
+      "loc": "shiphole",
+      "stage": "3"
+    },
+    {
+      "title": "Give Ned the map",
+      "text": "Go back to Ned in Draynor Village and tell him the ship is ready, then give him the Map of Crandor (or use it on him). He will meet you on the ship.",
+      "list": [
+        "So are you going to take me to Crandor Island now then?"
+      ],
+      "npc": "ned",
+      "stage": "7"
+    },
+    {
+      "title": "Sail to Crandor",
+      "text": "Get ready for the fight: wear the Anti-dragon breath shield and bring food. Board the Lady Lumbridge in Port Sarim, climb down the ladder, and talk to Ned. The ship sails to Crandor and crashes on the rocks.",
+      "list": [
+        "Yep lets go!"
+      ],
+      "npc": "dragonslayer_ned",
+      "stage": "8"
+    },
+    {
+      "title": "Slay Elvarg",
+      "text": "Climb to the top of Crandor and go down through the opening in the rock. Follow the caves to Elvarg's lair, open the gate and kill Elvarg. Her fire can hit up to 70 without protection; the shield cuts that to 10, and Protect from Magic and an antifire potion reduce it a little more. The quest completes as soon as she dies, provided you landed the last hit.",
+      "npc": "elvarg",
+      "stage": "9"
+    },
+    {
+      "title": "Buy your rune plate mail",
+      "text": "You can now buy a rune platebody from Oziach and wear one.",
+      "npc": "oziach"
+    }
+  ],
+  "rewards": [
+    "18,650 Strength experience",
+    "18,650 Defence experience",
+    "The right to buy a rune platebody from Oziach",
+    "The right to wear rune platebodies and green dragonhide bodies"
+  ],
+  "notes": [
+    "Wormbrain, the Oracle and the Duke only help once Oziach has told you about them, so ask Oziach all his questions.",
+    "If you lose Oziach's maze key, he gives you another when you ask about the first map piece again, as long as you have none in your inventory or bank.",
+    "If you leave Crandor or die before killing Elvarg, talk to Ned in Draynor and ask him to take you again. The crash reopens the hole in the hull, so you must patch it again with three more planks and twelve nails.",
+    "A secret door links the caves under Crandor with the Karamja volcano dungeon. Before the quest is complete it can only be found from one side; once found, it is remembered and opens from both sides.",
+    "Elvarg's gate only opens from outside while you are on the quest's final stage.",
+    "The Duke will give you a new Anti-dragon breath shield whenever you have none with you."
+  ],
+  "sources": [
+    "scripts/quests/quest_dragon/scripts/quest_dragon.rs2",
+    "scripts/quests/quest_dragon/scripts/dragon_journal.rs2",
+    "scripts/quests/quest_dragon/scripts/crandor.rs2",
+    "scripts/quests/quest_dragon/scripts/crandor_map.rs2",
+    "scripts/quests/quest_dragon/scripts/magic_door.rs2",
+    "scripts/quests/quest_dragon/scripts/melzars_maze.rs2",
+    "scripts/quests/quest_dragon/scripts/melzar_the_mad.rs2",
+    "scripts/quests/quest_dragon/scripts/wormbrain.rs2",
+    "scripts/quests/quest_dragon/scripts/lady_lumbridge.rs2",
+    "scripts/quests/quest_dragon/scripts/dragonslayer_ned.rs2",
+    "scripts/quests/quest_dragon/scripts/elvarg.rs2",
+    "scripts/areas/area_varrock/scripts/guild_master.rs2",
+    "scripts/areas/area_varrock/scripts/champions_guild.rs2",
+    "scripts/areas/area_edgeville/scripts/oziach.rs2",
+    "scripts/areas/area_edgeville/scripts/oracle.rs2",
+    "scripts/areas/area_lumbridge/scripts/duke_horacio.rs2",
+    "scripts/areas/area_draynor/scripts/ned.rs2",
+    "scripts/areas/area_port_sarim/scripts/klarense.rs2",
+    "scripts/areas/area_falador/scripts/goblin_village/general_bentnoze.rs2",
+    "scripts/levelrequire/scripts/levelrequire.rs2"
+  ]
+}

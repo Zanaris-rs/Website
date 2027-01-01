@@ -1,0 +1,144 @@
+{
+  "id": "prince",
+  "summary": "Prince Ali, son of the Emir of Al-Kharid, has been kidnapped by Lady Keli and is held in a cell near Draynor Village. Al-Kharid needs someone to copy the cell key, disguise the prince and get him out.",
+  "start": { "text": "Talk to Hassan, the Chancellor, in the palace in Al-Kharid.", "npc": "hassan" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "softclay", "count": 1, "note": "Use a bucket, jug or bowl of water on clay." },
+    { "obj": "bronze_bar", "count": 1, "note": "Smelt a copper ore and a tin ore at a furnace." },
+    { "obj": "ball_of_wool", "count": 3, "note": "For the wig. Spin wool from sheep on a spinning wheel. Bring 4 more if you want Ned to make the rope from wool instead of buying it." },
+    { "obj": "onion", "count": 2, "note": "For the yellow dye." },
+    { "obj": "redberries", "count": 1, "note": "For the skin paste." },
+    { "obj": "ashes", "count": 1, "note": "For the skin paste. Left behind when a fire burns out." },
+    { "obj": "pot_flour", "count": 1, "note": "For the skin paste." },
+    { "obj": "jug_water", "count": 1, "note": "For the skin paste. A bucket of water also works." },
+    { "obj": "pink_skirt", "count": 1, "note": "Sold at Thessalia's clothes shop in Varrock." },
+    { "obj": "rope", "count": 1, "note": "Ned in Draynor Village sells one for 15 coins, or makes one from 4 balls of wool." },
+    { "obj": "beer", "count": 3, "note": "Sold by bartenders, for example in Varrock and Port Sarim. You need all three at the same time." },
+    { "obj": "coins", "count": 20, "note": "5 coins for Aggie's yellow dye and 15 for Ned's rope if you buy it." }
+  ],
+  "recommended": [
+    "Wait until Hassan's spymaster, Osman, has given you your instructions before you collect the wig and skin paste: Ned and Aggie only offer to make them once you have spoken to Osman."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Hassan",
+      "text": "Talk to Hassan in the Al-Kharid palace and choose \"Can I help you? You must need some help here in the desert.\" He sends you to Osman, the spymaster.",
+      "npc": "hassan",
+      "stage": "0"
+    },
+    {
+      "title": "Get instructions from Osman",
+      "text": "Talk to Osman, who is also in the Al-Kharid palace grounds. He explains the two things he needs: a disguise and a rope for the rescue, and a copy of the key. Listen to either or both, then choose \"Okay, I better go find some things.\" Picking that option is what moves the quest on.",
+      "npc": "osman",
+      "stage": "10"
+    },
+    {
+      "title": "Make the blonde wig",
+      "text": "In Draynor Village, talk to Ned with 3 balls of wool. Choose \"Ned, could you make other things from wool?\", then \"How about some sort of wig?\", then \"I have that now. Please, make me a wig.\" He gives you a plain wig. Then talk to Aggie the witch, choose \"Can you make dyes for me please?\", then \"What do you need to make yellow dye?\", then \"Okay, make me some yellow dye please.\" She takes 2 onions and 5 coins. Use the yellow dye on the wig to get a blonde wig.",
+      "npc": "ned",
+      "stage": "20"
+    },
+    {
+      "title": "Buy or make the rope",
+      "text": "While you are with Ned, choose \"Yes, I would like some rope.\" Then \"Okay, please sell me some rope.\" buys one for 15 coins, or \"I have some balls of wool. Could you make me some rope?\" makes one from 4 balls of wool.",
+      "npc": "ned",
+      "stage": "20"
+    },
+    {
+      "title": "Get skin paste from Aggie",
+      "text": "Talk to Aggie with a redberry, a pot of flour, some ashes and a jug or bucket of water. Choose \"Could you think of a way to make skin paste?\", then \"Yes please. Mix me some skin paste.\"",
+      "npc": "aggie",
+      "stage": "20"
+    },
+    {
+      "title": "Buy a pink skirt",
+      "text": "Buy a pink skirt from Thessalia's clothes shop in Varrock.",
+      "npc": "thessalia",
+      "stage": "20"
+    },
+    {
+      "title": "Take an imprint of Keli's key",
+      "text": "Go to Lady Keli in the building east of Draynor Village with a piece of soft clay. Flatter her into showing you the key: choose \"Heard of you? You are famous in RuneScape!\", then \"What is your latest plan then?\", then \"Can you be sure they will not try to get him out?\", then \"Could I see the key please?\", then \"Could I touch the key for a moment?\" You take an imprint of the key in the clay.",
+      "list": [
+        "Heard of you? You are famous in RuneScape!",
+        "What is your latest plan then?",
+        "Can you be sure they will not try to get him out?",
+        "Could I see the key please?",
+        "Could I touch the key for a moment?"
+      ],
+      "npc": "lady_keli",
+      "stage": "20"
+    },
+    {
+      "title": "Have the key made",
+      "text": "Take the key print and a bronze bar to Osman in Al-Kharid and talk to him. He takes both and has a key made, which you collect from Leela.",
+      "npc": "osman",
+      "stage": "20"
+    },
+    {
+      "title": "Collect the key and report to Leela",
+      "text": "Talk to Leela, who waits near Lady Keli's building east of Draynor Village. She gives you a bronze key, the copy of Keli's key. If you are also carrying the blonde wig, the pink skirt and the skin paste, she tells you that you have the basic equipment and to deal with the guard on the door next. If not, fetch what is missing and talk to her again.",
+      "npc": "leela",
+      "stage": "20"
+    },
+    {
+      "title": "Get Joe the guard drunk",
+      "text": "With 3 beers in your inventory, talk to Joe, the guard at Lady Keli's door, and choose \"I have some beer here, fancy one?\" (or use a beer on him). He drinks one, then you hand him two more and he is too drunk to be a problem.",
+      "npc": "joe",
+      "stage": "30"
+    },
+    {
+      "title": "Tie up Lady Keli",
+      "text": "Use the rope on Lady Keli. You overpower her, tie her up and put her in a cupboard.",
+      "npc": "lady_keli",
+      "stage": "40"
+    },
+    {
+      "title": "Free Prince Ali",
+      "text": "Straight away, use the key on the prince's cell door to unlock it, go in and talk to Prince Ali. You hand him the bronze key, the blonde wig, the pink skirt and the paste; he puts on the disguise and escapes.",
+      "list": ["Bronze key", "Wig (the dyed, blonde one)", "Pink skirt", "Paste"],
+      "loc": "alidoor",
+      "stage": "50"
+    },
+    {
+      "title": "Claim your reward",
+      "text": "Go back to Hassan in the Al-Kharid palace and talk to him. He pays you 700 coins and the quest is complete.",
+      "npc": "hassan",
+      "stage": "100"
+    }
+  ],
+  "rewards": [
+    "700 coins",
+    "Free passage through the Al-Kharid toll gate"
+  ],
+  "notes": [
+    "The key print can only be taken after you have spoken to Osman and chosen \"Okay, I better go find some things.\", and only while you have soft clay with you.",
+    "Joe needs all three beers at once. If you talk to him with only one or two, he drinks one and the rest is wasted.",
+    "Leela does not check for the rope; you only need it when you tie up Keli.",
+    "Lady Keli comes back after about a minute. If she is back before you get through the cell door, the door will not open; tie her up again with another rope. Talking to her after she has been tied up makes her call the jail guards to attack you.",
+    "If you lose the key after collecting it, Leela gives you another for 15 coins (only if it is not in your bank either).",
+    "There is no experience reward for this quest."
+  ],
+  "sources": [
+    "scripts/quests/quest_prince/scripts/quest_prince.rs2",
+    "scripts/quests/quest_prince/scripts/prince_journal.rs2",
+    "scripts/quests/quest_prince/configs/quest_prince.constant",
+    "scripts/areas/area_alkharid/scripts/hassan.rs2",
+    "scripts/areas/area_alkharid/scripts/osman.rs2",
+    "scripts/areas/area_alkharid/scripts/border_gate.rs2",
+    "scripts/areas/area_draynor/scripts/leela.rs2",
+    "scripts/areas/area_draynor/scripts/lady_keli.rs2",
+    "scripts/areas/area_draynor/scripts/joe_guard.rs2",
+    "scripts/areas/area_draynor/scripts/prince_ali.rs2",
+    "scripts/areas/area_draynor/scripts/aggie.rs2",
+    "scripts/areas/area_draynor/scripts/ned.rs2",
+    "scripts/areas/area_varrock/configs/varrock.inv",
+    "scripts/skill_crafting/scripts/pottery/pottery.rs2"
+  ]
+}

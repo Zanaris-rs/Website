@@ -1,0 +1,191 @@
+{
+  "id": "biohazard",
+  "summary": "Elena, back home after her rescue, cannot test plague samples because the mourners confiscated her distillator. It is being held in the mourners' quarters in West Ardougne, and the tunnel under Edmond's garden has been filled in, so another way over the wall is needed.",
+  "start": {
+    "text": "Talk to Elena in her house in East Ardougne, opposite Edmond's.",
+    "npc": "elena2"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [
+      "elena"
+    ],
+    "other": [
+      "Must be able to defeat a level 13 mourner."
+    ]
+  },
+  "items": [
+    {
+      "obj": "priest_gown",
+      "count": 1,
+      "note": "The Priest gown top. Sold by Thessalia's clothes shop and the Fancy dress shop in Varrock."
+    },
+    {
+      "obj": "priest_robe",
+      "count": 1,
+      "note": "The Priest gown bottom, also called \"Priest gown\" in game. Sold in the same two shops in Varrock."
+    }
+  ],
+  "recommended": [
+    "A teleport to Varrock and back to Ardougne saves a lot of walking in the second half.",
+    "Keep at least five inventory spaces free when you hand Elena the distillator."
+  ],
+  "enemies": [
+    {
+      "npc": "mournerstew2",
+      "note": "The sick mourner upstairs in the mourners' headquarters. He attacks whatever you say to him, and drops the key you need when killed."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Elena",
+      "text": "Talk to Elena and choose \"I'll try to retrieve it for you.\". She sends you to her father's friend Jerico, who lives next to the chapel.",
+      "npc": "elena2",
+      "stage": "0"
+    },
+    {
+      "title": "Talk to Jerico",
+      "text": "Talk to Jerico in his house next to the chapel. He has arranged for two friends to help you over the wall with a rope ladder; Omart is waiting at the south end of the wall.",
+      "npc": "jerico",
+      "stage": "1"
+    },
+    {
+      "title": "Collect birdfeed and pigeons",
+      "text": "Open and search the cupboard in Jerico's house to take some birdfeed, then pick up a Pigeon cage from behind his house. If you talk to Jerico now, \"Maybe I could use your messenger pigeons to distract them?\" is the hint. Omart will also tell you that the watch tower must be distracted first.",
+      "loc": "jericoscupboardshut",
+      "stage": "2"
+    },
+    {
+      "title": "Distract the watch tower",
+      "text": "Go to the mourners' watch tower beside the wall, west of Jerico's house. Use the birdfeed on the watch tower to scatter the seeds on it. Then, standing right next to the tower, open the Pigeon cage. The pigeons fly to the tower and the mourners frantically try to scare them off. If you are not close enough, the pigeons will not leave the cage.",
+      "loc": "biowatchtower",
+      "stage": "2-3"
+    },
+    {
+      "title": "Cross the wall",
+      "text": "Go to the south end of the wall and talk to Omart. He calls Kilron, who throws a rope ladder over. Choose \"Ok, lets do it.\" to climb over into West Ardougne.",
+      "npc": "omart",
+      "stage": "4"
+    },
+    {
+      "title": "Poison the mourners' stew",
+      "text": "Pick up the Rotten apples lying on the ground near the mourners' headquarters in West Ardougne, and use them on the mourners' stew cauldron just north of the headquarters. The apples dissolve into the stew.",
+      "loc": "mournercauldron",
+      "stage": "5"
+    },
+    {
+      "title": "Disguise yourself as a doctor",
+      "text": "Go to Nurse Sarah's hut in the south-west of West Ardougne. Open and search the cupboard to find a Doctors' gown, and wear it. The sick mourners are waiting for a doctor.",
+      "loc": "bionursescupboardshut",
+      "stage": "6"
+    },
+    {
+      "title": "Deal with the sick mourner",
+      "text": "Wearing the Doctors' gown, open the door of the mourners' headquarters and the guard lets you in. Keep the gown on the whole time: mourners inside attack anyone without it. Climb the spiral staircase and go through the door upstairs. Talk to the mourner who is really sick. Whichever treatment you suggest, he realises you are no doctor and attacks. Kill him and search him to find a Key.",
+      "at": [
+        2551,
+        3324,
+        1
+      ],
+      "stage": "6"
+    },
+    {
+      "title": "Find the distillator",
+      "text": "Use the Key on the gate upstairs and go through. Search the crate beyond it to find Elena's Distillator.",
+      "loc": "mournercrateup",
+      "stage": "6"
+    },
+    {
+      "title": "Return the distillator to Elena",
+      "text": "Go back to the south end of the wall and talk to Kilron, choosing \"Yes I do.\" to climb back over. Give Elena the Distillator. Her test does not work, so she sends you to her old mentor Guidor in Varrock with three vials (Ethenea, Liquid honey and Sulphuric broline) and a Plague sample. First, though, you need touch paper from the chemist in Rimmington. Make sure you have at least five free inventory spaces, or some of the items will not fit.",
+      "npc": "elena2",
+      "stage": "7"
+    },
+    {
+      "title": "Get touch paper from the chemist",
+      "text": "Go to the Chemist's house in Rimmington and talk to the Chemist while carrying the Plague sample. Choose \"It's ok, I'm Elena's friend.\" and then \"I just need some touch paper for a guy called Guidor.\". He gives you the Touch paper and suggests using his three errand boys outside to carry the vials into Varrock. Do not choose the options about the plague sample, or he takes it from you.",
+      "npc": "chemist",
+      "stage": "10"
+    },
+    {
+      "title": "Give the vials to the errand boys",
+      "text": "Talk to each errand boy standing outside the Chemist's house and give him one vial. The painter, the gambler and the drunk will each only look after one vial properly.",
+      "list": [
+        "Hops (the drunk): the vial of sulphuric broline",
+        "Chancy (the gambler): the vial of liquid honey",
+        "DeVinci (the painter): the vial of ethenea"
+      ],
+      "npc": "drunk1",
+      "stage": "12"
+    },
+    {
+      "title": "Collect the vials in Varrock",
+      "text": "Go to Varrock. Hops, Chancy and DeVinci are waiting at the Dancing Donkey Inn in the east of the city. Talk to each of them to get your vial back.",
+      "npc": "drunk2",
+      "stage": "12"
+    },
+    {
+      "title": "Get in to see Guidor",
+      "text": "Buy the two parts of a priest's outfit (both called Priest gown) from Thessalia's clothes shop or the Fancy dress shop in Varrock, and wear both. Go to Guidor's house near the Dancing Donkey Inn. His wife refuses to let anyone in unless a priest comes; dressed as one, she lets you through the bedroom door.",
+      "loc": "guidordoor",
+      "stage": "12"
+    },
+    {
+      "title": "Talk to Guidor",
+      "text": "Talk to Guidor, carrying the Plague sample, all three vials and the Touch paper. Choose \"I've come to ask your assistance in stopping a plague.\" and then either answer. He tests the sample and finds it is not toxic at all: there is no plague.",
+      "npc": "guidor",
+      "stage": "12"
+    },
+    {
+      "title": "Tell Elena",
+      "text": "Go back to East Ardougne and talk to Elena. She tells you to go right to the top and see the King of East Ardougne.",
+      "npc": "elena2",
+      "stage": "14"
+    },
+    {
+      "title": "Confront King Lathas",
+      "text": "Go to the first floor of Ardougne Castle and talk to King Lathas. When he says he lied to protect his people, choose \"I don't understand...\" and hear him out to finish the quest. If you choose \"Well I've wasted enough of my time here.\", talk to him again.",
+      "npc": "kinglathas",
+      "stage": "15"
+    }
+  ],
+  "rewards": [
+    "1,250 Thieving experience",
+    "Use of King Lathas's combat training camp, north-west of Ardougne. Each of the first six hits on its training dummy gives 50 Attack experience.",
+    "The large wooden doors in the wall between East and West Ardougne now open for you.",
+    "King Lathas will now offer you the Underground Pass quest, and its cave entrance lets you in."
+  ],
+  "notes": [
+    "While you have the vials (after getting them from Elena and before Guidor has tested them), the guard at Varrock's east gate searches you and takes any vials you are carrying when you come in that way.",
+    "If you give an errand boy the wrong vial it is lost. If you lose any of the vials or the Plague sample, talk to Elena and choose \"I'm afraid I've lost some of the stuff that you gave me...\"; she replaces whatever is missing.",
+    "If you lose the Touch paper, the Chemist gives you more.",
+    "The mourners' headquarters door only lets you in, in the Doctors' gown, between poisoning the stew and finding the distillator.",
+    "The sick mourner drops his key whenever he is killed, but the gate and crate are only useful while you still need the distillator.",
+    "Omart, on the East Ardougne side, will only send you over the wall again until you have found the distillator. Kilron, on the West Ardougne side, will always help you back over to East Ardougne.",
+    "The errand boys only take vials after the Chemist has given you the Touch paper."
+  ],
+  "sources": [
+    "scripts/quests/quest_biohazard/scripts/quest_biohazard.rs2",
+    "scripts/quests/quest_biohazard/scripts/jerico.rs2",
+    "scripts/quests/quest_biohazard/scripts/chemist.rs2",
+    "scripts/quests/quest_biohazard/scripts/hops.rs2",
+    "scripts/quests/quest_biohazard/scripts/chancy.rs2",
+    "scripts/quests/quest_biohazard/scripts/devinci.rs2",
+    "scripts/quests/quest_biohazard/scripts/guidor.rs2",
+    "scripts/quests/quest_biohazard/scripts/guidors_wife.rs2",
+    "scripts/quests/quest_biohazard/scripts/biohazard_journal.rs2",
+    "scripts/quests/quest_biohazard/configs/quest_biohazard.constant",
+    "scripts/areas/area_ardougne_east/scripts/elena.rs2",
+    "scripts/areas/area_ardougne_east/scripts/king_lathas.rs2",
+    "scripts/areas/area_ardougne_east/scripts/doors.rs2",
+    "scripts/areas/area_ardougne_west/scripts/omart.rs2",
+    "scripts/areas/area_ardougne_west/scripts/kilron.rs2",
+    "scripts/areas/area_ardougne_west/scripts/mourner.rs2",
+    "scripts/areas/area_ardougne_west/scripts/doors.rs2",
+    "scripts/areas/area_ardougne_west/scripts/nurse_sarah.rs2",
+    "scripts/areas/area_varrock/scripts/east_gate.rs2",
+    "scripts/areas/area_varrock/configs/varrock.inv",
+    "scripts/areas/area_combat_training/scripts/combat_training_camp.rs2",
+    "scripts/quests/quest_upass/scripts/quest_upass.rs2"
+  ]
+}

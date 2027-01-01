@@ -1,0 +1,149 @@
+{
+  "id": "troll",
+  "summary": "The Imperial Guard's night attack on the trolls went wrong: trolls coming from the north ambushed them and carried off Godric, the son of Dunstan the smith. Someone has to climb up to the Troll Stronghold and bring him back.",
+  "start": {
+    "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe.",
+    "npc": "death_ig_commander"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 15,
+        "note": "Checked on every set of climbing rocks on the way to the stronghold."
+      }
+    ],
+    "quests": [
+      "death"
+    ],
+    "other": [
+      "Must be able to defeat Dad, the level 101 troll champion, and at least one level 113 Troll General."
+    ]
+  },
+  "items": [
+    {
+      "obj": "death_climbingboots",
+      "count": 1,
+      "note": "Left over from Death Plateau, or buy a pair from Tenzing for 12 coins. They must be worn to climb the rocks up from Death Plateau."
+    }
+  ],
+  "recommended": [
+    "Level 30 Thieving, so you can pick the prison guards' pockets for the cell keys instead of fighting them.",
+    "Good food and armour. Dad, the Troll Generals and the trolls around the stronghold all hit hard."
+  ],
+  "enemies": [
+    {
+      "npc": "troll_champion",
+      "note": "Dad, in the troll arena. Bring him below 20 hitpoints and he gives up; killing him also counts."
+    },
+    {
+      "npc": "troll_general",
+      "note": "One of the Troll Generals inside the stronghold drops the Prison key."
+    },
+    {
+      "npc": "troll_prison_guard1",
+      "note": "Twig, the sleeping prison guard. Only needs fighting if you cannot or do not want to pick his pocket."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Denulth",
+      "text": "Talk to Denulth. Choose \"How goes your fight with the trolls?\", then \"Is there anything I can do to help?\" and then \"I'll get Godric back!\".",
+      "npc": "death_ig_commander",
+      "stage": "0"
+    },
+    {
+      "title": "Get some climbing boots",
+      "text": "If you no longer have the Climbing boots from Death Plateau, talk to Tenzing in his hut west of Burthorpe. Choose \"Can I buy some Climbing boots?\" and then \"OK, sounds good.\" to buy a pair for 12 coins. Wear them.",
+      "npc": "death_sherpa",
+      "stage": "10"
+    },
+    {
+      "title": "Climb to the troll arena",
+      "text": "Go up onto Death Plateau, for example by the secret path behind Tenzing's hut. With the climbing boots on, climb the rocks on the north side of the plateau and follow the path east to the troll arena. Each climb needs 15 Agility and you may slip and take a little damage.",
+      "at": [
+        2856,
+        3611,
+        0
+      ],
+      "stage": "10"
+    },
+    {
+      "title": "Defeat Dad",
+      "text": "Go in through the arena's west gate. Dad, the troll champion, appears and challenges you. Talk to him and choose \"I accept your challenge!\", or simply attack him. When his hitpoints drop below 20 he cries \"Stop! You win. Not hurt Dad.\". You can choose \"I'll be going now.\", or \"I'm not done yet! Prepare to die!\" to carry on and kill him; either way counts as defeating him.",
+      "npc": "troll_champion",
+      "stage": "10"
+    },
+    {
+      "title": "Reach the stronghold",
+      "text": "Leave the arena through the gate on its far side; it will not let you through until Dad is beaten. Follow the path north and then west across the mountain, climbing more rocks on the way, to the entrance of the Troll Stronghold, and go in.",
+      "loc": "troll_stronghold_door",
+      "stage": "20"
+    },
+    {
+      "title": "Take the Prison key from a Troll General",
+      "text": "The Troll Generals are near the entrance inside. Kill one; it drops the Prison key, as long as you do not already have one.",
+      "npc": "troll_general",
+      "stage": "20"
+    },
+    {
+      "title": "Open the prison",
+      "text": "Take the staircase north of the entrance down to the floor below. The Prison door is a few steps east of the foot of the stairs. Open it while carrying the Prison key; the key unlocks it and is used up. Carry on down the next flight of stairs to the prison cells.",
+      "loc": "troll_stronghold_prison_door_closed",
+      "stage": "20"
+    },
+    {
+      "title": "Get Godric's cell key",
+      "text": "Two trolls are asleep in front of the cells. Twig holds Cell key 1, for Godric's cell. Pick his pocket (this needs 30 Thieving; if you fail he wakes up and attacks you), or kill him and he drops the key.",
+      "npc": "troll_prison_guard1",
+      "stage": "30"
+    },
+    {
+      "title": "Free Godric",
+      "text": "Use Cell key 1 on Godric's cell door, or just open it while you have the key. Godric thanks you and walks out. If you also want to free Mad Eadgar from the cell next door, take Cell key 2 from the other guard, Berry, in the same way and unlock Eadgar's cell.",
+      "npc": "troll_godric",
+      "stage": "30"
+    },
+    {
+      "title": "Leave the stronghold",
+      "text": "Either go back the way you came, or use the exit door on the prison floor. It lets you out through a secret door on the mountainside, and once you have used it you can come back in through that secret door.",
+      "loc": "troll_stronghold_exit",
+      "stage": "40"
+    },
+    {
+      "title": "Tell Dunstan",
+      "text": "Return to Burthorpe and talk to Dunstan the smith. Godric is home safe, and Dunstan gives you a family heirloom to finish the quest.",
+      "npc": "death_smithy",
+      "stage": "40"
+    }
+  ],
+  "rewards": [
+    "A Law talisman",
+    "Use of the secret door into the Troll Stronghold, once you have left by the back exit."
+  ],
+  "notes": [
+    "The climbing boots only need to be worn for the rocks climbed up from Death Plateau; the other rocks just need 15 Agility.",
+    "If you leave the arena or log out while fighting Dad, he heals to full.",
+    "If you kill Dad rather than letting him give up, the troll spectators around the arena turn hostile.",
+    "The Prison key is only dropped until you have opened the prison door, and never while you have one already.",
+    "Freeing Mad Eadgar is optional for this quest. Once freed, he is found at home in his cave on the mountain.",
+    "If you lose the Law talisman, Dunstan gives you another when you choose \"Can I have another law talisman?\".",
+    "There is no experience reward in these scripts; the only item reward is the Law talisman.",
+    "Dunstan can also put spikes on your climbing boots for an iron bar, but the Spiked boots are not needed for this quest."
+  ],
+  "sources": [
+    "scripts/quests/quest_troll/scripts/quest_troll.rs2",
+    "scripts/quests/quest_troll/scripts/troll_champion.rs2",
+    "scripts/quests/quest_troll/scripts/troll_stronghold_camp_guard.rs2",
+    "scripts/quests/quest_troll/scripts/troll_godric.rs2",
+    "scripts/quests/quest_troll/scripts/troll_eadgar.rs2",
+    "scripts/quests/quest_troll/scripts/troll_spectator.rs2",
+    "scripts/quests/quest_troll/scripts/troll_journal.rs2",
+    "scripts/quests/quest_troll/configs/quest_troll.constant",
+    "scripts/quests/quest_death/scripts/death_ig_commander.rs2",
+    "scripts/quests/quest_death/scripts/death_smithy.rs2",
+    "scripts/quests/quest_death/scripts/death_sherpa.rs2",
+    "scripts/drop tables/scripts/troll_commander.rs2",
+    "scripts/drop tables/scripts/mountain_troll.rs2"
+  ]
+}

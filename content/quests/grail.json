@@ -1,0 +1,129 @@
+{
+  "id": "grail",
+  "summary": "The Holy Grail has passed into the world again, and King Arthur is sending his knights to find it. As a new Knight of the Round Table, you are asked to try your luck where his other knights failed.",
+  "start": { "text": "Talk to King Arthur on the ground floor of Camelot Castle, north-west of Catherby.", "npc": "king_arthur" },
+  "requirements": {
+    "skills": [],
+    "quests": ["arthur"],
+    "other": [
+      "Members only: the magic whistles only appear on members' worlds.",
+      "Must be able to defeat the level 120 Black Knight Titan while wielding Excalibur."
+    ]
+  },
+  "items": [
+    { "obj": "excalibur", "count": 1, "note": "From Merlin's Crystal. You must be wielding it when the Black Knight Titan dies." }
+  ],
+  "recommended": [
+    "Food and armour for the Black Knight Titan (142 hitpoints).",
+    "A way to get to Karamja and to Entrana, and to Draynor Manor."
+  ],
+  "enemies": [
+    { "npc": "black_knight_titan", "note": "Level 120. If he dies while you are not wielding Excalibur, he heals fully and you have to start the fight again." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to King Arthur",
+      "text": "Talk to King Arthur in Camelot Castle. Your character asks if he has any more quests; choose \"Tell me of this quest.\" and \"I'd enjoy trying that.\". He sends you to Merlin.",
+      "npc": "king_arthur",
+      "stage": "0"
+    },
+    {
+      "title": "Talk to Merlin",
+      "text": "Go to the first floor of Camelot Castle and open the door of Merlin's workshop, next to the library; Merlin appears inside. Talk to him. He suggests a holy island nearby, and Sir Galahad, who lives west of McGrubor's Wood.",
+      "at": [2767, 3500, 1],
+      "stage": "2"
+    },
+    {
+      "title": "Visit the High Priest of Entrana",
+      "text": "Take the boat to Entrana and talk to the High Priest of Entrana. A crone appears and tells you to go to where the six stone heads face and blow a whistle. The whistles are in a haunted manor house in Misthalin, but you can only see them if you carry something from the realm of the Fisher King.",
+      "npc": "high_priest_of_entrana",
+      "stage": "3"
+    },
+    {
+      "title": "Get the napkin from Galahad",
+      "text": "Go to Brother Galahad's house west of McGrubor's Wood, well west of Seers' Village. Talk to him and choose \"I seek an item from the realm of the Fisher King.\". He lends you a Holy table napkin. This option only appears once you have spoken to the crone.",
+      "npc": "brother_galahad",
+      "stage": "4"
+    },
+    {
+      "title": "Collect the magic whistles",
+      "text": "Go to Draynor Manor and climb to the top floor. With the Holy table napkin in your inventory, open the door to the small room; two Magic whistles appear inside. Pick up both: you need one to travel and one to give away later. If you need more, leave and open the door again.",
+      "at": [3107, 3359, 2],
+      "stage": "4"
+    },
+    {
+      "title": "Blow the whistle in Karamja",
+      "text": "The six stone heads all face one spot in Karamja. Stand there and blow the Magic whistle. Anywhere else it makes no noise. You are taken to the realm of the Fisher King.",
+      "at": [2742, 3236, 0],
+      "stage": "4"
+    },
+    {
+      "title": "Defeat the Black Knight Titan",
+      "text": "The Black Knight Titan blocks the path to the castle. Talk to him and choose \"Ok, have at ye oh evil knight!\", or simply attack him. Wield Excalibur: if he dies while you are not wielding it, he heals fully and calls himself invincible. If that happens, Brother Galahad will tell you that you need Excalibur, and he replaces the napkin if you have lost it.",
+      "npc": "black_knight_titan",
+      "stage": "4-7"
+    },
+    {
+      "title": "Get into the castle",
+      "text": "Talk to the fisherman by the river and choose \"Any idea how to get into the castle?\". He says to ring one of the bells outside, and a Grail bell appears on the ground just outside the castle. Pick it up and ring it near the maiden outside the castle. She takes you inside.",
+      "npc": "grail_fisherman",
+      "stage": "4-7"
+    },
+    {
+      "title": "Talk to the Fisher King",
+      "text": "Go up to the first floor of the castle and talk to the Fisher King. Choose \"You don't look too well.\". He is dying and wants his son and heir, Sir Percival, a Knight of the Round Table. Blow the whistle to go back to Karamja.",
+      "npc": "fisher_king",
+      "stage": "4-7"
+    },
+    {
+      "title": "Get a feather from King Arthur",
+      "text": "Talk to King Arthur. He says Percival went after the golden boots of Arkaneeses and gives you a Magic gold feather (you need a free space). Blow on it and it points the way. Percival is in a sack in the Goblin Village, north of Falador.",
+      "npc": "king_arthur",
+      "stage": "8"
+    },
+    {
+      "title": "Free Sir Percival",
+      "text": "Find the lumpy Sacks in the Goblin Village and choose Open. Sir Percival climbs out. Choose \"Your father wishes to speak to you.\" and give him your spare Magic whistle. He goes on ahead to the castle.",
+      "loc": "percy_sacks",
+      "stage": "8"
+    },
+    {
+      "title": "Take the Holy Grail",
+      "text": "Go back to the spot in Karamja and blow the whistle again. This time you arrive in the restored realm, with Percival as the new king. Go to the second floor of the castle and take the Holy grail.",
+      "at": [2649, 4684, 2],
+      "stage": "9"
+    },
+    {
+      "title": "Return the Grail to King Arthur",
+      "text": "Blow the whistle to leave, then talk to King Arthur with the Holy grail.",
+      "npc": "king_arthur",
+      "stage": "9"
+    }
+  ],
+  "rewards": [
+    "11,000 Prayer experience",
+    "15,300 Defence experience"
+  ],
+  "notes": [
+    "You need at least two Magic whistles: Sir Percival takes one. Whistles are not used up when blown. Every time you open the door in Draynor Manor with the napkin and fewer than two whistles, two more appear.",
+    "You can talk to Galahad before the crone, but he only lends the napkin after you have met her.",
+    "The whistle only works on the spot in Karamja (to go) and anywhere in the Fisher King's realm (to come back).",
+    "Defeating the Titan does not change the quest stage. He respawns like any other monster, so if you come back to the realm before freeing Percival you may have to fight him again, wielding Excalibur.",
+    "Sir Percival only comes out of the sack after the Fisher King has asked you to find him.",
+    "You can only take one Holy grail, and only after giving Percival a whistle."
+  ],
+  "sources": [
+    "scripts/quests/quest_grail/scripts/quest_grail.rs2",
+    "scripts/quests/quest_grail/scripts/black_knight_titan.rs2",
+    "scripts/quests/quest_grail/scripts/fisher_king.rs2",
+    "scripts/quests/quest_grail/scripts/grail_crone.rs2",
+    "scripts/quests/quest_grail/scripts/grail_fisherman.rs2",
+    "scripts/quests/quest_grail/scripts/sir_percival.rs2",
+    "scripts/quests/quest_grail/scripts/grail_journal.rs2",
+    "scripts/quests/quest_grail/configs/quest_grail.constant",
+    "scripts/areas/area_camelot/scripts/king_arthur.rs2",
+    "scripts/areas/area_camelot/scripts/merlin.rs2",
+    "scripts/areas/area_seers/scripts/brother_galahad.rs2",
+    "scripts/areas/area_entrana/scripts/high_priest_of_entrana.rs2"
+  ]
+}

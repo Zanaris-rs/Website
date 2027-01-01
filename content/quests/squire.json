@@ -1,0 +1,87 @@
+{
+  "id": "squire",
+  "summary": "Sir Vyvin's squire in Falador has lost the knight's family sword, made long ago by the Imcando dwarves. Track down a surviving Imcando smith and get an identical one made before Sir Vyvin finds out.",
+  "start": { "text": "Talk to the Squire in the courtyard of Falador Castle.", "npc": "squire" },
+  "requirements": {
+    "skills": [{ "skill": "mining", "level": 10, "note": "Needed to mine the blurite rock" }],
+    "quests": [],
+    "other": ["Be able to get past the ice giants and ice warriors in the dungeon under the cliffs near Thurgo"]
+  },
+  "items": [
+    { "obj": "redberry_pie", "count": 1, "note": "No shop sells it in these scripts; cook one yourself (Cooking level 10 to bake redberry pies) or get one from another player." },
+    { "obj": "iron_bar", "count": 2, "note": "Smelt iron ore or buy them." }
+  ],
+  "recommended": ["A pickaxe for the blurite", "Food and armour for the ice dungeon; the journal suggests a combat level of around 20", "Teleport runes to Falador"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Agree to help the Squire",
+      "text": "Talk to the Squire in Falador Castle's courtyard. Pick \"And how is life as a squire?\", then any of the follow-ups until he explains the sword was made by the Imcando dwarves (for example \"I can make a new sword if you like...\"). Pick \"So would these dwarves make another one?\" and then \"Ok, I'll give it a go.\"",
+      "npc": "squire",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Reldo about the Imcando dwarves",
+      "text": "Go to the library in Varrock Palace and talk to Reldo. Pick \"What do you know about the Imcando dwarves?\" He tells you a couple of them live near the cliffs on the Asgarnian southern peninsula, and that they love redberry pie. This option only appears while you are at this point of the quest.",
+      "npc": "reldo",
+      "stage": "1"
+    },
+    {
+      "title": "Give Thurgo a redberry pie",
+      "text": "Bring a Redberry pie to Thurgo, who lives in a hut by the cliffs south of Falador near Port Sarim. Talk to him and pick \"Would you like a redberry pie?\" (or \"Hello. Are you an Imcando dwarf?\" and then \"Would you like some redberry pie?\"). He eats it.",
+      "npc": "thurgo",
+      "stage": "2"
+    },
+    {
+      "title": "Ask Thurgo to make the sword",
+      "text": "Talk to Thurgo again and ask him to make the special sword. He needs a picture of the sword to copy.",
+      "npc": "thurgo",
+      "stage": "3"
+    },
+    {
+      "title": "Ask the Squire about a picture",
+      "text": "Go back to the Squire in Falador Castle. He tells you the only picture is a small portrait of Sir Vyvin's father, kept in a cupboard in Sir Vyvin's room.",
+      "npc": "squire",
+      "stage": "4"
+    },
+    {
+      "title": "Take the portrait from Sir Vyvin's cupboard",
+      "text": "Climb to the second floor of Falador Castle to Sir Vyvin's room. Open the cupboard and search it while Sir Vyvin is not standing right next to you; if he is, he shouts at you and you get nothing. Wait for him to wander away from the cupboard and try again. You take a small portrait.",
+      "at": [2984, 3336, 2],
+      "stage": "5"
+    },
+    {
+      "title": "Give Thurgo the portrait",
+      "text": "Take the portrait to Thurgo and pick \"About that sword...\". He keeps the portrait and asks for two iron bars and some blurite ore, found under the cliff by his hut where an ice giant stands guard.",
+      "npc": "thurgo",
+      "stage": "5"
+    },
+    {
+      "title": "Mine blurite and have the sword made",
+      "text": "Go down into the dungeon under the cliff near Thurgo's hut and mine a blurite rock (Mining level 10) for Blurite ore. Return to Thurgo with the blurite ore and two iron bars and pick \"About that sword...\". He makes you the sword.",
+      "loc": "bluriterock",
+      "stage": "6"
+    },
+    {
+      "title": "Give the sword to the Squire",
+      "text": "Take the sword to the Squire in Falador Castle and talk to him. It must be in your inventory: if you are wielding it he asks you to take it off first, and if it is in your bank he sends you to fetch it.",
+      "npc": "squire",
+      "stage": "6"
+    }
+  ],
+  "rewards": ["12,725 Smithing experience"],
+  "notes": [
+    "Thurgo will not talk to you at all until you have spoken to Reldo about the Imcando dwarves.",
+    "If you lose the portrait before giving it to Thurgo, search Sir Vyvin's cupboard again; you only get a new one if there is none in your inventory or bank.",
+    "If you lose the sword before handing it over, Thurgo will make another if you bring him another blurite ore and two more iron bars."
+  ],
+  "sources": [
+    "scripts/quests/quest_squire/scripts/quest_squire.rs2",
+    "scripts/quests/quest_squire/scripts/squire_journal.rs2",
+    "scripts/areas/area_falador/scripts/squire.rs2",
+    "scripts/areas/area_varrock/scripts/reldo.rs2",
+    "scripts/areas/area_port_sarim/scripts/thurgo.rs2",
+    "scripts/general_use/scripts/cupboards.rs2",
+    "scripts/skill_mining/configs/mine.dbrow"
+  ]
+}

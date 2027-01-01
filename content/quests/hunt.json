@@ -1,0 +1,107 @@
+{
+  "id": "hunt",
+  "summary": "Redbeard Frank, an old pirate in Port Sarim, knows where his late captain One-Eyed Hector hid his treasure. He will tell you, for a bottle of Karamjan rum, but the customs officers on Karamja confiscate any rum they find.",
+  "start": { "text": "Talk to Redbeard Frank on the dock outside the Rusty Anchor in Port Sarim and choose \"I'm in search of treasure.\"", "npc": "redbeard_frank" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "karamja_rum", "count": 1, "note": "Buy it from Zambo's drinks shop on Karamja (30 coins). It cannot be carried past the customs officers, so it has to be smuggled in a banana crate." },
+    { "obj": "white_apron", "count": 1, "note": "Sold by Thessalia's clothes shop in Varrock. You need one in your pack or worn to get a job with Wydin, and must be wearing it to enter his back room." },
+    { "obj": "spade", "count": 1 },
+    { "obj": "coins", "count": 60, "note": "30 coins each way for the boats between Port Sarim and Karamja, plus 30 for the rum." }
+  ],
+  "recommended": ["Some food or a weapon: the Gardener in Falador park (level 3) attacks you if he sees you digging up his flowers."],
+  "enemies": [{ "npc": "falador_gardener", "note": "Only if he is within ten squares when you dig; he attacks instead of letting you dig." }],
+  "steps": [
+    {
+      "title": "Ask Redbeard Frank about treasure",
+      "text": "Talk to Redbeard Frank on the dock in Port Sarim and choose \"I'm in search of treasure.\" He asks for a bottle of rum made on Karamja in exchange for the location of some treasure.",
+      "npc": "redbeard_frank",
+      "stage": "0"
+    },
+    {
+      "title": "Buy Karamjan rum",
+      "text": "Take a boat from Port Sarim to Karamja and buy a bottle of Karamjan rum from Zambo's shop near the docks. Do not try to carry it back on the boat: if the customs officer searches you, the rum is confiscated.",
+      "npc": "zambo",
+      "stage": "1"
+    },
+    {
+      "title": "Get a job on the banana plantation",
+      "text": "Walk north to the banana plantation and talk to Luthas. Choose \"Could you offer me employment on your plantation?\" He asks you to fill the crate waiting to go onto the ship with bananas, for 30 coins.",
+      "npc": "luthas",
+      "stage": "1"
+    },
+    {
+      "title": "Hide the rum and fill the crate",
+      "text": "Use the Karamjan rum on the banana crate to stash it, then pick bananas from the trees on the plantation and use them on the crate until it holds 10. You can put the bananas in before or after the rum. Only one bottle can be hidden at a time, and not while an earlier bottle is still waiting at Wydin's store.",
+      "loc": "bananacrate",
+      "stage": "1"
+    },
+    {
+      "title": "Get paid by Luthas",
+      "text": "Talk to Luthas again. He pays you 30 coins and the crate, with your rum hidden inside, is shipped to Wydin's food store in Port Sarim. Then take the boat back to Port Sarim; you will need to pay the customs officer 30 coins to board.",
+      "npc": "luthas",
+      "stage": "1"
+    },
+    {
+      "title": "Get a job at Wydin's food store",
+      "text": "Talk to Wydin in his food store in Port Sarim and choose \"Can I get a job here?\" You must have a white apron with you (in your pack or worn), or he will not take you on.",
+      "npc": "wydin",
+      "stage": "1"
+    },
+    {
+      "title": "Fetch the rum from the back room",
+      "text": "Wear the white apron and go through the door to the back room of Wydin's store; Wydin stops you if you are not wearing it. Search the crate in the back room to find your bottle of rum among the bananas.",
+      "loc": "grocerycrate",
+      "stage": "1"
+    },
+    {
+      "title": "Give the rum to Redbeard Frank",
+      "text": "Take the Karamjan rum back to Redbeard Frank. He takes it and gives you a Chest key, telling you it opens One-Eyed Hector's chest in his old room in the Blue Moon Inn in Varrock.",
+      "npc": "redbeard_frank",
+      "stage": "1"
+    },
+    {
+      "title": "Open Hector's chest",
+      "text": "Go to the Blue Moon Inn in Varrock and climb to the first floor. Use the Chest key on the chest there. All that is inside is a Pirate message, which you take; the key is used up.",
+      "loc": "piratechest",
+      "stage": "2"
+    },
+    {
+      "title": "Read the message",
+      "text": "Read the Pirate message. It says: \"Visit the city of the White Knights. In the park, Saradomin points to the X which marks the spot.\" You must read it before digging will work.",
+      "stage": "2"
+    },
+    {
+      "title": "Dig in Falador park",
+      "text": "Go to the park in Falador and stand on the flower bed beside the statue of Saradomin (within one square of it). Make sure the Gardener is not nearby: if he is within ten squares he shouts \"Hey, leave off my flowers!\" and attacks you instead of letting you dig, so kill him or wait until he has wandered off. Then use your spade to dig up the treasure.",
+      "at": [2999, 3383, 0],
+      "stage": "3"
+    }
+  ],
+  "rewards": ["450 coins", "A gold ring", "An emerald"],
+  "notes": [
+    "If you lose the Chest key before opening the chest, Redbeard Frank gives you another one.",
+    "The customs officer confiscates every bottle of Karamjan rum (and sliced banana in rum) you carry if you are searched. After you have given Frank the rum, he instead recognises you as a plantation worker and does a spot inspection if you carry rum.",
+    "If you lose the rum after fetching it from Wydin's back room, you have to smuggle another bottle the same way.",
+    "Luthas only lets you load the crate while you have a job with him. After he pays you, ask \"Will you pay me for another crate full?\" to be taken on again.",
+    "A white apron also appears on the floor of Wydin's back room, but you need one already to get in, so buy one from Thessalia in Varrock first.",
+    "There is no experience reward."
+  ],
+  "sources": [
+    "scripts/quests/quest_hunt/scripts/redbeard_frank.rs2",
+    "scripts/quests/quest_hunt/scripts/luthas.rs2",
+    "scripts/quests/quest_hunt/scripts/banana_crate.rs2",
+    "scripts/quests/quest_hunt/scripts/food_store.rs2",
+    "scripts/quests/quest_hunt/scripts/pirate_message.rs2",
+    "scripts/quests/quest_hunt/scripts/dig.rs2",
+    "scripts/quests/quest_hunt/scripts/hunt_journal.rs2",
+    "scripts/areas/area_port_sarim/scripts/wydin.rs2",
+    "scripts/areas/area_karamja/scripts/customs_officer.rs2",
+    "scripts/general_use/scripts/spade.rs2",
+    "scripts/general/scripts/scroll.rs2"
+  ]
+}

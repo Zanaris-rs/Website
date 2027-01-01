@@ -1,0 +1,140 @@
+{
+  "id": "blackarmgang",
+  "summary": "Long ago the Phoenix Gang stole the Shield of Arrav from the Varrock museum, and the King's reward for its return still stands. The shield has since been broken in half, one half with the Phoenix Gang and one with their rivals the Black Arm Gang, so you will need a partner who joins the other gang.",
+  "start": { "text": "There are two ways in. For the Phoenix Gang, talk to Reldo in the library of Varrock Palace and choose \"I'm in search of a quest.\" For the Black Arm Gang, talk to the Tramp at the alley west of Varrock's south entrance and ask about the alleyway.", "npc": "reldo" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "A partner: one of you must join the Phoenix Gang and the other the Black Arm Gang. You cannot join both, and each gang only lets its own members reach its half of the shield.",
+      "Phoenix Gang route: able to kill Jonny the beard (level 2).",
+      "Black Arm Gang route: able to kill the Weaponsmaster (level 23)."
+    ]
+  },
+  "items": [
+    { "obj": "coins", "count": 20, "note": "Phoenix Gang route only: a bribe for Baraek." }
+  ],
+  "recommended": ["A weapon and some food for the Weaponsmaster on the Black Arm Gang route."],
+  "enemies": [
+    { "npc": "jonny_the_beard", "note": "Phoenix Gang route: kill him in the Blue Moon Inn for his intelligence report." },
+    { "npc": "weaponsmaster", "note": "Black Arm Gang route: he will not let anyone take a crossbow while he is within ten squares." }
+  ],
+  "steps": [
+    {
+      "title": "Phoenix Gang: ask Reldo for a quest",
+      "text": "Talk to Reldo in the library of Varrock Palace and choose \"I'm in search of a quest.\" He tells you to look in a book called 'The Shield of Arrav'. (The option only appears if you have not started the Phoenix Gang route yet.)",
+      "npc": "reldo",
+      "stage": "0"
+    },
+    {
+      "title": "Phoenix Gang: find and read the book",
+      "text": "Check the bookcases in the library until you find the one holding 'The Shield of Arrav' and take the book. Read it: it tells how the Phoenix Gang stole the shield from the museum and that King Roald put a 1200 gold bounty on its return.",
+      "loc": "questbookcase",
+      "stage": "1"
+    },
+    {
+      "title": "Phoenix Gang: ask Reldo where the gang is",
+      "text": "Talk to Reldo again. He does not know where the Phoenix Gang is, but sends you to Baraek, the fur trader in Varrock's market place.",
+      "npc": "reldo",
+      "stage": "2"
+    },
+    {
+      "title": "Phoenix Gang: bribe Baraek",
+      "text": "Talk to Baraek in the market square and choose \"Can you tell me where I can find the Phoenix Gang?\", then \"Okay. Have 20 gold coins.\" He tells you the hideout is reached by entering Varrock through the south gate, taking the first turning east and going down the alleyway to the south, where they pose as the VTAM Corporation.",
+      "npc": "baraek",
+      "stage": "3"
+    },
+    {
+      "title": "Phoenix Gang: talk to Straven",
+      "text": "Climb down the ladder in that alley and walk to the door guarded by Straven. Talk to him and choose \"I know who you are!\", then \"I'd like to offer you my services.\" To prove your loyalty he asks you to kill Jonny the Beard, a Black Arm contact meeting them in the Blue Moon Inn, and bring back his intelligence report.",
+      "npc": "straven",
+      "stage": "4"
+    },
+    {
+      "title": "Phoenix Gang: kill Jonny the beard",
+      "text": "Go to the Blue Moon Inn by Varrock's south entrance and kill Jonny the beard. Pick up the Scroll (intelligence report) he drops.",
+      "npc": "jonny_the_beard",
+      "stage": "8"
+    },
+    {
+      "title": "Phoenix Gang: join the gang",
+      "text": "Take the report back to Straven and talk to him (or use it on him). He lets you join the Phoenix Gang and gives you a Key to the gang's weapons store. The door behind him now opens for you automatically.",
+      "npc": "straven",
+      "stage": "8"
+    },
+    {
+      "title": "Phoenix Gang: take your half of the shield",
+      "text": "Go through the door into the hideout, open the chest and search it. You find half of the Shield of Arrav (a Broken shield) and take it. Keep the weapons store Key: your Black Arm partner needs it.",
+      "loc": "phoenixshutchest",
+      "stage": "9"
+    },
+    {
+      "title": "Black Arm Gang: ask the Tramp about the alley",
+      "text": "Talk to the Tramp at the alley west of Varrock's south entrance. Choose \"Is there anything down this alleyway?\", then \"Do you think they would let me join?\" He tells you to speak to Katrine. This does not work if you have already joined the Phoenix Gang.",
+      "npc": "tramppg",
+      "stage": "0"
+    },
+    {
+      "title": "Black Arm Gang: talk to Katrine",
+      "text": "Go down the alley into the building and talk to Katrine. Choose \"I've heard you're the Black Arm Gang.\" Any answer to her next question is fine; then choose \"I want to become a member of your gang.\", either reply, and finally \"Ok, no problem.\" She wants two crossbows stolen from the Phoenix Gang's weapons stash, east of here next to a temple.",
+      "npc": "katrine",
+      "stage": "1"
+    },
+    {
+      "title": "Black Arm Gang: steal two Phoenix crossbows",
+      "text": "The weapons store is east along the road from the south entrance, on the south side. Its door only opens from outside with the Phoenix Gang's weapons store Key, so get it from your Phoenix Gang partner (Straven hands Phoenix members a spare if they no longer have one). Use the key on the door, climb the ladder to the first floor and kill the Weaponsmaster: while he is within ten squares he shouts \"Stop! Thief!\" and attacks you instead of letting you pick anything up. Then pick up the two Phoenix crossbows.",
+      "loc": "phoenixdoor2",
+      "stage": "2"
+    },
+    {
+      "title": "Black Arm Gang: join the gang",
+      "text": "Take both Phoenix crossbows back to Katrine. She takes them and lets you join the Black Arm Gang; the gang's door now unbolts for you.",
+      "npc": "katrine",
+      "stage": "2"
+    },
+    {
+      "title": "Black Arm Gang: take your half of the shield",
+      "text": "Climb the stairs in the Black Arm Gang's building to the first floor, open the cupboard and search it. You find half of the Shield of Arrav (a Broken shield) and take it.",
+      "loc": "blackarmcupboardshut",
+      "stage": "3"
+    },
+    {
+      "title": "Both: hand over the halves and get certificates",
+      "text": "One partner gives their half of the shield to the other. Whoever holds both halves takes them to the Curator of the Varrock museum and talks to him. He keeps the shield and writes out two Certificates, one for each of you. Give one certificate to your partner.",
+      "npc": "curator",
+      "stage": "3 (Black Arm) or 9 (Phoenix)"
+    },
+    {
+      "title": "Both: claim the reward from King Roald",
+      "text": "Each of you takes your own certificate to King Roald in Varrock Palace and talks to him (or uses the certificate on him). He gives you half of the bounty, 600 coins, and the quest is complete.",
+      "npc": "king_roald",
+      "stage": "3 (Black Arm) or 9 (Phoenix)"
+    }
+  ],
+  "rewards": ["600 coins"],
+  "notes": [
+    "This quest keeps two progress values: one for the Phoenix Gang route (0 not started, 1 told about the book, 2 read the book, 3 sent to Baraek, 4 paid Baraek, 8 sent after Jonny the beard, 9 joined, 10 complete) and one for the Black Arm Gang route (0 not started, 1 sent to Katrine, 2 asked for crossbows, 3 joined, 4 complete). The stages above refer to the route named in each step.",
+    "Once you join one gang the other will never take you: Straven calls Black Arm members \"Black Arm dog\", Katrine spits at Phoenix members, and the Tramp will not send a Phoenix member to Katrine.",
+    "The Curator only deals with someone who has joined a gang and is holding both halves at once. King Roald refuses a certificate from anyone who has not joined a gang themselves (\"The name on this certificate isn't yours!\"), and refuses a second claim.",
+    "The chest and the cupboard give out a new half whenever you have none in your pack or bank and have not finished the quest, so one gang member can supply halves to several partners.",
+    "Showing King Roald both halves before visiting the Curator only gets you sent to the museum.",
+    "Picking up a crossbow while the Weaponsmaster is near fails even for Phoenix Gang members (\"Hey! That's Stravens'!\").",
+    "There is no experience reward."
+  ],
+  "sources": [
+    "scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2",
+    "scripts/quests/quest_blackarmgang/scripts/arrav_book.rs2",
+    "scripts/quests/quest_blackarmgang/scripts/blackarmgang_journal.rs2",
+    "scripts/quests/quest_blackarmgang/configs/quest_blackarmgang.constant",
+    "scripts/areas/area_varrock/scripts/reldo.rs2",
+    "scripts/areas/area_varrock/scripts/baraek.rs2",
+    "scripts/areas/area_varrock/scripts/straven.rs2",
+    "scripts/areas/area_varrock/scripts/tramp.rs2",
+    "scripts/areas/area_varrock/scripts/katrine.rs2",
+    "scripts/areas/area_varrock/scripts/weaponsmaster.rs2",
+    "scripts/areas/area_varrock/scripts/curator.rs2",
+    "scripts/areas/area_varrock/scripts/king_roald.rs2",
+    "scripts/drop tables/scripts/jonny_the_beard.rs2",
+    "scripts/general/configs/quest.constant"
+  ]
+}

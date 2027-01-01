@@ -1,0 +1,56 @@
+{
+  "id": "hetty",
+  "summary": "Hetty, the witch of Rimmington, offers to brew a potion that will bring out your darker side and improve your magic, if you fetch her the ingredients.",
+  "start": { "text": "Talk to Hetty in her house in Rimmington, west of Port Sarim.", "npc": "hetty" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "eye_of_newt", "count": 1, "note": "Sold in the magic shop in Port Sarim." },
+    { "obj": "onion", "count": 1, "note": "Pick one from the onion patches near Rimmington or on Farmer Fred's farm north-west of Lumbridge." },
+    { "obj": "burnt_meat", "count": 1, "note": "Cook a piece of Cooked meat again on a fire or range and it always burns. Raw meat you accidentally burn works too." },
+    { "obj": "rats_tail", "count": 1, "note": "Only dropped by rats after you have started the quest. See the steps." }
+  ],
+  "recommended": ["A weapon to kill a rat"],
+  "enemies": [{ "npc": "rat", "note": "Drops a Rat's tail while the quest is under way." }],
+  "steps": [
+    {
+      "title": "Ask Hetty for a quest",
+      "text": "Talk to Hetty in Rimmington and pick \"I am in search of a quest.\" When she asks whether you want to become more proficient in the dark arts, pick \"Yes help me become one with my darker side.\" (Picking \"What, you mean improve my magic?\" also works if you then pick \"Yes I'd like to improve my magic.\" or \"Show me the mysteries of the dark arts....\") She asks for an eye of newt, a rat's tail, an onion and a piece of burnt meat.",
+      "npc": "hetty",
+      "stage": "0"
+    },
+    {
+      "title": "Gather the ingredients",
+      "text": "Collect the four ingredients. The rat's tail only appears after you have started the quest: kill a rat and it drops one, as long as you don't already have a Rat's tail in your inventory or bank. The quest journal crosses off each ingredient you are carrying.",
+      "list": ["An eye of newt", "A rat's tail", "An onion", "A piece of burnt meat"],
+      "stage": "1"
+    },
+    {
+      "title": "Give Hetty the ingredients",
+      "text": "Talk to Hetty with all four ingredients in your inventory. She puts them in her cauldron, chants, and tells you to drink from it.",
+      "npc": "hetty",
+      "stage": "1"
+    },
+    {
+      "title": "Drink from the cauldron",
+      "text": "Use the Drink From option on the cauldron in Hetty's house. It tastes horrible, but you feel imbued with power, and the quest is complete.",
+      "loc": "hettycauldron",
+      "stage": "2"
+    }
+  ],
+  "rewards": ["325 Magic experience"],
+  "notes": [
+    "Only rats (not giant rats) drop the Rat's tail, and only while the quest is under way."
+  ],
+  "sources": [
+    "scripts/quests/quest_hetty/scripts/quest_hetty.rs2",
+    "scripts/quests/quest_hetty/scripts/hetty_journal.rs2",
+    "scripts/areas/area_rimmington/scripts/hetty.rs2",
+    "scripts/drop tables/scripts/rat.rs2",
+    "scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow",
+    "scripts/areas/area_port_sarim/configs/port_sarim.inv"
+  ]
+}
