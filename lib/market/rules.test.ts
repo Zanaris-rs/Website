@@ -34,8 +34,7 @@ describe("checkOffer", () => {
   });
 
   it("treats a missing note as empty", () => {
-    const { note: _note, ...noNote } = good;
-    const checked = checkOffer(noNote);
+    const checked = checkOffer({ side: good.side, item: good.item, quantity: good.quantity, price: good.price });
     expect(checked.ok && checked.offer.note).toBe("");
   });
 
