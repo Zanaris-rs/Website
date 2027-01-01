@@ -1,5 +1,6 @@
 import { needsText, questHref, type Quest } from "@/lib/quests/quests";
 
+import { ProgressTag } from "./QuestProgress";
 import q from "./Quests.module.css";
 
 /**
@@ -30,6 +31,7 @@ export default function QuestTable({ quests, link, table, caption }: { quests: r
                 {quest.name}
               </a>
               {quest.summary ? null : <span className={q.soon}> · guide to come</span>}
+              {quest.steps?.length ? <ProgressTag questId={quest.id} steps={quest.steps.length} /> : null}
             </td>
             <td className={q.dim}>{needsText(quest) || "–"}</td>
             <td className={q.points}>{quest.points}</td>

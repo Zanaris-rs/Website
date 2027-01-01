@@ -123,6 +123,24 @@ const warnings: string[] = [];
 /** The last place a guide named, for choosing between things that stand in several. */
 let lastSpot: [number, number, number] | null = null;
 
+type BuiltStep = { title: string; at?: number[]; who?: string; places?: { label: string; at: number[] }[]; shot?: string; shotAlt?: string };
+
+/**
+ * Every placed step shows its place from the game. A step at the quest's start reuses the start's
+ * picture; any other is found by its spot, `public/img/quests/at/<x>_<z>_<level>.webp`, so steps at
+ * the same spot share one. A picture named in the guide (`shot`) wins.
+ */
+function pictured<S extends BuiltStep>(step: S, start: { at: number[] | null; shot?: string }): S {
+  if (step.shot) return step;
+  const at = step.at ?? step.places?.[0]?.at;
+  if (!at) return step;
+  const key = at.join("_");
+  const shot = start.shot && start.at?.join("_") === key ? start.shot : existsSync(`public/img/quests/at/${key}.webp`) ? `at/${key}.webp` : null;
+  if (!shot) return step;
+  const what = step.who ?? (step.at ? null : step.places?.[0]?.label);
+  return { ...step, shot, shotAlt: what ? `${what}, seen in the game` : `The place for "${step.title}", seen in the game` };
+}
+
 function spotOf(quest: string, place: Place): [number, number, number] | null {
   const spot = spotOfPlace(quest, place);
   if (spot) lastSpot = spot;
@@ -212,11 +230,12 @@ const quests = lines
     for (const s of req.skills ?? []) if (!SKILLS.includes(s.skill) || !Number.isInteger(s.level) || s.level < 1 || s.level > 99) problems.push(`${q}: bad skill ${JSON.stringify(s)}`);
     for (const other of req.quests ?? []) if (!questIds.has(other)) problems.push(`${q}: needs unknown quest ${other}`);
     if (!Array.isArray(g.steps) || g.steps.length === 0) problems.push(`${q}: no steps`);
+    // The start's picture is found by name: `public/img/quests/<id>.webp`.
+    const start = { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) };
     return {
       ...base,
       summary: text(q, "summary", g.summary),
-      // The start's picture is found by name: `public/img/quests/<id>.webp`.
-      start: { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) },
+      start,
       skills: (req.skills ?? []).map((s) => ({ skill: s.skill, level: s.level, ...(s.note ? { note: text(q, "skill note", s.note) } : {}) })),
       quests: req.quests ?? [],
       other: texts(q, "requirements.other", req.other),
@@ -263,7 +282,7 @@ const quests = lines
             ? { shot: step.shot, shotAlt: text(q, `step ${i + 1} shotAlt`, step.shotAlt) }
             : (problems.push(`${q}: no picture ${step.shot}`), {})
           : {}),
-      })),
+      })).map((step) => pictured(step, start)),
       rewards: texts(q, "rewards", g.rewards),
       notes: texts(q, "notes", g.notes),
       sources: (g.sources ?? []).filter((src) => {

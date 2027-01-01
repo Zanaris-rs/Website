@@ -91,6 +91,7 @@ import Sidebar, { type PickHow } from "./Sidebar";
 import sb from "./Sidebar.module.css";
 import LoginMenu from "./LoginMenu";
 import PagePane, { type Trail } from "./PagePane";
+import { useKeepScroll } from "./useKeepScroll";
 import NativeBody, { NATIVE_KINDS } from "./views/NativeBody";
 import type { ViewCtx } from "./views/NativeView";
 import {
@@ -2094,7 +2095,7 @@ export default function PlayApp(props: Props) {
     // Your log (and your clan) is one place in two modes, named the same in both.
     const shownName = modes ? (clanModes ? (account?.clan?.name ?? "Your clan") : "Your log") : name;
     return (
-      <Pane leafId={leaf.id} label={shownName} flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} header={
+      <Pane leafId={leaf.id} label={shownName} flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} address={native ? address : null} header={
         <>
           <span className={s.grip} aria-hidden><I.Grip /></span>
           <img src={iconFor(c)} alt="" />
@@ -3046,6 +3047,7 @@ function Pane({
   page = false,
   offPhone = false,
   filling = false,
+  address = null,
 }: {
   leafId: string;
   label: string;
@@ -3058,8 +3060,11 @@ function Pane({
   offPhone?: boolean;
   /** Laid over the whole tab, the other panes undrawn under it. */
   filling?: boolean;
+  /** The place a native view shows: its scroll is kept for coming back to it. */
+  address?: string | null;
 }) {
   const ref = useRef<HTMLElement>(null);
+  useKeepScroll(ref, leafId, address);
   const seq = flash?.seq ?? 0;
   const quiet = flash?.quiet ?? false;
   useEffect(() => {

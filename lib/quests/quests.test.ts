@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -33,6 +33,18 @@ describe("a guide", () => {
   it("says where every step happens: one place, several, or anywhere", () => {
     const missing = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s, i) => (s.at || s.places?.length || s.anywhere ? [] : [`${q.id}#${i + 1}`])));
     expect(missing).toEqual([]);
+  });
+
+  it("shows every placed step's place from the game, and every picture it names is there", () => {
+    // Under the grill in Plague City the game draws only bare sewer floor:
+    // a picture of it would say less than the words.
+    const bare = new Set(["elena#7", "elena#9"]);
+    const missing = QUESTS.flatMap((q) =>
+      (q.steps ?? []).flatMap((s, i) => ((s.at || s.places?.length) && !s.shot && !bare.has(`${q.id}#${i + 1}`) ? [`${q.id}#${i + 1}`] : [])),
+    );
+    expect(missing).toEqual([]);
+    const shots = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s) => (s.shot ? [s.shot] : [])));
+    for (const shot of new Set(shots)) expect(existsSync(path.join(__dirname, "../../public/img/quests", shot)), shot).toBe(true);
   });
 
   it("only ever needs quests that exist, and never itself", () => {

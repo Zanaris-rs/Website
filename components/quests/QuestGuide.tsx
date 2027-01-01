@@ -3,10 +3,20 @@ import SkillIcon from "@/components/game/SkillIcon";
 import { chainOf, questById, questHref, scriptLink, skillName, skillStat, spotHref, spotText, unlocks, type Quest } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
+import { ProgressTerm } from "./QuestProgress";
+import QuestSteps from "./QuestSteps";
+
+/** A stack's count as the inventory draws it: whole up to 99,999, then K, then M. */
+function stackText(n: number): string {
+  if (n < 100_000) return String(n);
+  if (n < 10_000_000) return `${Math.floor(n / 1000)}K`;
+  return `${Math.floor(n / 1_000_000)}M`;
+}
 
 /**
- * One quest's guide, top to bottom: what it is, where it starts, what it asks
- * for, the steps, and what it gives. Drawn the same on `/quests/<id>` and in
+ * One quest's guide, top to bottom, laid out like a wiki's quest page: what it
+ * is, a details table (where it starts, the items to bring, what it needs,
+ * what you fight), the walkthrough, and what it gives. Drawn the same on `/quests/<id>` and in
  * the Quests pane; each passes its own link class, and the pane's link
  * handler picks the links up as it does everywhere else.
  */
@@ -32,12 +42,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
           <span className={q.termValue}>{quest.members ? "Members" : "Free"}</span>
           <span className={q.termLabel}>{quest.members ? "members' worlds only" : "any world"}</span>
         </span>
-        {steps.length ? (
-          <span>
-            <span className={q.termValue}>{steps.length}</span>
-            <span className={q.termLabel}>steps</span>
-          </span>
-        ) : null}
+        {steps.length ? <ProgressTerm questId={quest.id} steps={steps.length} /> : null}
       </div>
 
       {!quest.summary ? (
@@ -46,162 +51,146 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
         <>
           <p className={q.summary}>{quest.summary}</p>
 
-          <H className={q.head}>Starting out</H>
-          <p className={q.para}>
-            {quest.start?.text}
-            {quest.start?.at ? (
-              <>
-                {" "}
-                <span className={q.where}>({a(spotHref(quest.start.at), `on the map, ${spotText(quest.start.at)}`)})</span>
-              </>
-            ) : null}
-          </p>
-
-          {quest.start?.shot ? (
-            // eslint-disable-next-line @next/next/no-img-element -- a game capture at its own pixels
-            <img className={q.shot} src={`/img/quests/${quest.start.shot}`} alt={`Where ${quest.name} starts, seen in the game`} width={512} height={334} loading="lazy" />
-          ) : null}
-
-          <H className={q.head}>Requirements</H>
-          {!quest.skills?.length && !quest.quests?.length && !quest.other?.length ? <p className={q.para}>None: anyone can do it.</p> : null}
-          {quest.skills?.length ? (
-            <ul className={q.needs}>
-              {quest.skills.map((s) => (
-                <li key={s.skill}>
-                  <SkillIcon stat={skillStat(s.skill)} size={20} alt="" />
-                  <span>
-                    <span className={q.count}>{s.level}</span> {skillName(s.skill)}
-                    {s.note ? <span className={q.dim}> · {s.note}</span> : null}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {quest.quests?.length ? (
-            <p className={q.para}>
-              Finished first:{" "}
-              {quest.quests.map((id, i) => (
-                <span key={id}>
-                  {i ? ", " : ""}
-                  {a(questHref({ id }), questById(id)?.name ?? id)}
-                </span>
-              ))}
-              {chain.length > quest.quests.length ? (
-                <span className={q.dim}>
-                  {" "}
-                  · {chain.length} quests in all, counting what those need:{" "}
-                  {chain
-                    .filter((c) => !quest.quests!.includes(c.id))
-                    .map((c, i) => (
-                      <span key={c.id}>
-                        {i ? ", " : ""}
-                        {a(questHref(c), c.name)}
-                      </span>
-                    ))}
-                </span>
+          <table className={q.details}>
+            <tbody>
+              <tr>
+                <th scope="row">Start point</th>
+                <td>
+                  {quest.start?.shot ? (
+                    <a className={q.stepShot} href={`/img/quests/${quest.start.shot}`} target="_blank" rel="noreferrer" title="Open the picture at full size">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a game capture at its own pixels */}
+                      <img src={`/img/quests/${quest.start.shot}`} alt={`Where ${quest.name} starts, seen in the game`} width={512} height={334} loading="lazy" />
+                    </a>
+                  ) : null}
+                  {quest.start?.text}
+                  {quest.start?.at ? <span className={q.where}>{a(spotHref(quest.start.at), `On the map, ${spotText(quest.start.at)}`)}</span> : null}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Items required</th>
+                <td>
+                  {quest.items?.length ? (
+                    <ul className={q.items}>
+                      {quest.items.map((item) => (
+                        <li key={`${item.id}-${item.note ?? ""}`}>
+                          <span className={q.slot} title={item.name}>
+                            <ItemIcon id={item.id} alt="" />
+                            {item.count > 1 ? <span className={q.stack}>{stackText(item.count)}</span> : null}
+                          </span>
+                          <span>
+                            <span className={q.itemName}>
+                              {item.count > 1 ? `${item.count.toLocaleString("en-GB")} × ` : ""}
+                              {item.name}
+                            </span>
+                            {item.note ? <span className={q.itemNote}>{item.note}</span> : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className={q.dim}>Nothing: everything you need is handed to you or found on the way.</span>
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Requirements</th>
+                <td>
+                  {!quest.skills?.length && !quest.quests?.length && !quest.other?.length ? <span className={q.dim}>None: anyone can do it.</span> : null}
+                  {quest.skills?.length ? (
+                    <ul className={q.skills}>
+                      {quest.skills.map((s) => (
+                        <li key={s.skill}>
+                          <SkillIcon stat={skillStat(s.skill)} size={20} alt="" />
+                          <span>
+                            <span className={q.count}>{s.level}</span> {skillName(s.skill)}
+                            {s.note ? <span className={q.dim}> · {s.note}</span> : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {quest.quests?.length ? (
+                    <p className={q.para}>
+                      Finished first:{" "}
+                      {quest.quests.map((id, i) => (
+                        <span key={id}>
+                          {i ? ", " : ""}
+                          {a(questHref({ id }), questById(id)?.name ?? id)}
+                        </span>
+                      ))}
+                      {chain.length > quest.quests.length ? (
+                        <span className={q.dim}>
+                          {" "}
+                          · {chain.length} quests in all, counting what those need:{" "}
+                          {chain
+                            .filter((c) => !quest.quests!.includes(c.id))
+                            .map((c, i) => (
+                              <span key={c.id}>
+                                {i ? ", " : ""}
+                                {a(questHref(c), c.name)}
+                              </span>
+                            ))}
+                        </span>
+                      ) : null}
+                    </p>
+                  ) : null}
+                  {quest.other?.length ? (
+                    <ul className={q.plain}>
+                      {quest.other.map((o) => (
+                        <li key={o}>{o}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </td>
+              </tr>
+              {quest.recommended?.length ? (
+                <tr>
+                  <th scope="row">Recommended</th>
+                  <td>
+                    <ul className={q.plain}>
+                      {quest.recommended.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
               ) : null}
-            </p>
-          ) : null}
-          {quest.other?.length ? (
-            <ul className={q.plain}>
-              {quest.other.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          ) : null}
+              {quest.enemies?.length ? (
+                <tr>
+                  <th scope="row">Enemies to defeat</th>
+                  <td>
+                    <ul className={q.plain}>
+                      {quest.enemies.map((e, i) => (
+                        <li key={i}>
+                          {e.calc ? a(`/drops/${e.calc}`, e.name) : e.name}
+                          {e.level ? ` (level ${e.level})` : ""}
+                          {e.note ? <span className={q.dim}> · {e.note}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
 
-          {quest.items?.length ? (
-            <>
-              <H className={q.head}>Items to bring</H>
-              <ul className={q.needs}>
-                {quest.items.map((item) => (
-                  <li key={`${item.id}-${item.note ?? ""}`}>
-                    <ItemIcon id={item.id} size={24} alt="" />
-                    <span>
-                      {item.count > 1 ? <span className={q.count}>{item.count} × </span> : null}
-                      {item.name}
-                      {item.note ? <span className={q.dim}> · {item.note}</span> : null}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
+          <H className={q.head}>Walkthrough</H>
+          <QuestSteps questId={quest.id} steps={steps} link={link} />
 
-          {quest.recommended?.length ? (
-            <>
-              <H className={q.head}>Worth having</H>
-              <ul className={q.plain}>
-                {quest.recommended.map((r) => (
+          <H className={q.head}>Rewards</H>
+          <div className={q.rewards}>
+            <span className={q.rewardsTitle}>Quest complete!</span>
+            <span className={q.rewardsPoints}>
+              {quest.points} {quest.points === 1 ? "Quest point" : "Quest points"}
+            </span>
+            {quest.rewards?.length ? (
+              <ul className={q.rewardsList}>
+                {quest.rewards.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
               </ul>
-            </>
-          ) : null}
-
-          {quest.enemies?.length ? (
-            <>
-              <H className={q.head}>What you will fight</H>
-              <ul className={q.plain}>
-                {quest.enemies.map((e, i) => (
-                  <li key={i}>
-                    {e.calc ? a(`/drops/${e.calc}`, e.name) : e.name}
-                    {e.level ? ` (level ${e.level})` : ""}
-                    {e.note ? <span className={q.dim}> · {e.note}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-
-          <H className={q.head}>The quest, step by step</H>
-          <ol className={q.steps}>
-            {steps.map((step, i) => (
-              <li key={i} className={q.step}>
-                <span className={q.stepTitle}>{step.title}</span>
-                <p className={q.stepText}>{step.text}</p>
-                {step.list?.length ? (
-                  <ul className={q.plain}>
-                    {step.list.map((item, j) => (
-                      <li key={j}>{item}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {step.shot ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- a game capture at its own pixels
-                  <img className={q.shot} src={`/img/quests/${step.shot}`} alt={step.shotAlt ?? ""} loading="lazy" />
-                ) : null}
-                {step.at ? (
-                  <span className={q.where}>
-                    {a(spotHref(step.at), step.who ? `${step.who}, ${spotText(step.at)}` : `On the map, ${spotText(step.at)}`)}
-                  </span>
-                ) : null}
-                {step.places?.length ? (
-                  <span className={q.where}>
-                    {step.places.map((p, j) => (
-                      <span key={j}>
-                        {j ? " · " : ""}
-                        {a(spotHref(p.at), `${p.label}, ${spotText(p.at)}`)}
-                      </span>
-                    ))}
-                  </span>
-                ) : null}
-                {step.anywhere ? <span className={`${q.where} ${q.dim}`}>Anywhere: done from your pack.</span> : null}
-              </li>
-            ))}
-          </ol>
-
-          <H className={q.head}>Rewards</H>
-          <ul className={q.plain}>
-            <li className={q.reward}>
-              {quest.points} {quest.points === 1 ? "Quest point" : "Quest points"}
-            </li>
-            {(quest.rewards ?? []).map((r) => (
-              <li key={r} className={q.reward}>
-                {r}
-              </li>
-            ))}
-          </ul>
+            ) : null}
+          </div>
           {opens.length ? (
             <p className={q.para}>
               Needed for:{" "}
