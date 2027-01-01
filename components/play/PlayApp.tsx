@@ -80,6 +80,8 @@ import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pu
 import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
+import { HOME_WORLD, HOME_WORLD_ID, homeWorldAction, homeWorldNote, kitBridge } from "@/lib/play/kit";
+import { useKit } from "./useKit";
 
 import * as I from "./Glyphs";
 import { iconFor } from "./icons";
@@ -112,6 +114,10 @@ import s from "./Play.module.css";
 
 /**
  * `/play`: Zanaris Kit’s window, in a browser.
+ *
+ * It is the kit’s window too: the kit’s Zanaris window loads this page live,
+ * so the two are one app. What the kit adds (your home server as a world)
+ * comes through its bridge, `lib/play/kit.ts`, and only there.
  *
  * A tab is a pane tree (`lib/play/tree.ts`, the kit’s own model) and this
  * draws it: splits as flex rows and columns, a seam between every two panes
@@ -417,7 +423,7 @@ export default function PlayApp(props: Props) {
       const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as (Partial<Settings> & { links?: unknown }) | null;
       if (raw && typeof raw === "object") {
         setSettingsState((cur) => ({
-          world: typeof raw.world === "number" && props.worlds.some((w) => w.id === raw.world) ? raw.world : cur.world,
+          world: typeof raw.world === "number" && (props.worlds.some((w) => w.id === raw.world) || (raw.world === HOME_WORLD_ID && kitBridge() !== null)) ? raw.world : cur.world,
           nick: typeof raw.nick === "string" ? raw.nick.slice(0, 30) : cur.nick,
           sound: typeof raw.sound === "boolean" ? raw.sound : cur.sound,
           // `linkTo` replaced `links`, whose default was "here": only a chosen "pane" carries over.
@@ -666,14 +672,27 @@ export default function PlayApp(props: Props) {
 
   // ---- the game
 
-  const world = props.worlds.find((w) => w.id === settings.world) ?? props.worlds[0] ?? null;
+  // In Zanaris Kit, your home server is a world too (`lib/play/kit.ts`).
+  const { kit, home } = useKit();
+  const worlds = useMemo(() => (kit ? [...props.worlds, HOME_WORLD] : props.worlds), [kit, props.worlds]);
+  const world = worlds.find((w) => w.id === settings.world) ?? worlds[0] ?? null;
+  const onHome = kit !== null && world?.id === HOME_WORLD_ID;
+  const homeUrl = onHome && home?.status === "ready" ? home.url : null;
   const gameSrc = useMemo(() => {
+    if (onHome) return homeUrl ? clientUrl(homeUrl, true) : null;
     if (props.gameUrl) return `${props.gameUrl}${props.gameUrl.includes("?") ? "&" : "?"}world=${world?.id ?? 1}`;
     return world ? clientUrl(world.url, true) : null;
-  }, [props.gameUrl, world]);
+  }, [props.gameUrl, world, onHome, homeUrl]);
+  // The kit runs your home server while the game is on it, and stops it when the game leaves or closes.
+  const wantHome = onHome && game !== null;
+  useEffect(() => {
+    if (!kit) return;
+    if (wantHome) void kit.homeWorld.start();
+    else void kit.homeWorld.stop();
+  }, [kit, wantHome]);
   const gameHosts = useMemo(() => {
     const hosts: string[] = [];
-    for (const w of props.worlds) {
+    for (const w of worlds) {
       try {
         hosts.push(new URL(w.url).host);
       } catch {
@@ -681,7 +700,7 @@ export default function PlayApp(props: Props) {
       }
     }
     return hosts;
-  }, [props.worlds]);
+  }, [worlds]);
 
   /*
    * The client page's own controls (size, scaling, full screen, screenshot)
@@ -1346,7 +1365,7 @@ export default function PlayApp(props: Props) {
 
   const switchWorld = useCallback(
     (id: number, offline = false) => {
-      const to = props.worlds.find((w) => w.id === id);
+      const to = worlds.find((w) => w.id === id);
       if (!to || id === settings.world) return;
       if (!gameRunning) {
         setSettings({ world: id });
@@ -1371,7 +1390,7 @@ export default function PlayApp(props: Props) {
         ],
       });
     },
-    [props.worlds, settings.world, gameRunning, setSettings, ask, say, world],
+    [worlds, settings.world, gameRunning, setSettings, ask, say, world],
   );
 
   const resetLayout = useCallback(() => {
@@ -1422,7 +1441,7 @@ export default function PlayApp(props: Props) {
     (url?: URL) => {
       setMenu(null);
       const named = url
-        ? props.worlds.find((w) => {
+        ? worlds.find((w) => {
             try {
               return new URL(w.url).host === url.host;
             } catch {
@@ -1441,7 +1460,7 @@ export default function PlayApp(props: Props) {
       setState((st) => switchTab(st, gameTab.id));
       flashOn(game.id, "The game, already running");
     },
-    [gameTab, game, setState, flashOn, say, props.worlds, settings.world, switchWorld],
+    [gameTab, game, setState, flashOn, say, worlds, settings.world, switchWorld],
   );
 
   const onSignedIn = useCallback(async () => {
@@ -1820,8 +1839,10 @@ export default function PlayApp(props: Props) {
     openHelp: () => setSheet("help"),
     openRules: () => setSheet("rules"),
     signOut,
-    worlds: props.worlds,
+    worlds,
     world: world?.id ?? 1,
+    homeWorld: kit ? home : undefined,
+    openHomeServer: kit ? () => void kit.openHomeServer() : undefined,
     gameRunning,
     switchWorld,
     chat,
@@ -2661,11 +2682,14 @@ export default function PlayApp(props: Props) {
             <MenuItem icon={iconFor("page:/rules")} label="Rules" onClick={() => { setMenu(null); setSheet("rules"); }} />
             <MenuItem icon={<I.Info />} label="About Zanaris" hint="the disclaimer" onClick={() => { setMenu(null); setArrival({ step: "disclaimer", again: true }); }} />
             <div className={s.menuS} />
-            <a role="menuitem" className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
-              <span className={s.menuIcon}><I.Desktop /></span>
-              <span className={s.menuL}>Get Zanaris Kit for desktop</span>
-              <span className={s.menuR} title="Opens in a new browser tab"><I.OpenExternal size={16} /></span>
-            </a>
+            {kit ? null : (
+              <a role="menuitem" className={s.menuI} href={KIT_RELEASES_URL} target="_blank" rel="noopener" onClick={() => setMenu(null)}>
+                <span className={s.menuIcon}><I.Desktop /></span>
+                <span className={s.menuL}>Get Zanaris Kit for desktop</span>
+                <span className={s.menuR} title="Opens in a new browser tab"><I.OpenExternal size={16} /></span>
+              </a>
+            )}
+            {kit ? <MenuItem icon={<I.Desktop />} label="Home server…" hint="characters, commands, builds" onClick={() => { setMenu(null); void kit.openHomeServer(); }} /> : null}
             <a role="menuitem" className={s.menuI} href="/" target="_blank" rel="noopener" onClick={() => setMenu(null)}>
               <span className={s.menuIcon}><img src="/play/img/appicon.png" alt="" /></span>
               <span className={s.menuL}>The website</span>
@@ -2900,7 +2924,7 @@ export default function PlayApp(props: Props) {
       {menu?.kind === "seam" ? seamMenu(menu) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
-      {ready && !arriving && game && gameSrc ? (
+      {ready && !arriving && game && (gameSrc || onHome) ? (
         <div
           className={`${s.gameFrame} ${gameCovers ? s.gameFull : ""}`}
           style={
@@ -2918,16 +2942,35 @@ export default function PlayApp(props: Props) {
           aria-hidden={!gameVisible}
         >
           {/* Keyed on the address: a world switch is a new frame, never a navigation of this one. */}
-          <iframe
-            key={gameSrc}
-            ref={setGameFrame}
-            src={gameSrc}
-            title="The game"
-            allow="autoplay; fullscreen"
-            tabIndex={gameVisible ? 0 : -1}
-            style={gameStyle}
-            onLoad={(e) => (gameOrigin ? e.currentTarget.contentWindow?.postMessage({ zanarisGame: 1, do: "embed" }, gameOrigin) : undefined)}
-          />
+          {gameSrc ? (
+            <iframe
+              key={gameSrc}
+              ref={setGameFrame}
+              src={gameSrc}
+              title="The game"
+              allow="autoplay; fullscreen"
+              tabIndex={gameVisible ? 0 : -1}
+              style={gameStyle}
+              onLoad={(e) => (gameOrigin ? e.currentTarget.contentWindow?.postMessage({ zanarisGame: 1, do: "embed" }, gameOrigin) : undefined)}
+            />
+          ) : (
+            <div className={s.homeWait} role="status">
+              <b>Your home server</b>
+              <span>{homeWorldNote(home)}</span>
+              {homeWorldAction(home) === "download" ? (
+                <button type="button" className={`${s.btn} ${s.btnRed}`} onClick={() => void kit?.homeWorld.download()}>
+                  Download its build
+                </button>
+              ) : homeWorldAction(home) === "retry" ? (
+                <button type="button" className={s.btn} onClick={() => void kit?.homeWorld.download()}>
+                  Try again
+                </button>
+              ) : null}
+              <button type="button" className={`${s.btn} ${s.btnQuiet}`} onClick={() => void kit?.openHomeServer()}>
+                Characters, commands and builds…
+              </button>
+            </div>
+          )}
           {gameCovers ? (
             <button type="button" className={`${s.btn} ${s.gameFullExit}`} onClick={() => setGameFull(false)}>
               Exit full screen
