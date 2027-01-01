@@ -6,6 +6,8 @@
  *   lib/calc/npcs.json   everything that can be attacked: its stats, where it
  *                        stands and what it drops on average (./loot.ts)
  *   lib/calc/spells.json combat spells: level, max hit, base XP
+ *   lib/drops/drops.json every monster's drop table, with the exact chance of
+ *                        each drop (./loot.ts), keyed by the ids in npcs.json
  *
  * The formulas are in lib/calc/combat.ts; the check at the end fails if the
  * scripts they were copied from have changed since.
@@ -13,11 +15,12 @@
  *   npm run calculators:update      CONTENT_DIR defaults to ../Content
  */
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
-import { lootOf } from "./loot";
+import { dropsOf, lootOf, type Drops } from "./loot";
 import { first, paramsOf, placed, readBlocks, readConstants, readPack, walk, type Block } from "./worldnav/configs";
 
 const CONTENT = path.resolve(process.env.CONTENT_DIR ?? "../Content");
@@ -517,6 +520,80 @@ for (const foe of list) {
   foe.id = n > 1 ? `${slug}.${n}` : slug;
 }
 
+/* --- drop tables ---------------------------------------------------------- */
+
+/** The shared tables a drop can come through, by the short names the pages use. */
+const TABLES: Record<string, string> = { randomherb: "herb", randomjewel: "gem", ultrarare_getitem: "rare", megararetable: "megarare", randomjunk: "junk", tertiary: "tertiary" };
+/** `again` counts the piles just like it the kill has already left (./loot.ts). */
+type Row = [item: number | string, lo: number, hi: number, n: number, d: number, via?: string | null, again?: number];
+/**
+ * One way a monster drops: faces that look alike can drop apart (a quest's
+ * copy, a second form). `any` is each item's chance of dropping at all, where
+ * that is not simply its rows added up.
+ */
+type Kind = { n: number; at?: [number, number]; src: string | null; tables?: Record<string, [number, number]>; any?: Record<string, [number, number]>; rows: Row[] };
+const drops = dropsOf({ scripts: SCRIPTS, objs, npcs });
+const enumFirst = (name: string) => {
+  const block = readBlocks(SCRIPTS, ".enum").get(name);
+  const val = block?.keys.get("val")?.[0];
+  if (!val) throw new Error(`no enum ${name}`);
+  return idOf(val.slice(val.indexOf(",") + 1));
+};
+const clues = { easy: enumFirst("trail_easy_enum"), medium: enumFirst("trail_medium_enum"), hard: enumFirst("trail_hard_enum") };
+const tableOf = (via: string | null) => {
+  if (via === null) return undefined;
+  if (!TABLES[via]) throw new Error(`a drop through ~${via}: give that table a name in TABLES`);
+  return TABLES[via];
+};
+const itemKey = (item: string) => {
+  const clue = item.match(/^@clue:(\w+)$/);
+  return clue ? `clue:${clue[1]}` : idOf(item);
+};
+const rowsOf = (d: Drops): Row[] =>
+  d.rows
+    .map((r): Row => {
+      const row: Row = [itemKey(r.item), r.lo, r.hi, r.p[0], r.p[1]];
+      const via = tableOf(r.via);
+      if (via || r.again) row.push(via ?? null);
+      if (r.again) row.push(r.again);
+      return row;
+    })
+    .sort((a, b) => b[3] / b[4] - a[3] / a[4] || (typeof a[0] === "number" && typeof b[0] === "number" ? a[0] - b[0] : String(a[0]) < String(b[0]) ? -1 : 1) || a[1] - b[1]);
+const droppers: { id: string; kinds: Kind[] }[] = [];
+for (const [key, foe] of foes) {
+  const kinds = new Map<string, Kind & { faces: string[] }>();
+  for (const name of faces.get(key)!) {
+    const d = drops(name);
+    const rows = rowsOf(d);
+    const tables = Object.fromEntries(Object.entries(d.tables).map(([t, p]) => [tableOf(t)!, [p[0], p[1]] as [number, number]]));
+    // Most items' chance at all is their rows added up: only the others are kept.
+    const any: Record<string, [number, number]> = {};
+    for (const [item, p] of Object.entries(d.any)) {
+      const added = d.rows.filter((r) => r.item === item).reduce((t, r) => t + r.p[0] / r.p[1], 0);
+      if (Math.abs(added - p[0] / p[1]) > 1e-12) any[String(itemKey(item))] = [p[0], p[1]];
+    }
+    const sig = JSON.stringify([rows, tables, any]);
+    const kind = kinds.get(sig) ?? { n: 0, src: d.src, rows, faces: [], ...(Object.keys(tables).length ? { tables } : {}), ...(Object.keys(any).length ? { any } : {}) };
+    kind.n += standing.get(name)?.length ?? 0;
+    kind.faces.push(name);
+    kinds.set(sig, kind);
+  }
+  const list = [...kinds.values()].filter((k) => k.rows.length > 0 || kinds.size > 1);
+  if (!list.some((k) => k.rows.length > 0)) continue;
+  // The one most stand as first, and one that drops before one that doesn't.
+  list.sort((a, b) => Number(b.rows.length > 0) - Number(a.rows.length > 0) || b.n - a.n || b.rows.length - a.rows.length);
+  droppers.push({
+    id: foe.id!,
+    kinds: list.map(({ faces: all, ...k }) => {
+      const spots = all.flatMap((name) => standing.get(name) ?? []);
+      if (spots.length === 0) return k;
+      const near = ([x, z]: [number, number]) => spots.filter(([a, b]) => Math.max(Math.abs(a - x), Math.abs(b - z)) <= 16).length;
+      return { ...k, at: spots.reduce((best, spot) => (near(spot) > near(best) ? spot : best)) };
+    }),
+  });
+}
+droppers.sort((a, b) => (a.id < b.id ? -1 : 1));
+
 /* --- potions -------------------------------------------------------------- */
 
 // lib/calc/combat.ts lists these by hand.
@@ -567,5 +644,8 @@ writeFileSync("lib/calc/xp.json", `{\n${Object.keys(xp).sort().map((k) => `${JSO
 writeFileSync("lib/calc/gear.json", lines(gear));
 writeFileSync("lib/calc/npcs.json", lines(list));
 writeFileSync("lib/calc/spells.json", lines(spells));
+mkdirSync("lib/drops", { recursive: true });
+const contentSha = execFileSync("git", ["-C", CONTENT, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+writeFileSync("lib/drops/drops.json", `{\n"content": ${JSON.stringify(contentSha)},\n"clues": ${JSON.stringify(clues)},\n"monsters": ${lines(droppers).trim()}\n}\n`);
 console.log(`xp       ${Object.entries(xp).map(([k, v]) => `${k} ${v.length}`).join(", ")}`);
-console.log(`gear     ${gear.length}   npcs ${list.length}   spells ${spells.length}`);
+console.log(`gear     ${gear.length}   npcs ${list.length}   spells ${spells.length}   drop tables ${droppers.length}`);

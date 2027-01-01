@@ -12,6 +12,7 @@ const ICONS: Record<string, string> = {
   map: "2795", // a world map
   grounditems: "526", // bones: what lies on the ground
   shops: "617", // a pile of coins
+  drops: "2366", // a shield left half: the drop everyone hopes for
   xpcalc: "2528", // the lamp that grants experience
   combatcalc: "1333", // a rune scimitar
   news: "755", // a parchment
@@ -33,6 +34,7 @@ export function iconFor(tool: ToolId | "game"): string {
     if (path.startsWith("/worldmap")) return "/play/img/2795.png";
     if (path.startsWith("/grounditems")) return "/play/img/526.png";
     if (path.startsWith("/shops")) return "/play/img/617.png";
+    if (path.startsWith("/drops")) return "/play/img/2366.png";
     if (path.startsWith("/calculators/xp")) return "/play/img/2528.png";
     if (path.startsWith("/calculators/combat")) return "/play/img/1333.png";
     if (path.startsWith("/hiscores")) return "/play/img/sideicons-1.png";

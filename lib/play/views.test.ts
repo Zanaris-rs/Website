@@ -63,6 +63,16 @@ describe("the reference tools", () => {
     expect(viewOf("/shops/items?q=rune&area=Varrock&sort=price&x=1")?.address).toBe("/shops/items?area=Varrock&q=rune&sort=price");
   });
 
+  it("puts every drop table place in one pane, named Drop tables", () => {
+    expect(viewOf("/drops?q=goblin&x=1")).toEqual({ kind: "drops", address: "/drops?q=goblin", key: null });
+    expect(viewOf("/drops/items?q=rune&sort=monster")).toEqual({ kind: "drops", address: "/drops/items?q=rune&sort=monster", key: "items" });
+    expect(viewOf("/drops/goblin-5?q=x")).toEqual({ kind: "drops", address: "/drops/goblin-5", key: "goblin-5" });
+    expect(viewOf("/drops/dagannoth-mother-100.2")?.key).toBe("dagannoth-mother-100.2");
+    expect(viewOf("/drops/a..b")).toBeNull();
+    expect(nameOfView("/drops/goblin-5")).toBe("Drop tables");
+    expect(toolForAddress("/drops")).toBe("drops");
+  });
+
   it("opens their links in a pane, never framed", () => {
     const origin = "https://zanaris.rs";
     expect(linkTarget("/worldmap", "/grounditems", origin)).toEqual({ kind: "pane", address: "/worldmap" });
