@@ -44,3 +44,7 @@ next-env.d.ts
 
 # the scene build's contact sheet: for looking at, not for shipping
 scripts/scenes/contact-sheet.png
+
+# deep-zoom map tiles copied here by `npm run map:tiles -- --local`; they live on the CDN
+/public/map-tiles
+.env.r2

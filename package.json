@@ -22,6 +22,7 @@
     "shops:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-shops.mts",
     "textures:update": "bash scripts/update-game-textures.sh",
     "worldmap:update": "bash scripts/update-worldmap.sh",
+    "map:tiles": "bash scripts/map-tiles.sh",
     "calculators:update": "bun scripts/calculators.ts",
     "places:update": "bun scripts/map-places.ts",
     "quests:update": "bun scripts/quests.ts",
@@ -37,6 +38,7 @@
     "@lezer/highlight": "1.2.3",
     "bcrypt-ts": "^9.0.2",
     "css-tree": "^3.2.1",
+    "leaflet": "1.9.4",
     "marked": "^18.0.11",
     "next": "16.3.4",
     "pg": "^8.23.0",
@@ -46,6 +48,7 @@
   },
   "devDependencies": {
     "@types/css-tree": "^3.2.0",
+    "@types/leaflet": "1.9.23",
     "@types/node": "^24.13.3",
     "@types/opentype.js": "^1.3.10",
     "@types/pg": "^8.23.1",
