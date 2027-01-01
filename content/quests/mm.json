@@ -240,7 +240,12 @@
       "title": "Defeat the Jungle Demon",
       "text": "Get ready: food, armour and prayer. Then wear the sigil (not in the Wilderness). After a few moments you are teleported, with the whole 10th squad, into a cavern where the Jungle Demon appears. Kill it; the squad helps, but you must deal the final blow. Afterwards talk to Garkor, then to Zooknock, who teleports you back to the village.",
       "npc": "mm_demon",
-      "stage": "5"
+      "stage": "5",
+      "at": [
+        2702,
+        9173,
+        1
+      ]
     },
     {
       "title": "Report to King Narnode",

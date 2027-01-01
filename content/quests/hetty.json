@@ -1,20 +1,46 @@
 {
   "id": "hetty",
   "summary": "Hetty, the witch of Rimmington, offers to brew a potion that will bring out your darker side and improve your magic, if you fetch her the ingredients.",
-  "start": { "text": "Talk to Hetty in her house in Rimmington, west of Port Sarim.", "npc": "hetty" },
+  "start": {
+    "text": "Talk to Hetty in her house in Rimmington, west of Port Sarim.",
+    "npc": "hetty"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "eye_of_newt", "count": 1, "note": "Sold in the magic shop in Port Sarim." },
-    { "obj": "onion", "count": 1, "note": "Pick one from the onion patches near Rimmington or on Farmer Fred's farm north-west of Lumbridge." },
-    { "obj": "burnt_meat", "count": 1, "note": "Cook a piece of Cooked meat again on a fire or range and it always burns. Raw meat you accidentally burn works too." },
-    { "obj": "rats_tail", "count": 1, "note": "Only dropped by rats after you have started the quest. See the steps." }
+    {
+      "obj": "eye_of_newt",
+      "count": 1,
+      "note": "Sold in the magic shop in Port Sarim."
+    },
+    {
+      "obj": "onion",
+      "count": 1,
+      "note": "Pick one from the onion patches near Rimmington or on Farmer Fred's farm north-west of Lumbridge."
+    },
+    {
+      "obj": "burnt_meat",
+      "count": 1,
+      "note": "Cook a piece of Cooked meat again on a fire or range and it always burns. Raw meat you accidentally burn works too."
+    },
+    {
+      "obj": "rats_tail",
+      "count": 1,
+      "note": "Only dropped by rats after you have started the quest. See the steps."
+    }
   ],
-  "recommended": ["A weapon to kill a rat"],
-  "enemies": [{ "npc": "rat", "note": "Drops a Rat's tail while the quest is under way." }],
+  "recommended": [
+    "A weapon to kill a rat"
+  ],
+  "enemies": [
+    {
+      "npc": "rat",
+      "note": "Drops a Rat's tail while the quest is under way."
+    }
+  ],
   "steps": [
     {
       "title": "Ask Hetty for a quest",
@@ -25,8 +51,43 @@
     {
       "title": "Gather the ingredients",
       "text": "Collect the four ingredients. The rat's tail only appears after you have started the quest: kill a rat and it drops one, as long as you don't already have a Rat's tail in your inventory or bank. The quest journal crosses off each ingredient you are carrying.",
-      "list": ["An eye of newt", "A rat's tail", "An onion", "A piece of burnt meat"],
-      "stage": "1"
+      "list": [
+        "An eye of newt",
+        "A rat's tail",
+        "An onion",
+        "A piece of burnt meat"
+      ],
+      "stage": "1",
+      "places": [
+        {
+          "label": "Rats",
+          "at": [
+            2957,
+            3203,
+            0
+          ]
+        },
+        {
+          "label": "Range",
+          "at": [
+            2970,
+            3210,
+            0
+          ]
+        },
+        {
+          "label": "Onions",
+          "at": [
+            2950,
+            3250,
+            0
+          ]
+        },
+        {
+          "label": "Betty (eye of newt)",
+          "npc": "betty"
+        }
+      ]
     },
     {
       "title": "Give Hetty the ingredients",
@@ -41,7 +102,9 @@
       "stage": "2"
     }
   ],
-  "rewards": ["325 Magic experience"],
+  "rewards": [
+    "325 Magic experience"
+  ],
   "notes": [
     "Only rats (not giant rats) drop the Rat's tail, and only while the quest is under way."
   ],

@@ -1,20 +1,49 @@
 {
   "id": "imp",
   "summary": "The wizard Grayzag summoned hundreds of imps to pester Wizard Mizgog, and they stole his four magical beads. Mizgog wants them back.",
-  "start": { "text": "Talk to Wizard Mizgog on the top floor of the Wizards' Tower, south of Draynor Village.", "npc": "wizard_mizgog" },
+  "start": {
+    "text": "Talk to Wizard Mizgog on the top floor of the Wizards' Tower, south of Draynor Village.",
+    "npc": "wizard_mizgog"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Able to kill imps (level 2), which teleport about as you fight them"]
+    "other": [
+      "Able to kill imps (level 2), which teleport about as you fight them"
+    ]
   },
   "items": [
-    { "obj": "red_bead", "count": 1, "note": "Dropped by imps." },
-    { "obj": "yellow_bead", "count": 1, "note": "Dropped by imps." },
-    { "obj": "black_bead", "count": 1, "note": "Dropped by imps." },
-    { "obj": "white_bead", "count": 1, "note": "Dropped by imps." }
+    {
+      "obj": "red_bead",
+      "count": 1,
+      "note": "Dropped by imps."
+    },
+    {
+      "obj": "yellow_bead",
+      "count": 1,
+      "note": "Dropped by imps."
+    },
+    {
+      "obj": "black_bead",
+      "count": 1,
+      "note": "Dropped by imps."
+    },
+    {
+      "obj": "white_bead",
+      "count": 1,
+      "note": "Dropped by imps."
+    }
   ],
-  "recommended": ["A weapon and a little food", "A way back to the Wizards' Tower, as imps wander all over the kingdom"],
-  "enemies": [{ "npc": "imp", "note": "Each imp killed has a 5 in 128 chance to drop each colour of bead." }],
+  "recommended": [
+    "A weapon and a little food",
+    "A way back to the Wizards' Tower, as imps wander all over the kingdom"
+  ],
+  "enemies": [
+    {
+      "npc": "imp",
+      "note": "Each imp killed has a 5 in 128 chance to drop each colour of bead."
+    }
+  ],
   "steps": [
     {
       "title": "Ask Wizard Mizgog for a quest",
@@ -25,8 +54,39 @@
     {
       "title": "Kill imps for the beads",
       "text": "Kill imps until you have one Red bead, one Yellow bead, one Black bead and one White bead. Imps are found all over the kingdom. The quest journal shows which beads you still need by striking out the ones you are carrying.",
-      "list": ["1 Red bead", "1 Yellow bead", "1 Black bead", "1 White bead"],
-      "stage": "1"
+      "list": [
+        "1 Red bead",
+        "1 Yellow bead",
+        "1 Black bead",
+        "1 White bead"
+      ],
+      "stage": "1",
+      "places": [
+        {
+          "label": "South of Falador",
+          "at": [
+            3011,
+            3314,
+            0
+          ]
+        },
+        {
+          "label": "Near Edgeville",
+          "at": [
+            3078,
+            3499,
+            0
+          ]
+        },
+        {
+          "label": "North of Varrock",
+          "at": [
+            3234,
+            3506,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Return the beads",
@@ -35,7 +95,10 @@
       "stage": "1"
     }
   ],
-  "rewards": ["875 Magic experience", "Amulet of accuracy"],
+  "rewards": [
+    "875 Magic experience",
+    "Amulet of accuracy"
+  ],
   "notes": [
     "Imps drop beads whether or not you have started the quest, so beads you collect early still count.",
     "The beads must be in your inventory, not your bank, when you talk to Mizgog."

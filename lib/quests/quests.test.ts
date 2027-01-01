@@ -30,6 +30,11 @@ describe("the quest list", () => {
 });
 
 describe("a guide", () => {
+  it("says where every step happens: one place, several, or anywhere", () => {
+    const missing = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s, i) => (s.at || s.places?.length || s.anywhere ? [] : [`${q.id}#${i + 1}`])));
+    expect(missing).toEqual([]);
+  });
+
   it("only ever needs quests that exist, and never itself", () => {
     for (const q of QUESTS) {
       for (const need of q.quests ?? []) expect(questById(need), `${q.id} needs ${need}`).not.toBeNull();

@@ -1,19 +1,46 @@
 {
   "id": "death",
   "summary": "Trolls have camped on Death Plateau above Burthorpe and raid the village at night. Denulth of the Imperial Guard needs a hidden way up the mountain, and the combination to his equipment room, which his guard lost.",
-  "start": { "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe.", "npc": "death_ig_commander" },
+  "start": {
+    "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe.",
+    "npc": "death_ig_commander"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "asgarnian_ale", "count": 1, "note": "For Harold. Sold at the bar in Burthorpe." },
-    { "obj": "coins", "count": 101, "note": "To gamble with Harold. You need enough on you to cover your bet; a bet over 100 coins that you win empties his purse. More if you may lose a few rolls." },
-    { "obj": "iron_bar", "count": 1, "note": "For the spikes on the climbing boots." },
-    { "obj": "bread", "count": 10, "note": "For Tenzing." },
-    { "obj": "trout", "count": 10, "note": "Cooked trout, for Tenzing." },
-    { "obj": "blurberry_special", "count": 1, "note": "Optional. If Harold drinks one he is too drunk to count and you win every roll. Sold ready-made as Premade Blurberry Special at the Gnome Stronghold's Blurberry bar; that one works too." }
+    {
+      "obj": "asgarnian_ale",
+      "count": 1,
+      "note": "For Harold. Sold at the bar in Burthorpe."
+    },
+    {
+      "obj": "coins",
+      "count": 101,
+      "note": "To gamble with Harold. You need enough on you to cover your bet; a bet over 100 coins that you win empties his purse. More if you may lose a few rolls."
+    },
+    {
+      "obj": "iron_bar",
+      "count": 1,
+      "note": "For the spikes on the climbing boots."
+    },
+    {
+      "obj": "bread",
+      "count": 10,
+      "note": "For Tenzing."
+    },
+    {
+      "obj": "trout",
+      "count": 10,
+      "note": "Cooked trout, for Tenzing."
+    },
+    {
+      "obj": "blurberry_special",
+      "count": 1,
+      "note": "Optional. If Harold drinks one he is too drunk to count and you win every roll. Sold ready-made as Premade Blurberry Special at the Gnome Stronghold's Blurberry bar; that one works too."
+    }
   ],
   "recommended": [
     "Keep away from the main path up Death Plateau past the Danger sign: the trolls throw rocks at anyone who goes up."
@@ -59,7 +86,8 @@
     {
       "title": "Read the IOU",
       "text": "Read the Iou. It is written on the back of the combination. It turns into the Combination, which reads: Red is North of Blue. Yellow is South of Purple. Green is North of Purple. Blue is West of Yellow. Purple is East of Red.",
-      "stage": "55"
+      "stage": "55",
+      "anywhere": true
     },
     {
       "title": "Unlock the equipment room",
@@ -69,7 +97,11 @@
         "Middle row: Red in the west square, Purple in the east square.",
         "Bottom row: Blue in the west square, Yellow in the east square."
       ],
-      "at": [2894, 3563, 0],
+      "at": [
+        2894,
+        3563,
+        0
+      ],
       "stage": "60"
     },
     {

@@ -135,7 +135,12 @@
     {
       "title": "Olaf's trial: string the lyre",
       "text": "Spin the Golden fleece into Golden wool on a spinning wheel, such as the one in Seers' Village. The spinning wheel in Rellekka only works for Fremenniks. Use the wool on the Unstrung lyre to make a Lyre (Fletching 25).",
-      "stage": "1-7"
+      "stage": "1-7",
+      "at": [
+        2711,
+        3471,
+        1
+      ]
     },
     {
       "title": "Olaf's trial: Fossegrimen's blessing",
@@ -201,7 +206,12 @@
       "title": "Manni's trial: the low alcohol keg",
       "text": "Go to the poison salesman in the pub in Seers' Village. Pick \"Talk about the Fremennik Trials\", hear him out, and he offers a low alcohol keg for 250 coins; pick \"Yes\".",
       "npc": "poison_salesman",
-      "stage": "1-7"
+      "stage": "1-7",
+      "at": [
+        2695,
+        3495,
+        0
+      ]
     },
     {
       "title": "Manni's trial: the distraction",

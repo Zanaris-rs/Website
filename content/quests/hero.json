@@ -1,14 +1,34 @@
 {
   "id": "hero",
   "summary": "Only the greatest heroes may join the Heroes' Guild in Burthorpe. To prove yourself you must bring Achietties an Entranan Firebird's feather, a Master Thieves' armband and a cooked Lava Eel.",
-  "start": { "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe and pick \"I'm a hero, may I apply to join?\".", "npc": "achietties" },
+  "start": {
+    "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe and pick \"I'm a hero, may I apply to join?\".",
+    "npc": "achietties"
+  },
   "requirements": {
     "skills": [
-      { "skill": "fishing", "level": 53, "note": "To fish the lava eel" },
-      { "skill": "cooking", "level": 53, "note": "To cook the lava eel" },
-      { "skill": "herblore", "level": 25, "note": "To make the Blamish oil" }
+      {
+        "skill": "fishing",
+        "level": 53,
+        "note": "To fish the lava eel"
+      },
+      {
+        "skill": "cooking",
+        "level": 53,
+        "note": "To cook the lava eel"
+      },
+      {
+        "skill": "herblore",
+        "level": 25,
+        "note": "To make the Blamish oil"
+      }
     ],
-    "quests": ["blackarmgang", "zanaris", "arthur", "dragon"],
+    "quests": [
+      "blackarmgang",
+      "zanaris",
+      "arthur",
+      "dragon"
+    ],
     "other": [
       "55 quest points",
       "The thieves' armband needs two players working together: one who finished Shield of Arrav with the Phoenix Gang and one who finished it with the Black Arm Gang. Each of you gets an armband. This guide covers both sides.",
@@ -16,19 +36,60 @@
     ]
   },
   "items": [
-    { "obj": "ice_gloves", "count": 1, "note": "Dropped by the Ice Queen in the ice caves under White Wolf Mountain. Worn to pick up the fire feather." },
-    { "obj": "fishing_rod", "count": 1, "note": "To make the oily fishing rod." },
-    { "obj": "fishing_bait", "count": 1, "note": "For lava eel fishing; bring several." },
-    { "obj": "harralandervial", "count": 1, "note": "An unfinished harralander potion (a clean harralander in a vial of water), mixed with the Blamish snail slime." },
-    { "obj": "black_full_helm", "count": 1, "note": "Black Arm Gang player only: worn when reporting to Garv." },
-    { "obj": "black_platebody", "count": 1, "note": "Black Arm Gang player only." },
-    { "obj": "black_platelegs", "count": 1, "note": "Black Arm Gang player only." }
+    {
+      "obj": "ice_gloves",
+      "count": 1,
+      "note": "Dropped by the Ice Queen in the ice caves under White Wolf Mountain. Worn to pick up the fire feather."
+    },
+    {
+      "obj": "fishing_rod",
+      "count": 1,
+      "note": "To make the oily fishing rod."
+    },
+    {
+      "obj": "fishing_bait",
+      "count": 1,
+      "note": "For lava eel fishing; bring several."
+    },
+    {
+      "obj": "harralandervial",
+      "count": 1,
+      "note": "An unfinished harralander potion (a clean harralander in a vial of water), mixed with the Blamish snail slime."
+    },
+    {
+      "obj": "black_full_helm",
+      "count": 1,
+      "note": "Black Arm Gang player only: worn when reporting to Garv."
+    },
+    {
+      "obj": "black_platebody",
+      "count": 1,
+      "note": "Black Arm Gang player only."
+    },
+    {
+      "obj": "black_platelegs",
+      "count": 1,
+      "note": "Black Arm Gang player only."
+    }
   ],
-  "recommended": ["Good armour, weapon and food for the Ice Queen", "A weapon for the Phoenix Gang player to kill Grip (level 22)", "Food and a way past the monsters of Taverley Dungeon for the lava eel"],
+  "recommended": [
+    "Good armour, weapon and food for the Ice Queen",
+    "A weapon for the Phoenix Gang player to kill Grip (level 22)",
+    "Food and a way past the monsters of Taverley Dungeon for the lava eel"
+  ],
   "enemies": [
-    { "npc": "ice_queen", "note": "Level 111. Drops the ice gloves." },
-    { "npc": "fire_bird", "note": "Level 2, on Entrana. Drops the fire feather while your quest is unfinished." },
-    { "npc": "grip", "note": "Level 22. Only the Phoenix Gang player can attack him; his death counts for them only if they are at the right point of the quest." }
+    {
+      "npc": "ice_queen",
+      "note": "Level 111. Drops the ice gloves."
+    },
+    {
+      "npc": "fire_bird",
+      "note": "Level 2, on Entrana. Drops the fire feather while your quest is unfinished."
+    },
+    {
+      "npc": "grip",
+      "note": "Level 22. Only the Phoenix Gang player can attack him; his death counts for them only if they are at the right point of the quest."
+    }
   ],
   "steps": [
     {
@@ -46,7 +107,8 @@
     {
       "title": "Make an oily fishing rod",
       "text": "Use the Blamish snail slime on an unfinished harralander potion to make Blamish oil (Herblore level 25). Use the Blamish oil on a fishing rod to make an Oily fishing rod.",
-      "stage": "1-13"
+      "stage": "1-13",
+      "anywhere": true
     },
     {
       "title": "Catch and cook a lava eel",
@@ -133,8 +195,21 @@
     {
       "title": "Hand the candlesticks in for armbands",
       "text": "The Black Arm player gives a candlestick to Katrine by picking \"I have a candlestick now!\". The Phoenix player talks to Straven, who takes the candlestick. Each is given a Thieves' armband. A candlestick only counts for the player who did their part: Katrine refuses one the Black Arm player did not loot, and Straven refuses one if the Phoenix player did not kill Grip.",
-      "list": ["Black Arm Gang: Katrine", "Phoenix Gang: Straven"],
-      "stage": "5 (Phoenix), 12 (Black Arm)"
+      "list": [
+        "Black Arm Gang: Katrine",
+        "Phoenix Gang: Straven"
+      ],
+      "stage": "5 (Phoenix), 12 (Black Arm)",
+      "places": [
+        {
+          "label": "Katrine",
+          "npc": "katrine"
+        },
+        {
+          "label": "Straven",
+          "npc": "straven"
+        }
+      ]
     },
     {
       "title": "Return to Achietties",

@@ -1,18 +1,35 @@
 {
   "id": "doric",
   "summary": "Doric the dwarf keeps his anvils for his own work, but he will let you use them if you bring him some clay and ore for his casts.",
-  "start": { "text": "Talk to Doric at his house north of Falador.", "npc": "doric" },
+  "start": {
+    "text": "Talk to Doric at his house north of Falador.",
+    "npc": "doric"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "clay", "count": 6, "note": "Unworked clay, mined from clay rocks. Soft clay will not do." },
-    { "obj": "copper_ore", "count": 4, "note": "Mined from copper rocks." },
-    { "obj": "iron_ore", "count": 2, "note": "Mined from iron rocks, which need level 15 Mining, or bought from another player." }
+    {
+      "obj": "clay",
+      "count": 6,
+      "note": "Unworked clay, mined from clay rocks. Soft clay will not do."
+    },
+    {
+      "obj": "copper_ore",
+      "count": 4,
+      "note": "Mined from copper rocks."
+    },
+    {
+      "obj": "iron_ore",
+      "count": 2,
+      "note": "Mined from iron rocks, which need level 15 Mining, or bought from another player."
+    }
   ],
-  "recommended": ["Level 15 Mining, to mine the iron ore yourself"],
+  "recommended": [
+    "Level 15 Mining, to mine the iron ore yourself"
+  ],
   "enemies": [],
   "steps": [
     {
@@ -24,8 +41,30 @@
     {
       "title": "Mine the materials",
       "text": "Collect 6 clay, 4 copper ore and 2 iron ore. You must carry all twelve at once when you go back.",
-      "list": ["6 clay", "4 copper ore", "2 iron ore"],
-      "stage": "10"
+      "list": [
+        "6 clay",
+        "4 copper ore",
+        "2 iron ore"
+      ],
+      "stage": "10",
+      "places": [
+        {
+          "label": "Copper and iron rocks",
+          "at": [
+            3031,
+            9822,
+            0
+          ]
+        },
+        {
+          "label": "Clay rocks",
+          "at": [
+            3027,
+            9810,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Hand them to Doric",

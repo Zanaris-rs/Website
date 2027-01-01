@@ -118,7 +118,41 @@
         "Orb of light on the log-trap flat rock (disarm it)",
         "Three Orbs of light on the ground in the western tunnels"
       ],
-      "stage": "2"
+      "stage": "2",
+      "places": [
+        {
+          "label": "Orb of light",
+          "at": [
+            2416,
+            9698,
+            0
+          ]
+        },
+        {
+          "label": "Orb of light",
+          "at": [
+            2385,
+            9685,
+            0
+          ]
+        },
+        {
+          "label": "Orb of light",
+          "at": [
+            2386,
+            9677,
+            0
+          ]
+        },
+        {
+          "label": "Log-trap rock",
+          "at": [
+            2383,
+            9668,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Destroy the orbs in the furnace",
@@ -135,7 +169,12 @@
     {
       "title": "Reach the caged unicorn",
       "text": "You land in a lower cavern; search the crate nearby for food, and the rock pile next to it climbs back up to the first cavern. Work your way south past the locked cages (use Pick-lock; a Thieving roll), or dig through the pile of mud with a spade, then over the narrow ledge and rock bridges. In the south a unicorn is locked in a cage beneath a boulder.",
-      "stage": "3"
+      "stage": "3",
+      "at": [
+        2397,
+        9603,
+        0
+      ]
     },
     {
       "title": "Drop the boulder on the unicorn",
@@ -212,7 +251,12 @@
       "title": "Dress as a disciple and enter the temple",
       "text": "Kill an Iban disciple near Iban's temple for a Zamorak robe top and bottom, or bring your own. Take off everything you are wearing and wear only the robe top and bottom: the temple door refuses to open if you wear anything else. With the completed doll in your inventory, open the temple door. Iban senses the witch's magic and starts raining magic bolts down on you.",
       "loc": "upass_templedoor_closed_right",
-      "stage": "7"
+      "stage": "7",
+      "at": [
+        2144,
+        4648,
+        1
+      ]
     },
     {
       "title": "Throw the doll into the well",

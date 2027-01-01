@@ -172,7 +172,11 @@
     {
       "title": "Dig up the Talisman of Zaros",
       "text": "Carry a Specimen jar and a Specimen brush and use your Trowel on the soil of a level 3 dig site. Keep digging until you find a Talisman of zaros; it is roughly a one in twenty chance each time.",
-      "at": [3353, 3408, 0],
+      "at": [
+        3353,
+        3408,
+        0
+      ],
       "stage": "5"
     },
     {
@@ -184,7 +188,12 @@
     {
       "title": "Show the letter to a workman",
       "text": "Use the Invitation letter on a Digsite workman on the dig site. He keeps it and lets you use the winches.",
-      "stage": "5"
+      "stage": "5",
+      "at": [
+        3357,
+        3415,
+        0
+      ]
     },
     {
       "title": "Collect the nitroglycerin",
@@ -212,7 +221,8 @@
         "+ Ground charcoal (Herblore 10)",
         "+ Arcenia root (Herblore 10)"
       ],
-      "stage": "6"
+      "stage": "6",
+      "anywhere": true
     },
     {
       "title": "Cover the bricks with the compound",
@@ -229,7 +239,11 @@
     {
       "title": "Take the stone tablet",
       "text": "Go into the room behind the bricks, past the skeletons, and pick up the Stone tablet lying by the altar of Zaros.",
-      "at": [3374, 9747, 0],
+      "at": [
+        3374,
+        9747,
+        0
+      ],
       "stage": "8"
     },
     {

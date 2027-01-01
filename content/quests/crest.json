@@ -193,12 +193,35 @@
     {
       "title": "Mine and smelt perfect gold",
       "text": "Every gold rock in the mine room gives 'perfect' gold ore. Mine two. Smelt them at a furnace to get two 'perfect' gold bars.",
-      "stage": "7"
+      "stage": "7",
+      "places": [
+        {
+          "label": "Gold rocks",
+          "at": [
+            2738,
+            9687,
+            0
+          ]
+        },
+        {
+          "label": "Furnace",
+          "at": [
+            2602,
+            3309,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Make the ring and necklace",
       "text": "At a furnace, with a ring mould, a necklace mould, two rubies and the two 'perfect' gold bars, make a ruby ring and a ruby necklace as normal. Because you have perfect gold bars, they come out as a 'perfect' ring and a 'perfect' necklace. A perfect gold bar is always used before a normal one, so do not carry normal gold bars at the same time if you want to keep them.",
-      "stage": "7"
+      "stage": "7",
+      "at": [
+        2602,
+        3309,
+        0
+      ]
     },
     {
       "title": "Give Avan the jewellery",
@@ -227,7 +250,8 @@
     {
       "title": "Restore the crest",
       "text": "Use any crest part on another while you have all three in your inventory. They join into the Family crest.",
-      "stage": "10"
+      "stage": "10",
+      "anywhere": true
     },
     {
       "title": "Return the crest to Dimintheis",

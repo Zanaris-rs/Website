@@ -72,7 +72,8 @@
     },
     {
       "title": "Cut the key out of the book",
-      "text": "Use a Knife (or a slashing weapon) on the Battered book. You make a small cut in the spine and find a Battered key inside. The book is not destroyed."
+      "text": "Use a Knife (or a slashing weapon) on the Battered book. You make a small cut in the spine and find a Battered key inside. The book is not destroyed.",
+      "anywhere": true
     },
     {
       "title": "Get into the workshop",

@@ -1,19 +1,37 @@
 {
   "id": "tree",
   "summary": "The tree gnomes' village is protected by a Spirit Tree and its three orbs, but General Khazard's troops have seized one of the orbs on the battlefield. King Bolren asks you to win it back.",
-  "start": { "text": "Find your way through the Tree Gnome maze, west of Port Khazard, and talk to King Bolren at its centre.", "npc": "king_bolren" },
+  "start": {
+    "text": "Find your way through the Tree Gnome maze, west of Port Khazard, and talk to King Bolren at its centre.",
+    "npc": "king_bolren"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Must be able to defeat the level 112 Khazard warlord"]
+    "other": [
+      "Must be able to defeat the level 112 Khazard warlord"
+    ]
   },
   "items": [
-    { "obj": "logs", "count": 6, "note": "Normal logs, for Commander Montai." }
+    {
+      "obj": "logs",
+      "count": 6,
+      "note": "Normal logs, for Commander Montai."
+    }
   ],
-  "recommended": ["Strong armour, a good weapon and plenty of food for the warlord", "Food for the battlefield: the gnomes' catapult fire and the Khazard troopers (level 19) can hurt you"],
+  "recommended": [
+    "Strong armour, a good weapon and plenty of food for the warlord",
+    "Food for the battlefield: the gnomes' catapult fire and the Khazard troopers (level 19) can hurt you"
+  ],
   "enemies": [
-    { "npc": "khazard_commander", "note": "Level 48. Attacks you when you climb into the stronghold and when you open or search the chest." },
-    { "npc": "khazard_warlord", "note": "Level 112, north-west of the battlefield. Carries the other orbs." }
+    {
+      "npc": "khazard_commander",
+      "note": "Level 48. Attacks you when you climb into the stronghold and when you open or search the chest."
+    },
+    {
+      "npc": "khazard_warlord",
+      "note": "Level 112, north-west of the battlefield. Carries the other orbs."
+    }
   ],
   "steps": [
     {
@@ -43,13 +61,35 @@
     {
       "title": "Get the coordinates from the three gnomes",
       "text": "Find the three tracker gnomes on the battlefield; each is called simply Gnome. One tells you the height coordinate is 4. One, held prisoner inside the Khazard stronghold, can be spoken to through the bars and tells you the y coordinate is 5. The third has lost his mind and speaks in riddles (\"More than me, less than our feet\"): the x coordinate is 3.",
-      "list": ["Height coordinate: 4", "x coordinate: 3", "y coordinate: 5"],
-      "stage": "4"
+      "list": [
+        "Height coordinate: 4",
+        "x coordinate: 3",
+        "y coordinate: 5"
+      ],
+      "stage": "4",
+      "places": [
+        {
+          "label": "Crazed gnome",
+          "npc": "tracker3"
+        },
+        {
+          "label": "Gnome on the battlefield",
+          "npc": "tracker1"
+        },
+        {
+          "label": "Prisoner gnome",
+          "npc": "tracker2"
+        }
+      ]
     },
     {
       "title": "Fire the ballista",
       "text": "Go to the ballista by Commander Montai's camp and pick Fire. Enter the coordinates in the order the game asks for them. On a direct hit the front of the Khazard stronghold is reduced to rubble; if you miss you can simply fire again.",
-      "list": ["Height-coordinate: 0004", "X-coordinate: 0003", "Y-coordinate: 0005"],
+      "list": [
+        "Height-coordinate: 0004",
+        "X-coordinate: 0003",
+        "Y-coordinate: 0005"
+      ],
       "loc": "catabow",
       "stage": "4"
     },

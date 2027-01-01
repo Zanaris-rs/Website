@@ -1,14 +1,20 @@
 {
   "id": "haunted",
   "summary": "Veronica's fiance Ernest went into the spooky manor north of Draynor Village to ask for directions an hour ago and hasn't come back. Go in and find him.",
-  "start": { "text": "Talk to Veronica outside the gate of Draynor Manor, north of Draynor Village.", "npc": "veronica" },
+  "start": {
+    "text": "Talk to Veronica outside the gate of Draynor Manor, north of Draynor Village.",
+    "npc": "veronica"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [],
-  "recommended": ["A few free inventory spaces", "Bring a spade if you have one, to save finding the one in the manor"],
+  "recommended": [
+    "A few free inventory spaces",
+    "Bring a spade if you have one, to save finding the one in the manor"
+  ],
   "enemies": [],
   "steps": [
     {
@@ -26,18 +32,53 @@
     {
       "title": "Collect the fish food and poison",
       "text": "Pick up the Fish food on the first floor of the manor and the Poison on the ground floor. Use the poison on the fish food to make Poisoned fish food. Pick up the Spade on the ground floor too if you did not bring one.",
-      "list": ["Fish food: first floor", "Poison: ground floor", "Spade: ground floor"]
+      "list": [
+        "Fish food: first floor",
+        "Poison: ground floor",
+        "Spade: ground floor"
+      ],
+      "places": [
+        {
+          "label": "Fish food",
+          "at": [
+            3108,
+            3356,
+            1
+          ]
+        },
+        {
+          "label": "Poison",
+          "at": [
+            3097,
+            3366,
+            0
+          ]
+        },
+        {
+          "label": "Spade",
+          "at": [
+            3120,
+            3359,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Get the pressure gauge from the fountain",
       "text": "Go out into the manor grounds to the fountain. Use the Poisoned fish food on it: the piranhas eat it, die and float to the surface. Now search the fountain to take the Pressure gauge.",
-      "list": ["Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."],
+      "list": [
+        "Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."
+      ],
       "loc": "hauntedfountain"
     },
     {
       "title": "Dig up the key and get the rubber tube",
       "text": "Use the spade on the compost heap in the manor grounds to find a small Key. Back inside on the ground floor, use the key on the locked door and pick up the Rubber tube in the room behind it.",
-      "list": ["Compost heap: in the grounds, to the west of the house.", "The Rubber tube lies just inside the locked door."],
+      "list": [
+        "Compost heap: in the grounds, to the west of the house.",
+        "The Rubber tube lies just inside the locked door."
+      ],
       "loc": "hauntedcompostheap"
     },
     {
@@ -63,7 +104,11 @@
         "Go through the door west into the small room and pick up the Oil can.",
         "Go back through the same door east and climb the ladder up."
       ],
-      "at": [3092, 9755, 0]
+      "at": [
+        3092,
+        9755,
+        0
+      ]
     },
     {
       "title": "Fix the machine",
@@ -72,7 +117,9 @@
       "stage": "2"
     }
   ],
-  "rewards": ["300 coins"],
+  "rewards": [
+    "300 coins"
+  ],
   "notes": [
     "All the parts can be collected before you talk to Professor Oddenstein, but he only takes them once he has told you what is missing. He needs all three at once.",
     "The basement levers reset to up whenever you climb the ladder out of the basement, so a mistake can be undone by leaving and starting again.",

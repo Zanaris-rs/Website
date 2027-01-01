@@ -92,7 +92,12 @@
       "title": "Take the trophy to the dwarf",
       "text": "Go back to the Dwarf at the tunnel and give him the trophy when he asks if you have won.",
       "npc": "tunnel_dwarf",
-      "stage": "4"
+      "stage": "4",
+      "at": [
+        2820,
+        3487,
+        0
+      ]
     }
   ],
   "rewards": [

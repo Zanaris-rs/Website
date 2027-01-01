@@ -1,20 +1,45 @@
 {
   "id": "hunt",
   "summary": "Redbeard Frank, an old pirate in Port Sarim, knows where his late captain One-Eyed Hector hid his treasure. He will tell you, for a bottle of Karamjan rum, but the customs officers on Karamja confiscate any rum they find.",
-  "start": { "text": "Talk to Redbeard Frank on the dock outside the Rusty Anchor in Port Sarim and choose \"I'm in search of treasure.\"", "npc": "redbeard_frank" },
+  "start": {
+    "text": "Talk to Redbeard Frank on the dock outside the Rusty Anchor in Port Sarim and choose \"I'm in search of treasure.\"",
+    "npc": "redbeard_frank"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "karamja_rum", "count": 1, "note": "Buy it from Zambo's drinks shop on Karamja (30 coins). It cannot be carried past the customs officers, so it has to be smuggled in a banana crate." },
-    { "obj": "white_apron", "count": 1, "note": "Sold by Thessalia's clothes shop in Varrock. You need one in your pack or worn to get a job with Wydin, and must be wearing it to enter his back room." },
-    { "obj": "spade", "count": 1 },
-    { "obj": "coins", "count": 60, "note": "30 coins each way for the boats between Port Sarim and Karamja, plus 30 for the rum." }
+    {
+      "obj": "karamja_rum",
+      "count": 1,
+      "note": "Buy it from Zambo's drinks shop on Karamja (30 coins). It cannot be carried past the customs officers, so it has to be smuggled in a banana crate."
+    },
+    {
+      "obj": "white_apron",
+      "count": 1,
+      "note": "Sold by Thessalia's clothes shop in Varrock. You need one in your pack or worn to get a job with Wydin, and must be wearing it to enter his back room."
+    },
+    {
+      "obj": "spade",
+      "count": 1
+    },
+    {
+      "obj": "coins",
+      "count": 60,
+      "note": "30 coins each way for the boats between Port Sarim and Karamja, plus 30 for the rum."
+    }
   ],
-  "recommended": ["Some food or a weapon: the Gardener in Falador park (level 3) attacks you if he sees you digging up his flowers."],
-  "enemies": [{ "npc": "falador_gardener", "note": "Only if he is within ten squares when you dig; he attacks instead of letting you dig." }],
+  "recommended": [
+    "Some food or a weapon: the Gardener in Falador park (level 3) attacks you if he sees you digging up his flowers."
+  ],
+  "enemies": [
+    {
+      "npc": "falador_gardener",
+      "note": "Only if he is within ten squares when you dig; he attacks instead of letting you dig."
+    }
+  ],
   "steps": [
     {
       "title": "Ask Redbeard Frank about treasure",
@@ -73,16 +98,25 @@
     {
       "title": "Read the message",
       "text": "Read the Pirate message. It says: \"Visit the city of the White Knights. In the park, Saradomin points to the X which marks the spot.\" You must read it before digging will work.",
-      "stage": "2"
+      "stage": "2",
+      "anywhere": true
     },
     {
       "title": "Dig in Falador park",
       "text": "Go to the park in Falador and stand on the flower bed beside the statue of Saradomin (within one square of it). Make sure the Gardener is not nearby: if he is within ten squares he shouts \"Hey, leave off my flowers!\" and attacks you instead of letting you dig, so kill him or wait until he has wandered off. Then use your spade to dig up the treasure.",
-      "at": [2999, 3383, 0],
+      "at": [
+        2999,
+        3383,
+        0
+      ],
       "stage": "3"
     }
   ],
-  "rewards": ["450 coins", "A gold ring", "An emerald"],
+  "rewards": [
+    "450 coins",
+    "A gold ring",
+    "An emerald"
+  ],
   "notes": [
     "If you lose the Chest key before opening the chest, Redbeard Frank gives you another one.",
     "The customs officer confiscates every bottle of Karamjan rum (and sliced banana in rum) you carry if you are searched. After you have given Frank the rum, he instead recognises you as a plantation worker and does a spot inspection if you carry rum.",

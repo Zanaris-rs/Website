@@ -176,6 +176,17 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
                     {a(spotHref(step.at), step.who ? `${step.who}, ${spotText(step.at)}` : `On the map, ${spotText(step.at)}`)}
                   </span>
                 ) : null}
+                {step.places?.length ? (
+                  <span className={q.where}>
+                    {step.places.map((p, j) => (
+                      <span key={j}>
+                        {j ? " · " : ""}
+                        {a(spotHref(p.at), `${p.label}, ${spotText(p.at)}`)}
+                      </span>
+                    ))}
+                  </span>
+                ) : null}
+                {step.anywhere ? <span className={`${q.where} ${q.dim}`}>Anywhere: done from your pack.</span> : null}
               </li>
             ))}
           </ol>

@@ -87,7 +87,21 @@
         "Chisel on wolf bones: wolf bone arrowtips",
         "Arrowtips on flighted ogre arrows: ogre arrows"
       ],
-      "stage": "5"
+      "stage": "5",
+      "places": [
+        {
+          "label": "Achey trees",
+          "loc": "achey_tree"
+        },
+        {
+          "label": "Wolves",
+          "at": [
+            2607,
+            2963,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Give Rantz the arrows",
@@ -133,7 +147,12 @@
       "title": "Shoot a chompy bird",
       "text": "Wield the ogre bow and ogre arrows (make more if you need to). Place another bloated toad in the clearing and wait for the chompy to land. Only you can shoot a chompy that your toad brought in, and only with the ogre bow and ogre arrows. When it dies, use Pluck on the dead bird to get a raw chompy, some feathers and bones.",
       "npc": "chompy_bird",
-      "stage": "45"
+      "stage": "45",
+      "at": [
+        2635,
+        2966,
+        0
+      ]
     },
     {
       "title": "Show Rantz the chompy and ask about seasoning",

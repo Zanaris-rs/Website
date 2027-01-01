@@ -1,18 +1,35 @@
 {
   "id": "gobdip",
   "summary": "The goblins in the Goblin Village are arguing about what colour their armour should be, and it could easily turn into a full blown war. Help Generals Wartface and Bentnoze settle on a colour.",
-  "start": { "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim and pick \"Not very busy in here today, is it?\".", "npc": "rustyanchor_bartender" },
+  "start": {
+    "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim and pick \"Not very busy in here today, is it?\".",
+    "npc": "rustyanchor_bartender"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "goblin_armour", "count": 3, "note": "Goblin mail. Goblins and hobgoblins sometimes drop it. Two of the three get dyed." },
-    { "obj": "orangedye", "count": 1, "note": "Use red dye on yellow dye. Aggie the witch in Draynor Village makes red dye from 3 redberries and 5 coins, and yellow dye from 2 onions and 5 coins." },
-    { "obj": "bluedye", "count": 1, "note": "Aggie makes it from 2 woad leaves and 5 coins. Wyson the gardener in Falador park sells woad leaves: offer \"How about 20 coins?\" for two (15 coins gets you one)." }
+    {
+      "obj": "goblin_armour",
+      "count": 3,
+      "note": "Goblin mail. Goblins and hobgoblins sometimes drop it. Two of the three get dyed."
+    },
+    {
+      "obj": "orangedye",
+      "count": 1,
+      "note": "Use red dye on yellow dye. Aggie the witch in Draynor Village makes red dye from 3 redberries and 5 coins, and yellow dye from 2 onions and 5 coins."
+    },
+    {
+      "obj": "bluedye",
+      "count": 1,
+      "note": "Aggie makes it from 2 woad leaves and 5 coins. Wyson the gardener in Falador park sells woad leaves: offer \"How about 20 coins?\" for two (15 coins gets you one)."
+    }
   ],
-  "recommended": ["Bring all three goblin mails, dyed, on your first visit to the generals and you can finish in one trip"],
+  "recommended": [
+    "Bring all three goblin mails, dyed, on your first visit to the generals and you can finish in one trip"
+  ],
   "enemies": [],
   "steps": [
     {
@@ -27,7 +44,8 @@
       "list": [
         "Orange dye: use red dye on yellow dye.",
         "Dyeing can be done at any time, before or after talking to the generals."
-      ]
+      ],
+      "anywhere": true
     },
     {
       "title": "Offer to pick a colour",
@@ -54,7 +72,10 @@
       "stage": "4-5"
     }
   ],
-  "rewards": ["200 Crafting experience", "A gold bar"],
+  "rewards": [
+    "200 Crafting experience",
+    "A gold bar"
+  ],
   "notes": [
     "The generals say nothing useful until the Port Sarim bartender has told you the rumour.",
     "Each talk with the generals moves you on one colour, so you need to talk to them three times after agreeing to help. Either general works.",

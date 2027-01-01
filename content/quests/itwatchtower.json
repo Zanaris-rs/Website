@@ -170,7 +170,25 @@
     {
       "title": "Get past the other ogre guards",
       "text": "Other ogres guard parts of Gu'Tanoth and the skavid caves around it. The guard at the east gate wants a gold bar; use a Gold bar on him. The ogre guarding the low battlements wants \"something from the market\": pick \"But I am a friend to ogres...\", then steal a Rock cake from the ogre cake stall (Thieving level 15, and not while the stall's owner is within reach) and give it to him, after which you can climb over the battlements. The ogre at the broken bridge charges 20 coins to let you jump the gap (Agility level 25); the jump back is free.",
-      "stage": "4-10"
+      "stage": "4-10",
+      "places": [
+        {
+          "label": "Cake stall",
+          "loc": "rockcounter_withcakes"
+        },
+        {
+          "label": "Battlements guard",
+          "npc": "ogre_guard3"
+        },
+        {
+          "label": "Broken bridge",
+          "loc": "tanothjump1"
+        },
+        {
+          "label": "East gate guard",
+          "npc": "ogre_guard1"
+        }
+      ]
     },
     {
       "title": "Befriend the scared skavid",
@@ -187,7 +205,25 @@
         "\"Bidith tanath...\": answer \"Cur.\"",
         "\"Tanath gor...\": answer \"Nod.\""
       ],
-      "stage": "6"
+      "stage": "6",
+      "places": [
+        {
+          "label": "Skavid: Ig",
+          "npc": "skavidtalker1"
+        },
+        {
+          "label": "Skavid: Ar",
+          "npc": "skavidtalker2"
+        },
+        {
+          "label": "Skavid: Cur",
+          "npc": "skavidtalker3"
+        },
+        {
+          "label": "Skavid: Nod",
+          "npc": "skavidtalker4"
+        }
+      ]
     },
     {
       "title": "Answer the mad skavid",
@@ -220,7 +256,8 @@
         "Unfinished guam potion + Jangerberries",
         "Then + Ground bat bones"
       ],
-      "stage": "9"
+      "stage": "9",
+      "anywhere": true
     },
     {
       "title": "Have the wizard enchant the potion",

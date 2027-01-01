@@ -155,7 +155,8 @@
     {
       "title": "Assemble the map",
       "text": "Use any one map piece on another while you have all three to join them into the Map of Crandor.",
-      "stage": "2-6"
+      "stage": "2-6",
+      "anywhere": true
     },
     {
       "title": "Hire Ned",

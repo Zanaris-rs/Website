@@ -1,19 +1,38 @@
 {
   "id": "ball",
   "summary": "A little boy north of Taverley has kicked his ball into the garden of a scary old lady, who has locked it in her wooden shed. Get it back for him.",
-  "start": { "text": "Talk to the boy standing by the long garden just north of Taverley.", "npc": "ballboy" },
+  "start": {
+    "text": "Talk to the boy standing by the long garden just north of Taverley.",
+    "npc": "ballboy"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Be able to defeat the Witches experiment, which fights you in four forms one after another (levels 19, 30, 42 and 53)"]
+    "other": [
+      "Be able to defeat the Witches experiment, which fights you in four forms one after another (levels 19, 30, 42 and 53)"
+    ]
   },
   "items": [
-    { "obj": "cheese", "count": 1, "note": "To lure the mouse out. Bring a spare in case the witch catches you and you have to do the mouse again." },
-    { "obj": "leather_gloves", "count": 1, "note": "Worn, to open the electrified gate in the basement. Bare hands get a shock." }
+    {
+      "obj": "cheese",
+      "count": 1,
+      "note": "To lure the mouse out. Bring a spare in case the witch catches you and you have to do the mouse again."
+    },
+    {
+      "obj": "leather_gloves",
+      "count": 1,
+      "note": "Worn, to open the electrified gate in the basement. Bare hands get a shock."
+    }
   ],
-  "recommended": ["Good armour, a weapon and plenty of food for the four-form fight", "Prayer and stat-restoring potions if you have them"],
+  "recommended": [
+    "Good armour, a weapon and plenty of food for the four-form fight",
+    "Prayer and stat-restoring potions if you have them"
+  ],
   "enemies": [
-    { "npc": "shapeshifterglob", "note": "Appears in the shed. When each form dies the next one appears and attacks straight away: a spider (level 30), a bear (level 42) and a wolf (level 53). Killing the wolf ends it." }
+    {
+      "npc": "shapeshifterglob",
+      "note": "Appears in the shed. When each form dies the next one appears and attacks straight away: a spider (level 30), a bear (level 42) and a wolf (level 53). Killing the wolf ends it."
+    }
   ],
   "steps": [
     {
@@ -31,7 +50,11 @@
     {
       "title": "Read the diary",
       "text": "Go up the stairs to the first floor and pick up the Diary lying there. Read it: it explains the mouse-and-magnet lock on the back door and says the shed key is hidden in a secret compartment in the garden fountain. Keep it: reading it again after you unlock the back door protects your progress.",
-      "at": [2900, 3473, 1],
+      "at": [
+        2900,
+        3473,
+        1
+      ],
       "stage": "1"
     },
     {
@@ -49,7 +72,8 @@
     {
       "title": "Read the diary again",
       "text": "Read the Diary once more now that the back door is unlocked. This quietly saves your progress: if the witch catches you in the garden after this, you will not have to do the magnet and mouse again.",
-      "stage": "3"
+      "stage": "3",
+      "anywhere": true
     },
     {
       "title": "Get the shed key from the fountain",
@@ -70,7 +94,9 @@
       "stage": "6"
     }
   ],
-  "rewards": ["6,325 Hitpoints experience"],
+  "rewards": [
+    "6,325 Hitpoints experience"
+  ],
   "notes": [
     "If the witch catches you after the back door is unlocked but before you have read the diary again, your progress goes back to the start: you need another magnet (search the basement cupboard again), another piece of cheese and the mouse again. Reading the diary after unlocking the door prevents this.",
     "Being caught always costs you the shed key and the ball. Search the fountain again for another key; the ball stays in the shed.",

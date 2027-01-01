@@ -112,7 +112,12 @@
       "title": "Kill the Fire Warrior of Lesarkus",
       "text": "The door beside the lever now opens. Go on to the next door: when you try to open it the Fire Warrior of Lesarkus appears, says \"You will not pass!\" and blasts you back. Wield your yew bow and ice arrows and kill it. Melee, magic and other arrows do nothing. The kill only counts once you have pulled the lever.",
       "npc": "ikov_firewarrior",
-      "stage": "30"
+      "stage": "30",
+      "at": [
+        2646,
+        9866,
+        0
+      ]
     },
     {
       "title": "Help Winelda",

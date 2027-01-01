@@ -1,17 +1,32 @@
 {
   "id": "seaslug",
   "summary": "Caroline of Witchaven has heard nothing all week from her husband Kent and their son Kennith, who are working on a fishing platform out at sea. Nobody has heard from the other fishermen either, and she asks you to go out and find out what is going on.",
-  "start": { "text": "Talk to Caroline in Witchaven, on the coast east of East Ardougne.", "npc": "caroline" },
+  "start": {
+    "text": "Talk to Caroline in Witchaven, on the coast east of East Ardougne.",
+    "npc": "caroline"
+  },
   "requirements": {
     "skills": [
-      { "skill": "firemaking", "level": 30, "note": "Needed to light the dry sticks on the fishing platform." }
+      {
+        "skill": "firemaking",
+        "level": 30,
+        "note": "Needed to light the dry sticks on the fishing platform."
+      }
     ],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "swamp_tar", "count": 1, "note": "Swamp tar lies on the ground in the Lumbridge Swamp south of Lumbridge." },
-    { "obj": "pot_flour", "count": 1, "note": "Mixed with the swamp tar to make raw swamp paste." }
+    {
+      "obj": "swamp_tar",
+      "count": 1,
+      "note": "Swamp tar lies on the ground in the Lumbridge Swamp south of Lumbridge."
+    },
+    {
+      "obj": "pot_flour",
+      "count": 1,
+      "note": "Mixed with the swamp tar to make raw swamp paste."
+    }
   ],
   "recommended": [
     "A tinderbox and logs, to make a fire for warming the swamp paste (it cannot be heated on a range).",
@@ -34,7 +49,12 @@
     {
       "title": "Make swamp paste",
       "text": "Use the swamp tar on the pot of flour to make raw swamp paste (you get the empty pot back). Then use the raw swamp paste on a fire to warm it; it thickens into swamp paste. It must be a fire: a range will not do.",
-      "stage": "1-2"
+      "stage": "1-2",
+      "at": [
+        2648,
+        3355,
+        0
+      ]
     },
     {
       "title": "Give Holgart the paste",
@@ -69,8 +89,30 @@
     {
       "title": "Light the torch",
       "text": "Pick up the broken glass and the damp sticks on the ground floor of the platform. Use the broken glass on the damp sticks to dry them in the sun. With the unlit torch in your inventory, choose to rub the dry sticks together. It may take a few tries; when they catch alight your torch is lit.",
-      "list": ["Broken glass", "Damp sticks", "Unlit torch from Bailey"],
-      "stage": "6"
+      "list": [
+        "Broken glass",
+        "Damp sticks",
+        "Unlit torch from Bailey"
+      ],
+      "stage": "6",
+      "places": [
+        {
+          "label": "Broken glass",
+          "at": [
+            2765,
+            3278,
+            0
+          ]
+        },
+        {
+          "label": "Damp sticks",
+          "at": [
+            2784,
+            3289,
+            0
+          ]
+        }
+      ]
     },
     {
       "title": "Talk to Kennith again",
