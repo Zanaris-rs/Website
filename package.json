@@ -16,6 +16,7 @@
     "grounditems:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-ground-items.mts",
     "icons:update": "bash scripts/update-game-icons.sh",
     "items:update": "bash scripts/update-item-names.sh",
+    "market:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-market-items.mts",
     "scenes:update": "bash scripts/update-scenes.sh",
     "theme-art:update": "bash scripts/update-theme-art.sh",
     "shops:update": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/update-shops.mts",
