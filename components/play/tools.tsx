@@ -16,7 +16,7 @@ import { useModKey } from "@/lib/play/keys";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
-import type { WorldEntry } from "@/lib/worlds";
+import { pingLabel, pingWorld, type WorldEntry } from "@/lib/worlds";
 
 import { ThemeSection } from "./Appearance";
 import { Close, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
@@ -390,11 +390,13 @@ export function ChatPane({ ctx }: { ctx: PlayCtx }) {
 
 export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
   const [counts, setCounts] = useState<Record<number, number | null>>({});
+  const [pings, setPings] = useState<Record<number, number | null>>({});
 
   useEffect(() => {
     let live = true;
     async function poll() {
       const next: Record<number, number | null> = {};
+      const nextPing: Record<number, number | null> = {};
       await Promise.all(
         ctx.worlds.map(async (w) => {
           try {
@@ -404,9 +406,14 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
           } catch {
             next[w.id] = null;
           }
+          // After the count, so the connection is open and only the round trip is timed.
+          nextPing[w.id] = next[w.id] === null ? null : await pingWorld(w.url);
         }),
       );
-      if (live) setCounts(next);
+      if (live) {
+        setCounts(next);
+        setPings(nextPing);
+      }
     }
     void poll();
     const timer = window.setInterval(poll, 30000);
@@ -431,6 +438,7 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
                 <span className={`${s.small} ${s.dim}`}>
                   {w.region} · {w.members ? "Members" : "Free"} ·{" "}
                   {count === undefined ? "…" : count === null ? <span className={s.warn}>offline</span> : `${count} playing`}
+                  {typeof pings[w.id] === "number" ? ` · ${pingLabel(pings[w.id])}` : null}
                 </span>
               </div>
               <span className={s.psp} />

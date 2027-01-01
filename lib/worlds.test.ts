@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   clientUrl,
   parseWorldInfo,
   parseWorlds,
+  pingLabel,
+  pingWorld,
   playersLabel,
   type CountState,
 } from "./worlds";
@@ -126,5 +128,62 @@ describe("clientUrl", () => {
     expect(clientUrl("https://w1.play.zanaris.rs/", false)).toBe(
       "https://w1.play.zanaris.rs/rs2.cgi",
     );
+  });
+});
+
+describe("pingWorld", () => {
+  /** A clock that reads out the given times in order. */
+  function clock(times: number[]) {
+    return () => times.shift() ?? 0;
+  }
+  const ok = () => Promise.resolve(new Response("{}", { status: 200 }));
+
+  it("keeps the fastest of the samples", async () => {
+    const fetcher = vi.fn<typeof fetch>(ok);
+    const ms = await pingWorld("https://w1.play.zanaris.rs/", {
+      samples: 3,
+      now: clock([0, 80, 100, 142.4, 200, 260]),
+      fetcher,
+    });
+    expect(ms).toBe(42);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+    expect(fetcher.mock.calls[0][0]).toBe("https://w1.play.zanaris.rs/world.json");
+  });
+
+  it("skips samples that fail and uses the rest", async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new Error("reset"))
+      .mockResolvedValueOnce(new Response("", { status: 502 }))
+      .mockImplementation(ok);
+    const ms = await pingWorld("https://w1.play.zanaris.rs", {
+      samples: 3,
+      // Failed samples read the clock once, at the start.
+      now: clock([0, 10, 20, 90]),
+      fetcher,
+    });
+    expect(ms).toBe(70);
+  });
+
+  it("is null when the world never answers", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockRejectedValue(new Error("down"));
+    expect(await pingWorld("https://w1.play.zanaris.rs", { fetcher })).toBeNull();
+  });
+
+  it("never reports zero", async () => {
+    const ms = await pingWorld("https://w1.play.zanaris.rs", {
+      samples: 1,
+      now: clock([0, 0.2]),
+      fetcher: ok,
+    });
+    expect(ms).toBe(1);
+  });
+});
+
+describe("pingLabel", () => {
+  it("shows dots while measuring, a dash when unanswered, else milliseconds", () => {
+    expect(pingLabel(undefined)).toBe("...");
+    expect(pingLabel(null)).toBe("-");
+    expect(pingLabel(42)).toBe("42\u00a0ms");
   });
 });
