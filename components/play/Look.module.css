@@ -86,3 +86,22 @@
 .sheet .grip {
   display: none;
 }
+
+/* The worlds, popped over the game pane from its globe: a glance, not a pane. */
+.worldsPop {
+  display: flex;
+  flex-direction: column;
+  max-height: min(520px, calc(100vh - 80px));
+  padding-bottom: 8px;
+}
+
+.worldsPop > button {
+  align-self: flex-start;
+  margin: 6px 10px 0;
+}
+
+.worldsPopBody {
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 10px 0;
+}

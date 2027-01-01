@@ -77,6 +77,7 @@ import {
 } from "@/lib/play/layout";
 import { type Look as LookTrail, linkGoes, lookAt, lookBox, lookOpen, lookReplace, lookStep } from "@/lib/play/look";
 import Look from "./Look";
+import lk from "./Look.module.css";
 import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
 import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
@@ -172,6 +173,8 @@ type Menu =
   | { kind: "seam"; splitId: string; x: number; y: number }
   /** The Look's Keep, right-clicked: where to keep it. */
   | { kind: "keep"; x: number; y: number }
+  /** The worlds, over the game pane from its globe: a look, not a pane. */
+  | { kind: "worlds"; x: number; y: number }
   /** A phone's list of everything, from the bar. */
   | { kind: "places" }
   /** The bar's Theme menu. */
@@ -2390,7 +2393,19 @@ export default function PlayApp(props: Props) {
                 Full screen
               </button>
             ) : null}
-            <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
+            <button
+              type="button"
+              className={s.iconBtn}
+              data-menu-trigger
+              aria-haspopup="dialog"
+              aria-expanded={menu?.kind === "worlds"}
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenu((m) => (m?.kind === "worlds" ? null : { kind: "worlds", x: r.right - 360, y: r.bottom }));
+              }}
+              title="Worlds: see them and switch"
+              aria-label="Worlds"
+            >
               <img src={iconFor("worlds")} alt="" />
             </button>
             {restoreBtn}
@@ -3230,6 +3245,17 @@ export default function PlayApp(props: Props) {
       {menu?.kind === "entry" ? entryMenu(menu) : null}
       {menu?.kind === "trail" ? trailMenu(menu) : null}
       {menu?.kind === "seam" ? seamMenu(menu) : null}
+      {menu?.kind === "worlds" ? (
+        <div className={`${s.menu} ${lk.worldsPop}`} data-menu role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, 360), top: menu.y + 4, width: 360 }}>
+          <div className={s.menuH}>Worlds</div>
+          <div className={lk.worldsPopBody}>
+            <WorldsPane ctx={ctx} />
+          </div>
+          <button type="button" className={s.linkBtn} onClick={() => open("worlds", { how: "pane" })}>
+            Keep the worlds as a pane
+          </button>
+        </div>
+      ) : null}
       {menu?.kind === "keep" ? (
         <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
           <div className={s.menuH}>Keep it</div>
