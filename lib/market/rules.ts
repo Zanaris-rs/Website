@@ -47,7 +47,6 @@ function cleanNote(raw: unknown): string | null {
   if (raw === undefined || raw === null) return "";
   if (typeof raw !== "string") return null;
   const note = raw.trim();
-  // eslint-disable-next-line no-control-regex
   if (note.length > NOTE_MAX || /[\u0000-\u001f\u007f]/.test(note)) return null;
   return note;
 }
@@ -87,7 +86,6 @@ export function checkEdit(body: unknown): Checked<"edit", EditInput> {
 export function checkReason(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const reason = raw.trim();
-  // eslint-disable-next-line no-control-regex
   if (reason.length < 1 || reason.length > REASON_MAX || /[\u0000-\u001f\u007f]/.test(reason)) return null;
   return reason;
 }
