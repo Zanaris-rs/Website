@@ -3,7 +3,12 @@
   "summary": "The magi of East Ardougne have reopened the Well of Voyage, an ancient portal to the west. King Lathas sends you through it to the elven woods of Isafdar to find and kill his brother, King Tyras, with the help of the elf Lord Iorwerth.",
   "start": {
     "text": "After finishing Underground Pass, a King's messenger finds you a few minutes after you next log in and hands you King Lathas's summons. Then talk to King Lathas on the first floor of his castle in East Ardougne.",
-    "npc": "regicide_kings_messenger"
+    "npc": "regicide_kings_messenger",
+    "at": [
+      2578,
+      3293,
+      1
+    ]
   },
   "requirements": {
     "skills": [
