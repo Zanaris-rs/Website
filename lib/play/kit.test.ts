@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { homeWorldAction, homeWorldNote, readHomeWorld, type KitHomeWorld } from "./kit";
+import { homeWorldAction, homeWorldNote, readHomeWorld, readUpdate, type KitHomeWorld } from "./kit";
 
 const world = (over: Partial<KitHomeWorld>): KitHomeWorld => ({ status: "stopped", url: null, reason: null, revision: 289, wanted: false, progress: null, ...over });
 
@@ -47,5 +47,20 @@ describe("the world's state in words", () => {
     expect(homeWorldAction(world({ status: "failed" }))).toBe("retry");
     expect(homeWorldAction(world({ status: "starting" }))).toBeNull();
     expect(homeWorldAction(null)).toBeNull();
+  });
+});
+
+describe("readUpdate", () => {
+  it("keeps the kit's label and tooltip", () => {
+    expect(readUpdate({ label: "Update 0.9.6" })).toEqual({ label: "Update 0.9.6" });
+    expect(readUpdate({ label: "Restart to Update", title: "Installs when you quit" })).toEqual({ label: "Restart to Update", title: "Installs when you quit" });
+  });
+
+  it("shows no button for nothing or nonsense", () => {
+    for (const raw of [null, undefined, "Update", 3, {}, { label: "" }, { label: "  " }, { label: 7 }]) expect(readUpdate(raw)).toBeNull();
+  });
+
+  it("keeps a long label from taking the bar", () => {
+    expect(readUpdate({ label: "x".repeat(500), title: "y".repeat(500) })).toEqual({ label: "x".repeat(40), title: "y".repeat(120) });
   });
 });

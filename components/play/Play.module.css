@@ -278,6 +278,12 @@
   background: var(--tab-down) !important;
 }
 
+/* The kit's own update, where its game windows have it in their tab bar. Only in the kit. */
+.updateBtn {
+  flex: none;
+  height: 32px;
+}
+
 .themeBtnText {
   display: flex;
   flex-direction: column;

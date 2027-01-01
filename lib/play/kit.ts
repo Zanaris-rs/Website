@@ -6,8 +6,9 @@
  * its preload puts on the window as `window.zanarisKit`, and only on this
  * page. In a browser there is none and nothing here changes anything.
  *
- * What it adds today is your home server: a world the kit runs on this
- * computer, listed beside the site's own worlds. The types are the kit's
+ * What it adds today is your home server, a world the kit runs on this
+ * computer listed beside the site's own worlds, and the kit's own update,
+ * whose button sits in the bar where the kit's game windows have theirs. The types are the kit's
  * (`src/shared/app.ts` in Zanaris-kit), copied field for field.
  */
 
@@ -38,6 +39,19 @@ export type ZanarisKit = {
     onChange(cb: (world: KitHomeWorld) => void): () => void;
   };
   openHomeServer(): Promise<void>;
+  /** Absent in a kit older than 0.9.6. */
+  update?: {
+    get(): Promise<KitUpdate | null>;
+    /** The kit's update dialog: download, restart, or try again. */
+    press(): Promise<void>;
+    onChange(cb: (update: KitUpdate | null) => void): () => void;
+  };
+};
+
+/** The kit's update button: "Update 0.9.6", "Updating 40%", "Restart to Update", "Update failed". */
+export type KitUpdate = {
+  label: string;
+  title?: string;
 };
 
 /** The id the home server's world goes by. The site's worlds count from 1. */
@@ -110,4 +124,14 @@ export function homeWorldAction(world: KitHomeWorld | null): "download" | "retry
   if (world.status === "missing") return "download";
   if (world.status === "failed") return "retry";
   return null;
+}
+
+/** The kit's update button, checked like everything else from the bridge; null for none or nonsense. */
+export function readUpdate(raw: unknown): KitUpdate | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.label !== "string" || r.label.trim() === "") return null;
+  const update: KitUpdate = { label: r.label.slice(0, 40) };
+  if (typeof r.title === "string" && r.title !== "") update.title = r.title.slice(0, 120);
+  return update;
 }
