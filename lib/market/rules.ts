@@ -1,6 +1,6 @@
 import { itemName } from "@/lib/items/names";
 
-import { listableId } from "./items";
+import { listableId, searchListable } from "./items";
 
 /**
  * The market's rules as the website keeps them: what a listing may say, how
@@ -160,4 +160,37 @@ export function agoText(iso: string, now: number): string {
 export function presenceText(presence: Presence, now: number): string {
   if (presence.kind === "online") return `Online · World ${presence.world}`;
   return presence.since === null ? "Offline" : `Offline · ${agoText(presence.since, now)}`;
+}
+
+export type Board = { q: string; side: Side | "all"; item: number | null };
+
+/** What a board's address asks for: a search, a side, one item. What cannot be used is dropped. */
+export function readBoard(params: URLSearchParams): Board {
+  const rawSide = params.get("side");
+  const rawItem = params.get("item");
+  const itemNumber = rawItem !== null && /^\d{1,5}$/.test(rawItem) ? Number(rawItem) : null;
+  return {
+    q: (params.get("q") ?? "").trim().slice(0, 64),
+    side: rawSide === "sell" || rawSide === "buy" ? rawSide : "all",
+    item: itemNumber === null ? null : listableId(itemNumber),
+  };
+}
+
+/** How many items a name search narrows the board to. */
+export const SEARCH_ITEMS = 200;
+
+/**
+ * The read a board needs, or null when its search names no item (so there is
+ * nothing to ask). One item's market comes whole, both sides.
+ */
+export function boardQuery(board: Board): { item?: number; side?: Side; items?: number[]; limit?: number } | null {
+  if (board.item !== null) return { item: board.item, limit: 200 };
+  const query: { side?: Side; items?: number[] } = {};
+  if (board.side !== "all") query.side = board.side;
+  if (board.q !== "") {
+    const items = searchListable(board.q, SEARCH_ITEMS);
+    if (items.length === 0) return null;
+    query.items = items;
+  }
+  return query;
 }

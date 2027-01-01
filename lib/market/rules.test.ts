@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   agoText,
+  boardQuery,
+  readBoard,
   checkEdit,
   checkOffer,
   checkReason,
@@ -156,5 +158,41 @@ describe("presence", () => {
     expect(agoText("2027-01-01T11:45:00.000Z", now)).toBe("15 minutes ago");
     expect(agoText("2027-01-01T11:00:00.000Z", now)).toBe("1 hour ago");
     expect(agoText("2026-12-29T12:00:00.000Z", now)).toBe("3 days ago");
+  });
+});
+
+describe("readBoard", () => {
+  const read = (qs: string) => readBoard(new URLSearchParams(qs));
+
+  it("reads the whole board with nothing asked", () => {
+    expect(read("")).toEqual({ q: "", side: "all", item: null });
+  });
+
+  it("reads a side, a search and an item", () => {
+    expect(read("side=buy&q=%20lobster%20")).toEqual({ q: "lobster", side: "buy", item: null });
+    expect(read("item=380")).toEqual({ q: "", side: "all", item: 379 });
+  });
+
+  it("drops what it cannot use", () => {
+    expect(read("side=swap&item=995")).toEqual({ q: "", side: "all", item: null });
+    expect(read(`q=${"x".repeat(80)}`).q).toHaveLength(64);
+  });
+});
+
+describe("boardQuery", () => {
+  it("narrows by the items a search finds", () => {
+    const query = boardQuery({ q: "lobster", side: "sell", item: null });
+    expect(query).not.toBeNull();
+    expect(query!.side).toBe("sell");
+    expect(query!.items).toContain(379);
+    expect(query!.item).toBeUndefined();
+  });
+
+  it("is null for a search that finds no item", () => {
+    expect(boardQuery({ q: "zzzzzz", side: "all", item: null })).toBeNull();
+  });
+
+  it("asks for one item's whole market", () => {
+    expect(boardQuery({ q: "", side: "all", item: 379 })).toEqual({ item: 379, limit: 200 });
   });
 });
