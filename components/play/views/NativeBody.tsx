@@ -25,6 +25,8 @@ const XpCalcView = dynamic(() => import("../calc/XpCalcView"), { ssr: false, loa
 const CombatCalcView = dynamic(() => import("../calc/CombatCalcView"), { ssr: false, loading });
 const GroundItemsView = dynamic(() => import("./GroundItemsView"), { ssr: false, loading });
 const ShopsView = dynamic(() => import("./ShopsView"), { ssr: false, loading });
+const DropsView = dynamic(() => import("./DropsView"), { ssr: false, loading });
+const QuestsView = dynamic(() => import("./QuestsView"), { ssr: false, loading });
 
 /** The kinds of view the app draws itself; every other address frames its page. */
 export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
@@ -41,6 +43,8 @@ export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
   "map",
   "grounditems",
   "shops",
+  "drops",
+  "quests",
   "xpcalc",
   "combatcalc",
   "news",
@@ -73,6 +77,10 @@ export default function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx
       return <GroundItemsView ctx={ctx} />;
     case "shops":
       return <ShopsView ctx={ctx} />;
+    case "drops":
+      return <DropsView ctx={ctx} />;
+    case "quests":
+      return <QuestsView ctx={ctx} />;
     case "xpcalc":
       return <XpCalcView ctx={ctx} />;
     case "combatcalc":

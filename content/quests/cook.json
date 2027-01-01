@@ -1,0 +1,108 @@
+{
+  "id": "cook",
+  "summary": "It is the Duke of Lumbridge's birthday and his cook has forgotten to buy the ingredients for the birthday cake. He needs a bucket of milk, an egg and a pot of flour, fast.",
+  "start": {
+    "text": "Talk to the Cook in the kitchen on the ground floor of Lumbridge Castle.",
+    "npc": "cook"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "bucket_milk",
+      "count": 1,
+      "note": "Use an empty bucket on a cow, for example in the cow field east of the River Lum, to get a bucket of milk. Any cow will do."
+    },
+    {
+      "obj": "egg",
+      "count": 1,
+      "note": "Eggs lie on the ground in the chicken pen at the farm north of Lumbridge."
+    },
+    {
+      "obj": "pot_flour",
+      "count": 1,
+      "note": "Pick wheat for grain, put the grain in the hopper on the top floor of the windmill north-west of Lumbridge and operate the hopper controls, then use an empty pot on the flour bin on the ground floor. An empty pot lies in the castle kitchen."
+    }
+  ],
+  "recommended": [],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to the Cook",
+      "text": "Talk to the Cook in Lumbridge Castle's kitchen. Choose \"What's wrong?\", then \"Yes, I'll help you.\" He asks for milk, an egg and flour.",
+      "npc": "cook",
+      "stage": "0"
+    },
+    {
+      "title": "Gather the ingredients",
+      "text": "Get a bucket of milk, an egg and a pot of flour. You can carry them one or two at a time, but the Cook only takes them when you have all three with you at once. For milk, use an empty bucket on a cow. For flour, pick some wheat to get grain, climb to the top floor of the windmill, use the grain on the hopper, operate the hopper controls, then go down to the ground floor and use an empty pot on the flour bin.",
+      "list": [
+        "A bucket of milk",
+        "An egg",
+        "A pot of flour"
+      ],
+      "stage": "1",
+      "places": [
+        {
+          "label": "Cows",
+          "at": [
+            3258,
+            3270,
+            0
+          ]
+        },
+        {
+          "label": "Eggs",
+          "at": [
+            3229,
+            3299,
+            0
+          ]
+        },
+        {
+          "label": "Wheat field",
+          "at": [
+            3162,
+            3300,
+            0
+          ]
+        },
+        {
+          "label": "Windmill",
+          "at": [
+            3167,
+            3305,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bring them to the Cook",
+      "text": "Talk to the Cook with all three ingredients in your inventory. He takes them, bakes the cake and the quest is complete.",
+      "npc": "cook",
+      "stage": "1"
+    }
+  ],
+  "rewards": [
+    "300 Cooking experience",
+    "Use of the Cook's range in Lumbridge Castle, where food burns less often"
+  ],
+  "notes": [
+    "Before the quest is finished, the Cook stops you using his range.",
+    "The cake on the quest complete scroll is only a picture; you are not given a cake.",
+    "You can milk any cow here by using an empty bucket on it, not only a dairy cow."
+  ],
+  "sources": [
+    "scripts/quests/quest_cook/scripts/quest_cook.rs2",
+    "scripts/quests/quest_cook/scripts/cook_journal.rs2",
+    "scripts/areas/area_lumbridge/scripts/cook.rs2",
+    "scripts/npc/scripts/cow_milking.rs2",
+    "scripts/general_use/scripts/windmills.rs2",
+    "scripts/general_use/configs/hopper.loc",
+    "scripts/skill_cooking/scripts/cooking.rs2"
+  ]
+}

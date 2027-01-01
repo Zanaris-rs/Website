@@ -1,0 +1,307 @@
+{
+  "id": "tbwt",
+  "summary": "Trufitus has found that Tai Bwo Wannai was never cursed. Timfraku, the village chief, asks you to take the good news to his three sons, Tamayu, Tinsay and Tiadeche, and bring them home. Each son refuses to return until you have helped him with something.",
+  "start": {
+    "text": "Talk to Timfraku, Chief of Tai Bwo Wannai, on the first floor of his hut in Tai Bwo Wannai Village on Karamja.",
+    "npc": "tbwt_timfraku"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "fishing",
+        "level": 5,
+        "note": "To net Karambwanji in the Holy Lake."
+      },
+      {
+        "skill": "cooking",
+        "level": 30,
+        "note": "To cook Jogre bones covered in Karambwanji paste."
+      }
+    ],
+    "quests": [
+      "junglepotion"
+    ],
+    "other": [
+      "Members only.",
+      "Be able to kill a level 53 Jogre for its bones.",
+      "A Ranged or Magic attack for killing monkeys; during the quest monkeys dodge every melee attack."
+    ]
+  },
+  "items": [
+    {
+      "obj": "net",
+      "count": 1,
+      "note": "A small fishing net, for catching Karambwanji."
+    },
+    {
+      "obj": "pestle_and_mortar",
+      "count": 1,
+      "note": "For grinding Karambwanji and Karambwan into paste."
+    },
+    {
+      "obj": "banana",
+      "count": 1,
+      "note": "Bananas grow on trees all over Karamja."
+    },
+    {
+      "obj": "karamja_rum",
+      "count": 1,
+      "note": "Sold at the drinks shop in Musa Point on Karamja. The customs officer takes rum off you when you leave Karamja, so buy it on the island."
+    },
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "To slice the banana. A spear, sword or dagger also works."
+    },
+    {
+      "obj": "seaweed",
+      "count": 1,
+      "note": "For Tinsay's sandwich."
+    },
+    {
+      "obj": "iron_spear",
+      "count": 1,
+      "note": "Any unpoisoned spear except bronze: iron, steel, mithril, adamant, rune or dragon. It is smeared with Karambwan poison and given to Tamayu. No shop sells spears before the quest is finished."
+    },
+    {
+      "obj": "4dose1agility",
+      "count": 1,
+      "note": "Tamayu needs four doses of Agility potion in total; any mix of potions adding up to four doses works."
+    }
+  ],
+  "recommended": [
+    "A tinderbox and Firemaking 30 to burn the Jogre bones. Without them, use the bones on a furnace, or cast Superheat Item on them.",
+    "Food and a ranged weapon with ammunition for the monkeys and Jogres.",
+    "The quest journal says you need Agility 15, but no Agility level is checked in the quest's scripts."
+  ],
+  "enemies": [
+    {
+      "npc": "jogre",
+      "note": "Level 53. Kill one for Jogre bones."
+    },
+    {
+      "npc": "monkey",
+      "note": "Kill one with Ranged or Magic for a monkey corpse; melee attacks always miss while the quest is running."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Timfraku",
+      "text": "Talk to Timfraku. Pick any answer to \"Who dares set foot in my hut?\"; the title you choose is what he calls you for the rest of the quest. Then choose \"Trufitus sent me.\" (this only appears if you have finished Jungle Potion) and tell him the news. Pick any of the next options, then choose \"Yes\" to start Tai Bwo Wannai Trio.",
+      "npc": "tbwt_timfraku",
+      "stage": "0-2"
+    },
+    {
+      "title": "Meet the three sons",
+      "text": "Find each son and give him the news: Tamayu hunts in the jungle south-east of the village, Tinsay sits in the far south-west of Karamja, and Tiadeche fishes on the east coast. Tamayu will not return until he has slain the Shaikahan, Tinsay wants materials to \"repair the tribal statue\", starting with banana in Karamjan rum, and Tiadeche will not return until he has caught a Karambwan. The tasks depend on each other, so do them in the order below.",
+      "list": [
+        "Tamayu: slay the Shaikahan",
+        "Tinsay: banana in Karamjan rum",
+        "Tiadeche: catch a Karambwan"
+      ],
+      "stage": "3",
+      "places": [
+        {
+          "label": "Tamayu",
+          "at": [
+            2844,
+            3042,
+            0
+          ]
+        },
+        {
+          "label": "Tinsay",
+          "at": [
+            2764,
+            2976,
+            0
+          ]
+        },
+        {
+          "label": "Tiadeche",
+          "at": [
+            2912,
+            3118,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Give Tinsay the banana in rum",
+      "text": "Use a knife on a banana to slice it, then use the sliced banana on Karamjan rum. (A whole banana stuffed in the bottle is no good: Tinsay says it is blocking the neck.) Use the sliced banana in Karamjan rum on Tinsay, or answer \"Yes.\" when he asks if you have it. He drinks it and asks for a seaweed in monkey skin sandwich next. Leave that for later; you can't get monkey skin yet.",
+      "npc": "tbwt_tinsay",
+      "stage": "3"
+    },
+    {
+      "title": "Win over Lubufu",
+      "text": "Talk to Lubufu, the old fisherman on the coast just south of Brimhaven. He tells you to go away; pick any option. Wait a few seconds (if you talk to him straight away he just shoos you off again), then talk to him again and choose \"Talk about him...\", then \"How old are you?\", then \"I could help collect the bait.\", then \"You sound like you could do with the help.\" He reveals that Karambwan feed only on Karambwanji, which shoal in the Holy Lake south of Tai Bwo Wannai, and asks for 20.",
+      "npc": "tbwt_lubufu",
+      "stage": "3"
+    },
+    {
+      "title": "Net Karambwanji",
+      "text": "Fish with a small fishing net at the Karambwanji shoals in the Holy Lake, south of Tai Bwo Wannai. Catch at least 23: 20 for Lubufu, one to bait a vessel and at least one for paste. Some casts bring up shrimps instead.",
+      "stage": "3",
+      "at": [
+        2801,
+        3010,
+        0
+      ]
+    },
+    {
+      "title": "Become Lubufu's apprentice",
+      "text": "Give Lubufu 20 raw Karambwanji; you can hand them over a few at a time. Then keep talking to him and ask three questions from his list, for example \"What is a Karambwan?\", \"What do you do with your Karambwan?\" and \"What does Karambwan taste like?\" After the third he asks you to be his apprentice. Choose \"Yes!\" He teaches you to fish for Karambwan and gives you a Karambwan vessel.",
+      "npc": "tbwt_lubufu",
+      "stage": "3"
+    },
+    {
+      "title": "Help Tiadeche catch a Karambwan",
+      "text": "Use a raw Karambwanji on the Karambwan vessel to bait it, then use the baited vessel on Tiadeche. He catches a Karambwan and offers you his first catch; choose \"Yes\". He then asks you to take a Karambwan vessel to his brother Tinsay so that Tinsay can write crafting instructions, but he keeps yours.",
+      "npc": "tbwt_tiadeche",
+      "stage": "3"
+    },
+    {
+      "title": "Make a Karambwan-poisoned spear",
+      "text": "Cook the raw Karambwan on a fire or range. Until the quest is finished you can only cook it poorly, which is what you want. Use a pestle and mortar on the poorly cooked Karambwan to make poisonous Karambwan paste, then use the paste on your iron (or better) spear.",
+      "stage": "3",
+      "at": [
+        2789,
+        3048,
+        0
+      ]
+    },
+    {
+      "title": "Go on a hunt, then prepare Tamayu",
+      "text": "Talk to Tamayu and choose \"When will you succeed?\", then \"Yes\", to follow him on a hunt. He fails, and afterwards tells you what is wrong. Only after you have watched a hunt will he accept spears and potions. Then use the Karambwan-poisoned spear on Tamayu, and use Agility potions on him until he has drunk four doses. He needs all three: a spear better than bronze, Karambwan poison on it, and four doses of Agility potion.",
+      "npc": "tbwt_tamayu",
+      "stage": "3"
+    },
+    {
+      "title": "Watch Tamayu slay the Shaikahan",
+      "text": "Talk to Tamayu again and choose \"Take me on your next hunt for the Shaikahan\". With the right spear and enough Agility potion, he kills the Shaikahan this time. Talk to him afterwards; he agrees to return to the village.",
+      "npc": "tbwt_tamayu",
+      "stage": "3"
+    },
+    {
+      "title": "Make the seaweed sandwich",
+      "text": "Kill a monkey with Ranged or Magic to get a monkey corpse. Use the corpse on Tamayu and he skins it for you, now that you have helped him. Use seaweed on the monkey skin to make a seaweed in monkey skin sandwich, and use it on Tinsay. He eats it and then asks for burnt Jogre bones marinated in Karambwanji.",
+      "npc": "tbwt_tinsay",
+      "stage": "3"
+    },
+    {
+      "title": "Make the marinated Jogre bones",
+      "text": "Kill a Jogre for Jogre bones. Burn them: use a tinderbox on them (Firemaking 30; you light them on the ground and pick up the burnt bones after the fire goes out), use them on a furnace, or cast Superheat Item on them. Grind a raw Karambwanji with a pestle and mortar to make raw Karambwanji paste and use it on the burnt Jogre bones. Then cook them on a fire or range (Cooking 30). Use raw paste: cooked Karambwanji paste explodes in the fire.",
+      "list": [
+        "Burn the Jogre bones",
+        "Grind a raw Karambwanji into paste",
+        "Use the raw paste on the burnt bones",
+        "Cook them on a fire or range"
+      ],
+      "stage": "3",
+      "places": [
+        {
+          "label": "Jogres",
+          "at": [
+            2924,
+            3056,
+            0
+          ]
+        },
+        {
+          "label": "Fire in Tai Bwo Wannai",
+          "at": [
+            2789,
+            3048,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Give Tinsay the bones",
+      "text": "Use the burnt Jogre bones marinated in Karambwanji on Tinsay, or answer \"Yes.\" when he asks for them. His craving satisfied, he agrees to return to the village.",
+      "npc": "tbwt_tinsay",
+      "stage": "3"
+    },
+    {
+      "title": "Get the crafting manual",
+      "text": "Tiadeche kept your vessel, so talk to Lubufu and choose \"Actually, I've lost my Karambwan vessel.\" (this option only appears if you have no vessel). Lubufu gives you another. Use it on Tinsay and he sketches a Karambwan vessel crafting manual, keeping the vessel.",
+      "npc": "tbwt_tinsay",
+      "stage": "3"
+    },
+    {
+      "title": "Give Tiadeche the manual",
+      "text": "Give the crafting manual to Tiadeche. He agrees to return to the village once you have helped his brothers.",
+      "npc": "tbwt_tiadeche",
+      "stage": "3"
+    },
+    {
+      "title": "Return to Timfraku",
+      "text": "With all three sons helped, talk to Timfraku. Pick any answer; he gives you 2000 coins and the quest is complete.",
+      "npc": "tbwt_timfraku",
+      "stage": "4-5"
+    },
+    {
+      "title": "Collect the sons' rewards",
+      "text": "After the quest, talk to Tamayu, Tinsay and Tiadeche, who are now back in Tai Bwo Wannai. Each trains you and gives you a reward.",
+      "stage": "6",
+      "places": [
+        {
+          "label": "Tamayu",
+          "npc": "tbwt_tamayu_final"
+        },
+        {
+          "label": "Tinsay",
+          "npc": "tbwt_tinsay_final"
+        },
+        {
+          "label": "Tiadeche",
+          "npc": "tbwt_tiadeche_final"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    "2000 coins, from Timfraku",
+    "1500 Fishing experience, and a Karambwan vessel, when Lubufu takes you on as his apprentice",
+    "From Tamayu after the quest: 2500 Attack and 2500 Strength experience and a Karambwan-poisoned rune spear; he then sells Karambwan-poisoned spears",
+    "From Tinsay after the quest: 5000 Cooking experience, permission to pray at the tribal statue in the village, and the ability to cook Karambwan thoroughly",
+    "From Tiadeche after the quest: 5000 Fishing experience; he then sells raw Karambwan and Karambwan vessels",
+    "Permission to go through the bamboo doors in Tai Bwo Wannai",
+    "The ability to fish for Karambwan with a baited Karambwan vessel (65 Fishing), taught by Lubufu"
+  ],
+  "notes": [
+    "Only one raw Karambwan is handed to you during the quest, and raw Karambwan can burn. If you burn it, the only other way to get one before the quest is finished is to catch it yourself with a baited Karambwan vessel at a Karambwan fishing spot, such as the one where Tiadeche fishes, which needs 65 Fishing. If you declined Tiadeche's first catch, he gives you one the next time you talk to him.",
+    "Tamayu judges the last spear you gave him. A Karambwan-poisoned bronze spear or an iron spear without the poison will not do; it must be one non-bronze spear with the Karambwan poison on it. A spear already poisoned with ordinary weapon poison cannot take the Karambwan paste.",
+    "Tamayu will not skin a monkey until he has slain the Shaikahan, so Tinsay's second task has to wait.",
+    "Tinsay will not make the crafting manual until his own three tasks are done.",
+    "Lubufu only gives you the replacement-vessel option while you have no vessel in your inventory.",
+    "After the quest Lubufu is furious that you have broken his monopoly and won't let you fish at his spot.",
+    "Tiadeche says he teaches you to cook Karambwan properly, but in these scripts the option to cook Karambwan thoroughly is unlocked by claiming Tinsay's reward, not Tiadeche's."
+  ],
+  "sources": [
+    "scripts/quests/quest_tbwt/scripts/quest_tbwt.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_journal.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_tamayu.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_tinsay.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_tiadeche.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_lubufu.rs2",
+    "scripts/quests/quest_tbwt/scripts/tbwt_jogre_bones.rs2",
+    "scripts/quests/quest_tbwt/scripts/monkey.rs2",
+    "scripts/quests/quest_tbwt/configs/quest_tbwt.constant",
+    "scripts/areas/area_karamja/scripts/tbwt_timfraku.rs2",
+    "scripts/areas/area_karamja/scripts/tbwt_tamayu_final.rs2",
+    "scripts/areas/area_karamja/scripts/tbwt_tinsay_final.rs2",
+    "scripts/areas/area_karamja/scripts/tbwt_tiadeche_final.rs2",
+    "scripts/areas/area_karamja/configs/karamja.inv",
+    "scripts/skill_fishing/scripts/fishing_spots/tbwt.rs2",
+    "scripts/skill_cooking/scripts/cooking.rs2",
+    "scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow",
+    "scripts/skill_combat/scripts/weapon_poison.rs2",
+    "scripts/skill_combat/configs/melee/spears.obj",
+    "scripts/skill_firemaking/scripts/firemaking.rs2",
+    "scripts/skill_smithing/scripts/smelting/smelting.rs2",
+    "scripts/skill_magic/scripts/spells/superheat.rs2"
+  ]
+}

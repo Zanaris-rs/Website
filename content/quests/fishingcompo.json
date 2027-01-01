@@ -1,0 +1,127 @@
+{
+  "id": "fishingcompo",
+  "summary": "The Mountain Dwarves won't let strangers use their tunnel under White Wolf Mountain. They are after the gold trophy awarded at the Hemenster fishing competition, and they have a pass to enter it, but dwarves make poor fishermen.",
+  "start": {
+    "text": "Talk to the Dwarf at either end of the tunnel under White Wolf Mountain, between Catherby and Taverley.",
+    "npc": "tunnel_dwarf",
+    "at": [
+      2820,
+      3487,
+      0
+    ]
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "fishing",
+        "level": 10,
+        "note": "Checked when you fish in the competition."
+      }
+    ],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "fishing_rod",
+      "count": 1,
+      "note": "For fishing in the competition."
+    },
+    {
+      "obj": "spade",
+      "count": 1,
+      "note": "To dig red vine worms out of the red vines in McGrubor's Wood."
+    },
+    {
+      "obj": "garlic",
+      "count": 1,
+      "note": "To drive the Sinister Stranger away from the best spot. You can take a clove from the cupboard on the first floor of Morgan's house in Draynor Village."
+    },
+    {
+      "obj": "coins",
+      "count": 5,
+      "note": "The competition entry fee."
+    }
+  ],
+  "recommended": [
+    "A few pieces of ordinary fishing bait as a fallback, though they will not catch a winning fish."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to the Mountain Dwarf",
+      "text": "Talk to the Dwarf by the stairs at either end of the White Wolf Mountain tunnel. Choose \"I was just wondering what was down those stairs?\", then \"Why not?\", then \"If you were my friend I wouldn't mind.\", then \"Well, let's be friends!\", then \"And how am I meant to do that?\". He explains the dwarves want the Hemenster fishing trophy. Choose \"Fortunately I'm alright at fishing!\" and he gives you a fishing competition pass.",
+      "npc": "tunnel_dwarf",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Grandpa Jack for hints",
+      "text": "This is optional but explains the trick. Talk to Grandpa Jack in his house near Hemenster and choose \"Are you entering the fishing competition?\", then \"I don't suppose you could give me any hints?\" He tells you that big carp live by the outflow pipes and bite on red vine worms from McGrubor's Wood.",
+      "npc": "grandpa_jack",
+      "stage": "1"
+    },
+    {
+      "title": "Dig up red vine worms",
+      "text": "McGrubor's Wood is north of Hemenster. The Forester won't let you through the gate, so squeeze through the loose railing in the fence instead. Dig among the red vines with a spade in your inventory to find red vine worms. Get a few.",
+      "loc": "mcgruborlooserailing",
+      "stage": "1"
+    },
+    {
+      "title": "Enter the competition",
+      "text": "Go to the gate of the Hemenster fishing competition and show Morris your pass. Inside, talk to Bonzo and choose \"I'll enter the competition please.\" Pay the 5 coins. Bonzo puts you in the spot by the willow tree and the Sinister Stranger by the pipes.",
+      "npc": "bonzo",
+      "stage": "1"
+    },
+    {
+      "title": "Stash the garlic in the pipe",
+      "text": "Before you catch any fish, use your garlic on the outflow pipe. The Sinister Stranger can't stand the smell and moves to the willow tree spot, and Bonzo tells you to take the spot beside the pipes. (If you put the garlic in the pipe before paying Bonzo, this happens as soon as he hands out places.)",
+      "loc": "garlicpipe",
+      "stage": "2"
+    },
+    {
+      "title": "Catch a giant carp",
+      "text": "Fish at the spot beside the pipes with your fishing rod and red vine worms in your inventory. Red vine worms are used before ordinary bait, and at this spot they catch a giant carp. After three catches, or whenever you talk to Bonzo after catching a fish, Bonzo takes your catch. If it includes a giant carp you win and are given the Hemenster fishing trophy.",
+      "at": [
+        2637,
+        3444,
+        0
+      ],
+      "stage": "3"
+    },
+    {
+      "title": "Take the trophy to the dwarf",
+      "text": "Go back to the Dwarf at the tunnel and give him the trophy when he asks if you have won.",
+      "npc": "tunnel_dwarf",
+      "stage": "4",
+      "at": [
+        2820,
+        3487,
+        0
+      ]
+    }
+  ],
+  "rewards": [
+    "2437 Fishing experience",
+    "Use of the Mountain Dwarves' tunnel under White Wolf Mountain"
+  ],
+  "notes": [
+    "Fishing with red vine worms at the willow tree spot only catches sardines, and ordinary bait catches sardines by the pipes or shrimps by the willow. Only red vine worms by the pipes catch a giant carp.",
+    "Stash the garlic before your first catch. Once you have caught a fish, putting garlic in the pipe no longer moves the Stranger for that competition.",
+    "If your catch has no giant carp, the Sinister Stranger wins and you have to pay Bonzo 5 coins to enter again.",
+    "If you leave through the gate during the competition, Bonzo asks whether you are calling it quits. Answering \"Yes I'll compete again another day.\" means paying again to re-enter.",
+    "If you lose the pass, the Dwarf gives you a spare. If you lose the trophy after winning, Bonzo has a spare.",
+    "The Fishing level is not checked when you start the quest, only when you fish in the competition."
+  ],
+  "sources": [
+    "scripts/quests/quest_fishingcompo/scripts/quest_fishingcompo.rs2",
+    "scripts/quests/quest_fishingcompo/scripts/hemenster_fishing.rs2",
+    "scripts/quests/quest_fishingcompo/scripts/fishingcompo_journal.rs2",
+    "scripts/quests/quest_fishingcompo/configs/quest_fishingcompo.constant",
+    "scripts/areas/area_white_wolf_mountain/scripts/mountain_dwarf.rs2",
+    "scripts/areas/area_seers/scripts/hemenster/bonzo.rs2",
+    "scripts/areas/area_seers/scripts/hemenster/sinister_stranger.rs2",
+    "scripts/areas/area_seers/scripts/hemenster/grandpa_jack.rs2",
+    "scripts/areas/area_seers/scripts/mcgrubors_wood.rs2",
+    "scripts/general_use/scripts/cupboards.rs2"
+  ]
+}

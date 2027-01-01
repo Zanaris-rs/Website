@@ -1,0 +1,101 @@
+{
+  "id": "romeojuliet",
+  "summary": "Romeo is pining in Varrock Square for Juliet, whose father forbids their marriage. Carry messages between the lovers and help Father Lawrence's plan to get Juliet away.",
+  "start": {
+    "text": "Talk to Romeo in Varrock Square. You can also start by talking to Juliet, in her house on the western edge of Varrock.",
+    "npc": "romeo"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "cadavaberries",
+      "count": 1,
+      "note": "Cadava berries lie on the ground south-east of Varrock, near the mine, and imps sometimes drop them. You need them only after talking to the Apothecary."
+    }
+  ],
+  "recommended": [],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Romeo",
+      "text": "Talk to Romeo in Varrock Square. He asks if you have seen Juliet. Pick \"Can I help find her for you?\" to agree straight away. (\"Yes, I have seen her.\" followed by \"Yes, I will tell her.\" works too.)",
+      "npc": "romeo",
+      "stage": "0"
+    },
+    {
+      "title": "Get a message from Juliet",
+      "text": "Go to Juliet on the first floor of her house on the western edge of Varrock and talk to her. She gives you a Message for Romeo. If you lose it, she gives you another.",
+      "npc": "juliet",
+      "stage": "10"
+    },
+    {
+      "title": "Deliver the message to Romeo",
+      "text": "Talk to Romeo in Varrock Square. He learns that Juliet's father opposes their marriage and asks you to find Father Lawrence.",
+      "npc": "romeo",
+      "stage": "20"
+    },
+    {
+      "title": "Ask Father Lawrence for help",
+      "text": "Talk to Father Lawrence in the church in north-east Varrock. He suggests a potion to make Juliet appear dead so Romeo can collect her from the crypt, and sends you to the Apothecary for a Cadava potion.",
+      "npc": "father_lawrence",
+      "stage": "30"
+    },
+    {
+      "title": "Talk to the Apothecary",
+      "text": "Talk to the Apothecary in his house in south-west Varrock. He has everything for the Cadava potion except some Cadava berries, which you must fetch.",
+      "npc": "apothecary",
+      "stage": "40"
+    },
+    {
+      "title": "Get Cadava berries",
+      "text": "Pick up some Cadava berries. A few lie on the ground south-east of Varrock, near the mine, and imps drop them now and then.",
+      "stage": "50",
+      "at": [
+        3277,
+        3370,
+        0
+      ]
+    },
+    {
+      "title": "Have the potion made",
+      "text": "Take the Cadava berries to the Apothecary and talk to him. He shakes them up in a vial and gives you a Cadava potion.",
+      "npc": "apothecary",
+      "stage": "50"
+    },
+    {
+      "title": "Give the potion to Juliet",
+      "text": "Take the Cadava potion to Juliet and talk to her. She takes it and asks you to make sure Romeo understands the plan.",
+      "npc": "juliet",
+      "stage": "50"
+    },
+    {
+      "title": "Tell Romeo",
+      "text": "Talk to Romeo in Varrock Square and tell him Juliet has the potion. He doesn't quite follow, but thanks you, and the quest is complete.",
+      "npc": "romeo",
+      "stage": "60"
+    }
+  ],
+  "rewards": [
+    "No experience or items: the quest gives only its quest points"
+  ],
+  "notes": [
+    "You can start with Juliet instead of Romeo: if you agree to carry her message before you have met Romeo, the quest starts at the message step.",
+    "Romeo takes Juliet's message when you talk to him without checking that you still have it, so losing the message after Juliet hands it over does not hold you up.",
+    "Father Lawrence warns that the berries are poisonous to the touch and that you will need gloves, but nothing in the scripts checks for gloves or poisons you when you pick them up.",
+    "If you lose the Cadava potion, take another handful of Cadava berries to the Apothecary."
+  ],
+  "sources": [
+    "scripts/quests/quest_romeojuliet/scripts/quest_romeojuliet.rs2",
+    "scripts/quests/quest_romeojuliet/scripts/romeojuliet_journal.rs2",
+    "scripts/areas/area_varrock/scripts/romeo.rs2",
+    "scripts/areas/area_varrock/scripts/juliet.rs2",
+    "scripts/areas/area_varrock/scripts/father_lawrence.rs2",
+    "scripts/areas/area_varrock/scripts/apothecary.rs2",
+    "scripts/drop tables/scripts/imp.rs2",
+    "maps/m51_52.jm2"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "crest",
+  "summary": "Dimintheis, of the noble Fitzharmon family, has lost his estate to the King until he can show his family crest. His three sons took the crest with them many years ago, and each now has a piece of it.",
+  "start": {
+    "text": "Talk to Dimintheis in his run-down house in the east of Varrock.",
+    "npc": "dimintheis"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "mining",
+        "level": 40,
+        "note": "To mine the 'perfect' gold ore."
+      },
+      {
+        "skill": "smithing",
+        "level": 40,
+        "note": "To smelt gold bars."
+      },
+      {
+        "skill": "crafting",
+        "level": 40,
+        "note": "To make the ruby necklace (the ruby ring needs 34)."
+      },
+      {
+        "skill": "magic",
+        "level": 59,
+        "note": "To cast Fire Blast; Chronozon must be hit with all four elemental blast spells."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Must be able to defeat Chronozon, a level 170 demon, in the Wilderness."
+    ]
+  },
+  "items": [
+    {
+      "obj": "swordfish",
+      "count": 1,
+      "note": "Cooked."
+    },
+    {
+      "obj": "bass",
+      "count": 1,
+      "note": "Cooked."
+    },
+    {
+      "obj": "tuna",
+      "count": 1,
+      "note": "Cooked."
+    },
+    {
+      "obj": "salmon",
+      "count": 1,
+      "note": "Cooked."
+    },
+    {
+      "obj": "shrimp",
+      "count": 1,
+      "note": "Cooked."
+    },
+    {
+      "obj": "bronze_pickaxe",
+      "count": 1,
+      "note": "Any pickaxe will do."
+    },
+    {
+      "obj": "ruby",
+      "count": 2
+    },
+    {
+      "obj": "ring_mould",
+      "count": 1
+    },
+    {
+      "obj": "necklace_mould",
+      "count": 1
+    },
+    {
+      "obj": "4doseantipoison",
+      "count": 1,
+      "note": "Any antipoison potion, one to four doses."
+    },
+    {
+      "obj": "deathrune",
+      "count": 4,
+      "note": "One for each blast spell. Bring spares in case of splashes."
+    },
+    {
+      "obj": "airrune",
+      "count": 13,
+      "note": "Wind Blast 3, Water Blast 3, Earth Blast 3, Fire Blast 4. Bring spares."
+    },
+    {
+      "obj": "waterrune",
+      "count": 3,
+      "note": "For Water Blast."
+    },
+    {
+      "obj": "earthrune",
+      "count": 4,
+      "note": "For Earth Blast."
+    },
+    {
+      "obj": "firerune",
+      "count": 5,
+      "note": "For Fire Blast."
+    }
+  ],
+  "recommended": [
+    "Food and armour for the Wilderness. Poison spiders surround the entrance to Chronozon's lair, and the dungeon also holds other monsters.",
+    "Extra runes, so you can keep fighting Chronozon if he regenerates."
+  ],
+  "enemies": [
+    {
+      "npc": "chronozon",
+      "note": "Must be hit at least once each with Wind Blast, Water Blast, Earth Blast and Fire Blast before he can die. Until then, bringing him to zero hitpoints only makes him regenerate to full health."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Dimintheis",
+      "text": "Talk to Dimintheis. Choose \"Why would a nobleman live in a dump like this?\" and then \"So where is this crest?\". When he has finished explaining, choose \"Ok, I will help you.\". He says he has heard his son Caleb is working as a chef beyond White Wolf Mountain.",
+      "npc": "dimintheis",
+      "stage": "0"
+    },
+    {
+      "title": "Find Caleb",
+      "text": "Go to Catherby and talk to Caleb, the chef. Choose \"Are you Caleb Fitzharmon?\" and then \"So can I have your bit?\". He will give you his piece of the crest if you bring him the fish for his salad. Pick either option at the end. If you choose \"Uh... what happened to the rest of it?\" instead, the conversation ends there and you will need to talk to him again.",
+      "npc": "caleb_fitzharmon",
+      "stage": "1"
+    },
+    {
+      "title": "Bring Caleb five cooked fish",
+      "text": "Come back to Caleb with one each of cooked swordfish, bass, tuna, salmon and shrimp and talk to him. He swaps them for his Crest part. Straight afterwards, choose \"Uh... what happened to the rest of it?\". He tells you that his brother Avan was last heard of hunting for treasure or gold in the desert. You must ask this question to move on; if you miss it, talk to Caleb again and pick it.",
+      "list": [
+        "Swordfish",
+        "Bass",
+        "Tuna",
+        "Salmon",
+        "Shrimp"
+      ],
+      "npc": "caleb_fitzharmon",
+      "stage": "2-3"
+    },
+    {
+      "title": "Ask the Gem trader about Avan",
+      "text": "Go to Al Kharid and talk to the Gem trader. Choose \"I'm in search of a man named Avan Fitzharmon.\". He says a nobleman came asking for jewellery made of 'perfect gold', and that he sent him out to the sand dunes where the scorpions are. Zeke, the kebab seller and the silk trader will chat about Avan too, but only the Gem trader moves the quest on.",
+      "npc": "gem_trader",
+      "stage": "4"
+    },
+    {
+      "title": "Find Avan at the scorpion pit",
+      "text": "Avan is by the scorpions at the mine north of Al Kharid. He shows up as \"Man\". Talk to him and choose \"I'm looking for a man named Avan Fitzharmon.\". He will give you his piece if you make him a ruby ring and a ruby necklace out of 'perfect gold'. He suggests asking a dwarf called Boot, who is an expert on gold.",
+      "npc": "avan",
+      "stage": "5"
+    },
+    {
+      "title": "Ask Boot about perfect gold",
+      "text": "Go down into the Dwarven Mine under Ice Mountain and find Boot, near Nurmof's pickaxe shop. Choose \"Hello. I'm in search of very high quality gold.\". He says the best gold he knows of is underground, just east of Ardougne.",
+      "npc": "boot_the_dwarf",
+      "stage": "6"
+    },
+    {
+      "title": "Enter the gold mine dungeon",
+      "text": "East of Ardougne, just west of Witchaven, there is a ladder down among some marble pillars and arches. Climb down it and follow the cave east. The mine is behind doors worked by three levers: the north lever, in the middle of the cave just south of the door to a small northern room; the south lever, inside a room at the south end of the cave; and the north room lever, inside that northern room. All three start down, and the doors open as follows.",
+      "list": [
+        "The two doors into the south room: the west one opens when the north and south levers are both up; the east one opens when the north lever is up and the south lever is down.",
+        "The door into the north room opens when the north lever is down and the south lever is up.",
+        "The door east into the gold mine opens when the north lever is up, the south lever is down and the north room lever is up."
+      ],
+      "at": [
+        2696,
+        3282,
+        0
+      ],
+      "stage": "7"
+    },
+    {
+      "title": "Work the levers",
+      "text": "Pull the levers in this order. Each pull tells you in the chat whether that lever is now up or down.",
+      "list": [
+        "Pull the north lever up.",
+        "Go south through the east door into the south room and pull the south lever up. Leave through the west door.",
+        "Go back north and pull the north lever down. Go through the door into the north room and pull the north room lever up, then come back out.",
+        "Pull the north lever up again.",
+        "Go south through the west door into the south room and pull the south lever down. Leave through the east door.",
+        "Go to the door on the east side of the cave and go through it into the gold mine."
+      ],
+      "loc": "leverg",
+      "stage": "7"
+    },
+    {
+      "title": "Mine and smelt perfect gold",
+      "text": "Every gold rock in the mine room gives 'perfect' gold ore. Mine two. Smelt them at a furnace to get two 'perfect' gold bars.",
+      "stage": "7",
+      "places": [
+        {
+          "label": "Gold rocks",
+          "at": [
+            2738,
+            9687,
+            0
+          ]
+        },
+        {
+          "label": "Furnace",
+          "at": [
+            2602,
+            3309,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Make the ring and necklace",
+      "text": "At a furnace, with a ring mould, a necklace mould, two rubies and the two 'perfect' gold bars, make a ruby ring and a ruby necklace as normal. Because you have perfect gold bars, they come out as a 'perfect' ring and a 'perfect' necklace. A perfect gold bar is always used before a normal one, so do not carry normal gold bars at the same time if you want to keep them.",
+      "stage": "7",
+      "at": [
+        2602,
+        3309,
+        0
+      ]
+    },
+    {
+      "title": "Give Avan the jewellery",
+      "text": "Take the 'perfect' ring and 'perfect' necklace to Avan and talk to him. He gives you his Crest part and tells you that his brother Johnathon is hunting a demon in the Wilderness, and spends most of his time recovering in a tavern near the edge of the Wilderness.",
+      "npc": "avan",
+      "stage": "7"
+    },
+    {
+      "title": "Find Johnathon",
+      "text": "Go to the Jolly Boar Inn north-east of Varrock and climb to the first floor. Talk to Johnathon. He has been badly poisoned.",
+      "npc": "johnathon_fitzharmon",
+      "stage": "8"
+    },
+    {
+      "title": "Cure Johnathon",
+      "text": "Use an antipoison potion on Johnathon. Once he is cured, he explains that he lost his piece of the crest fighting Chronozon, the blood demon. Chronozon's lair is in the Wilderness below the Obelisk of Air, and he must be hit once with each of the four elemental blast spells before he can be defeated.",
+      "npc": "johnathon_fitzharmon",
+      "stage": "9"
+    },
+    {
+      "title": "Defeat Chronozon",
+      "text": "Go to the Obelisk of Air in the Wilderness and climb down the ladder beside it. Chronozon is behind the gates south of the ladder, past the poison spiders. Hit him with Wind Blast, Water Blast, Earth Blast and Fire Blast. A spell that splashes does not count; each one that hits tells you that Chronozon weakens. Once all four have hit, finish him off with anything you like. If his hitpoints run out before all four have hit him, he regenerates to full, but the blasts that have already hit still count. When he dies he drops Johnathon's Crest part.",
+      "npc": "chronozon",
+      "stage": "10"
+    },
+    {
+      "title": "Restore the crest",
+      "text": "Use any crest part on another while you have all three in your inventory. They join into the Family crest.",
+      "stage": "10",
+      "anywhere": true
+    },
+    {
+      "title": "Return the crest to Dimintheis",
+      "text": "Take the Family crest to Dimintheis and talk to him to finish the quest. He gives you a pair of Steel gauntlets, and says that any of his sons can give them extra powers.",
+      "npc": "dimintheis",
+      "stage": "10"
+    }
+  ],
+  "rewards": [
+    "Steel gauntlets",
+    "One of Dimintheis's sons will change the Steel gauntlets for you: Caleb makes Cooking gauntlets (you burn lobsters, sharks and swordfish less often), Avan makes Goldsmith gauntlets (more experience when smelting gold bars), and Johnathon makes Chaos gauntlets (the maximum hit of the four bolt spells goes up by 3). You can only choose once.",
+    "If you lose the gauntlets, Dimintheis gives them back to you."
+  ],
+  "notes": [
+    "Do not talk to Dimintheis between agreeing to help Caleb and getting his crest piece. At that point Dimintheis forgets you and offers the quest again, and choosing \"Ok, I will help you.\" sends you back to asking Caleb.",
+    "Avan appears as \"Man\" and just tells you to go away until you have spoken to the Gem trader.",
+    "The levers flip back to their starting look after about five minutes, but the quest remembers the last position you set. Go by the message that says whether a lever is now up or down.",
+    "The 'perfect' gold ore, bars, ring and necklace cannot be traded.",
+    "Chronozon only drops the crest part while you are still on that stage. If you lose it before joining the pieces, kill him again.",
+    "If you lose a crest part, Caleb or Avan will give you theirs again (choose \"I have lost the piece you gave me.\" or \"I have lost the fragment you gave me.\"), unless it is in your bank.",
+    "Dimintheis takes every Family crest from both your inventory and your bank when you hand it in.",
+    "The choice of gauntlets is permanent in these scripts: once one son has changed them, none of the others will.",
+    "After the quest, the door into the gold mine always opens, whatever the levers say."
+  ],
+  "sources": [
+    "scripts/quests/quest_crest/scripts/quest_crest.rs2",
+    "scripts/quests/quest_crest/scripts/crest_dimintheis.rs2",
+    "scripts/quests/quest_crest/scripts/crest_caleb.rs2",
+    "scripts/quests/quest_crest/scripts/crest_man.rs2",
+    "scripts/quests/quest_crest/scripts/crest_boot.rs2",
+    "scripts/quests/quest_crest/scripts/crest_johnathon.rs2",
+    "scripts/quests/quest_crest/scripts/crest_chronozon.rs2",
+    "scripts/quests/quest_crest/scripts/crest_journal.rs2",
+    "scripts/quests/quest_crest/configs/quest_crest.constant",
+    "scripts/areas/area_alkharid/scripts/gem_trader.rs2",
+    "scripts/skill_mining/scripts/mining.rs2",
+    "scripts/skill_smithing/scripts/smelting/smelting.rs2",
+    "scripts/skill_crafting/scripts/jewellery/jewellery.rs2",
+    "scripts/skill_combat/scripts/player/pvm_combat_damage.rs2",
+    "scripts/skill_combat/configs/magic/magic_combat_spells.dbrow",
+    "maps/m42_151.jm2",
+    "maps/m48_155.jm2"
+  ]
+}

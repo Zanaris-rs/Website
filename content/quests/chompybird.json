@@ -1,0 +1,206 @@
+{
+  "id": "chompybird",
+  "summary": "Rantz the ogre wants to hunt chompy birds, his family's favourite food, but has no arrows. He wants you to make him some 'stabbers', and the hunt soon turns into catching bait, shooting the bird and cooking it to each ogre's taste.",
+  "start": {
+    "text": "Talk to Rantz, the ogre who lives east of the Ogre City and north of the swamp pool, and choose \"Ok, I'll make you some 'stabbers'.\"",
+    "npc": "rantz"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "fletching",
+        "level": 5,
+        "note": "To fletch ogre arrow shafts, wolf bone arrowtips and ogre arrows."
+      },
+      {
+        "skill": "crafting",
+        "level": 5,
+        "note": "To chisel wolf bones into arrowtips."
+      },
+      {
+        "skill": "cooking",
+        "level": 30,
+        "note": "To use the spit roast."
+      },
+      {
+        "skill": "ranged",
+        "level": 30,
+        "note": "To wield the ogre bow and ogre arrows."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "A members' world: ogre arrows can only be fletched there."
+    ]
+  },
+  "items": [
+    {
+      "obj": "wolf_bones",
+      "count": 2,
+      "note": "Dropped by wolves. Each bone gives 2 to 6 arrowtips; you need at least 6 tips for Rantz and more for your own shots."
+    },
+    {
+      "obj": "feather",
+      "count": 48,
+      "note": "Four per arrow. Fycie sells you 25 feathers for 50 coins once, early in the quest."
+    },
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "To cut achey tree logs. Bugs sells a knife and a chisel together for 10 coins."
+    },
+    {
+      "obj": "chisel",
+      "count": 1,
+      "note": "To chisel the wolf bones."
+    },
+    {
+      "obj": "bronze_axe",
+      "count": 1,
+      "note": "Or any other axe, to chop the achey trees around Rantz's home (no Woodcutting level needed)."
+    }
+  ],
+  "recommended": [
+    "Some food: bloated toads that nobody eats explode and hit anyone next to them.",
+    "Bring one each of potato, onion, tomato and cabbage so you do not have to come back for the seasoning. Equa leaves and doogle leaves can be picked up near Rantz's home."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Rantz",
+      "text": "Talk to Rantz. You can ask what 'stabbers' and a 'chompy' are, then choose \"Ok, I'll make you some 'stabbers'.\" He says you need sticks from the achey tree and tips from dog bones.",
+      "npc": "rantz",
+      "stage": "0"
+    },
+    {
+      "title": "Get tools and feathers from the children (optional)",
+      "text": "Rantz's children Fycie and Bugs live in the cave just north of him. If you lack a knife and chisel, talk to Bugs and choose \"Ok, I'll give you 10 bright pretties.\" for both. Fycie offers 25 feathers: choose \"Ok, I'll give you 50 bright pretties.\" Each of them only sells once.",
+      "npc": "bugs",
+      "stage": "5"
+    },
+    {
+      "title": "Fletch at least six ogre arrows",
+      "text": "You must make these arrows yourself; Rantz refuses arrows you did not make. Chop achey trees for Achey tree logs and use a knife on them to cut 2 to 6 ogre arrow shafts per log. Use feathers on the shafts (four feathers each) to make flighted ogre arrows. Use a chisel on wolf bones to make 2 to 6 wolf bone arrowtips per bone. Then use the tips on the flighted arrows.",
+      "list": [
+        "Knife on Achey tree logs: ogre arrow shafts",
+        "Feathers on shafts: flighted ogre arrows",
+        "Chisel on wolf bones: wolf bone arrowtips",
+        "Arrowtips on flighted ogre arrows: ogre arrows"
+      ],
+      "stage": "5",
+      "places": [
+        {
+          "label": "Achey trees",
+          "loc": "achey_tree"
+        },
+        {
+          "label": "Wolves",
+          "at": [
+            2607,
+            2963,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Give Rantz the arrows",
+      "text": "Talk to Rantz with at least six ogre arrows. He takes six and says the chompy will not come without 'fatsy toadies'. Choose \"How do we make the chompys come?\" — you must ask this to go on. He explains that toads bloated on swamp gas attract the chompy, and that his children use a bellows. Asking \"Where do we put the 'fatsy toadies'?\" shows you the clearing to the south.",
+      "npc": "rantz",
+      "stage": "5-10"
+    },
+    {
+      "title": "Get the ogre bellows",
+      "text": "Go into the cave and search the chest; a huge rock sits on it. Lifting it is a Strength roll: if you fail you lose a point of Strength, so keep trying. Then search the open chest for a pair of ogre bellows.",
+      "loc": "chompybird_chest",
+      "stage": "15-20"
+    },
+    {
+      "title": "Catch a bloated toad",
+      "text": "Go to the swamp to the west, use the bellows on the swamp bubbles to fill them with gas (three uses), then use the filled bellows on a swamp toad to inflate it and catch it. You can carry up to three bloated toads.",
+      "loc": "swampbubbles",
+      "stage": "20"
+    },
+    {
+      "title": "Show Rantz the toad and place it",
+      "text": "Talk to Rantz (or use a bloated toad on him). He points out the clearing to the south. Stand in that clearing and Drop the bloated toad to place it as bait. It must be inside the clearing; elsewhere it is \"too far away for Rantz to shoot\".",
+      "npc": "rantz",
+      "stage": "20-25"
+    },
+    {
+      "title": "Watch Rantz miss",
+      "text": "Wait nearby. Sooner or later a chompy bird lands near the toad; Rantz shoots at it and keeps missing, blaming your arrows. If the toad is eaten or bursts before a chompy comes, place another. Each toad has a small chance of bringing a chompy every few seconds, and bursts after four tries.",
+      "at": [
+        2635,
+        2966,
+        0
+      ],
+      "stage": "30-35"
+    },
+    {
+      "title": "Borrow the ogre bow",
+      "text": "Talk to Rantz. Choose \"Come on, let me have a go...\", then \"I'm actually quite strong... please let me try.\" He lends you an ogre bow.",
+      "npc": "rantz",
+      "stage": "40"
+    },
+    {
+      "title": "Shoot a chompy bird",
+      "text": "Wield the ogre bow and ogre arrows (make more if you need to). Place another bloated toad in the clearing and wait for the chompy to land. Only you can shoot a chompy that your toad brought in, and only with the ogre bow and ogre arrows. When it dies, use Pluck on the dead bird to get a raw chompy, some feathers and bones.",
+      "npc": "chompy_bird",
+      "stage": "45",
+      "at": [
+        2635,
+        2966,
+        0
+      ]
+    },
+    {
+      "title": "Show Rantz the chompy and ask about seasoning",
+      "text": "Give the raw chompy to Rantz. He tells you to cook it on the spit roast nearby and says which seasoning he wants: potato or onion, chosen at random for each player. Then go into the cave and ask Fycie and Bugs what they want. Fycie wants tomato or doogle leaves and Bugs wants equa leaves or cabbage, again at random. You cannot cook the bird until you have asked both children.",
+      "npc": "rantz",
+      "stage": "50-55"
+    },
+    {
+      "title": "Cook the chompy",
+      "text": "With all three seasonings in your pack, use the raw chompy on the spit roast near Rantz. If you burn it, the seasonings are used up too and you will need another bird and fresh seasonings.",
+      "loc": "chompybird_spitroast_empty",
+      "stage": "55"
+    },
+    {
+      "title": "Give Rantz the seasoned chompy",
+      "text": "Talk to Rantz and hand over the seasoned chompy. The family sits down to eat it and the quest is complete.",
+      "npc": "rantz",
+      "stage": "60"
+    }
+  ],
+  "rewards": [
+    "262 Fletching experience",
+    "1470 Cooking experience",
+    "735 Ranged experience",
+    "Keep the ogre bow",
+    "You can hunt chompy birds across the ogre area (but not in Rantz's clearing). Each kill is notched on your ogre bow, and from 30 kills Rantz gives out chompy bird hats"
+  ],
+  "notes": [
+    "The seasonings are random for each player: Rantz wants potato or onion, Fycie tomato or doogle leaves, and Bugs equa leaves or cabbage. Fycie and Bugs only choose when you first ask them, after Rantz has told you to cook the bird.",
+    "Rantz refuses your ogre arrows unless you have fletched ogre arrows yourself since starting the quest (\"did you make dem you's self?\").",
+    "If you lose the ogre bow, Rantz sells you another for 500 to 550 coins.",
+    "Bloated toads that are not eaten burst after a while, damaging anyone standing next to them.",
+    "Fletching the arrows also gives Fletching and Crafting experience on top of the quest reward.",
+    "For the hats, talk to Rantz after the quest and choose \"Can I have a hat please?\" with the ogre bow you hunt with; he looks at the notches on it."
+  ],
+  "sources": [
+    "scripts/quests/quest_chompybird/scripts/quest_chompybird.rs2",
+    "scripts/quests/quest_chompybird/scripts/rantz.rs2",
+    "scripts/quests/quest_chompybird/scripts/fycie.rs2",
+    "scripts/quests/quest_chompybird/scripts/bugs.rs2",
+    "scripts/quests/quest_chompybird/scripts/ogre_chest.rs2",
+    "scripts/quests/quest_chompybird/scripts/swamp_toad.rs2",
+    "scripts/quests/quest_chompybird/scripts/bloated_toad.rs2",
+    "scripts/quests/quest_chompybird/scripts/chompy_bird.rs2",
+    "scripts/quests/quest_chompybird/scripts/raw_chompy.rs2",
+    "scripts/quests/quest_chompybird/scripts/ogre_bow.rs2",
+    "scripts/quests/quest_chompybird/scripts/chompybird_journal.rs2",
+    "scripts/skill_fletching/scripts/ogre_arrows.rs2",
+    "scripts/skill_firemaking/scripts/achey.rs2"
+  ]
+}

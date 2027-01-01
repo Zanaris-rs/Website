@@ -258,6 +258,11 @@ export default async function Title() {
               caption="Shops"
               blurb="Every shop, what it stocks and what it charges."
             />
+            <MenuTile
+              href="/drops"
+              caption="Drop Tables"
+              blurb="What every monster drops, and how often."
+            />
           </div>
         </StonePanel>
       </div>

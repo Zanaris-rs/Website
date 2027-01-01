@@ -1,0 +1,221 @@
+{
+  "id": "zombiequeen",
+  "summary": "Shilo Village in southern Karamja has been overrun by the undead of Rashiliyia, the Queen of the Dead. Uncover her legend in the lost temple of Ah Za Rhoon, find her tomb and put her spirit to rest.",
+  "start": {
+    "text": "Talk to Mosol Rei outside Shilo Village in the far south of Karamja.",
+    "npc": "mosol_rei"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 32,
+        "note": "To climb down the fissure into Ah Za Rhoon and crawl into Bervirius' tomb"
+      },
+      {
+        "skill": "crafting",
+        "level": 20,
+        "note": "To carve the bone key (the beads need 15 and 16)"
+      }
+    ],
+    "quests": [
+      "junglepotion"
+    ],
+    "other": [
+      "Be able to defeat Nazastarool, who fights in three forms one after another (levels 91, 68 and 93)"
+    ]
+  },
+  "items": [
+    {
+      "obj": "spade",
+      "count": 1
+    },
+    {
+      "obj": "lit_candle",
+      "count": 1,
+      "note": "A lit black candle or a lit torch also works. It is used up."
+    },
+    {
+      "obj": "rope",
+      "count": 1
+    },
+    {
+      "obj": "chisel",
+      "count": 1
+    },
+    {
+      "obj": "bronzecraftwire",
+      "count": 1,
+      "note": "Bronze wire, for the Beads of the Dead."
+    },
+    {
+      "obj": "bones",
+      "count": 3,
+      "note": "Ordinary bones, for the door in Rashiliyia's tomb."
+    }
+  ],
+  "recommended": [
+    "Prayer level 10, to use the Locating Crystal (finding the tomb without it is possible)",
+    "Agility level 15 or more, for the climbing rocks on the way to Cairn Isle",
+    "Good armour, food and prayer potions: the Undead Ones in the jungle and in the tomb are levels 61 to 73",
+    "A spare candle or torch and spare bones"
+  ],
+  "enemies": [
+    {
+      "npc": "zq_mainzombie1",
+      "note": "Nazastarool's first form (level 91). When it dies it rises again as a skeleton (level 68) and then a ghost (level 93); you must be the last one fighting each form."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Take Mosol Rei's Wampum belt",
+      "text": "Talk to Mosol Rei outside Shilo Village. Pick \"Why do I need to run?\", \"Rashiliyia? Who is she?\", \"What can we do?\", \"I'll go to see the Shaman.\" and then \"Yes, I'm sure and I'll take the Wampum belt to Trufitus.\" He gives you a Wampum belt.",
+      "npc": "mosol_rei",
+      "stage": "0"
+    },
+    {
+      "title": "Give the belt to Trufitus",
+      "text": "Go to Trufitus in Tai Bwo Wannai and use the Wampum belt on him. Pick \"Mosol Rei said something about a legend?\", then \"Why was it called Ah Za Rhoon?\", then \"I am going to search for Ah Za Rhoon!\" and finally \"Yes, I will seriously look for Ah Za Rhoon and I'd appreciate your help.\" He keeps the belt. Use the belt on him rather than talking: until you have started Tai Bwo Wannai Trio, talking to him does not bring up the belt.",
+      "npc": "trufitus",
+      "stage": "0"
+    },
+    {
+      "title": "Find and dig up the mound",
+      "text": "Ah Za Rhoon means 'Magnificence floating on water'. Look for a mound of earth in the jungle between the lakes east of Shilo Village. Search it, then use a spade on it. You hit granite and uncover a small fissure.",
+      "loc": "ahzarhoon_entrance",
+      "stage": "1-3"
+    },
+    {
+      "title": "Light up the fissure and tie a rope",
+      "text": "Use a lit candle (or lit black candle or lit torch) on the fissure. It shows a large drop with an anchor point nearby; the candle burns out. Then use a rope on the fissure to secure it.",
+      "loc": "ahzarhoon_entrance",
+      "stage": "4-5"
+    },
+    {
+      "title": "Climb down into Ah Za Rhoon",
+      "text": "Search the fissure and pick \"Yes, I'll give it a go!\". You need Agility level 32. You lower yourself down the rope into the ruined temple.",
+      "loc": "ahzarhoon_entrance",
+      "stage": "6"
+    },
+    {
+      "title": "Search the temple",
+      "text": "Explore the ruins and collect what you find. Read both scrolls: the first tells you where Bervirius, Rashiliyia's son, is buried, and the second mentions the ward that protects against her. You cannot go on without reading them.",
+      "list": [
+        "Tattered scroll: search the rocks hiding a bookcase (they may fall on you; try again). Read it.",
+        "Crumpled scroll: search the sacks. Read it.",
+        "Zadimus' corpse: search the gallows and pick \"Yes, I may find something else on the corpse.\"",
+        "Stone plaque (optional): use a chisel (Crafting 9), pickaxe (Crafting 19) or spade (Crafting 29) on the stone with strange markings. Trufitus can read it for you."
+      ],
+      "loc": "zqgallows",
+      "stage": "7"
+    },
+    {
+      "title": "Leave Ah Za Rhoon",
+      "text": "There is no way back up the rope. Either search the old table and pick \"A crude raft\" to ride the river out through the waterfall (this can fail, and the table only has wood for one try), or follow the slippery path beside the waterfall (you may fall in and get hurt, but you can try again).",
+      "loc": "zqwaterfallrocks",
+      "stage": "7"
+    },
+    {
+      "title": "Bury Zadimus in sacred ground",
+      "text": "Go to the centre of Tai Bwo Wannai, the village's sacred ground, and bury Zadimus' corpse there. His spirit appears and tells you 'I am the key, but only kin may approach her.' A Bone shard forces its way out of the ground; take it. Burying him anywhere else does nothing.",
+      "npc": "trufitus",
+      "stage": "8"
+    },
+    {
+      "title": "Crawl into Bervirius' tomb on Cairn Isle",
+      "text": "Cairn Isle lies to the south-west of Tai Bwo Wannai, across a narrow bridge (you may fall into the river) and some climbing rocks (Agility level 15 from one side). Search the uniformly stacked rocks on the island and pick \"Yes Please, I can think of nothing nicer!\" to crawl in (Agility level 32; you can get stuck and have to try again). This only works once you have read the tattered scroll.",
+      "loc": "zqrocks",
+      "stage": "8"
+    },
+    {
+      "title": "Search Bervirius' dolmen",
+      "text": "Search the dolmen in the tomb. You find a rusty sword with an ivory pommel, a Locating Crystal and some notes copied from the dolmen. Leave by climbing the handholds in the rock.",
+      "loc": "zqdolmen",
+      "stage": "9"
+    },
+    {
+      "title": "Make the Beads of the Dead",
+      "text": "Use a chisel on the sword pommel to carve Bone beads (Crafting level 15). Then use Bronze wire on the beads to make the Beads of the Dead (Crafting level 16; you must have read the crumpled scroll first). Wear them whenever you are in Rashiliyia's tomb.",
+      "stage": "9",
+      "anywhere": true
+    },
+    {
+      "title": "Find Rashiliyia's tomb",
+      "text": "The notes say the tomb is north of Ah Za Rhoon. The Locating Crystal (Prayer level 10) glows brighter the closer you get and blazes when you are right there. The doors are hidden behind palm trees on a hillside: search the trees to reveal them, then search the doors. They have a strange lock made of bone.",
+      "loc": "zqquest_hidytree",
+      "stage": "9"
+    },
+    {
+      "title": "Carve the bone key and open the doors",
+      "text": "Once you have examined the bone lock, use a chisel on the Bone shard to make a Bone key (Crafting level 20). Use the key on the doors. They creak open.",
+      "loc": "zqquest_hidytree",
+      "stage": "9"
+    },
+    {
+      "title": "Pass the gate with the beads on",
+      "text": "Wear the Beads of the Dead and go into the tomb. Open the ancient gate; the beads start to glow. Without the beads Rashiliyia appears, chokes you and summons her minions, and you cannot climb down the rocks beyond the gate.",
+      "stage": "10",
+      "at": [
+        2928,
+        9517,
+        0
+      ]
+    },
+    {
+      "title": "Fill the bone door",
+      "text": "Climb down the rocks and make your way to the large carved door. Do not pick up the coins on the floor: they are a trap that raises the undead. Use three Bones on the door, one at a time, to fill its recesses. Two skeletal warriors step out and push the doors open.",
+      "stage": "11",
+      "at": [
+        2892,
+        9479,
+        0
+      ]
+    },
+    {
+      "title": "Defeat Nazastarool",
+      "text": "Search the dolmen in the inner chamber. The ground shakes and Nazastarool appears (level 91). When you kill him he rises again as a giant skeleton (level 68), and then as a ghost (level 93). After the ghost dies, Rashiliyia's remains appear on the dolmen: pick them up, or search the dolmen.",
+      "loc": "zqrashdolmen",
+      "stage": "12"
+    },
+    {
+      "title": "Leave the tomb",
+      "text": "To get out, use the Bone key on the doors at the entrance. While you carry the key, simply opening them does not work; without the key they open normally.",
+      "stage": "14",
+      "at": [
+        2929,
+        9526,
+        0
+      ]
+    },
+    {
+      "title": "Lay Rashiliyia to rest",
+      "text": "Take Rashiliyia's remains to Bervirius' tomb on Cairn Isle (crawl in through the rocks again) and use them on the dolmen, so mother and son are together. Her spirit thanks you and departs, and the quest is complete.",
+      "loc": "zqdolmen",
+      "stage": "14"
+    }
+  ],
+  "rewards": [
+    "3,875 Crafting experience",
+    "Access to Shilo Village: Mosol Rei offers to lead you in and the gates open for you, along with the village's shops, inn and furnace",
+    "The cart between Brimhaven and Shilo Village, and Captain Shanks' ship, start running for you"
+  ],
+  "notes": [
+    "Dropping most quest items destroys them. If you lose them, the gallows give Zadimus' corpse again once you have no corpse, bone shard or bone key, and Bervirius' dolmen gives the pommel and crystal again once you have none.",
+    "If you lose the notes from Bervirius' dolmen you need papyrus and charcoal to copy them again.",
+    "If you drop Rashiliyia's remains her spirit flies off. Search her dolmen again and you will have to fight all three forms of Nazastarool once more.",
+    "Rashiliyia only leaves you alone in her tomb while you wear the Beads of the Dead."
+  ],
+  "sources": [
+    "scripts/quests/quest_zombiequeen/scripts/quest_zombiequeen.rs2",
+    "scripts/quests/quest_zombiequeen/scripts/mosol_rei.rs2",
+    "scripts/quests/quest_zombiequeen/scripts/rashiliyia.rs2",
+    "scripts/quests/quest_zombiequeen/scripts/nazastarool.rs2",
+    "scripts/quests/quest_zombiequeen/scripts/undead_one.rs2",
+    "scripts/quests/quest_zombiequeen/scripts/zombiequeen_journal.rs2",
+    "scripts/quests/quest_zombiequeen/configs/quest_zombiequeen.npc",
+    "scripts/areas/area_karamja/scripts/trufitus.rs2",
+    "scripts/areas/area_karamja/scripts/captain_shanks.rs2",
+    "scripts/areas/area_brimhaven/scripts/hajedy.rs2",
+    "scripts/areas/area_shilo/scripts/vigroy.rs2"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "waterfall",
+  "summary": "Almera's son Hudon has gone off looking for treasure in the river by the Baxtorian Falls, and he cannot even swim. Go after him, and you may find the lost treasure of the elf king Baxtorian yourself.",
+  "start": {
+    "text": "Talk to Almera in her house next to the Baxtorian Falls, north-west of Hemenster and the fishing contest.",
+    "npc": "almera_waterfall_quest"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "rope",
+      "count": 1,
+      "note": "To cross the river and let yourself down to the ledge. It is not used up."
+    },
+    {
+      "obj": "airrune",
+      "count": 6,
+      "note": "One for each of the six pillars in the puzzle room."
+    },
+    {
+      "obj": "earthrune",
+      "count": 6,
+      "note": "One for each of the six pillars."
+    },
+    {
+      "obj": "waterrune",
+      "count": 6,
+      "note": "One for each of the six pillars."
+    }
+  ],
+  "recommended": [
+    "Food, and armour for the trip behind the waterfall, where there are fire giants (level 86), skeletons and shadow spiders",
+    "A bank trip between the tomb and the waterfall: you cannot take weapons, armour or runes into Glarial's tomb, but you need runes for the waterfall"
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Almera",
+      "text": "Talk to Almera and offer to help. She tells you her son Hudon is looking for treasure in the river and says you may use the small raft out the back.",
+      "list": [
+        "How can I help?"
+      ],
+      "npc": "almera_waterfall_quest",
+      "stage": "0"
+    },
+    {
+      "title": "Find Hudon",
+      "text": "Board the log raft behind Almera's house. It is carried downstream and crashes into a small island, where Hudon is. He refuses to go home and will not tell you where the treasure is. If the conversation does not start by itself, talk to him while standing on the island.",
+      "loc": "lograft_waterfall_quest",
+      "stage": "1"
+    },
+    {
+      "title": "Find the Book on Baxtorian",
+      "text": "Get back to shore (see the notes) and go south to the tourist centre. Climb to the first floor and search the bookcase to find the Book on Baxtorian. Read it. It tells you that Glarial's pebble, the key to her tomb, was taken by a gnome family and that their descendant Golrie still has it in the caves under the Tree Gnome Village. Hadley, the tourist guide downstairs, can tell you more but you do not need to talk to him.",
+      "loc": "bookcase_waterfall_quest",
+      "stage": "2"
+    },
+    {
+      "title": "Get Golrie's key",
+      "text": "Go to the Tree Gnome Village and climb down the ladder into the caves below. Hobgoblins live down here. Search the crates until you find a large key; it is only there once you have read the book.",
+      "loc": "golrie_crate_waterfall_quest",
+      "stage": "3"
+    },
+    {
+      "title": "Get Glarial's pebble from Golrie",
+      "text": "Use the key on the locked gate where Golrie has shut himself in, then talk to him. Ask to look at his junk and you find Glarial's pebble, which he lets you keep. He takes his key back.",
+      "npc": "golrie_waterfall_quest",
+      "stage": "3"
+    },
+    {
+      "title": "Enter Glarial's tomb",
+      "text": "Bank everything the tomb forbids (see the notes): all weapons and armour, runes and arrows. Then go to Glarial's monument on the hill north-east of the tourist centre and use Glarial's pebble on the gravestone. If you are carrying anything forbidden, nothing happens. Otherwise a ladder opens and you climb down.",
+      "loc": "glarials_tombstone_waterfall_quest",
+      "stage": "3"
+    },
+    {
+      "title": "Take the urn and the amulet",
+      "text": "Inside the tomb, search Glarial's coffin to take an urn full of ashes, and open and search the chest to find Glarial's amulet. Moss giants, skeletons and zombies live in the tomb, and you have no weapon, so be quick.",
+      "list": [
+        "Glarial's urn (from the coffin)",
+        "Glarial's amulet (from the chest)"
+      ],
+      "loc": "glarials_chest_closed_waterfall_quest",
+      "stage": "4"
+    },
+    {
+      "title": "Cross the river to the waterfall",
+      "text": "Bank, pick up your rope, runes, armour and food, and take the raft from behind Almera's house to the island again. From the island, use the rope on the rock in the river to pull yourself across. Then use the rope on the dead tree to lower yourself onto the ledge. Trying to swim to the rock or climbing the tree without the rope sweeps you over the falls.",
+      "loc": "crossing_rock_waterfall_quest",
+      "stage": "4"
+    },
+    {
+      "title": "Enter the waterfall",
+      "text": "With Glarial's amulet worn or in your inventory, open the door on the ledge and walk in. Without the amulet the corridor floods and you are washed over the falls for 8 damage.",
+      "stage": "4",
+      "at": [
+        2511,
+        3463,
+        0
+      ]
+    },
+    {
+      "title": "Find Baxtorian's key",
+      "text": "Search the crates in the caves behind the waterfall until you find a large key. Use it on the locked door that leads into the room with the six pillars and the two statues.",
+      "loc": "baxtorian_crate_waterfall_quest",
+      "stage": "5"
+    },
+    {
+      "title": "Place runes on the pillars",
+      "text": "There are six small pillars in the room, three on each side. Use one Air rune, one Earth rune and one Water rune on each of the six pillars, eighteen runes in all. The order does not matter; if you try to place the same type twice, you are told you have already done so.",
+      "loc": "stonepillar_small_waterfall_quest",
+      "stage": "6"
+    },
+    {
+      "title": "Place the amulet on the statue",
+      "text": "Use Glarial's amulet on the statue of Glarial (the queen). If every pillar has all three runes, the floor rises up and lifts you to the chalice, and the amulet stays on the statue. If any rune is missing, a boulder falls on you for 20 damage instead.",
+      "loc": "statue_queen_waterfall_quest",
+      "stage": "6"
+    },
+    {
+      "title": "Take the treasure",
+      "text": "Make sure you have at least five free inventory spaces, then use Glarial's urn on the chalice. You pour in her ashes and take the Treasure of Baxtorian. Do not just touch the chalice: that floods the cavern and washes you downstream.",
+      "loc": "baxtorian_chalice_waterfall_quest",
+      "stage": "8"
+    }
+  ],
+  "rewards": [
+    "13,750 Attack experience",
+    "13,750 Strength experience",
+    "2 diamonds",
+    "2 gold bars",
+    "40 mithril seeds"
+  ],
+  "notes": [
+    "Glarial's tomb turns you away if you carry or wear: any weapon (swords, axes, pickaxes, bows, crossbows, staffs, spears, thrown weapons and so on), any helmet, body, legs, shield, gloves or cape, arrows, headless arrows, arrow shafts, bow strings or unstrung bows, any runes, any kind of logs, a knife, needle, thread, ball of wool, leather or dragon leather, clue scrolls or caskets, or cannon parts, or if you are wearing flowers. Food and jewellery are fine.",
+    "The raft only goes one way. To get back from the island you can swim for the rock or try the tree without a rope, which washes you up downstream on the river bank, or use any other way out you like.",
+    "Glarial's amulet is used up when you place it on the statue. You can get another from the chest in Glarial's tomb if you need it later.",
+    "The bookcase only gives you the book once you have spoken to Hudon, and Golrie's key only turns up in the crates once you have read the book.",
+    "If you already have Glarial's pebble, Golrie keeps his gate locked."
+  ],
+  "sources": [
+    "scripts/quests/quest_waterfall/scripts/quest_waterfall.rs2",
+    "scripts/quests/quest_waterfall/scripts/waterfall_journal.rs2",
+    "scripts/quests/quest_waterfall/scripts/waterfall_pillars.rs2",
+    "scripts/quests/quest_waterfall/scripts/almera.rs2",
+    "scripts/quests/quest_waterfall/scripts/hudon.rs2",
+    "scripts/quests/quest_waterfall/scripts/hadley.rs2",
+    "scripts/quests/quest_waterfall/scripts/golrie.rs2",
+    "scripts/quests/quest_waterfall/scripts/baxtorian_book.rs2"
+  ]
+}

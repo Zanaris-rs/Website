@@ -1,0 +1,252 @@
+{
+  "id": "routequest",
+  "summary": "A stranger in Canifis called Vanstrom Klause is worried about some friends of his, a band of rebels called the Myreque who fight the vampires ruling Morytania. He asks you to take them a set of steel weapons, and says the boatman in Mort'ton might know where they hide.",
+  "start": {
+    "text": "Talk to Vanstrom Klause, sitting in the Hair of the Dog inn in Canifis, Morytania.",
+    "npc": "route_vanstrom_klause_sitting"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 25,
+        "note": "Checked when you squeeze past the Stalagmite into the Myreque's chamber."
+      }
+    ],
+    "quests": [
+      "druidspirit"
+    ],
+    "other": [
+      "Must be able to defeat a level 97 Skeleton Hellhound.",
+      "A druid pouch (from Nature Spirit) holding at least 5 charges."
+    ]
+  },
+  "items": [
+    {
+      "obj": "steel_longsword",
+      "count": 1,
+      "note": "Must be in your inventory, not wielded, whenever someone checks the weapons."
+    },
+    {
+      "obj": "steel_sword",
+      "count": 2
+    },
+    {
+      "obj": "steel_dagger",
+      "count": 1
+    },
+    {
+      "obj": "steel_mace",
+      "count": 1
+    },
+    {
+      "obj": "steel_warhammer",
+      "count": 1
+    },
+    {
+      "obj": "woodplank",
+      "count": 6,
+      "note": "You must have all six when you hand them over. The boatman takes three; the other three mend the rope bridge."
+    },
+    {
+      "obj": "nails",
+      "count": 30,
+      "note": "Ten for each of the three broken parts of the rope bridge."
+    },
+    {
+      "obj": "hammer",
+      "count": 1
+    },
+    {
+      "obj": "druid_pouch",
+      "count": 5,
+      "note": "A druid pouch with at least 5 charges. Fill it with Mort Myre fungus, stems or pears as taught in Nature Spirit."
+    },
+    {
+      "obj": "coins",
+      "count": 10,
+      "note": "The fee each time you borrow the boat from Mort'ton."
+    }
+  ],
+  "recommended": [
+    "Food and armour for the Skeleton Hellhound, which hits hard and crushes.",
+    "Spare druid pouch charges for ghasts in Mort Myre."
+  ],
+  "enemies": [
+    {
+      "npc": "skeleton_hellhound",
+      "note": "Level 97. Summoned by Vanstrom to attack you; only you can fight it."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Offer to help Vanstrom Klause",
+      "text": "Talk to Vanstrom Klause in the Hair of the Dog inn. Ask why his friends need help, then offer to help, then agree.",
+      "list": [
+        "Why do they need help? Are they in trouble?",
+        "Perhaps I could help you out here.",
+        "Yes, I'll do it!"
+      ],
+      "npc": "route_vanstrom_klause_sitting",
+      "stage": "0"
+    },
+    {
+      "title": "Show the weapons to Cyreg Paddlehorn",
+      "text": "Gather the steel weapons: one steel longsword, two steel swords, one steel dagger, one steel mace and one steel warhammer, all in your inventory. Take them to Cyreg Paddlehorn, the boatman in Mort'ton, and talk to him. If any weapon is missing he sends you away.",
+      "npc": "route_cyreg_paddlehorn",
+      "stage": "5"
+    },
+    {
+      "title": "Persuade the boatman",
+      "text": "Cyreg refuses to say where the Myreque are. Keep talking to him and pick these options in order; each opens the next set of choices. The other options just repeat the same choices.",
+      "list": [
+        "Well, I guess they'll just die without weapons.",
+        "Resourceful enough to get their own steel weapons?",
+        "If you don't tell me, their deaths are on your head!",
+        "What kind of a man are you to say that you don't care?"
+      ],
+      "npc": "route_cyreg_paddlehorn",
+      "stage": "10"
+    },
+    {
+      "title": "Show the druid pouch and hand over the planks",
+      "text": "Cyreg won't take you himself, but will lend you his boat if you can defend yourself against ghasts. Talk to him with a druid pouch holding at least 5 charges and six planks in your inventory. When asked, choose to give him the planks. He takes three and leaves you the other three for the bridge. If you have fewer than six planks, fetch more and talk to him again.",
+      "list": [
+        "Give wooden planks to Cyreg."
+      ],
+      "npc": "route_cyreg_paddlehorn",
+      "stage": "15"
+    },
+    {
+      "title": "Sail to the Hollows",
+      "text": "Board the Swamp Boaty beside Cyreg in Mort'ton. Pay the ten gold and the boat carries you through Mort Myre to the Hollows.",
+      "list": [
+        "Yes, I'll pay ten gold."
+      ],
+      "loc": "route_rowboat",
+      "stage": "20"
+    },
+    {
+      "title": "Mend the rope bridge",
+      "text": "Head north from the boat and look for an unusual tree. Climb up the tree to reach a rope bridge. Three of its parts are rotten: use the Repair option on each broken part, with a plank, at least 10 nails and a hammer in your inventory. Each repair uses one plank and ten nails, and the repairs stay fixed. Cross the bridge and climb down the tree at the far end.",
+      "loc": "harmless_dead_palm_mid",
+      "stage": "25"
+    },
+    {
+      "title": "Answer Curpile's questions",
+      "text": "Talk to Curpile Fyod, the guard north of the bridge, with all six weapons in your inventory. Choose \"I've come to help the Myreque, I've brought weapons.\" He asks three questions picked at random from the six below. Get all three right or he knocks you out and you wake up back in Mort'ton; you can simply try again. Choosing \"I don't have to answer to you!\" gets you punched.",
+      "list": [
+        "Who is the youngest member of the Myreque? Ivan Strom",
+        "Name the only female member of the Myreque. Sani Piliu",
+        "Who is the leader of the Myreque? Veliaf Hurtz",
+        "Which member of the Myreque was originally a scholar? Polmafi Ferdygris",
+        "What is the boatman's name? Cyreg Paddlehorn",
+        "What family is rumoured to rule Morytania. Drakan"
+      ],
+      "npc": "route_curpile_fyod",
+      "stage": "25-52"
+    },
+    {
+      "title": "Enter the hideout",
+      "text": "Open the Wooden doors behind Curpile. He has unlocked them for you, and they lead down into an underground area.",
+      "loc": "freedomfighterentrancer",
+      "stage": "55"
+    },
+    {
+      "title": "Meet Veliaf",
+      "text": "Follow the tunnels to a Stalagmite and use Squeeze-past on it (25 Agility needed) to reach the Myreque's chamber. Talk to Veliaf Hurtz, their leader. He is busy and asks you to introduce yourself to the others first.",
+      "npc": "route_veliaf_hurtz",
+      "stage": "60"
+    },
+    {
+      "title": "Introduce yourself to the Myreque",
+      "text": "Talk to each of the other five members in the chamber, in any order. Then talk to Veliaf again with all six weapons in your inventory (not wielded). He takes the weapons.",
+      "list": [
+        "Sani Piliu",
+        "Harold Evans",
+        "Radigad Ponfit",
+        "Polmafi Ferdygris",
+        "Ivan Strom"
+      ],
+      "npc": "route_veliaf_hurtz",
+      "stage": "65"
+    },
+    {
+      "title": "Watch the ambush",
+      "text": "A mist drifts into the room and becomes Vanstrom Klause: he was a vampire all along and followed you here. In the scene he kills Sani and Harold and summons a beast. If Veliaf says an issue needs his urgent attention, the scene could not start; talk to him again a little later.",
+      "npc": "route_veliaf_hurtz",
+      "stage": "70"
+    },
+    {
+      "title": "Kill the Skeleton Hellhound",
+      "text": "Kill the level 97 Skeleton Hellhound that Vanstrom summoned. If you leave, it appears again when you next squeeze past the Stalagmite. It drops four big bones and two uncut rubies.",
+      "npc": "skeleton_hellhound",
+      "stage": "80",
+      "at": [
+        3506,
+        9834,
+        0
+      ]
+    },
+    {
+      "title": "Ask Veliaf the way out",
+      "text": "Talk to Veliaf and choose \"How do I get out of here?\". He tells you the main corridor leads down towards the basement of an inn, through a wall you can move.",
+      "list": [
+        "How do I get out of here?"
+      ],
+      "npc": "route_veliaf_hurtz",
+      "stage": "85"
+    },
+    {
+      "title": "Find the secret wall",
+      "text": "Go back into the main corridor and search the Wall that leads into the inn basement. It opens and you walk through.",
+      "loc": "thrttavernbasementfalsewall",
+      "stage": "90"
+    },
+    {
+      "title": "Climb out into Canifis",
+      "text": "Climb up the Ladder in the inn basement. You come out just south of the Hair of the Dog in Canifis.",
+      "loc": "thrttavernbasementladder",
+      "stage": "95"
+    },
+    {
+      "title": "Confront the stranger",
+      "text": "Go into the Hair of the Dog and talk to the man where Vanstrom sat; he is now just called Stranger. Tell him who you thought he was and the quest is complete.",
+      "npc": "canafis_stranger",
+      "stage": "97-100",
+      "at": [
+        3503,
+        3477,
+        0
+      ]
+    }
+  ],
+  "rewards": [
+    "600 Attack experience",
+    "600 Defence experience",
+    "600 Strength experience",
+    "600 Hitpoints experience",
+    "600 Crafting experience",
+    "A quicker route between Canifis and Mort'ton: the Trapdoor just south of the Hair of the Dog now opens into the inn basement, which leads through the secret wall into the Myreque hideout and out by its wooden doors into the Hollows, where the boat takes you back to Mort'ton free of charge"
+  ],
+  "notes": [
+    "Every check for the weapons (Cyreg, Curpile and Veliaf) looks only in your inventory. Wielded weapons do not count.",
+    "Veliaf keeps all six weapons. The boatman keeps three planks and the bridge uses the other three, with 30 nails in all.",
+    "Borrowing the boat from Mort'ton costs 10 coins every trip. The ride back from the Hollows is free.",
+    "Curpile's three questions are chosen at random from six each time you try, and a wrong answer on any of them sends you back to Mort'ton.",
+    "The journal text at the end says Sani and Harold were killed; those two no longer appear in the hideout afterwards.",
+    "The scripts note that the Ring of Charos option on the boat is not yet added."
+  ],
+  "sources": [
+    "scripts/quests/quest_routequest/scripts/quest_routequest.rs2",
+    "scripts/quests/quest_routequest/scripts/routequest_journal.rs2",
+    "scripts/quests/quest_routequest/scripts/routequest_vanstorm.rs2",
+    "scripts/quests/quest_routequest/scripts/routequest_morton.rs2",
+    "scripts/quests/quest_routequest/scripts/routequest_hollow.rs2",
+    "scripts/quests/quest_routequest/scripts/routequest_myreque.rs2",
+    "scripts/quests/quest_routequest/scripts/route_cutscene.rs2",
+    "scripts/quests/quest_routequest/configs/quest_routequest.constant",
+    "scripts/quests/quest_routequest/configs/quest_routequest.npc",
+    "scripts/quests/quest_druidspirit/scripts/quest_druidspirit.rs2"
+  ]
+}

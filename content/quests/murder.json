@@ -1,0 +1,154 @@
+{
+  "id": "murder",
+  "summary": "Lord Sinclair has been found dead in his study, the door locked from the inside. The baffled guards at the Sinclair Mansion need help working out who killed him and proving it.",
+  "start": {
+    "text": "Talk to a Guard at the Sinclair Mansion, north of Camelot and Seers' Village, and pick \"Sure, I'll help.\"",
+    "npc": "murderguard"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "pot_empty",
+      "count": 1,
+      "note": "To carry flour from the Barrel of flour in the mansion's kitchen. You can refill it as often as you like."
+    }
+  ],
+  "recommended": [
+    "A few free inventory spaces for the evidence"
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Offer to help the guards",
+      "text": "Talk to one of the Guards at the Sinclair Mansion and pick \"Sure, I'll help.\" At this moment the game picks which of Lord Sinclair's six children (Anna, Bob, Carol, David, Elizabeth or Frank) is the murderer. It is different for each player, so the steps below show you how to find out.",
+      "npc": "murderguard",
+      "stage": "0"
+    },
+    {
+      "title": "Collect the evidence in the study",
+      "text": "Go to the study in the north-east of the mansion's ground floor. Pick up the Criminals' dagger and the Pungent pot lying there. Investigate the Smashed window: some thread is caught on a nail and you take the Criminals' thread. Investigating the Sturdy wooden gate outside tells you the Guard Dog would have barked at any stranger.",
+      "list": [
+        "Green thread: the murderer is Anna or David",
+        "Red thread: the murderer is Bob or Carol",
+        "Blue thread: the murderer is Elizabeth or Frank"
+      ],
+      "loc": "loc_2666",
+      "stage": "1"
+    },
+    {
+      "title": "Collect the family's silver",
+      "text": "Each of the six family members has hidden a silver item at the bottom of their barrel. Search each barrel to take the item. Anna's and Bob's barrels are on the ground floor at the west side of the house; Carol's and David's are above them on the first floor, and Elizabeth's and Frank's are on the first floor at the east side.",
+      "list": [
+        "Annas' barrel: Silver necklace",
+        "Bobs' barrel: Silver cup",
+        "Carols' barrel: Silver bottle",
+        "Davids' barrel: Silver book",
+        "Elizabeths' barrel: Silver needle",
+        "Franks' barrel: Silver pot"
+      ],
+      "loc": "murderbarrela",
+      "stage": "1"
+    },
+    {
+      "title": "Get flour and flypaper",
+      "text": "In the kitchen in the north-west of the ground floor, use Take From on the Barrel of flour with an empty pot in your inventory to get a Pot of flour. Investigate the Sacks next to it and pick \"Yes, it might be useful.\" to take a piece of Flypaper. You can take as much of both as you need.",
+      "loc": "flourbarrel",
+      "stage": "1"
+    },
+    {
+      "title": "Take the fingerprints",
+      "text": "Use the Pot of flour on the Criminals' dagger to coat it, then use Flypaper on the floury dagger. You get an Unknown print (the murderer's). Do the same with the silver items: flour on the item, then flypaper on it, to get that person's print (Annas' print, Bobs' print and so on). Each use of flour empties the pot, so refill it at the barrel. Then use each family member's print on the Unknown print. A wrong one is destroyed and clears that person; the right one gives \"The finger prints are an exact match\" and the Unknown print becomes the Killers' print. Start with the two suspects your thread points to.",
+      "list": [
+        "Pot of flour on an item, then Flypaper on the floury item, then the print on the Unknown print"
+      ],
+      "stage": "1",
+      "at": [
+        2734,
+        3581,
+        0
+      ]
+    },
+    {
+      "title": "Ask the poison salesman",
+      "text": "Go south to Seers' Village and find the Poison Salesman near the tavern. Pick \"Who did you sell Poison to at the house?\" He says every one of the six Sinclairs bought a bottle.",
+      "at": [
+        2695,
+        3495,
+        0
+      ],
+      "stage": "1"
+    },
+    {
+      "title": "Ask the murderer about the poison",
+      "text": "Go back to the mansion and talk to the family member your fingerprints point to. Pick \"Why'd you buy poison the other day?\" They tell you what they supposedly used the poison on. Only asking the actual murderer counts.",
+      "list": [
+        "Anna: the compost heap",
+        "Bob: the beehive",
+        "Carol: the drain outside the kitchen",
+        "David: the spiders' nest upstairs between the servants' quarters",
+        "Elizabeth: the mosquitos under the fountain",
+        "Frank: the family crest outside"
+      ],
+      "stage": "1",
+      "at": [
+        2742,
+        3577,
+        0
+      ]
+    },
+    {
+      "title": "Show the lie",
+      "text": "Investigate the place the murderer named. For the murderer it is clear no poison was ever used there (for example the compost is teeming with maggots, or the crest is still covered in grime). Everyone else's place smells faintly of poison.",
+      "list": [
+        "Anna: Sinclair family compost heap",
+        "Bob: Sinclair family beehive",
+        "Carol: Sinclair mansion drain",
+        "David: Spiders' nest (first floor)",
+        "Elizabeth: Sinclair family fountain",
+        "Frank: Sinclair family crest"
+      ],
+      "stage": "1",
+      "at": [
+        2739,
+        3572,
+        0
+      ]
+    },
+    {
+      "title": "Tell the guard",
+      "text": "Talk to a Guard and pick \"I know who did it!\" The game remembers what you have proved, so you do not need to carry the evidence. If you have all three pieces of proof (the thread from the window, the poison lie and the matching fingerprints) you lay out the whole case, hand over the evidence and are rewarded on behalf of the family. If something is missing, the guard only hears part of the case and asks for more.",
+      "npc": "murderguard",
+      "stage": "1"
+    }
+  ],
+  "rewards": [
+    "1,406 Crafting experience",
+    "2,000 coins"
+  ],
+  "notes": [
+    "The murderer is chosen at random when you agree to help, so guides that name a single culprit are wrong for most players. The thread colour narrows it to two, and the fingerprints settle it.",
+    "Picking a name from the guard's list without proof achieves nothing. The proof is tracked, not your accusation.",
+    "Asking the Poison Salesman \"Who did you sell Poison to at the house?\" again later puts your poison evidence back to the start, so you would have to ask the murderer and investigate their spot again. Ask him only once.",
+    "If you lose the thread, investigate the window again for more. A silver item can be taken from its barrel again only if you no longer have it.",
+    "The Pungent pot is only for flavour: you can show it to the Poison Salesman, but it is not needed as proof and cannot be used to carry flour.",
+    "All the evidence (silver items, prints, thread, dagger, pot, flypaper) is taken from your inventory and bank when you hand in the case."
+  ],
+  "sources": [
+    "scripts/quests/quest_murder/scripts/quest_murder.rs2",
+    "scripts/quests/quest_murder/scripts/murder_guard.rs2",
+    "scripts/quests/quest_murder/scripts/murder_journal.rs2",
+    "scripts/quests/quest_murder/scripts/anna.rs2",
+    "scripts/quests/quest_murder/scripts/bob.rs2",
+    "scripts/quests/quest_murder/scripts/carol.rs2",
+    "scripts/quests/quest_murder/scripts/david.rs2",
+    "scripts/quests/quest_murder/scripts/elizabeth.rs2",
+    "scripts/quests/quest_murder/scripts/frank.rs2",
+    "scripts/quests/quest_murder/scripts/gossip.rs2",
+    "scripts/quests/quest_murder/configs/quest_murder.obj",
+    "scripts/areas/area_seers/scripts/poison_salesman.rs2"
+  ]
+}

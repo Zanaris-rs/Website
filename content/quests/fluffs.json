@@ -1,0 +1,90 @@
+{
+  "id": "fluffs",
+  "summary": "Gertrude has lost her beloved cat, Fluffs, and her two unruly sons were the last to see her. Find the cat and work out why she will not come home.",
+  "start": { "text": "Talk to Gertrude in her house south of the road leading west out of Varrock.", "npc": "gertrude" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Members only: the broken fence into the lumber yard cannot be climbed from outside on a free world."]
+  },
+  "items": [
+    { "obj": "coins", "count": 100, "note": "To bribe Gertrude's sons." },
+    { "obj": "bucket_milk", "count": 1, "note": "Milk a dairy cow with an empty bucket." },
+    { "obj": "raw_sardine", "count": 1, "note": "Catch one with a fishing rod and bait, or buy one. It must be raw." },
+    { "obj": "doogleleaves", "count": 1, "note": "Growing just south of Gertrude's house." }
+  ],
+  "recommended": ["A little food: Fluffs scratches you for 3 damage each time you try to pick her up."],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Gertrude",
+      "text": "Talk to Gertrude and agree to look for Fluffs. If you ask what is in it for you she asks again, so you can still accept. She tells you her sons, Shilop and Wilough, saw the cat last and are in the market place.",
+      "list": ["Well, I suppose I could."],
+      "npc": "gertrude",
+      "stage": "0"
+    },
+    {
+      "title": "Bribe Shilop and Wilough",
+      "text": "Go to the market place in the middle of Varrock and talk to Shilop or Wilough while his brother is standing right next to him. Ask what will make them tell you, then agree to pay 100 coins. They tell you they play in an abandoned lumber mill north-east of Varrock, past the Jolly Boar Inn, and that you get in through a broken fence.",
+      "list": ["What will make you tell me?", "Okay then, I'll pay."],
+      "npc": "shilop",
+      "stage": "1"
+    },
+    {
+      "title": "Season a sardine",
+      "text": "While you are near Gertrude's house, pick some Doogle leaves from the patch just south of it and use them on a raw sardine to make a Seasoned sardine. Gertrude will tell you about this herself once you have found Fluffs, but it saves a trip to do it now.",
+      "at": [3154, 3400, 0]
+    },
+    {
+      "title": "Find Fluffs and give her milk",
+      "text": "Go north-east of Varrock, past the Jolly Boar Inn, to the lumber yard. Climb the broken fence on its south side to get in, then go up to the first floor of the lumber mill, where Fluffs (shown as Gertrudes cat) is hiding. Use the bucket of milk on her.",
+      "npc": "gertrudescat",
+      "stage": "2"
+    },
+    {
+      "title": "Feed Fluffs the sardine",
+      "text": "Use the Seasoned sardine on Fluffs. She will only take a raw sardine seasoned with Doogle leaves; she hisses at any other fish. Fluffs still will not leave, and if you try to pick her up you hear kittens mewing in the distance.",
+      "npc": "gertrudescat",
+      "stage": "3"
+    },
+    {
+      "title": "Find the lost kitten",
+      "text": "Go back down to the ground floor of the lumber yard and search the crates. One of them, chosen at random when you fed Fluffs, holds her kitten. The ordinary crates and barrels just tell you that you can hear kittens mewing close by; keep searching until you find the kitten.",
+      "at": [3305, 3505, 0],
+      "stage": "4"
+    },
+    {
+      "title": "Return the kitten to Fluffs",
+      "text": "Climb back up to Fluffs and use Fluffs' kitten on her. The two of them run off home together.",
+      "npc": "gertrudescat",
+      "stage": "4"
+    },
+    {
+      "title": "Tell Gertrude",
+      "text": "Go back to Gertrude and talk to her. She thanks you and gives you a kitten of your own, along with some food.",
+      "npc": "gertrude",
+      "stage": "5"
+    }
+  ],
+  "rewards": [
+    "1,525 Cooking experience",
+    "A pet kitten (of a random colour)",
+    "A chocolate cake and a stew",
+    "Gertrude will sell you another kitten for 100 coins if you have no cat or kitten"
+  ],
+  "notes": [
+    "The bribe conversation only reaches the offer of money when both boys are standing together. If you talk to one of them while his brother is more than a few squares away, the conversation stops after he says the play area is a secret; wait until they are together and talk again.",
+    "The kitten's crate is one of six, picked at random when you give Fluffs the sardine: roughly at 3305,3500; 3310,3499; 3307,3507; 3303,3506; 3298,3514; and 3311,3511, all on the ground floor of the lumber yard.",
+    "You can only find the kitten while you have none in your inventory or bank. If you drop it, it runs back to its crate and you have to search again.",
+    "Fluffs hisses and scratches you for 3 damage whenever you try to pick her up.",
+    "Later, if your cat has caught 100 rats, Gertrude gives you a small medal."
+  ],
+  "sources": [
+    "scripts/quests/quest_fluffs/scripts/quest_fluffs.rs2",
+    "scripts/quests/quest_fluffs/scripts/fluffs_journal.rs2",
+    "scripts/areas/area_varrock/scripts/gertrude.rs2",
+    "scripts/areas/area_varrock/scripts/shilop.rs2",
+    "scripts/areas/area_varrock/scripts/wilough.rs2",
+    "scripts/general/scripts/quests.rs2"
+  ]
+}

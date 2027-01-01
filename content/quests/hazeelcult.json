@@ -1,0 +1,127 @@
+{
+  "id": "hazeelcult",
+  "summary": "Sir Ceril Carnillean's family armour has been stolen by a strange cult that hides in the forest south of his mansion. Help him get it back, or listen to the cult's side of the story and help them bring back their master, Hazeel.",
+  "start": { "text": "Talk to Sir Ceril Carnillean in his mansion, due west of Ardougne Zoo.", "npc": "sir_ceril_carnillean" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["If you side with the Carnilleans you must fight through the cult's hideout and defeat Alomone (level 13)."]
+  },
+  "items": [],
+  "recommended": ["A weapon and some armour if you side with the Carnilleans: the cultists (level 13) attack you in their hideout"],
+  "enemies": [
+    { "npc": "alomone_hazeel_cultist", "note": "Carnillean side only. Level 13. He drops Ceril's armour." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Sir Ceril",
+      "text": "Talk to Sir Ceril Carnillean and ask what is wrong. He tells you cultists stole a suit of armour and hide near a cave entrance in the forest south of the mansion. Agree to help.",
+      "list": ["What's wrong?", "Yes, of course, I'd be happy to help."],
+      "npc": "sir_ceril_carnillean",
+      "stage": "0"
+    },
+    {
+      "title": "Find Clivet",
+      "text": "Go south of the mansion into the forest and enter the cave. Inside, talk to Clivet, the cultist by the raft. He tells you there is more to the Carnilleans than meets the eye. Ask what he means to hear the cult's side; if you say you have heard enough, you can come back and talk to him again later.",
+      "list": ["What do you mean?"],
+      "npc": "clivet_hazeel_cultist",
+      "stage": "2-3"
+    },
+    {
+      "title": "Choose a side",
+      "text": "Clivet explains that the mansion was built by Lord Hazeel, a Mahjarrat follower of Zamorak, and that the Carnilleans' ancestors murdered his followers and took it. He asks you to join the cult. This choice is final. To stay loyal to the Carnilleans, refuse: Clivet jumps on the raft and escapes into the sewers. To join the cult, ask what you would have to do and agree: he gives you poison to put in the family's food.",
+      "list": [
+        "Carnillean side: \"You're crazy, I'd never help you.\" (or \"So what would I have to do?\" then \"No. I won't do it.\")",
+        "Cult side: \"So what would I have to do?\" then \"Ok, count me in.\""
+      ],
+      "npc": "clivet_hazeel_cultist",
+      "stage": "3"
+    },
+    {
+      "title": "Carnillean side: set the sewer valves",
+      "text": "The cult's hideout can only be reached by raft, and only when all five sewer valves in the forest south of the mansion are set correctly. Counting the valves from west to east, turn them: first valve right, second right, third left, fourth right, fifth right. If only some are right, the raft stops at an island part-way and any other raft takes you back to the start.",
+      "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
+      "loc": "sewervalve1",
+      "stage": "4"
+    },
+    {
+      "title": "Carnillean side: defeat Alomone",
+      "text": "Go back into the cave and board the raft. It carries you all the way to the end of the sewer passage. The cultists here turn on you. Talk to or attack Alomone, the cult leader, who gives away that Jones the butler is one of them. Kill him and pick up the Carnillean armour he drops.",
+      "npc": "alomone_hazeel_cultist",
+      "stage": "4"
+    },
+    {
+      "title": "Carnillean side: return the armour",
+      "text": "Take the armour back to the mansion and give it to Sir Ceril. If you talk to him on the ground floor he tells you to come upstairs, so go to the first floor and talk to him again there. When you accuse Jones, Ceril does not believe you: he gives you only 5 coins and a fake quest scroll, and gives Jones the rest. You need proof.",
+      "npc": "sir_ceril_carnillean",
+      "stage": "6"
+    },
+    {
+      "title": "Carnillean side: find the evidence",
+      "text": "While Sir Ceril and Jones are both in the room on the first floor, open the cupboard there and search it. You find a bottle of poison and an amulet like the ones the thieves wore, and hand them to Ceril. Jones is taken away to jail and Ceril rewards you properly.",
+      "loc": "hazeelcbshut",
+      "stage": "7"
+    },
+    {
+      "title": "Cult side: poison the family's food",
+      "text": "Go down the ladder to the kitchen in the basement of the mansion and use the poison on the range. It dissolves into the soup. It does not go to plan: the family dog, Scruffy, eats it instead.",
+      "loc": "carnilleanrange",
+      "stage": "4"
+    },
+    {
+      "title": "Cult side: report to Clivet",
+      "text": "Go back to the cave and talk to Clivet. He gives you the Mark of Hazeel, an amulet whose design shows how to set the five sewer valves in the forest. Counting the valves from west to east, turn them: first valve right, second right, third left, fourth right, fifth right.",
+      "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
+      "npc": "clivet_hazeel_cultist",
+      "stage": "5"
+    },
+    {
+      "title": "Cult side: meet Alomone",
+      "text": "Board the raft in the cave to reach the hideout and talk to Alomone. He tells you a scroll that can restore Hazeel is hidden somewhere in the mansion, and that Jones the butler has failed to find it.",
+      "npc": "alomone_hazeel_cultist",
+      "stage": "5"
+    },
+    {
+      "title": "Cult side: find the rusty key",
+      "text": "Go back to the kitchen in the basement of the mansion and search the crate. Under the food packages you find an old rusty key.",
+      "loc": "carnilleancrate",
+      "stage": "6"
+    },
+    {
+      "title": "Cult side: find the Scroll of Hazeel",
+      "text": "Go up to the first floor of the mansion and knock at the wall there to find a secret passage. Climb the ladder behind it to the second floor, use the rusty key on the chest to unlock it, then search the chest to take the Scroll of Hazeel.",
+      "loc": "loc_2854",
+      "stage": "6"
+    },
+    {
+      "title": "Cult side: revive Hazeel",
+      "text": "Take the scroll back to Alomone in the hideout and hand it over. He performs the ritual and Hazeel rises from his coffin, thanks you and rewards you before leaving for the north.",
+      "npc": "alomone_hazeel_cultist",
+      "stage": "7"
+    }
+  ],
+  "rewards": [
+    "1,500 Thieving experience",
+    "2,000 coins",
+    "On the Carnillean side you also keep the 5 coins from the fake reward",
+    "On the cult side you keep the Mark of Hazeel amulet"
+  ],
+  "notes": [
+    "The choice you make when Clivet asks you to join the cult cannot be undone.",
+    "On the Carnillean side, the first reward scroll is a trick: it says you have 'kind of' completed the quest. You still need to search the cupboard upstairs to finish.",
+    "The cupboard only gives the evidence once you have returned the armour, and the ending only plays out if Sir Ceril and Jones are both standing close to you when you search it.",
+    "On the cult side, if you lose the poison, Clivet gives you more. The secret wall only opens for cult members who have spoken to Alomone.",
+    "Once the quest is over, the family and their guard are rude to you if you sided with the cult, and the cultists attack you if you sided with the family."
+  ],
+  "sources": [
+    "scripts/quests/quest_hazeelcult/scripts/quest_hazeelcult.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/hazeelcult_journal.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/ceril_carnillean.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/clivet.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/alomone.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/butler_jones.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/claus_the_chef.rs2",
+    "scripts/quests/quest_hazeelcult/scripts/hazeel_cultist.rs2",
+    "scripts/quests/quest_hazeelcult/configs/quest_hazeelcult.loc"
+  ]
+}

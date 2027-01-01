@@ -1,0 +1,291 @@
+{
+  "id": "itexam",
+  "summary": "The Examiner at the Digsite Exam Centre sets the Earth Sciences exams that archaeologists must pass before they may dig. Pass all three, then use your new skills to make a find that impresses the archaeological expert.",
+  "start": {
+    "text": "Talk to the Examiner in the Digsite Exam Centre, east of Varrock, south of the dig site.",
+    "npc": "examiner"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 10,
+        "note": "To climb down the rope into the dig shafts."
+      },
+      {
+        "skill": "herblore",
+        "level": 10,
+        "note": "To mix the charcoal and the root into the explosive compound."
+      },
+      {
+        "skill": "thieving",
+        "level": 25,
+        "note": "To pick the Digsite workmen's pockets, the only way to get one student's rock sample and a specimen brush."
+      }
+    ],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "cup_of_tea",
+      "count": 1,
+      "note": "For the Panning guide, so that he lets you pan. Sold by the Tea seller in Varrock."
+    },
+    {
+      "obj": "opal",
+      "count": 1,
+      "note": "A cut opal, for one of the students before the third exam. Level 1 dig sites sometimes turn one up, and panning gives uncut opals you can cut with a chisel."
+    },
+    {
+      "obj": "leather_gloves",
+      "count": 1,
+      "note": "Only if you dig at a level 1 site for the opal: you must wear leather gloves and boots there. Workmen sometimes have gloves in their pockets."
+    },
+    {
+      "obj": "leather_boots",
+      "count": 1,
+      "note": "Only if you dig at a level 1 site for the opal."
+    },
+    {
+      "obj": "specimen_jar",
+      "count": 1,
+      "note": "Needed to dig at a level 3 site. Found in a cupboard in the Exam Centre, or under some sacks around the dig site."
+    },
+    {
+      "obj": "specimen_brush",
+      "count": 1,
+      "note": "Needed to dig at a level 3 site. Pick a Digsite workman's pocket for one."
+    },
+    {
+      "obj": "rope",
+      "count": 2,
+      "note": "One for each winch. Workmen sometimes carry rope, or buy some."
+    },
+    {
+      "obj": "vial_empty",
+      "count": 1,
+      "note": "To collect the liquid from the barrel."
+    },
+    {
+      "obj": "charcoal",
+      "count": 1,
+      "note": "Sometimes found in the training pit and the specimen trays, or bring your own."
+    },
+    {
+      "obj": "pestle_and_mortar",
+      "count": 1,
+      "note": "To grind the charcoal."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "To set off the explosive."
+    }
+  ],
+  "recommended": [
+    "Food and armour for the level 25 skeletons in the hidden altar room",
+    "Plenty of inventory space while digging and panning, as every find goes into your pack"
+  ],
+  "enemies": [
+    {
+      "npc": "skeleton_unarmed",
+      "note": "Level 25. Several wander the altar room where the stone tablet lies."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Ask for an exam",
+      "text": "Talk to the Examiner in the Exam Centre and pick \"Can I take an exam?\". She gives you an Unstamped letter and asks you to have it stamped by the Curator of the Varrock Museum.",
+      "npc": "examiner",
+      "stage": "0"
+    },
+    {
+      "title": "Get the letter stamped",
+      "text": "Take the Unstamped letter to the Curator in the Varrock Museum and talk to him. He stamps it, giving you a Stamped letter.",
+      "npc": "curator",
+      "stage": "1"
+    },
+    {
+      "title": "Hand in the stamped letter",
+      "text": "Give the Stamped letter to the Examiner. She starts the first exam at once. You cannot pass yet, because the answers only appear once the students have helped you, so just answer anything. There is no penalty for failing.",
+      "npc": "examiner",
+      "stage": "1"
+    },
+    {
+      "title": "Find the green-topped student's rock sample",
+      "text": "Talk to the Student in the green top on the dig site. He has lost his rock sample and thinks someone picked it up. Pickpocket Digsite workmen (Thieving 25) until you steal Rock sample 1, then give it to him. He tells you what Earth Science is.",
+      "npc": "student1",
+      "stage": "2"
+    },
+    {
+      "title": "Find the purple-shirted student's rock sample",
+      "text": "Talk to the Student in the purple shirt. She lost her sample near the edge of the dig site while looking at pottery. Search the bush by the edge of the site to find Rock sample 3 and give it to her. She tells you the safety rules.",
+      "npc": "student2",
+      "stage": "2"
+    },
+    {
+      "title": "Give the Panning guide some tea",
+      "text": "Talk to the Student in the orange top. He lost his sample near the tents and fears it fell into the stream, so you will have to pan for it. The Panning guide by the river will not let you pan until you bring him a cup of tea: talk to him with a Cup of tea in your inventory and he lets you pan as much as you like.",
+      "npc": "panning_guide",
+      "stage": "2"
+    },
+    {
+      "title": "Pan for the orange-topped student's sample",
+      "text": "Pick up the Panning tray lying near the river. Use a panning point in the water, then search the muddy tray. Keep panning until you find Rock sample 2 (it is a small chance each time), then give it to the Student in the orange top. He tells you who may use the dig site.",
+      "npc": "student3",
+      "stage": "2"
+    },
+    {
+      "title": "Pass the first exam",
+      "text": "Talk to the Examiner, pick \"Yes, I certainly am.\" and give these answers. You get a Trowel and a Level 1 certificate.",
+      "list": [
+        "Question 1: \"The study of the earth, its contents, and history.\"",
+        "Question 2: \"All that have passed the appropriate Earth Sciences exam.\"",
+        "Question 3: \"Gloves and boots to be worn at all times; proper tools must be used.\""
+      ],
+      "npc": "examiner",
+      "stage": "2"
+    },
+    {
+      "title": "Pass the second exam",
+      "text": "Talk to each of the three students again; each gives you a new tip just for asking. Then tell the Examiner \"I am ready for the next exam.\" and give these answers. You get a Level 2 certificate.",
+      "list": [
+        "Question 1: \"Samples taken in rough form; kept only in sealed containers.\"",
+        "Question 2: \"Finds must be carefully handled, and gloves worn.\"",
+        "Question 3: \"Always handle with care; strike cleanly on its cleaving point.\""
+      ],
+      "npc": "examiner",
+      "stage": "3"
+    },
+    {
+      "title": "Pass the third exam",
+      "text": "Talk to each student again. The Student in the purple shirt now wants an opal before she helps: bring her a cut Opal and talk to her. Then tell the Examiner \"I am ready for the last exam...\" and give these answers. You get a Level 3 certificate and may dig anywhere.",
+      "list": [
+        "Question 1: \"Samples cleaned, and carried only in specimen jars.\"",
+        "Question 2: \"Brush carefully and slowly using short strokes.\"",
+        "Question 3: \"Handle bones very carefully and keep them away from other samples.\""
+      ],
+      "npc": "examiner",
+      "stage": "4"
+    },
+    {
+      "title": "Dig up the Talisman of Zaros",
+      "text": "Carry a Specimen jar and a Specimen brush and use your Trowel on the soil of a level 3 dig site. Keep digging until you find a Talisman of zaros; it is roughly a one in twenty chance each time.",
+      "at": [
+        3353,
+        3408,
+        0
+      ],
+      "stage": "5"
+    },
+    {
+      "title": "Show the talisman to the expert",
+      "text": "Use the Talisman of zaros on the Archaeological expert, Terry Balando, in the Exam Centre. He is amazed and gives you an Invitation letter to use the private dig shafts.",
+      "npc": "archaeological_expert",
+      "stage": "5"
+    },
+    {
+      "title": "Show the letter to a workman",
+      "text": "Use the Invitation letter on a Digsite workman on the dig site. He keeps it and lets you use the winches.",
+      "stage": "5",
+      "at": [
+        3357,
+        3415,
+        0
+      ]
+    },
+    {
+      "title": "Collect the nitroglycerin",
+      "text": "Use your Trowel on one of the barrels near the river to lever the lid off, then use an empty vial on it to get an Unidentified liquid. Do not drop it: it explodes. Use it on the Archaeological expert and he tells you it is Nitroglycerin.",
+      "loc": "digbarrelclosed",
+      "stage": "6"
+    },
+    {
+      "title": "Get the chest key from the workman below",
+      "text": "Use a rope on the winch at the private dig in the north-east of the site, then operate it to climb down (Agility 10). Talk to the Digsite workman in the cavern and pick \"I have been invited to research here.\", \"Do you know where to find a chest key?\", \"I don't suppose I could use it?\", \"Please?\", \"Aww... go on.\", \"Pretty please!\" and finally \"Pretty please with sugar on top!\". He gives you a Chest key. Arcenia roots grow down here too, so pick one up. Climb the ladder to get out.",
+      "npc": "digworkman2",
+      "stage": "6"
+    },
+    {
+      "title": "Collect the ammonium nitrate",
+      "text": "Use the Chest key on the locked chest near the river and search it to get some Chemical powder. Use the powder on the Archaeological expert and he tells you it is Ammonium nitrate.",
+      "loc": "digchestclosed",
+      "stage": "6"
+    },
+    {
+      "title": "Mix the explosive compound",
+      "text": "Use the Nitroglycerin on the Ammonium nitrate to make Mixed chemicals. Use the pestle and mortar on charcoal to make Ground charcoal and add it to the Mixed chemicals. Finally add an Arcenia root to get a Chemical compound. The last two mixes need Herblore 10. Never drop any of these mixtures: they explode.",
+      "list": [
+        "Nitroglycerin + Ammonium nitrate",
+        "+ Ground charcoal (Herblore 10)",
+        "+ Arcenia root (Herblore 10)"
+      ],
+      "stage": "6",
+      "anywhere": true
+    },
+    {
+      "title": "Cover the bricks with the compound",
+      "text": "Use a rope on the winch at the west of the dig site and climb down (Agility 10). Go east through the cavern to a wall of large bricks blocking the way to a hidden room. Use the Chemical compound on the Brick.",
+      "loc": "digblastbrick",
+      "stage": "6"
+    },
+    {
+      "title": "Blow up the bricks",
+      "text": "Stand on the north side of the Brick, right next to it, and use your tinderbox on it. You run for cover and the bricks are blown apart.",
+      "loc": "digblastbrick",
+      "stage": "7"
+    },
+    {
+      "title": "Take the stone tablet",
+      "text": "Go into the room behind the bricks, past the skeletons, and pick up the Stone tablet lying by the altar of Zaros.",
+      "at": [
+        3374,
+        9747,
+        0
+      ],
+      "stage": "8"
+    },
+    {
+      "title": "Show the tablet to the expert",
+      "text": "Climb back up and use the Stone tablet on the Archaeological expert in the Exam Centre. He is delighted with the discovery and rewards you.",
+      "npc": "archaeological_expert",
+      "stage": "8"
+    }
+  ],
+  "rewards": [
+    "15,300 Mining experience",
+    "2,000 Herblore experience",
+    "2 gold bars"
+  ],
+  "notes": [
+    "Each exam needs all three students' help again, and their help is forgotten after every exam you pass. You can re-ask a student who has already helped, and failing an exam costs nothing.",
+    "In the second and third exams the students' tips do not line up with the question each one is checked against, but since you need all three anyway, the answers above are what count.",
+    "The student quest items only turn up while you are studying for the first exam: workmen only carry Rock sample 1, the river only gives Rock sample 2 and the bush only gives Rock sample 3 at that stage.",
+    "Use the tinderbox from the square directly north of the Brick; from anywhere else nothing happens.",
+    "Dropping the Unidentified liquid, Nitroglycerin or any of the mixtures makes it explode, doing between 25 and 65 damage depending on how far along the mix is.",
+    "If you lose your trowel, the Examiner gives you another. The expert will write another Invitation letter if you lose it, and will trade three gold Nuggets from panning for gold ore.",
+    "Give your certificates to the Curator as you earn them; for the Level 3 certificate he offers a chocolate cake or a fruit blast.",
+    "The Exam Centre has a Book on chemicals on one of its bookcases which gives the first three ingredients of the compound; the Rock pick is in a cupboard there too, though this quest never needs it.",
+    "Using a second rope on the north-east winch after tying the first sends you down the west shaft instead. Operating the winch itself goes to the right place.",
+    "The quest journal talks of finding someone in the shafts to help move the rocks, but nobody does: you make the explosive yourself."
+  ],
+  "sources": [
+    "scripts/quests/quest_itexam/scripts/quest_itexam.rs2",
+    "scripts/quests/quest_itexam/scripts/itexam_journal.rs2",
+    "scripts/quests/quest_itexam/scripts/examiner.rs2",
+    "scripts/quests/quest_itexam/scripts/student1.rs2",
+    "scripts/quests/quest_itexam/scripts/student2.rs2",
+    "scripts/quests/quest_itexam/scripts/student3.rs2",
+    "scripts/quests/quest_itexam/scripts/area_digsite.rs2",
+    "scripts/quests/quest_itexam/scripts/area_exam_centre.rs2",
+    "scripts/quests/quest_itexam/scripts/arcaeological_expert.rs2",
+    "scripts/quests/quest_itexam/scripts/digsite_workman.rs2",
+    "scripts/quests/quest_itexam/scripts/private_dig_worker.rs2",
+    "scripts/quests/quest_itexam/scripts/panning_guide.rs2",
+    "scripts/quests/quest_itexam/scripts/itexam_chemistry.rs2",
+    "scripts/quests/quest_itexam/configs/quest_itexam.constant",
+    "scripts/areas/area_varrock/scripts/curator.rs2",
+    "scripts/areas/area_varrock/configs/varrock.inv"
+  ]
+}

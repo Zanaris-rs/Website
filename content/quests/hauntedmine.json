@@ -1,0 +1,126 @@
+{
+  "id": "hauntedmine",
+  "summary": "A Saradominist zealot outside the sealed Mort Ridge mines wants to recreate the salve amulet from the crystals deep inside, but the mines are haunted by the soul of Zamorak's mage, Treus Dayth. Find another way in, reach the lowest levels and cut a shard of crystal yourself.",
+  "start": { "text": "Talk to the Zealot just south of Mort'ton, outside the mines of Morytania.", "npc": "saradominist_zealot" },
+  "requirements": {
+    "skills": [],
+    "quests": ["priestperil"],
+    "other": [
+      "Access to Morytania: the Holy Barrier only lets you through once Priest in Peril is done.",
+      "Must be able to defeat Treus Dayth, a level 95 ghost with 100 hitpoints."
+    ]
+  },
+  "items": [
+    { "obj": "chisel", "count": 1, "note": "To cut the crystal. If you forget it, there are crates of chisels near the lift inside the mines." },
+    { "obj": "ball_of_wool", "count": 1, "note": "Optional: to string the salve shard into a salve amulet afterwards." }
+  ],
+  "recommended": [
+    "Good food: every attack in Treus Dayth's room can hit, and the flying pickaxes hit up to 15.",
+    "Protect from Missiles: it lowers the flying pickaxes' maximum hit from 15 to 10.",
+    "Magic or weapons that work well against a high defence: Treus Dayth has 100 Defence but is weak to magic.",
+    "Level 15 Agility and level 35 Crafting are listed in the quest journal, but the scripts never check either."
+  ],
+  "enemies": [
+    { "npc": "hauntedmine_boss_ghost", "note": "Treus Dayth (level 95). Only the player who disturbed the key can attack him. He does not hit you himself: the mine carts, loading cranes and flying pickaxes in his room do. Each time you hit him there is an even chance he fades and reappears in another part of the room." },
+    { "npc": "possessed_pickaxe", "note": "Possessed Pickaxes (level 50) come to life when you walk near a bronze pickaxe lying in the mines." },
+    { "npc": "skeletal_miner", "note": "Skeletal miners (level 42) rise from the corpses in the mines." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to the Zealot",
+      "text": "Talk to the Zealot south of Mort'ton. When he asks your allegiance, any answer except the Zamorak one will do, but choose \"I follow the path of Saradomin.\" and then \"I come seeking challenges and quests.\" He mentions his quest; choose \"What quest is that then?\" and listen to the history of the Mort Ridge mines. The quest starts once he finishes the story.",
+      "npc": "saradominist_zealot",
+      "stage": "0"
+    },
+    {
+      "title": "Learn about the key and steal it",
+      "text": "While he is still talking, choose \"Is there any other way into the mines?\". He tells you a second entrance may exist and that he has a key to the lower levels. He will not lend it, whatever you say, so right-click the Zealot and Pickpocket him instead. You take the Zealot's key, a small silvery key. Pickpocketing only works once he has told you about the key, and there is no Thieving level needed.",
+      "npc": "saradominist_zealot",
+      "stage": "1"
+    },
+    {
+      "title": "Find the second entrance",
+      "text": "Go up the ridge south of the Zealot. A Mine cart blocks the way: use Climb over on it. Past it are the Cart tunnels. Crawl down any of them to get into the upper level of the mines. Glowing fungus crumbles to dust whenever you crawl or step out of the mines into the sunlight, so don't try to bring any out.",
+      "loc": "hauntedmine_secondary_entrance",
+      "stage": "1"
+    },
+    {
+      "title": "Head down to the lift",
+      "text": "Climb down the ladders through the mines to the level with the lift. Bronze pickaxes lying around come to life as Possessed Pickaxes, corpses rise as Skeletal miners, and ghosts fade in and out. Next to the lift is a Water Valve. Turn it: it is locked, with a small keyhole in the side. Use the Zealot's key on the valve, or turn it again once it has been unlocked, and water starts to flow through the lift mechanism. Don't get in the lift yet: you need a glowing fungus first, because the levels below are too dark to explore.",
+      "loc": "hauntedmine_lift_valve",
+      "stage": "3-4"
+    },
+    {
+      "title": "Pick a glowing fungus",
+      "text": "On the same level as the lift, some way west of it, glowing fungus grows in the water. Pick one (you need a free inventory space). The quest sets up a mine cart route to carry the fungus towards the lift, so send it that way. Use the fungus on the Mine cart just north of where it grows.",
+      "loc": "glowing_mushroom",
+      "stage": "4"
+    },
+    {
+      "title": "Set the points and send the cart",
+      "text": "Go to the Points settings board and Check it to see how each set of points is currently set. The starting positions are random for every player. Each Lever near the track is inscribed with a letter (A, B, C, D, E, I, J and K; F, G and H are flooded and do nothing) and pulling it switches that set of points. Press START on the board to send the cart. The cart reaches the far end only when it goes straight through points B, D, A, C and J in that order. At any other setting it either sinks in the flooded tunnels (you will need another fungus) or rolls back to where it started. Points E, I and K don't matter once B is right. Change one lever at a time and test with START until your character says \"I wonder if that cart is anywhere useful now?\".",
+      "loc": "hauntedmine_points_info",
+      "stage": "4"
+    },
+    {
+      "title": "Collect the fungus and ride the lift",
+      "text": "Walk round to the Mine cart at the end of the track and Search it. Choose \"Take it.\" to get your glowing fungus back. Go to the lift, make sure the Water Valve is open, and get in. As soon as you open the valve, head for the lift: if you walk off to the north-west, a Mischievous Ghost runs over and turns the valve off again. The lift drops you into a flooded chamber. Lit light sources go out and any tinderbox becomes a damp tinderbox, but the glowing fungus is fine.",
+      "at": [2774, 4537, 0],
+      "stage": "4-5"
+    },
+    {
+      "title": "Take the stairs down with the fungus",
+      "text": "On the flooded level there are two sets of stairs down. Go down either one while carrying the glowing fungus and it lights your way to the lowest level. Without the fungus you only reach a pitch-dark area and your character says they should find some form of light.",
+      "loc": "hauntedmine_dark_stairs_top",
+      "stage": "5-7"
+    },
+    {
+      "title": "Take the key and defeat Treus Dayth",
+      "text": "Go through the door into the big room full of loading cranes and mine carts. An Innocent looking key sits on a crate in the middle. Try to Take it and Treus Dayth appears. Fight him. Stay off the cart tracks and away from the cranes when you can. When he dies, the machinery falls silent. Then Take the key: it gives you the Crystal-mine key.",
+      "npc": "hauntedmine_boss_key",
+      "stage": "7-9"
+    },
+    {
+      "title": "Open the crystal chamber",
+      "text": "Head west to the Large door and open it while carrying the Crystal-mine key.",
+      "at": [2773, 4450, 0],
+      "stage": "9"
+    },
+    {
+      "title": "Cut a salve shard",
+      "text": "Go on through to the Crystal outcrops, to the south-east. With a chisel in your inventory and a free space, use Cut on one to get a Salve shard. The quest is complete. Use a ball of wool on the shard to string it into a Salve amulet.",
+      "loc": "largecrystals",
+      "stage": "10"
+    }
+  ],
+  "rewards": [
+    "22,000 Strength experience",
+    "A Salve shard, which you can string with a ball of wool into a Salve amulet. You can cut more shards from the crystals whenever you like."
+  ],
+  "notes": [
+    "The quest must go in order. Turn the Water Valve before you ever ride the lift. The lift works without power until you have touched the valve, but if you use it that way the quest does not move on and Treus Dayth's death will not count.",
+    "Stage 2 of the quest varp is never used.",
+    "Glowing fungus crumbles to dust if you leave the mines, teleport or die. If you drop one it also crumbles.",
+    "Only the mine cart at the start of the track takes fungus; the one at the far end refuses it.",
+    "The Zealot's key is never taken back by the scripts. After the quest he asks for it; choose \"Ok, I've finished with it now anyway.\" to return it.",
+    "The Stairs at the sealed main entrance have no lock in the scripts.",
+    "The quest journal promises entry to Tarn's Lair, but there is no Tarn's Lair in these scripts, and the reward scroll only shows the Strength experience.",
+    "The in-game journal lists 15 Agility and 35 Crafting. Neither level is checked anywhere."
+  ],
+  "sources": [
+    "scripts/quests/quest_hauntedmine/scripts/zealot.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_journal.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_locs.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_lift.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_fungus.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_points.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_darkstairs.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_boss_ghost.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_crystals.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_misc.rs2",
+    "scripts/quests/quest_hauntedmine/scripts/hauntedmine_chisel_crate.rs2",
+    "scripts/quests/quest_hauntedmine/configs/hauntedmine.constant",
+    "scripts/skill_combat/scripts/npc/npc_combat.rs2",
+    "scripts/areas/area_mausoleum/scripts/holy_barrier.rs2"
+  ]
+}

@@ -45,12 +45,12 @@ export const PANE_MIN = { x: 160, y: 96 } as const;
 export const GAME_MIN = { x: 400, y: 300 } as const;
 /**
  * The room the world's client page needs to show whole, with no scrollbars:
- * its 765x503 canvas, and under it the controls row (24px, with a margin of
- * half a percent of the frame's height above and below: 532.3px in all). One
- * spare pixel each way, so a pane laid out on a fraction of a pixel never
- * comes up short and scrolls.
+ * its 765x503 canvas. The controls row the page draws under it when opened on
+ * its own is hidden here: /play asks the page to hide it and puts those
+ * controls in the game pane's menu. One spare pixel each way, so a pane laid
+ * out on a fraction of a pixel never comes up short and scrolls.
  */
-export const GAME_CLIENT = { x: 765 + 1, y: 533 + 1 } as const;
+export const GAME_CLIENT = { x: 765 + 1, y: 503 + 1 } as const;
 /** A pane's border, each side. */
 export const PANE_BORDER = 1;
 /** A pane's title bar, the line under it included (it is border-box). */

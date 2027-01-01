@@ -1,0 +1,310 @@
+{
+  "id": "desertrescue",
+  "summary": "Irena's daughter Ana went touring in the desert and has not come back. Her trail leads to a mining camp full of slaves and mercenaries, and you will need disguises, bribes and a barrel to get her out.",
+  "start": {
+    "text": "Talk to Irena, who stands just south of the Shantay Pass, south of Al Kharid.",
+    "npc": "irena"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "fletching",
+        "level": 10,
+        "note": "Checked when you attach feathers to the prototype dart tip."
+      },
+      {
+        "skill": "smithing",
+        "level": 20,
+        "note": "Checked when you forge the prototype dart tip on the experimental anvil."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Be able to defeat the Mercenary Captain (level 47) in a one-on-one fight"
+    ]
+  },
+  "items": [
+    {
+      "obj": "shantay_pass",
+      "count": 1,
+      "note": "To get through the Shantay Pass into the desert. Sold by Shantay. Coming back north is free."
+    },
+    {
+      "obj": "desert_shirt",
+      "count": 1,
+      "note": "Sold in Shantay's shop. You trade it to a slave."
+    },
+    {
+      "obj": "desert_robe",
+      "count": 1,
+      "note": "Sold in Shantay's shop. You trade it to a slave."
+    },
+    {
+      "obj": "desert_boots",
+      "count": 1,
+      "note": "Sold in Shantay's shop. You trade it to a slave."
+    },
+    {
+      "obj": "bronze_bar",
+      "count": 1,
+      "note": "For the prototype dart. Sold in Shantay's shop. Forging can fail and waste the bar, so a spare helps."
+    },
+    {
+      "obj": "feather",
+      "count": 10,
+      "note": "For the prototype dart. Sold in Shantay's shop. A failed attempt wastes all 10, so bring extra."
+    },
+    {
+      "obj": "hammer",
+      "count": 1,
+      "note": "For the experimental anvil. Sold in Shantay's shop."
+    }
+  ],
+  "recommended": [
+    "Full waterskins (also sold by Shantay), and wear the desert clothes on the way so the heat bothers you less",
+    "Food and a weapon for the Mercenary Captain, but nothing you cannot take off: inside the camp you must not wear any weapon or armour",
+    "About 100 coins, if you would rather bribe the mine cart driver than talk him round",
+    "A few spare inventory spaces: Ana in a barrel takes one"
+  ],
+  "enemies": [
+    {
+      "npc": "desertminingcaptain",
+      "note": "Level 47, 80 hitpoints. Start the fight through dialogue; attacking him directly gets you dumped in the desert by his guards instead."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Irena",
+      "text": "Talk to Irena south of the Shantay Pass. Pick \"What's the matter?\", then \"What did she go into the desert for?\", then \"I'll look for your daughter.\" and finally \"Okay Irena, calm down. I'll get your daughter back for you.\". She tells you Ana was wearing a red silk scarf.",
+      "npc": "irena",
+      "stage": "0"
+    },
+    {
+      "title": "Goad the Mercenary Captain into a duel",
+      "text": "Head south through the desert to the mining camp, and find the Mercenary Captain outside its gate with his guards. Talk to him and pick \"Wow! A real captain!\", \"I'd love to work for a tough guy like you!\", \"Can't I do something for a strong Captain like you?\", \"Sorry Sir, I don't think I can do that.\" and then \"It's a funny captain who can't fight his own battles!\". The guards gather round and he fights you himself.",
+      "npc": "desertminingcaptain",
+      "stage": "1-3"
+    },
+    {
+      "title": "Kill the captain and take his key",
+      "text": "Kill the Mercenary Captain. His Metal key goes straight into your inventory. His men agreed not to step in, so it is a fair fight.",
+      "npc": "desertminingcaptain",
+      "stage": "3"
+    },
+    {
+      "title": "Enter the mining camp",
+      "text": "Take off any weapon and armour first: if a guard sees you wearing either inside the camp, you are thrown into a cell. A pickaxe is allowed. Then open the camp gate with the Metal key in your inventory and sneak past the guards.",
+      "loc": "miningcampgateclosedl",
+      "stage": "4"
+    },
+    {
+      "title": "Talk to a male slave",
+      "text": "Find a Male slave chained to a rock, such as the ones at the east end of the compound. Pick \"I've just arrived.\", \"Oh yes, that sounds interesting.\", \"What's that then?\" and \"I can try to undo them for you.\". Then pick \"It's funny you should say that...\": he agrees to swap his clothes for a set of desert clothes if you free him.",
+      "at": [
+        3302,
+        3030,
+        0
+      ],
+      "stage": "5"
+    },
+    {
+      "title": "Pick the slave's locks",
+      "text": "Pick \"Yeah, okay, let's give it a go.\" to try the lock. It is a Thieving roll, so it may take several tries (\"Yeah I'll give it another go.\"). From the third failure on, a guard nearby may spot you and throw you in a cell. When it works, pick \"Yes, I'll trade.\" with your desert shirt, robe and boots in your inventory or worn. You get a Slaves' shirt, Slave robe and Slave boots, and the slave escapes.",
+      "at": [
+        3302,
+        3030,
+        0
+      ],
+      "stage": "6-7"
+    },
+    {
+      "title": "Sneak into the mine",
+      "text": "Wear all three pieces of slave clothing and open the big wooden Mine door entrance in the corner of the compound. Only slaves go down there, so without the full outfit a guard stops you.",
+      "loc": "thttmineentrancel",
+      "stage": "8"
+    },
+    {
+      "title": "Ask the cave guards about another area",
+      "text": "Underground, two Mercenaries block the way further into the caves. Talk to one and pick \"I'd like to mine in a different area.\" and then \"Yes sir, you're quite right sir.\". He hints that a fresh Tenti pineapple would get you through.",
+      "at": [
+        3279,
+        9414,
+        0
+      ],
+      "stage": "9"
+    },
+    {
+      "title": "Ask Al Shabim for a pineapple",
+      "text": "Leave the mine by its door. Take the slave clothes off before you go out through the camp gate, or the guards there arrest you as an escaping slave. Go west across the desert to the Bedabin camp and talk to Al Shabim in the largest tent. Pick \"I am looking for a pineapple.\" and then \"Yes, I'm interested.\". He gives you a Bedobin key to Captain Siad's chest and asks you to bring back the plans inside.",
+      "npc": "al_shabim",
+      "stage": "10"
+    },
+    {
+      "title": "Find out about the captain's hobby",
+      "text": "Go back into the camp with the Metal key and climb the ladder up to Captain Siad's office. Search his bookcase: you notice several books about sailing.",
+      "loc": "capt_siad_bookcase",
+      "stage": "11"
+    },
+    {
+      "title": "Distract Captain Siad and steal the plans",
+      "text": "Talk to Captain Siad and pick \"I wanted to have a chat?\", \"You seem to have a lot of books!\", \"So, you're interested in sailing?\" and then \"I could tell by the cut of your jib.\". He starts rambling about his sailing days. Straight away, open his chest with the Bedobin key in your inventory and take the Technical plans. The distraction only lasts for one try at the chest.",
+      "npc": "capt_siad",
+      "stage": "11"
+    },
+    {
+      "title": "Show Al Shabim the plans",
+      "text": "Take the plans back to Al Shabim with the bronze bar, 10 feathers and hammer in your inventory. Pick \"Yes, I'm very interested.\". If you have the bar and feathers he asks if you will still help; pick \"Yes, I'm kind of curious.\". He gives you permission to use the anvil in the other tent.",
+      "npc": "al_shabim",
+      "stage": "12"
+    },
+    {
+      "title": "Forge the prototype dart tip",
+      "text": "Talk to the Bedabin Nomad Guard outside the other tent with the plans in your inventory and he lets you in. Use the bronze bar on An experimental anvil and pick \"Yes, I'd like to try.\". You need Smithing 20, and an unlucky attempt wastes the bar. When it works you get a Prototype dart tip.",
+      "loc": "experimental_anvil",
+      "stage": "13"
+    },
+    {
+      "title": "Finish the prototype dart",
+      "text": "Use feathers on the Prototype dart tip. You need 10 feathers and Fletching 10. A failure wastes all 10 feathers, so try again with more. Success gives you a Prototype dart.",
+      "stage": "14",
+      "anywhere": true
+    },
+    {
+      "title": "Give Al Shabim the dart",
+      "text": "Talk to Al Shabim with the Prototype dart. He takes the dart, the plans and the key, teaches you how to make darts, and gives you a Tenti pineapple.",
+      "npc": "al_shabim",
+      "stage": "15"
+    },
+    {
+      "title": "Bribe the cave guard",
+      "text": "Go back into the camp, put the slave clothes back on and go down the mine. Use the Tenti pineapple on one of the Mercenaries blocking the cave (or just talk to him while you carry it). He lets you through. An ordinary pineapple will not do.",
+      "at": [
+        3279,
+        9414,
+        0
+      ],
+      "stage": "16"
+    },
+    {
+      "title": "Ride the mine cart to the deep mine",
+      "text": "Walk through the Mine cave past the guards. In the barrel loading room, search one of the empty barrels and pick \"Yeah, cool!\" to take one. Then search the Mine Cart there and pick \"Yes, of course.\" to squeeze in. It is an Agility roll; if you fail you take a little damage and can try again. The cart takes you to a rough part of the mine.",
+      "at": [
+        3303,
+        9417,
+        0
+      ],
+      "stage": "17"
+    },
+    {
+      "title": "Put Ana in the barrel",
+      "text": "Still wearing the slave clothes, find Ana among the slaves in the large mining room and use the empty barrel on her. She complains, but you get Ana in a barrel.",
+      "npc": "ana",
+      "stage": "18"
+    },
+    {
+      "title": "Send Ana back on the cart",
+      "text": "Use Ana in a barrel on the Mine Cart you arrived by. It takes her back to the barrel loading room and returns empty. Then search that cart yourself and pick \"Yes, of course.\" to ride back too. You cannot fit in the cart with her.",
+      "at": [
+        3318,
+        9430,
+        0
+      ],
+      "stage": "19"
+    },
+    {
+      "title": "Pick Ana up again",
+      "text": "In the barrel loading room, search the empty barrels right next to the cart. One of them holds Ana. You must not already be carrying an empty barrel, and you need a free inventory space.",
+      "at": [
+        3303,
+        9415,
+        0
+      ],
+      "stage": "20"
+    },
+    {
+      "title": "Get the guard to load the lift",
+      "text": "Carry Ana to the Winch bucket, the lift that takes barrels to the surface. Use Ana in a barrel on it (or talk to the guard there) and he offers to help. Pick \"Yes please.\" and, when Ana's insults make him suspicious, \"I said you were very gregarious!\". He puts the barrel on the lift.",
+      "loc": "ropepullthingy2",
+      "stage": "21"
+    },
+    {
+      "title": "Haul Ana up with the winch",
+      "text": "Go back through the Mine cave and up out of the mine by its door. Use the Winch on the west side of the compound, south of the gate. A heavy barrel comes up with a muffled voice inside.",
+      "loc": "ropepullthingy",
+      "stage": "22"
+    },
+    {
+      "title": "Take the barrel from beside the winch",
+      "text": "Search the barrel right next to the winch to get Ana in a barrel again. You need a free inventory space.",
+      "at": [
+        3278,
+        3017,
+        0
+      ],
+      "stage": "23"
+    },
+    {
+      "title": "Load Ana on the mine cart",
+      "text": "Use Ana in a barrel on the big Mine Cart that carries barrels out of the camp to Al Kharid.",
+      "loc": "loc_2682",
+      "stage": "24"
+    },
+    {
+      "title": "Win over the mine cart driver",
+      "text": "Talk to the Mine cart driver and pick \"Nice cart.\", \"One wagon wheel says to the other, 'I'll see you around'.\", \"'One good turn deserves another'\", \"Fired... no, shot perhaps!\", \"In for a penny in for a pound.\" and \"Well, you see, it's like this...\". Then either pick \"Prison riot in ten minutes, get your cart out of here!\" followed by \"You can't leave me here, I'll get killed!\", or pick \"There's ten gold in it for you if you leave now - no questions asked.\" followed by \"A hundred it is!\" and pay 100 coins. Do not pick \"Good luck!\": the cart leaves without you and the guards find Ana.",
+      "npc": "mining_cart_driver",
+      "stage": "25"
+    },
+    {
+      "title": "Escape on the cart",
+      "text": "Search the Mine Cart and pick \"Yes, I'll get on.\". The cart rolls out past the gates and you jump off with Ana in a barrel.",
+      "loc": "loc_2682",
+      "stage": "25"
+    },
+    {
+      "title": "Bring Ana home",
+      "text": "Carry Ana north to the Shantay Pass. Walking through the pass from the desert side, or talking to Irena, lets Ana out. Talk to Ana: she gives you a Wrought iron key she found in the tunnels. Irena then offers you training: pick two skills from Fletching, Agility, Smithing and Thieving.",
+      "npc": "irena",
+      "stage": "26-29"
+    }
+  ],
+  "rewards": [
+    "4,650 experience in a skill of your choice, twice: Fletching, Agility, Smithing or Thieving (the same skill can be picked twice)",
+    "The ability to smith dart tips",
+    "6 bronze darts from Al Shabim, only if you have no bronze darts in your inventory when you give him the prototype",
+    "A Wrought iron key from Ana, which opens the wrought iron gates in the mine",
+    "10 Fletching experience for making the prototype dart"
+  ],
+  "notes": [
+    "Irena does not check your levels when you start; the Fletching and Smithing levels are checked at the anvil and on the dart, and a boost counts.",
+    "Instead of the captain dialogue above, you can ask Al Shabim \"I am looking for Al Zaba Bhasim.\" after the captain has asked you to find that bandit. Tell the captain \"I've some information for you about Al Zaba Bhasim\" and he challenges you to a duel.",
+    "Before fighting, a Mercenary at the camp will take a bet on you beating the captain (through \"Can I have a bet on that?\" deep in his dialogue). After the fight he pays out much less than he promised, less than your stake: 1, 2, 4 or 10 coins for bets of 5, 10, 15 or 20.",
+    "Attacking the captain or the outer guards directly, or insulting the captain for the fourth time (the guards only warn you the first three times), gets you roughed up and dumped at a random spot in the desert, and the guards empty your waterskins.",
+    "If the guards catch you they search you (they may take the Metal key or the Cell door key) and lock you in a cell. On the surface you can bend a bar of the cell window (a Strength roll) and climb down the rocks (an Agility roll), or unlock the cell door with a Cell door key. In the underground cell the guard only lets you out once you bring him 15 loads of rock from the rocks inside in one go.",
+    "Lost the Metal key? Search Captain Siad's desk: it gives a new Metal key and a Cell door key, and after the escape a Wrought iron key. Al Shabim replaces a lost Bedobin key, and gives another Tenti pineapple if you lose yours.",
+    "If Captain Siad cannot be talked round, \"Fire! Fire!\" and \"Oh my, a dragon just flew straight past your window!\" also distract him, but only by chance.",
+    "The slave's trade does not stop you if a desert item is missing: you only get slave clothing for the desert pieces you hand over. If you end up without a full set, the slave will trade again if you talk to him while not wearing it, and a Rowdy slave drops whichever slave pieces you lack when killed.",
+    "If the guards find Ana in her barrel, or you drop the barrel in the camp, she is taken back to her place in the deep mine. Catch her again with an empty barrel and repeat the route. Ana in a barrel cannot go through the camp gate, out of the cell window or into a mine cart with you.",
+    "Wearing the slave clothes when you try to leave by the camp gate gets you arrested as an escaping slave if a guard is close by.",
+    "Captain Siad's threats to call the guards do nothing until after the quest; the check in his script looks reversed. Saying \"I could get you some books!\" does get you searched and jailed.",
+    "The bronze bar can be wasted at the anvil here, as in early guides; this is not the later version where the bar is never lost."
+  ],
+  "sources": [
+    "scripts/quests/quest_desertrescue/scripts/quest_desertrescue.rs2",
+    "scripts/quests/quest_desertrescue/scripts/desertrescue_journal.rs2",
+    "scripts/quests/quest_desertrescue/scripts/irena.rs2",
+    "scripts/quests/quest_desertrescue/scripts/mercenary.rs2",
+    "scripts/quests/quest_desertrescue/scripts/mercenary_captain.rs2",
+    "scripts/quests/quest_desertrescue/scripts/mining_slave.rs2",
+    "scripts/quests/quest_desertrescue/scripts/captain_siad.rs2",
+    "scripts/quests/quest_desertrescue/scripts/al_shabim.rs2",
+    "scripts/quests/quest_desertrescue/scripts/bedabin_nomad_guard.rs2",
+    "scripts/quests/quest_desertrescue/scripts/ana.rs2",
+    "scripts/quests/quest_desertrescue/scripts/mine_cart_driver.rs2",
+    "scripts/quests/quest_desertrescue/configs/desertrescue.constant",
+    "scripts/areas/area_alkharid/scripts/shantay_pass.rs2",
+    "scripts/areas/area_desert/scripts/bedabin_nomad.rs2",
+    "scripts/areas/area_desert/configs/shantaypass.inv",
+    "scripts/skill_smithing/scripts/smithing/smithing.rs2"
+  ]
+}

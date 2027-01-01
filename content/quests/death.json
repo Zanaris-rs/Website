@@ -1,0 +1,177 @@
+{
+  "id": "death",
+  "summary": "Trolls have camped on Death Plateau above Burthorpe and raid the village at night. Denulth of the Imperial Guard needs a hidden way up the mountain, and the combination to his equipment room, which his guard lost.",
+  "start": {
+    "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe.",
+    "npc": "death_ig_commander"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "asgarnian_ale",
+      "count": 1,
+      "note": "For Harold. Sold at the bar in Burthorpe."
+    },
+    {
+      "obj": "coins",
+      "count": 101,
+      "note": "To gamble with Harold. You need enough on you to cover your bet; a bet over 100 coins that you win empties his purse. More if you may lose a few rolls."
+    },
+    {
+      "obj": "iron_bar",
+      "count": 1,
+      "note": "For the spikes on the climbing boots."
+    },
+    {
+      "obj": "bread",
+      "count": 10,
+      "note": "For Tenzing."
+    },
+    {
+      "obj": "trout",
+      "count": 10,
+      "note": "Cooked trout, for Tenzing."
+    },
+    {
+      "obj": "blurberry_special",
+      "count": 1,
+      "note": "Optional. If Harold drinks one he is too drunk to count and you win every roll. Sold ready-made as Premade Blurberry Special at the Gnome Stronghold's Blurberry bar; that one works too."
+    }
+  ],
+  "recommended": [
+    "Keep away from the main path up Death Plateau past the Danger sign: the trolls throw rocks at anyone who goes up."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Denulth",
+      "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe. Choose \"Do you have any quests for me?\", then \"No but perhaps I could try and find one?\". He explains that the trolls guard the main path, and that the guard on duty last night lost the combination to the equipment room in the castle. The equipment room opens when stone balls are placed in the right order on the stone mechanism outside it. The quest now has two halves, the combination and the secret way, and you can do them in either order.",
+      "npc": "death_ig_commander",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Eohric about the guard",
+      "text": "Go to Burthorpe Castle and up to the first floor. Talk to Eohric and choose \"I'm looking for the guard that was on last night.\". He tells you it was Harold, who is staying at the Toad and Chicken.",
+      "npc": "death_headservant",
+      "stage": "10"
+    },
+    {
+      "title": "Find Harold",
+      "text": "Go up to the first floor of the Toad and Chicken inn and knock on the door of Harold's room; he calls you in. Talk to him and choose \"You're the guard that was on duty last night?\". He refuses to talk about it.",
+      "npc": "death_guard_equiproom",
+      "stage": "20"
+    },
+    {
+      "title": "Ask Eohric for advice",
+      "text": "Go back to Eohric. He says Harold has been in trouble over his drinking and gambling, and might open up after a drink.",
+      "npc": "death_headservant",
+      "stage": "30"
+    },
+    {
+      "title": "Buy Harold a drink",
+      "text": "Bring an Asgarnian Ale to Harold. Talk to him (or use the ale on him); he asks for an Asgarnian Ale and drinks it.",
+      "npc": "death_guard_equiproom",
+      "stage": "40"
+    },
+    {
+      "title": "Gamble Harold out of his money",
+      "text": "Talk to Harold and choose \"Would you like to gamble?\". Enter a bet of up to 1,000 coins. Harold rolls two dice, then you press the button to roll yours; the higher total wins the stake. Harold only has 100 coins, so win a bet bigger than what he has left (101 coins or more at the start) and he runs out. He hands over what he has and writes you an IOU for the rest. You must have at least your bet on you. To make sure of winning, after the first ale choose \"Can I buy you a drink?\" again: he asks for a Blurberry Special. Give him one and he is so drunk that you win every roll.",
+      "npc": "death_guard_equiproom",
+      "stage": "50"
+    },
+    {
+      "title": "Read the IOU",
+      "text": "Read the Iou. It is written on the back of the combination. It turns into the Combination, which reads: Red is North of Blue. Yellow is South of Purple. Green is North of Purple. Blue is West of Yellow. Purple is East of Red.",
+      "stage": "55",
+      "anywhere": true
+    },
+    {
+      "title": "Unlock the equipment room",
+      "text": "Go to the Stone Mechanism outside the Large door of the equipment room, at the castle on the hill. Five Stone balls lie on the ground beside it; pick them up and use each one on a square of the mechanism. The mechanism is two squares wide and three squares tall. Place them like this, and the message \"The equipment room door has unlocked.\" appears:",
+      "list": [
+        "Top row: leave the west square empty; Green in the east square.",
+        "Middle row: Red in the west square, Purple in the east square.",
+        "Bottom row: Blue in the west square, Yellow in the east square."
+      ],
+      "at": [
+        2894,
+        3563,
+        0
+      ],
+      "stage": "60"
+    },
+    {
+      "title": "Ask Saba about another way up",
+      "text": "Go into the Cave Entrance north-west of Burthorpe and talk to Saba the hermit. Choose \"Do you know of another way up Death Plateau?\". He tells you a Sherpa used to live nearby and might know one.",
+      "npc": "death_hermit"
+    },
+    {
+      "title": "Talk to Tenzing the Sherpa",
+      "text": "Tenzing lives in a hut west of Burthorpe. Knock on the door; when he says \"No milk today!\" you explain you need his help and he lets you in. Talk to him and choose \"OK, I'll get those for you.\". He wants ten loaves of bread, ten cooked trout and his Climbing boots fitted with new spikes by Dunstan. He gives you the Climbing boots.",
+      "npc": "death_sherpa"
+    },
+    {
+      "title": "Talk to Dunstan",
+      "text": "Take the Climbing boots to Dunstan the smith in Burthorpe. He will only fit the spikes if you can get his son into the Imperial Guard, and he needs an iron bar for the spikes.",
+      "npc": "death_smithy"
+    },
+    {
+      "title": "Get the certificate from Denulth",
+      "text": "Talk to Denulth. He agrees to take Dunstan's son and gives you a Certificate. If you lose it, he has a duplicate.",
+      "npc": "death_ig_commander"
+    },
+    {
+      "title": "Get the Spiked boots",
+      "text": "Talk to Dunstan with the Certificate, the Climbing boots and an iron bar. He takes the certificate, then the bar and the boots, and gives you the Spiked boots.",
+      "npc": "death_smithy"
+    },
+    {
+      "title": "Give Tenzing his supplies",
+      "text": "Talk to Tenzing with the Spiked boots, ten loaves of bread and ten cooked trout in your inventory. He takes them and gives you the Secret way map.",
+      "npc": "death_sherpa"
+    },
+    {
+      "title": "Check the secret way",
+      "text": "Go out of the back door of Tenzing's hut, cross the Stile and follow the path north and then east round the back of Death Plateau. When you are far enough along to see the plateau, your character says the trolls haven't found the path.",
+      "loc": "death_fullstyle"
+    },
+    {
+      "title": "Report to Denulth",
+      "text": "Once the equipment room is unlocked and the path is checked, talk to Denulth with the Secret way map and the Combination. He takes both and rewards you. You can hand them over on separate visits if you only have one with you.",
+      "npc": "death_ig_commander",
+      "stage": "70"
+    }
+  ],
+  "rewards": [
+    "3,000 Attack experience",
+    "Steel claws",
+    "The ability to smith claws on an anvil"
+  ],
+  "notes": [
+    "The quest varp only tracks the combination half (10, 20, 30, 40, 50, 55, 60, 70, then 80 when done). The secret way half is kept in a separate varp, so those steps have no stage number here.",
+    "Saba only helps once the quest has been started with Denulth.",
+    "The stone balls only count if they are placed after you have read the IOU. If you placed them all before that, pick one up and put it back.",
+    "If you lose the Iou, Harold writes another. If you lose Tenzing's Climbing boots or the Secret way map, Tenzing replaces them.",
+    "If you lose your bet and don't have the coins on you, Harold tells you you don't have enough money and no coins change hands.",
+    "The Climbing boots cannot be worn until the quest is complete. Afterwards Tenzing sells them for 12 coins.",
+    "The quest journal says Denulth trains you in attack; the reward is 3,000 Attack experience."
+  ],
+  "sources": [
+    "scripts/quests/quest_death/scripts/quest_death.rs2",
+    "scripts/quests/quest_death/scripts/death_ig_commander.rs2",
+    "scripts/quests/quest_death/scripts/death_headservant.rs2",
+    "scripts/quests/quest_death/scripts/death_guard_equiproom.rs2",
+    "scripts/quests/quest_death/scripts/death_saba.rs2",
+    "scripts/quests/quest_death/scripts/death_sherpa.rs2",
+    "scripts/quests/quest_death/scripts/death_smithy.rs2",
+    "scripts/quests/quest_death/scripts/death_journal.rs2",
+    "scripts/quests/quest_death/configs/quest_death.constant",
+    "scripts/skill_smithing/scripts/smithing/smithing.rs2",
+    "scripts/areas/area_burthorpe/configs/burthorpe.inv",
+    "scripts/areas/area_gnome/configs/gnome.inv"
+  ]
+}

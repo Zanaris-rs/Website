@@ -1,0 +1,76 @@
+{
+  "id": "sheep",
+  "summary": "Farmer Fred's sheep are getting mighty woolly. He wants someone to shear them, spin the wool, and bring him 20 balls of wool, and he will pay for the work.",
+  "start": {
+    "text": "Talk to Farmer Fred at his farm a short way north-west of Lumbridge.",
+    "npc": "fred_the_farmer"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "ball_of_wool",
+      "count": 20,
+      "note": "Shear sheep with shears to get wool, then use the wool on a spinning wheel (or pick Spin on the wheel) to make balls of wool. There is a spinning wheel upstairs in Lumbridge Castle."
+    },
+    {
+      "obj": "shears",
+      "count": 1,
+      "note": "Only needed to make the wool yourself. Sold by the Lumbridge general store and most other general stores, and a pair lies on the ground north-west of the farm."
+    }
+  ],
+  "recommended": [],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Ask Farmer Fred for a quest",
+      "text": "Talk to Farmer Fred and pick \"I'm looking for a quest.\" He asks for 20 balls of wool. Pick \"Yes okay. I can do that.\" to start the quest. If you first ask about The Thing or say the quest doesn't sound exciting, you get the same choice again afterwards.",
+      "npc": "fred_the_farmer",
+      "stage": "0"
+    },
+    {
+      "title": "Shear the sheep",
+      "text": "Use shears on the unshorn sheep in Fred's field. Each sheep gives one wool, though sometimes a sheep manages to get away from you and you have to try again. A sheep that has been shorn cannot be sheared again until it grows its wool back. You need 20 wool in all.",
+      "stage": "1-20",
+      "at": [
+        3202,
+        3266,
+        0
+      ]
+    },
+    {
+      "title": "Spin the wool",
+      "text": "Take the wool to a spinning wheel, such as the one on the first floor of Lumbridge Castle, and spin it into balls of wool. Either use the wool on the wheel, or pick Spin on the wheel and choose Wool.",
+      "stage": "1-20",
+      "at": [
+        3210,
+        3213,
+        1
+      ]
+    },
+    {
+      "title": "Hand the wool to Fred",
+      "text": "Talk to Farmer Fred while carrying balls of wool. He takes every ball you have, one at a time. You don't have to bring all 20 at once: the quest journal counts how many are still to go, and Fred keeps what you have already given him. When you hand over the twentieth ball, Fred pays you and the quest is complete.",
+      "npc": "fred_the_farmer",
+      "stage": "1-20"
+    }
+  ],
+  "rewards": [
+    "150 Crafting experience",
+    "60 coins"
+  ],
+  "notes": [
+    "Wool is given one ball at a time while Fred talks; the last ball is taken when the quest completes, so you need exactly 20 in total.",
+    "The Thing that Fred mentions is only talk: nothing in the quest attacks you."
+  ],
+  "sources": [
+    "scripts/quests/quest_sheep/scripts/quest_sheep.rs2",
+    "scripts/quests/quest_sheep/scripts/sheep_journal.rs2",
+    "scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2",
+    "scripts/general_use/scripts/shear_sheep.rs2",
+    "scripts/skill_crafting/scripts/spinning/spinning.rs2"
+  ]
+}

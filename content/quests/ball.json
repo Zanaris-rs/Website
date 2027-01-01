@@ -1,0 +1,115 @@
+{
+  "id": "ball",
+  "summary": "A little boy north of Taverley has kicked his ball into the garden of a scary old lady, who has locked it in her wooden shed. Get it back for him.",
+  "start": {
+    "text": "Talk to the boy standing by the long garden just north of Taverley.",
+    "npc": "ballboy"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "Be able to defeat the Witches experiment, which fights you in four forms one after another (levels 19, 30, 42 and 53)"
+    ]
+  },
+  "items": [
+    {
+      "obj": "cheese",
+      "count": 1,
+      "note": "To lure the mouse out. Bring a spare in case the witch catches you and you have to do the mouse again."
+    },
+    {
+      "obj": "leather_gloves",
+      "count": 1,
+      "note": "Worn, to open the electrified gate in the basement. Bare hands get a shock."
+    }
+  ],
+  "recommended": [
+    "Good armour, a weapon and plenty of food for the four-form fight",
+    "Prayer and stat-restoring potions if you have them"
+  ],
+  "enemies": [
+    {
+      "npc": "shapeshifterglob",
+      "note": "Appears in the shed. When each form dies the next one appears and attacks straight away: a spider (level 30), a bear (level 42) and a wolf (level 53). Killing the wolf ends it."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Agree to get the ball",
+      "text": "Talk to the boy north of Taverley. Pick \"What's the matter?\" and then \"Ok, I'll see what I can do.\"",
+      "npc": "ballboy",
+      "stage": "0"
+    },
+    {
+      "title": "Find the door key and get into the house",
+      "text": "Search the potted plant by the front door of the house behind the boy to find a Door key hidden under it. Use the key to open the front door. You cannot get in before the boy has asked for your help.",
+      "loc": "witchpot",
+      "stage": "1"
+    },
+    {
+      "title": "Read the diary",
+      "text": "Go up the stairs to the first floor and pick up the Diary lying there. Read it: it explains the mouse-and-magnet lock on the back door and says the shed key is hidden in a secret compartment in the garden fountain. Keep it: reading it again after you unlock the back door protects your progress.",
+      "at": [
+        2900,
+        3473,
+        1
+      ],
+      "stage": "1"
+    },
+    {
+      "title": "Get the magnet from the basement",
+      "text": "Climb down the ladder into the basement. Wear your leather gloves and open the gate; without gloves it shocks you. Open the cupboard beyond it and search it to find a Magnet.",
+      "loc": "magnetcbshut",
+      "stage": "1"
+    },
+    {
+      "title": "Fit the magnet to the mouse",
+      "text": "Back on the ground floor, use the Cheese on the mouse hole by the back door (dropping the cheese right next to the hole works too). A mouse runs out. Use the Magnet on the mouse. It runs back into its hole and you hear a whirring above the back door, which is now unlocked.",
+      "loc": "witchmousehole",
+      "stage": "2"
+    },
+    {
+      "title": "Read the diary again",
+      "text": "Read the Diary once more now that the back door is unlocked. This quietly saves your progress: if the witch catches you in the garden after this, you will not have to do the magnet and mouse again.",
+      "stage": "3",
+      "anywhere": true
+    },
+    {
+      "title": "Get the shed key from the fountain",
+      "text": "Go out of the back door into the garden. Nora T. Hagg patrols it: if she sees you she shouts \"Stop! Thief!\", curses you and throws you out of the garden, taking the shed key and the ball if you have them. Keep the hedges between you and her. Search the fountain in the garden to find the shed Key in its secret compartment.",
+      "loc": "witchfountain",
+      "stage": "3,5"
+    },
+    {
+      "title": "Defeat the Witches experiment",
+      "text": "Use the Key on the door of the wooden shed and go in. The Witches experiment appears (level 19). Kill it, then keep fighting as it turns into a spider (level 30), a bear (level 42) and finally a wolf (level 53). When the wolf dies you kill the shapeshifter once and for all. Trying to pick up the ball before this makes the shapeshifter glare at you, lowering your Attack and Defence and hurting you.",
+      "loc": "witchsheddoor",
+      "stage": "3,5"
+    },
+    {
+      "title": "Return the ball",
+      "text": "Pick up the Ball in the shed and open the shed door to leave. Get back past the witch without her seeing you (she takes the ball if she catches you, but you can come back for it) and give the ball to the boy by talking to him.",
+      "npc": "ballboy",
+      "stage": "6"
+    }
+  ],
+  "rewards": [
+    "6,325 Hitpoints experience"
+  ],
+  "notes": [
+    "If the witch catches you after the back door is unlocked but before you have read the diary again, your progress goes back to the start: you need another magnet (search the basement cupboard again), another piece of cheese and the mouse again. Reading the diary after unlocking the door prevents this.",
+    "Being caught always costs you the shed key and the ball. Search the fountain again for another key; the ball stays in the shed.",
+    "If someone else is already inside the shed you cannot go in until they leave.",
+    "Once the shapeshifter is dead the shed door opens without the key."
+  ],
+  "sources": [
+    "scripts/quests/quest_ball/scripts/quest_ball.rs2",
+    "scripts/quests/quest_ball/scripts/witch.rs2",
+    "scripts/quests/quest_ball/scripts/witches_diary.rs2",
+    "scripts/quests/quest_ball/scripts/witches_experiement.rs2",
+    "scripts/quests/quest_ball/scripts/ball_journal.rs2",
+    "scripts/quests/quest_ball/configs/witches_house.npc",
+    "scripts/areas/area_taverly/scripts/boy.rs2"
+  ]
+}

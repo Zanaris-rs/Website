@@ -1,0 +1,261 @@
+{
+  "id": "elena",
+  "summary": "Edmond's daughter Elena, a healer, crossed the wall into plague-stricken West Ardougne three weeks ago and has not come back. Edmond has a plan to get someone over the wall, but he is too old to carry it out himself.",
+  "start": {
+    "text": "Talk to Edmond in his house in the north-west of East Ardougne, close to the wall.",
+    "npc": "edmond",
+    "at": [
+      2568,
+      3334,
+      0
+    ]
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "dwellberries",
+      "count": 1,
+      "note": "Lying on the ground in McGrubor's Wood, north of Ardougne. Squeeze through the loose railing on the north side of the wood's fence to get in."
+    },
+    {
+      "obj": "bucket_water",
+      "count": 4,
+      "note": "Fill empty buckets at a sink, well or fountain. You get the empty buckets back."
+    },
+    {
+      "obj": "spade",
+      "count": 1
+    },
+    {
+      "obj": "rope",
+      "count": 1
+    },
+    {
+      "obj": "elena_picture",
+      "count": 1,
+      "note": "A Picture of Elena lies on the ground in Edmond and Alrena's house. Pick it up before you cross into West Ardougne."
+    },
+    {
+      "obj": "bucket_milk",
+      "count": 1,
+      "note": "For the hangover cure later in the quest."
+    },
+    {
+      "obj": "chocolate_bar",
+      "count": 1,
+      "note": "For the hangover cure."
+    },
+    {
+      "obj": "pestle_and_mortar",
+      "count": 1,
+      "note": "To grind the chocolate bar into chocolate dust."
+    },
+    {
+      "obj": "snape_grass",
+      "count": 1,
+      "note": "For the hangover cure."
+    }
+  ],
+  "recommended": [
+    "Bring the hangover cure ingredients with you when you first cross into West Ardougne; the only way back out is the sewer pipe, so it saves a trip."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Edmond",
+      "text": "Talk to Edmond. Choose \"What's happened to her?\" and then \"Can I help find her?\". He explains that his wife made Elena a gas mask rubbed with dwellberries, and that more are needed. He tells you to look in McGrubor's Wood to the north.",
+      "at": [
+        2568,
+        3334,
+        0
+      ],
+      "stage": "0"
+    },
+    {
+      "title": "Fetch some dwellberries",
+      "text": "Go to McGrubor's Wood, north of Ardougne. Squeeze through the loose railing on the north side of its fence and pick up some dwellberries from the ground.",
+      "loc": "mcgruborlooserailing",
+      "stage": "1"
+    },
+    {
+      "title": "Give the berries to Alrena",
+      "text": "Talk to Alrena, Edmond's wife, in the same house. She crushes the berries into a paste and gives you a Gas mask. She also says she will hide a spare in the cupboard in case the mourners come in.",
+      "npc": "alrena",
+      "stage": "1"
+    },
+    {
+      "title": "Ask Edmond how to get in",
+      "text": "Talk to Edmond again. He says the Ardougne sewers lie beneath his garden, but the soil is rock hard and needs softening with water first.",
+      "at": [
+        2568,
+        3334,
+        0
+      ],
+      "stage": "2"
+    },
+    {
+      "title": "Soften the soil",
+      "text": "Use a bucket of water on the patch of soil in Edmond's garden, just outside the house. Do it four times in all. After the fourth bucket you are told the soil is now soft enough to dig into.",
+      "loc": "plaguemudpatch1",
+      "stage": "3-6"
+    },
+    {
+      "title": "Dig into the sewer",
+      "text": "Use your spade on the softened soil. The ground crumbles away and you fall into the Ardougne sewer, with Edmond following you down.",
+      "loc": "plaguemudpatch1",
+      "stage": "7"
+    },
+    {
+      "title": "Tie the rope to the grill",
+      "text": "Walk through the sewer to the pipe with an iron grill over it. The grill is too secure to pull off alone, so use your rope on it to tie one end to the grill.",
+      "loc": "plaguesewerpipe",
+      "stage": "8"
+    },
+    {
+      "title": "Pull the grill off with Edmond",
+      "text": "Talk to Edmond, who is down in the sewer with you. Together you pull on the rope and the grill comes off.",
+      "at": [
+        2535,
+        9719,
+        0
+      ],
+      "stage": "9"
+    },
+    {
+      "title": "Climb into West Ardougne",
+      "text": "Wear your Gas mask (Edmond will not let you through without it on), then climb through the sewer pipe. You come out by a manhole in the middle of West Ardougne. Make sure you have the Picture of Elena with you.",
+      "loc": "plaguesewerpipe",
+      "stage": "10"
+    },
+    {
+      "title": "Show Jethick the picture",
+      "text": "Find Jethick in the middle of West Ardougne and talk to him. Choose \"I'm looking for a woman from East Ardougne.\". When he asks what she looks like you show him the picture. He recognises her, says she was staying with the Rehnison family in the small timbered house at the far north of the town, and asks you to return a book he borrowed from them.",
+      "npc": "jethick",
+      "stage": "10"
+    },
+    {
+      "title": "Return the book to the Rehnisons",
+      "text": "Go to the Rehnisons' timbered house at the north of West Ardougne and open the front door. Ted Rehnison tells you to go away, but because you have the book you tell him you are returning it for Jethick, and he lets you in. Ted has to be standing near the door for this to happen.",
+      "loc": "rehnisondoorshut",
+      "stage": "20"
+    },
+    {
+      "title": "Talk to Ted or Martha",
+      "text": "Talk to Ted Rehnison or Martha Rehnison. They say Elena was about to go home when their daughter Milli saw some men grab her, and that Milli is upstairs.",
+      "npc": "martha_rehnison",
+      "stage": "21"
+    },
+    {
+      "title": "Talk to Milli",
+      "text": "Go up the stairs and talk to Milli Rehnison. She saw men put a sack over Elena's head and drag her into the mossy, windowless building in the south-east corner of West Ardougne. If you try Milli before talking to her parents, she just ignores you.",
+      "npc": "milli",
+      "stage": "22"
+    },
+    {
+      "title": "Try the plague house door",
+      "text": "Go to the plague house in the south-east corner of the city and try its west door (the east door is simply locked). It will not open, and the mourner standing nearby warns you off. Choose \"But I think a kidnap victim is in here.\" and then \"I want to check anyway.\", or choose \"I fear not a mere plague.\". Either way you ask how to get clearance, and the mourner says you need the Head mourner or Bravek, the city warder.",
+      "loc": "loc_2535",
+      "stage": "23"
+    },
+    {
+      "title": "Get past the clerk",
+      "text": "Go to the Civic Office and talk to the Clerk. Choose \"I need permission to enter a plague house.\" and then \"This is urgent though!\" (or ask \"Who is through that door?\" and then \"This is urgent though!\"). The clerk calls through to Bravek, who agrees to see you. Bravek must be close enough to hear; if nothing happens, try again. Asking the Head mourner for clearance gets you nowhere.",
+      "npc": "clerk",
+      "stage": "24"
+    },
+    {
+      "title": "Talk to Bravek",
+      "text": "Go through the door into Bravek's room and talk to him. He has a terrible hangover. Choose \"This is really important though!\" and then \"Do you know what is in the cure?\" (\"You shouldn't drink so much then!\" also leads to that option). He gives you A scruffy note with the recipe for Trudi's hangover cure.",
+      "npc": "bravek",
+      "stage": "25"
+    },
+    {
+      "title": "Make the hangover cure",
+      "text": "The note is hard to read, but it says: get a bucket of milk, grind some chocolate with a pestle and mortar, add the ground chocolate to the milk, then add some snape grass. Use the pestle and mortar on a chocolate bar to get chocolate dust, use the dust on the bucket of milk to make Chocolaty milk, then use snape grass on it to make the Hangover cure.",
+      "list": [
+        "Pestle and mortar on chocolate bar: chocolate dust",
+        "Chocolate dust on bucket of milk: Chocolaty milk",
+        "Snape grass on Chocolaty milk: Hangover cure"
+      ],
+      "stage": "26",
+      "anywhere": true
+    },
+    {
+      "title": "Cure Bravek and get the warrant",
+      "text": "Give Bravek the Hangover cure by talking to him or using it on him. His head clears, and you explain that you need permission to enter the plague house. When he says the mourners deal with that, choose \"They won't listen to me!\" and he hands you a Warrant. If you pick another option and leave without the warrant, talk to him again and choose \"They won't listen to me!\" this time.",
+      "npc": "bravek",
+      "stage": "26-27"
+    },
+    {
+      "title": "Rescue Elena",
+      "text": "With the warrant in your inventory, open the west door of the plague house again while the mourner is nearby. He goes to speak to the Head mourner and you sneak in. Search the barrel on the ground floor to find A small key, then go down the stairs. Open the door to Elena's room with the key and talk to Elena. She thanks you and tells you to go and see her father.",
+      "list": [
+        "Search the barrel: A small key",
+        "Go down the stairs",
+        "Unlock the door and talk to Elena"
+      ],
+      "npc": "elenap",
+      "stage": "27"
+    },
+    {
+      "title": "Return to Edmond",
+      "text": "Leave West Ardougne the way you came: climb down the manhole in the middle of the city, go back through the sewer and climb up the mud pile into Edmond's garden. Talk to Edmond to finish the quest. He gives you A magic scroll.",
+      "at": [
+        2568,
+        3334,
+        0
+      ],
+      "stage": "28"
+    },
+    {
+      "title": "Read the scroll",
+      "text": "Read A magic scroll to memorise it. From then on you can cast the Ardougne Teleport spell, as long as you have the runes and Magic level it needs.",
+      "stage": "29",
+      "anywhere": true
+    }
+  ],
+  "rewards": [
+    "2,425 Mining experience",
+    "A magic scroll. Reading it lets you cast the Ardougne Teleport spell.",
+    "You can keep the Gas mask and use it to enter West Ardougne through the sewer pipe."
+  ],
+  "notes": [
+    "If you lose the Gas mask, search the cupboard in Alrena's house for the spare. If one is already in your bank, the cupboard is empty.",
+    "Only the west door of the plague house does anything. The east door just says it is locked.",
+    "A small key is only in the barrel once you have given Bravek the hangover cure.",
+    "The Picture, A small key, the Warrant, A scruffy note and Jethick's book are all taken away when you finish.",
+    "If you lose the teleport scroll before reading it, Edmond gives you another when you choose \"Do you have any more of those scrolls?\", unless one is in your bank. After you have read it, he gives no more.",
+    "The Ardougne Teleport spell refuses to work until you have both finished the quest and read the scroll.",
+    "Once Biohazard has been started, the garden soil is packed hard again and can no longer be dug."
+  ],
+  "sources": [
+    "scripts/quests/quest_elena/scripts/quest_elena.rs2",
+    "scripts/quests/quest_elena/scripts/edmond.rs2",
+    "scripts/quests/quest_elena/scripts/alrena.rs2",
+    "scripts/quests/quest_elena/scripts/mud_patch.rs2",
+    "scripts/quests/quest_elena/scripts/mud_pile.rs2",
+    "scripts/quests/quest_elena/scripts/sewerpipe.rs2",
+    "scripts/quests/quest_elena/scripts/jethick.rs2",
+    "scripts/quests/quest_elena/scripts/doors.rs2",
+    "scripts/quests/quest_elena/scripts/rehnisons.rs2",
+    "scripts/quests/quest_elena/scripts/bravek.rs2",
+    "scripts/quests/quest_elena/scripts/plaguehouse.rs2",
+    "scripts/quests/quest_elena/scripts/elena.rs2",
+    "scripts/quests/quest_elena/scripts/cupboard.rs2",
+    "scripts/quests/quest_elena/scripts/elena_teleport_scroll.rs2",
+    "scripts/quests/quest_elena/scripts/elena_journal.rs2",
+    "scripts/areas/area_ardougne_west/scripts/clerk.rs2",
+    "scripts/areas/area_ardougne_west/scripts/doors.rs2",
+    "scripts/areas/area_ardougne_west/scripts/mourner.rs2",
+    "scripts/areas/area_ardougne_west/scripts/manhole.rs2",
+    "scripts/areas/area_seers/scripts/mcgrubors_wood.rs2",
+    "scripts/general/scripts/scroll.rs2",
+    "scripts/skill_cooking/scripts/cooking_inv/scripts/cakes/cakes.rs2",
+    "scripts/skill_magic/scripts/spells/teleport.rs2",
+    "maps/m40_52.jm2"
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "itwatchtower",
+  "summary": "The Watchtower at Yanille keeps the ogres of the Feldip Hills away by the power of four crystals, and the crystals have been stolen. Help the Watchtower wizard find out who took them and get them back.",
+  "start": {
+    "text": "Climb to the top floor of the Watchtower in Yanille and talk to the Watchtower wizard.",
+    "npc": "watchtower_wizard",
+    "at": [
+      2544,
+      3112,
+      2
+    ]
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "herblore",
+        "level": 14,
+        "note": "To mix the ogre potion"
+      },
+      {
+        "skill": "magic",
+        "level": 14,
+        "note": "To use the magic ogre potion on the shamans"
+      },
+      {
+        "skill": "mining",
+        "level": 40,
+        "note": "To mine the Rock of Dalgroth"
+      },
+      {
+        "skill": "thieving",
+        "level": 15,
+        "note": "To steal a rock cake from the ogre market stall for the battlements guard"
+      },
+      {
+        "skill": "agility",
+        "level": 25,
+        "note": "To jump the gap at the broken bridge in Gu'Tanoth"
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Be able to kill Gorad, a level 68 ogre"
+    ]
+  },
+  "items": [
+    {
+      "obj": "dragon_bones",
+      "count": 1,
+      "note": "For Toban. From adult dragons."
+    },
+    {
+      "obj": "rope",
+      "count": 1,
+      "note": "To swing across to Grew's island. You lose it each time you use the tree."
+    },
+    {
+      "obj": "deathrune",
+      "count": 1,
+      "note": "The answer to the city guard's riddle."
+    },
+    {
+      "obj": "gold_bar",
+      "count": 1,
+      "note": "For the ogre guarding Gu'Tanoth's east gate."
+    },
+    {
+      "obj": "coins",
+      "count": 20,
+      "note": "The ogre at the broken bridge charges this to let you jump."
+    },
+    {
+      "obj": "lit_candle",
+      "count": 1,
+      "note": "Or any other lit light source, for the skavid caves."
+    },
+    {
+      "obj": "guamvial",
+      "count": 1,
+      "note": "An unfinished guam potion (a clean guam leaf in a vial of water)."
+    },
+    {
+      "obj": "jangerberries",
+      "count": 1
+    },
+    {
+      "obj": "ground_bat_bones",
+      "count": 1,
+      "note": "Bat bones ground with a pestle and mortar."
+    },
+    {
+      "obj": "bronze_pickaxe",
+      "count": 1,
+      "note": "Or any pickaxe you can use."
+    }
+  ],
+  "recommended": [
+    "Food and armour: Gorad hits hard, and the ogres at Gu'Tanoth throw you out or attack if you say the wrong thing",
+    "Teleport runes to get away from Grew's island if your Agility is below 10",
+    "A spare rope and spare coins in case you have to repeat a trip"
+  ],
+  "enemies": [
+    {
+      "npc": "gorad",
+      "note": "Level 68. Kill him for the ogre tooth."
+    },
+    {
+      "npc": "ogre_shaman",
+      "note": "Level 113. Cannot be hurt normally and blast you if you talk to or fight them. Destroy all six with the magic ogre potion."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Offer the Watchtower wizard your help",
+      "text": "Climb the ladder in the Watchtower and then the next ladder up to the top floor. Talk to the Watchtower wizard: pick \"What's the matter?\", then \"So how come the spell doesn't work?\" and then \"Can I be of help?\". He asks you to search the area around the tower for evidence.",
+      "npc": "watchtower_wizard",
+      "stage": "0"
+    },
+    {
+      "title": "Search the bushes for evidence",
+      "text": "Search the bushes around the Watchtower. One of them hides some Finger nails; others hold a robe, a dagger, armour and an eye patch, which the wizard will tell you are not evidence.",
+      "loc": "watchtowerbushnail",
+      "stage": "1"
+    },
+    {
+      "title": "Show the wizard the finger nails",
+      "text": "Take the Finger nails to the Watchtower wizard. He says they belong to a skavid, a servant of the ogres. Pick either option, then \"So what do I do?\". He tells you to get into Gu'Tanoth, the ogre city, and to start with the ogre tribes nearby.",
+      "npc": "watchtower_wizard",
+      "stage": "1"
+    },
+    {
+      "title": "Og: fetch his stolen gold from Toban",
+      "text": "Talk to Og, chieftain of the ogres west of Yanille, and pick \"I seek entrance to the city of ogres.\". He gives you a Toban key and wants his gold back from Toban's chest. The bridge to Toban's camp is out, so go through the cave south of Gu'Tanoth; the chest is by the ladder where you come out. Open it with the key, take the Gold and bring it back to Og for Relic part 1.",
+      "npc": "og",
+      "stage": "2"
+    },
+    {
+      "title": "Toban: bring him dragon bones",
+      "text": "In the same camp, talk to Toban. Pick \"I seek entrance to the city of ogres.\" and then \"I could do something for you...\". He wants the bones of an adult dragon. Give him Dragon bones (talk to him with them, or use them on him) for Relic part 3.",
+      "npc": "toban",
+      "stage": "2"
+    },
+    {
+      "title": "Grew: knock out one of Gorad's teeth",
+      "text": "Use a rope on the tree to swing across to Grew's island and talk to him. Pick \"Don't eat me; I can help you.\". He wants one of Gorad's teeth. Gorad is in Toban's camp: kill him (level 68) and you automatically keep the Ogre tooth he drops (make sure you have a free space). Bring it back to Grew for Relic part 2 and the first Crystal. The ropeswing that takes you off the island needs Agility 10.",
+      "list": [
+        "Do not pick \"You will have to kill me first.\": Grew's guards attack you"
+      ],
+      "npc": "grew",
+      "stage": "2"
+    },
+    {
+      "title": "Have the wizard assemble the relic",
+      "text": "Use each of the three relic parts on the Watchtower wizard (you cannot fit them together yourself). When he has all three he gives you an Ogre relic, a statue of an ogre warrior.",
+      "npc": "watchtower_wizard",
+      "stage": "2"
+    },
+    {
+      "title": "Get into Gu'Tanoth",
+      "text": "Go to Gu'Tanoth, south-west of Yanille, and talk to the ogre guard at the north-west gate. The first time, he throws you back down the hill whatever you carry. Talk to him again (or use the Ogre relic on him) and show the relic: he lets you into the city.",
+      "npc": "ogre_guard2",
+      "stage": "3"
+    },
+    {
+      "title": "Solve the city guard's riddle",
+      "text": "Talk to a City guard inside Gu'Tanoth and pick \"I seek passage into the skavid caves.\". He sets you a riddle whose letters spell DEATHRUNE. Use a Death rune on him and he gives you a Skavid map.",
+      "npc": "city_guard",
+      "stage": "4-5"
+    },
+    {
+      "title": "Get past the other ogre guards",
+      "text": "Other ogres guard parts of Gu'Tanoth and the skavid caves around it. The guard at the east gate wants a gold bar; use a Gold bar on him. The ogre guarding the low battlements wants \"something from the market\": pick \"But I am a friend to ogres...\", then steal a Rock cake from the ogre cake stall (Thieving level 15, and not while the stall's owner is within reach) and give it to him, after which you can climb over the battlements. The ogre at the broken bridge charges 20 coins to let you jump the gap (Agility level 25); the jump back is free.",
+      "stage": "4-10",
+      "places": [
+        {
+          "label": "Cake stall",
+          "loc": "rockcounter_withcakes"
+        },
+        {
+          "label": "Battlements guard",
+          "npc": "ogre_guard3"
+        },
+        {
+          "label": "Broken bridge",
+          "loc": "tanothjump1"
+        },
+        {
+          "label": "East gate guard",
+          "npc": "ogre_guard1"
+        }
+      ]
+    },
+    {
+      "title": "Befriend the scared skavid",
+      "text": "With the Skavid map and a lit light source, enter the skavid caves around Gu'Tanoth. Without the map you cannot find your way; without a light you end up in a dark cave and must search the rocks for a way out. Find the scared skavid and pick \"Okay, okay, I'm not going to hurt you.\". It teaches you the words ar, nod, gor, ig and cur and says the mad skavids have what you want.",
+      "npc": "scared_skavid",
+      "stage": "6"
+    },
+    {
+      "title": "Talk to the four skavids",
+      "text": "Find the four other skavids in the caves and answer each one with the right word.",
+      "list": [
+        "\"Cur bidith...\": answer \"Ig.\"",
+        "\"Gor cur...\": answer \"Ar.\"",
+        "\"Bidith tanath...\": answer \"Cur.\"",
+        "\"Tanath gor...\": answer \"Nod.\""
+      ],
+      "stage": "6",
+      "places": [
+        {
+          "label": "Skavid: Ig",
+          "npc": "skavidtalker1"
+        },
+        {
+          "label": "Skavid: Ar",
+          "npc": "skavidtalker2"
+        },
+        {
+          "label": "Skavid: Cur",
+          "npc": "skavidtalker3"
+        },
+        {
+          "label": "Skavid: Nod",
+          "npc": "skavidtalker4"
+        }
+      ]
+    },
+    {
+      "title": "Answer the mad skavid",
+      "text": "Go into the mad skavids' cave in the city and talk to the mad skavid. It says one of several phrases at random; answer correctly and it gives you the second Crystal. A wrong answer just lets you try again.",
+      "list": [
+        "\"Ar cur...\": answer \"Gor.\"",
+        "\"Bidith ig...\": answer \"Cur.\"",
+        "\"Cur tanath...\": answer \"Bidith.\"",
+        "\"Gor nod...\": answer \"Tanath.\""
+      ],
+      "npc": "mad_skavid",
+      "stage": "6"
+    },
+    {
+      "title": "Distract the enclave guard with nightshade",
+      "text": "Pick up some Nightshade (the herb with blue leaves and white berries) in the skavid caves. It is poisonous, so do not eat it. Use it on the Enclave guard in Gu'Tanoth: he cannot stand it and you run past him into the shamans' enclave. You need a fresh nightshade every time you go in.",
+      "npc": "enclave_guard",
+      "stage": "7"
+    },
+    {
+      "title": "Ask the wizard how to beat the shamans",
+      "text": "The ogre shamans in the enclave cannot be harmed, and talking to them or attacking them gets you blasted. The enclave gate is locked; leave through the cave exit. Go back to the Watchtower wizard: he tells you to make a potion from a guam leaf, jangerberries and ground bat bones, in that order, and bring it to him.",
+      "npc": "watchtower_wizard",
+      "stage": "8"
+    },
+    {
+      "title": "Mix the ogre potion",
+      "text": "Add the Jangerberries to an unfinished guam potion, then add the Ground bat bones (Herblore level 14 for both steps). Mixing in a different order explodes the vial and hurts you. You cannot mix these ingredients before the wizard has told you about the potion.",
+      "list": [
+        "Unfinished guam potion + Jangerberries",
+        "Then + Ground bat bones"
+      ],
+      "stage": "9",
+      "anywhere": true
+    },
+    {
+      "title": "Have the wizard enchant the potion",
+      "text": "Talk to the Watchtower wizard with the Potion (or use it on him). He turns it into a Magic ogre potion. If you use the plain potion on a shaman it does nothing.",
+      "npc": "watchtower_wizard",
+      "stage": "9"
+    },
+    {
+      "title": "Destroy the six shamans and take the crystals",
+      "text": "Use another nightshade on the Enclave guard to get back in. Use the Magic ogre potion on each of the six ogre shamans (Magic level 14). One potion does all six; when the sixth dissolves you snatch up the third Crystal. Then mine the Rock of Dalgroth in the enclave (Mining level 40, with a pickaxe) for the fourth Crystal. Leave through the cave exit.",
+      "loc": "rock_of_dalgroth",
+      "stage": "10"
+    },
+    {
+      "title": "Bring all four crystals to the wizard",
+      "text": "Take all four Crystals to the Watchtower wizard and talk to him (or use the last crystal on him). He confirms you have them all and asks you to throw the lever.",
+      "npc": "watchtower_wizard",
+      "stage": "10"
+    },
+    {
+      "title": "Pull the lever",
+      "text": "With all four crystals still in your inventory, pull the lever on the top floor of the Watchtower. The magic forcefield activates and the quest is complete. Read the Spell scroll the wizard gives you to learn the Watchtower Teleport spell.",
+      "loc": "watchleverup",
+      "stage": "11"
+    }
+  ],
+  "rewards": [
+    "15,300 Magic experience",
+    "5,000 coins",
+    "A Spell scroll: reading it teaches you the Watchtower Teleport spell"
+  ],
+  "notes": [
+    "The city guard's riddle and the skavid words are fixed for everyone. Only the mad skavid's phrase is random each time you talk to him.",
+    "Lost items can be replaced: the wizard has a copy of the ogre relic and another spell scroll; Og, Toban and Grew give spare relic parts, Og a spare key and Grew a spare crystal; the city guard gives another map; the mad skavid another crystal. If you lose the third crystal, search the Shaman robe lying in the enclave; for the fourth, mine the rock again.",
+    "Giving the city guard a death rune works any time before you have the map, even before he sets the riddle.",
+    "The Watchtower wizard only lets the quest finish when all four crystals are in your inventory, not your bank. The crystals are taken from your inventory and bank when you pull the lever.",
+    "The battlements guard and the ogre at the bridge are listed in the quest journal, and Thieving 15 and Agility 25 are the journal's requirements; which of the guarded routes you actually need depends on the way you go through Gu'Tanoth and its caves."
+  ],
+  "sources": [
+    "scripts/quests/quest_itwatchtower/scripts/quest_itwatchtower.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/watchtower_wizard.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/og.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/toban.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/grew.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/gorad.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/ogre_guard.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/city_guard.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/skavid.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/enclave_guard.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/ogre_shaman.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/ogre_potion.rs2",
+    "scripts/quests/quest_itwatchtower/scripts/itwatchtower_journal.rs2",
+    "scripts/areas/area_yanille/scripts/ogre_trader.rs2",
+    "scripts/areas/area_yanille/configs/ogre.npc",
+    "scripts/skill_agility/scripts/shortcuts.rs2"
+  ]
+}

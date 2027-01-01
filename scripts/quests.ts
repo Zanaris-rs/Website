@@ -1,0 +1,286 @@
+/**
+ * The quest guides, read together with the content they describe:
+ *
+ *   content/quests/<id>.json   each guide, written by hand from the quest's
+ *                              scripts: its steps, items, requirements, rewards
+ *   lib/quests/quests.json     what the site shows: the guides, with each
+ *                              quest's name, quest points, members flag and
+ *                              order taken from the game, every npc, loc and
+ *                              item named in a guide checked against the
+ *                              content and turned into a map spot or an icon
+ *
+ * A guide names things by their content debugnames (`"npc": "cook"`,
+ * `"obj": "bucket_milk"`), so a renamed or missing one fails here rather than
+ * showing a wrong place on the site.
+ *
+ *   npm run quests:update      CONTENT_DIR defaults to ../Content
+ */
+
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+import { first, placed, readBlocks, readConstants, readPack } from "./worldnav/configs";
+
+const CONTENT = path.resolve(process.env.CONTENT_DIR ?? "../Content");
+const SCRIPTS = path.join(CONTENT, "scripts");
+const GUIDES = "content/quests";
+
+const npcs = readBlocks(SCRIPTS, ".npc");
+const objs = readBlocks(SCRIPTS, ".obj");
+const constants = readConstants(SCRIPTS);
+const objIds = new Map(readPack(CONTENT, "obj").map((name, id) => [name, id]));
+const npcNames = new Set(readPack(CONTENT, "npc").filter(Boolean));
+const locNames = new Set(readPack(CONTENT, "loc").filter(Boolean));
+const calcNpcs = JSON.parse(readFileSync("lib/calc/npcs.json", "utf8")) as { id: string; name: string; level: number }[];
+
+const SKILLS = ["attack", "defence", "strength", "hitpoints", "ranged", "prayer", "magic", "cooking", "woodcutting", "fletching", "fishing", "firemaking", "crafting", "smithing", "mining", "herblore", "agility", "thieving", "runecraft"];
+
+/* --- the quest list ------------------------------------------------------- */
+
+/** The quest tab, top to bottom: each line's component, its words and its height. */
+type Line = { id: string; name: string; y: number };
+const lines: Line[] = [];
+{
+  let current: Partial<Line> = {};
+  const flush = () => {
+    if (current.id && current.name !== undefined && current.y !== undefined) lines.push(current as Line);
+  };
+  for (const raw of readFileSync(path.join(SCRIPTS, "player/interfaces/questlist.if"), "utf8").split("\n")) {
+    const head = raw.match(/^\[(\w+)\]/);
+    if (head) {
+      flush();
+      current = { id: head[1] };
+    }
+    const y = raw.match(/^y=(\d+)/);
+    if (y) current.y = Number(y[1]);
+    const text = raw.match(/^text=(.*)$/);
+    if (text) current.name = text[1].trim();
+  }
+  flush();
+}
+lines.sort((a, b) => a.y - b.y);
+const membersFrom = lines.find((l) => l.name === "MEMBERS QUESTS:")!.y;
+
+/** Each quest's varp, the value that means done, and its quest points, from `count_questpoints`. */
+const counted = new Map<string, { varp: string; done: number; points: number }>();
+{
+  const source = readFileSync(path.join(SCRIPTS, "general/scripts/quests.rs2"), "utf8");
+  const body = source.slice(source.indexOf("[proc,count_questpoints]"));
+  const constant = (name: string) => {
+    const value = constants.get(name);
+    if (value === undefined || !/^\d+$/.test(value)) throw new Error(`no number for ^${name}`);
+    return Number(value);
+  };
+  // `if (%varp = ^x_complete) { $questpoints = add($questpoints, ^x_questpoints); }`. Shield of
+  // Arrav tests two gangs' varps; Clock Tower asks a proc and Elemental Workshop a bit, so
+  // those two have no plain varp.
+  for (const m of body.matchAll(/if \((.+?)\) *\{[^\n]*\n\s*\$questpoints = add\(\$questpoints, *\^(\w+)_questpoints\)/g)) {
+    const [, test, key] = m;
+    const plain = test.match(/%(\w+) *(?:=|>=) *\^(\w+)/);
+    counted.set(key, { varp: plain?.[1] ?? "", done: plain ? constant(plain[2]) : 0, points: constant(`${key}_questpoints`) });
+  }
+}
+/** The questlist component and the constant prefix differ for one quest. */
+const KEY_OF: Record<string, string> = { fortress: "blackknight" };
+
+/* --- where things stand --------------------------------------------------- */
+
+const spots = new Map<string, [number, number, number][]>();
+for (const p of placed(CONTENT)) {
+  const key = `${p.kind}:${p.name}`;
+  if (!spots.has(key)) spots.set(key, []);
+  spots.get(key)!.push([p.x, p.z, p.level]);
+}
+
+/* --- reading a guide ------------------------------------------------------ */
+
+type Place = { npc?: string; loc?: string; at?: [number, number, number] };
+/**
+ * A step happens at one place (`npc`, `loc` or `at`), at several (`places`:
+ * where each thing it needs is found), or `anywhere`: something done from the
+ * pack, like joining map pieces. A step with none of these is warned about.
+ */
+type GuideStep = Place & { title: string; text: string; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
+type Guide = {
+  id: string;
+  summary: string;
+  start: Place & { text: string };
+  requirements?: { skills?: { skill: string; level: number; note?: string }[]; quests?: string[]; other?: string[] };
+  items?: { obj: string; count?: number; note?: string }[];
+  recommended?: string[];
+  enemies?: { npc: string; note?: string }[];
+  steps: GuideStep[];
+  rewards: string[];
+  notes?: string[];
+  sources?: string[];
+};
+
+const problems: string[] = [];
+const warnings: string[] = [];
+
+/** One spot for a place in a guide, or none; a thing standing in many places gets none unless the guide says which. */
+/** The last place a guide named, for choosing between things that stand in several. */
+let lastSpot: [number, number, number] | null = null;
+
+function spotOf(quest: string, place: Place): [number, number, number] | null {
+  const spot = spotOfPlace(quest, place);
+  if (spot) lastSpot = spot;
+  return spot;
+}
+
+function spotOfPlace(quest: string, place: Place): [number, number, number] | null {
+  if (place.at) {
+    const [x, z, level] = place.at;
+    if (![x, z, level].every(Number.isInteger) || level < 0 || level > 3) problems.push(`${quest}: bad at ${JSON.stringify(place.at)}`);
+    return [x, z, level];
+  }
+  const kind = place.npc ? "npc" : place.loc ? "loc" : null;
+  if (!kind) return null;
+  const name = (place.npc ?? place.loc)!;
+  if (!(kind === "npc" ? npcNames : locNames).has(name)) {
+    problems.push(`${quest}: no ${kind} called ${name}`);
+    return null;
+  }
+  const found = spots.get(`${kind}:${name}`) ?? [];
+  if (found.length === 0) {
+    warnings.push(`${quest}: the map places no ${kind} ${name}; give "at"`);
+    return null;
+  }
+  if (found.length === 1) return found[0];
+  // Several: fine when they stand together (a guard pair, a chest's two halves).
+  const [x0, z0] = found[0];
+  if (found.every(([x, z]) => Math.abs(x - x0) <= 24 && Math.abs(z - z0) <= 24)) return found[0];
+  // Apart: the one nearest the guide's last place, when that is close enough to be the same trip.
+  if (lastSpot) {
+    const [lx, lz] = lastSpot;
+    const fold = (z: number) => (z >= 6400 ? z - 6400 : z);
+    const far = ([x, z]: [number, number, number]) => Math.max(Math.abs(x - lx), Math.abs(fold(z) - fold(lz)));
+    const best = found.reduce((a, b) => (far(b) < far(a) ? b : a));
+    if (far(best) <= 160) return best;
+  }
+  warnings.push(`${quest}: ${found.length} of ${kind} ${name} stand apart; give "at"`);
+  return null;
+}
+
+const displayNpc = (name: string) => first(npcs.get(name), "name") ?? name;
+const npcLevel = (name: string) => Number(first(npcs.get(name), "vislevel")) || 0;
+const slug = (name: string, level: number) => `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${level}`;
+const calcIds = new Set(calcNpcs.map((n) => n.id));
+
+function text(quest: string, where: string, value: unknown): string {
+  if (typeof value !== "string" || !value.trim()) {
+    problems.push(`${quest}: ${where} is not text`);
+    return "";
+  }
+  if (/<[a-z/]|\*\*|`/.test(value)) problems.push(`${quest}: ${where} has markup`);
+  return value.trim();
+}
+const texts = (quest: string, where: string, value: unknown): string[] => (Array.isArray(value) ? value.map((v, i) => text(quest, `${where}[${i}]`, v)) : value === undefined ? [] : (problems.push(`${quest}: ${where} is not a list`), []));
+
+/* --- the quests ----------------------------------------------------------- */
+
+const files = existsSync(GUIDES) ? readdirSync(GUIDES).filter((f) => f.endsWith(".json")) : [];
+const guides = new Map<string, Guide>();
+for (const file of files) {
+  const id = file.replace(/\.json$/, "");
+  try {
+    const guide = JSON.parse(readFileSync(path.join(GUIDES, file), "utf8")) as Guide;
+    if (guide.id !== id) problems.push(`${file}: id is ${guide.id}`);
+    guides.set(id, guide);
+  } catch (e) {
+    problems.push(`${file}: ${(e as Error).message}`);
+  }
+}
+
+const questIds = new Set(lines.filter((l) => l.y > 0 && counted.has(KEY_OF[l.id] ?? l.id)).map((l) => l.id));
+for (const id of guides.keys()) if (!questIds.has(id)) problems.push(`${id}.json: no such quest in the quest list`);
+
+const quests = lines
+  .filter((l) => questIds.has(l.id))
+  .map((line) => {
+    const facts = counted.get(KEY_OF[line.id] ?? line.id)!;
+    const g = guides.get(line.id);
+    const base = { id: line.id, name: line.name, members: line.y > membersFrom, points: facts.points, varp: facts.varp, done: facts.done };
+    if (!g) {
+      warnings.push(`${line.id}: no guide yet`);
+      return base;
+    }
+    const q = line.id;
+    lastSpot = null;
+    const req = g.requirements ?? {};
+    for (const s of req.skills ?? []) if (!SKILLS.includes(s.skill) || !Number.isInteger(s.level) || s.level < 1 || s.level > 99) problems.push(`${q}: bad skill ${JSON.stringify(s)}`);
+    for (const other of req.quests ?? []) if (!questIds.has(other)) problems.push(`${q}: needs unknown quest ${other}`);
+    if (!Array.isArray(g.steps) || g.steps.length === 0) problems.push(`${q}: no steps`);
+    return {
+      ...base,
+      summary: text(q, "summary", g.summary),
+      // The start's picture is found by name: `public/img/quests/<id>.webp`.
+      start: { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) },
+      skills: (req.skills ?? []).map((s) => ({ skill: s.skill, level: s.level, ...(s.note ? { note: text(q, "skill note", s.note) } : {}) })),
+      quests: req.quests ?? [],
+      other: texts(q, "requirements.other", req.other),
+      items: (g.items ?? []).map((item) => {
+        const id = objIds.get(item.obj);
+        if (id === undefined) problems.push(`${q}: no obj called ${item.obj}`);
+        return { id: id ?? -1, name: first(objs.get(item.obj), "name") ?? item.obj, count: item.count ?? 1, ...(item.note ? { note: text(q, `item ${item.obj}`, item.note) } : {}) };
+      }),
+      recommended: texts(q, "recommended", g.recommended),
+      enemies: (g.enemies ?? []).map((e) => {
+        if (!npcNames.has(e.npc)) problems.push(`${q}: no npc called ${e.npc}`);
+        const [name, level] = [displayNpc(e.npc), npcLevel(e.npc)];
+        const id = slug(name, level);
+        return { name, level, ...(calcIds.has(id) ? { calc: id } : {}), ...(e.note ? { note: text(q, `enemy ${e.npc}`, e.note) } : {}) };
+      }),
+      steps: (g.steps ?? []).map((step, i) => ({
+        title: text(q, `step ${i + 1} title`, step.title),
+        text: text(q, `step ${i + 1} text`, step.text),
+        ...(step.list?.length ? { list: texts(q, `step ${i + 1} list`, step.list) } : {}),
+        ...(() => {
+          const at = spotOf(q, step);
+          return at ? { at, ...(step.npc ? { who: displayNpc(step.npc) } : {}) } : {};
+        })(),
+        ...(step.places?.length
+          ? {
+              places: step.places.flatMap((p, j) => {
+                const at = spotOf(q, p);
+                if (!at) problems.push(`${q}: step ${i + 1} place ${j + 1} has no spot`);
+                return at ? [{ label: text(q, `step ${i + 1} place ${j + 1} label`, p.label), at }] : [];
+              }),
+            }
+          : {}),
+        ...(step.anywhere ? { anywhere: true } : {}),
+        ...(() => {
+          const placed = step.at || step.npc || step.loc || step.places?.length;
+          if (step.anywhere && placed) problems.push(`${q}: step ${i + 1} is both anywhere and placed`);
+          if (!step.anywhere && !placed) warnings.push(`${q}: step ${i + 1} has no place; give "at", "places" or "anywhere"`);
+          return {};
+        })(),
+        ...(step.stage !== undefined ? { stage: String(step.stage) } : {}),
+        // A picture from the game, `public/img/quests/<file>`, taken with 04bot watching the real client.
+        ...(step.shot
+          ? existsSync(path.join("public/img/quests", step.shot))
+            ? { shot: step.shot, shotAlt: text(q, `step ${i + 1} shotAlt`, step.shotAlt) }
+            : (problems.push(`${q}: no picture ${step.shot}`), {})
+          : {}),
+      })),
+      rewards: texts(q, "rewards", g.rewards),
+      notes: texts(q, "notes", g.notes),
+      sources: (g.sources ?? []).filter((src) => {
+        const ok = existsSync(path.join(CONTENT, src.replace(/:\d+$/, "")));
+        if (!ok) warnings.push(`${q}: no source file ${src}`);
+        return ok;
+      }),
+    };
+  });
+
+for (const w of warnings) console.warn(`warning: ${w}`);
+if (problems.length) {
+  for (const p of problems) console.error(`error: ${p}`);
+  throw new Error(`${problems.length} problems in the quest guides`);
+}
+
+const sha = execFileSync("git", ["-C", CONTENT, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+mkdirSync("lib/quests", { recursive: true });
+writeFileSync("lib/quests/quests.json", `{"content":${JSON.stringify(sha)},"quests":[\n${quests.map((q) => JSON.stringify(q)).join(",\n")}\n]}\n`);
+console.log(`quests ${quests.length}, with guides ${guides.size}, warnings ${warnings.length}`);

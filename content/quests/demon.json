@@ -1,0 +1,111 @@
+{
+  "id": "demon",
+  "summary": "Gypsy Aris in Varrock sees a terrible future in her crystal ball: the demon Delrith is about to be summoned again in the stone circle south of the city. Only the magic sword Silverlight can stop him.",
+  "start": { "text": "Talk to Gypsy Aris in her tent in Varrock's main square and cross her palm with a coin.", "npc": "aris" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Be able to bring a level 27 demon to 0 hitpoints while wielding Silverlight, with dark wizards (levels 7 and 20) casting spells at you nearby"]
+  },
+  "items": [
+    { "obj": "coins", "count": 1, "note": "To pay Gypsy Aris for your fortune." },
+    { "obj": "bones", "count": 25, "note": "For Wizard Traiborn. Any monster that leaves normal bones will do; you can hand them in over several trips." },
+    { "obj": "bucket_water", "count": 1, "note": "To wash Sir Prysin's key down the drain. Fill an empty bucket at any sink, well or fountain." }
+  ],
+  "recommended": ["Food for the fight with Delrith", "Armour: the dark wizards around the stone circle attack while you fight"],
+  "enemies": [
+    { "npc": "delrith", "note": "Level 27. You can only attack him while wielding Silverlight (magic works too, as long as Silverlight is wielded). When his hitpoints reach 0 he is weakened and you must say the right incantation." }
+  ],
+  "steps": [
+    {
+      "title": "Have your fortune told",
+      "text": "Talk to Gypsy Aris in her tent in Varrock's main square. Pick \"Ok, here you go.\" and she takes one coin. She sees you holding Silverlight and sees the demon Delrith, who was trapped in the stone circle south of Varrock 150 years ago by the hero Wally. Keep talking until she explains how Wally beat him; this starts the quest. Then ask her \"What is the magical incantation?\" and note it down: Carlem... Aber... Camerinthum... Purchai... Gabindo. She also tells you Silverlight is kept by Sir Prysin in Varrock Palace.",
+      "list": [
+        "You need at least one coin in your inventory, or you only say \"Oh dear. I don't have any money.\"",
+        "You can ask her for the incantation again at any time during the quest."
+      ],
+      "npc": "aris",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Sir Prysin for Silverlight",
+      "text": "Go into Varrock Palace and talk to Sir Prysin. Pick \"Gypsy Aris said I should come and talk to you.\", then \"I need to find Silverlight.\" He keeps the sword in a box that needs three keys. Once he has told you who has the keys, you can ask him where each one is.",
+      "list": [
+        "Sir Prysin's own key fell down the drain just outside the palace kitchen.",
+        "Captain Rovin, captain of the palace guard, lives at the top of the guards' quarters in the north-west wing of the palace.",
+        "Wizard Traiborn lives on the first floor of the Wizards' Tower, on the island off the south coast."
+      ],
+      "npc": "sir_prysin",
+      "stage": "1"
+    },
+    {
+      "title": "Get Captain Rovin's key",
+      "text": "Climb to the top of the guards' quarters in the north-west wing of the palace and talk to Captain Rovin. Pick \"Yes I know, but this is important.\", then \"There's a demon who wants to invade this city.\" He hands you a key.",
+      "npc": "captain_rovin",
+      "stage": "2-29"
+    },
+    {
+      "title": "Wash Sir Prysin's key into the sewer",
+      "text": "Find the drain just outside the palace kitchen. Searching it shows the key stuck part way down. Use a bucket of water on the drain: you pour it away and wash the key down into the sewer. Climb down into the Varrock sewers and pick the key up off the floor beneath the drain.",
+      "list": [
+        "The key only lies there for a limited time, and anyone can pick it up. If it has gone, pour another bucket of water down the drain.",
+        "Pouring water does nothing if you already have this key in your inventory or bank."
+      ],
+      "loc": "questdrain",
+      "stage": "2-29"
+    },
+    {
+      "title": "Pick up the key from the sewer",
+      "text": "The key washed down from the drain lands on the sewer floor here.",
+      "at": [3225, 9897, 0],
+      "stage": "2-29"
+    },
+    {
+      "title": "Agree to collect bones for Wizard Traiborn",
+      "text": "Go to the Wizards' Tower south of Draynor Village and climb to the first floor. Talk to Wizard Traiborn and pick \"I need to get a key given to you by Sir Prysin.\" He has forgotten about it. Pick \"Well, have you got any keys knocking around?\" He remembers a key locked in his closet, but to open it he needs 25 sets of bones. Pick \"I'll get the bones for you.\"",
+      "npc": "traiborn",
+      "stage": "2"
+    },
+    {
+      "title": "Give Traiborn 25 bones",
+      "text": "Bring bones to Traiborn and talk to him; he takes every set of bones in your inventory, one at a time. When he has had 25 sets he performs a ritual and hands you his key. You can bring the bones over several trips.",
+      "npc": "traiborn",
+      "stage": "3-27"
+    },
+    {
+      "title": "Collect Silverlight",
+      "text": "With all three keys in your inventory, talk to Sir Prysin in Varrock Palace. He takes the keys and hands you Silverlight.",
+      "npc": "sir_prysin",
+      "stage": "28"
+    },
+    {
+      "title": "Defeat Delrith",
+      "text": "Wield Silverlight and go to the stone circle just outside Varrock's south gate. Attack Delrith. When his hitpoints reach 0 he is weakened, and you are asked for the incantation. Pick \"Carlem Aber Camerinthum Purchai Gabindo\". Delrith is sucked back into the dark dimension and the quest is complete.",
+      "list": [
+        "If you pick a wrong incantation, Delrith recovers to full health and you have to beat him again.",
+        "Without Silverlight wielded you cannot attack him at all."
+      ],
+      "npc": "delrith",
+      "stage": "29"
+    }
+  ],
+  "rewards": ["Silverlight, which you keep"],
+  "notes": [
+    "The three keys can be collected in any order, but Captain Rovin and Wizard Traiborn only offer the key options after Sir Prysin has told you who holds them.",
+    "If you lose Traiborn's key after he has given it to you (not in your inventory or bank), he will only give it back for another 25 sets of bones.",
+    "Lost Silverlight before killing Delrith? Sir Prysin gives it back for free. After the quest he sells it back for 500 coins.",
+    "Dark wizards (levels 7 and 20) stand around the stone circle and cast spells at you. They hold off while you are busy choosing the incantation.",
+    "The quest gives no experience."
+  ],
+  "sources": [
+    "scripts/quests/quest_demon/scripts/demon_slayer.rs2",
+    "scripts/quests/quest_demon/scripts/delrith.rs2",
+    "scripts/quests/quest_demon/scripts/demon_journal.rs2",
+    "scripts/areas/area_varrock/scripts/gypsy.rs2",
+    "scripts/areas/area_varrock/scripts/sir_prysin.rs2",
+    "scripts/areas/area_varrock/scripts/captain_rovin.rs2",
+    "scripts/areas/area_draynor/scripts/traiborn.rs2",
+    "scripts/skill_combat/scripts/npc/npc_combat.rs2",
+    "scripts/npc/scripts/dark_wizard.rs2"
+  ]
+}

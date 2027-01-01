@@ -3,7 +3,7 @@
  * white text, no rounded corners and no gradients. The component itself is
  * unchanged — this file is the whole restyle.
  *
- * The table wants about 420px for its four columns. On a narrower screen it
+ * The table wants about 460px for its columns. On a narrower screen it
  * scrolls sideways inside `.scroller` rather than crushing its columns or
  * widening the page.
  */
@@ -15,7 +15,7 @@
 
 .table {
   width: 100%;
-  min-width: 420px;
+  min-width: 460px;
   margin: 0 auto;
   border-collapse: collapse;
   text-align: left;

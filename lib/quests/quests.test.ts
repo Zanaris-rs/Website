@@ -1,0 +1,79 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { CONTENT_SHA, QUESTS, TOTAL_POINTS, chainOf, needsText, parseQuestFilter, questById, questsHref, scriptLink, searchQuests, spotText, unlocks } from "./quests";
+
+const GUIDES = path.join(__dirname, "../../content/quests");
+
+describe("the quest list", () => {
+  it("is the quest tab: 68 quests, free ones first, in its order", () => {
+    expect(QUESTS).toHaveLength(68);
+    expect(QUESTS[0].name).toBe("Black Knight's Fortress");
+    const firstMembers = QUESTS.findIndex((q) => q.members);
+    expect(QUESTS.slice(firstMembers).every((q) => q.members)).toBe(true);
+    expect(QUESTS.filter((q) => !q.members)).toHaveLength(18); // Dragon Slayer among them
+  });
+
+  it("counts the quest points count_questpoints does", () => {
+    expect(questById("cook")?.points).toBe(1);
+    expect(questById("romeojuliet")?.points).toBe(5);
+    expect(questById("arthur")?.points).toBe(6);
+    expect(TOTAL_POINTS).toBe(QUESTS.reduce((sum, q) => sum + q.points, 0));
+  });
+
+  it("has every guide in content/quests built into it", () => {
+    const written = readdirSync(GUIDES).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+    for (const id of written) expect(questById(id)?.steps?.length, id).toBeGreaterThan(0);
+  });
+});
+
+describe("a guide", () => {
+  it("says where every step happens: one place, several, or anywhere", () => {
+    const missing = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s, i) => (s.at || s.places?.length || s.anywhere ? [] : [`${q.id}#${i + 1}`])));
+    expect(missing).toEqual([]);
+  });
+
+  it("only ever needs quests that exist, and never itself", () => {
+    for (const q of QUESTS) {
+      for (const need of q.quests ?? []) expect(questById(need), `${q.id} needs ${need}`).not.toBeNull();
+      expect(chainOf(q.id).some((c) => c.id === q.id), `${q.id} needs itself`).toBe(false);
+    }
+  });
+
+  it("knows what a quest opens, the other way round", () => {
+    for (const q of QUESTS) for (const opened of unlocks(q.id)) expect(opened.quests).toContain(q.id);
+  });
+
+  it("names places by their floor", () => {
+    expect(spotText([3222, 3218, 0])).toMatch(/^near /);
+    expect(spotText([3222, 3218, 1])).toMatch(/, first floor$/);
+    expect(spotText([3222, 9618, 0])).toMatch(/^under /);
+  });
+
+  it("says what a quest asks for in a line", () => {
+    expect(needsText({ id: "x", name: "X", members: true, points: 1, varp: "", done: 0, skills: [{ skill: "crafting", level: 10 }], quests: ["cook"] })).toBe("10 Crafting, Cook's Assistant");
+  });
+});
+
+describe("finding a quest", () => {
+  it("reads the box and the free or members pick", () => {
+    expect(parseQuestFilter({ q: " dragon ", show: "members" })).toEqual({ query: "dragon", show: "members" });
+    expect(parseQuestFilter({ show: "nonsense" }).show).toBe("");
+    expect(questsHref({ query: "romeo & juliet", show: "free" })).toBe("/quests?q=romeo+%26+juliet&show=free");
+  });
+
+  it("finds a quest by part of its name, ignoring apostrophes and ampersands", () => {
+    expect(searchQuests({ query: "cooks", show: "" }).map((q) => q.id)).toContain("cook");
+    expect(searchQuests({ query: "romeo and juliet", show: "" }).map((q) => q.id)).toEqual(["romeojuliet"]);
+    expect(searchQuests({ query: "", show: "free" }).every((q) => !q.members)).toBe(true);
+  });
+});
+
+describe("script links", () => {
+  it("links a file at the checked commit, and a line when given", () => {
+    expect(scriptLink("scripts/quests/quest_cook/scripts/cook.rs2")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/quests/quest_cook/scripts/cook.rs2`);
+    expect(scriptLink("scripts/a b.rs2:40")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/a%20b.rs2#L40`);
+  });
+});

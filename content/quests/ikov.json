@@ -1,0 +1,190 @@
+{
+  "id": "ikov",
+  "summary": "Lucien, a stranger at the Flying Horse Inn in Ardougne, is looking for a hero to fetch the Staff of Armadyl from the deserted Temple of Ikov near Hemenster. He warns that a dangerous monster lives in the temple and can only be killed with a weapon of ice.",
+  "start": {
+    "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne and choose \"I'm a mighty hero!\"",
+    "npc": "ikov_lucien1"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "thieving",
+        "level": 42,
+        "note": "To find and disable the trap on the lever in the Chamber of Fear."
+      },
+      {
+        "skill": "ranged",
+        "level": 40,
+        "note": "To wield ice arrows and a yew bow, the only way to hurt the Fire Warrior of Lesarkus."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "A members' world: Lucien north of Varrock will only talk to you, or be attacked, on a members' world, and the boots of lightness only lighten you there.",
+      "Able to defeat the Fire Warrior of Lesarkus (level 84) with ranged."
+    ]
+  },
+  "items": [
+    {
+      "obj": "yew_shortbow",
+      "count": 1,
+      "note": "Or a yew longbow or magic bow. Weaker bows are not powerful enough for ice arrows."
+    },
+    {
+      "obj": "limpwurt_root",
+      "count": 20,
+      "note": "For Winelda."
+    },
+    {
+      "obj": "lit_candle",
+      "count": 1,
+      "note": "Any lit light source will do; without one you cannot explore below the dark stairs where the boots of lightness are."
+    }
+  ],
+  "recommended": [
+    "Food: the dungeon has giant skeletons, scorpions, ice spiders and lesser demons, and the Fire Warrior casts fire blast.",
+    "Bank anything heavy before crossing the lava bridge: you must weigh less than nothing."
+  ],
+  "enemies": [
+    {
+      "npc": "ikov_firewarrior",
+      "note": "Appears when you try its door. Only ranged attacks with ice arrows equipped hurt it."
+    },
+    {
+      "npc": "ikov_lucien2",
+      "note": "Armadyl ending only: attack him wearing the Pendant of Armadyl."
+    },
+    {
+      "npc": "ikov_guardianmale",
+      "note": "Lucien ending: the Guardians of Armadyl (levels 43 and 45) attack if they see you take the staff."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Accept Lucien's mission",
+      "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne. Choose \"I'm a mighty hero!\", then \"That sounds like a laugh!\" (you can ask the other questions first). He gives you his Pendant, without which you cannot enter the Chamber of Fear, and says he will wait at his small holding in the forest north of Varrock.",
+      "npc": "ikov_lucien1",
+      "stage": "0"
+    },
+    {
+      "title": "Fetch the boots of lightness",
+      "text": "Go to the Temple of Ikov north-east of Hemenster and climb down the trapdoor. Light a candle or other light source and go down the dark stairs; without a light you only get a few steps before turning back. Pick up the Boots of lightness on the lower level, then climb back up the stairs.",
+      "at": [
+        2654,
+        9767,
+        0
+      ],
+      "stage": "10"
+    },
+    {
+      "title": "Cross the lava bridge for the lever",
+      "text": "Wear the boots of lightness and bank or drop everything heavy: the bridge over the lava collapses unless your total weight is below zero. If it gives way you fall into the lava for 20 damage. Cross the bridge, pick up the Lever on the far side, and cross back.",
+      "at": [
+        2637,
+        9819,
+        0
+      ],
+      "stage": "10"
+    },
+    {
+      "title": "Mend the lever and open the south gate",
+      "text": "Use the Lever on the lever bracket south-east of the start and pull it. You hear hidden machinery, and the south gate now opens for you.",
+      "loc": "ikov_leverbracket",
+      "stage": "10"
+    },
+    {
+      "title": "Find ice arrows",
+      "text": "Go through the south gate into the Ice Cavern, full of ice spiders. Open the closed chests and search them: only one of them holds ice arrows at a time, giving 1 to 5 arrows, after which they turn up in a different chest. Keep searching until you have enough to kill the Fire Warrior.",
+      "at": [
+        2719,
+        9838,
+        0
+      ],
+      "stage": "10"
+    },
+    {
+      "title": "Disable the trap and pull the lever",
+      "text": "Wear Lucien's Pendant and open the north gate into the Chamber of Fear; without the pendant a great terror drives you back. Find the lever and use Search for traps on it (this needs 42 Thieving) to disable the trap. Then pull it. Pulling it with the trap still armed drops you through a trapdoor for 20 damage.",
+      "loc": "ikov_traplever",
+      "stage": "10-20"
+    },
+    {
+      "title": "Kill the Fire Warrior of Lesarkus",
+      "text": "The door beside the lever now opens. Go on to the next door: when you try to open it the Fire Warrior of Lesarkus appears, says \"You will not pass!\" and blasts you back. Wield your yew bow and ice arrows and kill it. Melee, magic and other arrows do nothing. The kill only counts once you have pulled the lever.",
+      "npc": "ikov_firewarrior",
+      "stage": "30",
+      "at": [
+        2646,
+        9866,
+        0
+      ]
+    },
+    {
+      "title": "Help Winelda",
+      "text": "Go through the Fire Warrior's door. Lava blocks the way on, but the witch Winelda offers help: choose \"Yes I do!\" (or \"Yes we do!\"). She wants 20 limpwurt roots for her pot. Give her all 20 at once and she teleports you across the lava. Later she will teleport you again whenever you ask.",
+      "npc": "ikov_winelda",
+      "stage": "40-50"
+    },
+    {
+      "title": "Reach the Staff of Armadyl",
+      "text": "Beyond the lava are the Guardians of Armadyl and the Staff of Armadyl. Now decide whose side you are on. A Shiny key lies in the temple; it opens a locked door on the surface north of the temple, by McGrubor's Wood, whose ladder leads straight down to the guardians, handy for later trips.",
+      "at": [
+        2638,
+        9906,
+        0
+      ],
+      "stage": "60"
+    },
+    {
+      "title": "Lucien's ending: take the staff",
+      "text": "Pick up the Staff of Armadyl. Any guardian within five squares who can see you shouts \"That is not thine to take!\" and attacks, and the guardians will not let you talk your way out while you carry it, so be ready to fight or take it out of their sight. Then take the staff to Lucien at his house in the forest north of Varrock (on a members' world), and choose \"Yes! Here it is.\"",
+      "npc": "ikov_lucien2",
+      "stage": "60"
+    },
+    {
+      "title": "Armadyl's ending: side with the guardians",
+      "text": "Take off Lucien's Pendant and do not pick up the staff, or the guardians attack. Talk to a Guardian of Armadyl. Choose \"What are your kind and what are you doing here?\", \"Who are the Mahjarrat?\", \"Did you say Lucien?\", then \"You're right, it's time for my yearly bath.\" After the holy water, choose \"Ok! I'll help!\" The guardian gives you the Pendant of Armadyl. (\"I seek the Staff of Armadyl.\" followed by \"Lucien will give me a grand reward for it!\" also leads to the bath. Any other answer at those points makes the guardians attack.)",
+      "list": [
+        "What are your kind and what are you doing here?",
+        "Who are the Mahjarrat?",
+        "Did you say Lucien?",
+        "You're right, it's time for my yearly bath.",
+        "Ok! I'll help!"
+      ],
+      "npc": "ikov_guardianmale",
+      "stage": "60"
+    },
+    {
+      "title": "Armadyl's ending: kill Lucien",
+      "text": "On a members' world, wear the Pendant of Armadyl and go to Lucien's house north of Varrock. Attack and kill Lucien (level 14). Without the pendant he says he is your friend and you decide not to attack. He vows to reappear in the north, and the quest is complete.",
+      "npc": "ikov_lucien2",
+      "stage": "70"
+    }
+  ],
+  "rewards": [
+    "10500 Ranged experience",
+    "8000 Fletching experience"
+  ],
+  "notes": [
+    "Both endings give the same reward. After the Armadyl ending, Lucien can still be found at the Flying Horse Inn, and he gives you another of his pendants if you have lost yours.",
+    "Once you agree to help the guardians you cannot take the staff. If you have already picked the staff up, or wear Lucien's pendant, or finished for Lucien, the guardians call you a foul agent of Lucien and attack.",
+    "If you lose Lucien's Pendant he gives you another, and a guardian replaces a lost Pendant of Armadyl.",
+    "The boots of lightness weigh -10 lb when worn, so everything else you carry must weigh under that. If you die, worn boots of lightness return to their normal form.",
+    "The Fire Warrior despawns if you leave it for about ten minutes; trying its door again brings it back.",
+    "Lucien's house door only opens once you have started the quest."
+  ],
+  "sources": [
+    "scripts/quests/quest_ikov/scripts/quest_ikov.rs2",
+    "scripts/quests/quest_ikov/scripts/lucien.rs2",
+    "scripts/quests/quest_ikov/scripts/ikov_dungeon.rs2",
+    "scripts/quests/quest_ikov/scripts/fire_warrior_of_leskarus.rs2",
+    "scripts/quests/quest_ikov/scripts/winelda.rs2",
+    "scripts/quests/quest_ikov/scripts/guardian_of_armadyl.rs2",
+    "scripts/quests/quest_ikov/scripts/ikov_journal.rs2",
+    "scripts/quests/quest_ikov/configs/quest_ikov.obj",
+    "scripts/skill_combat/scripts/npc/npc_combat.rs2",
+    "scripts/skill_combat/scripts/player/player_ranged.rs2",
+    "scripts/player/scripts/equip.rs2",
+    "scripts/player/scripts/death.rs2"
+  ]
+}

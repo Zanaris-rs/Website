@@ -1,0 +1,148 @@
+{
+  "id": "arena",
+  "summary": "Lady Servil's husband and son have been kidnapped by the evil General Khazard and are being forced to fight in his arena. Sneak into the arena, free them, and survive what the General sends against you.",
+  "start": {
+    "text": "Talk to Lady Servil by her broken cart just north-west of Khazard Port and pick \"Can I help you?\".",
+    "npc": "lady_servil"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": [
+      "Be able to defeat a level 137 monster (Bouncer), straight after a level 63 ogre and a level 44 scorpion"
+    ]
+  },
+  "items": [
+    {
+      "obj": "coins",
+      "count": 5,
+      "note": "For a Khali brew from the Khazard barman."
+    }
+  ],
+  "recommended": [
+    "Plenty of food",
+    "Your best weapon; you have to wear the Khazard helmet and armour for part of the quest, so bring your own armour to swap back into before the fights",
+    "Strength or attack potions for Bouncer"
+  ],
+  "enemies": [
+    {
+      "npc": "arena_ogre",
+      "note": "Level 63. Attacks Justin Servil in the arena; you must kill it."
+    },
+    {
+      "npc": "arena_scorpion",
+      "note": "Level 44. Your first fight after being locked up."
+    },
+    {
+      "npc": "arena_bouncer",
+      "note": "Level 137, General Khazard's pet. Your second fight."
+    },
+    {
+      "npc": "general_khazard",
+      "note": "Level 112. Attacks you after Bouncer dies. Killing him is optional: you can run out of the arena instead."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Offer to help Lady Servil",
+      "text": "Talk to Lady Servil by her cart north-west of Khazard Port and pick \"Can I help you?\". She tells you General Khazard's men ambushed her family and took her husband and son to fight in his arena to the south.",
+      "npc": "lady_servil",
+      "stage": "0"
+    },
+    {
+      "title": "Steal a Khazard guard's uniform",
+      "text": "The guards will not let you into the arena buildings. Go to the house on the north-east edge of the town, open the chest inside and search it. You find the Khazard helmet and Khazard armour. The guard in the house only tells you to get out. Wear both pieces.",
+      "loc": "arena_guard_chest_shut",
+      "stage": "1"
+    },
+    {
+      "title": "Talk to the bored guard in the prison",
+      "text": "Wearing the Khazard helmet and Khazard armour, go to the prison building along the south side of the arena. The door only opens while a Khazard Guard is standing next to it; try the door and the guard lets you in because of your uniform. Inside, talk to the Khazard Guard at the east end of the prison. You automatically say \"Long live General Khazard!\" and he tells you all he wants is a decent drink, though too much Khali brew would put him to sleep.",
+      "at": [
+        2615,
+        3141,
+        0
+      ],
+      "stage": "2"
+    },
+    {
+      "title": "Buy a Khali brew",
+      "text": "Go to the Khazard barman in the bar just west of the prison. Talk to him and pick \"I'd like a Khali brew please.\" It costs 5 coins. This option only appears after you have spoken to the bored guard.",
+      "npc": "khazard_barman",
+      "stage": "3"
+    },
+    {
+      "title": "Get the guard drunk and take his keys",
+      "text": "Go back to the bored guard, still wearing the full uniform, and talk to him with the Khali brew in your inventory. He gladly drinks it, gets drunk and hands you the Khazard cell keys.",
+      "at": [
+        2615,
+        3141,
+        0
+      ],
+      "stage": "3"
+    },
+    {
+      "title": "Free Jeremy Servil",
+      "text": "Go to the cells on the east side of the arena; the door is guarded, but your uniform gets you in. Use the Khazard cell keys on Jeremy Servil's cell gate (or talk to Jeremy with the keys). He tells you his father has been taken to the arena, and you are both taken into the arena.",
+      "loc": "arena_jeremydoor",
+      "stage": "5"
+    },
+    {
+      "title": "Kill the Khazard Ogre",
+      "text": "In the arena a Khazard Ogre is released and goes for Justin Servil, who is too old to fight. Kill it. General Khazard then appears, congratulates you and says you can win the Servils' freedom by staying to fight for him, and his guards throw you in the cells.",
+      "npc": "arena_ogre",
+      "stage": "6-8"
+    },
+    {
+      "title": "Fight the Khazard Scorpion",
+      "text": "In the cell, talk to Hengrad, the prisoner next to you. After a short chat a guard comes to march you out into the arena, and a Khazard Scorpion is let loose on you. Kill it.",
+      "npc": "hengrad",
+      "stage": "9"
+    },
+    {
+      "title": "Fight Bouncer",
+      "text": "As soon as the scorpion dies, General Khazard calls for his pet and Bouncer is released. Kill Bouncer. The General is furious but keeps his word and lets the Servils go, then attacks you himself.",
+      "npc": "arena_bouncer",
+      "stage": "10"
+    },
+    {
+      "title": "Deal with General Khazard",
+      "text": "You can either fight General Khazard in the arena or simply walk out through the arena door and leave. Either way the Servils are free. Khazard's guards will now attack you if you talk to them, so leave the town.",
+      "npc": "general_khazard",
+      "stage": "12"
+    },
+    {
+      "title": "Return to Lady Servil",
+      "text": "Go back to Lady Servil by her cart north-west of Khazard Port and talk to her. She thanks you for saving her husband and son and rewards you.",
+      "npc": "lady_servil",
+      "stage": "12-13"
+    }
+  ],
+  "rewards": [
+    "12,175 Attack experience",
+    "2,175 Thieving experience",
+    "1,000 coins"
+  ],
+  "notes": [
+    "You need both the Khazard helmet and the Khazard armour worn when talking to the bored guard. If you lose one piece, searching the chest again gives you the missing one.",
+    "If you lose the Khazard cell keys before freeing Jeremy, talk to the drunk guard again in uniform and he gives you his spare set.",
+    "General Khazard cannot be attacked until Bouncer is dead. Killing him is not needed to finish the quest; he only counts as killed if he dies while you are inside the arena.",
+    "Once you are locked up, guards stop you leaving the arena until you have beaten both the scorpion and Bouncer. If you get out some other way, trying one of the guarded doors puts you straight back into the arena for the next fight.",
+    "After the quest, Khazard Guards recognise you as the one who killed Bouncer and attack you if you speak to them."
+  ],
+  "sources": [
+    "scripts/quests/quest_arena/scripts/quest_arena.rs2",
+    "scripts/quests/quest_arena/scripts/arena_journal.rs2",
+    "scripts/quests/quest_arena/scripts/lady_servil.rs2",
+    "scripts/quests/quest_arena/scripts/khazard_guard.rs2",
+    "scripts/quests/quest_arena/scripts/khazard_barman.rs2",
+    "scripts/quests/quest_arena/scripts/jeremy_servil.rs2",
+    "scripts/quests/quest_arena/scripts/justin_servil.rs2",
+    "scripts/quests/quest_arena/scripts/hengrad.rs2",
+    "scripts/quests/quest_arena/scripts/general_khazard.rs2",
+    "scripts/quests/quest_arena/scripts/khazard_ogre.rs2",
+    "scripts/quests/quest_arena/scripts/khazard_scorpion.rs2",
+    "scripts/quests/quest_arena/scripts/bouncer.rs2",
+    "scripts/skill_combat/scripts/npc/npc_combat.rs2"
+  ]
+}

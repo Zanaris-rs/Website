@@ -1,0 +1,330 @@
+{
+  "id": "regicide",
+  "summary": "The magi of East Ardougne have reopened the Well of Voyage, an ancient portal to the west. King Lathas sends you through it to the elven woods of Isafdar to find and kill his brother, King Tyras, with the help of the elf Lord Iorwerth.",
+  "start": {
+    "text": "After finishing Underground Pass, a King's messenger finds you a few minutes after you next log in and hands you King Lathas's summons. Then talk to King Lathas on the first floor of his castle in East Ardougne.",
+    "npc": "regicide_kings_messenger",
+    "at": [
+      2578,
+      3293,
+      1
+    ]
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 56,
+        "note": "To pass through the dense forest between Tyras's old camp and his new one. The log balances in Isafdar also need 45 Agility."
+      },
+      {
+        "skill": "crafting",
+        "level": 10,
+        "note": "To weave balls of wool into cloth for the fuse at the loom in Lord Iorwerth's camp."
+      },
+      {
+        "skill": "mining",
+        "level": 10,
+        "note": "Only if you mine the limestone yourself."
+      }
+    ],
+    "quests": [
+      "upass"
+    ],
+    "other": [
+      "Members only.",
+      "Be able to defeat a level 110 Tyras guard.",
+      "The traps in Isafdar hurt: tripwires, spring traps and pits hit for 5, 8 and 15 damage."
+    ]
+  },
+  "items": [
+    {
+      "obj": "limestone",
+      "count": 1,
+      "note": "Mined from limestone rocks (level 10 Mining)."
+    },
+    {
+      "obj": "pestle_and_mortar",
+      "count": 1,
+      "note": "To grind the quicklime and the sulphur."
+    },
+    {
+      "obj": "pot_empty",
+      "count": 1,
+      "note": "To hold the quicklime dust. Without one you burn yourself and lose the quicklime. The Quartermaster in Tyras's camp sells them."
+    },
+    {
+      "obj": "coal",
+      "count": 20,
+      "note": "Fuel for the still. The chemist only says \"plenty of coal\"; bring a good stack, because the heat falls quickly and a failed run costs the coal you put in."
+    },
+    {
+      "obj": "ball_of_wool",
+      "count": 4,
+      "note": "Woven into cloth for the fuse."
+    },
+    {
+      "obj": "leather_gloves",
+      "count": 1,
+      "note": "Optional. Wear any gloves when you take the quicklime out of the furnace, or it burns you for 8 damage."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "With logs, to cook the rabbit for the catapult guard. The Quartermaster sells tinderboxes."
+    }
+  ],
+  "recommended": [
+    "Food and armour. Lord Iorwerth's tracker Koftik gives you two loaves of bread and a stew the first time you speak to him by the Well of Voyage.",
+    "Any cooked rabbit will do for the catapult guard, so you can bring one with you instead of hunting and cooking one in the woods.",
+    "The route home at the end is the Arandar pass in the far north-east of Isafdar, so you do not need to go back through the Underground Pass."
+  ],
+  "enemies": [
+    {
+      "npc": "regicide_old_camp_guard",
+      "note": "A level 110 Tyras guard who jumps out the first time you go through the dense forest west of Tyras's old camp after the tracker's advice."
+    },
+    {
+      "npc": "regicide_tyras_camp_guard",
+      "note": "A level 110 Tyras guard who appears when you try the dense forest on the north side of Tyras's camp before you have beaten a guard. Killing either guard yourself moves the quest on."
+    },
+    {
+      "npc": "regicide_rabbit",
+      "note": "Level 2. Kill one in Isafdar for raw rabbit."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Receive the King's summons",
+      "text": "The messenger only comes once you have finished Underground Pass. He is sent on a timer that starts when you log in, so if he has not appeared, log out and back in and wait: he turns up between about 4 and 12 minutes later, walks up to you and gives you the King's summons. If you walk off before he speaks, talk to him.",
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Talk to King Lathas",
+      "text": "Climb to the first floor of the castle in East Ardougne and talk to King Lathas. He tells you to go through the underpass to the west lands, kill his brother Tyras, find an easy route home and report back.",
+      "npc": "kinglathas",
+      "at": [
+        2578,
+        3293,
+        1
+      ],
+      "stage": "1"
+    },
+    {
+      "title": "Reach the Well of Voyage",
+      "text": "Go back through the Underground Pass to the large doors of Iban's old temple. Opening them from the east side now takes you into the rebuilt temple beside the Well of Voyage, where Koftik is waiting. Talk to him for some food if you like, then step into the well. Walk through the cave beyond it and leave by the cave exit to come out in the woods of Isafdar.",
+      "loc": "regicide_voyage_temple_well1",
+      "stage": "2"
+    },
+    {
+      "title": "Meet the elves",
+      "text": "Walk around the woods near the cave exit. After a short while an elven city guard called Idris stops you. Two more elves, Essyllt and Morvran, shoot at him, then tell you they were expecting you. They send you to Lord Iorwerth, whose camp is in the north-west of the forest.",
+      "stage": "2",
+      "at": [
+        2312,
+        3216,
+        0
+      ]
+    },
+    {
+      "title": "Talk to Lord Iorwerth",
+      "text": "Find Lord Iorwerth in his camp in the north-west of the forest. He welcomes you and says one of his trackers is by Tyras's old camp, over the river to the south-east.",
+      "npc": "lord_iorwerth",
+      "at": [
+        2205,
+        3252,
+        0
+      ],
+      "stage": "3"
+    },
+    {
+      "title": "Prove yourself to the tracker",
+      "text": "Talk to the tracker at Tyras's old camp. He takes you for one of Tyras's men and wants proof that Iorwerth sent you. Go back to Lord Iorwerth, who gives you a crystal pendant, and show it to the tracker by talking to him again with the pendant in your pack or worn. He asks you to search the west end of the camp.",
+      "npc": "regicide_old_camp_tracker",
+      "at": [
+        2257,
+        3149,
+        0
+      ],
+      "stage": "4"
+    },
+    {
+      "title": "Find the tracks",
+      "text": "Follow the tracks at the west end of the old camp. They lead into woods you cannot pass yet. Tell the tracker, who explains what to look for.",
+      "loc": "regicide_old_camp_footprints",
+      "at": [
+        2240,
+        3150,
+        0
+      ],
+      "stage": "6"
+    },
+    {
+      "title": "Follow the trail and beat a guard",
+      "text": "Now you can Enter the patches of dense forest (56 Agility) and follow the trail west. The first time you go through the forest just west of the old camp, a Tyras guard jumps out and attacks you. If you miss him, one appears when you try the dense forest on the north side of Tyras's new camp instead. Kill either guard.",
+      "npc": "regicide_old_camp_guard",
+      "stage": "8"
+    },
+    {
+      "title": "Enter Tyras's camp",
+      "text": "Go through the dense forest on the north side of Tyras's camp into the camp itself. The King's tent is guarded and General Hining will not let you see him. The Quartermaster here sells empty pots, tinderboxes and halberds, and there are empty barrels lying around the camp. Pick up an empty barrel.",
+      "loc": "regicide_cross_over2_tyras_camp",
+      "at": [
+        2187,
+        3169,
+        0
+      ],
+      "stage": "9"
+    },
+    {
+      "title": "Report to Lord Iorwerth",
+      "text": "Tell Lord Iorwerth where the camp is. He gives you the Big Book o' Bangs, which describes an explosive made from naphtha, quicklime and brimstone. If you lose it he gives you another copy.",
+      "npc": "lord_iorwerth",
+      "stage": "10"
+    },
+    {
+      "title": "Collect coal tar and sulphur",
+      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar to fill it with coal tar. Take a piece of Sulphur from one of the formations nearby, then use your pestle and mortar on it to grind it into sulphur dust.",
+      "loc": "regicide_tar_collection",
+      "at": [
+        2263,
+        3127,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Make quicklime",
+      "text": "Use limestone on a furnace; there is one in Tyras's camp. This only works once Lord Iorwerth has given you the book. Wear gloves, or the hot quicklime burns you. Then use your pestle and mortar on the quicklime with an empty pot in your pack to make quicklime dust.",
+      "loc": "regicide_furnace",
+      "at": [
+        2193,
+        3146,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Ask the chemist about the formula",
+      "text": "Travel to the chemist's house in Rimmington and talk to him with the book. He offers you the use of his old still and explains the process. You can ask him about naphtha, quicklime and brimstone.",
+      "npc": "chemist",
+      "at": [
+        2934,
+        3210,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Distil the naphtha",
+      "text": "Use the barrel of coal tar on the Fractionalizing still outside the chemist's house. This empties the tar into the still and opens its controls, and the empty barrel comes back to you. To make naphtha, open the tar flow fully and keep the heat needle in the green band for long enough; you feed the fire with coal from your pack. A full tar flow raises the pressure, so turn the pressure valve to its middle setting to hold it steady. If the pressure or the heat goes off the top of its gauge, the still resets and you must start again with fresh tar. When it is done, close the window and the empty barrel becomes a barrel of naphtha.",
+      "loc": "regicide_fractionalizing_still",
+      "at": [
+        2927,
+        3212,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Mix the explosive",
+      "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. The barrel is sealed once both are in.",
+      "stage": "11",
+      "anywhere": true
+    },
+    {
+      "title": "Make a fuse",
+      "text": "Use four balls of wool on the loom in Lord Iorwerth's camp (10 Crafting) to weave a strip of cloth, then use the cloth on the barrel. Wool alone is too thin.",
+      "loc": "regicide_loom",
+      "at": [
+        2198,
+        3249,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Distract the catapult guard",
+      "text": "Kill a rabbit in the woods and cook it. Take it to the Tyras guard watching the catapult just north of Tyras's camp and use it on him. He settles down to eat it and lets you watch the catapult. Do this last: going through one of the narrow dense-forest gaps in this part of the woods afterwards undoes it, and he will need another rabbit.",
+      "npc": "regicide_tyras_lazy_guard",
+      "at": [
+        2181,
+        3184,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Kill King Tyras",
+      "text": "Use the fused barrel on the catapult. It launches the barrel into the King's tent, which goes up in flames, and Tyras is dead.",
+      "loc": "regicide_catapult",
+      "at": [
+        2185,
+        3183,
+        0
+      ],
+      "stage": "11"
+    },
+    {
+      "title": "Tell Lord Iorwerth",
+      "text": "Lord Iorwerth has already heard of the explosion. He gives you a sealed letter for King Lathas as proof and tells you to go home by the Arandar pass in the far north-east of the woods, whose guards now let you through. If you lose the letter he gives you another.",
+      "npc": "lord_iorwerth",
+      "stage": "12"
+    },
+    {
+      "title": "Meet Arianwyn",
+      "text": "Head back to East Ardougne with the letter. As you walk up to the castle an elf stops you. He opens the seal, shows you what the letter really says, and asks you to deliver it anyway and act as if nothing has happened.",
+      "at": [
+        2587,
+        3299,
+        0
+      ],
+      "stage": "13"
+    },
+    {
+      "title": "Report to King Lathas",
+      "text": "Talk to King Lathas and tell him \"My lord, Tyras is dead!\". Hand over Lord Iorwerth's letter to finish the quest. He will not accept it until the elf has spoken to you.",
+      "npc": "kinglathas",
+      "at": [
+        2578,
+        3293,
+        1
+      ],
+      "stage": "14"
+    }
+  ],
+  "rewards": [
+    "15,000 coins",
+    "13,750 Agility experience",
+    "The Quartermaster in Tyras's camp stocks dragon halberds, which you may wield once the quest is finished (60 Attack and 30 Strength)."
+  ],
+  "notes": [
+    "The messenger who starts the quest is only sent when you log in after finishing Underground Pass, so log out and back in if he does not come.",
+    "The Arandar pass gates always open when you leave Tirannwn northwards; coming in from the north needs the quest to have reached Lord Iorwerth's letter.",
+    "The still's exact behaviour is in the scripts rather than any dialogue: on each update, a fully open tar flow with the heat needle in the green band adds to the batch, and 13 such updates finish it. Progress is kept if you close the window early, but the tar you added is spent. The amount of coal listed is an estimate worked out from the scripts, not a figure from the game.",
+    "Once you have shown the letter to the elf it can be read; before that its seal cannot be broken."
+  ],
+  "sources": [
+    "scripts/quests/quest_regicide/scripts/quest_regicide.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_kings_messenger.rs2",
+    "scripts/quests/quest_regicide/scripts/koftik.rs2",
+    "scripts/quests/quest_regicide/scripts/idris.rs2",
+    "scripts/quests/quest_regicide/scripts/lord_iorwerth.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_camp_tracker.rs2",
+    "scripts/quests/quest_regicide/scripts/tyras_guard.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_tyras_lazy_guard.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_general_hining.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_fractionalizing_still.rs2",
+    "scripts/quests/quest_regicide/scripts/regicide_arandar_gate_guard.rs2",
+    "scripts/quests/quest_regicide/scripts/regicidegeneralshopkeeper.rs2",
+    "scripts/quests/quest_regicide/configs/quest_regicide.constant",
+    "scripts/quests/quest_regicide/configs/regicide.inv",
+    "scripts/areas/area_ardougne_east/scripts/king_lathas.rs2",
+    "scripts/quests/quest_biohazard/scripts/chemist.rs2",
+    "scripts/quests/quest_upass/scripts/quest_upass.rs2",
+    "scripts/login_logout/login.rs2",
+    "scripts/skill_smithing/scripts/smelting/smelting.rs2",
+    "scripts/levelrequire/scripts/tier60.rs2"
+  ]
+}

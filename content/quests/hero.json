@@ -1,0 +1,268 @@
+{
+  "id": "hero",
+  "summary": "Only the greatest heroes may join the Heroes' Guild in Burthorpe. To prove yourself you must bring Achietties an Entranan Firebird's feather, a Master Thieves' armband and a cooked Lava Eel.",
+  "start": {
+    "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe and pick \"I'm a hero, may I apply to join?\".",
+    "npc": "achietties"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "fishing",
+        "level": 53,
+        "note": "To fish the lava eel"
+      },
+      {
+        "skill": "cooking",
+        "level": 53,
+        "note": "To cook the lava eel"
+      },
+      {
+        "skill": "herblore",
+        "level": 25,
+        "note": "To make the Blamish oil"
+      }
+    ],
+    "quests": [
+      "blackarmgang",
+      "zanaris",
+      "arthur",
+      "dragon"
+    ],
+    "other": [
+      "55 quest points",
+      "The thieves' armband needs two players working together: one who finished Shield of Arrav with the Phoenix Gang and one who finished it with the Black Arm Gang. Each of you gets an armband. This guide covers both sides.",
+      "Be able to defeat the level 111 Ice Queen for her ice gloves"
+    ]
+  },
+  "items": [
+    {
+      "obj": "ice_gloves",
+      "count": 1,
+      "note": "Dropped by the Ice Queen in the ice caves under White Wolf Mountain. Worn to pick up the fire feather."
+    },
+    {
+      "obj": "fishing_rod",
+      "count": 1,
+      "note": "To make the oily fishing rod."
+    },
+    {
+      "obj": "fishing_bait",
+      "count": 1,
+      "note": "For lava eel fishing; bring several."
+    },
+    {
+      "obj": "harralandervial",
+      "count": 1,
+      "note": "An unfinished harralander potion (a clean harralander in a vial of water), mixed with the Blamish snail slime."
+    },
+    {
+      "obj": "black_full_helm",
+      "count": 1,
+      "note": "Black Arm Gang player only: worn when reporting to Garv."
+    },
+    {
+      "obj": "black_platebody",
+      "count": 1,
+      "note": "Black Arm Gang player only."
+    },
+    {
+      "obj": "black_platelegs",
+      "count": 1,
+      "note": "Black Arm Gang player only."
+    }
+  ],
+  "recommended": [
+    "Good armour, weapon and food for the Ice Queen",
+    "A weapon for the Phoenix Gang player to kill Grip (level 22)",
+    "Food and a way past the monsters of Taverley Dungeon for the lava eel"
+  ],
+  "enemies": [
+    {
+      "npc": "ice_queen",
+      "note": "Level 111. Drops the ice gloves."
+    },
+    {
+      "npc": "fire_bird",
+      "note": "Level 2, on Entrana. Drops the fire feather while your quest is unfinished."
+    },
+    {
+      "npc": "grip",
+      "note": "Level 22. Only the Phoenix Gang player can attack him; his death counts for them only if they are at the right point of the quest."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Apply to join the Heroes' Guild",
+      "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe. Pick \"I'm a hero, may I apply to join?\". If you have 55 quest points and the four required quests she tells you the three items she wants. Ask her for hints if you like.",
+      "npc": "achietties",
+      "stage": "0"
+    },
+    {
+      "title": "Get the Blamish snail slime from Gerrant",
+      "text": "Go to Gerrant's fishing shop in Port Sarim and pick \"I want to find out how to catch a lava eel.\" He gives you some Blamish snail slime. Make sure you have a free inventory space.",
+      "npc": "gerrant",
+      "stage": "1-13"
+    },
+    {
+      "title": "Make an oily fishing rod",
+      "text": "Use the Blamish snail slime on an unfinished harralander potion to make Blamish oil (Herblore level 25). Use the Blamish oil on a fishing rod to make an Oily fishing rod.",
+      "stage": "1-13",
+      "anywhere": true
+    },
+    {
+      "title": "Catch and cook a lava eel",
+      "text": "Take the oily fishing rod and fishing bait to the lava eel fishing spot in the lava of Taverley Dungeon and fish (Fishing level 53). An ordinary rod burns up in the lava. Cook the Raw lava eel on a fire or range (Cooking level 53); lava eels never burn.",
+      "npc": "0_45_152_lavafish",
+      "stage": "1-13"
+    },
+    {
+      "title": "Get the ice gloves from the Ice Queen",
+      "text": "Go into the ice caves under White Wolf Mountain and kill the Ice Queen (level 111). She drops the Ice gloves. The High Priest on Entrana will hint at this if you ask him about the firebird.",
+      "npc": "ice_queen",
+      "stage": "1-13"
+    },
+    {
+      "title": "Take a feather from an Entranan Firebird",
+      "text": "Go to Entrana (no weapons or armour allowed on the boat; the ice gloves are fine) and kill an Entrana Fire Bird. Wear the ice gloves before picking up the Fire feather it drops: bare-handed it burns you and you cannot take it. The feather only stays on the ground briefly.",
+      "npc": "fire_bird",
+      "stage": "1-13"
+    },
+    {
+      "title": "Phoenix Gang: ask Straven about the armband",
+      "text": "In the Phoenix Gang hideout in Varrock, talk to Straven. Your first chat after starting the quest is about the Master thief armband: he sends you to Alfonse, the waiter in the Shrimp and Parrot in Brimhaven, with the secret word 'gherkin'.",
+      "npc": "straven",
+      "stage": "1"
+    },
+    {
+      "title": "Phoenix Gang: ask Alfonse for gherkins",
+      "text": "Talk to Alfonse the waiter in the Shrimp and Parrot in Brimhaven and pick \"Do you sell Gherkins?\". He winks and sends you round the back to Charlie the cook. The kitchen door is now unlocked for you.",
+      "npc": "alfonse_the_waiter",
+      "stage": "2"
+    },
+    {
+      "title": "Phoenix Gang: talk to Charlie the cook",
+      "text": "Go through the kitchen door and talk to Charlie the cook. Pick \"I'm looking for a gherkin...\" (or \"I'm a fellow member of the Phoenix gang.\") and then \"I want to steal Scarface Pete's candlesticks.\" He tells you about the secret door in the kitchen wall, which leads through Mr Olbors' garden to a blocked-off side entrance of Scarface Pete's mansion.",
+      "npc": "charlie_the_cook",
+      "stage": "3"
+    },
+    {
+      "title": "Black Arm Gang: ask Katrine about the armband",
+      "text": "In the Black Arm Gang hideout in Varrock, talk to Katrine and pick \"Is there any way I can get the rank of master thief?\". She sends you to the gang's Brimhaven hideout in the alleyway on Palm Street, with the password 'four leafed clover'.",
+      "npc": "katrine",
+      "stage": "1"
+    },
+    {
+      "title": "Black Arm Gang: give Grubor the password",
+      "text": "Go to the Black Arm hideout in Brimhaven and try the door. Grubor answers through it. Pick \"Four leaved clover.\" (the other answers get you sent away). You hear the door being unbarred and can now go in.",
+      "npc": "grubor",
+      "stage": "7"
+    },
+    {
+      "title": "Black Arm Gang: volunteer to Trobert",
+      "text": "Inside, talk to Trobert. Pick \"So can you help me get Scarface Pete's candlesticks?\" and then \"I volunteer to undertake that mission!\" He gives you Hartigen's Id papers: you are to pose as Hartigen, a Black Knight who was coming to be Grip's new deputy.",
+      "npc": "trobert",
+      "stage": "8"
+    },
+    {
+      "title": "Black Arm Gang: get past Garv",
+      "text": "Wear a black full helm, black platebody and black platelegs, carry the Id papers, and talk to Garv at the door of Scarface Pete's mansion (or try the door while he is near). You introduce yourself as Hartigen and he lets you in. Without the full black armour he does not believe you.",
+      "npc": "garv",
+      "stage": "9"
+    },
+    {
+      "title": "Black Arm Gang: report to Grip",
+      "text": "Talk to Grip inside the mansion. You hand over the Id papers. Then pick \"So what do my duties involve?\" (he mentions the treasure room keys are in his jacket) and then \"Anything I can do now?\". He gives you a Miscellaneous key.",
+      "npc": "grip",
+      "stage": "10-11"
+    },
+    {
+      "title": "Both: let the Phoenix player in and kill Grip",
+      "text": "The Phoenix Gang player goes through the secret wall in Charlie's kitchen and across Mr Olbors' garden to the locked side door of the mansion. The Black Arm player uses the Miscellaneous key on that door to open it. Then the Black Arm player opens Grip's drinks cabinet next to a pirate guard and picks \"He won't notice me having a quick look.\": Grip storms over towards the side door, where the Phoenix player can attack and kill him. Grip drops Grips' keyring.",
+      "list": [
+        "Only the Phoenix player can attack Grip, and only after talking to Charlie.",
+        "The Black Arm player must pick up Grips' keyring."
+      ],
+      "npc": "grip",
+      "stage": "4 (Phoenix), 11 (Black Arm)"
+    },
+    {
+      "title": "Black Arm Gang: loot the treasure room",
+      "text": "Use Grips' keyring on the treasure room door (the door locks behind you). Open the chest and search it to find two of Pete's candlesticks: one for you and one for the Phoenix player who killed Grip. Give one to your partner.",
+      "loc": "shutcandlechest",
+      "stage": "11"
+    },
+    {
+      "title": "Hand the candlesticks in for armbands",
+      "text": "The Black Arm player gives a candlestick to Katrine by picking \"I have a candlestick now!\". The Phoenix player talks to Straven, who takes the candlestick. Each is given a Thieves' armband. A candlestick only counts for the player who did their part: Katrine refuses one the Black Arm player did not loot, and Straven refuses one if the Phoenix player did not kill Grip.",
+      "list": [
+        "Black Arm Gang: Katrine",
+        "Phoenix Gang: Straven"
+      ],
+      "stage": "5 (Phoenix), 12 (Black Arm)",
+      "places": [
+        {
+          "label": "Katrine",
+          "npc": "katrine"
+        },
+        {
+          "label": "Straven",
+          "npc": "straven"
+        }
+      ]
+    },
+    {
+      "title": "Return to Achietties",
+      "text": "Bring the Fire feather, the Thieves' armband and the cooked Lava eel to Achietties and talk to her. She takes all three and the Heroes' Guild doors open for you.",
+      "npc": "achietties",
+      "stage": "6, 13"
+    }
+  ],
+  "rewards": [
+    "3,075 Attack experience",
+    "3,075 Defence experience",
+    "3,075 Strength experience",
+    "3,075 Hitpoints experience",
+    "2,075 Ranged experience",
+    "2,725 Fishing experience",
+    "2,825 Cooking experience",
+    "1,575 Woodcutting experience",
+    "1,575 Firemaking experience",
+    "2,275 Smithing experience",
+    "2,575 Mining experience",
+    "1,325 Herblore experience",
+    "Entry to the Heroes' Guild",
+    "The right to wield the dragon battleaxe and dragon mace"
+  ],
+  "notes": [
+    "The quest's progress is one number shared by both routes: the Phoenix Gang route runs from 2 to 6, the Black Arm Gang route from 7 to 13.",
+    "Lost items can be replaced: Straven and Katrine each have a spare armband, Trobert has spare Id papers, Gerrant tells you how to make the oil again (he only hands out slime if you have no slime, oil or oily rod), and Grip gives another Miscellaneous key if you have none.",
+    "The chest only gives candlesticks if you have none in your inventory or bank.",
+    "Fire feathers stop dropping once you have finished the quest.",
+    "The Heroes' Guild entry check in these scripts has no skill requirements of its own; the skill levels above come from fishing and cooking the lava eel and making the Blamish oil."
+  ],
+  "sources": [
+    "scripts/quests/quest_hero/scripts/quest_hero.rs2",
+    "scripts/quests/quest_hero/scripts/npcs/grip.rs2",
+    "scripts/quests/quest_hero/scripts/npcs/garv.rs2",
+    "scripts/quests/quest_hero/scripts/npcs/grubor.rs2",
+    "scripts/quests/quest_hero/scripts/npcs/trobert.rs2",
+    "scripts/quests/quest_hero/scripts/npcs/charlie_the_cook.rs2",
+    "scripts/quests/quest_hero/scripts/objs/fire_feather.rs2",
+    "scripts/quests/quest_hero/scripts/objs/oily_fishing_rod.rs2",
+    "scripts/quests/quest_hero/scripts/locs/brimhaven_scarface_mansion.rs2",
+    "scripts/quests/quest_hero/scripts/locs/brimhaven_restaurant.rs2",
+    "scripts/quests/quest_hero/scripts/locs/brimhaven_blackarm_hq.rs2",
+    "scripts/areas/areas_heroes_guild/scripts/achietties.rs2",
+    "scripts/areas/area_varrock/scripts/straven.rs2",
+    "scripts/areas/area_varrock/scripts/katrine.rs2",
+    "scripts/areas/area_brimhaven/scripts/alfonse_the_waiter.rs2",
+    "scripts/areas/area_port_sarim/scripts/gerrant.rs2",
+    "scripts/areas/area_entrana/scripts/high_priest_of_entrana.rs2",
+    "scripts/drop tables/scripts/grip.rs2",
+    "scripts/drop tables/scripts/entrana_firebird.rs2",
+    "scripts/skill_fishing/scripts/fishing_spots/lavafish.rs2",
+    "scripts/skill_herblore/scripts/brewing/brew_potion.rs2",
+    "scripts/levelrequire/scripts/levelrequire.rs2"
+  ]
+}

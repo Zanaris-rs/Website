@@ -1,0 +1,268 @@
+{
+  "id": "grandtree",
+  "summary": "The Grand Tree at the heart of the Gnome Stronghold is dying, and King Narnode Shareen doesn't know why. His chief tree guardian Glough blames human sabotage, but the truth lies much closer to home.",
+  "start": {
+    "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree in the Tree Gnome Stronghold.",
+    "npc": "grandtree_narnode",
+    "at": [
+      2466,
+      3497,
+      0
+    ]
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "agility",
+        "level": 25,
+        "note": "To climb the tree in Glough's house."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Must be able to defeat a level 172 Black Demon on your own."
+    ]
+  },
+  "items": [
+    {
+      "obj": "coins",
+      "count": 1000,
+      "note": "Only if you refused to help Femi lift her boxes at the Stronghold gate; otherwise she helps you for free."
+    }
+  ],
+  "recommended": [
+    "Good food and armour for the Black Demon (157 hitpoints, slash attacks).",
+    "Protect from Melee for the Black Demon.",
+    "Leave room in your inventory: the King hands you several items, and needs 4 free spaces when he gives you the twigs."
+  ],
+  "enemies": [
+    {
+      "npc": "grandtree_blackdemon",
+      "note": "Level 172. Glough summons it in the tunnel under his house. Only you can attack it."
+    },
+    {
+      "npc": "grandtree_foreman",
+      "note": "Level 23. Only if you answer one of his questions wrongly; he drops the lumber order when he dies."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to King Narnode",
+      "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree. Choose \"You seem worried, what's up?\" and he leads you down a trapdoor into the roots. Choose \"I'd be happy to help!\". He gives you a Bark sample and a Translation book (you need 2 free spaces), tells you to take the sample to the mage Hazelmere, and shows you back up.",
+      "npc": "grandtree_narnode",
+      "stage": "0"
+    },
+    {
+      "title": "Visit Hazelmere",
+      "text": "Hazelmere lives on an island east of Yanille, on the first floor of his house. Talk to him with the Bark sample. He examines it and writes his answer on a Scroll, in the old gnome tongue.",
+      "npc": "grandtree_hazelmere",
+      "stage": "10"
+    },
+    {
+      "title": "Translate the scroll",
+      "text": "Read the Scroll and translate it with the Translation book. It reads \"Es lemanto meso pro eis prit ta Cinqo mond. Mi lovos ta lemanto Daconia arpos et Daconia arpos eto meriz ta priw!\", which means: A man came to me with the King's seal. I gave the man Daconia rocks, and Daconia rocks will kill the tree!",
+      "stage": "20",
+      "anywhere": true
+    },
+    {
+      "title": "Tell the King what Hazelmere said",
+      "text": "Talk to King Narnode and choose \"I think so!\". Then pick these options in order. Any mistake means starting the answers again.",
+      "list": [
+        "None of the above.",
+        "None of the above.",
+        "A man came to me with the King's seal.",
+        "I gave the man Daconia rocks.",
+        "And Daconia rocks will kill the tree!"
+      ],
+      "npc": "grandtree_narnode",
+      "stage": "20",
+      "at": [
+        2466,
+        3497,
+        0
+      ]
+    },
+    {
+      "title": "Warn Glough",
+      "text": "Glough lives in the tree house south-east of the Grand Tree; he is on its first floor. Talk to him and tell him the Daconia rocks have been taken. He blames humans.",
+      "npc": "grandtree_glough",
+      "stage": "30"
+    },
+    {
+      "title": "Report back to the King",
+      "text": "Talk to King Narnode. Glough has already caught a human with three Daconia rocks. Ask to see the prisoner: he is kept on the top floor of the Grand Tree.",
+      "npc": "grandtree_narnode",
+      "stage": "40"
+    },
+    {
+      "title": "Talk to the prisoner",
+      "text": "Climb to the top floor of the Grand Tree and talk to Charlie in the cage. He says Glough paid him to take a seal to a gnome on a hill and bring back the rocks, and then locked him up. He suggests searching Glough's home. If Charlie isn't in the cage, see the notes.",
+      "at": [
+        2464,
+        3495,
+        3
+      ],
+      "stage": "50"
+    },
+    {
+      "title": "Search Glough's cupboard",
+      "text": "Go back to Glough's house. On the first floor, open the cupboard and search it to find Glough's Journal.",
+      "at": [
+        2476,
+        3465,
+        1
+      ],
+      "stage": "60"
+    },
+    {
+      "title": "Confront Glough",
+      "text": "Talk to Glough. He calls the guards and you are thrown into the cage at the top of the Grand Tree, next to Charlie. Charlie tells you to see the foreman at the Karamja Shipyard, east of Shilo Village, and gives you the password Ka-Lu-Min. King Narnode then arrives, apologises and lets you out. Glough has guards on the gate, so the King offers his glider.",
+      "npc": "grandtree_glough",
+      "stage": "70"
+    },
+    {
+      "title": "Fly to Karamja",
+      "text": "Talk to the gnome glider pilot on the top floor of the Grand Tree and choose \"Take me to Karamja please!\". The glider crash-lands in Karamja; the shipyard is to the east.",
+      "stage": "80",
+      "at": [
+        2464,
+        3501,
+        3
+      ]
+    },
+    {
+      "title": "Get into the shipyard",
+      "text": "Try to open the shipyard gate. A worker stops you. Choose \"Glough sent me.\", then give the password one part at a time: \"Ka.\", \"Lu.\", \"Min.\". Any other answer and he attacks you.",
+      "stage": "80",
+      "at": [
+        2944,
+        3041,
+        0
+      ]
+    },
+    {
+      "title": "Fool the foreman",
+      "text": "Talk to the Foreman and he takes you to his office to test you. Answer \"Sadly his wife is no longer with us!\", then \"He loves worm holes.\", then \"Anita.\". He gives you the Lumber order for 30 battleships. If you get an answer wrong he attacks you; kill him and he drops the order instead.",
+      "npc": "grandtree_foreman",
+      "stage": "80"
+    },
+    {
+      "title": "Sneak back into the Stronghold",
+      "text": "Go back to the Tree Gnome Stronghold. The guards at the gate won't let you in. Talk to Femi beside the gate and ask her to sneak you in. If you helped her lift her boxes when you first came through the gate, or you never met her there, she helps for free; if you refused, she wants 1,000 coins. You ride in the back of her cart.",
+      "npc": "grandtree_femi",
+      "stage": "90"
+    },
+    {
+      "title": "Talk to Charlie again",
+      "text": "Go back to Charlie in the cage at the top of the Grand Tree and tell him about Glough's plan. He heard Glough left his chest keys at his girlfriend's, just west of the toad swamp. See the notes if Charlie is not there.",
+      "at": [
+        2464,
+        3495,
+        3
+      ],
+      "stage": "90"
+    },
+    {
+      "title": "Get Glough's key from Anita",
+      "text": "Go to Anita's house west of the swamp and talk to her on its first floor. She asks you to take a key back to Glough, and gives you Glough's key.",
+      "npc": "grandtree_anita",
+      "stage": "100"
+    },
+    {
+      "title": "Open Glough's chest",
+      "text": "Use Glough's key on the chest on the first floor of Glough's house. Inside are the Invasion plans.",
+      "at": [
+        2482,
+        3462,
+        1
+      ],
+      "stage": "100"
+    },
+    {
+      "title": "Show the King the invasion plans",
+      "text": "Talk to King Narnode with the Invasion plans and at least 4 free spaces. He still isn't convinced, but hands you four bundles of Twigs his guards found at Glough's house. Each one is bound in the shape of a letter: T, U, Z and O.",
+      "npc": "grandtree_narnode",
+      "stage": "110"
+    },
+    {
+      "title": "Solve the pillars",
+      "text": "Go to Glough's house and climb the tree on the first floor (this needs 25 Agility). On the floor above are four pillars in a row. Use the twigs on them so that, from west to east, they spell TUZO (gnome for open): T on the westernmost pillar, then U, then Z, then O on the easternmost. You hear the grinding of an ancient pulley system.",
+      "list": [
+        "West pillar: T",
+        "Second pillar: U",
+        "Third pillar: Z",
+        "East pillar: O"
+      ],
+      "at": [
+        2486,
+        3467,
+        2
+      ],
+      "stage": "120"
+    },
+    {
+      "title": "Go down the trapdoor and kill the Black Demon",
+      "text": "Open the trapdoor beside the pillars and you drop into a tunnel. Glough arrives, boasts about his plans and sets a Black Demon on you. Kill it.",
+      "loc": "grandtree_trapdoorclosed",
+      "stage": "130"
+    },
+    {
+      "title": "Tell the King about Glough",
+      "text": "Follow the tunnel through the roots to King Narnode, who is down in the roots under the Grand Tree. Tell him about Glough. He sends a guard, who finds Glough hiding under a hoard of Daconia rocks. The King apologises, but there must be more Daconia hidden in the roots.",
+      "at": [
+        2464,
+        9897,
+        0
+      ],
+      "stage": "140"
+    },
+    {
+      "title": "Find the last Daconia rock",
+      "text": "Search the roots around the underground area until you find a Daconia rock. It is hidden under one of fifteen roots, chosen at random for each player, so you may need to search many of them. Give it to King Narnode to finish the quest.",
+      "at": [
+        2464,
+        9897,
+        0
+      ],
+      "stage": "150"
+    }
+  ],
+  "rewards": [
+    "7,900 Agility experience",
+    "18,400 Attack experience",
+    "2,150 Magic experience",
+    "Use of the spirit trees",
+    "Use of the gnome gliders",
+    "Access to the secret mine under the Grand Tree: push the roots just north of King Narnode in the roots"
+  ],
+  "notes": [
+    "Charlie has no fixed spawn in these scripts. He is only put in the cage when Glough throws you in, or when you log in standing in or just beside the cage (the squares directly east of it) while the quest is between talking to the King about the prisoner and finding the invasion plans. He then stays for about five minutes. So before both Charlie steps, if the cage is empty, stand right next to it on the top floor, log out and log back in.",
+    "The translation must be given in one go. If you pick a wrong option the King sends you away; talk to him again to retry.",
+    "If you lose the Bark sample, the Translation book or the Twigs, King Narnode gives you new ones. Hazelmere rewrites the Scroll if you lose it.",
+    "Twigs and any other tradeable item can be placed on the pillars; only T, U, Z and O in that order from west to east work, and they only count after the King has given them to you.",
+    "The King gives you the twigs in a random order, never the right one, so check each bundle's letter with Examine.",
+    "When you first pass through the Stronghold gate, Femi may ask you to help lift her boxes. Saying yes now saves 1,000 coins later.",
+    "While the King is sending you away, the guards stop you leaving by the Stronghold gate. Use the King's glider.",
+    "King Narnode first tells you Hazelmere lives on an island east of Yanille, but later says it is south of the Khazard Fight Arena. Both describe the same island."
+  ],
+  "sources": [
+    "scripts/quests/quest_grandtree/scripts/quest_grandtree.rs2",
+    "scripts/quests/quest_grandtree/scripts/king_narnode.rs2",
+    "scripts/quests/quest_grandtree/scripts/glough.rs2",
+    "scripts/quests/quest_grandtree/scripts/charlie.rs2",
+    "scripts/quests/quest_grandtree/scripts/anita.rs2",
+    "scripts/quests/quest_grandtree/scripts/foreman.rs2",
+    "scripts/quests/quest_grandtree/scripts/shipyardworker.rs2",
+    "scripts/quests/quest_grandtree/scripts/femi.rs2",
+    "scripts/quests/quest_grandtree/scripts/grandtree_black_demon.rs2",
+    "scripts/quests/quest_grandtree/scripts/translation_book.rs2",
+    "scripts/quests/quest_grandtree/scripts/grandtree_journal.rs2",
+    "scripts/quests/quest_grandtree/configs/quest_grandtree.constant",
+    "scripts/areas/area_gnome/scripts/hazelmere.rs2",
+    "scripts/areas/area_gnome/scripts/gnome_gate.rs2",
+    "scripts/areas/area_gnome/scripts/gnome_glider.rs2",
+    "scripts/areas/area_gnome/scripts/spirit_tree.rs2",
+    "scripts/general/scripts/scroll.rs2",
+    "scripts/login_logout/login.rs2"
+  ]
+}

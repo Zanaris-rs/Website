@@ -16,7 +16,8 @@ import { useModKey } from "@/lib/play/keys";
 import { pagePath, pageTool, type ToolId } from "@/lib/play/tools";
 import { ORIGINAL_RULES, ruleImage } from "@/lib/rules/original";
 import { SITE_NAME } from "@/lib/site";
-import type { WorldEntry } from "@/lib/worlds";
+import { pingLabel, pingWorld, type WorldEntry } from "@/lib/worlds";
+import { HOME_WORLD_ID, homeWorldNote, type KitHomeWorld } from "@/lib/play/kit";
 
 import { ThemeSection } from "./Appearance";
 import { Close, OpenExternal, Pause, Play, Plus, Reload } from "./Glyphs";
@@ -44,6 +45,10 @@ export type PlayCtx = {
   readonly gameRunning: boolean;
   /** `offline`: the world did not answer, so the confirm can say so. */
   switchWorld(id: number, offline?: boolean): void;
+  /** Your home server, in Zanaris Kit: null while the kit hasn't said, absent in a browser (`lib/play/kit.ts`). */
+  readonly homeWorld?: KitHomeWorld | null;
+  /** Opens the kit's own Home server window, where its characters, commands and builds are. Kit only. */
+  openHomeServer?(): void;
   /** Says something, briefly, in a note over the window. */
   say(text: React.ReactNode): void;
   readonly chat: Chat;
@@ -390,13 +395,16 @@ export function ChatPane({ ctx }: { ctx: PlayCtx }) {
 
 export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
   const [counts, setCounts] = useState<Record<number, number | null>>({});
+  const [pings, setPings] = useState<Record<number, number | null>>({});
 
   useEffect(() => {
     let live = true;
     async function poll() {
       const next: Record<number, number | null> = {};
+      const nextPing: Record<number, number | null> = {};
       await Promise.all(
-        ctx.worlds.map(async (w) => {
+        // The home server is asked through the kit, not over the web.
+        ctx.worlds.filter((w) => w.id !== HOME_WORLD_ID).map(async (w) => {
           try {
             const r = await fetch(`${w.url.replace(/\/+$/, "")}/world.json`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
             const body = (await r.json()) as { players?: unknown };
@@ -404,9 +412,14 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
           } catch {
             next[w.id] = null;
           }
+          // After the count, so the connection is open and only the round trip is timed.
+          nextPing[w.id] = next[w.id] === null ? null : await pingWorld(w.url);
         }),
       );
-      if (live) setCounts(next);
+      if (live) {
+        setCounts(next);
+        setPings(nextPing);
+      }
     }
     void poll();
     const timer = window.setInterval(poll, 30000);
@@ -424,6 +437,31 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
         {ctx.worlds.map((w) => {
           const here = w.id === ctx.world;
           const count = counts[w.id];
+          if (w.id === HOME_WORLD_ID) {
+            return (
+              <div key={w.id} className={s.row}>
+                <div className={s.col} style={{ gap: 0 }}>
+                  <b>{w.name}</b>
+                  <span className={`${s.small} ${s.dim}`}>
+                    {w.region} · {homeWorldNote(ctx.homeWorld ?? null)}
+                  </span>
+                  {ctx.openHomeServer ? (
+                    <button type="button" className={`${s.btnQuietLink} ${s.small}`} style={{ alignSelf: "flex-start", textAlign: "left" }} onClick={() => ctx.openHomeServer?.()}>
+                      Characters, commands and builds…
+                    </button>
+                  ) : null}
+                </div>
+                <span className={s.psp} />
+                {here ? (
+                  <span className={s.good}>{ctx.gameRunning ? "Your game is here" : "Opens here"}</span>
+                ) : (
+                  <button type="button" className={s.btn} onClick={() => ctx.switchWorld(w.id)}>
+                    Switch
+                  </button>
+                )}
+              </div>
+            );
+          }
           return (
             <div key={w.id} className={s.row}>
               <div className={s.col} style={{ gap: 0 }}>
@@ -431,6 +469,7 @@ export function WorldsPane({ ctx }: { ctx: PlayCtx }) {
                 <span className={`${s.small} ${s.dim}`}>
                   {w.region} · {w.members ? "Members" : "Free"} ·{" "}
                   {count === undefined ? "…" : count === null ? <span className={s.warn}>offline</span> : `${count} playing`}
+                  {typeof pings[w.id] === "number" ? ` · ${pingLabel(pings[w.id])}` : null}
                 </span>
               </div>
               <span className={s.psp} />

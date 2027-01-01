@@ -1,0 +1,138 @@
+{
+  "id": "horror",
+  "summary": "The lighthouse north of the Barbarian Outpost has gone dark and its door is locked. Larrissa, a Fremennik girl stranded outside by a storm that broke the bridge, fears something terrible has happened to her boyfriend Jossik, the lighthouse keeper.",
+  "start": {
+    "text": "Talk to Larrissa outside the lighthouse north of the Barbarian Outpost. Reach it by jumping across the Basalt rocks along the coast.",
+    "npc": "horror_girlfriend_prequest"
+  },
+  "requirements": {
+    "skills": [
+      { "skill": "agility", "level": 35, "note": "Needed to squeeze through the pipe into the Barbarian Outpost agility course, where Gunnjorn stands. The quest scripts themselves never check it." }
+    ],
+    "quests": [],
+    "other": [
+      "Must be able to defeat a level 100 Dagannoth and the level 100 Dagannoth mother."
+    ]
+  },
+  "items": [
+    { "obj": "woodplank", "count": 2, "note": "Some lie on the ground just north-east of the Barbarian Outpost." },
+    { "obj": "nails", "count": 8, "note": "Four for each plank." },
+    { "obj": "hammer", "count": 1 },
+    { "obj": "swamp_tar", "count": 1, "note": "Lies on the ground in Lumbridge Swamp." },
+    { "obj": "tinderbox", "count": 1 },
+    { "obj": "molten_glass", "count": 1 },
+    { "obj": "firerune", "count": 1, "note": "Placed in the Strange wall and lost." },
+    { "obj": "waterrune", "count": 1, "note": "Placed in the Strange wall and lost." },
+    { "obj": "earthrune", "count": 1, "note": "Placed in the Strange wall and lost." },
+    { "obj": "airrune", "count": 1, "note": "Placed in the Strange wall and lost." },
+    { "obj": "bronze_dagger", "count": 1, "note": "Any stabbing or slashing weapon will do (dagger, sword, longsword, scimitar). It is placed in the Strange wall and lost." },
+    { "obj": "bronze_arrow", "count": 1, "note": "Any arrow will do. It is placed in the Strange wall and lost." }
+  ],
+  "recommended": [
+    "Runes for Wind, Water, Earth and Fire spells (Strike, Bolt, Blast or Wave). Fire Strike needs level 13 Magic.",
+    "A melee weapon and a ranged weapon with ammunition, for the Dagannoth mother's orange and green forms.",
+    "Good food. Protect from Missiles helps against the first Dagannoth, which only attacks with spines from range.",
+    "A free inventory slot for the key."
+  ],
+  "enemies": [
+    { "npc": "horror_dagannoth_jr4", "note": "Level 100 Dagannoth. Attacks only at range with spines." },
+    { "npc": "horror_dagganoth_air", "note": "Level 100 Dagannoth mother. Changes colour every 18 seconds and can only be hurt by the matching attack type." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Larrissa",
+      "text": "Talk to Larrissa outside the lighthouse and agree to help.",
+      "list": ["With what?", "But how can I help?", "Okay, I'll help!"],
+      "npc": "horror_girlfriend_prequest",
+      "stage": "0"
+    },
+    {
+      "title": "Get the spare key from Gunnjorn",
+      "text": "Larrissa's cousin Gunnjorn runs the agility course at the Barbarian Outpost. Talk to him with a free inventory slot and he hands over the Lighthouse key. If you lose it before the door is unlocked, he gives you another.",
+      "npc": "gunnjorn",
+      "stage": "1"
+    },
+    {
+      "title": "Mend the bridge",
+      "text": "Go to the broken bridge on the way from the lighthouse to Rellekka. Use a plank on each side of the Broken bridge, with a hammer and at least four nails in your inventory each time. Each side uses one plank and four nails.",
+      "loc": "horror_broken_bridge_left_spot",
+      "stage": "1"
+    },
+    {
+      "title": "Unlock the lighthouse",
+      "text": "Use the Lighthouse key on the lighthouse Doorway (or simply walk through it with the key) to unlock it; the key is used up. Once the bridge is mended, walk through the Doorway to go inside. Larrissa follows you in.",
+      "loc": "horror_lighthouse_doorway",
+      "stage": "1"
+    },
+    {
+      "title": "Repair the light",
+      "text": "Climb the Staircase to the top of the lighthouse. Use the Swamp tar on the Lighting mechanism first, then light it with your Tinderbox, and use the Molten glass on it to mend the lens (the glass can go in at any point). The tinderbox does nothing until the tar is on. If you are stuck, search the Bookcase on the first floor for the Lighthouse Manual, which explains all three repairs.",
+      "list": ["Swamp tar", "Tinderbox", "Molten glass"],
+      "loc": "horror_lighthouse_cog_broken",
+      "stage": "2"
+    },
+    {
+      "title": "Open the Strange wall",
+      "text": "Go back down to the ground floor and climb down the Iron ladder into the basement. A Strange wall blocks the way north. Use one of each of these on either of the two middle sections of the wall and confirm each time; they are lost. Studying the wall shows which slots are still empty. When all six are in you hear something move, and you can open the right-hand (eastern) section of the wall.",
+      "list": ["Fire rune", "Water rune", "Earth rune", "Air rune", "A stabbing or slashing weapon", "An arrow"],
+      "loc": "horror_far_right_door",
+      "stage": "4"
+    },
+    {
+      "title": "Find Jossik and kill the Dagannoth",
+      "text": "Climb down the Iron ladder beyond the wall into the cavern and talk to Jossik, who is hurt. As you talk, a Dagannoth attacks. Kill it. If you leave, it is gone when you come back; talk to Jossik again to make it return.",
+      "npc": "horror_lighthousekeeeper_injured",
+      "stage": "4"
+    },
+    {
+      "title": "Kill the Dagannoth mother",
+      "text": "That was only one of the young. The Dagannoth mother now appears. She changes colour every 18 seconds, and each colour can only be hurt by one kind of attack; anything else does no damage, but the damage you do stays between colours. She uses melee and ranged attacks, and switches to the other style if you pray against the one she is using. If you move too far away she disappears; talk to Jossik again to bring her back. Kill her in the cavern to finish the quest.",
+      "list": [
+        "White: wind spells",
+        "Blue: water spells",
+        "Brown: earth spells",
+        "Red: fire spells",
+        "Orange: melee",
+        "Green: ranged"
+      ],
+      "npc": "horror_lighthousekeeeper_injured",
+      "stage": "5"
+    },
+    {
+      "title": "Open the casket with Jossik (optional)",
+      "text": "You are taken back up to the lighthouse with a Rusty casket from the mother's body. Talk to Jossik on the first floor with it. He asks what the faint writing says: pick the god whose book you want, and when he asks if you are sure, pick the same god again. He opens the casket and gives you that god's damaged book.",
+      "list": ["Saradomin", "Zamorak", "Guthix"],
+      "npc": "horror_lighthousekeeeper_well",
+      "stage": "10"
+    }
+  ],
+  "rewards": [
+    "4,662 Magic experience",
+    "4,662 Strength experience",
+    "4,662 Ranged experience",
+    "A Rusty casket, which Jossik opens for a damaged book of Saradomin, Zamorak or Guthix (your choice)",
+    "Use of Jossik's shop in the lighthouse",
+    "Jossik sells each of the other two god books for 5,000 coins, once any book you are working on is complete, and returns books you lose"
+  ],
+  "notes": [
+    "The journal says you need level 35 Agility, but no quest script checks it. The Basalt rocks have no level check; you can slip at two of the jumps and be washed back to shore with a little damage.",
+    "The two runes, weapon and arrow put in the Strange wall are gone for good.",
+    "Talking to Larrissa with the key in your inventory after mending the bridge also lets you into the lighthouse.",
+    "Before the light is fixed, the basement ladder will not let you down.",
+    "You must be in the cavern when the Dagannoth mother dies for the quest to complete, and you must have made the kill yourself.",
+    "If you lose the Rusty casket, Jossik says you dropped it and gives it back to you."
+  ],
+  "sources": [
+    "scripts/quests/quest_horror/scripts/quest_horror.rs2",
+    "scripts/quests/quest_horror/scripts/horror_journal.rs2",
+    "scripts/quests/quest_horror/scripts/horror_girlfriend.rs2",
+    "scripts/quests/quest_horror/scripts/horror_lighthousekeeper.rs2",
+    "scripts/quests/quest_horror/scripts/horror_dagannoth.rs2",
+    "scripts/quests/quest_horror/scripts/basalt_rocks.rs2",
+    "scripts/quests/quest_horror/scripts/horror_diary.rs2",
+    "scripts/quests/quest_horror/configs/quest_horror.npc",
+    "scripts/areas/area_barbarian_outpost/scripts/gunnjorn.rs2",
+    "scripts/skill_agility/scripts/barbarian_course.rs2",
+    "scripts/skill_combat/scripts/player/pvm_combat_damage.rs2"
+  ]
+}

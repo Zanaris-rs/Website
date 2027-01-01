@@ -153,3 +153,59 @@ export async function fetchWithTimeout(
     clearTimeout(timer);
   }
 }
+
+/**
+ * How long a round trip to a world takes from this browser, in whole
+ * milliseconds, or null when it did not answer.
+ *
+ * It times `samples` requests for the world's tiny `world.json`, one after
+ * another, and keeps the fastest. Call it after the player-count fetch to the
+ * same world: that request has already paid for DNS, TCP and TLS, so these
+ * ride the open connection and measure the round trip rather than the setup.
+ * Keeping the fastest drops the odd sample a busy tab or network slowed down.
+ *
+ * Cross-origin, the browser hides the Resource Timing breakdown without a
+ * `Timing-Allow-Origin` header, so this is the wall-clock time around fetch.
+ */
+export async function pingWorld(
+  url: string,
+  {
+    samples = 3,
+    timeoutMs = 5_000,
+    now = () => performance.now(),
+    fetcher = fetch,
+  }: {
+    samples?: number;
+    timeoutMs?: number;
+    now?: () => number;
+    fetcher?: typeof fetch;
+  } = {},
+): Promise<number | null> {
+  const target = `${trimTrailingSlash(url)}/world.json`;
+  let best: number | null = null;
+  for (let i = 0; i < samples; i++) {
+    const started = now();
+    try {
+      const response = await fetcher(target, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      // Read the body so the time covers the whole answer, not just headers.
+      await response.arrayBuffer();
+      if (!response.ok) continue;
+    } catch {
+      continue;
+    }
+    const took = now() - started;
+    if (best === null || took < best) best = took;
+  }
+  return best === null ? null : Math.max(1, Math.round(best));
+}
+
+/** The text shown for a world's ping: undefined while measuring, null when it did not answer. */
+export function pingLabel(ms: number | null | undefined): string {
+  if (ms === undefined) return "...";
+  if (ms === null) return "-";
+  // A no-break space, so a narrow pane never leaves "ms" alone on a line.
+  return `${ms}\u00a0ms`;
+}

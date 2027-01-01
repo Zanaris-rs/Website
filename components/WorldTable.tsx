@@ -7,6 +7,8 @@ import {
   fetchWithTimeout,
   parseWorldInfo,
   parseWorlds,
+  pingLabel,
+  pingWorld,
   playersLabel,
   type CountState,
   type WorldEntry,
@@ -29,6 +31,8 @@ type ListState =
 export default function WorldTable() {
   const [list, setList] = useState<ListState>({ kind: "loading" });
   const [counts, setCounts] = useState<Record<number, CountState>>({});
+  /** Round trip per world in ms; null when it did not answer. */
+  const [pings, setPings] = useState<Record<number, number | null>>({});
 
   // The world list is written to the site root by the deploy script, so it is
   // fetched at runtime rather than baked into the static export.
@@ -81,6 +85,10 @@ export default function WorldTable() {
             next = { kind: "offline" };
           }
           if (active) setCounts((prev) => ({ ...prev, [world.id]: next }));
+          // The count fetch opened the connection, so the ping times the
+          // round trip alone. A world that gave no count gets no ping.
+          const ms = next.kind === "ok" ? await pingWorld(world.url) : null;
+          if (active) setPings((prev) => ({ ...prev, [world.id]: ms }));
         })();
       }
     };
@@ -134,6 +142,7 @@ export default function WorldTable() {
             <th scope="col">Region</th>
             <th scope="col">Type</th>
             <th scope="col">Players</th>
+            <th scope="col">Ping</th>
             <th scope="col">Play</th>
           </tr>
         </thead>
@@ -154,6 +163,7 @@ export default function WorldTable() {
                 >
                   {playersLabel(count)}
                 </td>
+                <td className={styles.players}>{pingLabel(pings[world.id])}</td>
                 <td>
                   {/* An inner element carries the flex layout: laying out the
                       cell itself as flex would drop its table semantics. */}

@@ -1,0 +1,69 @@
+{
+  "id": "druid",
+  "summary": "Long ago dark wizards cursed the druids' stone circle south of Varrock. The druids of Taverley need help preparing a ritual to purify it, and in return they will teach you Herblore.",
+  "start": { "text": "Talk to Kaqemeex at the druids' stone circle just north of Taverley.", "npc": "kaqemeex" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Able to fight a level 19 suit of armour in Taverley Dungeon, or slip past it"]
+  },
+  "items": [
+    { "obj": "raw_beef", "count": 1, "note": "From cows." },
+    { "obj": "raw_rat_meat", "count": 1, "note": "From giant rats." },
+    { "obj": "raw_bear_meat", "count": 1, "note": "From bears." },
+    { "obj": "raw_chicken", "count": 1, "note": "From chickens." }
+  ],
+  "recommended": ["Some food and armour for Taverley Dungeon", "Bring the four raw meats with you when you go down, so one trip to the cauldron is enough"],
+  "enemies": [{ "npc": "suit_of_armour", "note": "Two suits of armour stand beside the iron doors to the cauldron room. Opening the doors from outside brings one to life each time while any are left standing." }],
+  "steps": [
+    {
+      "title": "Offer to help Kaqemeex",
+      "text": "Talk to Kaqemeex at the stone circle north of Taverley. Pick \"I'm in search of a quest.\" (or ask about the stone circle full of dark wizards). When he explains that dark wizards cursed the circle south of Varrock, pick \"Ok, I will try and help.\" You can ask \"So... is there anything in this for me?\" first; he then offers the same choice again.",
+      "npc": "kaqemeex",
+      "stage": "0"
+    },
+    {
+      "title": "Speak to Sanfew",
+      "text": "Go south into Taverley and find Sanfew on the first floor of his house. Pick \"I've been sent to help purify the Varrock stone circle.\" He needs the raw meat of four different animals, each dipped into the Cauldron of Thunder. Asking \"Where can I find this cauldron?\" tells you it is in the underground halls in the woods south of the village.",
+      "npc": "sanfew",
+      "stage": "1"
+    },
+    {
+      "title": "Dip the meats in the Cauldron of Thunder",
+      "text": "Go down into Taverley Dungeon and find the room with the Cauldron of Thunder behind a pair of iron doors. When you open the doors from outside, a suit of armour next to them comes to life and attacks; kill it or get past it. Use each raw meat on the cauldron to turn it into its enchanted version. The cauldron only works after you have spoken to Sanfew, and only on these four meats.",
+      "list": ["Raw beef becomes Enchanted beef", "Raw rat meat becomes Enchanted rat meat", "Raw bear meat becomes Enchanted bear meat", "Raw chicken becomes Enchanted chicken"],
+      "loc": "cauldron_of_thunder",
+      "stage": "2"
+    },
+    {
+      "title": "Give the enchanted meats to Sanfew",
+      "text": "Take all four enchanted meats back to Sanfew and talk to him. He takes them and tells you to go and see Kaqemeex. He will not take them until you have all four at once.",
+      "npc": "sanfew",
+      "stage": "2"
+    },
+    {
+      "title": "Return to Kaqemeex",
+      "text": "Talk to Kaqemeex at the stone circle again. He completes the quest and explains the fundamentals of Herblore. You can ask him to explain them again later with \"Can you explain the fundamentals again?\"",
+      "npc": "kaqemeex",
+      "stage": "3"
+    }
+  ],
+  "rewards": [
+    "250 Herblore experience, enough to reach Herblore level 3",
+    "Herblore can be picked as the skill on experience lamps"
+  ],
+  "notes": [
+    "The Herblore skill itself is not switched on by the quest in these scripts: identifying herbs and making potions only check your Herblore level. The quest's experience is what lifts you to level 3, where Guam leaves can be identified.",
+    "Completing this quest is required to start Jungle Potion with Trufitus, and it is one of the first steps towards Eadgar's Ruse with Sanfew."
+  ],
+  "sources": [
+    "scripts/quests/quest_druid/scripts/quest_druid.rs2",
+    "scripts/quests/quest_druid/scripts/druid_journal.rs2",
+    "scripts/areas/area_taverly/scripts/kaqemeex.rs2",
+    "scripts/areas/area_taverly/scripts/sanfew.rs2",
+    "scripts/areas/area_taverly/dungeon/scripts/prison_doors.rs2",
+    "scripts/skill_herblore/scripts/identifying/identify.rs2",
+    "scripts/general/scripts/xplamp/xplamp.rs2",
+    "scripts/areas/area_karamja/scripts/trufitus.rs2"
+  ]
+}

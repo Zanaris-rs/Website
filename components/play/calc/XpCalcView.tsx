@@ -265,7 +265,15 @@ function Monsters({ q, level, left, to, stats, typed, set }: { q: XpQuery; level
                   <td className={`${s.r} ${c.key}`}>{count(p.hour)}</td>
                   <td className={r.mid}>{p.weak.length === 0 ? <span className={s.faint}>any</span> : p.weak.length > 3 ? "all but magic" : p.weak.join(", ")}</td>
                   <td className={`${s.r} ${r.low}`}>{p.npc.hp}</td>
-                  <td className={`${s.r} ${r.mid}`}>{p.loot < 1 ? "–" : `${count(p.loot)} gp`}</td>
+                  <td className={`${s.r} ${r.mid}`}>
+                    {p.loot < 1 ? (
+                      "–"
+                    ) : (
+                      <a className={v.a} title="What it drops" href={`/drops/${p.npc.id}`}>
+                        {count(p.loot)} gp
+                      </a>
+                    )}
+                  </td>
                   <td className={`${s.r} ${r.low}`}>{fromTenths(p.xp)}</td>
                   <td className={`${s.r} ${r.slim}`}>{count(Math.ceil((left * 10) / p.xp))}</td>
                   <td className={r.low}>

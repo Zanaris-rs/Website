@@ -1,0 +1,167 @@
+{
+  "id": "seaslug",
+  "summary": "Caroline of Witchaven has heard nothing all week from her husband Kent and their son Kennith, who are working on a fishing platform out at sea. Nobody has heard from the other fishermen either, and she asks you to go out and find out what is going on.",
+  "start": {
+    "text": "Talk to Caroline in Witchaven, on the coast east of East Ardougne.",
+    "npc": "caroline"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "firemaking",
+        "level": 30,
+        "note": "Needed to light the dry sticks on the fishing platform."
+      }
+    ],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "swamp_tar",
+      "count": 1,
+      "note": "Swamp tar lies on the ground in the Lumbridge Swamp south of Lumbridge."
+    },
+    {
+      "obj": "pot_flour",
+      "count": 1,
+      "note": "Mixed with the swamp tar to make raw swamp paste."
+    }
+  ],
+  "recommended": [
+    "A tinderbox and logs, to make a fire for warming the swamp paste (it cannot be heated on a range).",
+    "A little food: the fishermen hit you if you climb the platform ladder without a lit torch, and picking up a sea slug bites you."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Caroline",
+      "text": "Talk to Caroline in Witchaven. She tells you her husband and son have stopped writing from the fishing platform. Choose \"I suppose so, how do I get there?\" and she sends you to her friend Holgart, who has a boat.",
+      "npc": "caroline",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Holgart for a ride",
+      "text": "Talk to Holgart by his row boat nearby in Witchaven. His boat is full of holes and he needs swamp paste to fix it: swamp tar mixed with flour and heated over a fire.",
+      "npc": "holgartland",
+      "stage": "1"
+    },
+    {
+      "title": "Make swamp paste",
+      "text": "Use the swamp tar on the pot of flour to make raw swamp paste (you get the empty pot back). Then use the raw swamp paste on a fire to warm it; it thickens into swamp paste. It must be a fire: a range will not do.",
+      "stage": "1-2",
+      "at": [
+        2648,
+        3355,
+        0
+      ]
+    },
+    {
+      "title": "Give Holgart the paste",
+      "text": "Talk to Holgart again with the swamp paste. He patches his boat with it. Choose \"Okay, lets do it.\" to be rowed out to the fishing platform straight away, or talk to him again later and choose \"Will you take me there?\"",
+      "npc": "holgartland",
+      "stage": "2-3"
+    },
+    {
+      "title": "Find Kennith",
+      "text": "On the platform, climb the ladder to the upper level. Kennith is hiding behind a wall there. Talk to him through the wall: he says the fishermen tried to throw him and his father into the sea, and his father went for help days ago.",
+      "npc": "kennith",
+      "stage": "3"
+    },
+    {
+      "title": "Look for Kent",
+      "text": "Go back down and talk to Holgart on the platform. Tell him something strange is going on, and he rows you out to look for Kent.",
+      "npc": "holgartplatform",
+      "stage": "4"
+    },
+    {
+      "title": "Talk to Kent",
+      "text": "You arrive on a small island. Talk to Kent. He explains that sea slugs hauled up with the catch have taken over the fishermen's minds, and asks you to get his boy off the platform. Before you leave he pulls a sea slug off the back of your neck.",
+      "npc": "kent",
+      "stage": "5"
+    },
+    {
+      "title": "Back to the platform and see Bailey",
+      "text": "Talk to Holgart on the island to be rowed back to the platform. Talk to Bailey, the cook on the ground floor of the platform. He has found that the slugs are scared of heat and gives you an unlit torch, but all the wood and flint on the platform is damp.",
+      "npc": "bailey",
+      "stage": "6"
+    },
+    {
+      "title": "Light the torch",
+      "text": "Pick up the broken glass and the damp sticks on the ground floor of the platform. Use the broken glass on the damp sticks to dry them in the sun. With the unlit torch in your inventory, choose to rub the dry sticks together. It may take a few tries; when they catch alight your torch is lit.",
+      "list": [
+        "Broken glass",
+        "Damp sticks",
+        "Unlit torch from Bailey"
+      ],
+      "stage": "6",
+      "places": [
+        {
+          "label": "Broken glass",
+          "at": [
+            2765,
+            3278,
+            0
+          ]
+        },
+        {
+          "label": "Damp sticks",
+          "at": [
+            2784,
+            3289,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Talk to Kennith again",
+      "text": "With the lit torch in your inventory, climb the ladder; the fishermen are afraid of the torch and leave you alone. Talk to Kennith. He refuses to walk past the sea slugs to the boat, so you need another way to get him out.",
+      "npc": "kennith",
+      "stage": "7"
+    },
+    {
+      "title": "Kick the loose panel",
+      "text": "On the same upper floor, kick the loose panel in the wall. The rotten wood crumbles, leaving an opening big enough for Kennith. Talk to Kennith again and tell him about the opening; he asks how he will get downstairs.",
+      "loc": "loosepanel",
+      "stage": "8-9"
+    },
+    {
+      "title": "Lower Kennith with the crane",
+      "text": "Stand close to the fishing crane on the upper floor and rotate it. Kennith climbs out through the broken panel onto the net, and you swing him round and lower him to the row boat waiting below.",
+      "loc": "fishingcrane",
+      "stage": "10"
+    },
+    {
+      "title": "Return to Caroline",
+      "text": "Talk to Holgart on the platform; he has taken Kennith home and rows you back to Witchaven. Talk to Caroline for your reward.",
+      "npc": "caroline",
+      "stage": "11"
+    }
+  ],
+  "rewards": [
+    "7175 Fishing experience",
+    "Oyster pearls"
+  ],
+  "notes": [
+    "Holgart only asks for the paste the first time you talk to him; even if you already have swamp paste, you have to talk to him a second time to hand it over.",
+    "Every boat trip to the platform puts out any lit torches you are carrying, including the trip back from Kent's island. Light the torch on the platform after you have spoken to Kent.",
+    "Lighting the sticks only moves the quest on if you do it after talking to Kent. Lighting the sticks needs Firemaking 30 and can fail; the dry sticks are not used up, so you can relight a torch with them later.",
+    "If you lose the torch, Bailey gives you another.",
+    "Without a lit torch, the fishermen hit you with a fishing rod when you climb the ladder, from the time you have spoken to Kent until the quest is finished.",
+    "Picking up a sea slug always bites you for 3 damage and you drop it."
+  ],
+  "sources": [
+    "scripts/quests/quest_seaslug/scripts/quest_seaslug.rs2",
+    "scripts/quests/quest_seaslug/scripts/seaslug_journal.rs2",
+    "scripts/quests/quest_seaslug/configs/quest_seaslug.constant",
+    "scripts/areas/area_ardougne_east/scripts/caroline.rs2",
+    "scripts/areas/area_ardougne_east/scripts/holgart_ardougne.rs2",
+    "scripts/areas/area_fishing_platform/scripts/holgart_platform.rs2",
+    "scripts/areas/area_fishing_platform/scripts/holgart_island.rs2",
+    "scripts/areas/area_fishing_platform/scripts/kent.rs2",
+    "scripts/areas/area_fishing_platform/scripts/bailey.rs2",
+    "scripts/areas/area_fishing_platform/scripts/kennith.rs2",
+    "scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow"
+  ]
+}

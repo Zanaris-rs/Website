@@ -333,6 +333,14 @@ function Target({ q, set }: Part) {
               {npc.undead ? " · undead" : ""}
               {npc.demon ? " · weak to Silverlight" : ""}
               {npc.cap ? ` · no hit does more than ${npc.cap}` : ""}
+              {npc.loot ? (
+                <>
+                  {" · "}
+                  <a className={v.a} href={`/drops/${npc.id}`}>
+                    what it drops
+                  </a>
+                </>
+              ) : null}
             </p>
             <p className={c.note}>
               Defence bonuses: stab {signed(npc.d[0])}, slash {signed(npc.d[1])}, crush {signed(npc.d[2])}, magic {signed(npc.d[4])}, ranged {signed(npc.d[3])}
