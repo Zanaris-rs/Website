@@ -50,3 +50,12 @@ export async function authorise(request: NextRequest, where: string): Promise<{ 
 export function answerMine(mine: MyOffer[], extra: Record<string, unknown> = {}): Response {
   return Response.json({ ...extra, mine }, { status: 200, headers: NO_STORE });
 }
+
+/**
+ * The render's clock, read once per request so a whole table says "2 days
+ * ago" against the same moment. Outside the page so the page itself stays
+ * pure.
+ */
+export function requestClock(): number {
+  return Date.now();
+}

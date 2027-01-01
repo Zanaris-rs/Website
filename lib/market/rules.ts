@@ -192,3 +192,16 @@ export function boardQuery(board: Board): { item?: number; side?: Side; items?: 
   }
   return query;
 }
+
+const SUFFIX: Record<string, number> = { "": 1, k: 1_000, m: 1_000_000, b: 1_000_000_000 };
+
+/**
+ * A quantity or price as a player types it: `250`, `1,000`, `250k`, `1.5m`,
+ * `2b`. Null unless it comes to a whole number from 1 to the max.
+ */
+export function parseAmount(raw: string): number | null {
+  const match = /^(\d+(?:\.\d+)?)([kmb]?)$/.exec(raw.trim().toLowerCase().replace(/,/g, ""));
+  if (!match) return null;
+  const value = Math.round(Number(match[1]) * SUFFIX[match[2]] * 1000) / 1000;
+  return Number.isInteger(value) && value >= 1 && value <= MAX_INT ? value : null;
+}

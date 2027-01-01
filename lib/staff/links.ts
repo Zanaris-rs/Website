@@ -28,6 +28,7 @@ export const STAFF_PAGES: readonly StaffLink[] = [
   { href: "/staff", text: "Staff inbox" },
   { href: "/staff/reports", text: "Reports" },
   { href: "/staff/adventure-reports", text: "Log reports" },
+  { href: "/staff/market", text: "Market" },
   { href: "/staff/notice", text: "Send a notice" },
   { href: "/staff/wealth", text: "Wealth" },
   { href: "/staff/invites", text: "Invites" },

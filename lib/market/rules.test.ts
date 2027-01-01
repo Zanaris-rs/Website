@@ -13,6 +13,7 @@ import {
   itemSlug,
   marketHref,
   MAX_INT,
+  parseAmount,
   presenceText,
   sideNumber,
   sideOf,
@@ -193,5 +194,27 @@ describe("boardQuery", () => {
 
   it("asks for one item's whole market", () => {
     expect(boardQuery({ q: "", side: "all", item: 379 })).toEqual({ item: 379, limit: 200 });
+  });
+});
+
+describe("parseAmount", () => {
+  it("reads plain numbers, with or without separators", () => {
+    expect(parseAmount("250")).toBe(250);
+    expect(parseAmount(" 1,000 ")).toBe(1000);
+  });
+
+  it("reads k, m and b the way players write them", () => {
+    expect(parseAmount("250k")).toBe(250000);
+    expect(parseAmount("1.5M")).toBe(1500000);
+    expect(parseAmount("2b")).toBe(2000000000);
+  });
+
+  it("refuses what is not a whole amount from 1 to the max", () => {
+    expect(parseAmount("")).toBeNull();
+    expect(parseAmount("abc")).toBeNull();
+    expect(parseAmount("0")).toBeNull();
+    expect(parseAmount("1.5")).toBeNull();
+    expect(parseAmount("3b")).toBeNull();
+    expect(parseAmount("-5")).toBeNull();
   });
 });
