@@ -634,6 +634,29 @@
   padding-right: 6px;
 }
 
+/* A setting with a few values, in a menu: its name, then the values as joined tabs (`.seg`). */
+.menuChoice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 12px 3px 35px;
+}
+
+.menuChoiceL {
+  flex: none;
+  width: 64px;
+  color: var(--cream);
+}
+
+.menuChoice .seg {
+  flex: 1;
+}
+
+.menuChoice .seg > button {
+  height: 24px;
+  padding: 0 8px;
+}
+
 .menuCard {
   display: flex;
   gap: 10px;
