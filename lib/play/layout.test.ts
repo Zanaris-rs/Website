@@ -23,6 +23,7 @@ import {
   gameLeaf,
   gameTab,
   initialState,
+  keptOfKind,
   moveGameHere,
   newTab,
   openAddress,
@@ -536,6 +537,32 @@ describe("opening an address", () => {
     expect(r.placement).toEqual({ kind: "fill", leafId: square.id });
     expect(leafOf(r.state, "page:/adventurer/zezima").id).toBe(square.id);
     expect(leaves(activeTab(r.state).root)).toHaveLength(3);
+  });
+
+  describe("a kept pane of a link's kind (the Look's way round)", () => {
+    it("is found when the tab keeps one, never the pane clicked in", () => {
+      let state = openAddress(initialState(), "/adventurer/a", WIDE).state;
+      state = openAddress(state, "/clan/rangers", WIDE).state;
+      const log = leafOf(state, "page:/adventurer/a");
+      const clan = leafOf(state, "page:/clan/rangers");
+      const root = activeTab(state).root;
+      expect(keptOfKind(root, "/clan/archers", { from: log.id })?.id).toBe(clan.id);
+      expect(keptOfKind(root, "/clan/archers", { from: clan.id })).toBeNull();
+    });
+
+    it("is null when none is kept, so the link looks instead", () => {
+      const state = initialState();
+      const square = leafOf(state, "community");
+      expect(keptOfKind(activeTab(state).root, "/adventurer/zezima", { from: square.id })).toBeNull();
+    });
+
+    it("keeps your own log apart from everyone else's", () => {
+      const state = openAddress(initialState(), "/adventurer/zezima", WIDE).state;
+      const root = activeTab(state).root;
+      const square = leafOf(state, "community");
+      expect(keptOfKind(root, "/adventurer/bob", { from: square.id, you: "zezima" })).toBeNull();
+      expect(keptOfKind(root, "/adventurer/bob", { from: square.id })).not.toBeNull();
+    });
   });
 
   describe("a link goes to the pane of its kind", () => {

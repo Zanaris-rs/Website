@@ -121,6 +121,12 @@
   box-shadow: inset 2px 0 0 var(--gold);
 }
 
+/* Shown in the Look: open for a glance, not kept. Outlined, not filled. */
+.sideItem[data-looking] {
+  color: var(--gold) !important;
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
 .sideLabel {
   flex: 1;
   min-width: 0;
@@ -296,6 +302,20 @@
   color: var(--gold);
 }
 
+/* A run's heading in Go to's list, lettered as the sidebar's section titles are. */
+.goGroup {
+  padding: 8px 8px 3px;
+  color: var(--dim);
+  font: 11px Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+.goGroup:first-child {
+  padding-top: 2px;
+}
+
 .goLabel {
   flex: 1;
   min-width: 0;
@@ -309,6 +329,13 @@
 .goFoot {
   color: var(--dim);
   font: 12px Arial, sans-serif;
+}
+
+.goItem .goHint {
+  max-width: 60%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .goNone {

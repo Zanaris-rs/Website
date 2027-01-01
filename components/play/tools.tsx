@@ -72,7 +72,6 @@ export type Settings = {
    * if one is open, else that pane (`match`); always that pane, which moves on
    * and whose back arrow returns (`here`); or a new pane beside it (`pane`).
    */
-  readonly linkTo: "match" | "here" | "pane";
 };
 
 // ---------------------------------------------------------------- You / Welcome
@@ -683,7 +682,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
             </li>
             <li>
-              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Point at one to see where it would open (a dashed box); click to open it in a pane of its own. A lit one is already open: clicking it shows it. Fold the list to icons with the arrow at its top.
+              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Click a place to look at it: it opens in <b>the look</b>, a window over the panes, and the game beside it keeps running untouched. A lit one is kept as a pane: clicking it shows it. The game and its helpers (chat, worlds, timers) open as panes. Fold the list to icons with the arrow at its top.
             </li>
             <li>
               <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, and you (or <span className={s.kbd}>Log in</span>). <span className={s.kbd}>{mod} K</span> goes to anything: a place, a player, a clan. <span className={s.kbd}>?</span> lists every shortcut.
@@ -695,7 +694,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Right-click anything for every choice</b>: a link or a list entry (here, a new pane, a new tab, copy it), a pane’s title (fill the tab, split, reset sizes, move it to a tab), a tab (duplicate, close others, reopen one you closed), a back arrow (every step that pane has been). Double-click a pane’s title to fill the tab with it.
             </li>
             <li>
-              <b>A link inside a pane moves that pane on.</b> Its back and forward arrows step in that pane alone. Shift-click or middle-click opens a new pane instead, {mod}-click a new tab; Settings can make every link open a new pane. A link to another site opens a new browser tab.
+              <b>Clicking looks; Keep keeps.</b> A link to another kind of place opens in the look, which has its own back and forward; a link to the same kind of place (another page of the hiscores) moves its pane on. <span className={s.kbd}>Keep</span> on the look, or Shift-click on any link, makes it a pane beside the game; {mod}-click opens a new tab. Esc or Back closes the look. A link to another site opens a new browser tab.
             </li>
             <li>
               <b>Tabs are arrangements you keep.</b> The green dot marks your game’s tab. You can move the game into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
@@ -760,16 +759,8 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
         <input type="checkbox" checked={st.sound} onChange={(e) => ctx.setSettings({ sound: e.target.checked })} />
         Beep when a timer finishes
       </label>
-      <label className={s.lbl}>
-        A link clicked in a pane opens
-        <select className={s.input} value={st.linkTo} onChange={(e) => ctx.setSettings({ linkTo: e.target.value === "pane" ? "pane" : e.target.value === "here" ? "here" : "match" })}>
-          <option value="match">in the pane already showing that kind of place, else that pane</option>
-          <option value="here">in that pane (its back arrow returns)</option>
-          <option value="pane">in a new pane beside it</option>
-        </select>
-      </label>
       <p className={`${s.p} ${s.small} ${s.dim}`}>
-        Either way: Shift-click or middle-click opens a new pane, {mod}-click a new tab, and right-click asks.
+        A click looks: the place opens over the panes, and Keep makes it a pane. Shift-click or middle-click keeps it as a pane at once, {mod}-click opens a new tab, and right-click asks.
       </p>
       <div className={s.well} style={{ padding: 8 }}>
         <p className={`${s.p} ${s.small} ${s.dim}`}>
