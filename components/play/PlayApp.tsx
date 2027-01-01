@@ -3438,6 +3438,9 @@ export default function PlayApp(props: Props) {
           >
             <header className={s.dialogHead}>
               <h2>{dialog.title}</h2>
+              <button type="button" className={s.iconBtn} onClick={() => setDialog(null)} title="Close (Esc)" aria-label="Close">
+                <I.Close />
+              </button>
             </header>
             <div className={s.dialogBody}>{dialog.body}</div>
             <div className={s.dialogActions}>

@@ -240,18 +240,34 @@
   justify-content: center;
   align-items: flex-start;
   padding-top: 12vh;
-  background: rgba(10, 8, 4, 0.55);
+  /* The theme's own window colour dims the panes, as behind every window (Play.module.css `.scrim`). */
+  background: color-mix(in srgb, var(--window) 60%, transparent);
+}
+
+/* The shortcuts are a window like Help: centred, not hung from the top as Go to is. */
+.goScrim:has(> .goBox > .keysHead) {
+  align-items: center;
+  padding: 24px 0;
+}
+
+.goBox:has(> .keysHead) {
+  max-height: calc(100vh - 48px);
+}
+
+.goBox:has(> .keysHead) > .keys {
+  overflow-y: auto;
 }
 
 .goBox {
   width: min(560px, calc(100vw - 24px));
   display: flex;
   flex-direction: column;
-  background: var(--stone);
+  /* Opaque on a picture theme too: the stone is laid over the window's own colour. */
+  background: linear-gradient(var(--stone), var(--stone)), var(--window);
   border: 2px solid var(--ed);
   border-top-color: var(--el);
   border-left-color: var(--el);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  outline: 1px solid #000;
 }
 
 .goField {
@@ -378,14 +394,23 @@
   color: var(--dim);
 }
 
+/* The window's title row, as every window's (Play.module.css `.dialogHead`): 32px, the pane's 16px gold title. */
 .keysHead {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 10px 8px 14px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 3px 0 10px;
   border-bottom: 2px solid var(--ed);
   color: var(--gold);
-  font: 400 20px var(--px);
+  font: 400 16px var(--px);
+}
+
+/* A group's name starts the row: it is a dt, whose keys are set to the right. */
+.keys .keysGroup {
+  text-align: left;
 }
 
 .keysGroup {

@@ -20,6 +20,13 @@
   font-display: block;
 }
 
+/* The game's bold font, for a menu's strip (as `components/game/game-fonts.css` declares it). */
+@font-face {
+  font-family: "Zanaris b12";
+  src: url("/game/fonts/b12.ttf") format("opentype");
+  font-display: block;
+}
+
 .app {
   --ink: #1a1710;
   --stone: #443d31;
@@ -178,8 +185,13 @@
   background: var(--stone);
   border-bottom: 2px solid var(--ed);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  /*
+   * Positioned for the menus that hang from it, but with no z-index of its
+   * own: one would make it a stacking context and trap those menus (50)
+   * under everything in the window's (notes 45, the Look and Go to 40, a
+   * phone's full-screen game 35). Nothing in the panes reaches up over it.
+   */
   position: relative;
-  z-index: 30;
 }
 
 .vsep {
@@ -514,27 +526,93 @@
 
 /* ---- menus ---- */
 
+/*
+ * Every menu is the game's own "Choose Option" (the client's `drawMinimenu`):
+ * a body of lit stone, a black strip across the top naming what the menu is
+ * about, a black line round the choices, and words that turn yellow under the
+ * pointer with no fill. No soft shadow and no motion, as in the client and
+ * the kit's native menus. The stone is laid over the window's own colour, so
+ * a theme with a picture still gets a solid menu.
+ *
+ * The line round the choices is drawn in the background (four 1px layers),
+ * so it needs no wrapper and stays put if a long menu scrolls. Its top sits
+ * under the 16px strip: 1px of body, the strip, 1px of body, the line.
+ */
 .menu {
+  --menu-body: var(--stone-hov);
+  --menu-line: linear-gradient(#000, #000);
   position: absolute;
   z-index: 50;
   min-width: 270px;
   max-width: 380px;
-  padding: 4px 0;
-  background: var(--menu);
+  padding: 1px 2px 2px;
+  background:
+    var(--menu-line) left 1px top 18px / calc(100% - 2px) 1px no-repeat,
+    var(--menu-line) left 1px bottom 1px / calc(100% - 2px) 1px no-repeat,
+    var(--menu-line) left 1px top 18px / 1px calc(100% - 19px) no-repeat,
+    var(--menu-line) right 1px top 18px / 1px calc(100% - 19px) no-repeat,
+    linear-gradient(var(--menu-body), var(--menu-body)),
+    var(--window);
   border: 1px solid #000;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.07),
-    0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
+  color: #fff;
   font: 13px Arial, sans-serif;
-  text-shadow: none;
+  text-shadow: 1px 1px 0 #000;
 }
 
+/*
+ * The strip. A menu that names its subject starts with a `.menuH`; one that
+ * doesn't (the Zanaris menu, Theme, you) says what the client says.
+ */
+.menu > .menuH:first-child,
+.menu:not(:has(> .menuH:first-child)):not(.phoneToolsMenu)::before {
+  display: block;
+  height: 16px;
+  margin: 0 -1px 2px;
+  padding: 0 4px;
+  background: #000;
+  color: var(--dim);
+  font: 400 12px/16px "Zanaris b12", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-font-smoothing: none;
+}
+
+.menu:not(:has(> .menuH:first-child)):not(.phoneToolsMenu)::before {
+  content: "Choose option";
+  content: "Choose option" / "";
+}
+
+/* The Open sheet on a phone is the sidebar, not a list of choices: stone, no strip. */
+.phoneToolsMenu {
+  padding: 4px 0;
+  background: linear-gradient(var(--menu-body), var(--menu-body)), var(--window);
+}
+
+/* A heading further down (Swap with, The game, Your saved layouts): a line, then its name. */
 .menuH {
-  padding: 6px 12px 3px;
+  margin-top: 3px;
+  padding: 5px 8px 2px;
+  border-top: 1px solid #000;
+  color: var(--cream);
+  opacity: 0.75;
   font: 700 11px Arial, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--faint);
+  text-shadow: none;
+}
+
+.menuS + .menuH {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.menu > .menuH:first-child {
+  opacity: 1;
 }
 
 .menuI {
@@ -542,15 +620,16 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 30px;
-  padding: 4px 12px 4px 8px !important;
+  min-height: 28px;
+  padding: 3px 12px 3px 8px !important;
   text-align: left;
-  color: var(--cream) !important;
+  background: none !important;
+  color: #fff !important;
   text-decoration: none !important;
 }
 
 .menuI:disabled {
-  color: var(--faint) !important;
+  color: var(--dim) !important;
   cursor: default;
 }
 
@@ -558,14 +637,10 @@
   opacity: 0.45;
 }
 
+/* Under the pointer: yellow words, no fill, as the client's option under the mouse. */
 .menuI:not(:disabled):hover,
 .menuI:focus-visible {
-  background: var(--hov) !important;
-  outline: none !important;
-}
-
-.menuI:not(:disabled):active {
-  background: var(--tab-down) !important;
+  color: #ff0 !important;
 }
 
 .menuIcon {
@@ -574,12 +649,12 @@
   place-items: center;
   width: 18px;
   height: 18px;
-  color: var(--dim);
+  color: var(--cream);
 }
 
-.menuI:hover .menuIcon,
+.menuI:not(:disabled):hover .menuIcon,
 .menuI:focus-visible .menuIcon {
-  color: var(--cream);
+  color: inherit;
 }
 
 .menuIcon img {
@@ -593,21 +668,20 @@
   min-width: 0;
 }
 
+/* Hints: cream, a little quieter; --dim is too faint on the lit stone. */
 .menuR {
   margin-left: auto;
   padding-left: 12px;
   display: inline-flex;
   align-items: center;
-  color: var(--faint);
+  color: var(--cream);
+  opacity: 0.75;
   font-size: 12px;
+  text-shadow: none;
   white-space: nowrap;
 }
 
-.menuI:hover .menuR,
-.menuI:focus-visible .menuR {
-  color: var(--dim);
-}
-
+/* Red stays a fill, never red words: --alarm is too faint on this stone. */
 .menuRed:not(:disabled):hover,
 .menuRed:focus-visible {
   background: var(--red) !important;
@@ -615,23 +689,34 @@
 }
 
 .menuRed:not(:disabled):hover .menuIcon,
-.menuRed:not(:disabled):hover .menuR {
+.menuRed:focus-visible .menuIcon,
+.menuRed:not(:disabled):hover .menuR,
+.menuRed:focus-visible .menuR {
   color: #fff;
+  opacity: 1;
 }
 
 .menuS {
   height: 1px;
-  margin: 4px 0;
+  margin: 3px 0;
   background: #000;
-  border-bottom: 1px solid var(--outline);
+}
+
+/* Quiet words in a menu (the Log in box's notes): cream, quieter, as the hints; --dim and --faint are too faint on the lit stone. */
+.menu :is(.dim, .faint) {
+  color: var(--cream);
+  opacity: 0.75;
+  text-shadow: none;
 }
 
 .menuNote {
   padding: 4px 12px 7px;
   margin: 0;
-  color: var(--faint);
+  color: var(--cream);
+  opacity: 0.8;
   font-size: 12px;
   line-height: 1.4;
+  text-shadow: none;
 }
 
 .menuRow {
@@ -651,7 +736,7 @@
 .menuChoiceL {
   flex: none;
   width: 64px;
-  color: var(--cream);
+  color: #fff;
 }
 
 .menuChoice .seg {
@@ -680,12 +765,10 @@
 }
 
 .layoutText small {
-  color: var(--faint);
+  color: var(--cream);
+  opacity: 0.75;
   font-size: 12px;
-}
-
-.menuI:hover .layoutText small {
-  color: var(--dim);
+  text-shadow: none;
 }
 
 /* a tiny drawing of a layout, the same tree */
@@ -1411,11 +1494,18 @@ button.cropped:hover {
 
 /* ---- dialogs ---- */
 
+/*
+ * A window over the panes (a question, Help, the Rules, the disclaimer): a
+ * pane lifted off the grid. The pane's bevel and a black line, a 32px title
+ * row with the pane's 16px gold title and its ×, no soft shadow and no
+ * motion. Behind it, the theme's own window colour dims the panes, never a
+ * literal black or brown.
+ */
 .scrim {
   position: absolute;
   inset: 0;
   z-index: 60;
-  background: rgba(0, 0, 0, 0.55);
+  background: color-mix(in srgb, var(--window) 60%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1426,28 +1516,34 @@ button.cropped:hover {
   max-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
-  background: var(--stone);
+  /* Opaque on a picture theme too: the stone is laid over the window's own colour. */
+  background: linear-gradient(var(--stone), var(--stone)), var(--window);
   border: 2px solid var(--ed);
   border-top-color: var(--el);
   border-left-color: var(--el);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  outline: 1px solid #000;
+  box-shadow: none;
 }
 
 .dialogHead {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 4px 4px 12px;
-  min-height: 38px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 3px 0 10px;
   border-bottom: 2px solid var(--ed);
 }
 
 .dialogHead h2 {
   flex: 1;
+  min-width: 0;
   margin: 0;
-  font: 400 18px var(--px);
+  font: 400 16px var(--px);
   color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dialogBody {
@@ -2088,11 +2184,7 @@ table.table tr:last-child td {
   margin: 2px 0;
 }
 
-/* The welcome: a night sky, and the moon. */
-.welcomeScrim {
-  background: radial-gradient(ellipse at 50% 30%, rgba(10, 12, 30, 0.6), rgba(0, 0, 0, 0.9));
-}
-
+/* The welcome: a night sky, and the moon, under the window's title. */
 .welcome {
   width: min(520px, calc(100vw - 32px));
   overflow: hidden;
@@ -2145,12 +2237,6 @@ table.table tr:last-child td {
   flex-direction: column;
   gap: 10px;
   line-height: 1.5;
-}
-
-.welcomeBody h2 {
-  margin: 0;
-  font: 400 22px var(--px);
-  color: var(--gold);
 }
 
 .welcomeBody p {
