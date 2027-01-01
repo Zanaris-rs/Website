@@ -1,0 +1,149 @@
+{
+  "id": "elemental_workshop",
+  "summary": "An old book found in Seers' Village tells of a magical ore and a workshop built to work it, long since locked away by the magi. Find the way in, get the workshop's machines running again and forge an Elemental shield.",
+  "start": {
+    "text": "Search the bookcase in a house in Seers' Village to find the Battered book, then read it.",
+    "loc": "elemental_workshop_bookcase"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "mining",
+        "level": 20,
+        "note": "Checked when you try to mine the Pile of Rock for elemental ore"
+      },
+      {
+        "skill": "smithing",
+        "level": 20,
+        "note": "Checked at the Workbench when you make the shield"
+      },
+      {
+        "skill": "crafting",
+        "level": 20,
+        "note": "Checked when you fix the Bellows"
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Be able to kill a level 35 Earth elemental"
+    ]
+  },
+  "items": [
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "To cut open the book's spine. Using a weapon with a slash attack on the book works too."
+    },
+    {
+      "obj": "thread",
+      "count": 1,
+      "note": "Used up when fixing the bellows."
+    },
+    {
+      "obj": "hammer",
+      "count": 1
+    },
+    {
+      "obj": "bronze_pickaxe",
+      "count": 1,
+      "note": "Or any pickaxe you have the Mining level to use."
+    },
+    {
+      "obj": "coal",
+      "count": 4,
+      "note": "All four are used to smelt the elemental ore."
+    }
+  ],
+  "recommended": [
+    "Armour, a weapon and food for the Earth elemental and the other elementals in the workshop",
+    "Your own needle and leather are fine too, but both can be found in crates in the workshop"
+  ],
+  "enemies": [
+    {
+      "npc": "earth_elemental_rock_version",
+      "note": "Level 35. Appears when you try to mine the Pile of Rock and drops the Elemental ore when killed."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Find and read the book",
+      "text": "Search the bookcase in the house in Seers' Village to get the Battered book (you need a free inventory space). Read it: this starts the quest. Keep the book, as you need it again at the very end.",
+      "loc": "elemental_workshop_bookcase"
+    },
+    {
+      "title": "Cut the key out of the book",
+      "text": "Use a Knife (or a slashing weapon) on the Battered book. You make a small cut in the spine and find a Battered key inside. The book is not destroyed."
+    },
+    {
+      "title": "Get into the workshop",
+      "text": "Go to the smithy in Seers' Village. At the back is an Odd looking wall. Pushing it does nothing; use the Battered key on it to open it. Walk through and climb down the Staircase behind it to reach the workshop underground.",
+      "loc": "elemental_workshop_oddwall_l"
+    },
+    {
+      "title": "Search the crates",
+      "text": "The workshop has a central room with four areas around it: water to the north, air to the east, fire to the south and earth to the west. Search the crates: one just north of the centre holds A stone bowl, one to the west holds a needle, and one to the east holds some leather. The other crates are empty.",
+      "list": [
+        "A stone bowl: crate north of the central room",
+        "Needle: crate to the west",
+        "Leather: crate to the east"
+      ],
+      "loc": "elemental_workshop_box_1"
+    },
+    {
+      "title": "Start the water wheel",
+      "text": "Go to the water area in the north. There are two Water Valves and a Lever. The order matters: turn the eastern valve first, then turn the western valve, then pull the Lever. You hear the sound of a water wheel starting up. If you turned them in the wrong order, pull the Lever once to reset the flow gates and start again.",
+      "list": [
+        "1. Turn the eastern Water Valve",
+        "2. Turn the western Water Valve",
+        "3. Pull the Lever"
+      ],
+      "loc": "elemental_workshop_water_lever"
+    },
+    {
+      "title": "Fix the bellows and start the air",
+      "text": "Go to the air area in the east. With a needle, a piece of leather and some thread in your inventory, use Fix on the Bellows to stitch the leather over the hole (Crafting 20 needed; the leather and one thread are used up). Then pull the Lever in the air area: the bellows pump air down the pipe. This only works while the water wheel is running.",
+      "loc": "elemental_workshop_air_lever"
+    },
+    {
+      "title": "Light the furnace",
+      "text": "Go to the fire area in the south. Use A stone bowl on a Lava trough to fill it with lava, then use the bowl of lava on the Furnace. The furnace bursts into life and stays lit from then on.",
+      "loc": "elemental_workshop_furnace"
+    },
+    {
+      "title": "Get the elemental ore",
+      "text": "Go to the earth area in the west. With a pickaxe, Mine one of the Piles of Rock (Mining 20 needed). An Earth elemental rises out of it (\"Grr... Ge'roff my rock!\") and attacks you. Kill it and pick up the Elemental ore it drops.",
+      "loc": "elemental_workshop_rock"
+    },
+    {
+      "title": "Smelt the ore",
+      "text": "Take the Elemental ore and four coal to the Furnace in the fire area and use the ore on it. You get a bar of Elemental metal. The bellows must be pumping: if the furnace is not hot enough, check that the water wheel is running and pull the air Lever again.",
+      "loc": "elemental_workshop_furnace"
+    },
+    {
+      "title": "Make the Elemental shield",
+      "text": "Go to a Workbench in the central room and use the Elemental metal on it, with a hammer and the Battered book in your inventory (Smithing 20 needed). You make an Elemental shield and the quest is complete.",
+      "loc": "elemental_workshop_workbench"
+    }
+  ],
+  "rewards": [
+    "5,000 Crafting experience",
+    "5,000 Smithing experience",
+    "The Elemental shield you made",
+    "You can go on using the workshop to make more Elemental shields"
+  ],
+  "notes": [
+    "Pulling the water Lever while the wheel is running stops it again, and that also stops the bellows. Only pull it once after the valves are set.",
+    "Turning a valve a second time turns it back. If the western valve is turned on first, the eastern one cannot be turned until you reset them.",
+    "The crates only give out the needle and the leather once each; after that you need your own.",
+    "Smelting gives 8 Smithing experience and making the shield gives 20 Smithing experience, on top of the quest reward.",
+    "The Fire, Water, Air and Earth elementals walking around the four areas can be fought but you do not have to kill any of them, only the one from the Pile of Rock."
+  ],
+  "sources": [
+    "scripts/quests/quest_elemental_workshop/scripts/quest_elemental_workshop.rs2",
+    "scripts/quests/quest_elemental_workshop/scripts/elemental_workshop_shield_book.rs2",
+    "scripts/quests/quest_elemental_workshop/scripts/elemental_workshop_journal.rs2",
+    "scripts/quests/quest_elemental_workshop/scripts/elemental_earth.rs2",
+    "scripts/quests/quest_elemental_workshop/configs/quest_elemental_workshop.constant",
+    "scripts/_unpack/244/all.loc"
+  ]
+}

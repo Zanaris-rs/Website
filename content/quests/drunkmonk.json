@@ -1,0 +1,94 @@
+{
+  "id": "drunkmonk",
+  "summary": "Brother Omad at the monastery south of Ardougne cannot sleep: thieves have stolen a baby's favourite blanket and the child will not stop crying. Later the monks need their wine back for a birthday party.",
+  "start": { "text": "Talk to Brother Omad in the monastery south of Ardougne.", "npc": "brother_omad" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "jug_water", "count": 1, "note": "Fill an empty jug at a sink, fountain or well." },
+    { "obj": "logs", "count": 1, "note": "Chop any normal tree." }
+  ],
+  "recommended": [
+    "Some food and armour for the thieves' cave: it holds Thieves (level 14) and a Head Thief (level 26)."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Brother Omad",
+      "text": "Talk to Brother Omad. Choose \"Why can't you sleep, what's wrong?\", then \"Can I help at all?\" He tells you the thieves hide in a secret cave under a ring of stones in the forest.",
+      "npc": "brother_omad",
+      "stage": "0"
+    },
+    {
+      "title": "Find the thieves' cave",
+      "text": "Walk north-west from the monastery into the forest to the ring of stones. When you step into the middle of the ring, the message \"A ladder mysteriously appears.\" shows and a ladder appears. Climb down it into the thieves' cave.",
+      "at": [2561, 3222, 0],
+      "stage": "10"
+    },
+    {
+      "title": "Take the Child's blanket",
+      "text": "Pick up the Child's blanket from the floor of the cave. You don't have to fight the thieves to get it. Climb back out.",
+      "at": [2570, 9604, 0],
+      "stage": "10"
+    },
+    {
+      "title": "Return the blanket",
+      "text": "Talk to Brother Omad and hand him the Child's blanket. He goes off to bed.",
+      "npc": "brother_omad",
+      "stage": "10"
+    },
+    {
+      "title": "Agree to find Brother Cedric",
+      "text": "Talk to Brother Omad again. He is planning a birthday party but Brother Cedric has not come back with the wine. Choose \"Who's Brother Cedric?\", then \"Where should I look?\"",
+      "npc": "brother_omad",
+      "stage": "20"
+    },
+    {
+      "title": "Find Brother Cedric",
+      "text": "Brother Cedric is in the forest north of the monastery, on the way to Ardougne. Talk to him; he is very drunk and asks for a jug of water.",
+      "npc": "brother_cedric",
+      "stage": "30"
+    },
+    {
+      "title": "Sober Cedric up",
+      "text": "Talk to Brother Cedric with a jug of water and he drinks it. He then asks for help with his cart: choose \"Yes, I'd be happy to!\"",
+      "npc": "brother_cedric",
+      "stage": "40-50"
+    },
+    {
+      "title": "Bring wood for the cart",
+      "text": "Talk to Brother Cedric with some logs. He takes them to fix his cart and asks you to tell Brother Omad he will be there soon.",
+      "npc": "brother_cedric",
+      "stage": "60"
+    },
+    {
+      "title": "Party with the monks",
+      "text": "Go back to Brother Omad and talk to him. He gives you 8 law runes and the monks throw a party with balloons and dancing. The quest completes when the dancing ends.",
+      "npc": "brother_omad",
+      "stage": "70"
+    }
+  ],
+  "rewards": [
+    "2,000 Woodcutting experience",
+    "8 law runes"
+  ],
+  "notes": [
+    "The ladder in the ring of stones only appears once you have started the quest, and it disappears again after a while; step back into the ring to bring it back.",
+    "The Child's blanket cannot be traded. If you lose it, another appears on the cave floor shortly afterwards.",
+    "Any normal logs will do for the cart; Cedric takes one."
+  ],
+  "sources": [
+    "scripts/quests/quest_drunkmonk/scripts/quest_drunkmonk.rs2",
+    "scripts/quests/quest_drunkmonk/scripts/drunkmonk_journal.rs2",
+    "scripts/quests/quest_drunkmonk/configs/quest_drunkmonk.constant",
+    "scripts/quests/quest_drunkmonk/configs/quest_drunkmonk.obj",
+    "scripts/areas/area_ardougne_east/scripts/brother_omad.rs2",
+    "scripts/areas/area_ardougne_east/scripts/brother_cedric.rs2",
+    "scripts/areas/area_ardougne_east/scripts/ardounge_monk.rs2",
+    "scripts/ladders+stairs/scripts/ladders.rs2",
+    "maps/m40_150.jm2"
+  ]
+}

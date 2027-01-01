@@ -1,0 +1,76 @@
+{
+  "id": "junglepotion",
+  "summary": "The people of Tai Bwo Wannai have fled into the jungle in fear. Trufitus Shakaya needs five rare jungle herbs to brew a potion that will let him commune with the gods and learn his people's fate.",
+  "start": { "text": "Talk to Trufitus Shakaya in the main hut of Tai Bwo Wannai village on Karamja.", "npc": "trufitus" },
+  "requirements": {
+    "skills": [
+      { "skill": "herblore", "level": 3, "note": "To clean (identify) each herb before handing it over. Boosts count." }
+    ],
+    "quests": ["druid"],
+    "other": []
+  },
+  "items": [],
+  "recommended": ["Food and some armour for the caves under the northern cliffs", "A free inventory space for each herb"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Offer to help Trufitus",
+      "text": "Talk to Trufitus in Tai Bwo Wannai. Pick \"It's a nice village, where is everyone?\", then \"Me? How can I help?\", then \"It sounds like just the challenge for me.\" (The longer route through \"What does Bwana mean?\", \"Yes, of course I do.\" and \"A proposition eh? Sounds interesting!\" also works.) The first herb he wants is Snake Weed.",
+      "list": ["If you have not finished Druidic Ritual you are told you do not meet the requirements, and the quest does not start."],
+      "npc": "trufitus",
+      "stage": "0"
+    },
+    {
+      "title": "Snake Weed",
+      "text": "Go south-west of the village, where the ground turns marshy by the water. Search the Marshy jungle vine to find a herb. Clean (identify) it to get Snake Weed, then talk to Trufitus, pick \"Of course!\" and hand it over. He tells you about the next herb.",
+      "loc": "snake_vine_full",
+      "stage": "1-2"
+    },
+    {
+      "title": "Ardrigal",
+      "text": "Go east to the small peninsula just after the cliffs come down to meet the sand. Search the Palm trees there to find a herb, clean it to get Ardrigal and take it to Trufitus.",
+      "loc": "ardrigal_palm_full",
+      "stage": "3-4"
+    },
+    {
+      "title": "Sito Foil",
+      "text": "Sito Foil grows where the ground has been blackened by flame. Search the Scorched earth south of the village to find a herb, clean it to get Sito Foil and take it to Trufitus.",
+      "loc": "sito_soil_full",
+      "stage": "5-6"
+    },
+    {
+      "title": "Volencia Moss",
+      "text": "Volencia Moss clings to rocks with a high metal content in a frequently disturbed place, south-east of the village. Search the Rocks there to find a herb, clean it to get Volencia Moss and take it to Trufitus.",
+      "loc": "volencia_moss_rock_full",
+      "stage": "7-8"
+    },
+    {
+      "title": "Enter the caves in the northern cliffs",
+      "text": "Go north to the cliffs and search the Rocks to find a hidden entrance. Pick \"Yes, I'll enter the cave.\" to climb down into the cavern.",
+      "list": ["To leave, climb the Hand holds in the cavern."],
+      "loc": "pothole_cave_entrance",
+      "stage": "9-10"
+    },
+    {
+      "title": "Rogues Purse",
+      "text": "In the cavern, search a Fungus covered Cavern wall to find a herb. Climb back out, clean it to get Rogues Purse and take it to Trufitus. He finishes the potion, shows you some Herblore techniques and the quest is complete.",
+      "loc": "rogues_purse_cave_full",
+      "stage": "9-10"
+    }
+  ],
+  "rewards": ["775 Herblore experience"],
+  "notes": [
+    "The herbs have to be collected one at a time, in the order above. Each search spot gives nothing until Trufitus has asked you for that herb.",
+    "Trufitus will not take a herb you did not pick yourself while he was waiting for it (\"did you pick it yourself?\"), and will not take one that has not been cleaned.",
+    "If you forget where to look, talk to Trufitus and pick \"Not yet, sorry, what's the clue again?\".",
+    "After picking, the vine, palm, scorched earth and rock look empty for a while before they can be searched again. The cavern wall can be searched any time.",
+    "You need a free inventory space when you search, or the herb is left behind."
+  ],
+  "sources": [
+    "scripts/quests/quest_junglepotion/scripts/quest_junglepotion.rs2",
+    "scripts/quests/quest_junglepotion/scripts/junglepotion_journal.rs2",
+    "scripts/areas/area_karamja/scripts/trufitus.rs2",
+    "scripts/skill_herblore/scripts/identifying/identify.rs2",
+    "scripts/skill_herblore/configs/herbs.obj"
+  ]
+}

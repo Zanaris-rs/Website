@@ -1,0 +1,112 @@
+{
+  "id": "zanaris",
+  "summary": "A party of adventurers camped in Lumbridge Swamp are searching for Zanaris, a fabled city hidden somewhere nearby, and they are very bad at keeping it a secret. Only a leprechaun knows the way in.",
+  "start": { "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp, south of Lumbridge.", "npc": "warrioradventurerpg" },
+  "requirements": {
+    "skills": [
+      { "skill": "woodcutting", "level": 36, "note": "Checked when you try to chop the Dramen tree." },
+      { "skill": "crafting", "level": 31, "note": "Checked when you carve the Dramen branch into a staff." }
+    ],
+    "quests": [],
+    "other": [
+      "Members only.",
+      "Be able to defeat a level 101 Tree spirit without any weapons or armour, since none may be taken to Entrana."
+    ]
+  },
+  "items": [
+    { "obj": "bronze_axe", "count": 1, "note": "Any woodcutting axe, to make the leprechaun appear. You cannot take an axe to Entrana, so you need a second one there: the zombies in the Entrana dungeon often drop bronze axes." },
+    { "obj": "knife", "count": 1, "note": "Taken to Entrana to carve the Dramen branch. Knives are allowed on the boat." }
+  ],
+  "recommended": [
+    "Plenty of food for the Tree spirit fight.",
+    "Runes for combat spells, which are allowed on Entrana (magic staffs are not).",
+    "Keep your inventory light: the Entrana monks refuse to take you if you carry any weapon, armour, axe or pickaxe.",
+    "Leave valuable items in the bank. The only way out of the Entrana dungeon is a portal into the deep Wilderness."
+  ],
+  "enemies": [
+    { "npc": "tree_spirit", "note": "Level 101. Appears when you try to chop the Dramen tree. You must kill it yourself." },
+    { "npc": "zombie_entranan", "note": "In the Entrana dungeon. Kill them for a bronze axe." }
+  ],
+  "steps": [
+    {
+      "title": "Pry the secret out of the Warrior",
+      "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp. Choose \"What are you camped here for?\", then \"What makes you think it's out here?\", then \"If it's hidden how are you planning to find it?\", then \"Looks like you don't know either.\" He lets slip that they are looking for a leprechaun hiding in a tree nearby.",
+      "npc": "warrioradventurerpg",
+      "stage": "0"
+    },
+    {
+      "title": "Catch the leprechaun",
+      "text": "Find the leprechaun's tree a short way north-west of the camp and try to chop it with an axe in your inventory. Shamus the leprechaun appears and runs off; talk to him. Choose \"I want to find Zanaris.\" (the game picks this for you) and either option after. He tells you the doorway of the shed in the middle of the swamp is a portal to Zanaris, but only if you carry a Dramen staff, and that there is a Dramen tree in a cave on Entrana.",
+      "loc": "leprechauntree",
+      "stage": "1"
+    },
+    {
+      "title": "Sail to Entrana",
+      "text": "Bank every weapon, piece of armour, axe and pickaxe you have. Talk to a Monk of Entrana at Port Sarim docks and choose \"Yes, okay, I'm ready to go.\" They search you and refuse if you carry anything forbidden.",
+      "npc": "shipmonk",
+      "stage": "2"
+    },
+    {
+      "title": "Go down into the Entrana dungeon",
+      "text": "Go to the ladder on Entrana where the Cave monk stands and climb down it. He warns you the ladder only goes one way; choose \"Well that is a risk I will have to take.\" Climbing down drains most of your Prayer points.",
+      "loc": "entranaladdertop",
+      "stage": "2"
+    },
+    {
+      "title": "Get an axe",
+      "text": "Kill zombies in the dungeon until one drops a bronze axe, and pick it up.",
+      "npc": "zombie_entranan",
+      "stage": "2"
+    },
+    {
+      "title": "Defeat the Tree spirit",
+      "text": "Find the Dramen tree deep in the dungeon and try to chop it. A Tree spirit appears and attacks, saying \"You must defeat me before touching the tree!\" Kill it. When it dies you are told you can now chop the tree.",
+      "loc": "dramentree",
+      "stage": "2"
+    },
+    {
+      "title": "Cut a branch and make the staff",
+      "text": "Chop the Dramen tree to cut a Dramen branch. You can cut more than one if you want spares. Use the knife on the branch to carve it into a Dramen staff.",
+      "loc": "dramentree",
+      "stage": "3-4"
+    },
+    {
+      "title": "Leave the dungeon",
+      "text": "The ladder cannot be climbed back up. Use the magic door in the dungeon to leave; it takes you to the deep Wilderness, so walk or teleport back south at once.",
+      "loc": "zanarismagicdoor",
+      "stage": "5"
+    },
+    {
+      "title": "Enter Zanaris",
+      "text": "Go to the shed in the middle of Lumbridge Swamp. Wield the Dramen staff and go through the shed door. The world shimmers and you arrive in Zanaris; the quest is complete.",
+      "loc": "zanarisdoor",
+      "stage": "5"
+    }
+  ],
+  "rewards": [
+    "Access to Zanaris through the shed in Lumbridge Swamp, whenever you wield a Dramen staff",
+    "The right to wield the dragon longsword and dragon dagger"
+  ],
+  "notes": [
+    "Only the Warrior starts the quest. The other adventurers in the camp give hints but do not start it.",
+    "The Dramen staff must be wielded, not just carried, when you go through the shed door.",
+    "The Tree spirit only appears once you have spoken to Shamus and only if you have an axe and Woodcutting 36. Only the player who kills it gets the credit.",
+    "There is no experience reward for this quest.",
+    "The Entrana ladder takes you down only. Once in the dungeon, your only exit is the magic door to the Wilderness, so take nothing you cannot afford to lose."
+  ],
+  "sources": [
+    "scripts/quests/quest_zanaris/scripts/quest_zanaris.rs2",
+    "scripts/quests/quest_zanaris/scripts/shamus.rs2",
+    "scripts/quests/quest_zanaris/scripts/tree_spirit.rs2",
+    "scripts/quests/quest_zanaris/scripts/zanaris_journal.rs2",
+    "scripts/quests/quest_zanaris/configs/tree_spirit.npc",
+    "scripts/areas/area_lumbridge/scripts/warrior_zanaris.rs2",
+    "scripts/areas/area_lumbridge/scripts/monk_zanaris.rs2",
+    "scripts/areas/area_port_sarim/scripts/monk_of_entrana.rs2",
+    "scripts/areas/area_entrana/scripts/cave_monk.rs2",
+    "scripts/areas/area_entrana/scripts/entrana_dungeon.rs2",
+    "scripts/drop tables/scripts/zombie.rs2",
+    "scripts/levelrequire/scripts/levelrequire.rs2",
+    "scripts/levelrequire/scripts/tier60.rs2"
+  ]
+}

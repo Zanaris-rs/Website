@@ -1,0 +1,76 @@
+{
+  "id": "gobdip",
+  "summary": "The goblins in the Goblin Village are arguing about what colour their armour should be, and it could easily turn into a full blown war. Help Generals Wartface and Bentnoze settle on a colour.",
+  "start": { "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim and pick \"Not very busy in here today, is it?\".", "npc": "rustyanchor_bartender" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    { "obj": "goblin_armour", "count": 3, "note": "Goblin mail. Goblins and hobgoblins sometimes drop it. Two of the three get dyed." },
+    { "obj": "orangedye", "count": 1, "note": "Use red dye on yellow dye. Aggie the witch in Draynor Village makes red dye from 3 redberries and 5 coins, and yellow dye from 2 onions and 5 coins." },
+    { "obj": "bluedye", "count": 1, "note": "Aggie makes it from 2 woad leaves and 5 coins. Wyson the gardener in Falador park sells woad leaves: offer \"How about 20 coins?\" for two (15 coins gets you one)." }
+  ],
+  "recommended": ["Bring all three goblin mails, dyed, on your first visit to the generals and you can finish in one trip"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Hear the rumour",
+      "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim. Pick \"Not very busy in here today, is it?\". He tells you the goblins up by the mountain are arguing about the colour of their armour.",
+      "npc": "rustyanchor_bartender",
+      "stage": "0"
+    },
+    {
+      "title": "Dye two goblin mails",
+      "text": "Use the orange dye on one goblin mail to get Orange goblin mail, and the blue dye on another to get Blue goblin mail. Keep the third one as it is (brown).",
+      "list": [
+        "Orange dye: use red dye on yellow dye.",
+        "Dyeing can be done at any time, before or after talking to the generals."
+      ]
+    },
+    {
+      "title": "Offer to pick a colour",
+      "text": "Go to the Goblin Village north of Falador and talk to General Wartface or General Bentnoze. After they squabble, pick \"Do you want me to pick an armour colour for you?\". They ask you to bring them orange armour.",
+      "npc": "general_wartface",
+      "stage": "1"
+    },
+    {
+      "title": "Give them orange armour",
+      "text": "Talk to either general with the Orange goblin mail in your inventory. They don't like it and ask for blue.",
+      "npc": "general_wartface",
+      "stage": "2"
+    },
+    {
+      "title": "Give them blue armour",
+      "text": "Talk to either general with the Blue goblin mail. It doesn't seem quite right either, and they ask you to try brown.",
+      "npc": "general_wartface",
+      "stage": "3"
+    },
+    {
+      "title": "Give them brown armour",
+      "text": "Talk to either general with an undyed Goblin mail. They decide brown armour it is, thank you for sorting out their argument, and the quest is complete.",
+      "npc": "general_wartface",
+      "stage": "4-5"
+    }
+  ],
+  "rewards": ["200 Crafting experience", "A gold bar"],
+  "notes": [
+    "The generals say nothing useful until the Port Sarim bartender has told you the rumour.",
+    "Each talk with the generals moves you on one colour, so you need to talk to them three times after agreeing to help. Either general works.",
+    "The dyed goblin mails cannot be traded."
+  ],
+  "sources": [
+    "scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2",
+    "scripts/quests/quest_gobdip/scripts/goblin_mail.rs2",
+    "scripts/quests/quest_gobdip/scripts/gobdip_journal.rs2",
+    "scripts/areas/area_port_sarim/scripts/bartender.rs2",
+    "scripts/areas/area_falador/scripts/goblin_village/general_bentnoze.rs2",
+    "scripts/areas/area_falador/scripts/goblin_village/general_wartface.rs2",
+    "scripts/areas/area_draynor/scripts/aggie.rs2",
+    "scripts/areas/area_falador/scripts/wyson_the_gardener.rs2",
+    "scripts/skill_crafting/scripts/dye_cape/dye_cape.rs2",
+    "scripts/drop tables/scripts/goblin.rs2",
+    "scripts/drop tables/scripts/hobgoblin.rs2"
+  ]
+}

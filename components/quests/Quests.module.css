@@ -1,0 +1,161 @@
+/*
+ * One quest guide, drawn the same on the site (`/quests/<id>`) and in the
+ * Quests pane of /play. The pane's colours come through its own variables;
+ * the site has none of them, so each falls back to the site's palette.
+ */
+
+.guide {
+  text-align: left;
+  line-height: 1.45;
+}
+
+.dim {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+.summary {
+  margin: 0 0 8px;
+  font-style: italic;
+}
+
+/* Quest points, members and steps across the top: big, because they are the quest at a glance. */
+.terms {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 2px 0 10px;
+  text-align: center;
+}
+
+.termValue {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--gold, #ffe139);
+}
+
+.termLabel {
+  font-size: 11px;
+}
+
+.head {
+  margin: 14px 0 6px;
+  color: var(--gold, #ffe139);
+  font: 700 13px Arial, sans-serif;
+}
+
+.head:first-child {
+  margin-top: 0;
+}
+
+.para {
+  margin: 0 0 6px;
+}
+
+.plain {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.plain li {
+  margin: 2px 0;
+}
+
+/* Skills and items: an icon, then the words, in a wrapping run. */
+.needs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.needs li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.needs li > span:last-child {
+  min-width: 0;
+}
+
+.count {
+  color: var(--gold, #ffe139);
+  font-weight: bold;
+}
+
+/* The steps: numbered in the margin, each one a trip. */
+.steps {
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 12px 30px;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--gold, #ffe139);
+  color: var(--gold, #ffe139);
+  font: 700 12px/20px Arial, sans-serif;
+  text-align: center;
+}
+
+.stepTitle {
+  display: block;
+  font-weight: bold;
+  color: var(--cream, #fff);
+  margin-bottom: 2px;
+}
+
+.stepText {
+  margin: 0 0 4px;
+}
+
+.where {
+  font-size: 11px;
+}
+
+.shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0 2px;
+  border: 1px solid #382418;
+  image-rendering: pixelated;
+}
+
+.reward {
+  color: var(--link, #90c040);
+}
+
+/* The quest list: free and members in two runs, each quest a row. */
+.list {
+  width: 100%;
+}
+
+.points {
+  color: var(--gold, #ffe139);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.soon {
+  color: var(--dim, #9db8c3);
+  font-style: italic;
+}

@@ -1,0 +1,136 @@
+{
+  "id": "priestperil",
+  "summary": "King Roald has not heard from Drezel, the priest of the temple on the River Salve that guards Misthalin's border with Morytania, for some days. He asks you to go and make sure nothing untoward has happened to him.",
+  "start": { "text": "Talk to King Roald in Varrock Palace. When he asks what you want, agree to check on Drezel by choosing \"Sure.\"", "npc": "king_roald" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Able to defeat the Temple guardian (level 30) and a level 30 Monk of Zamorak."]
+  },
+  "items": [
+    { "obj": "bucket_empty", "count": 1, "note": "To draw water from the well under the temple." },
+    { "obj": "blankrune", "count": 50, "note": "Unnoted rune essence. Drezel refuses banknotes. You can take them in several trips." }
+  ],
+  "recommended": [
+    "Food and armour: the Monks of Zamorak in the temple (levels 17, 22 and 30) cast weaken, confuse and curse, and the level 30 monks also use a magic attack.",
+    "The temple is east of Varrock, at the source of the River Salve; there is no bank nearby, so bring the essence in as few trips as you can."
+  ],
+  "enemies": [
+    { "npc": "priestperilguarddog", "note": "The Temple guardian in the mausoleum north of the temple. You can only attack it after the 'priest' asks you to." },
+    { "npc": "priestperilevilmonk3", "note": "A level 30 Monk of Zamorak. Only this kind drops the Golden key, and only to the player who fought it, before Drezel's cell is unlocked." }
+  ],
+  "steps": [
+    {
+      "title": "Agree to help King Roald",
+      "text": "Talk to King Roald in Varrock Palace and choose \"Sure.\" He asks you to check on Drezel at the temple east of Varrock, at the source of the River Salve.",
+      "npc": "king_roald",
+      "stage": "0"
+    },
+    {
+      "title": "Knock at the temple door",
+      "text": "Walk east to the temple on the River Salve. The large doors are locked from inside, so use Knock-at on them and choose \"Roald sent me to check on Drezel.\" The voice inside, calling himself Drezel after some whispering, asks a favour: choose \"Sure.\" He wants you to kill the horrible dog underneath the mausoleum outside.",
+      "loc": "priestperiltempledoorl",
+      "stage": "1"
+    },
+    {
+      "title": "Kill the Temple guardian",
+      "text": "Go to the mausoleum just north of the temple, climb down through the trapdoor and kill the Temple guardian (level 30) in the passage below.",
+      "npc": "priestperilguarddog",
+      "stage": "2"
+    },
+    {
+      "title": "Report to King Roald",
+      "text": "You can knock at the temple door again, but the monks only laugh and tell you to go and tell the King. Go back to King Roald and tell him what you did. He is furious: the dog was guarding the route to Morytania, and he orders you back to the temple to put things right.",
+      "npc": "king_roald",
+      "stage": "3"
+    },
+    {
+      "title": "Find the real Drezel",
+      "text": "The temple doors now open. Fight your way past the Monks of Zamorak and climb to the second floor (spiral stairs to the first floor, then the ladder). Drezel is locked in a cell next to a coffin. Use Talk-through on the cell door. When he says it is a long tale, choose \"Tell me anyway.\" (the other answer ends the conversation without progress), listen to the story of the seven warrior priests, then choose \"Yes.\" He asks you to find the key to his cell and to deal with the vampire in the coffin.",
+      "loc": "pip_prisondoor",
+      "stage": "4"
+    },
+    {
+      "title": "Get the Golden key",
+      "text": "Kill a level 30 Monk of Zamorak in the temple. One of them drops a Golden key for you. It does not fit the cell door.",
+      "npc": "priestperilevilmonk3",
+      "stage": "5"
+    },
+    {
+      "title": "Swap it for the Iron key and fill your bucket",
+      "text": "Go back down under the mausoleum. The door past where the guardian was is now open, leading to a chamber with seven monuments around a well. Study each monument: one shows an iron key with the inscription \"Saradomin is the key that unlocks the mysteries of life.\" Which monument this is is chosen at random for each player. Use the Golden key on that monument to swap it for the Iron key. Do not use Take-from: a holy power stops you and hurts you. While you are here, use your empty bucket on the well to fill it with the River Salve's murky water.",
+      "list": [
+        "Study the monuments to find the one with the iron key.",
+        "Use the Golden key on that monument.",
+        "Use a bucket on the well."
+      ],
+      "loc": "priestperil_well",
+      "stage": "5"
+    },
+    {
+      "title": "Unlock Drezel's cell",
+      "text": "Return to the second floor of the temple and use the Iron key on the cell door. Drezel thanks you, but he cannot leave while the vampire in the coffin might smell his blood.",
+      "loc": "pip_prisondoor",
+      "stage": "5"
+    },
+    {
+      "title": "Bless the water and trap the vampire",
+      "text": "Talk to Drezel (or use the bucket on him) while you carry the bucket of well water. He blesses it for you. Then use the blessed water on the coffin to trap the vampire inside. Ordinary water, or the unblessed well water, will not work.",
+      "loc": "priestperil_coffin_noanim",
+      "stage": "6"
+    },
+    {
+      "title": "Tell Drezel",
+      "text": "Talk to Drezel again and tell him you poured the blessed water over the coffin. He is free, and says he will meet you down by the monuments.",
+      "npc": "priestperiltrappedmonk",
+      "stage": "7"
+    },
+    {
+      "title": "Meet Drezel underground",
+      "text": "Go down to the monument chamber again and through the door to the east (it is now open), or use the trapdoor on the east side of the temple's ground floor. Talk to Drezel beside the holy barrier. The Zamorakians have poured an evil potion into the well at the source of the Salve, and he thinks around fifty pieces of the mages' new rune essence might soak it up.",
+      "npc": "priestperiltrappedmonk2",
+      "stage": "8"
+    },
+    {
+      "title": "Bring 50 rune essence",
+      "text": "Bring Drezel 50 unnoted rune essence, talking to him or using the essence on him. You can bring them over several trips; ask him and he tells you how many more he needs. When he has all 50 he blesses them for the well and gives you his family's dagger, Wolfbane.",
+      "npc": "priestperiltrappedmonk2",
+      "stage": "10-59"
+    },
+    {
+      "title": "Ask about the holy barrier (optional)",
+      "text": "To go on into Morytania, talk to Drezel again and ask whether you can pass through the barrier. He warns you about the werewolves at the trading post beyond the Salve and tells you to keep Wolfbane equipped when fighting them. After that you can Pass-through the holy barrier.",
+      "npc": "priestperiltrappedmonk2",
+      "stage": "60"
+    }
+  ],
+  "rewards": [
+    "1406 Prayer experience",
+    "Wolfbane dagger, which stops werewolves changing into their wolf form while you have it equipped",
+    "Access through the holy barrier into Morytania (after talking to Drezel once more)"
+  ],
+  "notes": [
+    "The Temple guardian cannot be attacked before you agree to kill it, nor once you have told the King; you only fight it once.",
+    "The Golden key only drops from the level 30 Monks of Zamorak, only before the cell is unlocked, and only for the player who fought the monk.",
+    "You can also swap ordinary items for the monuments' golden ones: a needle, feather, empty pot, tinderbox, hammer or unlit candle used on the matching monument gets you its golden version. This is only possible until you meet Drezel underground; afterwards the monuments cannot be touched.",
+    "Drezel refuses noted rune essence. Rune essence can only be mined once you know the way to the essence mine (Rune Mysteries), but the quest itself does not check for that quest.",
+    "If you lose Wolfbane, Drezel gives you another one.",
+    "The quest counts as complete once Drezel has all 50 essence; the extra talk about the barrier is only needed to enter Morytania."
+  ],
+  "sources": [
+    "scripts/quests/quest_priestperil/scripts/priestperil.rs2",
+    "scripts/quests/quest_priestperil/scripts/temple_doors.rs2",
+    "scripts/quests/quest_priestperil/scripts/evil_monks.rs2",
+    "scripts/quests/quest_priestperil/scripts/trapped_drezel.rs2",
+    "scripts/quests/quest_priestperil/scripts/vampire_coffin.rs2",
+    "scripts/quests/quest_priestperil/configs/priestperil.enum",
+    "scripts/quests/quest_priestperil/configs/priestperil.constant",
+    "scripts/areas/area_varrock/scripts/king_roald.rs2",
+    "scripts/areas/area_mausoleum/scripts/temple_guardian.rs2",
+    "scripts/areas/area_mausoleum/scripts/gates.rs2",
+    "scripts/areas/area_mausoleum/scripts/well.rs2",
+    "scripts/areas/area_mausoleum/scripts/monuments.rs2",
+    "scripts/areas/area_mausoleum/scripts/drezel.rs2",
+    "scripts/areas/area_mausoleum/scripts/holy_barrier.rs2"
+  ]
+}

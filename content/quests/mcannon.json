@@ -1,0 +1,118 @@
+{
+  "id": "mcannon",
+  "summary": "The Dwarf Commander of the Black Guard is short of men to defend the dwarves' camp against goblins. Help him repair the defences, find out what happened to a missing guard, and get his new cannon working.",
+  "start": {
+    "text": "Talk to the Dwarf Commander at the dwarves' camp north-west of the Fishing Guild and pick \"Yeah, I'd love to help.\"",
+    "npc": "lawgof2"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [],
+  "recommended": [
+    "Some food: failing to replace a railing cuts you for a little damage",
+    "Higher Crafting and Smithing make fixing the railings and the cannon quicker, but any level can do it"
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Offer to help the Dwarf Commander",
+      "text": "Talk to the Dwarf Commander at the camp north-west of the Fishing Guild. Pick \"Yeah, I'd love to help.\" He gives you six Railings and asks you to replace the broken railings the goblins are getting through.",
+      "npc": "lawgof2",
+      "stage": "0"
+    },
+    {
+      "title": "Replace the six broken railings",
+      "text": "Walk along the railings around the camp and Inspect them. Most are fine, but six have a broken railing. On each broken one pick \"Try to replace the railing.\" You may fail and cut yourself; just try again until \"You replace the railing with no problems.\" When all six are done, talk to the Dwarf Commander. He asks you to check on Gilob, the guard in the Black Guard watch tower just south of the camp.",
+      "list": [
+        "If you run out of railings, the Dwarf Commander gives you another each time you talk to him."
+      ],
+      "npc": "lawgof2",
+      "stage": "1"
+    },
+    {
+      "title": "Search the watch tower",
+      "text": "Go to the watch tower south of the camp. Climb the ladder to the first floor and then the next ladder to the second floor. There is no one there, only some Dwarf remains. Pick them up (you can only carry one) and take them back to the Dwarf Commander. He realises the goblins have killed Gilob and taken his son, and asks you to find the goblins' base.",
+      "at": [
+        2567,
+        3444,
+        2
+      ],
+      "stage": "2"
+    },
+    {
+      "title": "Find the goblin cave",
+      "text": "Go east to the Fishing Guild. Just south-east of the guild is a Cave Entrance; enter it (\"You cautiously enter the cave.\").",
+      "loc": "mcannoncave",
+      "stage": "3"
+    },
+    {
+      "title": "Rescue Gilob's son",
+      "text": "Make your way through the goblin cave to its far north-western end, where there is a Crate. Search it: inside is a tied-up dwarf child. You untie him and he thanks you and runs off home. To leave, climb over the Mud pile right by where you came in.",
+      "loc": "mcannoncrateboy",
+      "stage": "4"
+    },
+    {
+      "title": "Fix the multicannon",
+      "text": "Talk to the Dwarf Commander again. After thanking you for saving Lollk, he asks you to fix the cannon the Black Guard sent them. Pick \"Ok, I'll see what I can do.\" and he gives you a Tool kit. Go through the door into the shed next to him and Inspect the Broken MultiCannon. Inspect it again to look for the problem, then choose a part to fix. You need to fix all four parts: Pipe, Barrel, Axle and Shaft. Both finding the problem and fixing a part can fail; just keep trying. When all four are fixed, Inspect it once more and you say it seems to be in working order.",
+      "list": [
+        "Pipe",
+        "Barrel",
+        "Axle",
+        "Shaft"
+      ],
+      "loc": "broken_multicannon",
+      "stage": "5-7"
+    },
+    {
+      "title": "Ask about ammunition",
+      "text": "Talk to the Dwarf Commander. He checks the cannon, but does not know what it fires. Pick \"Ok then, just for you!\" and he asks you to visit Nulodion, the Dwarf Cannon Engineer, at the Black Guard base just south of Ice Mountain.",
+      "npc": "lawgof2",
+      "stage": "8"
+    },
+    {
+      "title": "Talk to Nulodion",
+      "text": "Go to the Black Guard base south of Ice Mountain, west of Edgeville. The door to Nulodion's building is now unlocked. Talk to Nulodion; he gives you Nulodion's notes and an Ammo mould to take back.",
+      "npc": "nulodion",
+      "stage": "9"
+    },
+    {
+      "title": "Return to the Dwarf Commander",
+      "text": "Take the notes and the mould back to the Dwarf Commander and talk to him. He takes both and the quest is complete.",
+      "npc": "lawgof2",
+      "stage": "10"
+    }
+  ],
+  "rewards": [
+    "750 Crafting experience",
+    "You can buy a cannon from Nulodion: he quotes 750,000 coins for the full set or 200,000 for each part, and his shop (open only after the quest) also sells ammo moulds and instruction manuals",
+    "You can set up and fire a dwarf multicannon"
+  ],
+  "notes": [
+    "The Dwarf Commander keeps the Ammo mould and the notes. To make cannonballs yourself (Smithing 35, steel bars at a furnace) you need to buy a mould from Nulodion after the quest.",
+    "Fixing each cannon part also gives a tiny amount of Crafting experience.",
+    "If you lose the Tool kit, the Dwarf Commander gives you another. If you lose the notes or the mould before handing them in, Nulodion gives you new ones.",
+    "After the quest, Nulodion will replace a cannon that was lost or stolen while set up, but not one you dropped or gave away.",
+    "The trapdoor at the top of the watch tower's ladder will not open until the Dwarf Commander has sent you there."
+  ],
+  "sources": [
+    "scripts/quests/quest_mcannon/scripts/quest_mcannon.rs2",
+    "scripts/quests/quest_mcannon/scripts/mcannon_journal.rs2",
+    "scripts/quests/quest_mcannon/scripts/npcs/lawgof2.rs2",
+    "scripts/quests/quest_mcannon/scripts/npcs/nulodion.rs2",
+    "scripts/quests/quest_mcannon/scripts/npcs/dwarfchildtw1.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/railings.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/mcannon_cave.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/mcannon_crate.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/mcannon_broken_cannon.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/mcannon_doors.rs2",
+    "scripts/quests/quest_mcannon/scripts/locs/mcannon_ladders.rs2",
+    "scripts/quests/quest_mcannon/scripts/objs/dwarf_remains.rs2",
+    "scripts/quests/quest_mcannon/scripts/cannon_setup.rs2",
+    "scripts/skill_smithing/scripts/smelting/cannonballs.rs2",
+    "scripts/areas/area_falador/configs/dwarven_workshop.inv",
+    "scripts/ladders+stairs/scripts/ladders.rs2"
+  ]
+}

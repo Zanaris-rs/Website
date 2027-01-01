@@ -1,0 +1,62 @@
+{
+  "id": "priest",
+  "summary": "Father Aereck's church graveyard at Lumbridge is haunted by a ghost. Find out why it cannot rest and put it to peace.",
+  "start": { "text": "Talk to Father Aereck in the church next to Lumbridge Castle and pick \"I'm looking for a quest!\".", "npc": "father_aereck" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Be able to survive or outrun a level 13 skeleton in the basement of the Wizards' Tower"]
+  },
+  "items": [],
+  "recommended": ["Some food for the skeleton", "Weapon and armour if you would rather kill the skeleton than run from it"],
+  "enemies": [{ "npc": "skull_skeleton", "note": "Appears and attacks when you pick up the skull. You do not have to kill it." }],
+  "steps": [
+    {
+      "title": "Ask Father Aereck for a quest",
+      "text": "Talk to Father Aereck in the church by Lumbridge Castle and pick \"I'm looking for a quest!\". He asks you to get rid of the ghost in the church graveyard and tells you to see his friend Father Urhney, a hermit living in a shack in the swamp south of Lumbridge.",
+      "npc": "father_aereck",
+      "stage": "0"
+    },
+    {
+      "title": "Get the Ghostspeak amulet from Father Urhney",
+      "text": "Go round the back of Lumbridge Castle, through the woods to the west to get past the fence, and into the eastern part of Lumbridge Swamp to Father Urhney's shack. Talk to him, pick \"Father Aereck sent me to talk to you.\" and then \"He's got a ghost haunting his graveyard.\" He hands you a Ghostspeak amulet.",
+      "npc": "father_urhney",
+      "stage": "1"
+    },
+    {
+      "title": "Talk to the ghost",
+      "text": "Go back to the graveyard next to the church and wear the Ghostspeak amulet. The Restless ghost appears when you open, close or search the coffin in the small building in the graveyard. Talk to it. Pick \"Yep, now tell me what the problem is.\" It tells you a warlock stole its skull and that the warlock lives in the big tower by the sea to the south-west. Without the amulet on, all you hear is \"Wooo\".",
+      "list": [
+        "Other routes that also work: \"Wow, this amulet works!\" then \"Yes, ok. Do you know why you're a ghost?\"",
+        "Avoid \"No, you sound like you're speaking nonsense to me.\" followed by \"No I can't.\", and \"No, you're scary!\": these end the chat without progress"
+      ],
+      "loc": "shutghostcoffin",
+      "stage": "2"
+    },
+    {
+      "title": "Take the skull from the Wizards' Tower basement",
+      "text": "Go to the Wizards' Tower south-west of Lumbridge and climb down to the basement. Pick up the Skull lying there. A level 13 skeleton appears out of nowhere and attacks you; kill it or run. You cannot pick the skull up before the ghost has told you about it.",
+      "at": [3120, 9567, 0],
+      "stage": "3"
+    },
+    {
+      "title": "Put the skull in the coffin",
+      "text": "Take the Skull back to the graveyard. Open the coffin (using the skull on the closed coffin only tells you to open it first), then use the Skull on the open coffin. The ghost vanishes and the quest is complete.",
+      "loc": "shutghostcoffin",
+      "stage": "4"
+    }
+  ],
+  "rewards": ["1,125 Prayer experience"],
+  "notes": [
+    "If you lose the Ghostspeak amulet, talk to Father Urhney again and pick \"I've lost the amulet.\" for a spare.",
+    "Dropping the Skull destroys it (you are asked to confirm). You can pick up another in the basement as long as you do not already have one in your inventory or bank; the skeleton appears again each time.",
+    "The skull cannot be given to the ghost directly; it has to go in the coffin."
+  ],
+  "sources": [
+    "scripts/quests/quest_priest/scripts/quest_priest.rs2",
+    "scripts/quests/quest_priest/scripts/restless_ghost.rs2",
+    "scripts/quests/quest_priest/scripts/priest_journal.rs2",
+    "scripts/areas/area_lumbridge/scripts/father_aereck.rs2",
+    "scripts/areas/area_lumbridge/scripts/father_urhney.rs2"
+  ]
+}

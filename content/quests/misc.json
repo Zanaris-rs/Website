@@ -1,0 +1,169 @@
+{
+  "id": "misc",
+  "summary": "King Vargas of Miscellania has been cursed and can no longer rule. He is looking for a worthy hero to become regent, but first you must make peace with the neighbouring kingdom of Etceteria, marry into the royal family and win over his people.",
+  "start": {
+    "text": "Take the Sailor's longship from the pier in Rellekka to Miscellania, then talk to King Vargas in the throne room on the first floor of the castle. The Guard at the throne room door lets members of the Heroes' Guild through.",
+    "npc": "misc_king_vargas"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": ["hero", "viking"],
+    "other": []
+  },
+  "items": [
+    { "obj": "iron_bar", "count": 1, "note": "For Derrik to make the giant pen nib." },
+    { "obj": "logs", "count": 1, "note": "Normal, oak, willow, maple, yew, magic or achey logs all work." },
+    { "obj": "flowers_waterfall_quest_mixed", "count": 1, "note": "Any flowers. The Flower Girl in Miscellania sells them for 15 coins." },
+    { "obj": "shortbow", "count": 1, "note": "Only if you are male, for Princess Astrid: any strung shortbow or longbow, from normal up to magic." },
+    { "obj": "cake", "count": 1, "note": "Only if you are female, for Prince Brand: a cake or chocolate cake, part of one, or a slice." },
+    { "obj": "gold_ring", "count": 1, "note": "The engagement ring. Gold, sapphire, emerald, ruby or diamond rings or a ring of life work for either; Prince Brand also accepts a dragonstone ring or ring of wealth." },
+    { "obj": "coins", "count": 2000, "note": "Optional: about this much buys enough flowers from the Flower Girl to win the people's support without any skills." }
+  ],
+  "recommended": [
+    "Any of these helps win the people's support: 35 Herblore (weeding the castle herbs, with a sickle worn), 30 Mining (the coal rocks), 40 Fishing with a lobster pot or 35 with a harpoon (the port), or 45 Woodcutting (the maple trees, only after the treaty is signed).",
+    "An iron sickle, sold by Gardener Gunnhild for 15 coins, if you plan to weed herbs."
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Offer to rule Miscellania",
+      "text": "Talk to King Vargas and put yourself forward. He wants you to make peace with Etceteria, and says you must also marry his daughter, Princess Astrid, if you are male, or his son, Prince Brand, if you are female.",
+      "list": ["If I may be so bold..."],
+      "npc": "misc_king_vargas",
+      "stage": "0"
+    },
+    {
+      "title": "Talk to Queen Sigrid",
+      "text": "Go to the neighbouring island of Etceteria and talk to Queen Sigrid on the first floor of her castle. She will make peace if King Vargas recognises Etceteria as a sovereign nation.",
+      "npc": "misc_queen_sigrid",
+      "stage": "10"
+    },
+    {
+      "title": "Report back to the King",
+      "text": "Talk to King Vargas. He will only recognise Etceteria once it changes its insulting national anthem.",
+      "npc": "misc_king_vargas",
+      "stage": "20"
+    },
+    {
+      "title": "Tell the Queen about the anthem",
+      "text": "Talk to Queen Sigrid again. She agrees, but you will have to find a bard to write a new anthem.",
+      "npc": "misc_queen_sigrid",
+      "stage": "30"
+    },
+    {
+      "title": "Get Prince Brand to compose an anthem",
+      "text": "Talk to Prince Brand, in his room on the first floor of the Miscellania castle. He writes an anthem on the spot and gives you a copy: an Awful anthem. If you lose it, he has many more.",
+      "npc": "misc_prince_brand",
+      "stage": "40"
+    },
+    {
+      "title": "Have Advisor Ghrim correct it",
+      "text": "Talk to Advisor Ghrim, beside the King, with the Awful anthem. He rewrites it into a Good anthem. If you lose the good one, bring him another awful copy.",
+      "npc": "misc_advisor_ghrim",
+      "stage": "50"
+    },
+    {
+      "title": "Show the Queen the new anthem",
+      "text": "Talk to Queen Sigrid with the Good anthem. She likes it and gives you a Treaty she has already signed. If you lose it, she makes you another.",
+      "npc": "misc_queen_sigrid",
+      "stage": "60"
+    },
+    {
+      "title": "Give the King the treaty",
+      "text": "Talk to King Vargas with the Treaty. He takes it, but in his cursed form he needs a pen large enough to hold.",
+      "npc": "misc_king_vargas",
+      "stage": "70"
+    },
+    {
+      "title": "Make a giant pen",
+      "text": "Take an iron bar to Derrik, the smith in the north of Miscellania, and choose \"I have a slightly strange request...\". He turns the bar into a Giant nib. Use the nib on some logs to make a Giant pen, then talk to King Vargas with it. He signs the treaty and peace is made.",
+      "list": ["I have a slightly strange request..."],
+      "npc": "misc_smithy",
+      "stage": "80"
+    },
+    {
+      "title": "Court Princess Astrid (male characters)",
+      "text": "You can do this any time after agreeing to rule. Talk to Princess Astrid, in her room on the first floor of the castle. In each round, every conversation brings up one topic; the right answer is listed below (the answers are shuffled and a fourth, nonsense option is always there). A wrong answer just means you try that topic again next time. When everything in a round is done, talk to her once more to move to the next round. Emotes only count while you stand in her room.",
+      "list": [
+        "Round one: \"Archery is a noble art!\", \"Hahahaha!\" and \"He's been very helpful.\"; use flowers on her; do the Dance emote",
+        "Round two: \"I'm quite fond of it myself.\", \"That sounds like a good idea.\" and \"What happened next?\"; use a strung bow on her",
+        "Round three: \"And what a great bard he makes!\", \"I suppose you don't have much opportunity to.\" and \"It's a lovely little country.\"; do the Blow Kiss emote",
+        "Finally use a ring on her and choose Yes to propose"
+      ],
+      "npc": "misc_princess_astrid",
+      "stage": "10-90"
+    },
+    {
+      "title": "Court Prince Brand (female characters)",
+      "text": "You can do this any time after agreeing to rule. Talk to Prince Brand, in his room on the first floor of the castle. In each round, every conversation brings up one topic; the right answer is listed below (the answers are shuffled and a fourth, nonsense option is always there). A wrong answer just means you try that topic again next time. When everything in a round is done, talk to him once more to move to the next round. Emotes only count while you stand in his room.",
+      "list": [
+        "Round one: \"Be still, my heart.\", \"They don't understand your poetry as I do.\" and \"You will be the greatest bard!\"; use flowers on him; do the Cheer or Clap emote",
+        "Round two: \"A much nobler pursuit, to be sure.\", \"How inspiring!\" and \"How poetic.\"; use a cake or slice of cake on him",
+        "Round three: \"That was lovely. I'm touched!\", \"I wouldn't presume to have the skill...\" and \"I'm glad to hear it.\"; do the Blow Kiss emote",
+        "Finally use a ring on him and choose Yes to propose"
+      ],
+      "npc": "misc_prince_brand",
+      "stage": "10-90"
+    },
+    {
+      "title": "Win the support of the people",
+      "text": "Your support starts at 25% and you need 75%. Help the islanders with their work: whatever you gather is handed straight to them, for a tiny amount of experience, and each one raises your support. Advisor Ghrim tells you your current percentage when you ask how to gain the support of the population. Killing the people of Miscellania or stealing from its stalls lowers it. Support does not fall over time until the quest is complete.",
+      "list": [
+        "Weed the herbs in the castle garden for Gardener Gunnhild: 35 Herblore and a sickle worn",
+        "Mine the coal rocks in the north for Miner Magnus; gems you find count double",
+        "Fish at the port for Fisherman Frodi with a lobster pot or harpoon",
+        "Cut the maple trees in the east for Lumberjack Leif, once the treaty is signed",
+        "Buy flowers from the Flower Girl: each purchase has an even chance of raising your support"
+      ],
+      "npc": "misc_advisor_ghrim",
+      "stage": "10-90"
+    },
+    {
+      "title": "Become Regent",
+      "text": "Once the treaty is signed, your proposal has been accepted and at least 75% of the people support you, talk to King Vargas. He has Advisor Ghrim crown you Regent of Miscellania.",
+      "npc": "misc_king_vargas",
+      "stage": "90"
+    }
+  ],
+  "rewards": [
+    "The title of Regent of Miscellania",
+    "Managing the kingdom through Advisor Ghrim: each day your subjects gather coal, maple logs, herbs and fish for you, paid from the royal coffers, which start with 10,000 coins",
+    "A copy of Advisor Ghrim's book on managing the kingdom, if you ask him how to manage it"
+  ],
+  "notes": [
+    "Which royal you court depends on your character's gender when you talk to them. The ring that wins the quest also records it: changing gender afterwards makes your betrothed ask you to change back.",
+    "The royal wedding itself never happens: both Astrid and Brand say no priest can be found.",
+    "Advisor Ghrim says your support is enough from 95 of 127 points, which he shows as 74%, but King Vargas needs 96 (75%). Make sure Ghrim shows at least 75% before going to the King.",
+    "The maple trees and Lumberjack Leif refuse your help until the treaty is signed; the coal rocks and fishing spot need the quest started. Weeding herbs and buying flowers work at any time.",
+    "Once your support reaches 100%, the islanders won't let you help any more.",
+    "The journal's list of helpful skills names only 35 Herblore and 45 Woodcutting."
+  ],
+  "sources": [
+    "scripts/quests/quest_misc/scripts/king_vargas.rs2",
+    "scripts/quests/quest_misc/scripts/queen_sigrid.rs2",
+    "scripts/quests/quest_misc/scripts/advisor_ghrim.rs2",
+    "scripts/quests/quest_misc/scripts/prince_brand.rs2",
+    "scripts/quests/quest_misc/scripts/princess_astrid.rs2",
+    "scripts/quests/quest_misc/scripts/derrik.rs2",
+    "scripts/quests/quest_misc/scripts/misc_door_guard.rs2",
+    "scripts/quests/quest_misc/scripts/misc_quest.rs2",
+    "scripts/quests/quest_misc/scripts/quest_misc.rs2",
+    "scripts/quests/quest_misc/scripts/misc_journal.rs2",
+    "scripts/quests/quest_misc/configs/quest_misc.constant",
+    "scripts/quests/quest_viking/scripts/viking_sailor.rs2",
+    "scripts/minigames/game_managing_miscellania/scripts/managing_miscellania.rs2",
+    "scripts/minigames/game_managing_miscellania/scripts/miscellania_mapzone.rs2",
+    "scripts/areas/area_miscellania/scripts/flower_girl.rs2",
+    "scripts/areas/area_miscellania/scripts/weed_herbs.rs2",
+    "scripts/areas/area_miscellania/scripts/miner_magnus.rs2",
+    "scripts/areas/area_miscellania/scripts/fisherman_frodi.rs2",
+    "scripts/areas/area_miscellania/scripts/lumberjack_leif.rs2",
+    "scripts/areas/area_miscellania/scripts/gardener_gunnhild.rs2",
+    "scripts/areas/area_miscellania/scripts/misc_people.rs2",
+    "scripts/interface_controls/scripts/player_controls.rs2",
+    "scripts/skill_woodcutting/scripts/woodcut.rs2",
+    "scripts/skill_mining/scripts/mining.rs2",
+    "scripts/skill_thieving/scripts/thieving.rs2",
+    "scripts/skill_fishing/scripts/fishing_spots/rarefish.rs2"
+  ]
+}

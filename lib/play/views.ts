@@ -58,6 +58,8 @@ export type ViewKind =
   | "shops"
   /** Drop tables: every monster, who drops an item (`items`), one monster (`key` is its id). */
   | "drops"
+  /** Quest guides: every quest, or one (`key` is its quest tab id). */
+  | "quests"
   /** What it takes to reach a level. */
   | "xpcalc"
   /** Max hits, accuracy and time to kill. */
@@ -282,6 +284,9 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/drops\/items$/, kind: "drops", keep: DROP_KEYS, canon: () => ({ path: "/drops/items", key: "items" }) },
   // A monster's id is the combat calculator's: `goblin-5`, `man-2.2`.
   { test: /^\/drops\/([a-z0-9][a-z0-9-]{0,62}(?:\.\d{1,2})?)$/, kind: "drops", keep: [], canon: (m) => ({ path: `/drops/${m[1]}`, key: m[1] }) },
+  { test: /^\/quests$/, kind: "quests", keep: ["q", "show"], canon: plain("/quests") },
+  // A quest's id is the quest tab's component: `cook`, `troll_love`.
+  { test: /^\/quests\/([a-z][a-z0-9_]{0,40})$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}`, key: m[1] }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
   // The news. A post's slug is its file's (`lib/news/parse.ts`), and `page`
@@ -356,6 +361,7 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   // Most who come want a thing, not a shop.
   shops: "/shops/items",
   drops: "/drops",
+  quests: "/quests",
   xpcalc: "/calculators/xp",
   combatcalc: "/calculators/combat",
 };
@@ -439,6 +445,8 @@ export function nameOfView(address: string): string {
       return "Shops";
     case "drops":
       return "Drop tables";
+    case "quests":
+      return "Quests";
     case "map":
       return "Map";
     case "xpcalc":

@@ -1,0 +1,121 @@
+{
+  "id": "itgronigen",
+  "summary": "The Observatory professor's telescope has been tampered with by the family of goblins living nearby, and it needs new parts before anyone can look at the stars again.",
+  "start": {
+    "text": "Talk to the Observatory professor in the Observatory reception, south-west of Ardougne.",
+    "npc": "observatory_professor"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [
+    {
+      "obj": "woodplank",
+      "count": 3,
+      "note": "Planks lie on the ground at the Barbarian Outpost, north-east of Ardougne, as the assistant suggests."
+    },
+    {
+      "obj": "bronze_bar",
+      "count": 1,
+      "note": "Smelt a copper ore and a tin ore at a furnace."
+    },
+    {
+      "obj": "molten_glass",
+      "count": 1,
+      "note": "The professor gives it back to you later, so you only need one."
+    }
+  ],
+  "recommended": [
+    "Some food. The Goblin guard (level 42) attacks you at the Keep gate, and most of the chests in the cavern hold a poisonous spider.",
+    "An antipoison, or pick up the one from the chest that contains antipoison."
+  ],
+  "enemies": [
+    {
+      "npc": "goblin_guard",
+      "note": "Stands at the Keep gate and attacks you when you go through it."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to the professor",
+      "text": "Talk to the Observatory professor. Choose \"I'd like to have a look through that telescope.\" and then \"Sounds interesting, what can I do for you?\". He needs wood for a new tripod, bronze for a new tube and glass for a new lens, starting with three planks. His Observatory assistant, in the same building, gives hints for each part if you get stuck.",
+      "npc": "observatory_professor",
+      "stage": "0"
+    },
+    {
+      "title": "Bring three planks",
+      "text": "Give the professor three planks by talking to him (or using a plank on him). Noted planks are refused.",
+      "npc": "observatory_professor",
+      "stage": "1"
+    },
+    {
+      "title": "Bring a bronze bar",
+      "text": "Give the professor a bronze bar.",
+      "npc": "observatory_professor",
+      "stage": "2"
+    },
+    {
+      "title": "Bring some molten glass",
+      "text": "Give the professor a piece of molten glass. He then realises he cannot shape the lens without his lens mould, and asks you to find it. The assistant suspects the goblins have hidden it.",
+      "npc": "observatory_professor",
+      "stage": "3"
+    },
+    {
+      "title": "Find the Keep key",
+      "text": "Climb down the ladder in the reception into the goblins' cavern. Head south and follow the cavern down its east side to the chest in the far south-east corner. Open it and search it to find the Keep key. The cavern has nine other chests: most of them hold a poisonous spider that attacks and poisons you, one holds a dose of antipoison and two are empty.",
+      "loc": "loc_2197",
+      "stage": "4"
+    },
+    {
+      "title": "Get the lens mould",
+      "text": "Go to the Keep gate in the west of the cavern, where the Goblin guard stands. Use the Keep key on the gate (it is locked from this side). The gate unlocks for good and the key is thrown away, and the Goblin guard attacks. In the small room beyond, search the sack to find the Lens mould.",
+      "loc": "loc_2212",
+      "stage": "4"
+    },
+    {
+      "title": "Show the professor the mould",
+      "text": "Go back up the ladder and give the professor the Lens mould. He admits his crafting is not good enough, gives you back the molten glass and tells you to make the lens yourself. You need a free inventory space for the glass.",
+      "npc": "observatory_professor",
+      "stage": "4"
+    },
+    {
+      "title": "Make the lens and hand it over",
+      "text": "Use the molten glass on the Lens mould to make a Lens. Give the Lens to the professor. He takes the mould back and tells you to meet him at the Observatory.",
+      "npc": "observatory_professor",
+      "stage": "5"
+    },
+    {
+      "title": "Look through the telescope",
+      "text": "Climb down the reception ladder again and walk through the cavern to the ladder in its east part, north of the Keep key chest. Climb up it into the Observatory. With the professor standing nearby, look through the telescope. Pick either \"I can see a constellation.\" or \"What am I looking at?\". He tells you which constellation you saw and gives you your reward.",
+      "loc": "telescope",
+      "stage": "6"
+    }
+  ],
+  "rewards": [
+    "2,250 Crafting experience",
+    "An Uncut sapphire",
+    "One extra reward, depending on the constellation you saw: Capricorn 875 Strength experience; Virgo 875 Defence experience; Leo 875 Hitpoints experience; Aries 875 Attack experience; Libra 3 law runes; Aquarius 25 water runes; Scorpio Weapon poison; Sagittarius a Maple longbow; Gemini a Black 2h sword; Pisces 3 tuna; Taurus a Super strength(1) potion; Cancer an Amulet of defence",
+    "Afterwards, the Observatory assistant gives you a Jug of wine when you next talk to him.",
+    "The Spirit of Scorpius, at Scorpius's grave north-east of the Observatory, will talk to you. Choose \"I seek your wisdom.\" and he gives you an Unholy mould, and he will later bless an Unpowered symbol for you."
+  ],
+  "notes": [
+    "The constellation is picked at random each time you look through the telescope. Nothing is given until you answer the professor, so if you close the window without answering, you can look again and get a different constellation.",
+    "The telescope does nothing for the quest unless the professor is standing near it.",
+    "The professor says you need crafting skill to make the lens, but the scripts do not check any Crafting level.",
+    "You can only carry one Lens mould and one Keep key at a time, and once the Keep gate has been unlocked you no longer need the key.",
+    "After the quest, chaos druids can also drop the Unholy mould."
+  ],
+  "sources": [
+    "scripts/quests/quest_itgronigen/scripts/quest_itgronigen.rs2",
+    "scripts/quests/quest_itgronigen/scripts/observatory_professor.rs2",
+    "scripts/quests/quest_itgronigen/scripts/observatory_assistant.rs2",
+    "scripts/quests/quest_itgronigen/scripts/spirit_of_scorpius.rs2",
+    "scripts/quests/quest_itgronigen/scripts/goblin_guard.rs2",
+    "scripts/quests/quest_itgronigen/scripts/itgronigen_journal.rs2",
+    "scripts/quests/quest_itgronigen/configs/quest_itgronigen.constant",
+    "scripts/drop tables/scripts/chaos_druid.rs2",
+    "maps/m37_147.jm2"
+  ]
+}

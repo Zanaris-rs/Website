@@ -1,0 +1,103 @@
+{
+  "id": "tree",
+  "summary": "The tree gnomes' village is protected by a Spirit Tree and its three orbs, but General Khazard's troops have seized one of the orbs on the battlefield. King Bolren asks you to win it back.",
+  "start": { "text": "Find your way through the Tree Gnome maze, west of Port Khazard, and talk to King Bolren at its centre.", "npc": "king_bolren" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Must be able to defeat the level 112 Khazard warlord"]
+  },
+  "items": [
+    { "obj": "logs", "count": 6, "note": "Normal logs, for Commander Montai." }
+  ],
+  "recommended": ["Strong armour, a good weapon and plenty of food for the warlord", "Food for the battlefield: the gnomes' catapult fire and the Khazard troopers (level 19) can hurt you"],
+  "enemies": [
+    { "npc": "khazard_commander", "note": "Level 48. Attacks you when you climb into the stronghold and when you open or search the chest." },
+    { "npc": "khazard_warlord", "note": "Level 112, north-west of the battlefield. Carries the other orbs." }
+  ],
+  "steps": [
+    {
+      "title": "Offer King Bolren your help",
+      "text": "Make your way through the maze to King Bolren by the Spirit Tree in the middle of the village. Pick \"Can I help at all?\" and then \"I would be glad to help.\" His assistant Elkoy then leads you straight back out of the maze. From now on Elkoy, at the maze entrance and inside the village, will take you through the maze whenever you ask.",
+      "npc": "king_bolren",
+      "stage": "0"
+    },
+    {
+      "title": "Report to Commander Montai",
+      "text": "Go north of the maze to the battlefield and talk to Commander Montai. He asks for six loads of normal logs to rebuild the battlements. Pick \"Ok, I'll gather some wood.\"",
+      "npc": "commander_montai",
+      "stage": "1"
+    },
+    {
+      "title": "Give Montai six logs",
+      "text": "Bring six normal Logs to Commander Montai and talk to him. He takes them all at once; with fewer than six he takes none.",
+      "npc": "commander_montai",
+      "stage": "2"
+    },
+    {
+      "title": "Agree to find the trackers",
+      "text": "Talk to Commander Montai again. He needs the coordinates of the Khazard stronghold for the ballista and has sent out three tracker gnomes. Pick \"I'll try my best.\"",
+      "npc": "commander_montai",
+      "stage": "3"
+    },
+    {
+      "title": "Get the coordinates from the three gnomes",
+      "text": "Find the three tracker gnomes on the battlefield; each is called simply Gnome. One tells you the height coordinate is 4. One, held prisoner inside the Khazard stronghold, can be spoken to through the bars and tells you the y coordinate is 5. The third has lost his mind and speaks in riddles (\"More than me, less than our feet\"): the x coordinate is 3.",
+      "list": ["Height coordinate: 4", "x coordinate: 3", "y coordinate: 5"],
+      "stage": "4"
+    },
+    {
+      "title": "Fire the ballista",
+      "text": "Go to the ballista by Commander Montai's camp and pick Fire. Enter the coordinates in the order the game asks for them. On a direct hit the front of the Khazard stronghold is reduced to rubble; if you miss you can simply fire again.",
+      "list": ["Height-coordinate: 0004", "X-coordinate: 0003", "Y-coordinate: 0005"],
+      "loc": "catabow",
+      "stage": "4"
+    },
+    {
+      "title": "Take the orb from the stronghold",
+      "text": "Climb over the Crumbled wall on the south side of the Khazard stronghold. The Khazard commander attacks you. Go up to the first floor, open the chest and search it to find the Orb of protection. The commander attacks again if he is nearby.",
+      "loc": "chestclosed_khazard",
+      "stage": "5"
+    },
+    {
+      "title": "Return the orb to King Bolren",
+      "text": "Take the Orb of protection back to King Bolren (Elkoy at the maze entrance will take you to the village). Khazard's men have raided the village and taken the other two orbs north of the stronghold. Pick \"I will find the warlord and bring back the orbs.\" He keeps the first orb and Elkoy leads you out of the maze.",
+      "npc": "king_bolren",
+      "stage": "6"
+    },
+    {
+      "title": "Kill the Khazard warlord",
+      "text": "Go north-west of the battlefield and find the Khazard warlord (level 112). Talking to him or attacking him starts the fight. When he dies you search his satchel and find the Orbs of protection. If they drop to the ground instead, pick them up.",
+      "npc": "khazard_warlord",
+      "stage": "7"
+    },
+    {
+      "title": "Give the orbs to King Bolren",
+      "text": "Take the Orbs of protection back to King Bolren and talk to him. The gnomes chant as he places the orbs in the branches of the Spirit Tree, and he gives you a Gnome amulet.",
+      "npc": "king_bolren",
+      "stage": "8"
+    }
+  ],
+  "rewards": [
+    "11,450 Attack experience",
+    "Gnome amulet (+13 stab, slash and crush defence)",
+    "Use of the spirit trees: the Spirit Tree in the village and the young spirit trees take you to the Battlefield of Khazard, the forest north of Varrock and the Gnome Stronghold"
+  ],
+  "notes": [
+    "The ballista coordinates are fixed in these scripts (height 4, x 3, y 5) for everyone, and you do not actually have to talk to the gnomes before firing.",
+    "If you lose the Gnome amulet, talk to King Bolren and he gives you another.",
+    "If you lose the first Orb of protection before handing it in, search the stronghold chest again.",
+    "The tree in the Gnome Stronghold only talks to you once you have also finished The Grand Tree."
+  ],
+  "sources": [
+    "scripts/quests/quest_tree/scripts/quest_tree.rs2",
+    "scripts/quests/quest_tree/scripts/khazard_warlord.rs2",
+    "scripts/quests/quest_tree/scripts/tracker_gnome.rs2",
+    "scripts/quests/quest_tree/scripts/tree_journal.rs2",
+    "scripts/quests/quest_tree/configs/gnome_battlefield.npc",
+    "scripts/areas/area_gnome/scripts/king_bolren.rs2",
+    "scripts/areas/area_gnome/scripts/commander_montai.rs2",
+    "scripts/areas/area_gnome/scripts/elkoy.rs2",
+    "scripts/areas/area_gnome/scripts/spirit_tree.rs2"
+  ]
+}

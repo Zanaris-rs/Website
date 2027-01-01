@@ -1,0 +1,191 @@
+import { mapHref } from "@/lib/map/areas";
+import { MAP_LABELS } from "@/lib/map/labels";
+import { SKILLS } from "@/lib/skills/icons";
+
+import table from "./quests.json";
+
+/**
+ * The quest guides, behind `/quests` and the Quests tool.
+ *
+ * `quests.json` is written by `npm run quests:update` (`scripts/quests.ts`)
+ * from the hand-written guides in `content/quests/<id>.json`. The name,
+ * quest points, members flag and order come from the game's own quest tab
+ * and `count_questpoints`; every place a guide names was checked against the
+ * map, and every item against the item list, when the file was written.
+ *
+ * Pure: no database, no React.
+ */
+
+export type Spot = readonly [number, number, number];
+
+export type Step = {
+  readonly title: string;
+  readonly text: string;
+  readonly list?: readonly string[];
+  /** Where it happens, when it happens in one place. */
+  readonly at?: Spot;
+  /** Who stands there, when it is a person. */
+  readonly who?: string;
+  /** The quest's varp while this is the next thing to do. */
+  readonly stage?: string;
+  /** A picture from the game, under `/img/quests/`. */
+  readonly shot?: string;
+  readonly shotAlt?: string;
+};
+
+export type Quest = {
+  /** The quest tab's component: `cook`, `fortress`. */
+  readonly id: string;
+  readonly name: string;
+  readonly members: boolean;
+  readonly points: number;
+  readonly varp: string;
+  readonly done: number;
+  /** Everything below is missing for a quest with no guide yet. */
+  readonly summary?: string;
+  readonly start?: { readonly text: string; readonly at: Spot | null; /** A picture of the place, under `/img/quests/`. */ readonly shot?: string };
+  readonly skills?: readonly { readonly skill: string; readonly level: number; readonly note?: string }[];
+  readonly quests?: readonly string[];
+  readonly other?: readonly string[];
+  readonly items?: readonly { readonly id: number; readonly name: string; readonly count: number; readonly note?: string }[];
+  readonly recommended?: readonly string[];
+  readonly enemies?: readonly { readonly name: string; readonly level: number; readonly calc?: string; readonly note?: string }[];
+  readonly steps?: readonly Step[];
+  readonly rewards?: readonly string[];
+  readonly notes?: readonly string[];
+  readonly sources?: readonly string[];
+};
+
+type Raw = { content: string; quests: Quest[] };
+const RAW = table as unknown as Raw;
+
+/** The content commit the guides were checked against. */
+export const CONTENT_SHA: string = RAW.content;
+
+/** In the quest tab's order: the free quests, then the members'. */
+export const QUESTS: readonly Quest[] = RAW.quests;
+
+const BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
+
+export const TOTAL_POINTS = QUESTS.reduce((sum, q) => sum + q.points, 0);
+
+export function questById(id: string): Quest | null {
+  return BY_ID.get(id) ?? null;
+}
+
+export function questHref(q: Pick<Quest, "id">): string {
+  return `/quests/${q.id}`;
+}
+
+/** The quests that need this one done first. */
+export function unlocks(id: string): Quest[] {
+  return QUESTS.filter((q) => q.quests?.includes(id));
+}
+
+/** Every quest that must be done before this one, the ones those need included, nearest first. */
+export function chainOf(id: string): Quest[] {
+  const seen = new Set<string>();
+  const out: Quest[] = [];
+  const visit = (from: string) => {
+    for (const need of questById(from)?.quests ?? []) {
+      if (seen.has(need)) continue;
+      seen.add(need);
+      const q = questById(need);
+      if (q) out.push(q);
+      visit(need);
+    }
+  };
+  visit(id);
+  return out;
+}
+
+/** "Crafting", from the guide's "crafting". */
+export function skillName(skill: string): string {
+  return SKILLS.find((s) => s.name.toLowerCase() === skill)?.name ?? skill;
+}
+
+/** The stat id the icons go by. */
+export function skillStat(skill: string): number | null {
+  return SKILLS.find((s) => s.name.toLowerCase() === skill)?.id ?? null;
+}
+
+/** The map at a step's place. */
+export function spotHref([x, z]: Spot): string {
+  return mapHref({ at: { x, z, zoom: 8 } });
+}
+
+const FLOORS = ["", "first floor", "second floor", "top floor"];
+
+/** The nearest small place name, as the drop tables find one (not imported, to keep their table out of this bundle). */
+function placeNear(x: number, z: number): string | null {
+  const under = z >= 6400;
+  const surface = under ? z - 6400 : z;
+  let best: { name: string; d: number } | null = null;
+  for (const label of MAP_LABELS) {
+    if (label.size > 1) continue;
+    const d = Math.max(Math.abs(label.x - x), Math.abs(label.z - surface));
+    if (!best || d < best.d) best = { name: label.name, d };
+  }
+  if (!best || best.d > 120) return null;
+  return `${under ? "under" : "near"} ${best.name}`;
+}
+
+/** "near Lumbridge", "near Varrock, first floor", or the numbers when nothing is named near. */
+export function spotText([x, z, level]: Spot): string {
+  const place = placeNear(x, z) ?? `at ${x}, ${z}`;
+  return level > 0 ? `${place}, ${FLOORS[level]}` : place;
+}
+
+/** The script on GitHub at the checked commit; a `path:40` source links to line 40. */
+export function scriptLink(src: string): string {
+  const [, file, line] = /^(.*?)(?::(\d+))?$/.exec(src)!;
+  return `https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/${encodeURI(file)}${line ? `#L${line}` : ""}`;
+}
+
+/** A short line of what a quest asks for before it starts. */
+export function needsText(q: Quest): string {
+  const parts: string[] = [];
+  for (const s of q.skills ?? []) parts.push(`${s.level} ${skillName(s.skill)}`);
+  const quests = q.quests?.length ?? 0;
+  if (quests) parts.push(quests === 1 ? `${questById(q.quests![0])?.name ?? q.quests![0]}` : `${quests} quests`);
+  return parts.join(", ");
+}
+
+/* --- the list ------------------------------------------------------------- */
+
+export type QuestFilter = {
+  readonly query: string;
+  /** "free", "members" or "" for both. */
+  readonly show: "" | "free" | "members";
+};
+
+export function parseQuestFilter(params: Record<string, string | string[] | undefined>): QuestFilter {
+  const one = (key: string) => {
+    const v = params[key];
+    return (Array.isArray(v) ? v[0] : v) ?? "";
+  };
+  const show = one("show");
+  return { query: one("q").trim().slice(0, 64), show: show === "free" || show === "members" ? show : "" };
+}
+
+export function questsHref(f: Partial<QuestFilter>): string {
+  const params = new URLSearchParams();
+  if (f.query) params.set("q", f.query);
+  if (f.show) params.set("show", f.show);
+  const text = params.toString();
+  return text ? `/quests?${text}` : "/quests";
+}
+
+const fold = (text: string) => text.toLowerCase().replace(/[’']/g, "").replace(/&/g, "and");
+
+/** Quests whose name, start or summary has every word typed; a skill name finds the quests that need it. */
+export function searchQuests(f: QuestFilter): Quest[] {
+  const words = fold(f.query).split(/\s+/).filter(Boolean);
+  return QUESTS.filter((q) => {
+    if (f.show === "free" && q.members) return false;
+    if (f.show === "members" && !q.members) return false;
+    if (words.length === 0) return true;
+    const hay = fold([q.name, q.start?.text ?? "", q.summary ?? "", ...(q.skills ?? []).map((s) => s.skill)].join(" "));
+    return words.every((w) => hay.includes(w));
+  });
+}

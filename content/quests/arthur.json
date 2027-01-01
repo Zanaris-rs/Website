@@ -1,0 +1,125 @@
+{
+  "id": "arthur",
+  "summary": "Merlin has been trapped inside a giant magical crystal. King Arthur will make you a Knight of the Round Table if you can set him free.",
+  "start": { "text": "Talk to King Arthur in Camelot Castle, north-west of Catherby.", "npc": "king_arthur" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": ["Must be able to defeat Sir Mordred (level 39)."]
+  },
+  "items": [
+    { "obj": "bread", "count": 1, "note": "For a test set by the Lady of the Lake." },
+    { "obj": "insect_repellent", "count": 1, "note": "One lies in a house in Catherby. Needed to get wax from a beehive." },
+    { "obj": "bucket_empty", "count": 1, "note": "To carry the wax. Must be empty." },
+    { "obj": "tinderbox", "count": 1, "note": "To light the black candle." },
+    { "obj": "bat_bones", "count": 1, "note": "Dropped by Giant bats." }
+  ],
+  "recommended": [
+    "Armour and food for the fight with Sir Mordred and the renegade knights in his fortress",
+    "The magic words are on an altar in the Wilderness, so take nothing you cannot afford to lose"
+  ],
+  "enemies": [
+    { "npc": "sir_mordred", "note": "Level 39. When you beat him, Morgan Le Faye appears and begs you to spare him." }
+  ],
+  "steps": [
+    {
+      "title": "Talk to King Arthur",
+      "text": "Talk to King Arthur in Camelot Castle and tell him you want to join the Round Table. He explains that Merlin is trapped in a crystal upstairs in his tower.",
+      "list": ["I want to become a Knight of the Round Table!"],
+      "npc": "king_arthur",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Sir Gawain",
+      "text": "Talk to Sir Gawain on the ground floor of the castle and ask how Merlin got trapped. He blames Morgan Le Faye, who lives in a stronghold to the south guarded by renegade knights led by Sir Mordred.",
+      "list": ["Do you know how Merlin got trapped?"],
+      "npc": "sir_gawain",
+      "stage": "1"
+    },
+    {
+      "title": "Ask Sir Lancelot",
+      "text": "Go up to the first floor and talk to Sir Lancelot. Ask him how to get into the stronghold. He tells you the fortress gets all its deliveries by boat from Catherby.",
+      "list": ["Any ideas on how to get into Morgan Le Faye's stronghold?"],
+      "npc": "sir_lancelot",
+      "stage": "2"
+    },
+    {
+      "title": "Stow away in Arhein's crate",
+      "text": "Go to the docks in Catherby, where Arhein keeps his ship and crates. Search the empty crate and choose to hide inside it. You are carried aboard the ship and unloaded on the jetty at Mordred's fortress. Choose to climb out of the crate. The front doors of the fortress are locked from outside, so this is the only way in.",
+      "list": ["Would you like to hide inside the crate? Yes."],
+      "loc": "merlincrate_empty",
+      "stage": "3"
+    },
+    {
+      "title": "Defeat Sir Mordred",
+      "text": "Make your way up to the second floor of the fortress and attack Sir Mordred. When you beat him, Morgan Le Faye appears and begs you to spare her son. Tell her you will if she tells you how to free Merlin. She explains that you must drop bat bones on a magic symbol near the crystal while holding a lit black candle to summon the spirit Thrantax, bind him with magic words found on a chaos altar, and shatter the crystal with Excalibur, which the Lady of the Lake has.",
+      "list": ["Tell me how to untrap Merlin and I might."],
+      "npc": "sir_mordred",
+      "stage": "3"
+    },
+    {
+      "title": "Get a black candle",
+      "text": "Back in Catherby, talk to the Candle maker and ask for a black candle. He will make one if you bring him a bucket full of wax. Pick up the Insect repellent in Catherby and use it on one of the beehives west of Catherby so the bees leave, then use your empty bucket on the hive to collect a Bucket of wax. Trying to take wax without the repellent gets you stung. Take the wax back to the Candle maker for an unlit black candle.",
+      "list": ["Have you got any black candles?"],
+      "npc": "candle_maker",
+      "stage": "4"
+    },
+    {
+      "title": "Read the magic words",
+      "text": "Go to the chaos altar in the Wilderness north of Varrock (about level 12 Wilderness) and search it. The inscription reads 'Snarthon Candtrick Termanto'. You must search the altar yourself; the game will not let you summon the spirit until you have.",
+      "loc": "thrantaxaltar",
+      "stage": "4"
+    },
+    {
+      "title": "Earn Excalibur",
+      "text": "Talk to the Lady of the Lake by the lake at Taverley and ask for Excalibur. She sets you a test: go to the upstairs room of the jeweller's shop in Port Sarim. When you open the jeweller's door, a beggar asks for bread. Give him a loaf and he turns into the Lady of the Lake, who hands you Excalibur. If you had no bread, open the door again to find the beggar and talk to him.",
+      "list": ["I seek the sword Excalibur.", "Yes certainly."],
+      "npc": "ladyofthelake",
+      "stage": "4"
+    },
+    {
+      "title": "Summon and bind Thrantax",
+      "text": "Light the black candle with your tinderbox. Go to the magic symbol, a star in a ring of stone pillars in Camelot, stand on it holding the lit candle and drop the bat bones. Thrantax appears. Choose the words from the altar. The three choices are shown in a random order, so read them carefully. Thrantax weakens the crystal so that Excalibur can break it.",
+      "list": ["Snarthon Candtrick Termanto"],
+      "loc": "merlin_star",
+      "stage": "4"
+    },
+    {
+      "title": "Shatter the crystal",
+      "text": "Climb to the second floor of Merlin's tower in Camelot Castle and use Excalibur on the giant crystal. It shatters and Merlin is free.",
+      "loc": "merlins_crystal",
+      "stage": "5"
+    },
+    {
+      "title": "Claim your reward",
+      "text": "Talk to King Arthur and tell him you have freed Merlin. He makes you a Knight of the Round Table.",
+      "npc": "king_arthur",
+      "stage": "6"
+    }
+  ],
+  "rewards": [
+    "Excalibur, which you keep",
+    "You become a Knight of the Round Table"
+  ],
+  "notes": [
+    "This quest gives no experience.",
+    "If you choose the wrong words at the symbol, your lit black candle is used up and Thrantax attacks you. You need to get another bucket of wax and a new candle from the Candle maker.",
+    "If you tell Morgan Le Faye 'No. He deserves to die.' or 'Ok then.', you learn nothing and must beat Sir Mordred again to get another chance.",
+    "The Candle maker only offers black candles after Morgan Le Faye has told you what you need, and the Lady of the Lake only offers Excalibur after that point too.",
+    "To leave the fortress, search the empty crate inside it to be shipped back to Catherby.",
+    "If you lose Excalibur after the quest, the Lady of the Lake will give you another for 500 coins."
+  ],
+  "sources": [
+    "scripts/quests/quest_arthur/scripts/quest_arthur.rs2",
+    "scripts/quests/quest_arthur/scripts/arthur_journal.rs2",
+    "scripts/quests/quest_arthur/scripts/sir_mordred.rs2",
+    "scripts/quests/quest_arthur/scripts/beggar.rs2",
+    "scripts/areas/area_camelot/scripts/king_arthur.rs2",
+    "scripts/areas/area_camelot/scripts/sir_gawain.rs2",
+    "scripts/areas/area_camelot/scripts/sir_lancelot.rs2",
+    "scripts/areas/area_catherby/scripts/arhein.rs2",
+    "scripts/areas/area_catherby/scripts/candle_maker.rs2",
+    "scripts/areas/area_taverly/scripts/lady_of_the_lake.rs2",
+    "scripts/areas/area_seers/scripts/bees.rs2"
+  ]
+}

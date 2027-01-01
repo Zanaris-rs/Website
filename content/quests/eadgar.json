@@ -1,0 +1,163 @@
+{
+  "id": "eadgar",
+  "summary": "Sanfew the druid needs goutweed for the ritual to purify the stone circle, but only the trolls still have any. Mad Eadgar, the hermit who lives at the top of Trollheim, has a plan to trick the trolls' cook into giving up his secret.",
+  "start": { "text": "Talk to Sanfew on the first floor of his house in Taverley and ask if he has any more work for you.", "npc": "sanfew" },
+  "requirements": {
+    "skills": [
+      { "skill": "herblore", "level": 31, "note": "Checked by Sanfew before he gives you the quest, and needed to mix the troll potion." }
+    ],
+    "quests": ["druid", "death", "troll"],
+    "other": []
+  },
+  "items": [
+    { "obj": "logs", "count": 1, "note": "Any ordinary kind of log will do." },
+    { "obj": "raw_chicken", "count": 5, "note": "" },
+    { "obj": "grain", "count": 10, "note": "" },
+    { "obj": "pineapple_chunks", "count": 1, "note": "To make alco-chunks for catching the parrot." },
+    { "obj": "vodka", "count": 1, "note": "Gin, brandy or whisky also work if you use the pineapple chunks on the bottle." },
+    { "obj": "ranarrvial", "count": 1, "note": "A ranarr potion (unfinished), for the troll potion." },
+    { "obj": "pestle_and_mortar", "count": 1, "note": "To grind the dried troll thistle." }
+  ],
+  "recommended": [
+    "A tinderbox and logs, to dry the troll thistle over a fire",
+    "Food for the climb up Trollheim",
+    "Teleports back to Taverley and Ardougne"
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Agree to find goutweed",
+      "text": "Talk to Sanfew on the first floor of his house in Taverley and ask for more work. He asks you to find goutweed, a herb only the trolls still know where to find, and suggests his friend Eadgar may help.",
+      "list": ["Have you any more work for me, to help reclaim the circle?", "I'll do it."],
+      "npc": "sanfew",
+      "stage": "0"
+    },
+    {
+      "title": "Ask Eadgar about goutweed",
+      "text": "Climb to Mad Eadgar's home at the top of Trollheim and tell him you need goutweed. He tells you to ask one of the troll cooks.",
+      "list": ["I need to find some goutweed."],
+      "at": [2890, 10086, 2],
+      "stage": "10"
+    },
+    {
+      "title": "Talk to the troll cook",
+      "text": "Go to the kitchen on the first floor of the Troll Stronghold and talk to Burntmeat, the troll cook. He won't give away his secret, but promises a reward if you bring him a tasty human for his stew. You can talk to him before Eadgar if you like.",
+      "npc": "eadgar_troll_chief_cook",
+      "stage": "10-15"
+    },
+    {
+      "title": "Eadgar's plan",
+      "text": "Go back to Eadgar and tell him what the cook said. He has a plan, and the first thing he needs is a parrot from the zoo in Ardougne.",
+      "at": [2890, 10086, 2],
+      "stage": "20-25"
+    },
+    {
+      "title": "Catch a parrot",
+      "text": "At Ardougne zoo, talk to Parroty Pete by the new parrot aviary. You must hear two of his answers, one per conversation: ask 'When did you add it?' (someone replaced the parrots' water with vodka) and, talking to him again, 'What do you feed them?' (their favourite is pineapple chunks). Only then can you use pineapple chunks on a bottle of vodka, gin, brandy or whisky to make alco-chunks. Use the alco-chunks on the aviary hatch to catch a drunk parrot.",
+      "list": ["When did you add it?", "What do you feed them?"],
+      "npc": "eadgar_zoo_keeper_aviary",
+      "stage": "30"
+    },
+    {
+      "title": "Show Eadgar the parrot",
+      "text": "Bring the parrot to Eadgar. He explains the plan: a scarecrow made from logs and ten sheaves of grain, dressed in dirty clothes, stuffed with five raw chickens, and voiced by the parrot. First the parrot has to learn what trolls expect a human to sound like.",
+      "at": [2890, 10086, 2],
+      "stage": "30"
+    },
+    {
+      "title": "Hide the parrot",
+      "text": "Use the parrot on the torture rack in the Troll Stronghold prison to hide it there.",
+      "loc": "eadgar_rack",
+      "stage": "50"
+    },
+    {
+      "title": "Get some dirty clothes",
+      "text": "Tell Eadgar you hid the parrot; he then asks for the scarecrow materials. For the dirty clothes, Tegid is doing his laundry outdoors in Taverley (Sanfew will point you to him). Talk to him, ask for a robe, and persuade him. He only gives you a robe once you have told Eadgar about the parrot.",
+      "list": ["Sanfew won't be happy...", "You'll give me those robes right now..."],
+      "npc": "eadgar_druid_washing",
+      "stage": "60-70"
+    },
+    {
+      "title": "Give Eadgar the materials",
+      "text": "Bring Eadgar the logs, five raw chickens, ten sheaves of grain and the dirty robe. You can hand them over over several visits; he takes what you have each time and tells you what is still missing.",
+      "at": [2890, 10086, 2],
+      "stage": "70"
+    },
+    {
+      "title": "Make the troll potion",
+      "text": "Eadgar now wants a troll truth potion. Pick troll thistle on the mountainside near Trollheim, dry it over a fire, grind it with a pestle and mortar, and add it to a ranarr potion (unfinished). This needs Herblore 31. Dropped thistle withers away, so pick more if you drop it.",
+      "npc": "eadgar_troll_thistle",
+      "stage": "80"
+    },
+    {
+      "title": "Give Eadgar the potion",
+      "text": "Give the troll potion to Eadgar. He asks you to fetch the parrot back.",
+      "list": ["I've got the troll truth potion."],
+      "at": [2890, 10086, 2],
+      "stage": "80"
+    },
+    {
+      "title": "Fetch the parrot",
+      "text": "Search the torture rack in the troll prison to take the parrot back.",
+      "loc": "eadgar_rack",
+      "stage": "85"
+    },
+    {
+      "title": "Collect the fake man",
+      "text": "Bring the parrot to Eadgar. He finishes the scarecrow and gives you a fake man. If you lose it, he gives you another.",
+      "at": [2890, 10086, 2],
+      "stage": "86"
+    },
+    {
+      "title": "Feed the cook",
+      "text": "Give the fake man to Burntmeat in the troll kitchen (talk to him or use it on him). He rewards you with a piece of burnt meat. Ask him where to get goutweed: the key to the storeroom is hidden in a fake bottom of the kitchen drawers.",
+      "list": ["So, where can I get some goutweed?"],
+      "npc": "eadgar_troll_chief_cook",
+      "stage": "87"
+    },
+    {
+      "title": "Find the storeroom key",
+      "text": "Open the drawers in the troll kitchen and search them to find the storeroom key.",
+      "loc": "eadgar_kitchen_drawers",
+      "stage": "90"
+    },
+    {
+      "title": "Take the goutweed",
+      "text": "Use the key to unlock the storeroom door on the ground floor of the stronghold. Inside, search the crates for goutweed. The sleeping guard wakes up when you take it and knocks you out, dumping you outside the storeroom, but you keep the goutweed. Patrolling guards do the same if they catch you in their path.",
+      "loc": "eadgar_crate_goutweed",
+      "stage": "100"
+    },
+    {
+      "title": "Bring the goutweed to Sanfew",
+      "text": "Talk to Sanfew in Taverley while carrying the goutweed.",
+      "list": ["I have some goutweed!"],
+      "npc": "sanfew",
+      "stage": "100"
+    }
+  ],
+  "rewards": [
+    "11,000 Herblore experience",
+    "The Trollheim Teleport spell",
+    "Sanfew will swap any further goutweed you bring him for random herbs"
+  ],
+  "notes": [
+    "The parrot can be caught before you are asked for it. Once you have shown it to Eadgar you cannot catch another at the zoo; if you lose it, Eadgar has caught it and gives it back.",
+    "Using plain pineapple chunks on the hatch loses the chunks; the parrot is too quick to catch without alcohol.",
+    "Parroty Pete makes you take off a greegree before he will talk to you.",
+    "Each time you are knocked out by a troll guard you take up to 6 damage.",
+    "Troll thistle grows again nearby after you pick it, at one of five spots on the slope."
+  ],
+  "sources": [
+    "scripts/quests/quest_eadgar/scripts/quest_eadgar.rs2",
+    "scripts/quests/quest_eadgar/scripts/eadgar_journal.rs2",
+    "scripts/quests/quest_eadgar/scripts/eadgar_troll_chief_cook.rs2",
+    "scripts/quests/quest_eadgar/scripts/eadgar_zoo_keeper_aviary.rs2",
+    "scripts/quests/quest_eadgar/scripts/eadgar_druid_washing.rs2",
+    "scripts/quests/quest_eadgar/scripts/eadgar_troll_thistle.rs2",
+    "scripts/quests/quest_troll/scripts/troll_eadgar.rs2",
+    "scripts/areas/area_taverly/scripts/sanfew.rs2",
+    "scripts/skill_herblore/configs/brewing/brew_potion.struct",
+    "scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow",
+    "scripts/skill_magic/scripts/spells/teleport.rs2"
+  ]
+}

@@ -24,6 +24,7 @@ export const BAR_TOOLS = [
   "grounditems",
   "shops",
   "drops",
+  "quests",
   "xpcalc",
   "combatcalc",
 ] as const;
@@ -47,6 +48,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/grounditems": "Ground items",
   "/shops": "Shops",
   "/drops": "Drop tables",
+  "/quests": "Quests",
   "/calculators/xp": "XP calculator",
   "/calculators/combat": "Combat calculator",
   "/clans": "Clans",
@@ -85,6 +87,8 @@ export function toolName(tool: ToolId): string {
       return "Shops";
     case "drops":
       return "Drop tables";
+    case "quests":
+      return "Quests";
     case "xpcalc":
       return "XP calculator";
     case "combatcalc":
@@ -111,6 +115,7 @@ export function toolName(tool: ToolId): string {
       if (path.startsWith("/news/")) return "News";
       if (path.startsWith("/shops/")) return "Shops";
       if (path.startsWith("/drops/")) return "Drop tables";
+      if (path.startsWith("/quests/")) return "Quests";
       return "Page";
     }
   }

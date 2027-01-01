@@ -1,0 +1,166 @@
+{
+  "id": "druidspirit",
+  "summary": "Drezel has not heard from his friend Filliman Tarlock, a druid who lives as a hermit in the Ghast-infested swamp of Mort Myre. Go and find him, and help him with what he needs to do next.",
+  "start": {
+    "text": "Talk to Drezel in the temple of Saradomin at Paterdomus, beneath the temple, pick \"Is there anything else interesting to do around here?\" and agree to look for Filliman.",
+    "npc": "priestperiltrappedmonk2"
+  },
+  "requirements": {
+    "skills": [],
+    "quests": [
+      "priestperil"
+    ],
+    "other": [
+      "You need to wear an Amulet of ghostspeak to talk to Filliman (from The Restless Ghost). The quest journal also lists The Restless Ghost as a requirement, but the scripts only check that the amulet is worn.",
+      "After finishing Priest in Peril, talk to Drezel once more so he lets you through the holy barrier; only then does he offer this quest."
+    ]
+  },
+  "items": [
+    {
+      "obj": "amulet_of_ghostspeak",
+      "count": 1,
+      "note": "Must be worn whenever you talk to Filliman. Father Urhney in Lumbridge Swamp gives a replacement if you lose it."
+    },
+    {
+      "obj": "silver_sickle",
+      "count": 1,
+      "note": "Needed part-way through. Made with a silver bar and a Sickle mould at a furnace (Crafting 18); the mould is sold at the crafting shops in Rimmington and Al Kharid."
+    }
+  ],
+  "recommended": [
+    "Crafting 18 to make the silver sickle yourself",
+    "Some Prayer points: the blessed sickle uses them to make the swamp bloom, though the Altar of nature in the grotto recharges them",
+    "Food, armour and a weapon for three level 30 Ghasts",
+    "Ghasts turn food in your inventory into Rotten food, and hurt you instead if you have none"
+  ],
+  "enemies": [
+    {
+      "npc": "ghast_vis",
+      "note": "Level 30. Invisible until a filled Druid pouch reveals them. You must kill three."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Agree to look for Filliman",
+      "text": "Talk to Drezel beneath the temple at Paterdomus. Pick \"Is there anything else interesting to do around here?\", then \"Well, what is it, I may be able to help?\", then \"Yes, I'll go and look for him.\" and \"Yes, I'm sure.\" He gives you three meat pies and three apple pies for Filliman and tells you to search the south of the swamp.",
+      "npc": "priestperiltrappedmonk2",
+      "stage": "0"
+    },
+    {
+      "title": "Enter Mort Myre and find Filliman's camp",
+      "text": "Go back up to the gate into Mort Myre, south-east of the temple, and open it (you do not need to ask Ulizius the guard). Head to the south of the swamp to Filliman's camp. Outside the camp the swamp hurts you every so often, and invisible Ghasts attack and rot your food.",
+      "list": [
+        "The gate only opens once Drezel has given you the quest."
+      ],
+      "loc": "grotto_door_druidicspirit",
+      "stage": "5"
+    },
+    {
+      "title": "Talk to the spirit",
+      "text": "At the camp, wearing your Amulet of ghostspeak, Enter the Grotto. A shifting apparition appears: the spirit of Filliman Tarlock. Talk to him; he refuses to believe he is dead. Without the amulet you only hear moaning.",
+      "loc": "grotto_door_druidicspirit",
+      "stage": "10-15"
+    },
+    {
+      "title": "Show him his reflection",
+      "text": "Pick up the Washing bowl in the camp; you find a small Mirror under it. Enter the Grotto to call Filliman (he only stays for a short while each time) and, still wearing the amulet, use the Mirror on him. He sees no reflection and accepts that he is dead, then asks where he put his journal.",
+      "at": [
+        3437,
+        3337,
+        0
+      ],
+      "stage": "20"
+    },
+    {
+      "title": "Give him his journal",
+      "text": "Search the Grotto tree (the tree on a large rock) in the camp. Inside a knot you find his Journal. Call Filliman again by entering the Grotto and use the Journal on him. Then pick \"How can I help?\". He wants to become a nature spirit and needs 'something with faith', 'something from nature' and 'something of the spirit-to-become freely given'. He gives you a Druidic spell (the bloom spell) and sends you to be blessed at the temple.",
+      "loc": "grotto_druidicspirit",
+      "stage": "25-30"
+    },
+    {
+      "title": "Get blessed by Drezel",
+      "text": "Go back to Drezel beneath the temple and talk to him. He blesses you.",
+      "npc": "priestperiltrappedmonk2",
+      "stage": "35"
+    },
+    {
+      "title": "Cast the bloom spell and pick a fungus",
+      "text": "Go back into Mort Myre and stand next to a Rotting log (there are many all over the swamp). Cast the Druidic spell. If a log is next to you, Fungi grow on it; if nothing happens, move next to another log and cast again. Pick a Mort myre fungi from the log. The spell turns into A used spell, which you still need.",
+      "stage": "40-45"
+    },
+    {
+      "title": "Show Filliman the fungus",
+      "text": "Go back to the camp, Enter the Grotto to call Filliman, and talk to him. He says the fungus is 'something from nature'.",
+      "loc": "grotto_door_druidicspirit",
+      "stage": "50"
+    },
+    {
+      "title": "Solve the three stones",
+      "text": "Around the spot where Filliman appears are three Stones. Search them to see their symbols. Use the Mort myre fungi on the stone with the nature symbol (west) and the used spell on the stone with the spirit symbol (east): the spell is 'something of the spirit-to-become freely given'. The faith stone (south) is for you: 'something with faith' is you, since you have been blessed. Stand on the faith stone, talk to Filliman and pick \"I think I've solved the puzzle!\". He casts the spell and asks you to come into the grotto.",
+      "list": [
+        "Nature stone (west): Mort myre fungi, picked after casting the bloom spell",
+        "Spirit stone (east): the Druidic spell or A used spell",
+        "Faith stone (south): stand on it yourself when you pick \"I think I've solved the puzzle!\""
+      ],
+      "loc": "stonedisc_ds_faith",
+      "stage": "55"
+    },
+    {
+      "title": "Watch the transformation",
+      "text": "Enter the Grotto to go down into the underground grotto. Search the Grotto inside to call Filliman and talk to him. He turns into the Nature Spirit and asks you to bring him a silver sickle to bless.",
+      "loc": "druidic_spirit_grotto",
+      "stage": "60-65"
+    },
+    {
+      "title": "Have the sickle blessed",
+      "text": "Bring a Silver sickle, search the Grotto in the underground grotto and talk to the Nature Spirit. He blesses it into a Silver sickle(b) and gives you an empty Druid pouch. He asks you to kill three Ghasts.",
+      "loc": "druidic_spirit_grotto",
+      "stage": "70"
+    },
+    {
+      "title": "Make the swamp bloom and fill the pouch",
+      "text": "In Mort Myre, stand next to rotting logs, rotting branches or small bushes and use Cast Bloom on the Silver sickle(b). It uses a few Prayer points each time. Pick what grows: Mort myre fungi from logs, Mort myre stems from budding branches, Mort myre pears from golden pear bushes. With three of these in your inventory, use Fill on the Druid pouch. Each fungus is worth 1 charge, each stem 2 and each pear 3.",
+      "stage": "75-85"
+    },
+    {
+      "title": "Kill three Ghasts",
+      "text": "Walk around Mort Myre with the filled Druid pouch. When an invisible Ghast attacks you, the pouch uses a charge and makes it visible; you can also use the pouch on a Ghast. Attack and kill the visible Ghast. Kill three in total; the game counts them for you.",
+      "npc": "ghast_vis",
+      "stage": "90-100"
+    },
+    {
+      "title": "Report to the Nature Spirit",
+      "text": "Go back down into the grotto, search the Grotto to call the Nature Spirit and talk to him. Tell him you have killed all three. He turns the grotto into an Altar of Nature and the quest is complete.",
+      "loc": "druidic_spirit_grotto",
+      "stage": "105"
+    }
+  ],
+  "rewards": [
+    "3,000 Crafting experience",
+    "2,000 Defence experience",
+    "2,000 Hitpoints experience",
+    "The Silver sickle(b), which also stops the swamp from hurting you while you carry it",
+    "Use of the Altar of nature in the grotto, which recharges your Prayer and boosts it 2 points above your level",
+    "You can go on killing Ghasts with the Druid pouch, for 30 Prayer experience each"
+  ],
+  "notes": [
+    "The fungus for the nature stone has to be picked after you have cast the bloom spell. An older fungus is refused as \"quite old and dry\".",
+    "If you lose the Druidic spell before it is placed on the spirit stone, Filliman gives you another when you talk to him.",
+    "If you lose the Silver sickle(b), use a new silver sickle on the grotto water (the Grotto or the Altar of nature) to bless it yourself.",
+    "The Ghasts cannot be attacked at all until you have filled your Druid pouch for the first time.",
+    "A Ghast only counts towards the three if you did most of the damage to it."
+  ],
+  "sources": [
+    "scripts/quests/quest_druidspirit/scripts/quest_druidspirit.rs2",
+    "scripts/quests/quest_druidspirit/scripts/filliman.rs2",
+    "scripts/quests/quest_druidspirit/scripts/ghast.rs2",
+    "scripts/quests/quest_druidspirit/scripts/swamp_decay.rs2",
+    "scripts/quests/quest_druidspirit/scripts/mort_myre_gate_guard.rs2",
+    "scripts/quests/quest_druidspirit/scripts/druidspirit_journal.rs2",
+    "scripts/quests/quest_druidspirit/configs/quest_druidspirit.constant",
+    "scripts/areas/area_mausoleum/scripts/drezel.rs2",
+    "scripts/skill_crafting/configs/jewellery/jewellery.struct",
+    "scripts/areas/area_rimmington/configs/rimmington.inv",
+    "scripts/areas/area_alkharid/configs/alkharid.inv"
+  ]
+}

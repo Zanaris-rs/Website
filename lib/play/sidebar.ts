@@ -70,6 +70,7 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },
         { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },
         { id: "drops", label: "Drop tables", tool: "drops", address: "/drops" },
+        { id: "quests", label: "Quests", tool: "quests", address: "/quests" },
         { id: "xpcalc", label: "XP calculator", tool: "xpcalc", address: "/calculators/xp" },
         { id: "combatcalc", label: "Combat calculator", tool: "combatcalc", address: "/calculators/combat" },
       ],
@@ -109,6 +110,7 @@ export function litEntry(address: string, account: PlayAccount | null): string |
   if (path === "/grounditems") return "grounditems";
   if (under(path, "/shops")) return "shops";
   if (under(path, "/drops")) return "drops";
+  if (under(path, "/quests")) return "quests";
   if (path === "/calculators/xp") return "xpcalc";
   if (path === "/calculators/combat") return "combatcalc";
   return null;

@@ -1,0 +1,105 @@
+{
+  "id": "totem",
+  "summary": "Kangai Mau of the Rantuki tribe wants his tribe's totem back. The Ardougne explorer Lord Handelmort took it and keeps it in his mansion, behind locked doors and traps.",
+  "start": {
+    "text": "Talk to Kangai Mau in the Shrimp and Parrot restaurant in Brimhaven, on Karamja.",
+    "npc": "kangai_mau"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "thieving",
+        "level": 21,
+        "note": "Needed to find the trap on the mansion stairs. Without it you cannot get upstairs to the totem."
+      }
+    ],
+    "quests": [],
+    "other": []
+  },
+  "items": [],
+  "recommended": [
+    "A little food, in case you fall through the trap on the stairs",
+    "A way back to Brimhaven when you have the totem, such as the boat from Ardougne harbour"
+  ],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Kangai Mau",
+      "text": "Talk to Kangai Mau in the Shrimp and Parrot in Brimhaven. Pick \"I'm in search of adventure!\" and he tells you about the totem in Lord Handelmort's house in Ardougne. Pick \"Ok, I will get it back.\" to start the quest.",
+      "npc": "kangai_mau",
+      "stage": "0"
+    },
+    {
+      "title": "Take the address label",
+      "text": "Go to the R.P.D.T. depot in East Ardougne. There are two crates there. Investigate the crate that is addressed to Lord Handelmort and you peel off its label, getting an Address label.",
+      "loc": "horncrate",
+      "stage": "1"
+    },
+    {
+      "title": "Relabel the teleport block",
+      "text": "Use the Address label on the other crate in the depot. This one holds Wizard Cromperty's experimental teleport block and was bound for the Wizards' Tower. Covering its label means it will now go to Handelmort Mansion.",
+      "at": [2650, 3271, 0],
+      "stage": "1"
+    },
+    {
+      "title": "Get the crate delivered",
+      "text": "Talk to the RPDT employee in the depot and pick \"So, when are you going to deliver this crate?\". He agrees to deliver it now.",
+      "npc": "rpdt_employee",
+      "stage": "2"
+    },
+    {
+      "title": "Teleport into the mansion",
+      "text": "Talk to Wizard Cromperty in his house in East Ardougne. Pick \"So what have you invented?\", then \"Can I be teleported please?\", then \"Yes, that sounds good. Teleport me!\". He teleports you to his block, which is now inside Handelmort Mansion.",
+      "npc": "ardounge_wizard",
+      "stage": "3"
+    },
+    {
+      "title": "Open the combination door",
+      "text": "Inside the mansion, open the locked door to get the combination lock. It has four letter wheels, each with a button to go back a letter and one to go forward. The combination is Lord Handelmort's middle name. Set the wheels to K, U, R, T and confirm. If it is right you are told \"The combination seems correct!\" and the door opens from then on.",
+      "list": ["K", "U", "R", "T"],
+      "loc": "combodoor",
+      "stage": "4"
+    },
+    {
+      "title": "Find the trap on the stairs",
+      "text": "Before you climb the stairs, pick Investigate on them. With Thieving 21 or more you spot a trap in the stairs and make a note of it. After that, Climb-up takes you safely to the first floor. If you climb without doing this, you fall through the trap into the room below and lose about a fifth of your hitpoints.",
+      "loc": "totemtrapstairs",
+      "stage": "4"
+    },
+    {
+      "title": "Take the totem",
+      "text": "On the first floor, open the chest and search it. Inside is the tribal totem.",
+      "loc": "totemshutchest",
+      "stage": "4"
+    },
+    {
+      "title": "Return the totem",
+      "text": "Take the Totem back to Kangai Mau in Brimhaven and talk to him. Tell him you have it and he takes it and rewards you.",
+      "npc": "kangai_mau",
+      "stage": "4"
+    }
+  ],
+  "rewards": [
+    "1,775 Thieving experience",
+    "5 swordfish"
+  ],
+  "notes": [
+    "You can learn the combination in the game: after starting the quest, talk to Horacio, the gardener in the mansion's front garden, pick \"So... who are you?\" then \"So... do you garden round the back too?\" and he lets slip that the door code is Lord Handelmort's middle name. A Guide book lying in East Ardougne (\"A Tourists Guide To Ardougne\") names him as Lord Francis Kurt Handelmort on its third page.",
+    "If you ask Wizard Cromperty to teleport you before the crate has been relabelled and delivered, he only sends you to the block in the R.P.D.T. depot. After the quest he cannot find the block at all.",
+    "The Thieving check on the stairs uses your current level, so a boost counts. The trap stays marked once found.",
+    "Only one totem can be had at a time: the chest is empty if the totem is already in your inventory or bank. Kangai Mau only takes it from your inventory.",
+    "One door inside the mansion only opens from its north side; from the other side it is \"securely locked\".",
+    "The scripts do not say how to get out of the room below the stairs trap if you fall in."
+  ],
+  "sources": [
+    "scripts/quests/quest_totem/scripts/quest_totem.rs2",
+    "scripts/quests/quest_totem/scripts/totem_journal.rs2",
+    "scripts/quests/quest_totem/configs/quest_totem.constant",
+    "scripts/quests/quest_totem/configs/alphabet.enum",
+    "scripts/areas/area_brimhaven/scripts/kangai_mau.rs2",
+    "scripts/areas/area_ardougne_east/scripts/horacio.rs2",
+    "scripts/areas/area_ardougne_east/scripts/rdpt_employee.rs2",
+    "scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2",
+    "scripts/areas/area_ardougne_east/scripts/guide_book.rs2"
+  ]
+}

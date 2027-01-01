@@ -1,0 +1,92 @@
+{
+  "id": "haunted",
+  "summary": "Veronica's fiance Ernest went into the spooky manor north of Draynor Village to ask for directions an hour ago and hasn't come back. Go in and find him.",
+  "start": { "text": "Talk to Veronica outside the gate of Draynor Manor, north of Draynor Village.", "npc": "veronica" },
+  "requirements": {
+    "skills": [],
+    "quests": [],
+    "other": []
+  },
+  "items": [],
+  "recommended": ["A few free inventory spaces", "Bring a spade if you have one, to save finding the one in the manor"],
+  "enemies": [],
+  "steps": [
+    {
+      "title": "Talk to Veronica",
+      "text": "Talk to Veronica outside Draynor Manor and pick \"Aha, sounds like a quest. I'll help.\" She asks you to go into the house and find Ernest.",
+      "npc": "veronica",
+      "stage": "0"
+    },
+    {
+      "title": "Find Ernest",
+      "text": "Go in through the large front doors of the manor (they slam shut behind you and will not open from the inside). Climb the stairs to the top floor and talk to Professor Oddenstein. Pick \"I'm looking for a guy called Ernest.\" Ernest is the chicken standing next to him: he was turned into one by the professor's pouletmorph machine. Pick either reply. The machine is broken, and the house gremlins have run off with a pressure gauge, a rubber tube and his oil can.",
+      "npc": "professor_oddenstein",
+      "stage": "1"
+    },
+    {
+      "title": "Collect the fish food and poison",
+      "text": "Pick up the Fish food on the first floor of the manor and the Poison on the ground floor. Use the poison on the fish food to make Poisoned fish food. Pick up the Spade on the ground floor too if you did not bring one.",
+      "list": ["Fish food: first floor", "Poison: ground floor", "Spade: ground floor"]
+    },
+    {
+      "title": "Get the pressure gauge from the fountain",
+      "text": "Go out into the manor grounds to the fountain. Use the Poisoned fish food on it: the piranhas eat it, die and float to the surface. Now search the fountain to take the Pressure gauge.",
+      "list": ["Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."],
+      "loc": "hauntedfountain"
+    },
+    {
+      "title": "Dig up the key and get the rubber tube",
+      "text": "Use the spade on the compost heap in the manor grounds to find a small Key. Back inside on the ground floor, use the key on the locked door and pick up the Rubber tube in the room behind it.",
+      "list": ["Compost heap: in the grounds, to the west of the house.", "The Rubber tube lies just inside the locked door."],
+      "loc": "hauntedcompostheap"
+    },
+    {
+      "title": "Find the way into the basement",
+      "text": "On the ground floor, search the pair of bookcases standing against a west wall (you must search them from the east side): you find a secret door into a hidden room. Climb down the ladder there into the basement. To get back out of the hidden room later, pull the lever beside the bookcases.",
+      "loc": "hauntedbookcasel"
+    },
+    {
+      "title": "Solve the lever puzzle for the oil can",
+      "text": "The basement is a grid of rooms with locked doors that only open when levers A to F are in the right positions. All levers start up. Levers A and B are in the room you arrive in; C and D are in the large room to its north; E and F are in the room in the far north-west. The Oil can lies in the small room west of where you arrive. Follow these moves exactly (\"door\" means open that door and walk through). You can check a lever with its Inspect option.",
+      "list": [
+        "Pull lever A down and lever B down.",
+        "Go through the door north into the large room and pull lever D down.",
+        "Go through the door west (into the middle room), then the door south, back into the room you arrived in.",
+        "Pull lever A up and lever B up.",
+        "Go back through the door north into the middle room, then the door west, then the door north into the north-west room.",
+        "Pull lever E down and lever F down.",
+        "Go through the door east (north middle room), then the door east again into the large room.",
+        "Pull lever C down.",
+        "Go back through the door west, then the door west again into the north-west room.",
+        "Pull lever E up.",
+        "Go through the door east, then the door south into the middle room, then the door south into the room you arrived in.",
+        "Go through the door west into the small room and pick up the Oil can.",
+        "Go back through the same door east and climb the ladder up."
+      ],
+      "at": [3092, 9755, 0]
+    },
+    {
+      "title": "Fix the machine",
+      "text": "Take the Pressure gauge, Rubber tube and Oil can to Professor Oddenstein on the top floor and talk to him. He starts up the machine, a ray hits the chicken and Ernest is himself again. Ernest hands you 300 coins and the quest is complete.",
+      "npc": "professor_oddenstein",
+      "stage": "2"
+    }
+  ],
+  "rewards": ["300 coins"],
+  "notes": [
+    "All the parts can be collected before you talk to Professor Oddenstein, but he only takes them once he has told you what is missing. He needs all three at once.",
+    "The basement levers reset to up whenever you climb the ladder out of the basement, so a mistake can be undone by leaving and starting again.",
+    "The move list above is the shortest route through the doors as the scripts check them. Every door checks the same levers from both sides.",
+    "Once the piranhas are dead they stay dead, so the fountain only needs poisoning once.",
+    "The quest gives no experience."
+  ],
+  "sources": [
+    "scripts/quests/quest_haunted/scripts/quest_haunted.rs2",
+    "scripts/quests/quest_haunted/scripts/haunted_journal.rs2",
+    "scripts/quests/quest_haunted/configs/quest_haunted.loc",
+    "scripts/areas/area_draynor/scripts/veronica.rs2",
+    "scripts/areas/area_draynor/scripts/professor_oddenstein.rs2",
+    "maps/m48_52.jm2",
+    "maps/m48_152.jm2"
+  ]
+}

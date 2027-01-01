@@ -1,0 +1,310 @@
+{
+  "id": "viking",
+  "summary": "The Fremennik of Rellekka will not even speak to outerlanders. Win the votes of seven members of their council of elders by passing each one's trial, and become a Fremennik yourself.",
+  "start": {
+    "text": "Talk to Chieftain Brundt in the longhall in Rellekka, north of Seers' Village.",
+    "npc": "viking_brundt"
+  },
+  "requirements": {
+    "skills": [
+      {
+        "skill": "woodcutting",
+        "level": 40,
+        "note": "To cut a branch from the musical tree for Olaf's trial. This checks your current level, so a boost works."
+      },
+      {
+        "skill": "crafting",
+        "level": 40,
+        "note": "To carve the branch into a lyre for Olaf's trial. Current level, so a boost works."
+      },
+      {
+        "skill": "fletching",
+        "level": 25,
+        "note": "To string the lyre for Olaf's trial. Current level, so a boost works."
+      }
+    ],
+    "quests": [],
+    "other": [
+      "Able to defeat the Draugen (level 69) for Sigli's trial",
+      "Able to beat Koschei's first three forms (30, 50 and 70 hitpoints) with no weapons or armour for Thorvald's trial"
+    ]
+  },
+  "items": [
+    {
+      "obj": "bronze_axe",
+      "count": 1,
+      "note": "Any axe you can use, for the musical tree."
+    },
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "To carve the branch into a lyre."
+    },
+    {
+      "obj": "raw_shark",
+      "count": 1,
+      "note": "Or a raw sea turtle or raw manta ray: the offering to Fossegrimen. Smaller fish are refused."
+    },
+    {
+      "obj": "cabbage",
+      "count": 1,
+      "note": "For Lalli's stew."
+    },
+    {
+      "obj": "potato",
+      "count": 1,
+      "note": "For Lalli's stew."
+    },
+    {
+      "obj": "onion",
+      "count": 1,
+      "note": "For Lalli's stew."
+    },
+    {
+      "obj": "beer",
+      "count": 1,
+      "note": "To give to the workman at the bridge south of Rellekka, for Manni's trial."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "To light the strange object the workman gives you."
+    },
+    {
+      "obj": "coins",
+      "count": 5250,
+      "note": "250 for the low alcohol keg and 5,000 for Askeladden's written promise in the merchant's trial."
+    }
+  ],
+  "recommended": [
+    "Food and armour for the Draugen",
+    "Food for Thorvald's trial",
+    "Teleport to Camelot; the nearest bank is in Seers' Village"
+  ],
+  "enemies": [
+    {
+      "npc": "viking_draugen",
+      "note": "60 hitpoints. Only you can attack the Draugen your talisman finds."
+    },
+    {
+      "npc": "viking_enemy1",
+      "note": "Koschei the deathless, first form: 30 hitpoints."
+    },
+    {
+      "npc": "viking_enemy2",
+      "note": "Koschei's second form: 50 hitpoints."
+    },
+    {
+      "npc": "viking_enemy3",
+      "note": "Koschei's third form: 70 hitpoints."
+    },
+    {
+      "npc": "viking_enemy4",
+      "note": "Koschei's fourth form: 255 hitpoints. You are not meant to win this fight."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Talk to Brundt",
+      "text": "Go to the longhall in Rellekka and talk to Chieftain Brundt. Pick \"Do you have any quests?\", then \"Yes, I am interested.\", then \"I want to become a Fremennik!\" You now need the votes of seven council members. Seven council members in the village set trials, and you need to pass all seven. They can be done in any order.",
+      "npc": "viking_brundt",
+      "stage": "0"
+    },
+    {
+      "title": "Olaf's trial: start",
+      "text": "Talk to Olaf the Bard by the longhall, pick \"Yes\". He wants you to play a song of your own on the longhall stage, on a lyre you make yourself and have enchanted by the lake spirit Fossegrimen.",
+      "npc": "viking_olaf",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: make the lyre",
+      "text": "Go to the strange musical tree east of Rellekka and chop a branch from it (Woodcutting 40 and an axe). Use a knife on the branch to carve an Unstrung lyre (Crafting 40).",
+      "loc": "viking_musical_tree",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: trick Lalli the troll",
+      "text": "Go to Lalli's cave south-east of Rellekka and talk to Lalli. Pick \"Other human?\" Then talk to Askeladden, the boy outside the longhall, who gives you a Pet rock. Talk to Lalli again with the rock and you think of a plan. Use your Pet rock, a cabbage, a potato and an onion on Lalli's cauldron, then talk to Lalli, who gives you the Golden fleece.",
+      "list": [
+        "If you lose the pet rock, Askeladden gives you another.",
+        "If you lose the fleece, Lalli gives you another."
+      ],
+      "npc": "viking_lalli_troll",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: string the lyre",
+      "text": "Spin the Golden fleece into Golden wool on a spinning wheel, such as the one in Seers' Village. The spinning wheel in Rellekka only works for Fremenniks. Use the wool on the Unstrung lyre to make a Lyre (Fletching 25).",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: Fossegrimen's blessing",
+      "text": "Go to the lake shrine south-west of Rellekka and use a raw shark, raw sea turtle or raw manta ray on it. Fossegrimen takes the fish and gives you an Enchanted lyre.",
+      "loc": "viking_lake_shrine_altar",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: perform",
+      "text": "With the Enchanted lyre in your inventory, go through the backstage door of the longhall; the bouncer lets you through. Stand on the stage and play the lyre. Your performance passes the trial, and the lyre loses its enchantment.",
+      "loc": "viking_bard_backstage_door",
+      "stage": "1-7"
+    },
+    {
+      "title": "Thorvald's trial",
+      "text": "Talk to Thorvald the Warrior just north of the longhall and pick \"Yes\". Climb down the ladder beside him with no weapons, armour, runes, arrows, bowstrings, logs, clue items or cannon parts; the Seer can send everything you carry to your bank. Explore the battleground until Koschei the deathless appears. Beat his first three forms. After the third, Koschei drains all your Prayer and comes back as a fourth form you cannot realistically beat. Keep fighting: when one of his hits would kill you, you drop to your knee instead, are healed, and pass the trial for fighting to the death.",
+      "list": [
+        "If you somehow beat the fourth form you also pass, and get a Fremennik blade."
+      ],
+      "npc": "viking_thorvald",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer the Seer's trial: the riddle",
+      "text": "Talk to Peer the Seer outside his house in the west of Rellekka and pick \"Yes\". He can send everything you carry and wear to your bank; say \"Yes\" if you want that. Try the front door of his house and read the riddle on its combination lock. There are six riddles; the answers are MIND, TREE, LIFE, FIRE, TIME and WIND. Enter yours on the lock.",
+      "npc": "viking_peer",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer the Seer's trial: the house",
+      "text": "With nothing in your inventory and nothing worn, go through the front door and solve the puzzle to leave by the other door. Leaving by the front door again fails the attempt, clears the puzzle items, and you can try again.",
+      "list": [
+        "Climb the ladder. Search the bookcase (a red herring), the boxes and crates (a pick, a toy ship, a magnet and some thread: none of these are needed), the chest (a jug with a 3 on it) and the high cupboard (a bucket with a 5 on it).",
+        "Take the red disk from the unicorn head's left eye and the wooden disk from the bull head's right eye.",
+        "Cook the red herring on the range: it leaves red sticky goop. Use the goop on the wooden disk to make a second red disk.",
+        "Go down through the trapdoor and use both red disks on the mural. The centre falls out: a vase lid. The ladder takes you back up.",
+        "Measure 4 units of water: fill the bucket at the tap, pour it into the jug, empty the jug down the drain, pour the bucket into the jug again, fill the bucket, and pour it into the jug. The bucket now holds 4.",
+        "Use the bucket with 4 on the chest with the balance on its lock. It opens and you take a strange vase.",
+        "Fill the vase with water from a full bucket or the full jug, then screw the lid on.",
+        "Use the sealed vase on the frozen table. The water freezes and shatters the vase, leaving a key in ice. Melt the ice on the range to get the key.",
+        "Go down the trapdoor and open the exit door with the key. Peer votes for you."
+      ],
+      "npc": "viking_peer",
+      "stage": "1-7"
+    },
+    {
+      "title": "Sigli's trial",
+      "text": "Talk to Sigli the Huntsman in the south of Rellekka. Pick \"What's a Draugen?\", then \"Yes\". He gives you a Hunters' talisman. Use its Locate option repeatedly: it tells you which way to go. The Draugen hides in one of the woods around Rellekka or north of Seers' Village, or near the rock crabs. When you are within a few squares the Draugen appears and attacks you. Kill it, and the talisman absorbs its essence. Take the charged talisman back to Sigli.",
+      "list": [
+        "The talisman must be in your inventory when you talk to Sigli, not in the bank.",
+        "If you lose the talisman, Sigli gives you another."
+      ],
+      "npc": "viking_sigli",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: start",
+      "text": "Talk to Manni the Reveller in the longhall and pick \"Yes\". He challenges you to a drinking contest with a keg of beer from the table near the bar. Drinking the real keg loses the contest, so you need to cheat.",
+      "npc": "viking_reveller_3",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: the low alcohol keg",
+      "text": "Go to the poison salesman in the pub in Seers' Village. Pick \"Talk about the Fremennik Trials\", hear him out, and he offers a low alcohol keg for 250 coins; pick \"Yes\".",
+      "npc": "poison_salesman",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: the distraction",
+      "text": "Use a beer on the council workman at the bridge south of Rellekka. He gives you a Strange object. Light it with a tinderbox and, before it blows up in your pack, put it in the drain pipe outside the longhall.",
+      "list": [
+        "A lit strange object left in your inventory explodes after a minute or two and hurts you."
+      ],
+      "npc": "vt_council_workmen",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: the contest",
+      "text": "In the longhall, pick up the Keg of beer from the table near the bar. Use the Low alcohol keg on it: a loud bang distracts everyone while you swap the beer. Talk to Manni with the keg and pick \"Yes\". You drink it without any effect and win.",
+      "npc": "viking_reveller_3",
+      "stage": "1-7"
+    },
+    {
+      "title": "Swensen's trial",
+      "text": "Talk to Swensen the Navigator in his house in the south of Rellekka and pick \"Yes\". Climb down the ladder in his house into the maze. Each room has several portals; the right one takes you on, and a wrong one drops you in a random room. Counting from the square you arrive on:",
+      "list": [
+        "First room: the portal two squares south.",
+        "Second: three west and two south.",
+        "Third: five east.",
+        "Fourth: two west and three north.",
+        "Fifth: five south.",
+        "Sixth: three east and two north.",
+        "Seventh: two west and three north.",
+        "The last portal puts you next to the exit ladder. Climb it and Swensen votes for you. The escape ropes in some rooms take you back up without passing."
+      ],
+      "npc": "viking_hallifred",
+      "stage": "1-7"
+    },
+    {
+      "title": "Sigmund's trial: the trading chain",
+      "text": "Talk to Sigmund the Merchant in the market and pick \"Yes\". He wants an exotic flower that someone in the town owns. While this trial is active, talking to the villagers below gives a choice: pick \"Ask about the Merchant's trial\". Ask each in this order; each names what they want and who can supply it.",
+      "list": [
+        "The Sailor on the docks has the flower and wants a love song.",
+        "Olaf will write one for new boots.",
+        "Yrsa the clothes seller will make boots for a lower sales tax.",
+        "Brundt will lower the tax for Sigli's map of the hunting grounds.",
+        "Sigli will trade the map for a custom bowstring.",
+        "Skulgrimen the weapons seller will make one for an unusual fish.",
+        "The Fisherman on the pier will trade one for a map of fishing spots.",
+        "Swensen will trade his map for a weather forecast.",
+        "Peer the Seer will forecast if he has a bodyguard.",
+        "Thorvald will guard him in return for a champion's token.",
+        "Manni will give up his token for Thora's legendary cocktail.",
+        "Thora the Barkeep will make it if Askeladden promises in writing never to enter the longhall.",
+        "Askeladden signs for 5,000 coins (pick \"Yes\")."
+      ],
+      "npc": "viking_sigmund",
+      "stage": "1-7"
+    },
+    {
+      "title": "Sigmund's trial: trade back",
+      "text": "Now work back down the chain, picking \"Ask about the Merchant's trial\" each time: the promise to Thora (cocktail), the cocktail to Manni (champion's token), the token to Thorvald (contract), the contract to Peer (forecast), the forecast to Swensen (fishing map), the map to the Fisherman (fish), the fish to Skulgrimen (bowstring), the bowstring to Sigli (hunting map), the map to Brundt (tax report), the report to Yrsa (boots), the boots to Olaf (song), the song to the Sailor (flower). Give the flower to Sigmund by talking to him.",
+      "list": [
+        "If you lose the goods partway, tell Sigmund and he has you start again from the beginning."
+      ],
+      "npc": "viking_sigmund",
+      "stage": "1-7"
+    },
+    {
+      "title": "Return to Brundt",
+      "text": "With all seven votes, talk to Brundt in the longhall. He welcomes you into the Fremennik and gives you a Fremennik name.",
+      "npc": "viking_brundt",
+      "stage": "8"
+    }
+  ],
+  "rewards": [
+    "2,812.4 experience in each of Attack, Defence, Strength, Hitpoints, Woodcutting, Fletching, Fishing, Crafting, Agility and Thieving",
+    "A Fremennik name",
+    "Use of Rellekka: the fence gate, spinning wheel, pottery wheel and oven, anvil, furnaces and fires; Yrsa's clothes shop and shoe colours; Thora's drinks; and the villagers and market stalls stop being too suspicious to steal from",
+    "The Fremennik blade, shield and helm can be worn, and Rellekka's guards can drop them",
+    "Use a raw shark, sea turtle or manta ray on Fossegrimen's shrine to enchant a lyre that teleports you to Rellekka",
+    "Lalli sells golden fleece for 1,000 coins"
+  ],
+  "notes": [
+    "Brundt says there are twelve council members, but only seven set trials, so all seven are needed.",
+    "The riddle on Peer's door is chosen at random when you start his trial.",
+    "The bang that covers Manni's keg swap happens when you swap, so there is no need to time it: once the lit object is in the pipe, the swap works whenever you are ready. Without it, Manni catches you if he is close by.",
+    "The Draugen's hiding spots are in the scripts as a guess (marked as such there), so the talisman's directions are the thing to follow.",
+    "Prayer is drained before Koschei's fourth form, so only the first three forms can be fought with prayers."
+  ],
+  "sources": [
+    "scripts/quests/quest_viking/scripts/quest_viking.rs2",
+    "scripts/quests/quest_viking/scripts/viking_brundt.rs2",
+    "scripts/quests/quest_viking/scripts/viking_olaf.rs2",
+    "scripts/quests/quest_viking/scripts/viking_troll.rs2",
+    "scripts/quests/quest_viking/scripts/viking_askelapen.rs2",
+    "scripts/quests/quest_viking/scripts/viking_thorvald.rs2",
+    "scripts/quests/quest_viking/scripts/viking_peer.rs2",
+    "scripts/quests/quest_viking/scripts/viking_sigil.rs2",
+    "scripts/quests/quest_viking/scripts/viking_reveller.rs2",
+    "scripts/quests/quest_viking/scripts/viking_hallifred.rs2",
+    "scripts/quests/quest_viking/scripts/viking_sigmund.rs2",
+    "scripts/quests/quest_viking/scripts/viking_sailor.rs2",
+    "scripts/quests/quest_viking/scripts/viking_clothing_shopkeeper.rs2",
+    "scripts/quests/quest_viking/scripts/viking_fisherman.rs2",
+    "scripts/quests/quest_viking/scripts/viking_weapon_salesman.rs2",
+    "scripts/quests/quest_viking/scripts/viking_longhall_barkeep.rs2",
+    "scripts/areas/area_seers/scripts/poison_salesman.rs2",
+    "scripts/areas/area_vt/scripts/vt_council_workman.rs2",
+    "scripts/skill_crafting/scripts/spinning/spinning.rs2"
+  ]
+}
