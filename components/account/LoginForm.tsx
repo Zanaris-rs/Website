@@ -19,7 +19,7 @@ import styles from "./Account.module.css";
  *
  * Deliberately says two things the register form also says, because a player
  * who has forgotten a password arrives *here*, not there: passwords are not
- * case-sensitive, and there is no reset link — a forgotten one needs staff.
+ * case-sensitive, and a forgotten one is reset by email from `/account/forgot`.
  *
  * The username is sent as typed and canonicalised on the server, so `Bob
  * Smith` logs into `bob_smith` exactly as the 2004 client does. Nothing in
@@ -207,8 +207,11 @@ export default function LoginForm() {
             password.
           </p>
           <p className={styles.note}>
-            <b>There is no password reset.</b> There is no mail server to send a
-            reset link, so a forgotten password can only be changed by staff.
+            Forgotten your password?{" "}
+            <a className={frame.link} href="/account/forgot">
+              Reset it by email
+            </a>
+            .
           </p>
           <p className={styles.note}>
             Have an invite?{" "}

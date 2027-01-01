@@ -29,7 +29,7 @@ export default async function Invites() {
   }
   return (
     <Frame>
-      <InvitesPanel citizen={loaded.view.citizen} invites={loaded.view.invites} />
+      <InvitesPanel citizen={loaded.view.citizen} invites={loaded.view.invites} mail={loaded.view.mail} />
     </Frame>
   );
 }

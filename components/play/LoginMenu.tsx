@@ -45,10 +45,13 @@ const MESSAGES: Record<string, string> = {
 export default function LoginMenu({
   onSignedIn,
   onInvite,
+  onForgot,
   style,
 }: {
   onSignedIn: () => Promise<void>;
   onInvite: () => void;
+  /** Opens the forgotten-password page in a pane. */
+  onForgot: () => void;
   style?: React.CSSProperties;
 }) {
   const siteKey = turnstileSiteKey(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
@@ -154,7 +157,10 @@ export default function LoginMenu({
           {label}
         </button>
         <p className={`${s.p} ${s.small} ${s.faint}`}>
-          Passwords are not case-sensitive. Forgotten it? Staff can help: there is no reset link.
+          Passwords are not case-sensitive.{" "}
+          <button type="button" className={s.inlineLink} onClick={onForgot}>
+            Forgotten it?
+          </button>
         </p>
       </form>
       <div className={s.menuS} />

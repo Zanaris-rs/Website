@@ -2862,7 +2862,12 @@ export default function PlayApp(props: Props) {
 
         {menu?.kind === "login" && !account ? (
           <div data-menu>
-            <LoginMenu style={{ right: 6, top: 40 }} onSignedIn={onSignedIn} onInvite={() => open("you")} />
+            <LoginMenu
+              style={{ right: 6, top: 40 }}
+              onSignedIn={onSignedIn}
+              onInvite={() => open("you")}
+              onForgot={() => openAt("/account/forgot")}
+            />
           </div>
         ) : null}
       </div>

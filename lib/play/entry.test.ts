@@ -74,8 +74,8 @@ describe("entryFor", () => {
     }
   });
 
-  it("keeps staff tools, the dev pages and invites as their own pages", () => {
-    for (const path of ["/staff", "/staff/reports/12", "/dev/sign-in", "/join/abc123"]) {
+  it("keeps staff tools, the dev pages, invites and password recovery as their own pages", () => {
+    for (const path of ["/staff", "/staff/reports/12", "/dev/sign-in", "/join/abc123", "/account/recover"]) {
       expect(doc(path)).toEqual({ kind: "page" });
     }
   });
@@ -84,5 +84,7 @@ describe("entryFor", () => {
     expect(doc("/staffing")).toEqual({ kind: "app", at: "/staffing" });
     expect(doc("/players")).toEqual({ kind: "app", at: "/players" });
     expect(doc("/join")).toEqual({ kind: "app", at: "/join" });
+    expect(doc("/account/recovery")).toEqual({ kind: "app", at: "/account/recovery" });
+    expect(doc("/account/forgot")).toEqual({ kind: "app", at: "/account/forgot" });
   });
 });

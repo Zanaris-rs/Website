@@ -11,9 +11,11 @@ import styles from "./InvitesPanel.module.css";
 export default function InvitesPanel({
   citizen,
   invites,
+  mail,
 }: {
   citizen: Citizen;
   invites: readonly InviteView[];
+  mail: boolean;
 }) {
   return (
     <>
@@ -41,7 +43,7 @@ export default function InvitesPanel({
             </p>
           )}
 
-          <InviteList enabled={citizen.invitesEnabled} invites={invites} />
+          <InviteList enabled={citizen.invitesEnabled} invites={invites} mail={mail} />
         </div>
       </Panel>
     </>

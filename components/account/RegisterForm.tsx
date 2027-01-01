@@ -31,9 +31,9 @@ import styles from "./RegisterForm.module.css";
  * 2. **passwords are case-insensitive** — a protocol constraint, not a choice,
  *    and a player who sets `Hunter2` and later types `hunter2` should not be
  *    surprised when it works (or worse, assume it should not);
- * 3. **there is no password reset** — with no mailer there is no link to send,
- *    so a forgotten password needs staff. That belongs on the form, not in a
- *    FAQ nobody reads.
+ * 3. **the email is how you get back in** — a forgotten password is reset by
+ *    a link sent to it, so a made-up address locks the player out for good.
+ *    That belongs on the form, not in a FAQ nobody reads.
  * 4. **who let you in** — the form only exists behind an invite link, and it
  *    says whose.
  */
@@ -310,8 +310,8 @@ export default function RegisterForm({ invite }: { invite: { code: string; invit
           />
         </label>
         <p className={styles.note}>
-          Never verified and never emailed — it is only a contact address for
-          staff.
+          Password reset links go here, so use an address you can read. It is
+          never shown to other players and never used for anything else.
         </p>
 
         <label className={styles.field}>
@@ -352,9 +352,8 @@ export default function RegisterForm({ invite }: { invite: { code: string; invit
             the same password.
           </li>
           <li>
-            <b>There is no password reset.</b> There is no mail server to send a
-            reset link, so a forgotten password can only be changed by staff.
-            Write it down.
+            <b>A forgotten password is reset by email.</b> The link goes to the
+            address above, so it has to be one you can read.
           </li>
           <li>
             {PASSWORD_MIN} to {PASSWORD_MAX} characters, and only characters the

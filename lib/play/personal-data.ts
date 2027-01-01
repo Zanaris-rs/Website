@@ -58,6 +58,7 @@ import {
   recordCurrentStatement,
   recordHistoryStatement,
 } from "@/lib/records/queries";
+import { mailConfigured } from "@/lib/mail/resend";
 import { blockedFrom } from "@/lib/records/verdict";
 
 import type { AccountView, CharacterReading, MessagesView, OwnerView } from "./views";
@@ -161,7 +162,7 @@ export async function loadInvites(session: Session | null): Promise<Personal<Acc
     return unavailable(down);
   }
   if (!citizen) return unavailable(down);
-  return { status: "ok", view: { kind: "account", page: "invites", citizen, invites: rows.map((row) => inviteView(row, formatWhen)) } };
+  return { status: "ok", view: { kind: "account", page: "invites", citizen, invites: rows.map((row) => inviteView(row, formatWhen)), mail: mailConfigured() } };
 }
 
 // ---------------------------------------------------------------- your log
