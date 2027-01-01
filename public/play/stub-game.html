@@ -35,6 +35,33 @@
       document.getElementById("stamp").textContent =
         "Stand-in game · world " + world + " · loaded " + at + " · game loads this tab: " + loads;
       window.__gameLoads = loads;
+
+      // The client page's embed messages (Engine-TS view/client.ejs), enough
+      // to try the game pane's menu: size and scaling change the picture, a
+      // screenshot is the title screen.
+      var state = { size: "1", filter: "auto", keyboard: null };
+      var img = document.querySelector("img");
+      function show() {
+        img.style.imageRendering = state.filter === "pixelated" ? "pixelated" : "auto";
+        img.style.width = state.size === "auto" ? "100%" : 765 * Number(state.size) + "px";
+        img.style.maxWidth = img.style.maxHeight = state.size === "auto" ? "100%" : "none";
+      }
+      window.addEventListener("message", function (e) {
+        var m = e.data;
+        if (e.source !== window.parent || e.origin !== location.origin || !m || m.zanarisGame !== 1) return;
+        if (m.do === "screenshot") {
+          var c = document.createElement("canvas");
+          c.width = 765;
+          c.height = 503;
+          c.getContext("2d").drawImage(img, 0, 0, 765, 503);
+          e.source.postMessage({ zanarisGame: 1, screenshot: c.toDataURL("image/png") }, e.origin);
+          return;
+        }
+        if (m.do === "size") state.size = m.size;
+        if (m.do === "filter") state.filter = m.filter;
+        show();
+        e.source.postMessage({ zanarisGame: 1, state: state }, e.origin);
+      });
     </script>
   </body>
 </html>

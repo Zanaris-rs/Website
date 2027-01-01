@@ -316,3 +316,22 @@ export function Keyboard({ size = 18 }: P) {
     </svg>
   );
 }
+
+/** Full screen: four corners pulled out to the edge. */
+export function FullScreen({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <path d="M2.5 6.5v-4h4M11.5 2.5h4v4M15.5 11.5v4h-4M6.5 15.5h-4v-4" />
+    </svg>
+  );
+}
+
+/** A screenshot: a camera. */
+export function Camera({ size = 18 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" shapeRendering="crispEdges">
+      <path d="M1.5 5.5h4l1.5-2h4l1.5 2h4v9h-15z" />
+      <circle cx="9" cy="9.5" r="2.5" shapeRendering="auto" />
+    </svg>
+  );
+}
