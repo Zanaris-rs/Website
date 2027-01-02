@@ -63,7 +63,7 @@ describe("go to's finds", () => {
   it("answers a few of each at most, and nothing under two letters", () => {
     const found = findThings("dragon");
     for (const rows of Object.values(found)) expect(rows.length).toBeLessThanOrEqual(FIND_MAX);
-    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], shops: [] });
+    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], shops: [], npcs: [] });
   });
 });
 
@@ -72,7 +72,10 @@ describe("go to's list with finds", () => {
     const items = goItems(sidebarSections(null), "goblin", undefined, findThings("goblin"));
     const runs = items.map((i) => i.group).filter((g, i, all) => g !== all[i - 1]);
     // The Goblin is the very name; Goblin Village and Goblin Diplomacy only start with it.
-    expect(runs).toEqual(["monsters", "map", "items", "quests", "people"]);
+    // Where every goblin stands comes with its drop table: the same very name.
+    expect(runs).toEqual(["monsters", "npcs", "map", "items", "quests", "people"]);
+    expect(items.find((i) => i.group === "npcs")).toMatchObject({ label: "Goblin", icon: "map" });
+    expect(items.find((i) => i.group === "npcs")!.address).toMatch(/^\/worldmap\?at=\d+\.\d+\.8&npc=Goblin$/);
     expect(items[0]).toMatchObject({ label: "Goblin (level 2)", address: "/drops/goblin-2", icon: "drops" });
     expect(runs.every((g) => g && GROUP_TITLES[g])).toBe(true);
   });

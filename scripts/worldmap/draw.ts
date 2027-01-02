@@ -1,7 +1,7 @@
 /**
  * The world map's drawing, shared by the map pane's worker (`worker.ts`) and
- * the deep-zoom tile pyramid (`pyramid.ts`): both draw with the game client's
- * own `MapView`, bundled by `bundle.mjs`, so the two maps are the same map.
+ * the tiles drawn ahead of time (`pane-tiles.ts`): both draw with the game
+ * client's own `MapView`, bundled by `bundle.mjs`, so the two are one map.
  */
 
 // Resolved by bundle.mjs to the client's source.
@@ -55,8 +55,8 @@ export function toBytes(pixels: Int32Array, key: number): ArrayBuffer {
 
 /**
  * `span` tiles square from (x, z), its south-west corner, at `zoom` pixels a
- * tile, as client pixels, `blank` where nothing is drawn. The pane keeps the
- * client's 0 (black, on its black ground); the pyramid asks for -1, clear.
+ * tile, as client pixels, `blank` where nothing is drawn: the client's 0,
+ * black, on the pane's black ground, unless asked for another.
  */
 export function drawTilePixels(view: View, x: number, z: number, span: number, zoom: number, blank = 0): Int32Array {
   const size = span * zoom;
@@ -134,9 +134,29 @@ export function drawLabels(view: View, zoom: number): DrawnLabel[] {
   return drawLabelPixels(view, zoom).map((l) => ({ ...l, pixels: toBytes(l.pixels, CLEAR) }));
 }
 
-export function drawSymbol(sprite: { owi: number; ohi: number; plotSprite(x: number, y: number): void }): Drawn {
+type Sprite = { owi: number; ohi: number; plotSprite(x: number, y: number): void };
+
+/** A map key symbol, 15 pixels square, as client pixels with `CLEAR` round it. */
+export function symbolPixels(sprite: Sprite): Int32Array {
   const pixels = new Int32Array(15 * 15).fill(CLEAR);
   Pix2D.setPixels(pixels, 15, 15);
   sprite.plotSprite(0, 0);
-  return { width: 15, height: 15, pixels: toBytes(pixels, CLEAR) };
+  return pixels;
 }
+
+export function drawSymbol(sprite: Sprite): Drawn {
+  return { width: 15, height: 15, pixels: toBytes(symbolPixels(sprite), CLEAR) };
+}
+
+/** What the pane asks the worker for first: each sheet's key, symbols, places and place names. */
+export function sheetInfo<T>(view: View, symbol: (sprite: Sprite) => T) {
+  const places = [];
+  for (let i = 0; i < view.activeMapFunctionCount; i++) {
+    places.push({ symbol: view.activeMapFunctions[i] as number, x: view.mapOriginX + view.activeMapFunctionX[i], z: view.mapOriginZ + view.mapHeight - 1 - view.activeMapFunctionZ[i] });
+  }
+  const labels = [];
+  for (let i = 0; i < view.mapLabelCount; i++) labels.push({ name: (view.mapLabel[i] as string).replaceAll("/", " "), x: view.mapLabelX[i] as number, z: view.mapLabelY[i] as number, size: view.mapLabelSize[i] as number });
+  return { names: view.keyNames as string[], symbols: (view.mapfunction as Sprite[]).map(symbol), places, labels };
+}
+
+export { spanAt } from "../../lib/map/areas";

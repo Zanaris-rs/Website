@@ -9,7 +9,7 @@ import frame from "@/components/site/Frame.module.css";
 import Panel from "@/components/site/Panel";
 import { COMBAT_PATH } from "@/lib/calc/query";
 import { TABLES, countText, dropIcon, dropName, monsterById, monsterHref, monsterLabel, placeNear, rateText, rateTitle, scriptLink, sections, type Kind } from "@/lib/drops/drops";
-import { mapHref } from "@/lib/map/areas";
+import { npcHref } from "@/lib/map/areas";
 import { formatNumber } from "@/lib/public/format";
 
 export async function generateMetadata({ params }: PageProps<"/drops/[id]">): Promise<Metadata> {
@@ -27,13 +27,13 @@ export async function generateMetadata({ params }: PageProps<"/drops/[id]">): Pr
 }
 
 /** Where a kind stands, and how many of it. */
-function KindLine({ kind }: { kind: Kind }) {
+function KindLine({ kind, name }: { kind: Kind; name: string }) {
   if (!kind.at) return <>Not placed on the map: it appears during a fight or a quest.</>;
   const place = placeNear(kind.at);
   return (
     <>
       {kind.n} on the map, the most{" "}
-      <a href={mapHref({ at: { x: kind.at[0], z: kind.at[1], zoom: 8 } })} className={frame.link}>
+      <a href={npcHref(name, kind.at)} title="Everyone of this name, marked on the map" className={frame.link}>
         {place ?? `at ${kind.at[0]}, ${kind.at[1]}`}
       </a>
     </>
@@ -123,7 +123,7 @@ export default async function MonsterDropsPage({ params }: PageProps<"/drops/[id
           </span>
         </div>
         <p className={drop.dim}>
-          <KindLine kind={first} />
+          <KindLine kind={first} name={found.name} />
           {" · "}
           <a href={`${COMBAT_PATH}?npc=${encodeURIComponent(found.id)}`} className={frame.link}>
             fight it in the combat calculator
@@ -144,7 +144,7 @@ export default async function MonsterDropsPage({ params }: PageProps<"/drops/[id
         <Panel key={kind.src ?? index} align="left">
           <div className={styles.blockTitle}>Another {found.name} that drops differently</div>
           <p className={drop.dim}>
-            It looks and fights the same. <KindLine kind={kind} />
+            It looks and fights the same. <KindLine kind={kind} name={found.name} />
             {kind.src ? (
               <>
                 {" · "}

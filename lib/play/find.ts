@@ -1,7 +1,7 @@
 /**
  * What Go to finds beyond places and names: monsters (their drop tables),
- * items, quest guides and shops, from the same data the Drop tables, Shops,
- * Market, Ground items and Quests views read.
+ * items, quest guides, shops and where everyone stands, from the same data
+ * the Drop tables, Shops, Market, Ground items, Quests and Map views read.
  *
  * Those tables weigh a megabyte between them, so this module is for the
  * server only (`app/api/play/find`): the browser gets a few rows per search.
@@ -16,7 +16,9 @@ import { itemIconSrc } from "@/lib/items/icons";
 import { itemName } from "@/lib/items/names";
 import { baseIdOf } from "@/lib/items/objects";
 import { LISTABLE_IDS } from "@/lib/market/items";
+import { npcHref } from "@/lib/map/areas";
 import { itemSlug } from "@/lib/market/rules";
+import { levelsText, NPC_NAMES } from "@/lib/npcs/npcs";
 import { QUESTS, questHref } from "@/lib/quests/quests";
 import { keepers, shopArea, shopHref, shopName, SHOPS } from "@/lib/shops/shops";
 
@@ -40,7 +42,7 @@ type Entry = {
   readonly order: number;
 };
 
-type Index = { readonly monsters: readonly Entry[]; readonly items: readonly Entry[]; readonly quests: readonly Entry[]; readonly shops: readonly Entry[] };
+type Index = { readonly monsters: readonly Entry[]; readonly items: readonly Entry[]; readonly quests: readonly Entry[]; readonly shops: readonly Entry[]; readonly npcs: readonly Entry[] };
 
 let built: Index | null = null;
 
@@ -155,8 +157,27 @@ function shops(): Entry[] {
   });
 }
 
+/** Everyone of a name, opening the map with them all marked, at the one most are near. */
+function npcs(): Entry[] {
+  return NPC_NAMES.map((group) => {
+    const [x, z] = group.at[0];
+    const near = placeNear([x, z]);
+    const levels = levelsText(group.npcs);
+    return {
+      names: [normal(group.name)],
+      order: 0,
+      row: {
+        key: group.name.toLowerCase(),
+        label: group.name,
+        hint: [levels, plural(group.at.length, "place"), near].filter(Boolean).join(" · "),
+        address: npcHref(group.name, group.at[0]),
+      },
+    };
+  });
+}
+
 function index(): Index {
-  built ??= { monsters: monsters(), items: items(), quests: quests(), shops: shops() };
+  built ??= { monsters: monsters(), items: items(), quests: quests(), shops: shops(), npcs: npcs() };
   return built;
 }
 
@@ -188,10 +209,10 @@ function best(entries: readonly Entry[], q: string, max: number): FoundRow[] {
     .map(({ tier, entry }) => ({ ...entry.row, tier }));
 }
 
-/** The monsters, items, quests and shops that answer what was typed, `max` of each at most. */
+/** The monsters, items, quests, shops and people that answer what was typed, `max` of each at most. */
 export function findThings(typed: string, max = FIND_MAX): Found {
   const q = normal(typed);
-  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], shops: [] };
+  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], shops: [], npcs: [] };
   const at = index();
-  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), shops: best(at.shops, q, max) };
+  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), shops: best(at.shops, q, max), npcs: best(at.npcs, q, max) };
 }
