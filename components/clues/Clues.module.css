@@ -1,0 +1,282 @@
+/*
+ * The clue scroll pages, drawn the same on the site (`/clues`) and in the
+ * Clue scrolls pane of /play. As in `Quests.module.css`, the pane's colours
+ * come through its own variables and the site falls back to its palette.
+ */
+
+.clues {
+  container-type: inline-size;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.dim {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+.head {
+  margin: 14px 0 6px;
+  color: var(--gold, #ffe139);
+  font: 700 13px Arial, sans-serif;
+}
+
+.head:first-child {
+  margin-top: 0;
+}
+
+.para {
+  margin: 0 0 6px;
+}
+
+/* The scroll as the game opens it: black quill words on parchment, centred. */
+.scroll {
+  max-width: 300px;
+  margin: 2px auto 10px;
+  padding: 14px 18px;
+  border: 2px solid #6b5327;
+  border-radius: 3px;
+  background: linear-gradient(#e9dab0, #d9c693);
+  box-shadow:
+    inset 0 0 0 1px #f4e9c8,
+    2px 2px 0 rgba(0, 0, 0, 0.45);
+  color: #000;
+  font: 12px/16px "Zanaris b12", Arial, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.scrollLine {
+  display: block;
+  min-height: 16px;
+}
+
+/* A map clue: no words, only what it is and the steps drawn on it. */
+.scrollMap {
+  font-style: italic;
+}
+
+.marks {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+/* The answer: the one line to act on, big enough to read at a glance. */
+.answer {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--gold, #ffe139);
+  background: var(--well, rgba(0, 0, 0, 0.28));
+  color: var(--cream, #fff);
+  font: 700 13px/1.4 Arial, sans-serif;
+}
+
+.steps {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin: 2px 0;
+}
+
+.facts {
+  width: 100%;
+  margin: 0 0 8px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.facts th,
+.facts td {
+  padding: 4px 8px;
+  border: 1px solid var(--ed, #382418);
+  vertical-align: top;
+  text-align: left;
+}
+
+.facts th {
+  width: 90px;
+  background: var(--well, rgba(0, 0, 0, 0.28));
+  color: var(--gold, #ffe139);
+  font: 700 12px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* What to watch for: in the quest guides' red, which reads on every theme (the pane's own --red is too dark for text). */
+.warn {
+  color: #ff5a48;
+  font-weight: bold;
+}
+
+.note {
+  margin: 0 0 8px;
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Items in slots, the way the pack draws them. */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--ed, #382418);
+}
+
+.stack {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  color: #ff0;
+  font: 700 10px Arial, sans-serif;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Find my clue: each match with its answer under it. */
+.results {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ed, #382418);
+}
+
+.result:last-child {
+  border-bottom: 0;
+}
+
+.resultWords {
+  display: block;
+  font-size: 12px;
+}
+
+.resultAnswer {
+  display: block;
+  color: var(--cream, #fff);
+  font-weight: bold;
+}
+
+.tag {
+  margin-right: 6px;
+  padding: 0 4px;
+  border: 1px solid var(--ed, #382418);
+  color: var(--dim, #9db8c3);
+  font: 700 10px/14px Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+/* The three tiers, side by side when there is room. */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.tier {
+  padding: 8px 10px;
+  border: 1px solid var(--ed, #382418);
+  background: var(--well, rgba(0, 0, 0, 0.28));
+}
+
+.tierName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font: 700 14px Arial, sans-serif;
+}
+
+.tierList {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+/* Bring: a checklist, ticked off as it goes in the pack. */
+.bring {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.bring li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bring input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--gold, #ffe139);
+}
+
+.bring input:checked ~ span {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.runes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.list th,
+.list td {
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.list th {
+  color: var(--gold, #ffe139);
+}
+
+.list td.r,
+.list th.r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@container (max-width: 420px) {
+  .wide {
+    display: none;
+  }
+}
