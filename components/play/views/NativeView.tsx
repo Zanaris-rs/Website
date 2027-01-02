@@ -41,6 +41,8 @@ export type ViewCtx = {
    * answer's title); views whose data ships with the app say it when they know.
    */
   setTitle?(title: string | null): void;
+  /** Shows the chat pane, opening it if it isn't open. */
+  openChat?(): void;
   /** The app's own menu for a link to a view, at a point on the screen. */
   linkMenu(address: string, x: number, y: number): void;
   /** A link to the game: the window shows the game it has. True when it was one. */

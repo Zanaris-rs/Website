@@ -2255,6 +2255,7 @@ export default function PlayApp(props: Props) {
       openNew: (to) => openPlace(to, { how: "tab" }),
       openPane: (to) => openAt(to, { near: leafId }),
       openBehind: (to) => openPageAt(toolForAddress(to), { from: leafId, behind: true }),
+      openChat: () => open("chat"),
       setTitle: (title) =>
         setTitles((t) => {
           if (!title) {

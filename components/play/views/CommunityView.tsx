@@ -75,7 +75,18 @@ export default function CommunityView({ data: given, ctx }: { data: Data; ctx: V
               </Prompt>
             )}
             <Prompt icon={iconFor("chat")}>
-              Say hello in <b>#Zanaris</b> <span className={v.dim}>(Chat, in the list on the left)</span>
+              {ctx.openChat ? (
+                <>
+                  <button type="button" className={s.linkBtn} onClick={() => ctx.openChat?.()}>
+                    Say hello in #Zanaris
+                  </button>{" "}
+                  <span className={v.dim}>while you play</span>
+                </>
+              ) : (
+                <>
+                  Say hello in <b>#Zanaris</b> <span className={v.dim}>(Chat, in the list on the left)</span>
+                </>
+              )}
             </Prompt>
             <Prompt icon={iconFor("page:/account/adventurer-log")}>
               <a className={v.a} href={CHARACTER_HREF}>Save an outfit</a> <span className={v.dim}>to stand in the square</span>
