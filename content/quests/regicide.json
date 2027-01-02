@@ -96,13 +96,48 @@
   "steps": [
     {
       "title": "Receive the King's summons",
-      "text": "The messenger only comes once you have finished Underground Pass. He is sent on a timer that starts when you log in, so if he has not appeared, log out and back in and wait: he turns up between about 4 and 12 minutes later, walks up to you and gives you the King's summons. If you walk off before he speaks, talk to him.",
+      "text": "Finish Underground Pass, then log in and wait. A King's messenger finds you within about 12 minutes and hands you the King's summons.",
+      "dialogue": [
+        {
+          "by": "Kings messenger",
+          "say": "I take it you are [your name]? King Lathas sent this message for you. He's not a man you'd want to keep waiting."
+        },
+        {
+          "say": "The messenger gives you a scroll."
+        }
+      ],
       "stage": "0",
       "anywhere": true
     },
     {
       "title": "Talk to King Lathas",
-      "text": "Climb to the first floor of the castle in East Ardougne and talk to King Lathas. He tells you to go through the underpass to the west lands, kill his brother Tyras, find an easy route home and report back.",
+      "text": "Climb to the first floor of the castle in East Ardougne and talk to King Lathas. He sends you west to kill his brother Tyras.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I received your message my Liege. How may I serve the kingdom?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "Ahh.. [your name]. Yes... We have finally finished the work on the Well of Voyage. It is now time for us to move against my brother."
+        },
+        {
+          "by": "King Lathas",
+          "say": "I've managed to get a letter through to the elves that live to the west. They informed me that Tyras and his brigands are camped up in the woods to the South of their city."
+        },
+        {
+          "by": "King Lathas",
+          "say": "The elves have agreed to help, however they have their battles to fight. Unfortunately the men at arms I promised you are unavailable but I have faith that you'll get the job done."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Finally and most importantly you must find an easy way to the west lands. We cannot use the well as a trade route, and certainly cannot move any bulk of troops through there."
+        },
+        {
+          "by": "King Lathas",
+          "say": "In short you must use the underpass to enter the west lands, kill my brother Tyras, find an easy route home and finally return back here, to report. And don't worry, you will be well rewarded."
+        }
+      ],
       "npc": "kinglathas",
       "at": [
         2578,
@@ -113,13 +148,77 @@
     },
     {
       "title": "Reach the Well of Voyage",
-      "text": "Go back through the Underground Pass to the large doors of Iban's old temple. Opening them from the east side now takes you into the rebuilt temple beside the Well of Voyage, where Koftik is waiting. Talk to him for some food if you like, then step into the well. Walk through the cave beyond it and leave by the cave exit to come out in the woods of Isafdar.",
+      "text": "Go back through the Underground Pass and open the large temple doors. Talk to Koftik for food, then climb into the Well of Voyage and take the cave exit.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Koftik."
+        },
+        {
+          "by": "Koftik",
+          "say": "Hello [your name]. How's things?"
+        },
+        {
+          "by": "you",
+          "say": "I got pretty hurt getting here. These traps don't get any easier."
+        },
+        {
+          "by": "Koftik",
+          "say": "Nope, they don't. Here eat this, it should help."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Koftik."
+        },
+        {
+          "by": "Koftik",
+          "say": "No problem."
+        },
+        {
+          "by": "Koftik",
+          "say": "The magi have made all the reparations to the well of voyage... step into it when ready. You will be the first to use it this age."
+        },
+        {
+          "by": "you",
+          "say": "Thank you Koftik, see you again soon."
+        },
+        {
+          "by": "Koftik",
+          "say": "I hope so."
+        }
+      ],
       "loc": "regicide_voyage_temple_well1",
       "stage": "2"
     },
     {
       "title": "Meet the elves",
-      "text": "Walk around the woods near the cave exit. After a short while an elven city guard called Idris stops you. Two more elves, Essyllt and Morvran, shoot at him, then tell you they were expecting you. They send you to Lord Iorwerth, whose camp is in the north-west of the forest.",
+      "text": "Walk about the woods near the cave exit. The elf Idris stops you, and two more elves drive him off and send you to Lord Iorwerth.",
+      "dialogue": [
+        {
+          "by": "Idris",
+          "say": "Halt human! What are you doing here?"
+        },
+        {
+          "by": "Idris",
+          "say": "Shhhh.... What was that!?! What the......"
+        },
+        {
+          "by": "Morvran",
+          "say": "Are you the human by the name of [your name]?"
+        },
+        {
+          "by": "you",
+          "say": "Yes thats me."
+        },
+        {
+          "by": "Essyllt",
+          "say": "Good... We have been expecting you. King Lathas sent word of your coming."
+        },
+        {
+          "by": "Essyllt",
+          "say": "You should speak with Lord Iorwerth. He will help you track down that brigand Tyras. You'll find his camp in the north west of the forest."
+        }
+      ],
       "stage": "2",
       "at": [
         2312,
@@ -129,7 +228,25 @@
     },
     {
       "title": "Talk to Lord Iorwerth",
-      "text": "Find Lord Iorwerth in his camp in the north-west of the forest. He welcomes you and says one of his trackers is by Tyras's old camp, over the river to the south-east.",
+      "text": "Talk to Lord Iorwerth in his camp in the north-west of the forest. He sends you to his tracker at Tyras's old camp.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello I'm [your name]. Your scouts said that I should come and see you."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Ahh.. [your name]. Welcome to Isafdar. I understand you've been sent here to rid us of that criminal Tyras. I offer my full support."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Unfortunately all my troops are hunting down a group of renegade elves, but you should find one of our trackers by Tyras's old camp. He should be able to help you."
+        },
+        {
+          "by": "you",
+          "say": "Thank you. I shall return, when my task is complete."
+        }
+      ],
       "npc": "lord_iorwerth",
       "at": [
         2205,
@@ -140,7 +257,100 @@
     },
     {
       "title": "Prove yourself to the tracker",
-      "text": "Talk to the tracker at Tyras's old camp. He takes you for one of Tyras's men and wants proof that Iorwerth sent you. Go back to Lord Iorwerth, who gives you a crystal pendant, and show it to the tracker by talking to him again with the pendant in your pack or worn. He asks you to search the west end of the camp.",
+      "text": "Talk to the Elf Tracker at Tyras's old camp, over the river to the south-east. He wants proof, so fetch Lord Iorwerth's pendant and show him.",
+      "after": "He sends you to search the west end of the camp.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "Human! you must be one of Tyras's men...."
+        },
+        {
+          "by": "you",
+          "say": "No I'm [your name]. Lord Iorwerth said you may be able to help me."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "And you have something to prove this?"
+        },
+        {
+          "by": "you",
+          "say": "Well... err... No."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "As I was saying.... I have no time for brigands or outlaws."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Good day, [your name]. How may I help you now?"
+        },
+        {
+          "by": "you",
+          "say": "Your scout refused to help, unless I take proof that you sent me."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Bless his loyalty but curse his suspicion. Here, he will recognise this."
+        },
+        {
+          "say": "Lord Iorwerth gives you a crystal pendant."
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "Human! you must be one of Tyras's men...."
+        },
+        {
+          "by": "you",
+          "say": "No I'm [your name]. Lord Iorwerth said you may be able to help me."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "And you have something to prove this?"
+        },
+        {
+          "say": "You show the tracker the crystal pendant"
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "That's Lord Iorwerth's pendant. He must have a lot of faith in you. Now what is it I can help you with?"
+        },
+        {
+          "by": "you",
+          "say": "I need to find Tyras and kill him. Do you know where his camp is?"
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "Well this was his old camp. After the battle a few days ago they moved and now we're having trouble tracking him down."
+        },
+        {
+          "by": "you",
+          "say": "Can I help at all?"
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "As it goes I'm not actually tracking them at the moment. This here is the best trace we've had on our renegade brethren."
+        },
+        {
+          "by": "you",
+          "say": "What is?"
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "Ahh I guess you can't see with those human eyes."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "I tell you what. I'll continue to search here on the east side. You check out the west end of the camp. Come and tell me if you find anything."
+        }
+      ],
       "npc": "regicide_old_camp_tracker",
       "at": [
         2257,
@@ -151,7 +361,26 @@
     },
     {
       "title": "Find the tracks",
-      "text": "Follow the tracks at the west end of the old camp. They lead into woods you cannot pass yet. Tell the tracker, who explains what to look for.",
+      "text": "Search the tracks at the west end of the old camp. They vanish into thick woods, so go back and tell the tracker.",
+      "after": "He tells you what signs to look for.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I've found tracks leading off to the west. But they trail off into the trees. Beyond that I am unable to follow."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "These woods are a tangle of animal tracks and hidden paths. There's bound to be a way past. Look for things like flattened grass, broken twigs, disturbed leaf litter and such like."
+        },
+        {
+          "by": "Elf Tracker",
+          "say": "I'm sure now you know what you're looking for you will have no trouble following the tracks."
+        },
+        {
+          "by": "you",
+          "say": "Thanks... I'll see what I can find."
+        }
+      ],
       "loc": "regicide_old_camp_footprints",
       "at": [
         2240,
@@ -162,13 +391,64 @@
     },
     {
       "title": "Follow the trail and beat a guard",
-      "text": "Now you can Enter the patches of dense forest (56 Agility) and follow the trail west. The first time you go through the forest just west of the old camp, a Tyras guard jumps out and attacks you. If you miss him, one appears when you try the dense forest on the north side of Tyras's new camp instead. Kill either guard.",
+      "text": "Enter the patches of dense forest (56 Agility) and follow the trail west. A Tyras guard jumps out at you: kill him.",
+      "after": "If you miss him, one waits north of Tyras's camp instead.",
       "npc": "regicide_old_camp_guard",
       "stage": "8"
     },
     {
       "title": "Enter Tyras's camp",
-      "text": "Go through the dense forest on the north side of Tyras's camp into the camp itself. The King's tent is guarded and General Hining will not let you see him. The Quartermaster here sells empty pots, tinderboxes and halberds, and there are empty barrels lying around the camp. Pick up an empty barrel.",
+      "text": "Squeeze through the dense forest on the north side of Tyras's camp. The King's tent is guarded. Pick up one of the empty barrels lying about.",
+      "dialogue": [
+        {
+          "by": "Tyras guard",
+          "say": "You cannot pass! These are the king's quarters. No one enters without invitation."
+        },
+        {
+          "by": "you",
+          "say": "How do I get an invitation?"
+        },
+        {
+          "by": "Tyras guard",
+          "say": "If the king wants to see you he will ask for you."
+        },
+        {
+          "by": "you",
+          "say": "What's the chances of that?"
+        },
+        {
+          "by": "Tyras guard",
+          "say": "Absolutely none! Now let me get on with my job."
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "General Hining",
+          "say": "Yes, is there anything I can help with? I'm General of what's left of this army and I'm rather busy."
+        },
+        {
+          "by": "you",
+          "say": "If you're a General can you help me meet the king?"
+        },
+        {
+          "by": "General Hining",
+          "say": "The king will see no one. He can trust no one!"
+        },
+        {
+          "by": "you",
+          "say": "Is there no way I can see him?"
+        },
+        {
+          "by": "General Hining",
+          "say": "In the coming battle he will stand between us and the end. Then you will see him."
+        },
+        {
+          "by": "you",
+          "say": "Not quite what I had in mind."
+        }
+      ],
       "loc": "regicide_cross_over2_tyras_camp",
       "at": [
         2187,
@@ -179,13 +459,30 @@
     },
     {
       "title": "Report to Lord Iorwerth",
-      "text": "Tell Lord Iorwerth where the camp is. He gives you the Big Book o' Bangs, which describes an explosive made from naphtha, quicklime and brimstone. If you lose it he gives you another copy.",
+      "text": "Tell Lord Iorwerth where the camp is. He gives you the Big Book o' Bangs, a recipe for fire oil.",
+      "dialogue": [
+        {
+          "by": "Lord Iorwerth",
+          "say": "[your name] how goes your search... Any luck hunting down that brigand?"
+        },
+        {
+          "by": "you",
+          "say": "I've finally tracked the brute down. His camp is in a secluded bit of forest, almost directly south of here."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Good job. I had a plan to destroy his camp, using the knowledge found in this book but before I had perfected any formula they moved camp. Here you may find the book useful."
+        },
+        {
+          "say": "Lord Iorwerth gives you a Book."
+        }
+      ],
       "npc": "lord_iorwerth",
       "stage": "10"
     },
     {
       "title": "Collect coal tar and sulphur",
-      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar to fill it with coal tar. Take a piece of Sulphur from one of the formations nearby, then use your pestle and mortar on it to grind it into sulphur dust.",
+      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar. Break off some Sulphur nearby and grind it with your pestle and mortar.",
       "loc": "regicide_tar_collection",
       "at": [
         2263,
@@ -196,7 +493,8 @@
     },
     {
       "title": "Make quicklime",
-      "text": "Use limestone on a furnace; there is one in Tyras's camp. This only works once Lord Iorwerth has given you the book. Wear gloves, or the hot quicklime burns you. Then use your pestle and mortar on the quicklime with an empty pot in your pack to make quicklime dust.",
+      "text": "Use limestone on a furnace, such as the one in Tyras's camp, then grind the quicklime with your pestle and mortar.",
+      "warn": "Wear gloves, or the hot quicklime burns you. Carry an empty pot when you grind it, or you burn yourself and lose the quicklime.",
       "loc": "regicide_furnace",
       "at": [
         2193,
@@ -207,7 +505,81 @@
     },
     {
       "title": "Ask the chemist about the formula",
-      "text": "Travel to the chemist's house in Rimmington and talk to him with the book. He offers you the use of his old still and explains the process. You can ask him about naphtha, quicklime and brimstone.",
+      "text": "Take the book to the chemist in Rimmington. He lends you his old still and explains the recipe. Pick any of:",
+      "options": [
+        "What is and how do I make naphtha?",
+        "What's quicklime?",
+        "What's brimstone?"
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Good day. I was hoping you could help me with a formula I found in a book."
+        },
+        {
+          "by": "Chemist",
+          "say": "A formula, you say? Let me see that!"
+        },
+        {
+          "say": "The chemist takes the book and starts leafing through the pages."
+        },
+        {
+          "by": "Chemist",
+          "say": "Yes... yessss... Well, I guess you'll be wanting to use the old still."
+        },
+        {
+          "by": "you",
+          "say": "Huh?"
+        },
+        {
+          "by": "Chemist",
+          "say": "Well, you're going to need Naphtha, quicklime and brimstone."
+        },
+        {
+          "by": "you",
+          "say": "What is and how do I make naphtha?"
+        },
+        {
+          "by": "Chemist",
+          "say": "Well, to make naphtha you're going to need to distil tar of some kind. You can use my still outside, but it's not been used in a long time."
+        },
+        {
+          "by": "you",
+          "say": "How do I use it?"
+        },
+        {
+          "by": "Chemist",
+          "say": "It's quite simple really. You have to get the still heat up very high to make this fuel. But if it gets too hot it will burn out and you will have to start over."
+        },
+        {
+          "by": "Chemist",
+          "say": "You must also watch the pressure, if it gets too high you will also have to start over. There are valves to control pressure and tar flow. These will also affect the heat of the still."
+        },
+        {
+          "by": "you",
+          "say": "Is that all?"
+        },
+        {
+          "by": "Chemist",
+          "say": "You'll also need plenty of coal to keep the still hot."
+        },
+        {
+          "by": "you",
+          "say": "What's quicklime?"
+        },
+        {
+          "by": "Chemist",
+          "say": "Quicklime is usually made by the thermal decomposition of limestone. When it gets really hot it glows like the sun. It's also extremely caustic."
+        },
+        {
+          "by": "you",
+          "say": "What's brimstone?"
+        },
+        {
+          "by": "Chemist",
+          "say": "I've never seen it in the quantities this formula talks of but it's a yellow powdery formation. Much more than that I don't know."
+        }
+      ],
       "npc": "chemist",
       "at": [
         2934,
@@ -218,7 +590,9 @@
     },
     {
       "title": "Distil the naphtha",
-      "text": "Use the barrel of coal tar on the Fractionalizing still outside the chemist's house. This empties the tar into the still and opens its controls, and the empty barrel comes back to you. To make naphtha, open the tar flow fully and keep the heat needle in the green band for long enough; you feed the fire with coal from your pack. A full tar flow raises the pressure, so turn the pressure valve to its middle setting to hold it steady. If the pressure or the heat goes off the top of its gauge, the still resets and you must start again with fresh tar. When it is done, close the window and the empty barrel becomes a barrel of naphtha.",
+      "text": "Use the coal tar on the still outside. Open the tar flow fully, set the pressure valve to middle, and feed coal to hold the heat in the green.",
+      "warn": "If the pressure or the heat goes off the top of its gauge, the still resets and you need fresh tar.",
+      "after": "Close the window when done: the barrel fills with naphtha.",
       "loc": "regicide_fractionalizing_still",
       "at": [
         2927,
@@ -229,13 +603,13 @@
     },
     {
       "title": "Mix the explosive",
-      "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. The barrel is sealed once both are in.",
+      "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. It seals once both are in.",
       "stage": "11",
       "anywhere": true
     },
     {
       "title": "Make a fuse",
-      "text": "Use four balls of wool on the loom in Lord Iorwerth's camp (10 Crafting) to weave a strip of cloth, then use the cloth on the barrel. Wool alone is too thin.",
+      "text": "Use four balls of wool on the loom in Lord Iorwerth's camp to weave cloth, then use the cloth on the barrel as a fuse.",
       "loc": "regicide_loom",
       "at": [
         2198,
@@ -246,7 +620,47 @@
     },
     {
       "title": "Distract the catapult guard",
-      "text": "Kill a rabbit in the woods and cook it. Take it to the Tyras guard watching the catapult just north of Tyras's camp and use it on him. He settles down to eat it and lets you watch the catapult. Do this last: going through one of the narrow dense-forest gaps in this part of the woods afterwards undoes it, and he will need another rabbit.",
+      "text": "Kill a rabbit in the woods and cook it. Use it on the Tyras guard by the catapult just north of Tyras's camp.",
+      "warn": "Do this last. Squeezing through the narrow dense forest nearby afterwards undoes it, and he needs another rabbit.",
+      "after": "He sits down to eat and leaves the catapult to you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Good day."
+        },
+        {
+          "by": "Tyras guard",
+          "say": "Yeah what ya want?"
+        },
+        {
+          "by": "you",
+          "say": "I was wondering what you were doing out here?"
+        },
+        {
+          "by": "Tyras guard",
+          "say": "I was just wondering what I was doing here too. I'm meant to be looking after this catapult but I can't keep my mind on the job. We've been living off field rations for almost a year now."
+        },
+        {
+          "by": "Tyras guard",
+          "say": "I keep seeing rabbits in this forest. What I wouldn't give to eat one, but I'm not quick enough to kill any and I'm no good with a bow."
+        },
+        {
+          "by": "you",
+          "say": "I can see how that would be distracting."
+        },
+        {
+          "by": "you",
+          "say": "Here, I caught this for you."
+        },
+        {
+          "by": "Tyras guard",
+          "say": "You cooked me a rabbit! Thanks a lot. You don't mind watching things while I take 5 to eat it, do you?"
+        },
+        {
+          "by": "you",
+          "say": "No problem."
+        }
+      ],
       "npc": "regicide_tyras_lazy_guard",
       "at": [
         2181,
@@ -257,7 +671,7 @@
     },
     {
       "title": "Kill King Tyras",
-      "text": "Use the fused barrel on the catapult. It launches the barrel into the King's tent, which goes up in flames, and Tyras is dead.",
+      "text": "Use the fused barrel on the catapult. It flies into the King's tent, which goes up in flames, and Tyras is dead.",
       "loc": "regicide_catapult",
       "at": [
         2185,
@@ -268,13 +682,100 @@
     },
     {
       "title": "Tell Lord Iorwerth",
-      "text": "Lord Iorwerth has already heard of the explosion. He gives you a sealed letter for King Lathas as proof and tells you to go home by the Arandar pass in the far north-east of the woods, whose guards now let you through. If you lose the letter he gives you another.",
+      "text": "Tell Lord Iorwerth. He gives you a sealed letter for King Lathas and opens the Arandar pass in the far north-east for you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Lord Iorwerth, the deed is done."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "Good good... One of my scouts just reported that they have seen his tent in a ball of flame."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "I'm sure you will want to get back to your king and tell him. He will undoubtedly want some proof. He should trust me enough in this matter, Give him this letter, it verifies that the job is done."
+        },
+        {
+          "say": "Lord Iorwerth hands you a scroll."
+        },
+        {
+          "by": "Lord Iorwerth",
+          "say": "I'd use the pass through Arandar, You'll find the start of the trail in the far north-east of the woods. I have informed the guards there, you should now have the right to pass the Arandar palisade."
+        },
+        {
+          "by": "you",
+          "say": "Thank you my lord."
+        }
+      ],
       "npc": "lord_iorwerth",
       "stage": "12"
     },
     {
       "title": "Meet Arianwyn",
-      "text": "Head back to East Ardougne with the letter. As you walk up to the castle an elf stops you. He opens the seal, shows you what the letter really says, and asks you to deliver it anyway and act as if nothing has happened.",
+      "text": "Head home to East Ardougne with the letter. Near the castle the elf Arianwyn stops you and shows you what it really says.",
+      "after": "He asks you to deliver it anyway and act normal.",
+      "dialogue": [
+        {
+          "by": "Arianwyn",
+          "say": "Are you the human by the name [your name]?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, that's me?!?"
+        },
+        {
+          "by": "Arianwyn",
+          "say": "Thank Seren, maybe all is not yet lost."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Arianwyn",
+          "say": "It was you that murdered King Tyras, do not bother to deny it, I was watching."
+        },
+        {
+          "by": "Arianwyn",
+          "say": "There is much to explain and little time. You carry a message from Lord Iorwerth do you not."
+        },
+        {
+          "by": "you",
+          "say": "Well you seem to know everything else so I'll not lie. Yes."
+        },
+        {
+          "by": "Arianwyn",
+          "say": "Good, we understand each other well. Now hand it here and find the truth of who your real employer is."
+        },
+        {
+          "say": "You show the message to the elf, he moves his lips silently and the seal on the message is parted."
+        },
+        {
+          "by": "you",
+          "say": "I had no idea!"
+        },
+        {
+          "by": "Arianwyn",
+          "say": "There is still a chance to stop this. But we must be careful, or they will push their plans forward and act before we're ready."
+        },
+        {
+          "by": "Arianwyn",
+          "say": "Give the message to King Lathas, He will not see my little spell. Act like nothing unusual happened. You're going to be our man on the inside."
+        },
+        {
+          "by": "you",
+          "say": "You want me to spy?!? OK what's in it for me?"
+        },
+        {
+          "by": "Arianwyn",
+          "say": "How can I put this... This isn't a struggle for land or title. It is a war for life, all life. If the gate to Zamoraks world is opened we all die."
+        },
+        {
+          "by": "Arianwyn",
+          "say": "Deliver your message, act normal. We'll be in touch."
+        }
+      ],
       "at": [
         2587,
         3299,
@@ -284,7 +785,29 @@
     },
     {
       "title": "Report to King Lathas",
-      "text": "Talk to King Lathas and tell him \"My lord, Tyras is dead!\". Hand over Lord Iorwerth's letter to finish the quest. He will not accept it until the elf has spoken to you.",
+      "text": "Talk to King Lathas and hand over Lord Iorwerth's letter to finish the quest.",
+      "warn": "He will not take the letter until Arianwyn has spoken to you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "My lord, Tyras is dead!"
+        },
+        {
+          "by": "King Lathas",
+          "say": "This is grand news indeed! You'll forgive me if I'm a little apprehensive about this, but I take it you do have proof?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have a letter sent by Lord Iorwerth."
+        },
+        {
+          "say": "You hand the king the message. He looks at the seal then opens it."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Yes... Good... This will do nicely. Well done, You're really proving to be quite useful. I'll send word when I next require your services. Oh and I guess you'll be wanting your reward."
+        }
+      ],
       "npc": "kinglathas",
       "at": [
         2578,

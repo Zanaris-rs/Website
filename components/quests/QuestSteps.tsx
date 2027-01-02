@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
 import { nextStep, readProgress, writeProgress } from "@/lib/quests/progress";
 import { spotHref, spotText, type Step } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
 import { saveProgress, useStoredProgress } from "./useQuestProgress";
+import { useQuestText } from "./useQuestText";
 
 /**
  * The walkthrough as a checklist: tick each step as you do it and the guide
@@ -60,7 +63,25 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
                 {step.title}
                 {i === next && done.size ? <span className={q.nextTag}>Next</span> : null}
               </span>
+              {step.warn ? (
+                <p className={q.warn}>
+                  <span className={q.warnMark} aria-hidden="true">
+                    !
+                  </span>
+                  <span className={q.hidden}>Careful: </span>
+                  {step.warn}
+                </p>
+              ) : null}
               <p className={q.stepText}>{step.text}</p>
+              {step.options?.length ? (
+                <ol className={q.picks} aria-label="Pick, in order">
+                  {step.options.map((o, j) => (
+                    <li key={j}>{o}</li>
+                  ))}
+                </ol>
+              ) : null}
+              {step.after ? <p className={q.stepText}>{step.after}</p> : null}
+              {step.talk ? <Dialogue questId={questId} index={i} lines={step.talk} options={step.options ?? []} /> : null}
               {step.list?.length ? (
                 <ul className={q.plain}>
                   {step.list.map((item, j) => (
@@ -85,5 +106,49 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
         })}
       </ol>
     </>
+  );
+}
+
+/** A pick and the line said for it, compared without case or punctuation. */
+const loose = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * The step's whole conversation, folded away: most people only want the picks. It is fetched
+ * the first time any step's is opened, with the rest of the quest's.
+ */
+function Dialogue({ questId, index, lines, options }: { questId: string; index: number; lines: number; options: readonly string[] }) {
+  const [open, setOpen] = useState(false);
+  const text = useQuestText(questId, open);
+  const said = text?.steps[index] ?? null;
+  const picked = new Set(options.map(loose));
+  return (
+    <details className={q.talk} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>Full dialogue ({lines} {lines === 1 ? "line" : "lines"})</summary>
+      {!open ? null : text === undefined ? (
+        <p className={q.dim}>Loading…</p>
+      ) : !said ? (
+        <p className={q.dim}>The dialogue could not be loaded.</p>
+      ) : (
+        <div className={q.talkLines}>
+          {said.map((line, j) =>
+            // A pick the player then says in other words: the menu choice, then the line.
+            line.by === "you" && picked.has(loose(line.say)) && said[j + 1]?.by === "you" ? (
+              <p key={j} className={`${q.line} ${q.lineChoice}`}>
+                <span className={q.lineBy}>You pick:</span> <mark className={q.linePick}>{line.say}</mark>
+              </p>
+            ) : line.by ? (
+              <p key={j} className={line.by === "you" ? `${q.line} ${q.lineYou}` : q.line}>
+                <span className={q.lineBy}>{line.by === "you" ? "You" : line.by}:</span>{" "}
+                {line.by === "you" && picked.has(loose(line.say)) ? <mark className={q.linePick}>{line.say}</mark> : line.say}
+              </p>
+            ) : (
+              <p key={j} className={`${q.line} ${q.lineBox}`}>
+                {line.say}
+              </p>
+            ),
+          )}
+        </div>
+      )}
+    </details>
   );
 }

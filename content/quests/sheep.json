@@ -27,13 +27,53 @@
   "steps": [
     {
       "title": "Ask Farmer Fred for a quest",
-      "text": "Talk to Farmer Fred and pick \"I'm looking for a quest.\" He asks for 20 balls of wool. Pick \"Yes okay. I can do that.\" to start the quest. If you first ask about The Thing or say the quest doesn't sound exciting, you get the same choice again afterwards.",
+      "text": "Talk to Farmer Fred at his farm north-west of Lumbridge and pick:",
+      "options": [
+        "I'm looking for a quest.",
+        "Yes okay. I can do that."
+      ],
+      "after": "He wants 20 balls of wool.",
+      "dialogue": [
+        {
+          "by": "Fred the Farmer",
+          "say": "What are you doing on my land? You're not the one keeps leaving all my gates open and letting out all my sheep?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for a quest."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "You're after a quest, you say? Actually I could do with a bit of help."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "My sheep are getting mighty woolly. I'd be much obliged if you could shear them. And while you're at it spin the wool for me too."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "Yes, that's it. Bring me 20 balls of wool. And I'm sure I could sort out some sort of payment. Of course, there's the small matter of The Thing."
+        },
+        {
+          "by": "you",
+          "say": "Yes okay. I can do that."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "Ok I'll see you when you have some wool."
+        }
+      ],
       "npc": "fred_the_farmer",
       "stage": "0"
     },
     {
       "title": "Shear the sheep",
-      "text": "Use shears on the unshorn sheep in Fred's field. Each sheep gives one wool, though sometimes a sheep manages to get away from you and you have to try again. A sheep that has been shorn cannot be sheared again until it grows its wool back. You need 20 wool in all.",
+      "text": "Use shears on the woolly sheep in Fred's field. Each gives one wool, but some run off. You need 20 wool.",
+      "dialogue": [
+        {
+          "say": "You get some wool."
+        }
+      ],
       "stage": "1-20",
       "at": [
         3202,
@@ -43,7 +83,7 @@
     },
     {
       "title": "Spin the wool",
-      "text": "Take the wool to a spinning wheel, such as the one on the first floor of Lumbridge Castle, and spin it into balls of wool. Either use the wool on the wheel, or pick Spin on the wheel and choose Wool.",
+      "text": "Spin the wool into balls of wool on a spinning wheel, such as the one on the first floor of Lumbridge Castle.",
       "stage": "1-20",
       "at": [
         3210,
@@ -53,7 +93,29 @@
     },
     {
       "title": "Hand the wool to Fred",
-      "text": "Talk to Farmer Fred while carrying balls of wool. He takes every ball you have, one at a time. You don't have to bring all 20 at once: the quest journal counts how many are still to go, and Fred keeps what you have already given him. When you hand over the twentieth ball, Fred pays you and the quest is complete.",
+      "text": "Talk to Farmer Fred with balls of wool. He takes them all; you can bring them a few at a time. The twentieth finishes the quest.",
+      "dialogue": [
+        {
+          "by": "Fred the Farmer",
+          "say": "How are you doing getting those balls of wool?"
+        },
+        {
+          "by": "you",
+          "say": "I have some."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "Give 'em here then."
+        },
+        {
+          "by": "you",
+          "say": "I have your last ball of wool."
+        },
+        {
+          "by": "Fred the Farmer",
+          "say": "I guess I'd better pay you then."
+        }
+      ],
       "npc": "fred_the_farmer",
       "stage": "1-20"
     }

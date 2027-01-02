@@ -1,25 +1,76 @@
 {
   "id": "prince",
   "summary": "Prince Ali, son of the Emir of Al-Kharid, has been kidnapped by Lady Keli and is held in a cell near Draynor Village. Al-Kharid needs someone to copy the cell key, disguise the prince and get him out.",
-  "start": { "text": "Talk to Hassan, the Chancellor, in the palace in Al-Kharid.", "npc": "hassan" },
+  "start": {
+    "text": "Talk to Hassan, the Chancellor, in the palace in Al-Kharid.",
+    "npc": "hassan"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "softclay", "count": 1, "note": "Use a bucket, jug or bowl of water on clay." },
-    { "obj": "bronze_bar", "count": 1, "note": "Smelt a copper ore and a tin ore at a furnace." },
-    { "obj": "ball_of_wool", "count": 3, "note": "For the wig. Spin wool from sheep on a spinning wheel. Bring 4 more if you want Ned to make the rope from wool instead of buying it." },
-    { "obj": "onion", "count": 2, "note": "For the yellow dye." },
-    { "obj": "redberries", "count": 1, "note": "For the skin paste." },
-    { "obj": "ashes", "count": 1, "note": "For the skin paste. Left behind when a fire burns out." },
-    { "obj": "pot_flour", "count": 1, "note": "For the skin paste." },
-    { "obj": "jug_water", "count": 1, "note": "For the skin paste. A bucket of water also works." },
-    { "obj": "pink_skirt", "count": 1, "note": "Sold at Thessalia's clothes shop in Varrock." },
-    { "obj": "rope", "count": 1, "note": "Ned in Draynor Village sells one for 15 coins, or makes one from 4 balls of wool." },
-    { "obj": "beer", "count": 3, "note": "Sold by bartenders, for example in Varrock and Port Sarim. You need all three at the same time." },
-    { "obj": "coins", "count": 20, "note": "5 coins for Aggie's yellow dye and 15 for Ned's rope if you buy it." }
+    {
+      "obj": "softclay",
+      "count": 1,
+      "note": "Use a bucket, jug or bowl of water on clay."
+    },
+    {
+      "obj": "bronze_bar",
+      "count": 1,
+      "note": "Smelt a copper ore and a tin ore at a furnace."
+    },
+    {
+      "obj": "ball_of_wool",
+      "count": 3,
+      "note": "For the wig. Spin wool from sheep on a spinning wheel. Bring 4 more if you want Ned to make the rope from wool instead of buying it."
+    },
+    {
+      "obj": "onion",
+      "count": 2,
+      "note": "For the yellow dye."
+    },
+    {
+      "obj": "redberries",
+      "count": 1,
+      "note": "For the skin paste."
+    },
+    {
+      "obj": "ashes",
+      "count": 1,
+      "note": "For the skin paste. Left behind when a fire burns out."
+    },
+    {
+      "obj": "pot_flour",
+      "count": 1,
+      "note": "For the skin paste."
+    },
+    {
+      "obj": "jug_water",
+      "count": 1,
+      "note": "For the skin paste. A bucket of water also works."
+    },
+    {
+      "obj": "pink_skirt",
+      "count": 1,
+      "note": "Sold at Thessalia's clothes shop in Varrock."
+    },
+    {
+      "obj": "rope",
+      "count": 1,
+      "note": "Ned in Draynor Village sells one for 15 coins, or makes one from 4 balls of wool."
+    },
+    {
+      "obj": "beer",
+      "count": 3,
+      "note": "Sold by bartenders, for example in Varrock and Port Sarim. You need all three at the same time."
+    },
+    {
+      "obj": "coins",
+      "count": 20,
+      "note": "5 coins for Aggie's yellow dye and 15 for Ned's rope if you buy it."
+    }
   ],
   "recommended": [
     "Wait until Hassan's spymaster, Osman, has given you your instructions before you collect the wig and skin paste: Ned and Aggie only offer to make them once you have spoken to Osman."
@@ -28,31 +79,270 @@
   "steps": [
     {
       "title": "Talk to Hassan",
-      "text": "Talk to Hassan in the Al-Kharid palace and choose \"Can I help you? You must need some help here in the desert.\" He sends you to Osman, the spymaster.",
+      "text": "Talk to Hassan in the Al-Kharid palace. Pick:",
+      "options": [
+        "Can I help you? You must need some help here in the desert."
+      ],
+      "after": "He sends you to Osman, the spymaster.",
+      "dialogue": [
+        {
+          "by": "Hassan",
+          "say": "Greetings I am Hassan, Chancellor to the Emir of Al- Kharid."
+        },
+        {
+          "by": "you",
+          "say": "Can I help you? You must need some help here in the desert."
+        },
+        {
+          "by": "Hassan",
+          "say": "I need the services of someone, yes. If you are interested, see the spymaster, Osman. I manage the finances here. Come to me when you need payment."
+        }
+      ],
       "npc": "hassan",
       "stage": "0"
     },
     {
       "title": "Get instructions from Osman",
-      "text": "Talk to Osman, who is also in the Al-Kharid palace grounds. He explains the two things he needs: a disguise and a rope for the rescue, and a copy of the key. Listen to either or both, then choose \"Okay, I better go find some things.\" Picking that option is what moves the quest on.",
+      "text": "Talk to Osman in the palace grounds. Hear both things he needs, then pick the last option to move on. Pick:",
+      "options": [
+        "What is the first thing I must do?",
+        "What is the second thing you need?",
+        "Okay, I better go find some things."
+      ],
+      "after": "He sends you to his daughter Leela near Draynor.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "The chancellor trusts me. I have come for instructions."
+        },
+        {
+          "by": "Osman",
+          "say": "Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do."
+        },
+        {
+          "by": "you",
+          "say": "What is the first thing I must do?"
+        },
+        {
+          "by": "Osman",
+          "say": "The prince is guarded by some stupid guards and a clever woman. The woman is our only way to get the prince out. Only she can walk freely about the area."
+        },
+        {
+          "by": "Osman",
+          "say": "I think you will need to tie her up. One coil of rope should do for that. Then, disguise the prince as her to get him out without suspicion."
+        },
+        {
+          "by": "you",
+          "say": "How good must the disguise be?"
+        },
+        {
+          "by": "Osman",
+          "say": "Only enough to fool the guards at a distance. Get a skirt like hers. Same colour, same style. We will only have a short time."
+        },
+        {
+          "by": "Osman",
+          "say": "Get a blonde wig, too. That is up to you to make or find. Something to colour the skin of the prince."
+        },
+        {
+          "by": "Osman",
+          "say": "My daughter and top spy, Leela, can help you. She has sent word that she has discovered where they are keeping the prince."
+        },
+        {
+          "by": "Osman",
+          "say": "It's near Draynor Village. She is lurking somewhere near there now."
+        },
+        {
+          "by": "you",
+          "say": "What is the second thing you need?"
+        },
+        {
+          "by": "Osman",
+          "say": "We need the key, or we need a copy made. If you can get some soft clay then you can copy the key..."
+        },
+        {
+          "by": "Osman",
+          "say": "...If you can convince Lady Keli to show it to you for a moment. She is very boastful. It should not be too hard."
+        },
+        {
+          "by": "Osman",
+          "say": "Bring the imprint to me, with a bar of bronze."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I better go find some things."
+        },
+        {
+          "by": "Osman",
+          "say": "May good luck travel with you. Don't forget to find Leela. It can't be done without her help."
+        }
+      ],
       "npc": "osman",
       "stage": "10"
     },
     {
       "title": "Make the blonde wig",
-      "text": "In Draynor Village, talk to Ned with 3 balls of wool. Choose \"Ned, could you make other things from wool?\", then \"How about some sort of wig?\", then \"I have that now. Please, make me a wig.\" He gives you a plain wig. Then talk to Aggie the witch, choose \"Can you make dyes for me please?\", then \"What do you need to make yellow dye?\", then \"Okay, make me some yellow dye please.\" She takes 2 onions and 5 coins. Use the yellow dye on the wig to get a blonde wig.",
+      "text": "In Draynor Village, bring Ned 3 balls of wool for a wig. Then ask Aggie for yellow dye and use it on the wig. Pick:",
+      "options": [
+        "Ned, could you make other things from wool?",
+        "How about some sort of wig?",
+        "I have that now. Please, make me a wig.",
+        "Can you make dyes for me please?",
+        "What do you need to make yellow dye?",
+        "Okay, make me some yellow dye please."
+      ],
+      "after": "Aggie takes 2 onions and 5 coins. You dye the wig blonde.",
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "Ned, could you make other things from wool?"
+        },
+        {
+          "by": "Ned",
+          "say": "I am sure I can. What are you thinking of?"
+        },
+        {
+          "by": "you",
+          "say": "How about some sort of wig?"
+        },
+        {
+          "by": "Ned",
+          "say": "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
+        },
+        {
+          "by": "you",
+          "say": "I have that now. Please, make me a wig."
+        },
+        {
+          "by": "Ned",
+          "say": "Okay, I will have a go."
+        },
+        {
+          "say": "You hand Ned 3 balls of wool. Ned works with the wool. His hands move with a speed you couldn't imagine."
+        },
+        {
+          "by": "Ned",
+          "say": "Here you go, how's that for a quick effort? Not bad I think!"
+        },
+        {
+          "say": "Ned gives you a pretty good wig."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Ned, there's more to you than meets the eye."
+        },
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Can you make dyes for me please?"
+        },
+        {
+          "by": "Aggie",
+          "say": "What sort of dye would you like? Red, yellow or blue?"
+        },
+        {
+          "by": "you",
+          "say": "What do you need to make yellow dye?"
+        },
+        {
+          "by": "Aggie",
+          "say": "Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye."
+        },
+        {
+          "by": "you",
+          "say": "Okay, make me some yellow dye please."
+        },
+        {
+          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
+        }
+      ],
       "npc": "ned",
       "stage": "20"
     },
     {
       "title": "Buy or make the rope",
-      "text": "While you are with Ned, choose \"Yes, I would like some rope.\" Then \"Okay, please sell me some rope.\" buys one for 15 coins, or \"I have some balls of wool. Could you make me some rope?\" makes one from 4 balls of wool.",
+      "text": "Talk to Ned again and buy a rope for 15 coins, or bring 4 balls of wool and have him make one. Pick:",
+      "options": [
+        "Yes, I would like some rope.",
+        "Okay, please sell me some rope."
+      ],
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I would like some rope."
+        },
+        {
+          "by": "Ned",
+          "say": "Well, I can sell you some rope for 15 coins. Or I can be making you some if you gets me 4 balls of wool. I strands them together I does, makes em strong."
+        },
+        {
+          "by": "you",
+          "say": "Okay, please sell me some rope."
+        },
+        {
+          "by": "Ned",
+          "say": "There you go, finest rope in RuneScape."
+        },
+        {
+          "say": "You hand Ned 15 coins. Ned gives you a coil of rope."
+        }
+      ],
       "npc": "ned",
       "stage": "20"
     },
     {
       "title": "Get skin paste from Aggie",
-      "text": "Talk to Aggie with a redberry, a pot of flour, some ashes and a jug or bucket of water. Choose \"Could you think of a way to make skin paste?\", then \"Yes please. Mix me some skin paste.\"",
+      "text": "Talk to Aggie with a redberry, a pot of flour, ashes and a jug or bucket of water. Pick:",
+      "options": [
+        "Could you think of a way to make skin paste?",
+        "Yes please. Mix me some skin paste."
+      ],
+      "dialogue": [
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Could you think of a way to make skin paste?"
+        },
+        {
+          "by": "Aggie",
+          "say": "Yes I can, I see you already have the ingredients. Would you like me to mix some for you now?"
+        },
+        {
+          "by": "you",
+          "say": "Yes please. Mix me some skin paste."
+        },
+        {
+          "by": "Aggie",
+          "say": "That should be simple. Hand the things to Aggie then."
+        },
+        {
+          "say": "You hand the ash, flour, water and redberries to Aggie. Aggie tips the ingredients into a cauldron and mutters some words."
+        },
+        {
+          "by": "Aggie",
+          "say": "Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch."
+        },
+        {
+          "say": "Aggie hands you the skin paste."
+        },
+        {
+          "by": "Aggie",
+          "say": "There you go dearie, your skin potion. That will make you look good at the Varrock dances."
+        }
+      ],
       "npc": "aggie",
       "stage": "20"
     },
@@ -64,7 +354,103 @@
     },
     {
       "title": "Take an imprint of Keli's key",
-      "text": "Go to Lady Keli in the building east of Draynor Village with a piece of soft clay. Flatter her into showing you the key: choose \"Heard of you? You are famous in RuneScape!\", then \"What is your latest plan then?\", then \"Can you be sure they will not try to get him out?\", then \"Could I see the key please?\", then \"Could I touch the key for a moment?\" You take an imprint of the key in the clay.",
+      "text": "Take soft clay to Lady Keli in the building east of Draynor Village. Flatter her into showing you the key. Pick:",
+      "options": [
+        "Heard of you? You are famous in RuneScape!",
+        "What is your latest plan then?",
+        "Can you be sure they will not try to get him out?",
+        "Could I see the key please?",
+        "Could I touch the key for a moment?"
+      ],
+      "after": "You take an imprint of the key in the clay.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Are you the famous Lady Keli? Leader of the toughest gang of mercenary killers around?"
+        },
+        {
+          "by": "Lady Keli",
+          "say": "I am Keli, you have heard of me then?"
+        },
+        {
+          "by": "you",
+          "say": "Heard of you? You are famous in RuneScape!"
+        },
+        {
+          "by": "you",
+          "say": "The great Lady Keli, of course I have heard of you. You are famous in RuneScape!"
+        },
+        {
+          "by": "Lady Keli",
+          "say": "That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail."
+        },
+        {
+          "by": "you",
+          "say": "What is your latest plan then?"
+        },
+        {
+          "by": "you",
+          "say": "What is your latest plan then? Of course, you need not go into specific details."
+        },
+        {
+          "by": "Lady Keli",
+          "say": "Well, I can tell you I have a valuable prisoner here in my cells."
+        },
+        {
+          "by": "Lady Keli",
+          "say": "I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now."
+        },
+        {
+          "by": "you",
+          "say": "Can you be sure they will not try to get him out?"
+        },
+        {
+          "by": "Lady Keli",
+          "say": "There is no way to release him. The only key to the door is on a chain around my neck and the locksmith who made the lock died suddenly when he had finished."
+        },
+        {
+          "by": "Lady Keli",
+          "say": "There is not another key like this in the world."
+        },
+        {
+          "by": "you",
+          "say": "Could I see the key please?"
+        },
+        {
+          "by": "you",
+          "say": "Could I touch the key for a moment?"
+        },
+        {
+          "by": "you",
+          "say": "Could I see the key please? Just for a moment. It would be something I can tell my grandchildren. When you are even more famous than you are now."
+        },
+        {
+          "by": "Lady Keli",
+          "say": "As you put it that way I am sure you can see it. You cannot steal the key, it is on a Runite chain."
+        },
+        {
+          "say": "Keli shows you a small key on a strong looking chain."
+        },
+        {
+          "by": "you",
+          "say": "Could I touch the key a moment please?"
+        },
+        {
+          "by": "Lady Keli",
+          "say": "Only for a moment then."
+        },
+        {
+          "say": "You put a piece of your soft clay in your hand. As you touch the key, you take an imprint of it."
+        },
+        {
+          "by": "you",
+          "say": "Thank you so much, you are too kind, o great Keli."
+        },
+        {
+          "by": "Lady Keli",
+          "say": "You are welcome, run along now, I am very busy."
+        }
+      ],
       "list": [
         "Heard of you? You are famous in RuneScape!",
         "What is your latest plan then?",
@@ -77,38 +463,176 @@
     },
     {
       "title": "Have the key made",
-      "text": "Take the key print and a bronze bar to Osman in Al-Kharid and talk to him. He takes both and has a key made, which you collect from Leela.",
+      "text": "Take the key print and a bronze bar to Osman in Al-Kharid. Pick:",
+      "options": [
+        "Thank you. I will try to find the other items."
+      ],
+      "after": "He has a key made for Leela to give you.",
+      "dialogue": [
+        {
+          "by": "Osman",
+          "say": "Well done; we can make the key now."
+        },
+        {
+          "say": "Osman takes the key imprint and the bronze bar."
+        },
+        {
+          "by": "Osman",
+          "say": "Pick the key up from Leela."
+        },
+        {
+          "by": "you",
+          "say": "Thank you. I will try to find the other items."
+        }
+      ],
       "npc": "osman",
       "stage": "20"
     },
     {
       "title": "Collect the key and report to Leela",
-      "text": "Talk to Leela, who waits near Lady Keli's building east of Draynor Village. She gives you a bronze key, the copy of Keli's key. If you are also carrying the blonde wig, the pink skirt and the skin paste, she tells you that you have the basic equipment and to deal with the guard on the door next. If not, fetch what is missing and talk to her again.",
+      "text": "Talk to Leela near Lady Keli's building, carrying the wig, the pink skirt and the paste.",
+      "after": "She gives you the key and sends you after the door guard.",
+      "dialogue": [
+        {
+          "by": "Leela",
+          "say": "My father sent this key for you. Be careful not to lose it."
+        },
+        {
+          "say": "Leela gives you a copy of the key to the prince's door."
+        },
+        {
+          "by": "Leela",
+          "say": "Good, you have all the basic equipment. Next to deal with the guard on the door. He is talkative, try to find a weakness in him."
+        }
+      ],
       "npc": "leela",
       "stage": "20"
     },
     {
       "title": "Get Joe the guard drunk",
-      "text": "With 3 beers in your inventory, talk to Joe, the guard at Lady Keli's door, and choose \"I have some beer here, fancy one?\" (or use a beer on him). He drinks one, then you hand him two more and he is too drunk to be a problem.",
+      "text": "Talk to Joe, the guard at Lady Keli's door, with 3 beers in your inventory. Pick:",
+      "warn": "Bring all 3 beers at once. With fewer he drinks one and stays sober.",
+      "options": [
+        "I have some beer here, fancy one?"
+      ],
+      "after": "He gets drunk and is no longer a problem.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have some beer here, fancy one?"
+        },
+        {
+          "by": "Joe",
+          "say": "Ah, that would be lovely, just one now, just to wet my throat."
+        },
+        {
+          "by": "you",
+          "say": "Of course, it must be tough being here without a drink."
+        },
+        {
+          "say": "You hand a beer to the guard, he drinks it in seconds."
+        },
+        {
+          "by": "Joe",
+          "say": "That was perfect, I can't thank you enough."
+        },
+        {
+          "by": "you",
+          "say": "How are you? Still ok? Not too drunk?"
+        },
+        {
+          "by": "you",
+          "say": "Would you care for another, my friend?"
+        },
+        {
+          "by": "Joe",
+          "say": "I better not, I don't want to be drunk on duty."
+        },
+        {
+          "by": "you",
+          "say": "Here, just keep these for later, I hate to see a thirsty guard."
+        },
+        {
+          "say": "You hand two more beers to the guard. He takes a sip of one, and then he drinks them both."
+        },
+        {
+          "by": "Joe",
+          "say": "Franksh, that wash just what I need to shtay on guard. No more beersh, I don't want to get drunk."
+        },
+        {
+          "say": "The guard is drunk, and no longer a problem."
+        }
+      ],
       "npc": "joe",
       "stage": "30"
     },
     {
       "title": "Tie up Lady Keli",
-      "text": "Use the rope on Lady Keli. You overpower her, tie her up and put her in a cupboard.",
+      "text": "Use the rope on Lady Keli.",
+      "dialogue": [
+        {
+          "say": "You overpower Keli, tie her up, and put her in a cupboard."
+        }
+      ],
       "npc": "lady_keli",
       "stage": "40"
     },
     {
       "title": "Free Prince Ali",
-      "text": "Straight away, use the key on the prince's cell door to unlock it, go in and talk to Prince Ali. You hand him the bronze key, the blonde wig, the pink skirt and the paste; he puts on the disguise and escapes.",
-      "list": ["Bronze key", "Wig (the dyed, blonde one)", "Pink skirt", "Paste"],
+      "text": "Use the key on the prince's cell door, go in and talk to Prince Ali.",
+      "warn": "Be quick: Keli frees herself after about a minute, and the door stays shut while she is near.",
+      "after": "He takes the disguise and key and escapes.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Prince, I come to rescue you."
+        },
+        {
+          "by": "Prince Ali",
+          "say": "That is very very kind of you, how do I get out?"
+        },
+        {
+          "by": "you",
+          "say": "With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long."
+        },
+        {
+          "by": "you",
+          "say": "Take this disguise, and this key."
+        },
+        {
+          "say": "You hand over the disguise and key over to Prince Ali."
+        },
+        {
+          "by": "Prince Ali",
+          "say": "Thank you my friend, I must leave you now. My father will pay you well for this."
+        },
+        {
+          "by": "you",
+          "say": "Go to Leela, she is close to here."
+        },
+        {
+          "say": "The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free."
+        }
+      ],
+      "list": [
+        "Bronze key",
+        "Wig (the dyed, blonde one)",
+        "Pink skirt",
+        "Paste"
+      ],
       "loc": "alidoor",
       "stage": "50"
     },
     {
       "title": "Claim your reward",
-      "text": "Go back to Hassan in the Al-Kharid palace and talk to him. He pays you 700 coins and the quest is complete.",
+      "text": "Go back to Hassan in the Al-Kharid palace and talk to him.",
+      "after": "He pays you 700 coins.",
+      "dialogue": [
+        {
+          "by": "Hassan",
+          "say": "You have the eternal gratitude of the Emir for rescuing his son. I am authorised to pay you 700 coins."
+        }
+      ],
       "npc": "hassan",
       "stage": "100"
     }

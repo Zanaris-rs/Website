@@ -80,41 +80,208 @@
   "steps": [
     {
       "title": "Talk to the Guildmaster",
-      "text": "Enter the Champions' Guild (you need 32 quest points) and talk to the Guildmaster. Ask him about rune plate mail. He sends you to his friend Oziach, who lives in a hut by the cliffs west of Edgeville.",
-      "list": [
+      "text": "Go into the Champions' Guild, south-west of Varrock, and talk to the Guild master. Pick:",
+      "options": [
         "Do you know where I could get a Rune Plate mail body?"
+      ],
+      "after": "He sends you to his friend Oziach, west of Edgeville.",
+      "dialogue": [
+        {
+          "by": "Guild master",
+          "say": "Greetings!"
+        },
+        {
+          "by": "you",
+          "say": "Do you know where I could get a Rune Plate mail body?"
+        },
+        {
+          "by": "Guild master",
+          "say": "I have a friend called Oziach, who could help you out with one."
+        },
+        {
+          "by": "Guild master",
+          "say": "Oziach lives in a hut, by the cliffs to the west of Edgeville. He can be a little...odd...sometimes, though."
+        }
       ],
       "npc": "guildmaster",
       "stage": "0"
     },
     {
       "title": "Talk to Oziach",
-      "text": "Talk to Oziach and ask to buy rune plate mail. He says you must prove you are a hero by slaying Elvarg, the dragon of Crandor. Then ask him every question: where the dragon is, where each of the three map pieces is, and where to get an antidragon shield. Each question unlocks something later in the quest, so do not skip any. When you ask about the first piece he gives you the key to Melzar's Maze.",
-      "list": [
+      "text": "Talk to Oziach in his hut by the cliffs west of Edgeville. Pick:",
+      "warn": "Ask all four questions. Wormbrain, the Oracle and the Duke only help once Oziach has told you about them.",
+      "options": [
         "Can you sell me some Rune plate mail?",
         "The guildmaster of the Champions' Guild told me.",
         "So how am I meant to prove that?",
+        "A dragon, that sounds like fun!",
         "So where can I find this dragon?",
         "Where is the first piece of the map?",
         "Where is the second piece of the map?",
         "Where is the third piece of the map?",
-        "Where can I get an antidragon shield?"
+        "Where can I get an antidragon shield?",
+        "Ok I'll try and get everything together."
+      ],
+      "after": "He gives you the key to Melzar's Maze.",
+      "dialogue": [
+        {
+          "by": "Oziach",
+          "say": "Aye, 'tis a fair day my friend."
+        },
+        {
+          "by": "you",
+          "say": "Can you sell me some Rune plate mail?"
+        },
+        {
+          "by": "Oziach",
+          "say": "So, how does thee know I 'ave some?"
+        },
+        {
+          "by": "you",
+          "say": "The guildmaster of the Champions' Guild told me."
+        },
+        {
+          "by": "Oziach",
+          "say": "Well if you're worthy of his advise, you must have something going for you."
+        },
+        {
+          "by": "Oziach",
+          "say": "He has been known to let some weaklin's into his guild though."
+        },
+        {
+          "by": "Oziach",
+          "say": "I don't want just any old pumpkinmush to have this armour jus cos they have a large amount of cash."
+        },
+        {
+          "by": "Oziach",
+          "say": "This is armour fit for a hero to be sure. So you'll need to prove to me that you're a hero before you can buy some."
+        },
+        {
+          "by": "you",
+          "say": "So how am I meant to prove that?"
+        },
+        {
+          "by": "Oziach",
+          "say": "Well if you want to prove yourself, you could try and defeat Elvarg, the dragon of the Isle of Crandor."
+        },
+        {
+          "by": "you",
+          "say": "A dragon, that sounds like fun!"
+        },
+        {
+          "by": "Oziach",
+          "say": "Elvarg really is one of the most powerful dragons I really wouldn't recommend charging in without special equipment."
+        },
+        {
+          "by": "Oziach",
+          "say": "Her breath is the main thing to watch out for. You can get fried very fast, unless you have a special flameproof antidragon shield."
+        },
+        {
+          "by": "Oziach",
+          "say": "It won't totally protect you but it should prevent some of the damage to you."
+        },
+        {
+          "by": "you",
+          "say": "So where can I find this dragon?"
+        },
+        {
+          "by": "Oziach",
+          "say": "That is a problem too yes. No one knows where the Isle of Crandor is located."
+        },
+        {
+          "by": "Oziach",
+          "say": "There was a map, but it has torn up into three pieces which are now scattered across Asgarnia."
+        },
+        {
+          "by": "Oziach",
+          "say": "You'll also struggle to find someone bold enough to take a ship to Crandor Island"
+        },
+        {
+          "by": "you",
+          "say": "Where is the first piece of the map?"
+        },
+        {
+          "by": "Oziach",
+          "say": "Deep in a strange building known as Melzar's maze located north west of Rimmington."
+        },
+        {
+          "by": "Oziach",
+          "say": "You will need this to get in this is the key to the front entrance to the maze."
+        },
+        {
+          "say": "Oziach hands you a key."
+        },
+        {
+          "by": "you",
+          "say": "Where is the second piece of the map?"
+        },
+        {
+          "by": "Oziach",
+          "say": "You will need to talk to the oracle on the ice mountain."
+        },
+        {
+          "by": "you",
+          "say": "Where is the third piece of the map?"
+        },
+        {
+          "by": "Oziach",
+          "say": "That was stolen by one of the goblins from the goblin village."
+        },
+        {
+          "by": "you",
+          "say": "Where can I get an antidragon shield?"
+        },
+        {
+          "by": "Oziach",
+          "say": "I believe the Duke of Lumbridge Castle may have one in his armoury."
+        },
+        {
+          "by": "you",
+          "say": "Ok I'll try and get everything together."
+        },
+        {
+          "by": "Oziach",
+          "say": "Fare ye well."
+        }
       ],
       "npc": "oziach",
       "stage": "1"
     },
     {
       "title": "Get the Anti-dragon breath shield",
-      "text": "Go to Lumbridge Castle and talk to the Duke of Lumbridge on the first floor. Ask for a shield against the dragon's breath and he gives you an Anti-dragon breath shield.",
-      "list": [
+      "text": "Go up to the first floor of Lumbridge Castle and talk to Duke Horacio. Pick:",
+      "options": [
         "I seek a shield that will protect me from the dragon's breath."
+      ],
+      "after": "He gives you an Anti-dragon breath shield.",
+      "dialogue": [
+        {
+          "by": "Duke Horacio",
+          "say": "Greetings. Welcome to my castle."
+        },
+        {
+          "by": "you",
+          "say": "I seek a shield that will protect me from the dragon's breath."
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "A knight going on a dragon quest, hmm? A most worthy cause. Guard this well my friend."
+        },
+        {
+          "say": "The Duke hands you a shield."
+        }
       ],
       "npc": "duke_of_lumbridge",
       "stage": "2"
     },
     {
       "title": "Map piece: Melzar's Maze",
-      "text": "Go to Melzar's Maze, north-west of Rimmington, and use Oziach's key on the front door. Each coloured door needs the key of the same colour, and each key disappears when you use it. The keys are dropped by the monsters in the maze: Giant rats on the ground floor drop the red key, Ghosts on the first floor drop the orange key, and Skeletons on the second floor drop the yellow key. Then make your way down to the basement, where Zombies drop the blue key, Melzar the Mad drops the magenta key and the Lesser demon drops the green key. Behind the green door, open the chest and search it to take a map piece.",
+      "text": "Open Melzar's Maze, north-west of Rimmington, with Oziach's key. Its monsters drop coloured keys for the matching doors; search the chest past the green door.",
+      "dialogue": [
+        {
+          "say": "You find a map piece in the chest."
+        }
+      ],
       "list": [
         "Red door: Giant rat",
         "Orange door: Ghost",
@@ -128,75 +295,252 @@
     },
     {
       "title": "Map piece: Wormbrain",
-      "text": "Wormbrain, the goblin who stole a map piece, is locked in the jail in Port Sarim. (General Bentnoze in the Goblin Village will tell you this if you ask.) Either ask Wormbrain for the map piece and offer to pay him 10,000 coins, or kill him through the bars with Ranged or Magic and pick up the map piece he drops.",
-      "list": [
+      "text": "Talk to Wormbrain in the Port Sarim jail and pay him 10,000 coins, or kill him through the bars with Ranged or Magic. Pick:",
+      "options": [
         "I believe you've got a piece of map that I need.",
         "I suppose I could pay you for the map piece...",
         "Alright then, 10,000 it is."
+      ],
+      "after": "He gives you the map piece.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I believe you've got a piece of map that I need."
+        },
+        {
+          "by": "Wormbrain",
+          "say": "So? Why should I be giving it to you? What you do for Wormbrain?"
+        },
+        {
+          "by": "you",
+          "say": "I suppose I could pay you for the map piece..."
+        },
+        {
+          "by": "you",
+          "say": "I suppose I could pay you for the map piece. Say, 500 coins?"
+        },
+        {
+          "by": "Wormbrain",
+          "say": "Me not stoopid, it worth at least 10,000 coins!"
+        },
+        {
+          "by": "you",
+          "say": "Alright then, 10,000 it is."
+        },
+        {
+          "by": "you",
+          "say": "Alright then, 10,000 coins it is."
+        },
+        {
+          "say": "You buy the map piece from Wormbrain."
+        },
+        {
+          "by": "Wormbrain",
+          "say": "Fank you very much! Now me can bribe da guards, hehehe."
+        }
       ],
       "npc": "wormbrain",
       "stage": "2-6"
     },
     {
       "title": "Map piece: the Oracle",
-      "text": "Climb Ice Mountain, north of Falador, and talk to the Oracle. Ask about the map piece. She answers in a riddle: you need a wizard's mind bomb, some silk, a lobster pot and an unfired bowl.",
-      "list": [
+      "text": "Climb Ice Mountain, north of Falador, and talk to the Oracle. Pick:",
+      "options": [
         "I seek a piece of the map to the island of Crandor."
+      ],
+      "after": "Her riddle asks for a wizard's mind bomb, silk, a lobster pot and an unfired bowl.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I seek a piece of the map to the island of Crandor."
+        },
+        {
+          "by": "Oracle",
+          "say": "The map's behind a door below, but entering is rather tough. This is what you need to know: You must use the following stuff."
+        },
+        {
+          "by": "Oracle",
+          "say": "First, a drink used by a mage. Next, some worm string, changed to sheet. Then, a small crustacean cage. Last, a bowl that's not seen heat."
+        }
       ],
       "npc": "oracle",
       "stage": "2-6"
     },
     {
       "title": "Open the magic door",
-      "text": "Go down into the Dwarven Mine beneath Ice Mountain and find the magic door. With a wizard's mind bomb, silk, a lobster pot and an unfired bowl in your inventory, open the door; all four items are used up and the door opens. Inside, open the chest and search it to take the last map piece. Once you have been through, the door opens freely for you.",
+      "text": "In the Dwarven Mine under Ice Mountain, open the magic door with a wizard's mind bomb, silk, a lobster pot and an unfired bowl. Search the chest inside.",
+      "after": "The four items are used up; the door opens freely after that.",
+      "dialogue": [
+        {
+          "say": "You find a map piece in the chest."
+        }
+      ],
       "loc": "dragon_slayer_magic_door",
       "stage": "2-6"
     },
     {
       "title": "Assemble the map",
-      "text": "Use any one map piece on another while you have all three to join them into the Map of Crandor.",
+      "text": "With all three pieces, use one map piece on another to make the Map of Crandor.",
+      "dialogue": [
+        {
+          "say": "You join the three pieces together and assemble a map that shows the route through the reefs to Crandor."
+        }
+      ],
       "stage": "2-6",
       "anywhere": true
     },
     {
       "title": "Hire Ned",
-      "text": "Go to Draynor Village and talk to Ned. Ask him to take you to Crandor. He misses the sea and will sail you anywhere if you can get him a ship.",
-      "list": [
+      "text": "Talk to Ned in Draynor Village. Pick:",
+      "options": [
         "You're a sailor? Could you take me to the island of Crandor?"
+      ],
+      "after": "He will sail you anywhere if you get him a ship.",
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "You're a sailor? Could you take me to the island of Crandor?"
+        },
+        {
+          "by": "Ned",
+          "say": "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
+        },
+        {
+          "say": "There is a wistfull look in Ned's eyes."
+        },
+        {
+          "by": "Ned",
+          "say": "I miss those days. If you could get me a ship I would take you anywhere."
+        },
+        {
+          "by": "you",
+          "say": "I will work on finding a sea worthy ship then."
+        }
       ],
       "npc": "ned",
       "stage": "2-6"
     },
     {
       "title": "Buy the Lady Lumbridge",
-      "text": "Go to the docks in Port Sarim and talk to Klarense. Ask to buy his ship, the Lady Lumbridge, for 2,000 coins.",
-      "list": [
+      "text": "Talk to Klarense on the Port Sarim docks with 2,000 coins. Pick:",
+      "options": [
         "I don't suppose I could buy it?",
         "Yep, sounds good."
+      ],
+      "after": "The Lady Lumbridge is yours.",
+      "dialogue": [
+        {
+          "by": "Klarense",
+          "say": "You're interested in a trip on the Lady Lumbridge are you? I admit she looks fine, but she isn't seaworthy right now."
+        },
+        {
+          "by": "you",
+          "say": "I don't suppose I could buy it?"
+        },
+        {
+          "by": "Klarense",
+          "say": "I guess you could... I'm sure the work needed to do on it wouldn't be too expensive. How does 2000 gold sound for a price?"
+        },
+        {
+          "by": "Klarense",
+          "say": "I'll even throw in my Cabin boy Jenkins for free! He'll swab the decks and splice the mainsails for you!"
+        },
+        {
+          "by": "you",
+          "say": "Yep, sounds good."
+        },
+        {
+          "by": "Klarense",
+          "say": "Okey dokey, she's all yours!"
+        }
       ],
       "npc": "klarense",
       "stage": "2"
     },
     {
       "title": "Repair the hull",
-      "text": "Board the ship and climb down the ladder into the hold. Use a wooden plank on the hole three times; each plank needs 4 nails and a hammer in your inventory. When the hole is patched you are moved up out of the hold.",
+      "text": "Board the ship and climb down into the hold. Use a plank on the hole three times, with 4 nails per plank and a hammer.",
+      "dialogue": [
+        {
+          "say": "You still need more planks to close the hole completely."
+        },
+        {
+          "say": "You still need more planks to close the hole completely."
+        },
+        {
+          "say": "You have successfully patched the holes in the ship."
+        }
+      ],
       "loc": "shiphole",
       "stage": "3"
     },
     {
       "title": "Give Ned the map",
-      "text": "Go back to Ned in Draynor Village and tell him the ship is ready, then give him the Map of Crandor (or use it on him). He will meet you on the ship.",
-      "list": [
+      "text": "Go back to Ned in Draynor Village with the Map of Crandor. Pick:",
+      "options": [
         "So are you going to take me to Crandor Island now then?"
+      ],
+      "after": "He takes the map and will meet you on the ship.",
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Hello there lad."
+        },
+        {
+          "by": "you",
+          "say": "So are you going to take me to Crandor Island now then?"
+        },
+        {
+          "by": "Ned",
+          "say": "Ok, show me the map and we'll set sail now."
+        },
+        {
+          "say": "You give the map to Ned."
+        },
+        {
+          "by": "you",
+          "say": "Here you go."
+        },
+        {
+          "by": "Ned",
+          "say": "I'll meet you at the ship then."
+        }
       ],
       "npc": "ned",
       "stage": "7"
     },
     {
       "title": "Sail to Crandor",
-      "text": "Get ready for the fight: wear the Anti-dragon breath shield and bring food. Board the Lady Lumbridge in Port Sarim, climb down the ladder, and talk to Ned. The ship sails to Crandor and crashes on the rocks.",
-      "list": [
+      "text": "Board the Lady Lumbridge, climb down the ladder and talk to Ned. Pick:",
+      "warn": "Wear the Anti-dragon breath shield and bring food. The ship is wrecked on Crandor, so you cannot sail back for supplies.",
+      "options": [
         "Yep lets go!"
+      ],
+      "after": "The ship crashes on the rocks of Crandor.",
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Ah! There you are! Ready to go?"
+        },
+        {
+          "by": "you",
+          "say": "Yep lets go!"
+        },
+        {
+          "say": "You hear a loud crack as the ship comes to a juddering halt."
+        },
+        {
+          "by": "Ned",
+          "say": "Um... I think we're there. I probably should have paid closer attention."
+        },
+        {
+          "by": "you",
+          "say": "Gee.. you think?"
+        }
       ],
       "npc": "dragonslayer_ned",
       "stage": "8",
@@ -208,13 +552,32 @@
     },
     {
       "title": "Slay Elvarg",
-      "text": "Climb to the top of Crandor and go down through the opening in the rock. Follow the caves to Elvarg's lair, open the gate and kill Elvarg. Her fire can hit up to 70 without protection; the shield cuts that to 10, and Protect from Magic and an antifire potion reduce it a little more. The quest completes as soon as she dies, provided you landed the last hit.",
+      "text": "Climb to the top of Crandor and go down the opening in the rock. Follow the caves to Elvarg's lair, open the gate and kill her.",
+      "warn": "Keep the Anti-dragon breath shield worn: without it her fire hits up to 70. You must land the killing blow.",
       "npc": "elvarg",
       "stage": "9"
     },
     {
       "title": "Buy your rune plate mail",
-      "text": "You can now buy a rune platebody from Oziach and wear one.",
+      "text": "Talk to Oziach. Pick:",
+      "options": [
+        "Can I buy a rune plate mail body now please?"
+      ],
+      "after": "His shop opens: you can buy and wear rune platebodies.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have slain the dragon!"
+        },
+        {
+          "by": "Oziach",
+          "say": "Well done!"
+        },
+        {
+          "by": "you",
+          "say": "Can I buy a rune plate mail body now please?"
+        }
+      ],
       "npc": "oziach"
     }
   ],

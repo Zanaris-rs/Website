@@ -19,19 +19,128 @@
   "steps": [
     {
       "title": "Talk to Veronica",
-      "text": "Talk to Veronica outside Draynor Manor and pick \"Aha, sounds like a quest. I'll help.\" She asks you to go into the house and find Ernest.",
+      "text": "Talk to Veronica outside Draynor Manor. Pick:",
+      "options": [
+        "Aha, sounds like a quest. I'll help."
+      ],
+      "after": "She asks you to find Ernest in the house.",
+      "dialogue": [
+        {
+          "by": "Veronica",
+          "say": "Can you please help me? I'm in a terrible spot of trouble."
+        },
+        {
+          "by": "you",
+          "say": "Aha, sounds like a quest. I'll help."
+        },
+        {
+          "by": "Veronica",
+          "say": "Yes yes, I suppose it is a quest. My fiance Ernest and I came upon this house here."
+        },
+        {
+          "by": "Veronica",
+          "say": "Seeing as we were a little lost Ernest decided to go in and ask for directions."
+        },
+        {
+          "by": "Veronica",
+          "say": "That was an hour ago. That house looks very spooky, can you go and see if you can find him for me?"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see what I can do."
+        },
+        {
+          "by": "Veronica",
+          "say": "Thank you, thank you. I'm very grateful."
+        }
+      ],
       "npc": "veronica",
       "stage": "0"
     },
     {
       "title": "Find Ernest",
-      "text": "Go in through the large front doors of the manor (they slam shut behind you and will not open from the inside). Climb the stairs to the top floor and talk to Professor Oddenstein. Pick \"I'm looking for a guy called Ernest.\" Ernest is the chicken standing next to him: he was turned into one by the professor's pouletmorph machine. Pick either reply. The machine is broken, and the house gremlins have run off with a pressure gauge, a rubber tube and his oil can.",
+      "text": "Enter the manor by the front doors and climb to the top floor. Talk to Professor Oddenstein and pick:",
+      "options": [
+        "I'm looking for a guy called Ernest.",
+        "I'm glad Veronica didn't actually get engaged to a chicken."
+      ],
+      "after": "Ernest is the chicken. Either last pick works.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'm looking for a guy called Ernest."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Ah Ernest, top notch bloke. He's helping me with my experiments."
+        },
+        {
+          "by": "you",
+          "say": "So you know where he is then?"
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "He's that chicken over there."
+        },
+        {
+          "by": "you",
+          "say": "Ernest is a chicken? Are you sure?"
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Oh, he isn't normally a chicken, or at least he wasn't until he helped me test my pouletmorph machine."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "It was originally going to be called a transmutation machine. But after testing pouletmorph seems more appropriate."
+        },
+        {
+          "by": "you",
+          "say": "I'm glad Veronica didn't actually get engaged to a chicken."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Who's Veronica?"
+        },
+        {
+          "by": "you",
+          "say": "Ernest's fiancee. She probably doesn't want to marry a chicken."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Ooh I dunno. She could have free eggs for breakfast."
+        },
+        {
+          "by": "you",
+          "say": "I think you'd better change him back."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Um, it's not so easy..."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "My machine is broken, and the house gremlins have run off with some vital bits."
+        },
+        {
+          "by": "you",
+          "say": "Well I can look out for them."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "That would be a help. They'll be somewhere in the manor house or its grounds, the gremlins never go further than the entrance gate."
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "I'm missing the pressure gauge and a rubber tube. They've also taken my oil can, which I'm going to need to get this thing started again."
+        }
+      ],
       "npc": "professor_oddenstein",
       "stage": "1"
     },
     {
       "title": "Collect the fish food and poison",
-      "text": "Pick up the Fish food on the first floor of the manor and the Poison on the ground floor. Use the poison on the fish food to make Poisoned fish food. Pick up the Spade on the ground floor too if you did not bring one.",
+      "text": "Pick up the Fish food upstairs and the Poison downstairs, then use one on the other. Take the Spade too if you need one.",
       "list": [
         "Fish food: first floor",
         "Poison: ground floor",
@@ -66,7 +175,18 @@
     },
     {
       "title": "Get the pressure gauge from the fountain",
-      "text": "Go out into the manor grounds to the fountain. Use the Poisoned fish food on it: the piranhas eat it, die and float to the surface. Now search the fountain to take the Pressure gauge.",
+      "text": "Use the Poisoned fish food on the fountain in the grounds, then search the fountain for the Pressure gauge.",
+      "warn": "Poison the fish first: searching before then only gets you bitten.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "There seems to be a pressure gauge in here..."
+        },
+        {
+          "by": "you",
+          "say": "... and a lot of dead fish."
+        }
+      ],
       "list": [
         "Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."
       ],
@@ -74,7 +194,7 @@
     },
     {
       "title": "Dig up the key and get the rubber tube",
-      "text": "Use the spade on the compost heap in the manor grounds to find a small Key. Back inside on the ground floor, use the key on the locked door and pick up the Rubber tube in the room behind it.",
+      "text": "Use the spade on the compost heap for a Key. Unlock the locked door on the ground floor and take the Rubber tube.",
       "list": [
         "Compost heap: in the grounds, to the west of the house.",
         "The Rubber tube lies just inside the locked door."
@@ -83,12 +203,12 @@
     },
     {
       "title": "Find the way into the basement",
-      "text": "On the ground floor, search the pair of bookcases standing against a west wall (you must search them from the east side): you find a secret door into a hidden room. Climb down the ladder there into the basement. To get back out of the hidden room later, pull the lever beside the bookcases.",
+      "text": "Search the bookcases on the ground floor's west wall from the east side. Go through the secret door and climb down the ladder.",
       "loc": "hauntedbookcasel"
     },
     {
       "title": "Solve the lever puzzle for the oil can",
-      "text": "The basement is a grid of rooms with locked doors that only open when levers A to F are in the right positions. All levers start up. Levers A and B are in the room you arrive in; C and D are in the large room to its north; E and F are in the room in the far north-west. The Oil can lies in the small room west of where you arrive. Follow these moves exactly (\"door\" means open that door and walk through). You can check a lever with its Inspect option.",
+      "text": "Work the basement levers A to F to open the doors, as listed, and take the Oil can. Inspect shows a lever's position.",
       "list": [
         "Pull lever A down and lever B down.",
         "Go through the door north into the large room and pull lever D down.",
@@ -112,7 +232,37 @@
     },
     {
       "title": "Fix the machine",
-      "text": "Take the Pressure gauge, Rubber tube and Oil can to Professor Oddenstein on the top floor and talk to him. He starts up the machine, a ray hits the chicken and Ernest is himself again. Ernest hands you 300 coins and the quest is complete.",
+      "text": "Take the Pressure gauge, Rubber tube and Oil can to Professor Oddenstein and talk to him.",
+      "after": "Ernest is himself again and pays you 300 coins.",
+      "dialogue": [
+        {
+          "by": "Professor Oddenstein",
+          "say": "Have you found anything yet?"
+        },
+        {
+          "by": "you",
+          "say": "I have everything!"
+        },
+        {
+          "by": "Professor Oddenstein",
+          "say": "Give 'em here then."
+        },
+        {
+          "by": "Ernest",
+          "say": "Thank you sir/m'lady. It was dreadfully irritating being a chicken. How can I ever thank you?"
+        },
+        {
+          "by": "you",
+          "say": "Well a cash reward is always nice..."
+        },
+        {
+          "by": "Ernest",
+          "say": "Of course, of course."
+        },
+        {
+          "say": "Ernest hands you 300 coins."
+        }
+      ],
       "npc": "professor_oddenstein",
       "stage": "2"
     }

@@ -218,25 +218,161 @@
   "steps": [
     {
       "title": "Get into the Legends' Guild grounds",
-      "text": "Talk to a guard at the gates of the Legends' Guild. Pick \"What is this place?\", then \"Can I go on the quest?\" If you have the quests and 107 quest points, pick \"Yes, I'd like to talk to Grand Vizier Erkle.\" and the guard lets you in. If not, pick \"Which quests do I need to complete?\" to hear what is missing.",
+      "text": "Talk to a guard at the Legends' Guild gates. Pick:",
+      "options": [
+        "What is this place?",
+        "Can I go on the quest?",
+        "Yes, I'd like to talk to Grand Vizier Erkle."
+      ],
+      "after": "He opens the gate. If you lack quests, he says which.",
+      "dialogue": [
+        {
+          "by": "Legends Guard",
+          "say": "Yes Sir/Ma'am, how can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "What is this place?"
+        },
+        {
+          "by": "Legends Guard",
+          "say": "This is the Legends Guild, sir/ma'am!"
+        },
+        {
+          "by": "Legends Guard",
+          "say": "Legendary RuneScape citizens are invited on a quest in order to become members of the guild."
+        },
+        {
+          "by": "you",
+          "say": "Can I go on the quest?"
+        },
+        {
+          "say": "The guard gets out a scroll of paper and starts looking through it."
+        },
+        {
+          "by": "Legends Guard",
+          "say": "Well, it looks as if you are eligible for the quest. Grand Vizier Erkle will give you the details about the quest. You can go and talk to him about it if you like?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'd like to talk to Grand Vizier Erkle."
+        },
+        {
+          "by": "Legends Guard",
+          "say": "Ok, very well... You need to go into the building on the left, he's in his study."
+        },
+        {
+          "say": "The guard unlocks the gate and pushes it open for you."
+        },
+        {
+          "by": "Legends Guard",
+          "say": "Good Luck!"
+        }
+      ],
       "npc": "legends_guild_guard1",
       "stage": "0"
     },
     {
       "title": "Accept the quest from Radimus Erkle",
-      "text": "Go into the building on the left and talk to Radimus Erkle in his study. Pick \"Yes actually, what's involved?\", then \"Yes, it sounds great!\" Make sure you have a free inventory slot: he gives you the Radimus notes, a starting map of the Kharazi Jungle.",
+      "text": "Talk to Radimus Erkle in his study in the building on the left. Pick:",
+      "warn": "Have a free inventory slot, or he cannot give you the notes.",
+      "options": [
+        "Yes actually, what's involved?",
+        "Yes, it sounds great!"
+      ],
+      "after": "He gives you the Radimus notes.",
+      "dialogue": [
+        {
+          "by": "Radimus Erkle",
+          "say": "Good day to you Sir/m'Lady! No doubt you are keen to become a member of the Legends Guild?"
+        },
+        {
+          "by": "you",
+          "say": "Yes actually, what's involved?"
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Well, you need to complete a quest for us. You need to map an area called the Kharazi Jungle. It is the unexplored southern part of Karamja Island."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "We'd also like you to befriend a native from the Kharazi tribe in order to get a gift or token of friendship. We want to display it in the Legends Guild Main hall. Are you interested in this quest?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, it sounds great!"
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Excellent!"
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Ok, you'll need this starting map of the Kharazi Jungle."
+        },
+        {
+          "say": "Grand Vizier Erkle gives you some notes and a map."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Complete this map when you get to the Kharazi Jungle. It's towards the southern most part of Karamja."
+        },
+        {
+          "say": "Radimus shuffles around the back of his desk and gives you a stern look."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "It is likely to be very tough going. You'll need an axe and machete to cut through the dense Kharazi Jungle, collect a machete from the cupboard before you leave. You'll need to find your own axe, preferably a good"
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "one."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Finally, we really do need some sort of display item for the Guild hall. Bring back some sort of token which we can display in the Guild. And very good luck to you!"
+        }
+      ],
       "npc": "radimus_erkle",
       "stage": "0"
     },
     {
       "title": "Take a machete",
-      "text": "Open the cupboard in Radimus's study and search it for a machete (Jiminua's jungle store and the Shilo Village store sell them too). He only lets you take one while you have none in your inventory or bank.",
+      "text": "Open the cupboard in Radimus's study and search it for a machete. Jungle stores also sell them.",
+      "dialogue": [
+        {
+          "say": "You find a machete in the cupboard."
+        }
+      ],
       "loc": "legends_cupboard",
       "stage": "1"
     },
     {
       "title": "Map the Kharazi Jungle",
-      "text": "Travel to the far south of Karamja. To hack into the jungle you need the Radimus notes, an axe and a machete to cut your way through the jungle trees and bushes. The jungle has three sections: western, middle and eastern. In each, carrying papyrus and charcoal, pick \"Start Mapping Kharazi Jungle.\" on the Radimus notes. Each success uses one papyrus. A failure can waste your papyrus or charcoal, or just make a mess. When all three are done, the notes become a completed map. If you get stuck in the dense jungle you are offered a way to scrabble out.",
+      "text": "Cut into the Kharazi Jungle in Karamja's far south. In each of its three sections, read the notes with papyrus and charcoal. Pick:",
+      "warn": "You need the notes, an axe and a machete to cut through the jungle.",
+      "options": [
+        "Start Mapping Kharazi Jungle."
+      ],
+      "after": "After all three, the notes become a completed map.",
+      "dialogue": [
+        {
+          "say": "You open and start to read the scrolls that Radimus gave you."
+        },
+        {
+          "by": "you",
+          "say": "Start Mapping Kharazi Jungle."
+        },
+        {
+          "say": "You prepare to start mapping this area..."
+        },
+        {
+          "say": "You use your crafting skill to neatly add a new section to your map."
+        },
+        {
+          "say": "Well done! You have completed mapping the Kharazi Jungle.  Grand Vizier Erkle will be pleased."
+        }
+      ],
       "stage": "1",
       "places": [
         {
@@ -267,7 +403,43 @@
     },
     {
       "title": "Show the map to a jungle forester",
-      "text": "Find one of the jungle foresters at the northern edge of the Kharazi Jungle and use the completed Radimus notes on them. Pick \"Yes, go ahead make a copy!\" and they give you a Bull roarer in return.",
+      "text": "Use the completed notes on a jungle forester at the northern edge of the jungle. Pick:",
+      "options": [
+        "Yes, go ahead make a copy!"
+      ],
+      "after": "You get a Bull roarer.",
+      "dialogue": [
+        {
+          "by": "Jungle Forester",
+          "say": "*Gasp* -- The jungle forester looks speechless. --"
+        },
+        {
+          "by": "Jungle Forester",
+          "say": "This is very impressive! I'm amazed, it's just great! Do you mind if I make a copy of it, and I'll give you an item in return."
+        },
+        {
+          "by": "you",
+          "say": "Yes, go ahead make a copy!"
+        },
+        {
+          "by": "Jungle Forester",
+          "say": "Many thanks friend."
+        },
+        {
+          "say": "The Jungle Forester takes out some parchment and some charcoal. He studiously renders another copy of your map."
+        },
+        {
+          "by": "Jungle Forester",
+          "say": "Many thanks friend."
+        },
+        {
+          "say": "He takes out a strange looking object and hands it to you."
+        },
+        {
+          "by": "Jungle Forester",
+          "say": "Here, I won't be needing this any longer, and it may help you. Whenever I've used it before, it attracted the attention of jungle natives."
+        }
+      ],
       "npc": "jungleforester_m",
       "stage": "2",
       "at": [
@@ -278,7 +450,93 @@
     },
     {
       "title": "Attract Gujuo with the bull roarer",
-      "text": "Inside the Kharazi Jungle, swing the Bull roarer. Usually Gujuo, a native of the Kharazi tribe, comes to you; sometimes nothing happens, or a nearby jungle creature attacks instead. Swing it again as needed. Pick \"I was hoping to attract the attention of a native.\", \"I want to develop friendly relations with your people.\", \"Can you get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\" and finally \"I will release Ungadulu...\". He tells you the shaman Ungadulu is held in caves in the north-west of the jungle. Whenever you need Gujuo later, swing the bull roarer in the jungle again.",
+      "text": "Swing the Bull roarer inside the jungle until Gujuo comes. Swing it again whenever you need him later. Pick:",
+      "options": [
+        "I was hoping to attract the attention of a native.",
+        "I want to develop friendly relations with your people.",
+        "Can you get your people together?",
+        "What can we do instead then?",
+        "How do we make the totem pole?",
+        "I will release Ungadulu..."
+      ],
+      "after": "The shaman Ungadulu is held in caves to the north-west.",
+      "dialogue": [
+        {
+          "by": "Gujuo",
+          "say": "Greetings Bwana... Why do you make such strange sounds and disturb the peace of the jungle?"
+        },
+        {
+          "by": "you",
+          "say": "I was hoping to attract the attention of a native."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Well, it had the desired effect... I am Gujuo, proud member of the Kharazi tribe. What did you want to talk about Bwana?"
+        },
+        {
+          "by": "you",
+          "say": "I want to develop friendly relations with your people."
+        },
+        {
+          "say": "Gujuo smiles and shakes your hand warmly."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Very good Bwana... this is indeed a very pleasant gesture. However, my people are very distributed throughout the Kharazi Jungle."
+        },
+        {
+          "by": "you",
+          "say": "Can you get your people together?"
+        },
+        {
+          "by": "Gujuo",
+          "say": "All of my people normally congregate around a totem pole. But ours has been polluted by an evil spirit. It has been transformed, and now our people are afraid to approach it."
+        },
+        {
+          "by": "Gujuo",
+          "say": "We tried to drive the evil spirit out of the totem pole, but it does not seem to work."
+        },
+        {
+          "by": "you",
+          "say": "What can we do instead then?"
+        },
+        {
+          "by": "Gujuo",
+          "say": "We could try to make a new totem pole. However, we need to make it from the trunk of the sacred Yommi tree."
+        },
+        {
+          "by": "you",
+          "say": "How do we make the totem pole?"
+        },
+        {
+          "by": "Gujuo",
+          "say": "First we need to plant a sacred Yommi tree. It is a magical tree of great power, however, our Shaman 'Ungadulu' is the only person with the seeds for this tree."
+        },
+        {
+          "by": "Gujuo",
+          "say": "And I fear that it is impossible to get some seeds. He is being held against his will in some caves in the north western part of the Kharazi Jungle."
+        },
+        {
+          "by": "you",
+          "say": "I will release Ungadulu..."
+        },
+        {
+          "by": "Gujuo",
+          "say": "You make me very happy Bwana! In the north western part of the Kharazi Jungle area, near some great cliffs, you will find three rocks that form a roughly triangular shape."
+        },
+        {
+          "by": "Gujuo",
+          "say": "They are flanked by the palm which also forms the divine geometry. The stones are the entrance, search them well. That's where you'll find Ungadulu. If you can free him he will entrust you with some sacred"
+        },
+        {
+          "by": "Gujuo",
+          "say": "Yommi tree seeds."
+        },
+        {
+          "by": "Gujuo",
+          "say": "I must go and hunt now Bwana..."
+        }
+      ],
       "stage": "3-4",
       "at": [
         2859,
@@ -288,19 +546,105 @@
     },
     {
       "title": "Find the Shaman caves",
-      "text": "In the north-western part of the jungle, near the great cliffs, search the three rocks that form a rough triangle. You find a small crevice; pick \"Yes, I'll crawl through, I'm very athletic.\" (Agility 50). You may get stuck and take a little damage; just try again.",
+      "text": "Search the three rocks in a rough triangle near the great cliffs in the north-west. Pick:",
+      "options": [
+        "Yes, I'll crawl through, I'm very athletic."
+      ],
+      "after": "You may get stuck and take a little damage; try again.",
+      "dialogue": [
+        {
+          "say": "You see that there is a small crevice that you may be able to crawl though. Would you like to try to crawl through, it looks quite an enclosed area?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll crawl through, I'm very athletic."
+        }
+      ],
       "loc": "lgshamancaverock1",
       "stage": "5-6"
     },
     {
       "title": "Speak to Ungadulu through the flames",
-      "text": "Ungadulu stands inside a flaming octagram. Use Investigate on the flames and he warns you to come no closer. Pick \"Who are you?\" so that he mentions pure water from the pool in the lands above. (Touching or walking into the flames burns you.) You can search the table, crate, bed and desk for his notes and tome, which hint at what is going on.",
+      "text": "Investigate the flames around Ungadulu. Search the table, crate, bed and desk for his notes if you like. Pick:",
+      "warn": "Do not touch or walk into the flames: they burn you.",
+      "options": [
+        "Who are you?"
+      ],
+      "dialogue": [
+        {
+          "say": "You look closely at the flames. They seem to form a straight wall. Something about them looks very strange: they look completely supernatural. For example, they seem to come from straight out of the ground."
+        },
+        {
+          "say": "You see a white clad figure in the midst of the flames..."
+        },
+        {
+          "say": "You see the white robed figure inside the flaming octagram gesturing to you."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Please come no closer... the flames will incinerate you."
+        },
+        {
+          "by": "you",
+          "say": "Who are you?"
+        },
+        {
+          "by": "Ungadulu",
+          "say": "I am Ungadulu, trapped here many years now... Leave these caves and save yourself..."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Wait... get pure water from the pool... above lands..."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Please Bwana, don't listen to me... run, save yourself..."
+        }
+      ],
       "npc": "ungadulu_good",
       "stage": "6-7"
     },
     {
       "title": "Ask Gujuo about pure water",
-      "text": "Go back up into the jungle and swing the bull roarer. Tell Gujuo \"I need some pure water to douse some magic flames.\" He tells you of a sacred pool in the middle of the jungle whose water can only be kept in a blessed vessel made from the metal of the sun. Pick \"What kind of a vessel?\" if you want his sketch of a bowl.",
+      "text": "Back in the jungle, swing the bull roarer. Tell Gujuo about the flames; ask about the vessel if you want his sketch. Pick:",
+      "options": [
+        "I need some pure water to douse some magic flames.",
+        "What kind of a vessel?"
+      ],
+      "after": "The sacred pool's water needs a blessed gold vessel.",
+      "dialogue": [
+        {
+          "by": "Gujuo",
+          "say": "How goes your quest to release Ungadulu Bwana?"
+        },
+        {
+          "by": "you",
+          "say": "I need some pure water to douse some magic flames."
+        },
+        {
+          "by": "Gujuo",
+          "say": "This sounds very strange Bwana... but maybe I can help. There is a pool of water that is sacred to us. It is located in the middle of the Kharazi Jungle."
+        },
+        {
+          "by": "Gujuo",
+          "say": "The water contains special properties but it can only be contained in a blessed vessel made from metal of the sun. The water is difficult to get to, but I am sure you will manage to claim some."
+        },
+        {
+          "by": "you",
+          "say": "What kind of a vessel?"
+        },
+        {
+          "by": "Gujuo",
+          "say": "A vessel made of sun metal, but it can be of any shape. However, it must be blessed."
+        },
+        {
+          "say": "Gujuo takes out a small scroll and some charcoal and draws a rough sketch. When he has finished, he gives the sketch to you."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Here, have this as an example... I pray that it will help you."
+        }
+      ],
       "stage": "7",
       "at": [
         2781,
@@ -310,7 +654,12 @@
     },
     {
       "title": "Make a gold bowl",
-      "text": "Use a gold bar on an anvil with a hammer and two gold bars in your inventory, and pick Yes to make a golden bowl (Smithing 50). If you make a mistake you lose one or both bars, so bring spares. This only works once Gujuo has told you about the vessel.",
+      "text": "With a hammer and two gold bars, use a gold bar on an anvil. Pick:",
+      "warn": "This only works after Gujuo has told you about the vessel.",
+      "options": [
+        "Yes"
+      ],
+      "after": "A mistake wastes one or both bars.",
       "stage": "8",
       "at": [
         2789,
@@ -320,7 +669,30 @@
     },
     {
       "title": "Have Gujuo bless the bowl",
-      "text": "Swing the bull roarer in the jungle and, when Gujuo comes, use the Gold bowl on him (or talk to him) and pick \"Yes, I'd like you to bless my gold bowl.\" You need Prayer 42. If you don't go into a deep enough trance you lose 5 Prayer and can try again.",
+      "text": "Swing the bull roarer and let Gujuo bless the bowl (Prayer 42). A weak trance costs 5 Prayer; try again. Pick:",
+      "options": [
+        "Yes, I'd like you to bless my gold bowl."
+      ],
+      "dialogue": [
+        {
+          "by": "Gujuo",
+          "say": "Greetings Bwana. Ah I see you have the golden bowl! Would you like me to show you how to bless it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'd like you to bless my gold bowl."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Very well Bwana..."
+        },
+        {
+          "say": "You're surrounded by a totally peaceful aura as you bring the blessings of your god down on the bowl."
+        },
+        {
+          "say": "The bowl is blessed!"
+        }
+      ],
       "stage": "8",
       "at": [
         2859,
@@ -330,13 +702,80 @@
     },
     {
       "title": "Collect sacred water",
-      "text": "Find the sacred pool in the middle of the Kharazi Jungle. The gap is too narrow for a container, so use a knife or machete on the tall reeds beside it to cut a Hollow reed, then use the reed on the pool with the Blessed gold bowl in your inventory. The bowl fills with pure sacred water and the reed goes soggy.",
+      "text": "At the sacred pool in the middle of the jungle, cut a Hollow reed from the tall reeds, then use it on the pool.",
+      "warn": "Do not hack through jungle with water in the bowl: it evaporates.",
+      "dialogue": [
+        {
+          "say": "You use the cut reed plant to syphon some water from the pool into your blessed golden bowl. The water seems to bubble and sparkle as if alive."
+        },
+        {
+          "say": "The hollow reed is soaked through with water and is now all soggy."
+        }
+      ],
       "loc": "sacred_water",
       "stage": "8"
     },
     {
       "title": "Get through the trials for the Book of Binding",
-      "text": "Back in the Shaman caves you need the Book of Binding. The way on is through a small crevice behind the bamboo bookcase: search the bookcase and squeeze through (you may get stuck and have to try again). Then work through the trials: pick the lock on the huge ancient doors with a lockpick (Thieving 50); mine through the boulders (Mining 52; a dwarf's remains nearby offer a bronze pickaxe if you have none); force open the two huge metal doors with brute strength (Strength 50); and jump the crumbled wall (Agility 50). Each can fail and hurt you or drain the skill a little; just try again.",
+      "text": "In the Shaman caves, squeeze through behind the bamboo bookcase, then pass the trials: lock, boulders, metal doors and crumbled wall. Pick:",
+      "options": [
+        "Yes please!",
+        "Yes, I'm very strong, I'll force them open."
+      ],
+      "after": "Each trial can fail and hurt you; try again.",
+      "dialogue": [
+        {
+          "say": "You search the bookcase, it looks fairly old... After a while you notice that there is a small crevice in the back. You might just be able to force your way through if you were in any way athletic."
+        },
+        {
+          "by": "you",
+          "say": "Yes please!"
+        },
+        {
+          "say": "You attempt to pick the lock..."
+        },
+        {
+          "say": "It looks very sophisticated..."
+        },
+        {
+          "say": "You carefully insert your lockpick into the lock."
+        },
+        {
+          "say": "You feel for the pins and levers in the mechanism."
+        },
+        {
+          "say": "CLICK!"
+        },
+        {
+          "by": "you",
+          "say": "Easy as pie..."
+        },
+        {
+          "say": "You tumble the lock mechanism and the door opens easily."
+        },
+        {
+          "say": "You push the doors... They're quite stiff... They won't budge with a normal push. Do you want to try to force them open with brute strength?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm very strong, I'll force them open."
+        },
+        {
+          "say": "You ripple your muscles and prepare to exert yourself..."
+        },
+        {
+          "say": "You brace yourself against the doors..."
+        },
+        {
+          "say": "You start to force the doors open..."
+        },
+        {
+          "say": "You push and push..."
+        },
+        {
+          "say": "...and you just manage to force the doors open slightly, just enough to force yourself through."
+        }
+      ],
       "stage": "10",
       "places": [
         {
@@ -359,7 +798,38 @@
     },
     {
       "title": "Open the marked wall",
-      "text": "You reach a wall with five round depressions and a riddle. Use the runes on it in this order: Soul rune, Mind rune, Earth rune, Law rune, Law rune. They spell SMELL, and a door opens; pick \"Yes, I'll go through!\" A rune used out of order burns you and drops to the floor.",
+      "text": "At the wall with five depressions, use the runes in order to spell SMELL. Then pick:",
+      "warn": "A rune used out of order burns you and drops to the floor.",
+      "options": [
+        "Yes, I'll go through!"
+      ],
+      "dialogue": [
+        {
+          "say": "You slide the Soul Rune into the first depression... It glows slightly and then merges with the wall. The letter 'S' appears where the Soul Rune merged with the wall."
+        },
+        {
+          "say": "You slide the Mind Rune into the second depression... It glows slightly and then merges with the wall. The letter 'M' appears where the Mind Rune merged with the wall."
+        },
+        {
+          "say": "You slide the Earth Rune into the third depression... It glows slightly and then merges with the wall. The letter 'E' appears where the Earth Rune merged with the wall."
+        },
+        {
+          "say": "You slide the Law Rune into the fourth depression... It glows slightly and then merges with the wall. The letter 'L' appears where the Law Rune merged with the wall."
+        },
+        {
+          "say": "You slide the Law Rune into the fifth depression... It glows slightly and then merges with the wall. The letter 'L' appears where the Law Rune merged with the wall."
+        },
+        {
+          "say": "You see a small door outline starting to form in the wall. Slowly a well formed door handle starts to emerge, suddenly, the door cracks open. Would you like to go through?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll go through!"
+        },
+        {
+          "say": "You walk into the darkness of the magical doorway. You walk for a short distance before pushing open another door."
+        }
+      ],
       "list": [
         "Soul rune",
         "Mind rune",
@@ -372,7 +842,8 @@
     },
     {
       "title": "Solve the gem puzzle",
-      "text": "You come out in a large cavern filled with pools, with seven carved rocks around it. Each rock takes one particular cut gem. Use the gem on the right rock and it spins above it and fades; on the wrong rock nothing happens, and you keep the gem. Going clockwise from the rock nearest the north: opal, jade, red topaz, sapphire, diamond, ruby, emerald (the emerald rock is the one to the west). When all seven are placed you are lifted into the air and a Book of binding appears in the middle of the room. Pick it up quickly: it only stays for a few minutes.",
+      "text": "In the cavern of pools, use each cut gem on its carved rock. When all seven are placed, a Book of binding appears in the middle.",
+      "warn": "Pick up the book at once: it vanishes after a few minutes.",
       "list": [
         "North: Opal",
         "North-east: Jade",
@@ -387,13 +858,26 @@
     },
     {
       "title": "Release Ungadulu",
-      "text": "Return to the flaming octagram. Use the Golden bowl of sacred water on one of the flame walls: the flames part and you step through. Each splash uses some of the water; the bowl holds ten. Inside, use the Book of binding on Ungadulu. The demon Nezikchened tears out of him and attacks, draining most of your Prayer.",
+      "text": "Use the Golden bowl of sacred water on a flame wall to step through. Then use the Book of binding on Ungadulu.",
+      "after": "The demon Nezikchened tears out of him and drains your Prayer.",
+      "dialogue": [
+        {
+          "say": "You open the Book of Binding in front of Ungadulu and a supernatural light starts emanating from the pages, illuminating Ungadulu whose face twists and contorts in spasms."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Curse you foul intruder... 'Ere near to death ye come now that ye has meddled in my dealings.."
+        },
+        {
+          "say": "Without warning, the outline of a huge demon starts to emerge in front of you as Ungadulu falls to the floor unconscious."
+        }
+      ],
       "npc": "ungadulu_good",
       "stage": "10"
     },
     {
       "title": "Defeat Nezikchened",
-      "text": "Kill Nezikchened. He vows to return, strikes you with a parting bolt and crumbles to ashes. Ungadulu is freed and can now pass you through the flames whenever you like.",
+      "text": "Kill Nezikchened. He vows to return and crumbles to ashes. Ungadulu is freed and lets you pass the flames from now on.",
       "stage": "11",
       "at": [
         2792,
@@ -403,19 +887,111 @@
     },
     {
       "title": "Get and germinate the Yommi tree seeds",
-      "text": "Talk to Ungadulu and pick \"I need to collect some Yommi tree seeds for Gujuo.\" He gives you three Yommi tree seeds. Use the seeds on a Golden bowl of sacred water to germinate them. This uses up all the water in the bowl.",
+      "text": "Talk to Ungadulu for three Yommi tree seeds, then use the seeds on the bowl of sacred water to germinate them. Pick:",
+      "options": [
+        "I need to collect some Yommi tree seeds for Gujuo."
+      ],
+      "after": "Germinating uses up all the water in the bowl.",
+      "dialogue": [
+        {
+          "by": "Ungadulu",
+          "say": "Greetings bwana... Many thanks for defeating the demon... and releasing me from this dreadful possession... Pray tell me, what can I do to repay this great favour?"
+        },
+        {
+          "by": "you",
+          "say": "I need to collect some Yommi tree seeds for Gujuo."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Oh, yes, Bwana... you will be doing a great favour to our people by doing this. However, you must know that it is a difficult task, the Yommi tree is difficult to grow."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "You must have a natural ability with such things to have a chance..."
+        },
+        {
+          "say": "The Shaman holds out his gnarly old hand and reveals three largish green seeds."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Here you are, accept these with my gratitude. You'll need to soak them in sacred water before planting them. I notice that you must already be familiar with sacred water to have passed into the flaming octagram."
+        },
+        {
+          "say": "You place the seeds into the golden bowl of pure sacred water."
+        },
+        {
+          "say": "You start to see little shoots growing on the seeds. These seeds look as if they're germinated now."
+        }
+      ],
       "npc": "ungadulu_good",
       "stage": "12"
     },
     {
       "title": "Find the sacred pool dried up",
-      "text": "Go back to the sacred pool in the jungle with a Hollow reed and use the reed on it. The pool has dried up into a thick black sludge. (Don't try to plant the seeds yet: until you have water from the true source, planting always fails and the seed withers.)",
+      "text": "Go back to the sacred pool and use a Hollow reed on it. It has dried up into black sludge.",
+      "warn": "Do not plant the seeds yet. Until you have water from the true source, planting always fails and wastes the seed.",
+      "dialogue": [
+        {
+          "say": "It looks as if this pool has dried up. A thick black sludge has replaced the sparkling pure water. There is a disgusting stench of death that emanates from this area. Maybe Gujuo knows what's happened."
+        }
+      ],
       "loc": "sacred_water",
       "stage": "13"
     },
     {
       "title": "Ask Gujuo for help",
-      "text": "Swing the bull roarer and tell Gujuo \"The water pool has dried up and I need more water.\" Then pick \"Where is the source of the spring of pure water?\" and \"If I went, could you help me?\" He gives you the recipe for a bravery potion: Snake weed and Ardrigal in a vial of water.",
+      "text": "Swing the bull roarer and talk to Gujuo. Pick:",
+      "options": [
+        "The water pool has dried up and I need more water.",
+        "Where is the source of the spring of pure water?",
+        "If I went, could you help me?"
+      ],
+      "after": "He gives you the bravery potion recipe.",
+      "dialogue": [
+        {
+          "by": "Gujuo",
+          "say": "I have visited Ungadulu in the caves, he is hard at work studying. He looks well! Have you grown the Yommi tree yet?"
+        },
+        {
+          "by": "you",
+          "say": "The water pool has dried up and I need more water."
+        },
+        {
+          "by": "Gujuo",
+          "say": "This is indeed a bad omen Bwana, that pool is sacred to us. I have seen it and it is full of filth, it is not natural. I suspect that some evil is at work here."
+        },
+        {
+          "by": "you",
+          "say": "Where is the source of the spring of pure water?"
+        },
+        {
+          "say": "Gujuo looks very uncomfortable..."
+        },
+        {
+          "by": "Gujuo",
+          "say": "I am not sure but I have heard that deeper in the catacombs where you found Ungadulu, deep underground there is a terrible place guarded by the spirits of the undead."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Since they died trying to find the source of the stream, they are cursed to guard it for all eternity. The first to seek the source was said to be a high level sorcerer"
+        },
+        {
+          "by": "Gujuo",
+          "say": "He created a powerful spell in the caves. Now, all those who venture near are overcome by a supernatural fear. With all my heart Bwana, I would never go near such a place."
+        },
+        {
+          "by": "you",
+          "say": "If I went, could you help me?"
+        },
+        {
+          "by": "Gujuo",
+          "say": "Well, if you are sure you want to go, I will assist as much as I can. You will need the bravery of the jungle lion, if you are to go into that forbidden place. I can give you the recipe for a potion to help with that."
+        },
+        {
+          "by": "Gujuo",
+          "say": "You will need to find two herbs, Snake weed and Ardrigal. Add them both to a vial of water, and you will walk with the bravery of the Kharazi lion."
+        }
+      ],
       "stage": "14",
       "at": [
         2837,
@@ -425,25 +1001,109 @@
     },
     {
       "title": "Make and drink the bravery potion",
-      "text": "Identify the Snake weed and Ardrigal (Herblore 3), add one to a vial of water and the other to the mixture to make a Bravery potion. It can only be made after Gujuo has given you the recipe. Drink it (\"Yes, I'll bravely drink the bravery potion.\") before you go down into the Viyeldi caves; the effect lasts for the rest of the quest.",
+      "text": "Identify the Snake weed and Ardrigal, add them to a vial of water one after the other, then drink the potion. Pick:",
+      "options": [
+        "Yes, I'll bravely drink the bravery potion."
+      ],
+      "after": "The effect lasts for the rest of the quest.",
+      "dialogue": [
+        {
+          "say": "You mix the two ingredients together"
+        },
+        {
+          "say": "It makes a heady brew. This must be what Gujuo was talking about. You certainly would need to be brave to drink this!"
+        },
+        {
+          "say": "This bravery potion bubbles with a strange effervescence, but it smells very strange, like oily burnt oranges. Are you sure you want to drink it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll bravely drink the bravery potion."
+        },
+        {
+          "say": "You bravely swig down the entire contents of the vial and then wait for some sort of internal explosion. After a few seconds, you realise that you actually feel quite okay."
+        }
+      ],
       "stage": "15",
       "anywhere": true
     },
     {
       "title": "Pass the magic gate",
-      "text": "In the Shaman caves, the gate north of the gem room is fused with rock. With an unpowered orb in your inventory, cast a Charge orb spell on the gate (Charge Water Orb needs Magic 56). The orb shatters and you are moved into a room with a huge hole in the middle. Passing back the other way costs nothing. Barrels in this room can be smashed for odds and ends, but can also explode or release a monster.",
+      "text": "In the Shaman caves, cast a Charge orb spell on the fused gate with an unpowered orb in your inventory. You land in a room with a huge hole.",
+      "dialogue": [
+        {
+          "say": "The orb shatters with the power of the magic. The spell works and you magically appear in a different part of the cave system. It seems that the gate was a test of magical ability."
+        },
+        {
+          "say": "As soon as you enter the room, you are filled with dread. In the centre of the room is a large gaping hole. It goes down a long way..."
+        }
+      ],
       "loc": "lgmagictrialgateclosed",
       "stage": "15"
     },
     {
       "title": "Climb down into the Viyeldi caves",
-      "text": "Use a rope on the wooden beams by the hole, then climb down, picking \"Yes, I'll shimmy down the rope into possible doom.\" Without having drunk the bravery potion you are too scared to go on. You might slip and fall for some damage. The rope stays tied for later visits.",
+      "text": "Use a rope on the wooden beams by the hole, then climb down. You might slip and take damage. Pick:",
+      "warn": "Drink the bravery potion first, or fear stops you going down.",
+      "options": [
+        "Yes, I'll shimmy down the rope into possible doom."
+      ],
+      "dialogue": [
+        {
+          "say": "The climb down looks pretty dangerous, it leads into a very dark hole. It's actually quite frightening. Are you sure you want to go down?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll shimmy down the rope into possible doom."
+        }
+      ],
       "loc": "lg_winchdown_norope",
       "stage": "15"
     },
     {
       "title": "Defeat the three heroes",
-      "text": "In the Viyeldi caves, crossing rocky ledges and climbing rocks can make you fall. A pile of clothes with a blue hat lies near where you arrive: touching the hat makes the spirit of Viyeldi rise and recite a warning about Tojalon, Senay and Devere. Fight San Tojalon, Irvig Senay and Ranalph Devere. Each leaves a piece of crystal: a Chunk, a Hunk and a Lump of crystal.",
+      "text": "In the Viyeldi caves, touch the blue hat to hear Viyeldi's warning. Then kill the three heroes for three pieces of crystal.",
+      "dialogue": [
+        {
+          "say": "Your hand passes through the hat as though it wasn't there at all. Instantly, the other clothes begin to animate and walk towards you!"
+        },
+        {
+          "by": "Viyeldi",
+          "say": "Beware adventurer lest thee lose thy head in search of source. Thee hast been tested for bravery and have not been found wanting."
+        },
+        {
+          "say": "The spirit wavers slightly and then stands proud."
+        },
+        {
+          "by": "Viyeldi",
+          "say": "Perilous dangers await for thee, Tojalon, Senay and Devere make three, None hold malice but will test your might, pray you do not lose these fights."
+        },
+        {
+          "by": "Viyeldi",
+          "say": "If, however, you win this day, Take heart that see the source you may, Through Dragon's eye will you gain new heart, To see the source and then depart."
+        },
+        {
+          "by": "San Tojalon",
+          "say": "You have proved yourself of the honour."
+        },
+        {
+          "say": "A chunk of crystal forms mid-air and falls to the floor. You place the crystal chunk into your Inventory."
+        },
+        {
+          "by": "Irvig Senay",
+          "say": "You have proved yourself of the honour."
+        },
+        {
+          "say": "A hunk of crystal forms mid-air and falls to the floor. You place the crystal hunk into your inventory."
+        },
+        {
+          "by": "Ranalph Devere",
+          "say": "You have proved yourself of the honour."
+        },
+        {
+          "say": "A lump of crystal forms mid-air and falls to the floor. You place the crystal lump into your inventory."
+        }
+      ],
       "list": [
         "San Tojalon: Chunk of crystal",
         "Irvig Senay: Hunk of crystal",
@@ -479,19 +1139,142 @@
     },
     {
       "title": "Fuse the crystal in the lava furnace",
-      "text": "Use each piece of crystal on the ancient lava furnace in the caves (Crafting 50). When all three are in, the furnace fuses them into a Heart crystal.",
+      "text": "Use each piece of crystal on the ancient lava furnace (Crafting 50). It fuses them into a Heart crystal.",
+      "dialogue": [
+        {
+          "say": "You place the piece of crystal into a specially shaped compartment of the furnace."
+        },
+        {
+          "say": "The compartment in the furnace looks like it should hold something. It looks like it needs two more pieces."
+        },
+        {
+          "say": "You place the piece of crystal into a specially shaped compartment of the furnace."
+        },
+        {
+          "say": "The compartment in the furnace looks like it should hold something. It looks like it needs one more piece."
+        },
+        {
+          "say": "You place the piece of crystal into a specially shaped compartment of the furnace."
+        },
+        {
+          "say": "You place the final segment of the crystal into the strangely shaped compartment, all the pieces seem to fit. You use your crafting skill to control the furnace."
+        },
+        {
+          "say": "The heat in the furnace slowly rises and soon fuses the parts together. As soon as the item cools, you pick it up."
+        },
+        {
+          "say": "As the crystal touches your hands a voice inside of your head says.. Bring life to the dragons eye."
+        }
+      ],
       "loc": "furnace_legendsquest",
       "stage": "16"
     },
     {
       "title": "Bring life to the dragon's eye",
-      "text": "Use the Heart crystal on the strange manufactured-looking rocks (the dragon's eye) and it starts to glow. Then use the glowing Heart crystal on the heart-shaped depression in the wall beside the magical barrier. The barrier now lets you pass.",
+      "text": "Use the Heart crystal on the manufactured-looking rocks so it glows, then on the heart-shaped depression by the barrier.",
+      "after": "The barrier now lets you pass.",
+      "dialogue": [
+        {
+          "say": "You carefully place the dragon crystal on the rock. The rocks seem to vibrate and hum and the crystal starts to glow. The vibration in the area diminishes, but the crystal continues to glow."
+        },
+        {
+          "say": "You carefully place the glowing heart shaped crystal into the depression, it slots in perfectly and glows even brighter. You hear a snapping sound coming from in front of the cave."
+        }
+      ],
       "loc": "heart_recess_empty",
       "stage": "17"
     },
     {
       "title": "Meet Echned Zekin",
-      "text": "Go through the barrier and push the boulder. A spirit, Echned Zekin, rises from the water. Pick \"Er... me?\", \"Yes, I need it for my quest.\", \"What can I do about that?\" and \"I'll do what I must to get the water.\" He gives you a Black dagger and asks you to kill Viyeldi with it. Pick \"Ok, I'll do it.\"",
+      "text": "Go through the barrier and push the boulder. The spirit Echned Zekin rises. Pick:",
+      "options": [
+        "Er... me?",
+        "Yes, I need it for my quest.",
+        "What can I do about that?",
+        "I'll do what I must to get the water.",
+        "Ok, I'll do it."
+      ],
+      "after": "He gives you a Black dagger to kill Viyeldi with.",
+      "dialogue": [
+        {
+          "say": "A thick green mist seems to emanate from the water... It slowly congeals into the shape of a body."
+        },
+        {
+          "say": "In a rasping, barely audible voice you hear the entity speak."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "Who disturbs the rocks of Zekin?"
+        },
+        {
+          "say": "There seems to be something slightly familiar about this presence."
+        },
+        {
+          "by": "you",
+          "say": "Er... me?"
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "So, you desire the water that flows here?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I need it for my quest."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "The water babbles so loudly and I am already so tortured. I cannot abide the sound so I have stoppered the streams. Care you not for my torment and pain?"
+        },
+        {
+          "by": "you",
+          "say": "What can I do about that?"
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "I was brutally murdered by a vicious man called Viyeldi. I sense his presence near by, but I know that he is no longer living."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "My spirit burns with the need for revenge, I shall not rest while I sense his spirit still. If you seek the pure water, you must ensure he meets his end."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "If not, you will never see the source and your journey back must ye start. What is your answer? Will ye put an end to Viyeldi for me?"
+        },
+        {
+          "by": "you",
+          "say": "I'll do what I must to get the water."
+        },
+        {
+          "say": "The shapeless spirit seems to crackle with energy."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "You would release me from my torment and the source would be available to you. However, you must realise that this will be no easy task."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "I will furnish you with a weapon which will help you to achieve your aims... Here, take this..."
+        },
+        {
+          "say": "The spirit waves an arm and in front of you appears a dark black dagger made of pure obsidian."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "To complete your task you must use this weapon on Viyeldi."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll do it."
+        },
+        {
+          "say": "The formless shape shimmers brightly..."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "You will benefit from this decision, the source will be opened to you. Bring the dagger back to me when you have completed this task."
+        }
+      ],
       "stage": "18-19",
       "at": [
         2386,
@@ -501,13 +1284,44 @@
     },
     {
       "title": "Get the Holy Force spell from Ungadulu",
-      "text": "Don't kill Viyeldi. Climb back up the rope to the Shaman caves, go back to Ungadulu and use the Black dagger on him. He takes it and gives you the Holy Force spell, which will force the spirit to show its true self.",
+      "text": "Climb back up the rope and use the Black dagger on Ungadulu. He gives you the Holy Force spell.",
+      "warn": "Do not kill Viyeldi with the dagger. It frees the three heroes to fight you again at the end.",
+      "dialogue": [
+        {
+          "say": "You hand the dagger over to the shaman and his face turns pale."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "This dagger has been made for one purpose only... Praise the gods that you brought it to me."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "I can make you a spell with this item which will force the spirit to reveal its true self. Once activated, you will be able to attack it like any normal creature."
+        },
+        {
+          "say": "The Shaman takes the dagger and gives you a folded piece of paper."
+        },
+        {
+          "by": "Ungadulu",
+          "say": "Use this spell on the Spirit. It will force the spirit to show its true self. And it will also be vulnerable to normal attacks."
+        }
+      ],
       "npc": "ungadulu_good",
       "stage": "20"
     },
     {
       "title": "Defeat Nezikchened again",
-      "text": "Return to the boulder (cast a Charge orb spell on the magic gate again, then climb down) and push it to summon Echned Zekin. Don't pick \"I have to be going...\", which sends him away. Read the Holy Force spell while he is close by: he is revealed as Nezikchened. Kill him. Here he sometimes throws a dark dagger at you that can hit hard.",
+      "text": "Return to the boulder (charge an orb on the gate again, climb down) and push it. Read the Holy Force spell near Echned Zekin, then kill Nezikchened.",
+      "warn": "Do not tell him you have to be going: he fades away. His thrown dagger can hit hard.",
+      "dialogue": [
+        {
+          "say": "A thick green mist seems to emanate from the water... It slowly congeals into the shape of a body."
+        },
+        {
+          "by": "Echned Zekin",
+          "say": "Something seems different about you... Your sense of purpose seems not bent to my will... Give me the dagger that you used to slay Viyeldi or taste my wrath!"
+        }
+      ],
       "stage": "20",
       "at": [
         2386,
@@ -517,7 +1331,13 @@
     },
     {
       "title": "Collect water from the source",
-      "text": "Push the boulder from the east side: it rolls aside and a pool of sparkling water appears. Be quick, as the boulder soon rolls back: use your empty Blessed gold bowl on the pool to fill it with sacred water. The pool above ground works again now too.",
+      "text": "Push the boulder from the east side and quickly use your empty Blessed gold bowl on the pool before it rolls back.",
+      "after": "The pool above ground works again too.",
+      "dialogue": [
+        {
+          "say": "You get some sacred water in the golden blessed bowl."
+        }
+      ],
       "stage": "22",
       "at": [
         2388,
@@ -527,7 +1347,8 @@
     },
     {
       "title": "Grow the Yommi tree and carve the totem",
-      "text": "Find a patch of fertile soil in the Kharazi Jungle (if a rotten tree or totem stands on one, clear it with a rune axe). With a Golden bowl of sacred water in your inventory, use a germinated Yommi tree seed on the soil (Herblore 45, Woodcutting 50). You may plant it wrongly and lose the seed. Then work quickly, as each stage rots in about half a minute: use the bowl on the sapling to water it, then use your rune axe on the grown tree to fell it, again to trim the branches, and again to carve the totem pole. Pick up the Yommi totem.",
+      "text": "Plant a germinated seed in fertile soil in the jungle. Quickly water the sapling, then use a rune axe to fell, trim and carve it. Pick up the totem.",
+      "warn": "Carry a full bowl, and do not hack through jungle on the way: the water evaporates. Each stage rots in about half a minute.",
       "list": [
         "Plant a germinated seed in fertile soil",
         "Water the sapling with the Golden bowl",
@@ -546,7 +1367,12 @@
     },
     {
       "title": "Face Nezikchened at the evil totem",
-      "text": "Use the Yommi totem on one of the corrupted totem poles in the Kharazi Jungle. Nezikchened appears for the last time, draining most of your Prayer. Kill him.",
+      "text": "Use the Yommi totem on a corrupted totem pole. Nezikchened appears for the last time and drains your Prayer. Kill him.",
+      "dialogue": [
+        {
+          "say": "You attempt to replace the evil totem pole. A black cloud emanates from the evil totem pole and it slowly forms into the dread demon Nezikchened."
+        }
+      ],
       "loc": "lg_ord_totem_pole",
       "stage": "30-32",
       "at": [
@@ -557,7 +1383,12 @@
     },
     {
       "title": "Replace the evil totem pole",
-      "text": "Use the Yommi totem on the corrupted totem pole again. You replace it with your own, and Gujuo comes to you.",
+      "text": "Use the Yommi totem on the corrupted totem pole again to replace it. Gujuo comes to you.",
+      "dialogue": [
+        {
+          "say": "You remove the evil totem pole and replace it with the one you carved yourself. As you do so, you feel a lightness in the air, almost as if the Kharazi Jungle were sighing."
+        }
+      ],
       "loc": "lg_ord_totem_pole",
       "stage": "35",
       "at": [
@@ -568,7 +1399,28 @@
     },
     {
       "title": "Receive the tribe's gift",
-      "text": "Talk to Gujuo. He gives you a Gilded totem as a token of his people's thanks. (If you lose it, Gujuo will give you another.)",
+      "text": "Talk to Gujuo. He gives you a Gilded totem; he has a spare if you lose it.",
+      "dialogue": [
+        {
+          "by": "Gujuo",
+          "say": "Greetings Bwana, we saw your fight with the Demon from some distance away. My people are so pleased with your heroic efforts. Your strength and ability as a warrior are Legendary."
+        },
+        {
+          "say": "Gujuo offers you an awe inspiring totem pole."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Please accept this as a token of our appreciation."
+        },
+        {
+          "by": "Gujuo",
+          "say": "Please, now consider yourself a friend of my people. And visit us anytime."
+        },
+        {
+          "by": "Gujuo",
+          "say": "I must visit my people now..."
+        }
+      ],
       "stage": "40",
       "at": [
         2851,
@@ -578,13 +1430,111 @@
     },
     {
       "title": "Return to Radimus Erkle",
-      "text": "Take the Gilded totem and the completed Radimus notes to Radimus Erkle in his study and talk to him. He takes both and welcomes you to the guild. The main guild doors now open for you.",
+      "text": "Take the Gilded totem and the completed notes to Radimus Erkle in his study and talk to him. The guild doors now open for you.",
+      "dialogue": [
+        {
+          "by": "Radimus Erkle",
+          "say": "Well, it looks as if you have some interesting items there. Let's have a look at them! --Sir Radimus sees the gilded totem pole.--"
+        },
+        {
+          "say": "You show the totem pole to Sir Radimus."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Sir/Madam, this is truly amazing..."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "That totem pole will take pride of place in the Legends Guild as a reminder of your quest to gain entry. And so that many other great adventurers can admire your bravery."
+        },
+        {
+          "say": "Sir Radimus Erkle orders some guards to take the totem pole into the main Legends hall."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Well, you've completed the tasks I set you. That map of the Kharazi jungle will be very helpful for future expeditions. -- Sir Radimus takes the map and the totem pole --"
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Congratulations, welcome to the Legends Guild. Please, go through to the main Legends Guild building and I will join you shortly."
+        }
+      ],
       "npc": "radimus_erkle",
       "stage": "45"
     },
     {
       "title": "Train with Radimus",
-      "text": "Go into the main Legends' Guild hall and talk to Radimus again. Pick \"Yes, I'll train now.\" and choose a skill four times (you can come back later for the rest). After the fourth session the quest is complete.",
+      "text": "Talk to Radimus in the main guild hall and choose a skill four times. You can come back later for the rest. Pick:",
+      "options": [
+        "Yes, I'll train now."
+      ],
+      "after": "The quest ends after the fourth session.",
+      "dialogue": [
+        {
+          "by": "Radimus Erkle",
+          "say": "Welcome to the Legends Guild Main Hall. We've placed your Totem Pole as pride of place. All members of the Legends Guild will see it as they walk in. They will know that it was you who brought it back."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Congratulations, you're now a fully fledged member. I would like to offer you some training which will increase your experience and abilities in four areas. Would you like to train now?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll train now."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "You can choose 4 areas to increase your abilities in."
+        },
+        {
+          "by": "you",
+          "say": "* Attack *"
+        },
+        {
+          "say": "You receive some training and increase experience to your Attack."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "You can choose 3 areas to increase your abilities in."
+        },
+        {
+          "by": "you",
+          "say": "* Defence *"
+        },
+        {
+          "say": "You receive some training and increase experience to your Defence."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "You can choose 2 areas to increase your abilities in."
+        },
+        {
+          "by": "you",
+          "say": "* Strength *"
+        },
+        {
+          "say": "You receive some training and increase experience to your Strength."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "You can choose 1 area to increase your abilities in."
+        },
+        {
+          "by": "you",
+          "say": "--- Go to Skill Menu 2 ----"
+        },
+        {
+          "by": "you",
+          "say": "* Prayer *"
+        },
+        {
+          "say": "You receive some training and increase experience to your Prayer."
+        },
+        {
+          "by": "Radimus Erkle",
+          "say": "Right, that's all the training I can offer you. I hope you're happy with your new skills. Do feel free to explore the rest of the building."
+        }
+      ],
       "npc": "radimus_erkle",
       "stage": "50-70"
     }

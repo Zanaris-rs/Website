@@ -2,7 +2,7 @@
   "id": "mcannon",
   "summary": "The Dwarf Commander of the Black Guard is short of men to defend the dwarves' camp against goblins. Help him repair the defences, find out what happened to a missing guard, and get his new cannon working.",
   "start": {
-    "text": "Talk to the Dwarf Commander at the dwarves' camp north-west of the Fishing Guild and pick \"Yeah, I'd love to help.\"",
+    "text": "Talk to the Dwarf Commander at the dwarves' camp north-west of the Fishing Guild.",
     "npc": "lawgof2"
   },
   "requirements": {
@@ -19,13 +19,104 @@
   "steps": [
     {
       "title": "Offer to help the Dwarf Commander",
-      "text": "Talk to the Dwarf Commander at the camp north-west of the Fishing Guild. Pick \"Yeah, I'd love to help.\" He gives you six Railings and asks you to replace the broken railings the goblins are getting through.",
+      "text": "Talk to the Dwarf Commander at the camp north-west of the Fishing Guild. Pick:",
+      "options": [
+        "Yeah, I'd love to help."
+      ],
+      "after": "He gives you six railings to fix the fence.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hello traveller, I'm pleased to see you. We were hoping to find an extra pair of hands. That's if you don't mind helping?"
+        },
+        {
+          "by": "you",
+          "say": "Why, what's wrong?"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "As part of the Dwarven Black Guard, it is our duty to protect these mines, but we just don't have the man power. Could you help?"
+        },
+        {
+          "by": "you",
+          "say": "Yeah, I'd love to help."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Thank you, we have no time to waste. The Goblins are attacking from the forests to the south, they managed to get through the broken railings, could you please replace them with these new ones?"
+        },
+        {
+          "by": "you",
+          "say": "Sounds easy enough..."
+        },
+        {
+          "say": "The Dwarf Commander gives you six railings."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Let me know once you've fixed the railings."
+        },
+        {
+          "by": "you",
+          "say": "Ok, commander."
+        }
+      ],
       "npc": "lawgof2",
       "stage": "0"
     },
     {
       "title": "Replace the six broken railings",
-      "text": "Walk along the railings around the camp and Inspect them. Most are fine, but six have a broken railing. On each broken one pick \"Try to replace the railing.\" You may fail and cut yourself; just try again until \"You replace the railing with no problems.\" When all six are done, talk to the Dwarf Commander. He asks you to check on Gilob, the guard in the Black Guard watch tower just south of the camp.",
+      "text": "Inspect the railings around the camp. On each of the six broken ones, pick:",
+      "options": [
+        "Try to replace the railing."
+      ],
+      "after": "Retry if you fail. Then report to the Dwarf Commander.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Try to replace the railing."
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hello again traveller. How are you doing with those railings?"
+        },
+        {
+          "by": "you",
+          "say": "I'm getting there."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "The goblins seemed to have stopped getting in, I think you've done the job."
+        },
+        {
+          "by": "you",
+          "say": "Good stuff."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Could you do me one more favour? I need you to go check up on a guard, he should be in the Black Guard watch tower just to the South of here."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "He should have reported in by now."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see what I can find out."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Thanks traveller."
+        }
+      ],
       "list": [
         "If you run out of railings, the Dwarf Commander gives you another each time you talk to him."
       ],
@@ -34,7 +125,57 @@
     },
     {
       "title": "Search the watch tower",
-      "text": "Go to the watch tower south of the camp. Climb the ladder to the first floor and then the next ladder to the second floor. There is no one there, only some Dwarf remains. Pick them up (you can only carry one) and take them back to the Dwarf Commander. He realises the goblins have killed Gilob and taken his son, and asks you to find the goblins' base.",
+      "text": "Climb both ladders of the watch tower south of the camp. Pick up the Dwarf remains and take them to the Dwarf Commander.",
+      "after": "The goblins took Gilob's son. Find their base.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Have you been to the watch tower yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I went up but there was no one."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "That's strange, Gilob never leaves his post."
+        },
+        {
+          "by": "you",
+          "say": "I may have some bad news for you commander."
+        },
+        {
+          "say": "You show the Dwarf Commander the remains."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "What's this? Oh no, it can't be!"
+        },
+        {
+          "by": "you",
+          "say": "Sorry, it looks like the goblins got him."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Noooo... Those... those animals. But where is Gilob's son? He was also there."
+        },
+        {
+          "by": "you",
+          "say": "The goblins must have taken him."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Please traveller, seek out the Goblins base and return the lad to us. They must sleep somewhere!"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see if I can find their hide out."
+        }
+      ],
       "at": [
         2567,
         3444,
@@ -44,19 +185,92 @@
     },
     {
       "title": "Find the goblin cave",
-      "text": "Go east to the Fishing Guild. Just south-east of the guild is a Cave Entrance; enter it (\"You cautiously enter the cave.\").",
+      "text": "Enter the Cave Entrance just south-east of the Fishing Guild.",
       "loc": "mcannoncave",
       "stage": "3"
     },
     {
       "title": "Rescue Gilob's son",
-      "text": "Make your way through the goblin cave to its far north-western end, where there is a Crate. Search it: inside is a tied-up dwarf child. You untie him and he thanks you and runs off home. To leave, climb over the Mud pile right by where you came in.",
+      "text": "Cross the goblin cave to its far north-west end and search the Crate. Leave by the Mud pile near where you came in.",
+      "after": "You untie Lollk and he runs home.",
+      "dialogue": [
+        {
+          "by": "Dwarf youngster",
+          "say": "Thank the heavens, you saved me! I thought I'd be goblin lunch for sure!"
+        },
+        {
+          "by": "you",
+          "say": "Are you okay?"
+        },
+        {
+          "by": "Dwarf youngster",
+          "say": "I think so, I'd better run off home."
+        },
+        {
+          "by": "you",
+          "say": "That's right, you get going. I'll catch up."
+        },
+        {
+          "by": "Dwarf youngster",
+          "say": "Thanks again, brave adventurer."
+        }
+      ],
       "loc": "mcannoncrateboy",
       "stage": "4"
     },
     {
       "title": "Fix the multicannon",
-      "text": "Talk to the Dwarf Commander again. After thanking you for saving Lollk, he asks you to fix the cannon the Black Guard sent them. Pick \"Ok, I'll see what I can do.\" and he gives you a Tool kit. Go through the door into the shed next to him and Inspect the Broken MultiCannon. Inspect it again to look for the problem, then choose a part to fix. You need to fix all four parts: Pipe, Barrel, Axle and Shaft. Both finding the problem and fixing a part can fail; just keep trying. When all four are fixed, Inspect it once more and you say it seems to be in working order.",
+      "text": "Talk to the Dwarf Commander. Pick:",
+      "options": [
+        "Ok, I'll see what I can do."
+      ],
+      "after": "Inspect the shed's cannon until all four parts are fixed.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, has Lollk returned yet?"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "He has, and I thank you from the bottom of my heart - without you he'd be goblin barbecue!"
+        },
+        {
+          "by": "you",
+          "say": "Always a pleasure to help."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "In that case I have one more favour to ask you..."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "As you've seen, our defences are too weak against those goblins. The Black Guard have sent us a cannon to help the situation."
+        },
+        {
+          "by": "you",
+          "say": "Sounds good."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Unfortunately we're having trouble fixing the thing. The cannon is stored in our shed. If you could fix it, it would be a great help."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see what I can do."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Let me know how you get on."
+        },
+        {
+          "by": "you",
+          "say": "I guess I'd better fix it with the toolkit I was given."
+        },
+        {
+          "by": "you",
+          "say": "The Cannon seems to be in working order, The Commander will be pleased."
+        }
+      ],
       "list": [
         "Pipe",
         "Barrel",
@@ -68,19 +282,167 @@
     },
     {
       "title": "Ask about ammunition",
-      "text": "Talk to the Dwarf Commander. He checks the cannon, but does not know what it fires. Pick \"Ok then, just for you!\" and he asks you to visit Nulodion, the Dwarf Cannon Engineer, at the Black Guard base just south of Ice Mountain.",
+      "text": "Talk to the Dwarf Commander. Pick:",
+      "options": [
+        "Ok then, just for you!"
+      ],
+      "after": "He sends you to Nulodion south of Ice Mountain.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello again."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hello there traveller, how's things?"
+        },
+        {
+          "by": "you",
+          "say": "Well, I think I've done it, take a look..."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Really?"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Well I don't believe it, it seems to be in working order."
+        },
+        {
+          "by": "you",
+          "say": "Not bad for an adventurer, eh?"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Not bad at all, your effort is appreciated my friend. Now, if I could only figure out what the thing uses as ammo...."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "The Black Guard forgot to send instructions. I know I said that was the last favour... but..."
+        },
+        {
+          "by": "you",
+          "say": "What now?"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "I can't leave this post, could you go to the Black Guard base and find out what this thing actually shoots?"
+        },
+        {
+          "by": "you",
+          "say": "Ok then, just for you!"
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "You're a good adventurer, we were lucky to find you. The base is located just South of the Ice Mountain."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "You'll need to speak to Nulodion, the Dwarf Cannon Engineer. He's the Weapons Development Chief for the Black Guard, so if anyone knows how to fire that thing, it'll be him."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see what I can do."
+        }
+      ],
       "npc": "lawgof2",
       "stage": "8"
     },
     {
       "title": "Talk to Nulodion",
-      "text": "Go to the Black Guard base south of Ice Mountain, west of Edgeville. The door to Nulodion's building is now unlocked. Talk to Nulodion; he gives you Nulodion's notes and an Ammo mould to take back.",
+      "text": "Go to the Black Guard base south of Ice Mountain, west of Edgeville. Its door now opens. Talk to Nulodion.",
+      "after": "He gives you his notes and an Ammo mould.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Nulodion",
+          "say": "Can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "Thee Dwarf Commander sent me, he's having trouble with his cannon."
+        },
+        {
+          "by": "Nulodion",
+          "say": "Of course, we forgot to send the ammo mould."
+        },
+        {
+          "by": "you",
+          "say": "It fires a mould?"
+        },
+        {
+          "by": "Nulodion",
+          "say": "Don't be silly, the ammo's made by using a mould. Here, take these to him, the instructions explain everything."
+        },
+        {
+          "by": "you",
+          "say": "That's great, thanks."
+        },
+        {
+          "by": "Nulodion",
+          "say": "Thank you, adventurer. The Dwarf Black Guard will remember this."
+        }
+      ],
       "npc": "nulodion",
       "stage": "9"
     },
     {
       "title": "Return to the Dwarf Commander",
-      "text": "Take the notes and the mould back to the Dwarf Commander and talk to him. He takes both and the quest is complete.",
+      "text": "Take the notes and the mould back to the Dwarf Commander and talk to him.",
+      "after": "He keeps both, and the quest is complete.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hello traveller, any word from the Cannon Engineer?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have spoken to him."
+        },
+        {
+          "by": "you",
+          "say": "He gave me these to give you..."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Aah, of course, we have to make the ammo! This is great, now we will be able to defend ourselves. I don't know how to thank you."
+        },
+        {
+          "by": "you",
+          "say": "You could give me a cannon..."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hah! You'd be lucky, those things are worth a fortune."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Hmmm, now I think about it the Cannon Engineer may be able to help. He controls the production of the cannons."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "He won't be able to give you one, but for the right price, I'm sure he'll sell one to you."
+        },
+        {
+          "by": "you",
+          "say": "Hmmm... sounds interesting."
+        },
+        {
+          "by": "Dwarf Commander",
+          "say": "Take care of yourself traveller, and thanks again."
+        },
+        {
+          "by": "you",
+          "say": "You take care too."
+        }
+      ],
       "npc": "lawgof2",
       "stage": "10"
     }

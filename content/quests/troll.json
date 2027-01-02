@@ -48,19 +48,96 @@
   "steps": [
     {
       "title": "Talk to Denulth",
-      "text": "Talk to Denulth. Choose \"How goes your fight with the trolls?\", then \"Is there anything I can do to help?\" and then \"I'll get Godric back!\".",
+      "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe and pick:",
+      "options": [
+        "How goes your fight with the trolls?",
+        "Is there anything I can do to help?",
+        "I'll get Godric back!"
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Welcome back friend!"
+        },
+        {
+          "by": "you",
+          "say": "How goes your fight with the trolls?"
+        },
+        {
+          "by": "Denulth",
+          "say": "I'm afraid I have bad news. We made our attack as planned, but we met unexpected resistance."
+        },
+        {
+          "by": "you",
+          "say": "What happened?"
+        },
+        {
+          "by": "Denulth",
+          "say": "We were ambushed by trolls coming from the north. They captured Dunstan's son, Godric, who we enlisted at your request; we tried to follow but we were repelled at the foot of their stronghold."
+        },
+        {
+          "by": "you",
+          "say": "Is there anything I can do to help?"
+        },
+        {
+          "by": "Denulth",
+          "say": "The way to the stronghold is treacherous, friend. Even if you manage to climb your way up, there will be many trolls defending the stronghold."
+        },
+        {
+          "by": "you",
+          "say": "I'll get Godric back!"
+        },
+        {
+          "by": "Denulth",
+          "say": "God speed friend! I would send some of my men with you, but none of them are brave enough to follow."
+        }
+      ],
       "npc": "death_ig_commander",
       "stage": "0"
     },
     {
       "title": "Get some climbing boots",
-      "text": "If you no longer have the Climbing boots from Death Plateau, talk to Tenzing in his hut west of Burthorpe. Choose \"Can I buy some Climbing boots?\" and then \"OK, sounds good.\" to buy a pair for 12 coins. Wear them.",
+      "text": "Lost the Climbing boots from Death Plateau? Talk to Tenzing in his hut west of Burthorpe and pick:",
+      "options": [
+        "Can I buy some Climbing boots?",
+        "OK, sounds good."
+      ],
+      "after": "A pair costs 12 coins. Wear them.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Tenzing!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Hello again traveller. What can I do for you?"
+        },
+        {
+          "by": "you",
+          "say": "Can I buy some Climbing boots?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Sure, I'll sell you some in your size for 12 gold."
+        },
+        {
+          "by": "you",
+          "say": "OK, sounds good."
+        },
+        {
+          "say": "Tenzing has given you some Climbing boots."
+        }
+      ],
       "npc": "death_sherpa",
       "stage": "10"
     },
     {
       "title": "Climb to the troll arena",
-      "text": "Go up onto Death Plateau, for example by the secret path behind Tenzing's hut. With the climbing boots on, climb the rocks on the north side of the plateau and follow the path east to the troll arena. Each climb needs 15 Agility and you may slip and take a little damage.",
+      "text": "From Death Plateau, climb the rocks on its north side in your climbing boots (15 Agility), then follow the path east to the troll arena.",
       "at": [
         2856,
         3611,
@@ -70,49 +147,107 @@
     },
     {
       "title": "Defeat Dad",
-      "text": "Go in through the arena's west gate. Dad, the troll champion, appears and challenges you. Talk to him and choose \"I accept your challenge!\", or simply attack him. When his hitpoints drop below 20 he cries \"Stop! You win. Not hurt Dad.\". You can choose \"I'll be going now.\", or \"I'm not done yet! Prepare to die!\" to carry on and kill him; either way counts as defeating him.",
+      "text": "Go in through the arena's west gate and talk to Dad, the troll champion. Fight him until he gives up. Pick:",
+      "warn": "Do not leave the arena or log out during the fight: Dad heals to full.",
+      "options": [
+        "I accept your challenge!",
+        "I'll be going now."
+      ],
+      "after": "Killing him instead counts too.",
+      "dialogue": [
+        {
+          "by": "Dad",
+          "say": "No human pass through arena without defeating Dad!"
+        },
+        {
+          "by": "Dad",
+          "say": "What tiny human do in troll arena? Dad challenge human to fight!"
+        },
+        {
+          "by": "you",
+          "say": "I accept your challenge!"
+        },
+        {
+          "by": "Dad",
+          "say": "Tiny human brave. Dad squish!"
+        },
+        {
+          "by": "Dad",
+          "say": "Stop! You win. Not hurt Dad."
+        },
+        {
+          "by": "you",
+          "say": "I'll be going now."
+        }
+      ],
       "npc": "troll_champion",
       "stage": "10"
     },
     {
       "title": "Reach the stronghold",
-      "text": "Leave the arena through the gate on its far side; it will not let you through until Dad is beaten. Follow the path north and then west across the mountain, climbing more rocks on the way, to the entrance of the Troll Stronghold, and go in.",
+      "text": "Leave by the gate on the arena's far side. Follow the path north and west over the mountain, climbing rocks, to the Troll Stronghold and go in.",
       "loc": "troll_stronghold_door",
       "stage": "20"
     },
     {
       "title": "Take the Prison key from a Troll General",
-      "text": "The Troll Generals are near the entrance inside. Kill one; it drops the Prison key, as long as you do not already have one.",
+      "text": "Kill one of the Troll Generals near the entrance inside. It drops the Prison key, if you do not have one already.",
       "npc": "troll_general",
       "stage": "20"
     },
     {
       "title": "Open the prison",
-      "text": "Take the staircase north of the entrance down to the floor below. The Prison door is a few steps east of the foot of the stairs. Open it while carrying the Prison key; the key unlocks it and is used up. Carry on down the next flight of stairs to the prison cells.",
+      "text": "Take the stairs north of the entrance down. Open the Prison door just east of them with the key, then go down the next stairs to the cells.",
       "loc": "troll_stronghold_prison_door_closed",
       "stage": "20"
     },
     {
       "title": "Get Godric's cell key",
-      "text": "Two trolls are asleep in front of the cells. Twig holds Cell key 1, for Godric's cell. Pick his pocket (this needs 30 Thieving; if you fail he wakes up and attacks you), or kill him and he drops the key.",
+      "text": "Twig, asleep in front of the cells, holds Cell key 1. Pick his pocket (30 Thieving) or kill him for it. If you fail, he wakes and attacks.",
       "npc": "troll_prison_guard1",
       "stage": "30"
     },
     {
       "title": "Free Godric",
-      "text": "Use Cell key 1 on Godric's cell door, or just open it while you have the key. Godric thanks you and walks out. If you also want to free Mad Eadgar from the cell next door, take Cell key 2 from the other guard, Berry, in the same way and unlock Eadgar's cell.",
+      "text": "Open Godric's cell with Cell key 1. To free Mad Eadgar next door too, take Cell key 2 from Berry the same way.",
+      "after": "Godric walks free.",
+      "dialogue": [
+        {
+          "by": "Godric",
+          "say": "Thank you, my friend."
+        }
+      ],
       "npc": "troll_godric",
       "stage": "30"
     },
     {
       "title": "Leave the stronghold",
-      "text": "Either go back the way you came, or use the exit door on the prison floor. It lets you out through a secret door on the mountainside, and once you have used it you can come back in through that secret door.",
+      "text": "Go back the way you came, or use the exit door on the prison floor. It lets you out by a secret door you can use again.",
       "loc": "troll_stronghold_exit",
       "stage": "40"
     },
     {
       "title": "Tell Dunstan",
-      "text": "Return to Burthorpe and talk to Dunstan the smith. Godric is home safe, and Dunstan gives you a family heirloom to finish the quest.",
+      "text": "Return to Burthorpe and talk to Dunstan the smith.",
+      "after": "He gives you a family heirloom.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Has Godric returned home?"
+        },
+        {
+          "by": "Dunstan",
+          "say": "He is safe and sound, thanks to you my friend!"
+        },
+        {
+          "by": "you",
+          "say": "I'm glad to hear it."
+        },
+        {
+          "by": "Dunstan",
+          "say": "I have very little to offer you in way of thanks, but perhaps you will accept this family heirloom. It was found by my great-great-grandfather, but we still don't have any idea what it does."
+        }
+      ],
       "npc": "death_smithy",
       "stage": "40"
     }

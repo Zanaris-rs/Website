@@ -120,19 +120,177 @@
   "steps": [
     {
       "title": "Talk to Dimintheis",
-      "text": "Talk to Dimintheis. Choose \"Why would a nobleman live in a dump like this?\" and then \"So where is this crest?\". When he has finished explaining, choose \"Ok, I will help you.\". He says he has heard his son Caleb is working as a chef beyond White Wolf Mountain.",
+      "text": "Talk to Dimintheis in his house in east Varrock and pick:",
+      "options": [
+        "Why would a nobleman live in a dump like this?",
+        "So where is this crest?",
+        "Ok, I will help you."
+      ],
+      "after": "He sends you to find his son Caleb, a chef.",
+      "dialogue": [
+        {
+          "by": "Dimintheis",
+          "say": "Hello. My name is Dimintheis, of the noble family Fitzharmon."
+        },
+        {
+          "by": "you",
+          "say": "Why would a nobleman live in a dump like this?"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "The King has taken my estate from me until such time as I can show my family crest to him."
+        },
+        {
+          "by": "you",
+          "say": "So where is this crest?"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "Well, my three sons took it with them many years ago when they rode out to fight in the war against the undead necromancer and his army in"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "the battle to save Varrock. For many years I had assumed them all dead, as I had heard no word from them, but recently I heard word that my son"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "Caleb is alive and well, and trying to earn his fortune as a great chef in the lands beyond White Wolf Mountain, although I know not where."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will help you."
+        },
+        {
+          "by": "Dimintheis",
+          "say": "I thank you greatly adventurer! Also... if you find Caleb... please... let him know his father still loves him...."
+        }
+      ],
       "npc": "dimintheis",
       "stage": "0"
     },
     {
       "title": "Find Caleb",
-      "text": "Go to Catherby and talk to Caleb, the chef. Choose \"Are you Caleb Fitzharmon?\" and then \"So can I have your bit?\". He will give you his piece of the crest if you bring him the fish for his salad. Pick either option at the end. If you choose \"Uh... what happened to the rest of it?\" instead, the conversation ends there and you will need to talk to him again.",
+      "text": "Go to Catherby and talk to Caleb, the chef. Pick:",
+      "options": [
+        "Are you Caleb Fitzharmon?",
+        "So can I have your bit?",
+        "Ok, I will get those."
+      ],
+      "after": "He wants five cooked fish for his salad.",
+      "dialogue": [
+        {
+          "by": "Caleb",
+          "say": "Who are you? What are you after?"
+        },
+        {
+          "by": "you",
+          "say": "Are you Caleb Fitzharmon?"
+        },
+        {
+          "by": "Caleb",
+          "say": "Why... yes I am, but I don't believe I know you... how did you know my name?"
+        },
+        {
+          "by": "you",
+          "say": "I have been sent by your father. He wishes the Fitzharmon Crest be restored."
+        },
+        {
+          "by": "Caleb",
+          "say": "Ah... well... hmmm... yes... I do have a piece of it anyway..."
+        },
+        {
+          "by": "you",
+          "say": "So can I have your bit?"
+        },
+        {
+          "by": "Caleb",
+          "say": "Well, I am the oldest son, so by the rules of chivalry, I am most entitled to be rightful bearer of the crest."
+        },
+        {
+          "by": "you",
+          "say": "It's not really much use without the other fragments is it though?"
+        },
+        {
+          "by": "Caleb",
+          "say": "Well that is true... perhaps it is time to put my pride aside... I'll tell you what: I'm struggling to complete this fish salad of mine,"
+        },
+        {
+          "by": "Caleb",
+          "say": "so if you will assist me in my search for the ingredients, then I will let you take my piece as reward for your assistance."
+        },
+        {
+          "by": "you",
+          "say": "So what ingredients are you missing?"
+        },
+        {
+          "by": "Caleb",
+          "say": "I require the following cooked fish: Swordfish, Bass, Tuna, Salmon and Shrimp."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will get those."
+        },
+        {
+          "by": "Caleb",
+          "say": "You will? It would help me a lot!"
+        }
+      ],
       "npc": "caleb_fitzharmon",
       "stage": "1"
     },
     {
       "title": "Bring Caleb five cooked fish",
-      "text": "Come back to Caleb with one each of cooked swordfish, bass, tuna, salmon and shrimp and talk to him. He swaps them for his Crest part. Straight afterwards, choose \"Uh... what happened to the rest of it?\". He tells you that his brother Avan was last heard of hunting for treasure or gold in the desert. You must ask this question to move on; if you miss it, talk to Caleb again and pick it.",
+      "text": "Bring Caleb one each of cooked swordfish, bass, tuna, salmon and shrimp. He swaps them for his Crest part. Then pick:",
+      "warn": "Do not talk to Dimintheis before you have Caleb's piece: he offers the quest again and sends you back to the start.",
+      "options": [
+        "Uh... what happened to the rest of it?"
+      ],
+      "after": "He says his brother Avan went treasure hunting in the desert.",
+      "dialogue": [
+        {
+          "by": "Caleb",
+          "say": "How is the fish collecting going?"
+        },
+        {
+          "by": "you",
+          "say": "Got them all with me."
+        },
+        {
+          "say": "You exchange the fish for Caleb's piece of the crest."
+        },
+        {
+          "by": "you",
+          "say": "Uh... what happened to the rest of it?"
+        },
+        {
+          "by": "Caleb",
+          "say": "Well... my brothers and I had a slight disagreement about it... we all wanted to be heir to my fathers' lands, and we each ended up with a piece of the crest."
+        },
+        {
+          "by": "Caleb",
+          "say": "None of us wanted to give up our rights to our brothers, so we didn't want to give up our pieces of the crest, but none of us wanted to face our father by"
+        },
+        {
+          "by": "Caleb",
+          "say": "returning to him with an incomplete crest... We each went our seperate ways many years past, none of us seeing our father or willing to give up our fragments."
+        },
+        {
+          "by": "you",
+          "say": "So do you know where I could find any of your brothers?"
+        },
+        {
+          "by": "Caleb",
+          "say": "Well, we haven't really kept in touch... what with the dispute over the crest and all... I did hear from my brother Avan a while ago though.."
+        },
+        {
+          "by": "Caleb",
+          "say": "He said he was on some kind of search for treasure, or gold, or something out in the desert. You might want to ask around there for him."
+        },
+        {
+          "by": "Caleb",
+          "say": "Avan always did have expensive tastes however. You may find he is not prepared to hand over his crest piece to you as easily as I have."
+        }
+      ],
       "list": [
         "Swordfish",
         "Bass",
@@ -145,25 +303,155 @@
     },
     {
       "title": "Ask the Gem trader about Avan",
-      "text": "Go to Al Kharid and talk to the Gem trader. Choose \"I'm in search of a man named Avan Fitzharmon.\". He says a nobleman came asking for jewellery made of 'perfect gold', and that he sent him out to the sand dunes where the scorpions are. Zeke, the kebab seller and the silk trader will chat about Avan too, but only the Gem trader moves the quest on.",
+      "text": "Go to Al Kharid and talk to the Gem trader. Pick:",
+      "options": [
+        "I'm in search of a man named Avan Fitzharmon."
+      ],
+      "after": "He sent Avan to the desert where the scorpions are.",
+      "dialogue": [
+        {
+          "by": "Gem trader",
+          "say": "Good day to you traveller. Would you be interested in buying some gems?"
+        },
+        {
+          "by": "you",
+          "say": "I'm in search of a man named Avan Fitzharmon."
+        },
+        {
+          "by": "Gem trader",
+          "say": "Fitzharmon eh? Hmmm.... If I'm not mistaken that's the family name of a member of the Varrockian nobility. You know, I HAVE seen someone of that"
+        },
+        {
+          "by": "Gem trader",
+          "say": "persuasion around here recently... Wearing a poncey yellow cape he was! Came in here all la-di-dah, high and mighty, asking for jewelry made"
+        },
+        {
+          "by": "Gem trader",
+          "say": "from 'perfect gold' - whatever that is - like 'normal' golds just not good enough for little lord fancy pants there! I told him to head to the desert"
+        },
+        {
+          "by": "Gem trader",
+          "say": "'Cos I know theres gold out there, in them there sand dunes... and if it's not up to his lordships high standards of 'gold perfection'..."
+        },
+        {
+          "by": "Gem trader",
+          "say": "Maybe we'll all get lucky and the scorpions will deal with him."
+        }
+      ],
       "npc": "gem_trader",
       "stage": "4"
     },
     {
       "title": "Find Avan at the scorpion pit",
-      "text": "Avan is by the scorpions at the mine north of Al Kharid. He shows up as \"Man\". Talk to him and choose \"I'm looking for a man named Avan Fitzharmon.\". He will give you his piece if you make him a ruby ring and a ruby necklace out of 'perfect gold'. He suggests asking a dwarf called Boot, who is an expert on gold.",
+      "text": "Avan, who shows up as Man, waits by the scorpions at the mine north of Al Kharid. Talk to him and pick:",
+      "options": [
+        "I'm looking for a man named Avan Fitzharmon."
+      ],
+      "after": "He wants a perfect gold ruby ring and necklace.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'm looking for a man named Avan Fitzharmon."
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for a man... his name is Avan Fitzharmon."
+        },
+        {
+          "by": "Man",
+          "say": "Then you have found him. My name is Avan Fitzharmon."
+        },
+        {
+          "by": "you",
+          "say": "You have a part of your family crest. I am on a quest to retrieve all of the fragmented pieces and restore the crest."
+        },
+        {
+          "by": "Man",
+          "say": "Ha! I suppose one of my worthless brothers has sent you on this quest then?"
+        },
+        {
+          "by": "you",
+          "say": "No, it was your father who has asked me to do this for him."
+        },
+        {
+          "by": "Man",
+          "say": "My... my father wishes this? Then that is a different matter. I will let you have my crest shard, adventurer, but you must first do something for me."
+        },
+        {
+          "by": "Man",
+          "say": "There is a certain lady I am trying to impress. As a man of noble birth, I can not give her just any old trinket to show my devotion. What I intend to give her,"
+        },
+        {
+          "by": "Man",
+          "say": "is a golden ring, embedded with the finest precious red stone available, and a necklace to match this ring. The problem however for me, is that"
+        },
+        {
+          "by": "Man",
+          "say": "not just any old gold will be suitable. I seek only the purest, the most high quality of gold - what I seek, if you will, is perfect gold."
+        },
+        {
+          "by": "Man",
+          "say": "None of the gold around here is even remotely suitable in terms of quality. I have searched far and wide for the perfect gold I desire, but have had no success so"
+        },
+        {
+          "by": "Man",
+          "say": "in finding it I am afraid. If you can find me my perfect gold, make a ring and necklace from it, and add rubies to them, I will"
+        },
+        {
+          "by": "Man",
+          "say": "gladly hand over my fragment of the family crest to you."
+        },
+        {
+          "by": "you",
+          "say": "Can you give me any help on finding this 'perfect gold'?"
+        },
+        {
+          "by": "Man",
+          "say": "I thought I had found a solid lead on its whereabouts when I heard of a dwarf who is an expert on gold who goes by the name of 'Boot'."
+        },
+        {
+          "by": "Man",
+          "say": "Unfortunately he has apparently returned to his home, somewhere in the mountains, and I have no idea how to find him."
+        },
+        {
+          "by": "you",
+          "say": "Well, I'll see what I can do."
+        }
+      ],
       "npc": "avan",
       "stage": "5"
     },
     {
       "title": "Ask Boot about perfect gold",
-      "text": "Go down into the Dwarven Mine under Ice Mountain and find Boot, near Nurmof's pickaxe shop. Choose \"Hello. I'm in search of very high quality gold.\". He says the best gold he knows of is underground, just east of Ardougne.",
+      "text": "Find Boot in the Dwarven Mine under Ice Mountain, near Nurmof's pickaxe shop. Talk to him and pick:",
+      "options": [
+        "Hello. I'm in search of very high quality gold."
+      ],
+      "after": "The best gold is underground, east of Ardougne.",
+      "dialogue": [
+        {
+          "by": "Boot",
+          "say": "Hello tall person."
+        },
+        {
+          "by": "you",
+          "say": "Hello. I'm in search of very high quality gold."
+        },
+        {
+          "by": "Boot",
+          "say": "High quality gold eh? Hmmm... Well, the very best quality gold that I know of, is just East of the large city Ardougne, underground somewhere."
+        },
+        {
+          "by": "Boot",
+          "say": "I don't believe it's exactly easy to get to though..."
+        }
+      ],
       "npc": "boot_the_dwarf",
       "stage": "6"
     },
     {
       "title": "Enter the gold mine dungeon",
-      "text": "East of Ardougne, just west of Witchaven, there is a ladder down among some marble pillars and arches. Climb down it and follow the cave east. The mine is behind doors worked by three levers: the north lever, in the middle of the cave just south of the door to a small northern room; the south lever, inside a room at the south end of the cave; and the north room lever, inside that northern room. All three start down, and the doors open as follows.",
+      "text": "Climb down the ladder among the marble pillars east of Ardougne, west of Witchaven. Three levers work the doors in the cave:",
       "list": [
         "The two doors into the south room: the west one opens when the north and south levers are both up; the east one opens when the north lever is up and the south lever is down.",
         "The door into the north room opens when the north lever is down and the south lever is up.",
@@ -178,7 +466,7 @@
     },
     {
       "title": "Work the levers",
-      "text": "Pull the levers in this order. Each pull tells you in the chat whether that lever is now up or down.",
+      "text": "Pull the levers in this order. The chat says whether each lever is now up or down.",
       "list": [
         "Pull the north lever up.",
         "Go south through the east door into the south room and pull the south lever up. Leave through the west door.",
@@ -192,7 +480,7 @@
     },
     {
       "title": "Mine and smelt perfect gold",
-      "text": "Every gold rock in the mine room gives 'perfect' gold ore. Mine two. Smelt them at a furnace to get two 'perfect' gold bars.",
+      "text": "Mine two gold rocks in the mine room; all give 'perfect' gold ore. Smelt them into two 'perfect' gold bars at a furnace.",
       "stage": "7",
       "places": [
         {
@@ -215,7 +503,8 @@
     },
     {
       "title": "Make the ring and necklace",
-      "text": "At a furnace, with a ring mould, a necklace mould, two rubies and the two 'perfect' gold bars, make a ruby ring and a ruby necklace as normal. Because you have perfect gold bars, they come out as a 'perfect' ring and a 'perfect' necklace. A perfect gold bar is always used before a normal one, so do not carry normal gold bars at the same time if you want to keep them.",
+      "text": "At a furnace, make a ruby ring and a ruby necklace from the perfect bars. They come out 'perfect'.",
+      "warn": "Make nothing else in gold while you carry perfect bars: any other gold item uses up a perfect bar first.",
       "stage": "7",
       "at": [
         2602,
@@ -225,37 +514,199 @@
     },
     {
       "title": "Give Avan the jewellery",
-      "text": "Take the 'perfect' ring and 'perfect' necklace to Avan and talk to him. He gives you his Crest part and tells you that his brother Johnathon is hunting a demon in the Wilderness, and spends most of his time recovering in a tavern near the edge of the Wilderness.",
+      "text": "Take the 'perfect' ring and necklace to Avan and talk to him.",
+      "after": "He gives you his Crest part and sends you to Johnathon.",
+      "dialogue": [
+        {
+          "by": "Man",
+          "say": "So how are you doing getting me my perfect gold jewelry?"
+        },
+        {
+          "by": "you",
+          "say": "I have the ring and necklace right here."
+        },
+        {
+          "say": "You hand Avan the perfect gold ring and necklace."
+        },
+        {
+          "by": "Man",
+          "say": "These... these are exquisite! EXACTLY what I was searching for all of this time! Please, take my crest fragment!"
+        },
+        {
+          "by": "Man",
+          "say": "Now, I suppose you will be wanting to find my brother Johnathon who is in possession of the final piece of the family's crest?"
+        },
+        {
+          "by": "you",
+          "say": "That's correct."
+        },
+        {
+          "by": "Man",
+          "say": "Well, the last I heard of my brother Johnathon, he was studying the magical arts, and trying to hunt some demon or other out in The Wilderness."
+        },
+        {
+          "by": "Man",
+          "say": "Unsurprisingly, I do not believe he is doing a particularly good job of things, and spends most of his time recovering from his injuries in"
+        },
+        {
+          "by": "Man",
+          "say": "some tavern or other near the edge of The Wilderness. You'll probably find him still there."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Avan."
+        }
+      ],
       "npc": "avan",
       "stage": "7"
     },
     {
       "title": "Find Johnathon",
-      "text": "Go to the Jolly Boar Inn north-east of Varrock and climb to the first floor. Talk to Johnathon. He has been badly poisoned.",
+      "text": "Go upstairs in the Jolly Boar Inn, north-east of Varrock, and talk to Johnathon.",
+      "after": "He has been badly poisoned.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Greetings. Would you happen to be Johnathon Fitzharmon?"
+        },
+        {
+          "by": "Johnathon",
+          "say": "That... I am..."
+        },
+        {
+          "by": "you",
+          "say": "I am here to retrieve your fragment of the Fitzharmon family crest."
+        },
+        {
+          "by": "Johnathon",
+          "say": "The.. poison.. it is all.. too much... My head... will not... stop spinning..."
+        },
+        {
+          "say": "Sweat is pouring down Johnathons' face."
+        }
+      ],
       "npc": "johnathon_fitzharmon",
       "stage": "8"
     },
     {
       "title": "Cure Johnathon",
-      "text": "Use an antipoison potion on Johnathon. Once he is cured, he explains that he lost his piece of the crest fighting Chronozon, the blood demon. Chronozon's lair is in the Wilderness below the Obelisk of Air, and he must be hit once with each of the four elemental blast spells before he can be defeated.",
+      "text": "Use an antipoison potion on Johnathon. Once he is cured, pick:",
+      "options": [
+        "So is this Chronozon hard to defeat?",
+        "Where can I find Chronozon?",
+        "So how did you end up getting poisoned?",
+        "I will be on my way now."
+      ],
+      "after": "Chronozon has his piece, under the Obelisk of Air.",
+      "dialogue": [
+        {
+          "by": "Johnathon",
+          "say": "Ooooh... thank you... Wow! That's completely cured me!"
+        },
+        {
+          "by": "Johnathon",
+          "say": "How can I reward you?"
+        },
+        {
+          "by": "you",
+          "say": "I've come here for your piece of the Fitzharmon family crest."
+        },
+        {
+          "by": "Johnathon",
+          "say": "You have? Unfortunately I don't have it any more... in my attempts to slay the fiendish Chronozon, the blood demon, I lost a lot of equipment in"
+        },
+        {
+          "by": "Johnathon",
+          "say": "our last battle when he bested me and forced me away from his den. He probably still has it now."
+        },
+        {
+          "by": "you",
+          "say": "So is this Chronozon hard to defeat?"
+        },
+        {
+          "by": "Johnathon",
+          "say": "Well... you will have to be a skilled Mage to defeat him, and my powers are not good enough yet. You will need to hit him once with each of the four elemental spells of death"
+        },
+        {
+          "by": "Johnathon",
+          "say": "before he will be defeated."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find Chronozon?"
+        },
+        {
+          "by": "Johnathon",
+          "say": "The fiend has made his lair in the Wilderness below the Obelisk of Air."
+        },
+        {
+          "by": "you",
+          "say": "So how did you end up getting poisoned?"
+        },
+        {
+          "by": "Johnathon",
+          "say": "Those accursed poison spiders that surround the entrance to Chronozon's lair... I must have taken a nip from one of them as I attempted to make my escape."
+        },
+        {
+          "by": "you",
+          "say": "I will be on my way now."
+        },
+        {
+          "by": "Johnathon",
+          "say": "My thanks for the assistance adventurer."
+        }
+      ],
       "npc": "johnathon_fitzharmon",
       "stage": "9"
     },
     {
       "title": "Defeat Chronozon",
-      "text": "Go to the Obelisk of Air in the Wilderness and climb down the ladder beside it. Chronozon is behind the gates south of the ladder, past the poison spiders. Hit him with Wind Blast, Water Blast, Earth Blast and Fire Blast. A spell that splashes does not count; each one that hits tells you that Chronozon weakens. Once all four have hit, finish him off with anything you like. If his hitpoints run out before all four have hit him, he regenerates to full, but the blasts that have already hit still count. When he dies he drops Johnathon's Crest part.",
+      "text": "Climb down the ladder by the Obelisk of Air. Past the poison spiders, behind the gates, hit Chronozon with Wind, Water, Earth and Fire Blast, then kill him.",
+      "warn": "This is the Wilderness: other players can attack you here. If he runs out of hitpoints before all four blasts have hit, he heals to full.",
+      "after": "He drops Johnathon's Crest part.",
       "npc": "chronozon",
       "stage": "10"
     },
     {
       "title": "Restore the crest",
-      "text": "Use any crest part on another while you have all three in your inventory. They join into the Family crest.",
+      "text": "With all three Crest parts in your inventory, use one on another to make the Family crest.",
       "stage": "10",
       "anywhere": true
     },
     {
       "title": "Return the crest to Dimintheis",
-      "text": "Take the Family crest to Dimintheis and talk to him to finish the quest. He gives you a pair of Steel gauntlets, and says that any of his sons can give them extra powers.",
+      "text": "Take the Family crest to Dimintheis and talk to him.",
+      "after": "He gives you Steel gauntlets that his sons can improve.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have retrieved your crest."
+        },
+        {
+          "by": "Dimintheis",
+          "say": "Adventurer... I can only thank you for your kindness, although the words are insufficient to express the gratitude I feel!"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "You are truly a hero in every sense, and perhaps your efforts can begin to patch the wounds that have torn this family apart..."
+        },
+        {
+          "by": "Dimintheis",
+          "say": "I know not how I can adequately reward you for your efforts... although"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "I do have these mystical gauntlets, a family heirloom that through some power unknown to me, have always returned to the head of the family"
+        },
+        {
+          "by": "Dimintheis",
+          "say": "whenever lost, or if the owner has died. I will pledge these to you, and if you should lose them return to me, and they will be here."
+        },
+        {
+          "by": "Dimintheis",
+          "say": "They can also be granted extra powers. Take them to one of my sons, they should be able to imbue them with a skill for you."
+        }
+      ],
       "npc": "dimintheis",
       "stage": "10"
     }

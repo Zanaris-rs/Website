@@ -21,6 +21,14 @@ export type Spot = readonly [number, number, number];
 export type Step = {
   readonly title: string;
   readonly text: string;
+  /** What must not be done (or must be done first) or the step goes wrong: shown in red. */
+  readonly warn?: string;
+  /** What to pick in the conversation, in order. */
+  readonly options?: readonly string[];
+  /** A short line after the picks: what happens. */
+  readonly after?: string;
+  /** How many chat boxes the step's full dialogue has, in `public/quest-text/<id>.json`. */
+  readonly talk?: number;
   readonly list?: readonly string[];
   /** Where it happens, when it happens in one place. */
   readonly at?: Spot;
@@ -55,6 +63,8 @@ export type Quest = {
   readonly recommended?: readonly string[];
   readonly enemies?: readonly { readonly name: string; readonly level: number; readonly calc?: string; readonly note?: string }[];
   readonly steps?: readonly Step[];
+  /** The quest told as a story, in `public/quest-text/<id>.json`. */
+  readonly story?: { readonly chapters: number; readonly words: number };
   readonly rewards?: readonly string[];
   readonly notes?: readonly string[];
   readonly sources?: readonly string[];
@@ -79,6 +89,29 @@ export function questById(id: string): Quest | null {
 
 export function questHref(q: Pick<Quest, "id">): string {
   return `/quests/${q.id}`;
+}
+
+/** One chat box of a step's dialogue: `by` is who speaks, `you` for the player, none for a message box. */
+export type Line = { readonly by?: string; readonly say: string };
+
+/** What `public/quest-text/<id>.json` holds: each step's dialogue (or null), and the story. */
+export type QuestText = {
+  readonly steps: readonly (readonly Line[] | null)[];
+  readonly story: { readonly title: string; readonly words: number; readonly chapters: readonly { readonly title: string; readonly html: string }[] } | null;
+};
+
+export function questTextUrl(id: string): string {
+  return `/quest-text/${id}.json`;
+}
+
+export function storyHref(q: Pick<Quest, "id">): string {
+  return `/quests/${q.id}/story`;
+}
+
+/** "About 12 minutes", at 230 words a minute. */
+export function readingTime(words: number): string {
+  const minutes = Math.max(1, Math.round(words / 230));
+  return minutes === 1 ? "about a minute" : `about ${minutes} minutes`;
 }
 
 /** The quests that need this one done first. */

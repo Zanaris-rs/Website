@@ -87,6 +87,8 @@ describe("the reference tools", () => {
   it("puts the quest list and every guide in one pane, named Quests", () => {
     expect(viewOf("/quests?q=troll&show=members&x=1")).toEqual({ kind: "quests", address: "/quests?q=troll&show=members", key: null });
     expect(viewOf("/quests/troll_love?q=x")).toEqual({ kind: "quests", address: "/quests/troll_love", key: "troll_love" });
+    expect(viewOf("/quests/troll_love/story")).toEqual({ kind: "quests", address: "/quests/troll_love/story", key: "troll_love/story" });
+    expect(viewOf("/quests/cook/story/x")).toBeNull();
     expect(viewOf("/quests/Cook")).toBeNull();
     expect(nameOfView("/quests/cook")).toBe("Quests");
     expect(toolForAddress("/quests")).toBe("quests");

@@ -39,49 +39,224 @@
   "steps": [
     {
       "title": "Talk to Elena",
-      "text": "Talk to Elena and choose \"I'll try to retrieve it for you.\". She sends you to her father's friend Jerico, who lives next to the chapel.",
+      "text": "Talk to Elena in her house in East Ardougne. Pick:",
+      "options": [
+        "I'll try to retrieve it for you."
+      ],
+      "after": "She sends you to her father's friend Jerico.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Good day to you Elena."
+        },
+        {
+          "by": "Elena",
+          "say": "You too, thanks for freeing me."
+        },
+        {
+          "by": "Elena",
+          "say": "It's just a shame the mourners confiscated my equipment."
+        },
+        {
+          "by": "you",
+          "say": "What did they take?"
+        },
+        {
+          "by": "Elena",
+          "say": "My distillator. I can't test any plague samples without it. They're holding it in the mourner quarters in West Ardougne."
+        },
+        {
+          "by": "Elena",
+          "say": "I must somehow retrieve that distillator if I am to find a cure for this awful affliction."
+        },
+        {
+          "by": "you",
+          "say": "I'll try to retrieve it for you."
+        },
+        {
+          "by": "Elena",
+          "say": "I was hoping you would say that. Unfortunately they discovered the tunnel and filled it in. We need another way over the wall."
+        },
+        {
+          "by": "you",
+          "say": "Any ideas?"
+        },
+        {
+          "by": "Elena",
+          "say": "My father's friend Jerico is in communication with West Ardougne. He might be able to help us, he lives next to the chapel."
+        }
+      ],
       "npc": "elena2",
       "stage": "0"
     },
     {
       "title": "Talk to Jerico",
-      "text": "Talk to Jerico in his house next to the chapel. He has arranged for two friends to help you over the wall with a rope ladder; Omart is waiting at the south end of the wall.",
+      "text": "Talk to Jerico in his house next to the chapel.",
+      "after": "Omart waits at the south end of the wall.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Jerico."
+        },
+        {
+          "by": "Jerico",
+          "say": "Hello, I've been expecting you. Elena tells me you need to cross the wall."
+        },
+        {
+          "by": "you",
+          "say": "That's right."
+        },
+        {
+          "by": "Jerico",
+          "say": "My messenger pigeons help me communicate with friends over the wall."
+        },
+        {
+          "by": "Jerico",
+          "say": "I have arranged for two friends to aid you with a rope ladder. Omart is waiting for you at the southend of the wall."
+        },
+        {
+          "by": "Jerico",
+          "say": "But be careful, if the mourners catch you the punishment will be severe."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Jerico."
+        }
+      ],
       "npc": "jerico",
       "stage": "1"
     },
     {
       "title": "Collect birdfeed and pigeons",
-      "text": "Open and search the cupboard in Jerico's house to take some birdfeed, then pick up a Pigeon cage from behind his house. If you talk to Jerico now, \"Maybe I could use your messenger pigeons to distract them?\" is the hint. Omart will also tell you that the watch tower must be distracted first.",
+      "text": "Search Jerico's cupboard for birdfeed and take a Pigeon cage from behind his house. Ask Jerico for an idea if you like. Pick:",
+      "options": [
+        "Maybe I could use your messenger pigeons to distract them?"
+      ],
+      "dialogue": [
+        {
+          "say": "The cupboard is full of birdfeed."
+        },
+        {
+          "by": "you",
+          "say": "Mmm, birdfeed! Now what could I do with that?"
+        },
+        {
+          "by": "you",
+          "say": "Hello Jerico, I need someway to distract the watch tower, any ideas?"
+        },
+        {
+          "by": "Jerico",
+          "say": "Hmmm. Nothing springs to mind."
+        },
+        {
+          "by": "you",
+          "say": "Maybe I could use your messenger pigeons to distract them?"
+        },
+        {
+          "by": "Jerico",
+          "say": "You might have some luck with that idea. The pigeons are around the back of my house if you want to try that."
+        },
+        {
+          "by": "you",
+          "say": "Ok, maybe I'll give it a go."
+        }
+      ],
       "loc": "jericoscupboardshut",
       "stage": "2"
     },
     {
       "title": "Distract the watch tower",
-      "text": "Go to the mourners' watch tower beside the wall, west of Jerico's house. Use the birdfeed on the watch tower to scatter the seeds on it. Then, standing right next to the tower, open the Pigeon cage. The pigeons fly to the tower and the mourners frantically try to scare them off. If you are not close enough, the pigeons will not leave the cage.",
+      "text": "Use the birdfeed on the mourners' watch tower west of Jerico's house. Then stand right next to it and open the Pigeon cage.",
+      "after": "The mourners frantically try to scare the pigeons away.",
       "loc": "biowatchtower",
       "stage": "2-3"
     },
     {
       "title": "Cross the wall",
-      "text": "Go to the south end of the wall and talk to Omart. He calls Kilron, who throws a rope ladder over. Choose \"Ok, lets do it.\" to climb over into West Ardougne.",
+      "text": "Go to the south end of the wall and talk to Omart. Pick:",
+      "options": [
+        "Ok, lets do it."
+      ],
+      "after": "You climb the rope ladder into West Ardougne.",
+      "dialogue": [
+        {
+          "by": "Omart",
+          "say": "Well done, the guards are having real trouble with those birds. You must go now traveller, it's your only chance."
+        },
+        {
+          "by": "Omart",
+          "say": "Kilron!"
+        },
+        {
+          "by": "Omart",
+          "say": "You must go now traveller."
+        },
+        {
+          "by": "you",
+          "say": "Ok, lets do it."
+        }
+      ],
       "npc": "omart",
       "stage": "4"
     },
     {
       "title": "Poison the mourners' stew",
-      "text": "Pick up the Rotten apples lying on the ground near the mourners' headquarters in West Ardougne, and use them on the mourners' stew cauldron just north of the headquarters. The apples dissolve into the stew.",
+      "text": "Pick up the Rotten apples near the mourners' headquarters and use them on the stew cauldron just north of it.",
       "loc": "mournercauldron",
       "stage": "5"
     },
     {
       "title": "Disguise yourself as a doctor",
-      "text": "Go to Nurse Sarah's hut in the south-west of West Ardougne. Open and search the cupboard to find a Doctors' gown, and wear it. The sick mourners are waiting for a doctor.",
+      "text": "Search the cupboard in Nurse Sarah's hut in the south-west of West Ardougne for a Doctors' gown, and wear it.",
       "loc": "bionursescupboardshut",
       "stage": "6"
     },
     {
       "title": "Deal with the sick mourner",
-      "text": "Wearing the Doctors' gown, open the door of the mourners' headquarters and the guard lets you in. Keep the gown on the whole time: mourners inside attack anyone without it. Climb the spiral staircase and go through the door upstairs. Talk to the mourner who is really sick. Whichever treatment you suggest, he realises you are no doctor and attacks. Kill him and search him to find a Key.",
+      "text": "Open the mourners' headquarters door, climb the spiral staircase and talk to the sick mourner upstairs. Pick any treatment, such as:",
+      "warn": "Keep the Doctors' gown on: mourners inside attack anyone without it.",
+      "options": [
+        "Just hold your breath and count to ten."
+      ],
+      "after": "He attacks. Kill him and take his Key.",
+      "dialogue": [
+        {
+          "by": "Mourner",
+          "say": "In you go doc."
+        },
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Mourner",
+          "say": "You're here at last! I don't know what I've eaten but I feel like I'm on death's door."
+        },
+        {
+          "by": "you",
+          "say": "Hmm... interesting, sounds like food poisoning."
+        },
+        {
+          "by": "Mourner",
+          "say": "Yes, I'd figured that out already. What can you give me to help."
+        },
+        {
+          "by": "you",
+          "say": "Just hold your breath and count to ten."
+        },
+        {
+          "by": "Mourner",
+          "say": "What? How will that help? What kind of doctor are you?"
+        },
+        {
+          "by": "you",
+          "say": "Erm... I'm new, I just started."
+        },
+        {
+          "by": "Mourner",
+          "say": "You're no doctor!"
+        }
+      ],
       "at": [
         2551,
         3324,
@@ -91,25 +266,253 @@
     },
     {
       "title": "Find the distillator",
-      "text": "Use the Key on the gate upstairs and go through. Search the crate beyond it to find Elena's Distillator.",
+      "text": "Use the Key on the gate upstairs and search the crate beyond it.",
+      "after": "You find Elena's Distillator.",
       "loc": "mournercrateup",
       "stage": "6"
     },
     {
       "title": "Return the distillator to Elena",
-      "text": "Go back to the south end of the wall and talk to Kilron, choosing \"Yes I do.\" to climb back over. Give Elena the Distillator. Her test does not work, so she sends you to her old mentor Guidor in Varrock with three vials (Ethenea, Liquid honey and Sulphuric broline) and a Plague sample. First, though, you need touch paper from the chemist in Rimmington. Make sure you have at least five free inventory spaces, or some of the items will not fit.",
+      "text": "Talk to Kilron at the south end of the wall to climb back over. Then give Elena the Distillator. Pick:",
+      "warn": "Have at least five free inventory spaces, or some of Elena's vials will not fit.",
+      "options": [
+        "Yes I do."
+      ],
+      "after": "She sends you to Guidor in Varrock, by way of Rimmington.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Kilron."
+        },
+        {
+          "by": "Kilron",
+          "say": "Hello traveller. Do you need to go back over?"
+        },
+        {
+          "by": "you",
+          "say": "Yes I do."
+        },
+        {
+          "by": "Kilron",
+          "say": "Okay, quickly now!"
+        },
+        {
+          "by": "Elena",
+          "say": "So, have you managed to retrieve my distillator?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, here it is!"
+        },
+        {
+          "by": "Elena",
+          "say": "You have? That's great! Now can you pass me those reaction agents please?"
+        },
+        {
+          "by": "you",
+          "say": "Those look pretty fancy."
+        },
+        {
+          "by": "Elena",
+          "say": "Well, yes and no. The liquid honey isn't worth much, but the others are. Especially this colourless ethenea. Be careful with the sulphuric broline, it's highly poisonous."
+        },
+        {
+          "by": "you",
+          "say": "You're not kidding, I can smell it from here!"
+        },
+        {
+          "by": "Elena",
+          "say": "I don't understand... the touch paper hasn't changed colour at all..."
+        },
+        {
+          "by": "Elena",
+          "say": "You'll need to go and see my old mentor Guidor. He lives in Varrock. Take these vials and this sample to him."
+        },
+        {
+          "by": "Elena",
+          "say": "But first you'll need some more touch paper. Go and see the chemist in Rimmington."
+        },
+        {
+          "by": "Elena",
+          "say": "Just don't get into any fights, and be careful who you speak to."
+        },
+        {
+          "by": "Elena",
+          "say": "Those vials are fragile, and plague carriers don't tend to be too popular."
+        }
+      ],
       "npc": "elena2",
       "stage": "7"
     },
     {
       "title": "Get touch paper from the chemist",
-      "text": "Go to the Chemist's house in Rimmington and talk to the Chemist while carrying the Plague sample. Choose \"It's ok, I'm Elena's friend.\" and then \"I just need some touch paper for a guy called Guidor.\". He gives you the Touch paper and suggests using his three errand boys outside to carry the vials into Varrock. Do not choose the options about the plague sample, or he takes it from you.",
+      "text": "Go to the Chemist's house in Rimmington and talk to him, carrying the Plague sample. Pick:",
+      "warn": "Do not pick either option about the plague sample, or he takes it from you.",
+      "options": [
+        "It's ok, I'm Elena's friend.",
+        "I just need some touch paper for a guy called Guidor."
+      ],
+      "after": "He gives you Touch paper and lends you his errand boys.",
+      "dialogue": [
+        {
+          "by": "Chemist",
+          "say": "Sorry, I'm afraid we're just closing now. You'll have to come back another time."
+        },
+        {
+          "by": "you",
+          "say": "It's ok, I'm Elena's friend."
+        },
+        {
+          "by": "Chemist",
+          "say": "Oh, well that's different then. Must be pretty important to come all this way."
+        },
+        {
+          "by": "Chemist",
+          "say": "How's everyone doing there anyway? Wasn't there some plague scare?"
+        },
+        {
+          "by": "you",
+          "say": "I just need some touch paper for a guy called Guidor."
+        },
+        {
+          "by": "you",
+          "say": "Who knows... I just need some touch paper for a guy called Guidor."
+        },
+        {
+          "by": "Chemist",
+          "say": "Guidor? This one's on me then... the poor guy. Sorry for the interrogation."
+        },
+        {
+          "by": "Chemist",
+          "say": "It's just that there've been rumours of a man/woman travelling with the plague on him/her."
+        },
+        {
+          "by": "Chemist",
+          "say": "They're even doing spot checks in Varrock. It's a pharmaceutical disaster!"
+        },
+        {
+          "by": "you",
+          "say": "Oh right... so am I going to be ok carrying these three vials with me?"
+        },
+        {
+          "by": "Chemist",
+          "say": "With touch paper as well? You're asking for trouble. You'd better use my errand boys, outside. Give them a vial each."
+        },
+        {
+          "by": "Chemist",
+          "say": "They're not the most reliable people in the world. One's a painter, one's a gambler, and one's a drunk. Still if you pay peanuts you'll get monkeys, right?"
+        },
+        {
+          "by": "Chemist",
+          "say": "It's better than entering Varrock with half a laboratory in your napsack."
+        },
+        {
+          "by": "you",
+          "say": "Ok, thanks for your help. I know Elena appreciates it."
+        },
+        {
+          "by": "Chemist",
+          "say": "Yes well don't stand around here gassing. You'd better hurry if you want to see Guidor... He won't be around for much longer."
+        }
+      ],
       "npc": "chemist",
       "stage": "10"
     },
     {
       "title": "Give the vials to the errand boys",
-      "text": "Talk to each errand boy standing outside the Chemist's house and give him one vial. The painter, the gambler and the drunk will each only look after one vial properly.",
+      "text": "Talk to each errand boy outside and give him one vial. Pick:",
+      "warn": "Give each the right vial: a wrong one is lost. Never carry the vials through Varrock's east gate: the guard takes them.",
+      "options": [
+        "You give him the vial of sulphuric broline...",
+        "You give him the vial of liquid honey...",
+        "You give him the vial of ethenea..."
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi, I've got something for you to take to Varrock."
+        },
+        {
+          "by": "Hops",
+          "say": "Sounds like pretty thirsty work."
+        },
+        {
+          "by": "you",
+          "say": "Well, there's an Inn in Varrock if you're desperate."
+        },
+        {
+          "by": "Hops",
+          "say": "Don't worry, I'm a pretty resourceful fellow you know."
+        },
+        {
+          "by": "you",
+          "say": "You give him the vial of sulphuric broline..."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see you in Varrock."
+        },
+        {
+          "by": "Hops",
+          "say": "Sure, I'm a regular at the Dancing Donkey Inn as it happens."
+        },
+        {
+          "by": "you",
+          "say": "Hello, I've got a vial for you to take to Varrock."
+        },
+        {
+          "by": "Chancy",
+          "say": "Tssch... that chemist asks for a lot for the wages he pays."
+        },
+        {
+          "by": "you",
+          "say": "Maybe you should ask him for more money."
+        },
+        {
+          "by": "Chancy",
+          "say": "Nah... I just use my initiative here and there."
+        },
+        {
+          "by": "you",
+          "say": "You give him the vial of liquid honey..."
+        },
+        {
+          "by": "you",
+          "say": "Right. I'll see you later in the Dancing Donkey Inn."
+        },
+        {
+          "by": "Chancy",
+          "say": "Be lucky!"
+        },
+        {
+          "by": "you",
+          "say": "Hello, I hear you're an errand boy for the chemist."
+        },
+        {
+          "by": "DeVinci",
+          "say": "Well that's my job yes. But I don't necessarily define my identity in such black and white terms."
+        },
+        {
+          "by": "you",
+          "say": "Good for you. Now can you take a vial to Varrock for me?"
+        },
+        {
+          "by": "DeVinci",
+          "say": "Go on then."
+        },
+        {
+          "by": "you",
+          "say": "You give him the vial of ethenea..."
+        },
+        {
+          "by": "you",
+          "say": "Ok, we're meeting at the Dancing Donkey in Varrock right?."
+        },
+        {
+          "by": "DeVinci",
+          "say": "That's right."
+        }
+      ],
       "list": [
         "Hops (the drunk): the vial of sulphuric broline",
         "Chancy (the gambler): the vial of liquid honey",
@@ -120,31 +523,331 @@
     },
     {
       "title": "Collect the vials in Varrock",
-      "text": "Go to Varrock. Hops, Chancy and DeVinci are waiting at the Dancing Donkey Inn in the east of the city. Talk to each of them to get your vial back.",
+      "text": "Go to the Dancing Donkey Inn in the east of Varrock and talk to Hops, Chancy and DeVinci to get your vials back.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, how was your journey?"
+        },
+        {
+          "by": "Hops",
+          "say": "Pretty thirst-inducing actually..."
+        },
+        {
+          "by": "you",
+          "say": "Please tell me that you haven't drunk the contents..."
+        },
+        {
+          "by": "Hops",
+          "say": "Oh the gods no! What do you take me for?"
+        },
+        {
+          "by": "Hops",
+          "say": "Here's your vial anyway."
+        },
+        {
+          "by": "you",
+          "say": "Thanks, I'll let you get your drink now."
+        },
+        {
+          "by": "you",
+          "say": "Hi, thanks for doing that."
+        },
+        {
+          "by": "Chancy",
+          "say": "No problem."
+        },
+        {
+          "by": "Chancy",
+          "say": "Next time give me something more valuable... I couldn't get anything for this on the blackmarket."
+        },
+        {
+          "by": "you",
+          "say": "That was the idea."
+        },
+        {
+          "by": "DeVinci",
+          "say": "Hello again. I hope your journey was as pleasant as mine."
+        },
+        {
+          "by": "you",
+          "say": "Well, as they say, it's always sunny in RuneScape."
+        },
+        {
+          "by": "DeVinci",
+          "say": "Ok, here it is."
+        },
+        {
+          "by": "you",
+          "say": "Thanks, you've been a big help."
+        }
+      ],
       "npc": "drunk2",
       "stage": "12"
     },
     {
       "title": "Get in to see Guidor",
-      "text": "Buy the two parts of a priest's outfit (both called Priest gown) from Thessalia's clothes shop or the Fancy dress shop in Varrock, and wear both. Go to Guidor's house near the Dancing Donkey Inn. His wife refuses to let anyone in unless a priest comes; dressed as one, she lets you through the bedroom door.",
+      "text": "Buy both parts of a priest's outfit (Priest gown) in Varrock and wear them. Go through the bedroom door in Guidor's house near the Dancing Donkey Inn.",
+      "warn": "Wear both parts, or Guidor's wife will not let you in.",
       "loc": "guidordoor",
       "stage": "12"
     },
     {
       "title": "Talk to Guidor",
-      "text": "Talk to Guidor, carrying the Plague sample, all three vials and the Touch paper. Choose \"I've come to ask your assistance in stopping a plague.\" and then either answer. He tests the sample and finds it is not toxic at all: there is no plague.",
+      "text": "Talk to Guidor, carrying the Plague sample, all three vials and the Touch paper. Pick:",
+      "options": [
+        "I've come to ask your assistance in stopping a plague.",
+        "I've been sent by your old pupil Elena.",
+        "So what does that mean exactly?"
+      ],
+      "after": "The sample is not toxic: there is no plague.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, you must be Guidor. I understand that you are unwell."
+        },
+        {
+          "by": "Guidor",
+          "say": "Is my wife asking priests to visit me now? I'm a man of science for god's sake."
+        },
+        {
+          "by": "Guidor",
+          "say": "Ever since she heard rumors of a plague carrier travelling from Ardougne she's kept me under house arrest."
+        },
+        {
+          "by": "Guidor",
+          "say": "Of course she means well, and I am quite frail now... So what brings you here?"
+        },
+        {
+          "by": "you",
+          "say": "I've come to ask your assistance in stopping a plague."
+        },
+        {
+          "by": "you",
+          "say": "Well it's funny you should ask actually... I've come to ask your assistance in stopping a plague that could kill thousands."
+        },
+        {
+          "by": "Guidor",
+          "say": "So you're the plague carrier!"
+        },
+        {
+          "by": "you",
+          "say": "I've been sent by your old pupil Elena."
+        },
+        {
+          "by": "you",
+          "say": "I've been sent by your old pupil Elena, she's trying to halt the virus."
+        },
+        {
+          "by": "Guidor",
+          "say": "Elena eh?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, she wants you to analyse it. You might be the only one who can help."
+        },
+        {
+          "by": "Guidor",
+          "say": "Right then, sounds like we'd better get to work!"
+        },
+        {
+          "by": "you",
+          "say": "I have the plague sample."
+        },
+        {
+          "by": "Guidor",
+          "say": "Now I'll be needing some liquid honey, some sulphuric broline, and then..."
+        },
+        {
+          "by": "you",
+          "say": "... some ethenea?"
+        },
+        {
+          "by": "Guidor",
+          "say": "Indeed!"
+        },
+        {
+          "by": "Guidor",
+          "say": "Now I'll just apply these to the sample and... I don't get it... the touch paper has remained the same."
+        },
+        {
+          "by": "you",
+          "say": "So what does that mean exactly?"
+        },
+        {
+          "by": "Guidor",
+          "say": "I don't know what this sample is, but it certainly isn't toxic."
+        },
+        {
+          "by": "you",
+          "say": "So what about the plague?"
+        },
+        {
+          "by": "Guidor",
+          "say": "Don't you understand? There is no Plague!"
+        },
+        {
+          "by": "Guidor",
+          "say": "I'm very sorry, I can see that you've worked very hard for this... ... but it seems that someone has been lying to you."
+        },
+        {
+          "by": "Guidor",
+          "say": "The only question is... ... why?"
+        }
+      ],
       "npc": "guidor",
       "stage": "12"
     },
     {
       "title": "Tell Elena",
-      "text": "Go back to East Ardougne and talk to Elena. She tells you to go right to the top and see the King of East Ardougne.",
+      "text": "Go back to East Ardougne and talk to Elena.",
+      "after": "She sends you to the King of East Ardougne.",
+      "dialogue": [
+        {
+          "by": "Elena",
+          "say": "You're back! So what did Guidor say?"
+        },
+        {
+          "by": "you",
+          "say": "Nothing."
+        },
+        {
+          "by": "Elena",
+          "say": "What?"
+        },
+        {
+          "by": "you",
+          "say": "He said that there is no plague."
+        },
+        {
+          "by": "Elena",
+          "say": "So what, this thing has all been a big hoax?"
+        },
+        {
+          "by": "you",
+          "say": "Or maybe we're about to uncover something huge."
+        },
+        {
+          "by": "Elena",
+          "say": "Then I think this thing may be bigger than both of us."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Elena",
+          "say": "I mean you need to go right to the top... You need to see the King of East Ardougne!"
+        }
+      ],
       "npc": "elena2",
       "stage": "14"
     },
     {
       "title": "Confront King Lathas",
-      "text": "Go to the first floor of Ardougne Castle and talk to King Lathas. When he says he lied to protect his people, choose \"I don't understand...\" and hear him out to finish the quest. If you choose \"Well I've wasted enough of my time here.\", talk to him again.",
+      "text": "Talk to King Lathas on the first floor of Ardougne Castle. Pick:",
+      "options": [
+        "I don't understand..."
+      ],
+      "after": "He explains the wall, and the quest is complete.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I assume that you are the King of East Ardougne?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "You assume correctly, but where do you get such impertinence."
+        },
+        {
+          "by": "you",
+          "say": "I get it from finding out that the plague is a hoax."
+        },
+        {
+          "by": "King Lathas",
+          "say": "A hoax? I've never heard such a ridiculous thing..."
+        },
+        {
+          "by": "you",
+          "say": "I have evidence, from Guidor of Varrock."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Ah... I see. Well then you are right about the plague. But I did it for the good of my people."
+        },
+        {
+          "by": "you",
+          "say": "When is it ever good to lie to people like that?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "When it protects them from a far greater danger, a fear too big to fathom."
+        },
+        {
+          "by": "you",
+          "say": "I don't understand..."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Their King, Tyras, journeyed out to the West on a voyage of discovery. But he was captured by the Dark Lord."
+        },
+        {
+          "by": "King Lathas",
+          "say": "The Dark Lord agreed to spare his life, but only on one condition... That he would drink from the Chalice of Eternity."
+        },
+        {
+          "by": "you",
+          "say": "So what happened?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "The chalice corrupted him. He joined forces with the Dark Lord, the embodiment of pure evil, banished all those years ago..."
+        },
+        {
+          "by": "King Lathas",
+          "say": "And so I erected this wall, not just to protect my people, but to protect all the people of RuneScape."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Now, with the King of West Ardougne, the Dark Lord has an ally on the inside."
+        },
+        {
+          "by": "King Lathas",
+          "say": "So I'm sorry that I lied about the plague. I just hope that you can understand my reasons."
+        },
+        {
+          "by": "you",
+          "say": "Well at least I know now, but what can we do about it?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "Nothing at the moment, I'm waiting for my scouts to come back. They will tell us how we can get through the mountains."
+        },
+        {
+          "by": "King Lathas",
+          "say": "When this happens, can I count on your support?"
+        },
+        {
+          "by": "you",
+          "say": "Absolutely!"
+        },
+        {
+          "by": "King Lathas",
+          "say": "Thank the gods! I give you permission to use my training area."
+        },
+        {
+          "by": "King Lathas",
+          "say": "It's located just to the north west of Ardougne, there you can prepare for the challenge ahead."
+        },
+        {
+          "by": "you",
+          "say": "Ok. There's just one thing I don't understand, how do you know so much about King Tyras?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "How could I not do? He was my brother."
+        }
+      ],
       "npc": "kinglathas",
       "stage": "15"
     }

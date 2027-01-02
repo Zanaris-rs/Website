@@ -15,45 +15,282 @@
   "steps": [
     {
       "title": "Offer to help Trufitus",
-      "text": "Talk to Trufitus in Tai Bwo Wannai. Pick \"It's a nice village, where is everyone?\", then \"Me? How can I help?\", then \"It sounds like just the challenge for me.\" (The longer route through \"What does Bwana mean?\", \"Yes, of course I do.\" and \"A proposition eh? Sounds interesting!\" also works.) The first herb he wants is Snake Weed.",
-      "list": ["If you have not finished Druidic Ritual you are told you do not meet the requirements, and the quest does not start."],
+      "text": "Talk to Trufitus in the main hut of Tai Bwo Wannai and pick:",
+      "options": [
+        "It's a nice village, where is everyone?",
+        "Me? How can I help?",
+        "It sounds like just the challenge for me."
+      ],
+      "after": "The first herb he wants is Snake Weed.",
+      "dialogue": [
+        {
+          "by": "Trufitus",
+          "say": "Greetings Bwana! I am Trufitus Shakaya of the Tai Bwo Wannai village."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Welcome to our humble village."
+        },
+        {
+          "by": "you",
+          "say": "It's a nice village, where is everyone?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "My people are afraid to stay in the village. They have returned to the jungle. I need to commune with the gods to see what fate befalls us."
+        },
+        {
+          "by": "Trufitus",
+          "say": "You may be able to help with this."
+        },
+        {
+          "by": "you",
+          "say": "Me? How can I help?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "I need to make a special brew! A potion that helps me to commune with the gods. For this potion, I need very special herbs, that are only found in the deep jungle."
+        },
+        {
+          "by": "Trufitus",
+          "say": "I can only guide you so far as the herbs are not easy to find. With some luck, you will find each herb in turn and bring to me. I will give you details of where to find the next herb."
+        },
+        {
+          "by": "Trufitus",
+          "say": "In return for this great favour I will give you training in Herblore."
+        },
+        {
+          "by": "you",
+          "say": "It sounds like just the challenge for me."
+        },
+        {
+          "by": "you",
+          "say": "It sounds like just the challenge for me. And it would make a nice break from killing things!"
+        },
+        {
+          "by": "Trufitus",
+          "say": "That is excellent Bwana! The first herb that you need to gather is called"
+        },
+        {
+          "by": "Trufitus",
+          "say": "Snake Weed."
+        },
+        {
+          "by": "Trufitus",
+          "say": "It grows near the vines in an area to the south west where"
+        },
+        {
+          "by": "Trufitus",
+          "say": "the ground turns soft and the water kisses your feet."
+        }
+      ],
+      "list": [
+        "If you have not finished Druidic Ritual you are told you do not meet the requirements, and the quest does not start."
+      ],
       "npc": "trufitus",
       "stage": "0"
     },
     {
       "title": "Snake Weed",
-      "text": "Go south-west of the village, where the ground turns marshy by the water. Search the Marshy jungle vine to find a herb. Clean (identify) it to get Snake Weed, then talk to Trufitus, pick \"Of course!\" and hand it over. He tells you about the next herb.",
+      "text": "Search the Marshy jungle vine south-west of the village, where the ground turns soft by the water. Clean the herb, then talk to Trufitus and pick:",
+      "options": [
+        "Of course!"
+      ],
+      "after": "He takes the Snake Weed and sends you for Ardrigal.",
+      "dialogue": [
+        {
+          "say": "You find a herb."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Hello Bwana, do you have the Snake Weed?"
+        },
+        {
+          "by": "you",
+          "say": "Of course!"
+        },
+        {
+          "say": "You give the Snake Weed to Trufitus."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Great, you have the Snake Weed! Many thanks. Ok, the next herb is called Ardrigal. It is related to the palm and grows to the east in its brother's shady profusion."
+        },
+        {
+          "by": "Trufitus",
+          "say": "To the east you will find a small peninsula, it is just after the cliffs come down to meet the sands, here is where you should search for it."
+        }
+      ],
       "loc": "snake_vine_full",
       "stage": "1-2"
     },
     {
       "title": "Ardrigal",
-      "text": "Go east to the small peninsula just after the cliffs come down to meet the sand. Search the Palm trees there to find a herb, clean it to get Ardrigal and take it to Trufitus.",
+      "text": "Search the Palm trees on the small peninsula to the east, just past where the cliffs meet the sand. Clean the herb, then talk to Trufitus and pick:",
+      "options": [
+        "Of course!"
+      ],
+      "after": "He sends you for Sito Foil.",
+      "dialogue": [
+        {
+          "say": "You find a herb."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Hello Bwana, have you been able to get the Ardrigal?"
+        },
+        {
+          "by": "you",
+          "say": "Of course!"
+        },
+        {
+          "say": "You give the Ardrigal to Trufitus."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Great, you have the Ardrigal! Many thanks."
+        },
+        {
+          "by": "Trufitus",
+          "say": "You are doing well Bwana. The next herb is called Sito Foil, and it grows best where the ground has been blackened by the living flame."
+        }
+      ],
       "loc": "ardrigal_palm_full",
       "stage": "3-4"
     },
     {
       "title": "Sito Foil",
-      "text": "Sito Foil grows where the ground has been blackened by flame. Search the Scorched earth south of the village to find a herb, clean it to get Sito Foil and take it to Trufitus.",
+      "text": "Search the Scorched earth south of the village. Clean the herb, then talk to Trufitus and pick:",
+      "options": [
+        "Of course!"
+      ],
+      "after": "He sends you for Volencia Moss.",
+      "dialogue": [
+        {
+          "say": "You find a herb."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Greetings Bwana, have you been successful in getting the Sito Foil?"
+        },
+        {
+          "by": "you",
+          "say": "Of course!"
+        },
+        {
+          "say": "You give the Sito Foil to Trufitus."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Well done Bwana, just two more herbs to collect."
+        },
+        {
+          "by": "Trufitus",
+          "say": "The next herb is called Volencia Moss. It clings to rocks for its existence. It is difficult to see, so you must search for it well."
+        },
+        {
+          "by": "Trufitus",
+          "say": "It prefers rocks of high metal content and a frequently disturbed environment. There is some, I believe to the south east of this village."
+        }
+      ],
       "loc": "sito_soil_full",
       "stage": "5-6"
     },
     {
       "title": "Volencia Moss",
-      "text": "Volencia Moss clings to rocks with a high metal content in a frequently disturbed place, south-east of the village. Search the Rocks there to find a herb, clean it to get Volencia Moss and take it to Trufitus.",
+      "text": "Search the mossy Rocks south-east of the village. Clean the herb, then talk to Trufitus and pick:",
+      "options": [
+        "Of course!"
+      ],
+      "after": "The last herb, Rogues Purse, grows in caverns to the north.",
+      "dialogue": [
+        {
+          "say": "You find a herb."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Greetings Bwana, have you been successful in getting the Volencia Moss?"
+        },
+        {
+          "by": "you",
+          "say": "Of course!"
+        },
+        {
+          "say": "You give the Volencia Moss to Trufitus."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Ah Volencia Moss, beautiful. One final herb and the potion will be complete. This is the most difficult to find as it inhabits the darkness of the underground. It is called Rogues Purse, and is only to be found in"
+        },
+        {
+          "by": "Trufitus",
+          "say": "caverns in the northern part of this island. A secret entrance to the caverns is set into the northern cliffs of this land. Take care Bwana as it may be dangerous."
+        }
+      ],
       "loc": "volencia_moss_rock_full",
       "stage": "7-8"
     },
     {
       "title": "Enter the caves in the northern cliffs",
-      "text": "Go north to the cliffs and search the Rocks to find a hidden entrance. Pick \"Yes, I'll enter the cave.\" to climb down into the cavern.",
-      "list": ["To leave, climb the Hand holds in the cavern."],
+      "text": "Go north to the cliffs and search the Rocks there to find a hidden entrance. Pick:",
+      "options": [
+        "Yes, I'll enter the cave."
+      ],
+      "dialogue": [
+        {
+          "say": "You search the rocks... You find an entrance into some caves."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll enter the cave."
+        },
+        {
+          "say": "You decide to enter the caves. You climb down several steep rock faces into the cavern below."
+        }
+      ],
+      "list": [
+        "To leave, climb the Hand holds in the cavern."
+      ],
       "loc": "pothole_cave_entrance",
       "stage": "9-10"
     },
     {
       "title": "Rogues Purse",
-      "text": "In the cavern, search a Fungus covered Cavern wall to find a herb. Climb back out, clean it to get Rogues Purse and take it to Trufitus. He finishes the potion, shows you some Herblore techniques and the quest is complete.",
+      "text": "Search a Fungus covered Cavern wall, then climb the Hand holds back out. Clean the herb, then talk to Trufitus and pick:",
+      "options": [
+        "Of course!"
+      ],
+      "after": "He shows you some Herblore and the quest is complete.",
+      "dialogue": [
+        {
+          "say": "You find a herb."
+        },
+        {
+          "say": "You attempt to climb the rocks back out."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Greetings Bwana, have you been successful in getting the Rogues Purse?"
+        },
+        {
+          "by": "you",
+          "say": "Of course!"
+        },
+        {
+          "say": "You give the Rogues Purse to Trufitus."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Most excellent Bwana! You have returned all the herbs to me and, I can finish the preparations for the potion, and at last divine with the gods."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Many blessings on you! I must now prepare, please excuse me while I make the arrangements."
+        },
+        {
+          "say": "Trufitus shows you some techniques in Herblore. You gain some experience in Herblore."
+        }
+      ],
       "loc": "rogues_purse_cave_full",
       "stage": "9-10"
     }
@@ -62,6 +299,7 @@
   "notes": [
     "The herbs have to be collected one at a time, in the order above. Each search spot gives nothing until Trufitus has asked you for that herb.",
     "Trufitus will not take a herb you did not pick yourself while he was waiting for it (\"did you pick it yourself?\"), and will not take one that has not been cleaned.",
+    "Asking Trufitus \"What does Bwana mean?\", then \"Yes, of course I do.\" and \"A proposition eh? Sounds interesting!\" is a longer way to the same offer.",
     "If you forget where to look, talk to Trufitus and pick \"Not yet, sorry, what's the clue again?\".",
     "After picking, the vine, palm, scorched earth and rock look empty for a while before they can be searched again. The cavern wall can be searched any time.",
     "You need a free inventory space when you search, or the herb is left behind."

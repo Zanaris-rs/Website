@@ -75,31 +75,251 @@
   "steps": [
     {
       "title": "Talk to Irena",
-      "text": "Talk to Irena south of the Shantay Pass. Pick \"What's the matter?\", then \"What did she go into the desert for?\", then \"I'll look for your daughter.\" and finally \"Okay Irena, calm down. I'll get your daughter back for you.\". She tells you Ana was wearing a red silk scarf.",
+      "text": "Talk to Irena, just south of the Shantay Pass, and pick:",
+      "options": [
+        "What's the matter?",
+        "What did she go into the desert for?",
+        "I'll look for your daughter.",
+        "Okay Irena, calm down. I'll get your daughter back for you."
+      ],
+      "after": "Ana was wearing a red silk scarf.",
+      "dialogue": [
+        {
+          "say": "Irena seems to be very upset and cries as you approach her."
+        },
+        {
+          "by": "Irena",
+          "say": "Boo hoo! Oh dear, my only daughter...."
+        },
+        {
+          "by": "you",
+          "say": "What's the matter?"
+        },
+        {
+          "by": "Irena",
+          "say": "Oh dear... my daughter, Ana, has gone missing in the desert. I fear that she is lost, or perhaps... *sob* even worse."
+        },
+        {
+          "by": "you",
+          "say": "What did she go into the desert for?"
+        },
+        {
+          "say": "Irena's bottom lip trembles a little."
+        },
+        {
+          "by": "Irena",
+          "say": "She was just travelling, a tourist you might say. *Sob* She said she would be safe and now she could be. *Whhhhhaaaaa*"
+        },
+        {
+          "say": "Irena cries her heart out in front of you."
+        },
+        {
+          "by": "you",
+          "say": "I'll look for your daughter."
+        },
+        {
+          "by": "Irena",
+          "say": "That would be very good of you. You would have the gratitude of a very loving mother. Are you sure you want to take on that responsibility?"
+        },
+        {
+          "by": "you",
+          "say": "Okay Irena, calm down. I'll get your daughter back for you."
+        },
+        {
+          "by": "Irena",
+          "say": "That would be great! That's really very nice of you! She was wearing a red silk scarf when she left."
+        }
+      ],
       "npc": "irena",
       "stage": "0"
     },
     {
       "title": "Goad the Mercenary Captain into a duel",
-      "text": "Head south through the desert to the mining camp, and find the Mercenary Captain outside its gate with his guards. Talk to him and pick \"Wow! A real captain!\", \"I'd love to work for a tough guy like you!\", \"Can't I do something for a strong Captain like you?\", \"Sorry Sir, I don't think I can do that.\" and then \"It's a funny captain who can't fight his own battles!\". The guards gather round and he fights you himself.",
+      "text": "Go south through the desert to the mining camp and talk to the Mercenary Captain at its gate. Pick:",
+      "options": [
+        "Wow! A real captain!",
+        "I'd love to work for a tough guy like you!",
+        "Can't I do something for a strong Captain like you?",
+        "Sorry Sir, I don't think I can do that.",
+        "It's a funny captain who can't fight his own battles!"
+      ],
+      "after": "He fights you himself.",
+      "dialogue": [
+        {
+          "say": "You approach the Mercenary Captain."
+        },
+        {
+          "by": "you",
+          "say": "Wow! A real captain!"
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "Be off effendi, you are not wanted around here."
+        },
+        {
+          "by": "you",
+          "say": "I'd love to work for a tough guy like you!"
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "Hmmm, oh yes, what can you do?"
+        },
+        {
+          "by": "you",
+          "say": "Can't I do something for a strong Captain like you?"
+        },
+        {
+          "say": "The Captain ponders a moment and then looks at you critically."
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "You could bring me the head of Al Zaba Bhasim."
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "He is the leader of the notorius desert bandits, they plague us daily. You should find them west of here. You should have no problem in finishing them all off. Do this for me and maybe I will consider helping you."
+        },
+        {
+          "by": "you",
+          "say": "Sorry Sir, I don't think I can do that."
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "Hmm, well yes, I did consider that you might not be right for the job. Be off with you then before I turn my men loose on you."
+        },
+        {
+          "by": "you",
+          "say": "It's a funny captain who can't fight his own battles!"
+        },
+        {
+          "say": "The men around you fall silent and the Captain silently fumes. All eyes turn to the Captain..."
+        },
+        {
+          "by": "Mercenary Captain",
+          "say": "Very well, if you're challenging me, let's get on with it!"
+        },
+        {
+          "say": "The guards gather around to watch the fight."
+        }
+      ],
       "npc": "desertminingcaptain",
       "stage": "1-3"
     },
     {
       "title": "Kill the captain and take his key",
-      "text": "Kill the Mercenary Captain. His Metal key goes straight into your inventory. His men agreed not to step in, so it is a fair fight.",
+      "text": "Kill the Mercenary Captain. His men keep out of it, and his Metal key goes straight into your pack.",
+      "dialogue": [
+        {
+          "say": "The mercenary captain drops a metal key on the floor. You quickly grab the key and add it to your inventory."
+        }
+      ],
       "npc": "desertminingcaptain",
       "stage": "3"
     },
     {
       "title": "Enter the mining camp",
-      "text": "Take off any weapon and armour first: if a guard sees you wearing either inside the camp, you are thrown into a cell. A pickaxe is allowed. Then open the camp gate with the Metal key in your inventory and sneak past the guards.",
+      "text": "Open the camp gate with the Metal key in your inventory and sneak past the guards.",
       "loc": "miningcampgateclosedl",
-      "stage": "4"
+      "stage": "4",
+      "warn": "Take off every weapon and all armour first. A guard who sees either inside the camp throws you in a cell. A pickaxe is fine."
     },
     {
       "title": "Talk to a male slave",
-      "text": "Find a Male slave chained to a rock, such as the ones at the east end of the compound. Pick \"I've just arrived.\", \"Oh yes, that sounds interesting.\", \"What's that then?\" and \"I can try to undo them for you.\". Then pick \"It's funny you should say that...\": he agrees to swap his clothes for a set of desert clothes if you free him.",
+      "text": "Find a Male slave chained to a rock at the east end of the compound. Talk to him and pick:",
+      "options": [
+        "I've just arrived.",
+        "Oh yes, that sounds interesting.",
+        "What's that then?",
+        "I can try to undo them for you.",
+        "It's funny you should say that..."
+      ],
+      "after": "He will swap his clothes for desert clothes if freed.",
+      "dialogue": [
+        {
+          "by": "Male slave",
+          "say": "You look like a new 'recruit'. How long have you been here?"
+        },
+        {
+          "by": "you",
+          "say": "I've just arrived."
+        },
+        {
+          "by": "Male slave",
+          "say": "Yeah, it looks like it as well. It's a shame that I won't be around long enough to get to know you. I'm making a break for it today. I have a plan to get out of here! It's amazing in its sophistication."
+        },
+        {
+          "by": "you",
+          "say": "Oh yes, that sounds interesting."
+        },
+        {
+          "by": "Male slave",
+          "say": "Yes, it is actually. I have all the details figured out except for one."
+        },
+        {
+          "by": "you",
+          "say": "What's that then?"
+        },
+        {
+          "by": "Male slave",
+          "say": "-- The slave rattles the chains on his arms loudly. -- These bracelets, I can't seem to get them off. If I could get them off, I'd be able to climb my way out of here."
+        },
+        {
+          "by": "you",
+          "say": "I can try to undo them for you."
+        },
+        {
+          "by": "Male slave",
+          "say": "Really, that would be great... -- The slave looks at you strangely. -- Hang on a minute... I suppose you want something for doing this?"
+        },
+        {
+          "by": "Male slave",
+          "say": "The last time I did a trade in this place, I nearly lost the shirt from my back!"
+        },
+        {
+          "by": "you",
+          "say": "It's funny you should say that..."
+        },
+        {
+          "by": "you",
+          "say": "It's funny you should say that actually."
+        },
+        {
+          "by": "Male slave",
+          "say": "-- The slave looks at you blankly. --"
+        },
+        {
+          "by": "Male slave",
+          "say": "Yeah, go on!"
+        },
+        {
+          "by": "you",
+          "say": "If I can get the chains off, you have to give me something, okay?"
+        },
+        {
+          "by": "Male slave",
+          "say": "Sure, what do you want?"
+        },
+        {
+          "by": "you",
+          "say": "I want your clothes!"
+        },
+        {
+          "by": "Male slave",
+          "say": "Blimey!"
+        },
+        {
+          "by": "you",
+          "say": "I can dress like a slave and gain access to the mine area to scout it out."
+        },
+        {
+          "by": "Male slave",
+          "say": "You're either incredibly brave or incredibly stupid. But what would I wear if you take my clothes? Get me some nice desert clothes and I'll think about it?"
+        },
+        {
+          "by": "Male slave",
+          "say": "Do you still want to try and undo the locks for me?"
+        }
+      ],
       "at": [
         3302,
         3030,
@@ -109,7 +329,58 @@
     },
     {
       "title": "Pick the slave's locks",
-      "text": "Pick \"Yeah, okay, let's give it a go.\" to try the lock. It is a Thieving roll, so it may take several tries (\"Yeah I'll give it another go.\"). From the third failure on, a guard nearby may spot you and throw you in a cell. When it works, pick \"Yes, I'll trade.\" with your desert shirt, robe and boots in your inventory or worn. You get a Slaves' shirt, Slave robe and Slave boots, and the slave escapes.",
+      "text": "Try his lock. It is a Thieving roll, so it may take a few goes. Then trade, with the desert shirt, robe and boots on you. Pick:",
+      "warn": "From the third failed try on, a guard close by may spot you and throw you in a cell.",
+      "options": [
+        "Yeah, okay, let's give it a go.",
+        "Yes, I'll trade."
+      ],
+      "after": "You get his slave clothes, and he escapes.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Yeah, okay, let's give it a go."
+        },
+        {
+          "by": "Male slave",
+          "say": "Great!"
+        },
+        {
+          "say": "You use some nearby bits of wood and wire to try and pick the lock."
+        },
+        {
+          "say": "You hear a satisfying 'click' as you tumble the lock mechanism."
+        },
+        {
+          "by": "Male slave",
+          "say": "Great! You did it! Do you want to trade clothes now?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll trade."
+        },
+        {
+          "by": "Male slave",
+          "say": "Great! You have the Desert Clothes! -- The slave starts undressing right in front of you -- Okay, here's the clothes, I won't need them anymore."
+        },
+        {
+          "say": "The slave gives you his dirty, flea infested robe."
+        },
+        {
+          "say": "The slave gives you his muddy, sweat soaked shirt."
+        },
+        {
+          "say": "The slave gives you a smelly pair of decomposing boots."
+        },
+        {
+          "by": "Escaping slave",
+          "say": "Right, I'm off! Good luck!"
+        },
+        {
+          "by": "you",
+          "say": "Yeah, good luck to you too!"
+        }
+      ],
       "at": [
         3302,
         3030,
@@ -119,13 +390,78 @@
     },
     {
       "title": "Sneak into the mine",
-      "text": "Wear all three pieces of slave clothing and open the big wooden Mine door entrance in the corner of the compound. Only slaves go down there, so without the full outfit a guard stops you.",
+      "text": "Wear all three pieces of slave clothing and open the big wooden Mine door entrance in the corner of the compound.",
+      "warn": "Without the full slave outfit on, a guard stops you and you end up in a cell.",
+      "dialogue": [
+        {
+          "say": "The huge doors open into a dark, dank and smelly tunnel. The associated smells of a hundred sweaty miners greets your nostrils. And your ears ring with the 'CLANG CLANG CLANG' as metal hits rock."
+        }
+      ],
       "loc": "thttmineentrancel",
       "stage": "8"
     },
     {
       "title": "Ask the cave guards about another area",
-      "text": "Underground, two Mercenaries block the way further into the caves. Talk to one and pick \"I'd like to mine in a different area.\" and then \"Yes sir, you're quite right sir.\". He hints that a fresh Tenti pineapple would get you through.",
+      "text": "Underground, two Mercenaries block the way deeper into the caves. Talk to one and pick:",
+      "options": [
+        "I'd like to mine in a different area.",
+        "Yes sir, you're quite right sir.",
+        "What are the Tenti's?",
+        "Yes sir, we understand each other perfectly."
+      ],
+      "after": "He wants a Tenti pineapple from the nomads to the west.",
+      "dialogue": [
+        {
+          "by": "Mercenary",
+          "say": "Yeah, what do you want?"
+        },
+        {
+          "by": "you",
+          "say": "I'd like to mine in a different area."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Oh, you want to work in another area of the mine eh? --The guard seems pleased with his rhetorical question.-- Well, I can understand that! A change is as good as a rest they say."
+        },
+        {
+          "by": "you",
+          "say": "Yes sir, you're quite right sir."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Of course I'm right. And what goes around comes around as they say. And it's been absolutely ages since I've had anything different to eat."
+        },
+        {
+          "by": "Mercenary",
+          "say": "What I wouldn't give for some whole, fresh, ripe and juicy pineapple for a change. And those Tenti's have the best pineapple in this entire area."
+        },
+        {
+          "say": "The guard winks at you."
+        },
+        {
+          "by": "Mercenary",
+          "say": "I'm sure you get my meaning..."
+        },
+        {
+          "by": "you",
+          "say": "What are the Tenti's?"
+        },
+        {
+          "by": "Mercenary",
+          "say": "Well! You don't come from around here do you? The Tenti's are the nomadic people west of here. They live in tents, so we call them the Tenti's. They have great pineapples! I'm sure you get my meaning?"
+        },
+        {
+          "by": "you",
+          "say": "Yes sir, we understand each other perfectly."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Okay, good then."
+        },
+        {
+          "say": "The guard moves back to his post and winks at you knowingly."
+        }
+      ],
       "at": [
         3279,
         9414,
@@ -135,49 +471,317 @@
     },
     {
       "title": "Ask Al Shabim for a pineapple",
-      "text": "Leave the mine by its door. Take the slave clothes off before you go out through the camp gate, or the guards there arrest you as an escaping slave. Go west across the desert to the Bedabin camp and talk to Al Shabim in the largest tent. Pick \"I am looking for a pineapple.\" and then \"Yes, I'm interested.\". He gives you a Bedobin key to Captain Siad's chest and asks you to bring back the plans inside.",
+      "text": "Leave the mine and the camp, and go west across the desert to the Bedabin camp. Talk to Al Shabim in the largest tent and pick:",
+      "warn": "Take the slave clothes off before you go out through the camp gate, or the guards there arrest you as an escaping slave.",
+      "options": [
+        "I am looking for a pineapple.",
+        "Yes, I'm interested."
+      ],
+      "after": "He gives you a key to Captain Siad's chest.",
+      "dialogue": [
+        {
+          "by": "Al Shabim",
+          "say": "Hello Effendi!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "I am Al Shabim, greetings on behalf of the Bedabin nomads."
+        },
+        {
+          "by": "you",
+          "say": "I am looking for a pineapple."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Oh yes, well that is interesting. Our sweet pineapples are renowned throughout the whole of Kharid ! And I'll give you one if you do me a favour?"
+        },
+        {
+          "by": "you",
+          "say": "Oh yes?"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Captain Siad at the mining camp is holding some secret information. It is very important to us and we would like you to get it for us. It gives details of an interesting, yet ancient weapon."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "We would gladly share this information with you. All you have to do is gain access to his private room upstairs. We have a key for the chest that contains this information. Are you interested in our deal?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm interested."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "That's great Effendi!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Here is a copy of the key that should give you access to the chest."
+        },
+        {
+          "say": "Al Shabim gives you a key."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Bring us back the plans inside the chest, they should be sealed. All haste to you Effendi!"
+        }
+      ],
       "npc": "al_shabim",
       "stage": "10"
     },
     {
       "title": "Find out about the captain's hobby",
-      "text": "Go back into the camp with the Metal key and climb the ladder up to Captain Siad's office. Search his bookcase: you notice several books about sailing.",
+      "text": "Go back into the camp with the Metal key and climb the ladder to Captain Siad's office. Search his bookcase: he loves sailing.",
+      "dialogue": [
+        {
+          "say": "You notice several books on the subject of sailing."
+        }
+      ],
       "loc": "capt_siad_bookcase",
       "stage": "11"
     },
     {
       "title": "Distract Captain Siad and steal the plans",
-      "text": "Talk to Captain Siad and pick \"I wanted to have a chat?\", \"You seem to have a lot of books!\", \"So, you're interested in sailing?\" and then \"I could tell by the cut of your jib.\". He starts rambling about his sailing days. Straight away, open his chest with the Bedobin key in your inventory and take the Technical plans. The distraction only lasts for one try at the chest.",
+      "text": "Talk to Captain Siad and pick:",
+      "warn": "Have the Bedobin key in your pack. The distraction lasts for one try at the chest only.",
+      "options": [
+        "I wanted to have a chat?",
+        "You seem to have a lot of books!",
+        "So, you're interested in sailing?",
+        "I could tell by the cut of your jib."
+      ],
+      "after": "While he rambles, open his chest and take the plans.",
+      "dialogue": [
+        {
+          "by": "Captain Siad",
+          "say": "What are you doing in here?"
+        },
+        {
+          "by": "you",
+          "say": "I wanted to have a chat?"
+        },
+        {
+          "by": "Captain Siad",
+          "say": "You don't belong in here, get out!"
+        },
+        {
+          "by": "you",
+          "say": "You seem to have a lot of books!"
+        },
+        {
+          "by": "Captain Siad",
+          "say": "Yes, I do. Now please get to the point?"
+        },
+        {
+          "by": "you",
+          "say": "So, you're interested in sailing?"
+        },
+        {
+          "say": "The captain's interest seems to perk up."
+        },
+        {
+          "by": "Captain Siad",
+          "say": "Well, yes actually... It's been a passion of mine for some years..."
+        },
+        {
+          "by": "you",
+          "say": "I could tell by the cut of your jib."
+        },
+        {
+          "by": "Captain Siad",
+          "say": "Oh yes? Really?"
+        },
+        {
+          "say": "-- The Captain looks flattered. --"
+        },
+        {
+          "by": "Captain Siad",
+          "say": "Well, I was quite a catch in my day you know!"
+        },
+        {
+          "say": "The captain starts rambling on about his days as a salty sea dog. He looks quite distracted..."
+        },
+        {
+          "say": "While the Captain's distracted, you quickly unlock the chest. You use the Bedobin Copy Key to open the chest. You open the chest and take out the plans."
+        }
+      ],
       "npc": "capt_siad",
       "stage": "11"
     },
     {
       "title": "Show Al Shabim the plans",
-      "text": "Take the plans back to Al Shabim with the bronze bar, 10 feathers and hammer in your inventory. Pick \"Yes, I'm very interested.\". If you have the bar and feathers he asks if you will still help; pick \"Yes, I'm kind of curious.\". He gives you permission to use the anvil in the other tent.",
+      "text": "Take the plans to Al Shabim, with a bronze bar, 10 feathers and a hammer in your pack. Talk to him and pick:",
+      "options": [
+        "Yes, I'm very interested.",
+        "Yes, I'm kind of curious."
+      ],
+      "after": "You may use the anvil in the other tent.",
+      "dialogue": [
+        {
+          "by": "Al Shabim",
+          "say": "Hello Effendi!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Aha! I see you have the plans. This is great! However, these plans do indeed look very technical. My people have further need of your skills."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "If you can help us to manufacture this item, we will share its secret with you. Does this deal interest you effendi?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm very interested."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Aha! I see you have the items we need! Are you still willing to help make the weapon?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm kind of curious."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Okay Effendi, you need to follow the plans. You will need some special tools for this... There is an anvil in the other tent. You have my permission to use it, but show the plans to the guard."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "You have the plans and all the items needed. You should be able to complete the item on your own. Please bring me the item when it is finished."
+        }
+      ],
       "npc": "al_shabim",
       "stage": "12"
     },
     {
       "title": "Forge the prototype dart tip",
-      "text": "Talk to the Bedabin Nomad Guard outside the other tent with the plans in your inventory and he lets you in. Use the bronze bar on An experimental anvil and pick \"Yes, I'd like to try.\". You need Smithing 20, and an unlucky attempt wastes the bar. When it works you get a Prototype dart tip.",
+      "text": "With the plans on you, talk to the Bedabin Nomad Guard at the other tent to get in. Use the bronze bar on the anvil and pick:",
+      "warn": "You need Smithing 20, and an unlucky try wastes the bronze bar.",
+      "options": [
+        "Yes, I'd like to try."
+      ],
+      "after": "Success gives you a Prototype dart tip.",
+      "dialogue": [
+        {
+          "by": "Bedabin Nomad Guard",
+          "say": "Sorry, but you can't use the tent without permission. Orders of Al Shabim."
+        },
+        {
+          "by": "Bedabin Nomad Guard",
+          "say": "Okay, you can go in, Al Shabim has told me about you."
+        },
+        {
+          "say": "Do you want to follow the technical plans ?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'd like to try."
+        },
+        {
+          "say": "You study the technical plans even more... You need to attach feathers to the tip to complete the weapon."
+        }
+      ],
       "loc": "experimental_anvil",
       "stage": "13"
     },
     {
       "title": "Finish the prototype dart",
-      "text": "Use feathers on the Prototype dart tip. You need 10 feathers and Fletching 10. A failure wastes all 10 feathers, so try again with more. Success gives you a Prototype dart.",
+      "text": "Use feathers on the Prototype dart tip. You need Fletching 10 and at least 10 feathers.",
+      "warn": "A failed try wastes all 10 feathers, so bring spares.",
+      "dialogue": [
+        {
+          "say": "You try to attach feathers to the bronze dart tip."
+        },
+        {
+          "say": "Following the plans is tricky, but you persevere."
+        },
+        {
+          "say": "You successfully attach the feathers to the dart tip."
+        }
+      ],
       "stage": "14",
       "anywhere": true
     },
     {
       "title": "Give Al Shabim the dart",
-      "text": "Talk to Al Shabim with the Prototype dart. He takes the dart, the plans and the key, teaches you how to make darts, and gives you a Tenti pineapple.",
+      "text": "Take the Prototype dart to Al Shabim. He keeps the dart, plans and key, and gives you a Tenti pineapple.",
+      "dialogue": [
+        {
+          "by": "Al Shabim",
+          "say": "Hello Effendi!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Wonderful, I see you have made the new weapon!"
+        },
+        {
+          "say": "You show Al Shabim the prototype dart."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "This is truly fantastic Effendi!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "We will take the technical plans for the weapon as well."
+        },
+        {
+          "say": "You hand over the technical plans for the weapon."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "We are forever grateful for this gift. My advisors have discovered some secrets which we will share with you."
+        },
+        {
+          "say": "Al Shabim's advisors show you some advanced techniques for making the new weapon."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Please accept this selection of six bronze throwing darts as a token of our appreciation."
+        },
+        {
+          "say": "You receive six bronze throwing darts from Al Shabim."
+        },
+        {
+          "by": "Al Shabim",
+          "say": "I'll take that key off your hands as well effendi! Many thanks!"
+        },
+        {
+          "by": "Al Shabim",
+          "say": "Oh, and here is your pineapple!"
+        },
+        {
+          "say": "You receive a tasty looking pineapple from Al Shabim"
+        }
+      ],
       "npc": "al_shabim",
       "stage": "15"
     },
     {
       "title": "Bribe the cave guard",
-      "text": "Go back into the camp, put the slave clothes back on and go down the mine. Use the Tenti pineapple on one of the Mercenaries blocking the cave (or just talk to him while you carry it). He lets you through. An ordinary pineapple will not do.",
+      "text": "Back in the camp, wear the slave clothes and go down the mine. Give a cave guard the Tenti pineapple; an ordinary one will not do.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey... I have something for you!"
+        },
+        {
+          "say": "You show the Tenti pineapple to the guard."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Great! Just what I've been looking for! Mmmmmmm... Delicious!! This is soo nice! Mmmmm, *SLURP* Yummmm... Oh yes, this is great."
+        },
+        {
+          "by": "you",
+          "say": "So, can I go through now please?"
+        },
+        {
+          "by": "Mercenary",
+          "say": "Yes, yes, of course... a deal's a deal!"
+        }
+      ],
       "at": [
         3279,
         9414,
@@ -187,7 +791,37 @@
     },
     {
       "title": "Ride the mine cart to the deep mine",
-      "text": "Walk through the Mine cave past the guards. In the barrel loading room, search one of the empty barrels and pick \"Yeah, cool!\" to take one. Then search the Mine Cart there and pick \"Yes, of course.\" to squeeze in. It is an Agility roll; if you fail you take a little damage and can try again. The cart takes you to a rough part of the mine.",
+      "text": "Walk through the Mine cave. In the barrel loading room, search an empty barrel to take one, then search the Mine Cart. Pick:",
+      "options": [
+        "Yeah, cool!",
+        "Yes, of course."
+      ],
+      "after": "Getting in is an Agility roll; failing hurts a little.",
+      "dialogue": [
+        {
+          "say": "This barrel is quite big, but you may be able to carry one. Would you like to take one?"
+        },
+        {
+          "by": "you",
+          "say": "Yeah, cool!"
+        },
+        {
+          "say": "You take the barrel, it's not that heavy, just awkward."
+        },
+        {
+          "say": "You search the mine cart..."
+        },
+        {
+          "say": "There may be just enough space to squeeze yourself into the cart. Would you like to try?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, of course."
+        },
+        {
+          "say": "You appear in a large open room with what looks like lots of miners working away. This is a very rough looking area, the miners look like they're on their last legs."
+        }
+      ],
       "at": [
         3303,
         9417,
@@ -197,13 +831,42 @@
     },
     {
       "title": "Put Ana in the barrel",
-      "text": "Still wearing the slave clothes, find Ana among the slaves in the large mining room and use the empty barrel on her. She complains, but you get Ana in a barrel.",
+      "text": "Still in slave clothes, find Ana among the slaves in the large mining room and use the empty barrel on her.",
+      "dialogue": [
+        {
+          "by": "Ana",
+          "say": "Hey, what do you think you're doing?"
+        },
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "-- You manage to squeeze Ana into the barrel, -- -- despite her many complaints. -- I djont fit in dis bawwel... Wet me out!!"
+        }
+      ],
       "npc": "ana",
       "stage": "18"
     },
     {
       "title": "Send Ana back on the cart",
-      "text": "Use Ana in a barrel on the Mine Cart you arrived by. It takes her back to the barrel loading room and returns empty. Then search that cart yourself and pick \"Yes, of course.\" to ride back too. You cannot fit in the cart with her.",
+      "text": "Use Ana in a barrel on the Mine Cart you came by, and it carries her back. Then search the cart and pick:",
+      "options": [
+        "Yes, of course."
+      ],
+      "after": "You ride back too. You cannot share the cart with her.",
+      "dialogue": [
+        {
+          "say": "You search the mine cart..."
+        },
+        {
+          "say": "There may be just enough space to squeeze yourself into the cart. Would you like to try?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, of course."
+        },
+        {
+          "say": "You appear back in the barrel loading room. A nearby slave looks surprised to see you popping out of the cart."
+        }
+      ],
       "at": [
         3318,
         9430,
@@ -213,7 +876,17 @@
     },
     {
       "title": "Pick Ana up again",
-      "text": "In the barrel loading room, search the empty barrels right next to the cart. One of them holds Ana. You must not already be carrying an empty barrel, and you need a free inventory space.",
+      "text": "In the barrel loading room, search the empty barrels right next to the cart. One of them holds Ana.",
+      "warn": "You need a free inventory space, and you must not already carry an empty barrel.",
+      "dialogue": [
+        {
+          "say": "You search the barrels and find Ana."
+        },
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "Let me out!"
+        }
+      ],
       "at": [
         3303,
         9415,
@@ -223,19 +896,107 @@
     },
     {
       "title": "Get the guard to load the lift",
-      "text": "Carry Ana to the Winch bucket, the lift that takes barrels to the surface. Use Ana in a barrel on it (or talk to the guard there) and he offers to help. Pick \"Yes please.\" and, when Ana's insults make him suspicious, \"I said you were very gregarious!\". He puts the barrel on the lift.",
+      "text": "Carry Ana to the Winch bucket, the lift to the surface. Use Ana in a barrel on it, and when the guard offers help, pick:",
+      "options": [
+        "Yes please.",
+        "I said you were very gregarious!"
+      ],
+      "after": "He puts the barrel on the lift.",
+      "dialogue": [
+        {
+          "say": "The guard notices the barrel (with Ana in it) that you're carrying."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Hey, that Barrel looks heavy, do you need a hand?"
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        },
+        {
+          "say": "The guard comes over and helps you. He takes one end of the barrel."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Blimey! This is heavy!"
+        },
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "Why you cheeky....!"
+        },
+        {
+          "by": "Mercenary",
+          "say": "~ The guard looks around suprised at Ana's outburst. ~ What was that?"
+        },
+        {
+          "by": "you",
+          "say": "Oh, it was nothing."
+        },
+        {
+          "by": "Mercenary",
+          "say": "I could have sworn I heard something!"
+        },
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "Yes you did you ignoramus."
+        },
+        {
+          "by": "Mercenary",
+          "say": "What was that you said?"
+        },
+        {
+          "by": "you",
+          "say": "I said you were very gregarious!"
+        },
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "You creep!"
+        },
+        {
+          "by": "Mercenary",
+          "say": "Oh, right, how very nice of you to say so. -- The guard seems flattered. --"
+        },
+        {
+          "by": "Mercenary",
+          "say": "Anyway, let's get this barrel up to the surface, plenty more work for you to do!"
+        },
+        {
+          "say": "The guard places the barrel carefully on the lift platform."
+        },
+        {
+          "by": "Mercenary",
+          "say": "Oh, there's no one operating the lift up top, hope this barrel isn't urgent? You'd better get back to work!"
+        }
+      ],
       "loc": "ropepullthingy2",
       "stage": "21"
     },
     {
       "title": "Haul Ana up with the winch",
-      "text": "Go back through the Mine cave and up out of the mine by its door. Use the Winch on the west side of the compound, south of the gate. A heavy barrel comes up with a muffled voice inside.",
+      "text": "Go back through the Mine cave and out of the mine. Use the Winch on the west side of the compound, south of the gate.",
+      "dialogue": [
+        {
+          "say": "You see a barrel coming to the surface. Before too long you haul it onto the side. The barrel seems quite heavy and you hear a muffled sound coming from inside."
+        },
+        {
+          "by": "Ana (in-a-Barrel)",
+          "say": "Get me OUT OF HERE!"
+        }
+      ],
       "loc": "ropepullthingy",
       "stage": "22"
     },
     {
       "title": "Take the barrel from beside the winch",
-      "text": "Search the barrel right next to the winch to get Ana in a barrel again. You need a free inventory space.",
+      "text": "Search the barrel right next to the winch to pick up Ana in a barrel again.",
+      "warn": "You need a free inventory space.",
+      "dialogue": [
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "-- You search the barrels and find Ana. -- Let me out of here, I feel sick!"
+        }
+      ],
       "at": [
         3278,
         3017,
@@ -246,24 +1007,190 @@
     {
       "title": "Load Ana on the mine cart",
       "text": "Use Ana in a barrel on the big Mine Cart that carries barrels out of the camp to Al Kharid.",
+      "dialogue": [
+        {
+          "say": "You place Ana (In the barrel) carefully on the cart. This was the last barrel to go on the cart, but the cart driver doesn't seem to be in any rush to get going. And the desert heat will soon get to Ana."
+        }
+      ],
       "loc": "loc_2682",
       "stage": "24"
     },
     {
       "title": "Win over the mine cart driver",
-      "text": "Talk to the Mine cart driver and pick \"Nice cart.\", \"One wagon wheel says to the other, 'I'll see you around'.\", \"'One good turn deserves another'\", \"Fired... no, shot perhaps!\", \"In for a penny in for a pound.\" and \"Well, you see, it's like this...\". Then either pick \"Prison riot in ten minutes, get your cart out of here!\" followed by \"You can't leave me here, I'll get killed!\", or pick \"There's ten gold in it for you if you leave now - no questions asked.\" followed by \"A hundred it is!\" and pay 100 coins. Do not pick \"Good luck!\": the cart leaves without you and the guards find Ana.",
+      "text": "Talk to the Mine cart driver and win him round. Pick:",
+      "warn": "Do not pick \"Good luck!\" after the riot warning: the cart leaves without you and the guards find Ana.",
+      "options": [
+        "Nice cart.",
+        "One wagon wheel says to the other, 'I'll see you around'.",
+        "'One good turn deserves another'",
+        "Fired... no, shot perhaps!",
+        "In for a penny in for a pound.",
+        "Well, you see, it's like this...",
+        "Prison riot in ten minutes, get your cart out of here!",
+        "You can't leave me here, I'll get killed!"
+      ],
+      "after": "He tells you to jump in the cart.",
+      "dialogue": [
+        {
+          "say": "The cart driver seems to be festidiously cleaning his cart. It doesn't look as if he wants to be disturbed."
+        },
+        {
+          "by": "you",
+          "say": "Nice cart."
+        },
+        {
+          "say": "The cart driver looks around at you and tries to weigh you up."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Hmmm."
+        },
+        {
+          "say": "He tuts to himself and starts checking the wheels."
+        },
+        {
+          "by": "you",
+          "say": "One wagon wheel says to the other, 'I'll see you around'."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "-- The cart driver smirks a little. --"
+        },
+        {
+          "say": "He starts checking the steering on the cart."
+        },
+        {
+          "by": "you",
+          "say": "'One good turn deserves another'"
+        },
+        {
+          "say": "The cart driver smiles a bit and then turns to you."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Are you trying to get me fired?"
+        },
+        {
+          "by": "you",
+          "say": "Fired... no, shot perhaps!"
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Ha ha ha! You're funny! -- The cart driver checks that guards aren't watching. -- What're you in fer?"
+        },
+        {
+          "by": "you",
+          "say": "In for a penny in for a pound."
+        },
+        {
+          "say": "The cart driver laughs at your pun..."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Ha ha ha, oh stop it!"
+        },
+        {
+          "say": "The cart driver seems much happier now."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "What can I do for you anyway?"
+        },
+        {
+          "by": "you",
+          "say": "Well, you see, it's like this..."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Yeah!"
+        },
+        {
+          "by": "you",
+          "say": "Prison riot in ten minutes, get your cart out of here!"
+        },
+        {
+          "say": "The cart driver seems visibly shaken..."
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Oh, right..yes... yess, okay..."
+        },
+        {
+          "say": "The cart driver quickly starts preparing the cart."
+        },
+        {
+          "by": "you",
+          "say": "You can't leave me here, I'll get killed!"
+        },
+        {
+          "by": "Mine cart driver",
+          "say": "Oh, right... Okay, you'd better jump in the cart then! Quickly!"
+        }
+      ],
       "npc": "mining_cart_driver",
       "stage": "25"
     },
     {
       "title": "Escape on the cart",
-      "text": "Search the Mine Cart and pick \"Yes, I'll get on.\". The cart rolls out past the gates and you jump off with Ana in a barrel.",
+      "text": "Search the Mine Cart and pick:",
+      "options": [
+        "Yes, I'll get on."
+      ],
+      "after": "You ride out past the gates with Ana.",
+      "dialogue": [
+        {
+          "say": "There is space on the cart for you get on, would you like to try?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll get on."
+        },
+        {
+          "say": "You decide to climb onto the cart."
+        },
+        {
+          "say": "As soon as you get on the cart, it starts to move. Before too long you are past the gates. You jump off the cart taking Ana with you."
+        }
+      ],
       "loc": "loc_2682",
       "stage": "25"
     },
     {
       "title": "Bring Ana home",
-      "text": "Carry Ana north to the Shantay Pass. Walking through the pass from the desert side, or talking to Irena, lets Ana out. Talk to Ana: she gives you a Wrought iron key she found in the tunnels. Irena then offers you training: pick two skills from Fletching, Agility, Smithing and Thieving.",
+      "text": "Carry Ana north and walk through the Shantay Pass, or talk to Irena. Ana gives you a key, and Irena lets you choose two skills to train.",
+      "dialogue": [
+        {
+          "by": "Ana (in a Barrel)",
+          "say": "-- Ana looks out of the barrel -- Hey great, we're at the Shantay pass!"
+        },
+        {
+          "by": "Ana",
+          "say": "Great! Thanks for getting me out of that mine! And that barrel wasn't too bad anyway! Pop by again sometime, I'm sure we'll have a barrel of laughs!"
+        },
+        {
+          "by": "Ana",
+          "say": "Oh! I nearly forgot! Here's a key I found in the tunnels. It might be of some use to you, not sure what it opens. Sorry, but I have to go now."
+        },
+        {
+          "say": "Ana gives you a wrought iron key..."
+        },
+        {
+          "by": "Irena",
+          "say": "Thank you very much for returning my daughter to me. I'm really very grateful... I would like to reward you for your bravery and daring."
+        },
+        {
+          "by": "Irena",
+          "say": "I can offer you increased knowledge in two of the following areas."
+        },
+        {
+          "by": "Irena",
+          "say": "Okay, now choose your second skill."
+        },
+        {
+          "by": "Irena",
+          "say": "Okay, that's all the skills I can teach you!"
+        }
+      ],
       "npc": "irena",
       "stage": "26-29"
     }
@@ -284,6 +1211,7 @@
     "Lost the Metal key? Search Captain Siad's desk: it gives a new Metal key and a Cell door key, and after the escape a Wrought iron key. Al Shabim replaces a lost Bedobin key, and gives another Tenti pineapple if you lose yours.",
     "If Captain Siad cannot be talked round, \"Fire! Fire!\" and \"Oh my, a dragon just flew straight past your window!\" also distract him, but only by chance.",
     "The slave's trade does not stop you if a desert item is missing: you only get slave clothing for the desert pieces you hand over. If you end up without a full set, the slave will trade again if you talk to him while not wearing it, and a Rowdy slave drops whichever slave pieces you lack when killed.",
+    "With the mine cart driver you can bribe him instead of scaring him: after \"Well, you see, it's like this...\", pick \"There's ten gold in it for you if you leave now - no questions asked.\" and then \"A hundred it is!\", and pay 100 coins. Without 100 coins he calls the guards.",
     "If the guards find Ana in her barrel, or you drop the barrel in the camp, she is taken back to her place in the deep mine. Catch her again with an empty barrel and repeat the route. Ana in a barrel cannot go through the camp gate, out of the cell window or into a mine cart with you.",
     "Wearing the slave clothes when you try to leave by the camp gate gets you arrested as an escaping slave if a guard is close by.",
     "Captain Siad's threats to call the guards do nothing until after the quest; the check in his script looks reversed. Saying \"I could get you some books!\" does get you searched and jailed.",

@@ -40,55 +40,327 @@
   "steps": [
     {
       "title": "Talk to the professor",
-      "text": "Talk to the Observatory professor. Choose \"I'd like to have a look through that telescope.\" and then \"Sounds interesting, what can I do for you?\". He needs wood for a new tripod, bronze for a new tube and glass for a new lens, starting with three planks. His Observatory assistant, in the same building, gives hints for each part if you get stuck.",
+      "text": "Talk to the Observatory professor in the reception and pick:",
+      "options": [
+        "I'd like to have a look through that telescope.",
+        "Sounds interesting, what can I do for you?"
+      ],
+      "after": "He needs three planks first. His assistant gives hints.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "Hello adventurer. What brings you to these parts?"
+        },
+        {
+          "by": "you",
+          "say": "I'd like to have a look through that telescope."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "So would I!"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "The trouble is, its not working."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Did you see those houses outside?"
+        },
+        {
+          "by": "you",
+          "say": "Up on the hill? Yes, I've seen them."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "It's a family of goblins."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Since they moved here they have caused nothing but trouble."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Last week, my telescope was tampered with."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Now, parts need replacing before it can be used again."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Err, I don't suppose you would be willing to help?"
+        },
+        {
+          "by": "you",
+          "say": "Sounds interesting, what can I do for you?"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Oh, thanks so much."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "I need three new parts for the telescope so it can be used again."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "I need wood to make a new tripod, bronze to make a new tube and glass for a replacement lens."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "My assistant will help you obtaining these."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Go talk to him if you need some advice."
+        },
+        {
+          "by": "you",
+          "say": "Okay what do I need to do?"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "First I need three planks of wood for the tripod."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "0"
     },
     {
       "title": "Bring three planks",
-      "text": "Give the professor three planks by talking to him (or using a plank on him). Noted planks are refused.",
+      "text": "Bring the professor three planks and talk to him, or use a plank on him. Noted planks are refused.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "It's my helping hand, back again!"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Do you have the planks yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I've got them. Here they are."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Well done, I can start the tripod construction now."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Now, the bronze for the tube."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "1"
     },
     {
       "title": "Bring a bronze bar",
-      "text": "Give the professor a bronze bar.",
+      "text": "Bring the professor a bronze bar.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "Hello again, do you have the bronze yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have it."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Great. Now all I need is the lens made."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Please get me some molten glass."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "2"
     },
     {
       "title": "Bring some molten glass",
-      "text": "Give the professor a piece of molten glass. He then realises he cannot shape the lens without his lens mould, and asks you to find it. The assistant suspects the goblins have hidden it.",
+      "text": "Bring the professor a piece of molten glass. He then needs his lens mould, which the goblins have probably hidden.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "How are you getting on finding me some glass?"
+        },
+        {
+          "by": "you",
+          "say": "Here it is!"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Excellent! Now all I need is to make the lens..."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Oh no, I can't use this glass! Until I find the lens mould used to cast it."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean, lens mould?"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "I need my lens mould. Without it I'll never get the correct shape."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "I'll have to ask you to try and find it."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "3"
     },
     {
       "title": "Find the Keep key",
-      "text": "Climb down the ladder in the reception into the goblins' cavern. Head south and follow the cavern down its east side to the chest in the far south-east corner. Open it and search it to find the Keep key. The cavern has nine other chests: most of them hold a poisonous spider that attacks and poisons you, one holds a dose of antipoison and two are empty.",
+      "text": "Climb down the reception ladder into the goblins' cavern. Follow its east side to the chest in the far south-east corner and search it for the Keep key.",
+      "warn": "Leave the other chests alone. Most hold a poisonous spider that attacks and poisons you.",
+      "dialogue": [
+        {
+          "by": "Observatory assistant",
+          "say": "Take great care down there. Remember the goblins have taken over the cavern."
+        },
+        {
+          "by": "you",
+          "say": "Oh, okay thanks for the warning."
+        },
+        {
+          "say": "You find a keep key."
+        }
+      ],
       "loc": "loc_2197",
       "stage": "4"
     },
     {
       "title": "Get the lens mould",
-      "text": "Go to the Keep gate in the west of the cavern, where the Goblin guard stands. Use the Keep key on the gate (it is locked from this side). The gate unlocks for good and the key is thrown away, and the Goblin guard attacks. In the small room beyond, search the sack to find the Lens mould.",
+      "text": "Use the Keep key on the Keep gate in the west of the cavern. Search the sack in the room beyond for the Lens mould.",
+      "after": "The Goblin guard attacks you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'd better be quick, there may be more guards about."
+        }
+      ],
       "loc": "loc_2212",
       "stage": "4"
     },
     {
       "title": "Show the professor the mould",
-      "text": "Go back up the ladder and give the professor the Lens mould. He admits his crafting is not good enough, gives you back the molten glass and tells you to make the lens yourself. You need a free inventory space for the glass.",
+      "text": "Go back up the ladder and give the professor the Lens mould. He gives back the glass for you to make the lens yourself.",
+      "warn": "Have a free inventory space, or he cannot give you the glass.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "Did you bring me the mould?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I've managed to find it."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "At last, you've brought all the items I need to repair the telescope."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Oh no! I can't do this."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Observatory professor",
+          "say": "My crafting skill is not good enough to finish this off."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "You can use the mould with molten glass to make a new lens."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "As long as you have practiced your crafting skills."
+        },
+        {
+          "say": "The professor gives you back the molten glass."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "4"
     },
     {
       "title": "Make the lens and hand it over",
-      "text": "Use the molten glass on the Lens mould to make a Lens. Give the Lens to the professor. He takes the mould back and tells you to meet him at the Observatory.",
+      "text": "Use the molten glass on the Lens mould to make a Lens, then give it to the professor.",
+      "after": "He tells you to meet him at the Observatory.",
+      "dialogue": [
+        {
+          "say": "It has produced a small convex glass disc."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Is the lens finished?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, here it is."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Wonderful, at last I can fix the telescope."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "I'll take back that mould for use again."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Meet me at the Observatory later..."
+        }
+      ],
       "npc": "observatory_professor",
       "stage": "5"
     },
     {
       "title": "Look through the telescope",
-      "text": "Climb down the reception ladder again and walk through the cavern to the ladder in its east part, north of the Keep key chest. Climb up it into the Observatory. With the professor standing nearby, look through the telescope. Pick either \"I can see a constellation.\" or \"What am I looking at?\". He tells you which constellation you saw and gives you your reward.",
+      "text": "Go back through the cavern to the ladder north of the Keep key chest and climb up to the Observatory. With the professor nearby, look through the telescope and pick:",
+      "options": [
+        "I can see a constellation."
+      ],
+      "after": "Either answer works. The constellation and its gift are random.",
+      "dialogue": [
+        {
+          "by": "Observatory professor",
+          "say": "Well done, well done!! Let's see what the stars have in store for us today."
+        },
+        {
+          "by": "you",
+          "say": "I can see a constellation."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Yes, with this device the heavens are opened to us..."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "The constellation you saw was..."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "By Saradomin's earlobes! You must be a friend of the gods indeed."
+        },
+        {
+          "by": "Observatory professor",
+          "say": "Look in your backpack for your reward, in payment for your work."
+        }
+      ],
       "loc": "telescope",
       "stage": "6"
     }

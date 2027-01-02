@@ -3,6 +3,8 @@
  *
  *   content/quests/<id>.json   each guide, written by hand from the quest's
  *                              scripts: its steps, items, requirements, rewards
+ *   content/quests/stories/    each quest told as a story, in Markdown, from
+ *     <id>.md                  the same dialogue
  *   lib/quests/quests.json     what the site shows: the guides, with each
  *                              quest's name, quest points, members flag and
  *                              order taken from the game, every npc, loc and
@@ -13,18 +15,35 @@
  * `"obj": "bucket_milk"`), so a renamed or missing one fails here rather than
  * showing a wrong place on the site.
  *
+ * Every line of a step's `dialogue` and every `options` pick must be a line
+ * the scripts really say (`quests-sayings.ts`), so a guide cannot put words in
+ * a character's mouth. The dialogue and the stories are big, so they are
+ * written apart, one file a quest, to `public/quest-text/<id>.json`, and
+ * fetched when someone opens them.
+ *
  *   npm run quests:update      CONTENT_DIR defaults to ../Content
+ *   bun scripts/quests.ts --check   checks the guides and writes nothing
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+
+import { marked } from "marked";
+
+import { readSayings } from "./quests-sayings";
 
 import { first, placed, readBlocks, readConstants, readPack } from "./worldnav/configs";
 
 const CONTENT = path.resolve(process.env.CONTENT_DIR ?? "../Content");
 const SCRIPTS = path.join(CONTENT, "scripts");
 const GUIDES = "content/quests";
+const STORIES = "content/quests/stories";
+const TEXT = "public/quest-text";
+const CHECK = process.argv.includes("--check");
+/** `--check cook desertrescue`: only those guides' problems. */
+const ONLY = CHECK ? process.argv.slice(process.argv.indexOf("--check") + 1) : [];
+const sayings = readSayings(SCRIPTS);
 
 const npcs = readBlocks(SCRIPTS, ".npc");
 const objs = readBlocks(SCRIPTS, ".obj");
@@ -101,7 +120,13 @@ type Place = { npc?: string; loc?: string; at?: [number, number, number] };
  * where each thing it needs is found), or `anywhere`: something done from the
  * pack, like joining map pieces. A step with none of these is warned about.
  */
-type GuideStep = Place & { title: string; text: string; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
+/** One chat box: `by` is the speaker's name, `you` for the player, and missing for a message box. */
+type ChatBox = { by?: string; say: string };
+/**
+ * `warn` is what must not be done, or must be done first, or the step goes wrong: the site shows it
+ * in red, before the step's text.
+ */
+type GuideStep = Place & { title: string; text: string; warn?: string; options?: string[]; after?: string; dialogue?: ChatBox[]; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
 type Guide = {
   id: string;
   summary: string;
@@ -117,6 +142,9 @@ type Guide = {
 };
 
 const problems: string[] = [];
+/** Each quest's dialogue, step by step (`null` for a step with none), and its story: written apart. */
+const dialogues = new Map<string, (ChatBox[] | null)[]>();
+const stories = new Map<string, Story>();
 const warnings: string[] = [];
 
 /** One spot for a place in a guide, or none; a thing standing in many places gets none unless the guide says which. */
@@ -194,6 +222,55 @@ function text(quest: string, where: string, value: unknown): string {
   if (/<[a-z/]|\*\*|`/.test(value)) problems.push(`${quest}: ${where} has markup`);
   return value.trim();
 }
+/** The picks and the dialogue of a step, each line checked against what the scripts say. */
+function talk(quest: string, i: number, step: GuideStep): { options?: string[]; after?: string; lines: ChatBox[] | null } {
+  const where = `step ${i + 1}`;
+  const options = step.options === undefined ? undefined : texts(quest, `${where} options`, step.options);
+  for (const o of options ?? []) if (!sayings.has(o)) problems.push(`${quest}: ${where} option is not in the scripts: "${o}"`);
+  if (/[“"]/.test(step.text) && /\bpick\b/i.test(step.text)) problems.push(`${quest}: ${where} text still quotes its picks; list them in "options"`);
+  const after = step.after === undefined ? undefined : text(quest, `${where} after`, step.after);
+  if (step.dialogue === undefined) return { options, after, lines: null };
+  if (!Array.isArray(step.dialogue) || step.dialogue.length === 0) {
+    problems.push(`${quest}: ${where} dialogue is not a list of lines`);
+    return { options, after, lines: null };
+  }
+  const lines = step.dialogue.map((line, j) => {
+    // A chat box is the game's words as they are, asterisks and all; only tags are refused.
+    const raw = typeof line?.say === "string" ? line.say.trim() : "";
+    if (!raw) problems.push(`${quest}: ${where} dialogue ${j + 1} is not text`);
+    if (/<[a-z/]/i.test(raw)) problems.push(`${quest}: ${where} dialogue ${j + 1} has a tag in it`);
+    const say = raw;
+    if (say && !sayings.has(say)) problems.push(`${quest}: ${where} dialogue ${j + 1} is not in the scripts: "${say}"`);
+    if (line?.by !== undefined && (typeof line.by !== "string" || !line.by.trim())) problems.push(`${quest}: ${where} dialogue ${j + 1} has an empty "by"`);
+    return line?.by ? { by: line.by.trim(), say } : { say };
+  });
+  const loose = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const said = new Set(lines.filter((l) => l.by === "you").map((l) => loose(l.say)));
+  for (const o of options ?? []) if (!said.has(loose(o))) warnings.push(`${quest}: ${where} pick "${o}" is never said in its dialogue`);
+  return { options, after, lines };
+}
+
+/** A quest's story: `# Title`, then `## Chapter` sections of Markdown. */
+type Story = { title: string; words: number; chapters: { title: string; html: string }[] };
+function readStory(quest: string): Story | null {
+  const file = path.join(STORIES, `${quest}.md`);
+  if (!existsSync(file)) return null;
+  const source = readFileSync(file, "utf8").replace(/\r/g, "");
+  const title = source.match(/^# (.+)$/m)?.[1].trim();
+  if (!title) problems.push(`${quest}: the story has no "# Title"`);
+  const parts = source.split(/^## (.+)$/m);
+  const chapters: Story["chapters"] = [];
+  for (let k = 1; k < parts.length; k += 2) {
+    const body = parts[k + 1].trim();
+    if (!body) problems.push(`${quest}: story chapter "${parts[k]}" is empty`);
+    if (/<[a-z/!]/i.test(body)) problems.push(`${quest}: story chapter "${parts[k]}" has HTML in it`);
+    chapters.push({ title: parts[k].trim(), html: (marked.parse(body, { gfm: true, async: false }) as string).trim() });
+  }
+  if (chapters.length === 0) problems.push(`${quest}: the story has no "## Chapter"`);
+  const words = source.split(/\s+/).filter(Boolean).length;
+  return { title: title ?? quest, words, chapters };
+}
+
 const texts = (quest: string, where: string, value: unknown): string[] => (Array.isArray(value) ? value.map((v, i) => text(quest, `${where}[${i}]`, v)) : value === undefined ? [] : (problems.push(`${quest}: ${where} is not a list`), []));
 
 /* --- the quests ----------------------------------------------------------- */
@@ -254,6 +331,12 @@ const quests = lines
       steps: (g.steps ?? []).map((step, i) => ({
         title: text(q, `step ${i + 1} title`, step.title),
         text: text(q, `step ${i + 1} text`, step.text),
+        ...(step.warn !== undefined ? { warn: text(q, `step ${i + 1} warn`, step.warn) } : {}),
+        ...(() => {
+          const { options, after, lines } = talk(q, i, step);
+          dialogues.set(q, [...(dialogues.get(q) ?? []), lines]);
+          return { ...(options?.length ? { options } : {}), ...(after ? { after } : {}), ...(lines ? { talk: lines.length } : {}) };
+        })(),
         ...(step.list?.length ? { list: texts(q, `step ${i + 1} list`, step.list) } : {}),
         ...(() => {
           const at = spotOf(q, step);
@@ -283,6 +366,12 @@ const quests = lines
             : (problems.push(`${q}: no picture ${step.shot}`), {})
           : {}),
       })).map((step) => pictured(step, start)),
+      ...(() => {
+        const story = readStory(q);
+        if (!story) return {};
+        stories.set(q, story);
+        return { story: { chapters: story.chapters.length, words: story.words } };
+      })(),
       rewards: texts(q, "rewards", g.rewards),
       notes: texts(q, "notes", g.notes),
       sources: (g.sources ?? []).filter((src) => {
@@ -293,10 +382,31 @@ const quests = lines
     };
   });
 
+for (const file of existsSync(STORIES) ? readdirSync(STORIES) : []) {
+  if (!file.endsWith(".md") || !guides.has(file.replace(/\.md$/, ""))) problems.push(`stories/${file}: no guide called that`);
+}
+if (ONLY.length) {
+  const mine = (line: string) => ONLY.some((id) => line.startsWith(`${id}:`) || line.startsWith(`${id}.json`) || line.startsWith(`stories/${id}.md`));
+  problems.splice(0, problems.length, ...problems.filter(mine));
+  warnings.splice(0, warnings.length, ...warnings.filter(mine));
+}
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (problems.length) {
   for (const p of problems) console.error(`error: ${p}`);
   throw new Error(`${problems.length} problems in the quest guides`);
+}
+if (CHECK) {
+  console.log(`checked ${guides.size} guides, ${[...dialogues.values()].flat().filter(Boolean).length} dialogues, ${stories.size} stories; warnings ${warnings.length}`);
+  process.exit(0);
+}
+
+rmSync(TEXT, { recursive: true, force: true });
+mkdirSync(TEXT, { recursive: true });
+for (const id of guides.keys()) {
+  const steps = dialogues.get(id) ?? [];
+  const story = stories.get(id) ?? null;
+  if (!story && steps.every((s) => !s)) continue;
+  writeFileSync(path.join(TEXT, `${id}.json`), `${JSON.stringify({ steps, story })}\n`);
 }
 
 const sha = execFileSync("git", ["-C", CONTENT, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();

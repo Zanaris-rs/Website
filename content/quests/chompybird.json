@@ -2,7 +2,7 @@
   "id": "chompybird",
   "summary": "Rantz the ogre wants to hunt chompy birds, his family's favourite food, but has no arrows. He wants you to make him some 'stabbers', and the hunt soon turns into catching bait, shooting the bird and cooking it to each ogre's taste.",
   "start": {
-    "text": "Talk to Rantz, the ogre who lives east of the Ogre City and north of the swamp pool, and choose \"Ok, I'll make you some 'stabbers'.\"",
+    "text": "Talk to Rantz, the ogre who lives east of the Ogre City and north of the swamp pool.",
     "npc": "rantz"
   },
   "requirements": {
@@ -68,19 +68,113 @@
   "steps": [
     {
       "title": "Talk to Rantz",
-      "text": "Talk to Rantz. You can ask what 'stabbers' and a 'chompy' are, then choose \"Ok, I'll make you some 'stabbers'.\" He says you need sticks from the achey tree and tips from dog bones.",
+      "text": "Talk to Rantz, east of the Ogre City. You can ask about stabbers and the chompy first. Pick:",
+      "options": [
+        "Ok, I'll make you some 'stabbers'."
+      ],
+      "after": "He tells you what the arrows are made from.",
+      "dialogue": [
+        {
+          "by": "Rantz",
+          "say": "Hey you creature! Make me some stabbers! I wanna hunt da chompy?"
+        },
+        {
+          "by": "you",
+          "say": "OK, I'll make you some 'stabbers'."
+        },
+        {
+          "by": "Rantz",
+          "say": "Good you creature, you need sticksies from achey tree and stabbies from dog bones."
+        }
+      ],
       "npc": "rantz",
       "stage": "0"
     },
     {
       "title": "Get tools and feathers from the children (optional)",
-      "text": "Rantz's children Fycie and Bugs live in the cave just north of him. If you lack a knife and chisel, talk to Bugs and choose \"Ok, I'll give you 10 bright pretties.\" for both. Fycie offers 25 feathers: choose \"Ok, I'll give you 50 bright pretties.\" Each of them only sells once.",
+      "text": "For a knife and chisel, or feathers, go into the cave north of Rantz. Talk to Bugs, then Fycie, and pick:",
+      "options": [
+        "Ok, I'll give you 10 bright pretties.",
+        "Ok, I'll give you 50 bright pretties."
+      ],
+      "after": "Bugs sells the tools; Fycie sells 25 feathers, once only.",
+      "dialogue": [
+        {
+          "by": "Bugs",
+          "say": "Hey you Creature, Dad says you's is gonna get da stabbers!"
+        },
+        {
+          "by": "you",
+          "say": "That's right... I'm making some 'stabbers' for Rantz."
+        },
+        {
+          "by": "Bugs",
+          "say": "Dat's great...Dad want's to hunt da chompy... Da chompy is our bestest yumms! Yous needies da scratchers for makin' dem huh? I's wants some bright pretties for em!"
+        },
+        {
+          "say": "Bugs shows you a chisel and a knife."
+        },
+        {
+          "by": "you",
+          "say": "How many 'bright pretties' do you want?"
+        },
+        {
+          "by": "Bugs",
+          "say": "Bugs wants lots of bright pretties, this many! ~ Bugs quickly opens and closes his hands in front ~ ~ of you to indicate a number of bright pretties. ~ ~ It looks like he wants 10 gold coins.~"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll give you 10 bright pretties."
+        },
+        {
+          "say": "You offer the 10 coins for the tools."
+        },
+        {
+          "by": "Bugs",
+          "say": "Ok, dat's a good 'un, I got da bright pretties and you got da scratchers!"
+        },
+        {
+          "by": "Fycie",
+          "say": "Hey you Creature, I know's what you is You's a 'uman!"
+        },
+        {
+          "by": "you",
+          "say": "That's right... I'm making some 'stabbers' for Rantz."
+        },
+        {
+          "by": "Fycie",
+          "say": "Dat's great...Dad want's to hunt da chompy... Da chompy is our bestest yumms! Yous needies da scratchers for makin' dem huh? I's wants some bright pretties for em!"
+        },
+        {
+          "say": "Fycie shows you the flufsies...you count 25 of them."
+        },
+        {
+          "by": "you",
+          "say": "How many 'bright pretties' do you want?"
+        },
+        {
+          "by": "Fycie",
+          "say": "Mee's wants lots of bright pretties, this many! ~ Fycie quickly opens and closes her hands in front ~ ~ of you to indicate a number of bright pretties. ~ ~ It looks like she wants 50 gold coins.~"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll give you 50 bright pretties."
+        },
+        {
+          "say": "You offer the 50 coins for the 25 flufsies."
+        },
+        {
+          "by": "Fycie",
+          "say": "Ok, dat's a good 'un, I got da bright pretties and you got da flufsies!"
+        }
+      ],
       "npc": "bugs",
       "stage": "5"
     },
     {
       "title": "Fletch at least six ogre arrows",
-      "text": "You must make these arrows yourself; Rantz refuses arrows you did not make. Chop achey trees for Achey tree logs and use a knife on them to cut 2 to 6 ogre arrow shafts per log. Use feathers on the shafts (four feathers each) to make flighted ogre arrows. Use a chisel on wolf bones to make 2 to 6 wolf bone arrowtips per bone. Then use the tips on the flighted arrows.",
+      "text": "Chop achey trees and kill wolves for their bones, then fletch at least six ogre arrows, as the list shows.",
+      "warn": "Make the arrows yourself. Rantz refuses ogre arrows you did not fletch since starting the quest.",
       "list": [
         "Knife on Achey tree logs: ogre arrow shafts",
         "Feathers on shafts: flighted ogre arrows",
@@ -105,31 +199,125 @@
     },
     {
       "title": "Give Rantz the arrows",
-      "text": "Talk to Rantz with at least six ogre arrows. He takes six and says the chompy will not come without 'fatsy toadies'. Choose \"How do we make the chompys come?\" — you must ask this to go on. He explains that toads bloated on swamp gas attract the chompy, and that his children use a bellows. Asking \"Where do we put the 'fatsy toadies'?\" shows you the clearing to the south.",
+      "text": "Talk to Rantz with six ogre arrows. He says the chompy only comes for 'fatsy toadies'. Pick:",
+      "options": [
+        "How do we make the chompys come?",
+        "Where do we put the 'fatsy toadies'?",
+        "Ok, thanks."
+      ],
+      "after": "You must ask how to make the chompys come.",
+      "dialogue": [
+        {
+          "by": "Rantz",
+          "say": "Hey you creature... Have you made me da stabbers? I wanna stick da chompy?"
+        },
+        {
+          "by": "you",
+          "say": "Well, yes actually, as you asked so nicely. Here you go! Here's your 'stabbers'."
+        },
+        {
+          "say": "Rantz takes six ogre arrows off you."
+        },
+        {
+          "by": "Rantz",
+          "say": "Ahh, der creature has dem... goodly, goodly. Now us can stick der chompy bird..."
+        },
+        {
+          "by": "Rantz",
+          "say": "But da chompy not coming without da fatsy toadies... Godda get der fatsy toadies to get da chompys. Den we put it over de're and sneaky, sneaky stick da chompy."
+        },
+        {
+          "by": "you",
+          "say": "How do we make the chompys come?"
+        },
+        {
+          "by": "Rantz",
+          "say": "Chompys love da fatsy toadies. Toadies get big on der swamp gas and der chompys are licking der lips for em as me is licking lips for da chompy. Da chompys don't like da smaller toadies from nearby swampy."
+        },
+        {
+          "by": "Rantz",
+          "say": "Dey's fussie eaters just like Rantz. Fycie an' Bugs play with toadies and blower dey's all times making fatsy toadies."
+        },
+        {
+          "by": "you",
+          "say": "Where do we put the 'fatsy toadies'?"
+        },
+        {
+          "by": "Rantz",
+          "say": "Over der!"
+        },
+        {
+          "say": "The ogre points to a small clearing to da south."
+        },
+        {
+          "by": "Rantz",
+          "say": "Ok creature? You got dat? Over dere by der no tree's place."
+        },
+        {
+          "by": "you",
+          "say": "Ok, thanks."
+        }
+      ],
       "npc": "rantz",
       "stage": "5-10"
     },
     {
       "title": "Get the ogre bellows",
-      "text": "Go into the cave and search the chest; a huge rock sits on it. Lifting it is a Strength roll: if you fail you lose a point of Strength, so keep trying. Then search the open chest for a pair of ogre bellows.",
+      "text": "In the cave north of Rantz, search the chest until you lift the rock off it, then search it again for ogre bellows.",
+      "dialogue": [
+        {
+          "say": "You search the chest and find a pair of ogre bellows."
+        }
+      ],
       "loc": "chompybird_chest",
       "stage": "15-20"
     },
     {
       "title": "Catch a bloated toad",
-      "text": "Go to the swamp to the west, use the bellows on the swamp bubbles to fill them with gas (three uses), then use the filled bellows on a swamp toad to inflate it and catch it. You can carry up to three bloated toads.",
+      "text": "Use the bellows on the swamp bubbles west of Rantz, then the filled bellows on a swamp toad. You can carry three.",
       "loc": "swampbubbles",
       "stage": "20"
     },
     {
       "title": "Show Rantz the toad and place it",
-      "text": "Talk to Rantz (or use a bloated toad on him). He points out the clearing to the south. Stand in that clearing and Drop the bloated toad to place it as bait. It must be inside the clearing; elsewhere it is \"too far away for Rantz to shoot\".",
+      "text": "Talk to Rantz with a bloated toad. Then stand in the clearing to the south and drop the toad there as bait.",
+      "warn": "Talk to him: using the toad on Rantz does not count.",
+      "dialogue": [
+        {
+          "by": "Rantz",
+          "say": "Hey you creature, you still here?"
+        },
+        {
+          "by": "Rantz",
+          "say": "Da chompy still not coming! We need da fatsy toady to get da chompy, do you got it? Do you got da fatsy toady? Then we can sneaky, sneaky stick da chompy."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have a 'fatsy toady' for you, here look!"
+        },
+        {
+          "say": "You show the bloated toad to Rantz. He nods with approval."
+        },
+        {
+          "by": "Rantz",
+          "say": "Dat's a good fatsy toady, now we's need to put it for da chompy to come."
+        },
+        {
+          "by": "you",
+          "say": "Where should I put the 'fatsy toadies'?"
+        },
+        {
+          "by": "Rantz",
+          "say": "Over 'dere creature, put da toadies over der! ~ The ogre points to a clearing to the south. ~"
+        }
+      ],
       "npc": "rantz",
       "stage": "20-25"
     },
     {
       "title": "Watch Rantz miss",
-      "text": "Wait nearby. Sooner or later a chompy bird lands near the toad; Rantz shoots at it and keeps missing, blaming your arrows. If the toad is eaten or bursts before a chompy comes, place another. Each toad has a small chance of bringing a chompy every few seconds, and bursts after four tries.",
+      "text": "Wait nearby until a chompy lands and Rantz shoots at it and misses. If the toad is eaten or bursts, place another.",
+      "warn": "Do not stand next to a toad: an uneaten toad bursts and hits anyone beside it.",
       "at": [
         2635,
         2966,
@@ -139,13 +327,47 @@
     },
     {
       "title": "Borrow the ogre bow",
-      "text": "Talk to Rantz. Choose \"Come on, let me have a go...\", then \"I'm actually quite strong... please let me try.\" He lends you an ogre bow.",
+      "text": "Talk to Rantz. Pick:",
+      "options": [
+        "Come on, let me have a go...",
+        "I'm actually quite strong... please let me try."
+      ],
+      "after": "He lends you an ogre bow.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey there, you keep missing the chompy bird."
+        },
+        {
+          "by": "Rantz",
+          "say": "I knows, I keeps missing... because your stabbers are worserer at flying than a dead dog."
+        },
+        {
+          "by": "you",
+          "say": "Come on, let me have a go..."
+        },
+        {
+          "by": "Rantz",
+          "say": "No, is Rantz stabby thrower... you too weedy..."
+        },
+        {
+          "by": "you",
+          "say": "I'm actually quite strong... please let me try."
+        },
+        {
+          "by": "Rantz",
+          "say": "Oh, ok...I lend you other stabby thrower... but creature don't better cry when it hurts itself."
+        },
+        {
+          "say": "Rantz hands over an ogre bow. It's huge! You can barely drawn back the string!"
+        }
+      ],
       "npc": "rantz",
       "stage": "40"
     },
     {
       "title": "Shoot a chompy bird",
-      "text": "Wield the ogre bow and ogre arrows (make more if you need to). Place another bloated toad in the clearing and wait for the chompy to land. Only you can shoot a chompy that your toad brought in, and only with the ogre bow and ogre arrows. When it dies, use Pluck on the dead bird to get a raw chompy, some feathers and bones.",
+      "text": "Wield the ogre bow and ogre arrows, place another toad in the clearing and shoot the chompy. Pluck it for a raw chompy.",
       "npc": "chompy_bird",
       "stage": "45",
       "at": [
@@ -156,19 +378,97 @@
     },
     {
       "title": "Show Rantz the chompy and ask about seasoning",
-      "text": "Give the raw chompy to Rantz. He tells you to cook it on the spit roast nearby and says which seasoning he wants: potato or onion, chosen at random for each player. Then go into the cave and ask Fycie and Bugs what they want. Fycie wants tomato or doogle leaves and Bugs wants equa leaves or cabbage, again at random. You cannot cook the bird until you have asked both children.",
+      "text": "Show Rantz the raw chompy. Then ask Fycie and Bugs in the cave which seasoning they want.",
+      "after": "Each seasoning is picked at random for you.",
+      "dialogue": [
+        {
+          "by": "Rantz",
+          "say": "Hey You! Got da chompy yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yep, here's your chompy Bird!"
+        },
+        {
+          "say": "You show Rantz the freshly plucked chompy carcass."
+        },
+        {
+          "by": "Rantz",
+          "say": "Dat's a great chompy, you musta got a lucky shot wiv da stabbie chucker."
+        },
+        {
+          "by": "Rantz",
+          "say": "Okay's now you's needs to cook da chompy! Slurp! You's can cook it's over der! ~ Rantz points to a nearby spit roast. ~"
+        },
+        {
+          "by": "Rantz",
+          "say": "But's we's particular about our chompy yumms. Me's wants Potato wiv mine! Fycie and Bugs want something wiv der's as well, go and ask 'em wat dey want."
+        },
+        {
+          "by": "you",
+          "say": "What! Now I've got the chompy bird, you expect me to cook it as well?"
+        },
+        {
+          "by": "Rantz",
+          "say": "Yep, da spit's over der! Last time Rantz did yummies, got very bad, did bad things to food... and belly."
+        },
+        {
+          "by": "you",
+          "say": "HUH!"
+        },
+        {
+          "by": "Fycie",
+          "say": "Dad say's you's roastling da chompy for us! Slurp! Me's wants tomato wiv mine! Yummy, can't wait to eats it."
+        },
+        {
+          "by": "Bugs",
+          "say": "Dad say's you's making da chompy for us! Slurp! Me's has to have equa leaves wiv mine! Chompy is our favourite yummms!"
+        }
+      ],
       "npc": "rantz",
       "stage": "50-55"
     },
     {
       "title": "Cook the chompy",
-      "text": "With all three seasonings in your pack, use the raw chompy on the spit roast near Rantz. If you burn it, the seasonings are used up too and you will need another bird and fresh seasonings.",
+      "text": "With all three seasonings in your pack, use the raw chompy on the spit roast near Rantz.",
+      "warn": "Burning the bird uses up the seasonings too, so bring spares if you can.",
+      "dialogue": [
+        {
+          "say": "You use the potato, equa leaves and the tomato with the chompy bird to make a seasoned chompy."
+        }
+      ],
       "loc": "chompybird_spitroast_empty",
       "stage": "55"
     },
     {
       "title": "Give Rantz the seasoned chompy",
-      "text": "Talk to Rantz and hand over the seasoned chompy. The family sits down to eat it and the quest is complete.",
+      "text": "Talk to Rantz and hand over the seasoned chompy.",
+      "after": "The ogre family sits down to eat.",
+      "dialogue": [
+        {
+          "by": "Rantz",
+          "say": "Hey creature, did you's get da cooked chompy yet? I smelled something cooking and it mades me 'ungry. Hand over da chompy if ya know what's good for ya."
+        },
+        {
+          "by": "you",
+          "say": "Yes, here you go, here's your cooked chompy bird."
+        },
+        {
+          "say": "You hand over the cooked chompy bird to Rantz."
+        },
+        {
+          "by": "Rantz",
+          "say": "Hey hey! We got da delicious chompy bird - yay! This looks really tasty as well!"
+        },
+        {
+          "by": "Rantz",
+          "say": "Tank's very much for da chompy... Fycie an Bugs like very much da chompy yumms! ~ The family of ogres sit down together ~ ~ and enjoy your well cooked chompy bird ~"
+        },
+        {
+          "by": "you",
+          "say": "It's my pleasure!"
+        }
+      ],
       "npc": "rantz",
       "stage": "60"
     }

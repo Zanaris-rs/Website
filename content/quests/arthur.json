@@ -24,75 +24,591 @@
   "steps": [
     {
       "title": "Talk to King Arthur",
-      "text": "Talk to King Arthur in Camelot Castle and tell him you want to join the Round Table. He explains that Merlin is trapped in a crystal upstairs in his tower.",
-      "list": ["I want to become a Knight of the Round Table!"],
+      "text": "Talk to King Arthur in Camelot Castle. Pick:",
+      "options": [
+        "I want to become a Knight of the Round Table!"
+      ],
+      "after": "He sends you to his knights for help.",
+      "dialogue": [
+        {
+          "by": "King Arthur",
+          "say": "Welcome to my court. I am King Arthur."
+        },
+        {
+          "by": "you",
+          "say": "I want to become a Knight of the Round Table!"
+        },
+        {
+          "by": "King Arthur",
+          "say": "Really? Well then you will need to go on a quest to prove yourself worthy."
+        },
+        {
+          "by": "King Arthur",
+          "say": "My knights all appreciate a good quest."
+        },
+        {
+          "by": "King Arthur",
+          "say": "Unfortunately, our current quest is to rescue Merlin."
+        },
+        {
+          "by": "King Arthur",
+          "say": "Back in England, he got himself trapped in some sort of magical crystal. We've moved him from the cave we found him in and now he's upstairs in his tower."
+        },
+        {
+          "by": "you",
+          "say": "I will see what I can do then."
+        },
+        {
+          "by": "King Arthur",
+          "say": "Talk to my knights if you need any help."
+        }
+      ],
+      "list": [
+        "I want to become a Knight of the Round Table!"
+      ],
       "npc": "king_arthur",
       "stage": "0"
     },
     {
       "title": "Ask Sir Gawain",
-      "text": "Talk to Sir Gawain on the ground floor of the castle and ask how Merlin got trapped. He blames Morgan Le Faye, who lives in a stronghold to the south guarded by renegade knights led by Sir Mordred.",
-      "list": ["Do you know how Merlin got trapped?"],
+      "text": "Talk to Sir Gawain on the ground floor of the castle. Pick:",
+      "options": [
+        "Do you know how Merlin got trapped?",
+        "Thank you for the information."
+      ],
+      "after": "He blames Morgan Le Faye and Sir Mordred's knights.",
+      "dialogue": [
+        {
+          "by": "Sir Gawain",
+          "say": "Good day to you sir/madam!"
+        },
+        {
+          "by": "you",
+          "say": "Do you know how Merlin got trapped?"
+        },
+        {
+          "by": "Sir Gawain",
+          "say": "I would guess this is the work of the evil Morgan Le Faye!"
+        },
+        {
+          "by": "you",
+          "say": "And where could I find her?"
+        },
+        {
+          "by": "Sir Gawain",
+          "say": "She lives in her stronghold to the south of here, guarded by some renegade knights led by Sir Mordred."
+        },
+        {
+          "by": "you",
+          "say": "Thank you for the information."
+        },
+        {
+          "by": "Sir Gawain",
+          "say": "It is the least I can do."
+        }
+      ],
+      "list": [
+        "Do you know how Merlin got trapped?"
+      ],
       "npc": "sir_gawain",
       "stage": "1"
     },
     {
       "title": "Ask Sir Lancelot",
-      "text": "Go up to the first floor and talk to Sir Lancelot. Ask him how to get into the stronghold. He tells you the fortress gets all its deliveries by boat from Catherby.",
-      "list": ["Any ideas on how to get into Morgan Le Faye's stronghold?"],
+      "text": "Go up to the first floor and talk to Sir Lancelot. Pick:",
+      "options": [
+        "Any ideas on how to get into Morgan Le Faye's stronghold?"
+      ],
+      "after": "The fortress gets its deliveries by boat from Catherby.",
+      "dialogue": [
+        {
+          "by": "Sir Lancelot",
+          "say": "Greetings! I am Sir Lancelot, the greatest Knight in the land! What do you want?"
+        },
+        {
+          "by": "you",
+          "say": "Any ideas on how to get into Morgan Le Faye's stronghold?"
+        },
+        {
+          "by": "Sir Lancelot",
+          "say": "That stronghold is built in a strong defensive position."
+        },
+        {
+          "by": "Sir Lancelot",
+          "say": "It's on a big rock sticking out into the sea."
+        },
+        {
+          "by": "Sir Lancelot",
+          "say": "There are two ways in that I know of, the large heavy front doors, and the sea entrance, only penetrable by boat."
+        },
+        {
+          "by": "Sir Lancelot",
+          "say": "They get all their deliveries by boat from Catherby."
+        }
+      ],
+      "list": [
+        "Any ideas on how to get into Morgan Le Faye's stronghold?"
+      ],
       "npc": "sir_lancelot",
       "stage": "2"
     },
     {
       "title": "Stow away in Arhein's crate",
-      "text": "Go to the docks in Catherby, where Arhein keeps his ship and crates. Search the empty crate and choose to hide inside it. You are carried aboard the ship and unloaded on the jetty at Mordred's fortress. Choose to climb out of the crate. The front doors of the fortress are locked from outside, so this is the only way in.",
-      "list": ["Would you like to hide inside the crate? Yes."],
+      "text": "On the Catherby docks, search Arhein's empty crate and hide inside. Pick:",
+      "options": [
+        "Yes.",
+        "Yes."
+      ],
+      "after": "You are shipped to the fortress and climb out.",
+      "dialogue": [
+        {
+          "say": "The crate is empty. It's just about big enough to hide inside."
+        },
+        {
+          "say": "Would you like to hide inside the crate?"
+        },
+        {
+          "by": "you",
+          "say": "Yes."
+        },
+        {
+          "say": "You climb inside the crate and wait."
+        },
+        {
+          "say": "You wait."
+        },
+        {
+          "say": "And wait..."
+        },
+        {
+          "say": "And wait..."
+        },
+        {
+          "say": "You hear voices outside the crate. Is this your crate, Arhein?"
+        },
+        {
+          "say": "Yeah, I think so. Pack it aboard soon as you can. I'm on a tight schedule for deliveries!"
+        },
+        {
+          "say": "You feel the crate being lifted. Oof. Wow, this is pretty heavy! I never knew candles weighed so much!"
+        },
+        {
+          "say": "Quit your whining, and stow it in the hold."
+        },
+        {
+          "say": "You feel the crate being put down inside the ship."
+        },
+        {
+          "say": "You wait..."
+        },
+        {
+          "say": "And wait..."
+        },
+        {
+          "say": "Casting off!"
+        },
+        {
+          "say": "You feel the ship start to move."
+        },
+        {
+          "say": "Feels like you're now out at sea."
+        },
+        {
+          "say": "The ship comes to a stop."
+        },
+        {
+          "say": "Unload Mordred's deliveries onto the jetty. Aye-aye cap'n!"
+        },
+        {
+          "say": "You feel the crate being lifted."
+        },
+        {
+          "say": "You can hear someone mumbling outside the crate. ...stupid Arhein... making me... candles... never weigh THIS much....hurts....union about this!..."
+        },
+        {
+          "say": "...if....MY ship be different!... stupid Arhein..."
+        },
+        {
+          "say": "You feel the crate being put down."
+        },
+        {
+          "say": "Would you like to get back out of the crate?"
+        },
+        {
+          "by": "you",
+          "say": "Yes."
+        },
+        {
+          "say": "You climb out of the crate."
+        }
+      ],
+      "list": [
+        "Would you like to hide inside the crate? Yes."
+      ],
       "loc": "merlincrate_empty",
       "stage": "3"
     },
     {
       "title": "Defeat Sir Mordred",
-      "text": "Make your way up to the second floor of the fortress and attack Sir Mordred. When you beat him, Morgan Le Faye appears and begs you to spare her son. Tell her you will if she tells you how to free Merlin. She explains that you must drop bat bones on a magic symbol near the crystal while holding a lit black candle to summon the spirit Thrantax, bind him with magic words found on a chaos altar, and shatter the crystal with Excalibur, which the Lady of the Lake has.",
-      "list": ["Tell me how to untrap Merlin and I might."],
+      "text": "Climb to the second floor of the fortress, talk to Sir Mordred and beat him. Morgan Le Faye appears. Pick:",
+      "warn": "Do not pick \"No. He deserves to die.\" or \"Ok then.\": you learn nothing and must beat Mordred again.",
+      "options": [
+        "Tell me how to untrap Merlin and I might.",
+        "So where can I find Excalibur?",
+        "What are the magic words?",
+        "OK I will go do all that."
+      ],
+      "after": "She vanishes.",
+      "dialogue": [
+        {
+          "by": "Sir Mordred",
+          "say": "You DARE to invade MY stronghold?!?!"
+        },
+        {
+          "by": "Sir Mordred",
+          "say": "Have at thee knave!!!"
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "STOP! Please... spare my son."
+        },
+        {
+          "by": "you",
+          "say": "Tell me how to untrap Merlin and I might."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "You have guessed correctly that I'm responsible for that."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "I suppose I can live with that fool Merlin being loose for the sake of my son."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "Setting him free won't be easy though."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "You will need to find a magic symbol as close to the crystal as you can find."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "You will then need to drop some bats' bones on the magic symbol while holding a lit black candle."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "This will summon a mighty spirit named Thrantax."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "You will need to bind him with magic words."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "Then you will need the sword Excalibur with which the spell was bound in order to shatter the crystal."
+        },
+        {
+          "by": "you",
+          "say": "So where can I find Excalibur?"
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "The lady of the lake has it. I don't know if she'll give it to you though, she can be rather temperamental."
+        },
+        {
+          "by": "you",
+          "say": "What are the magic words?"
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "You will find the magic words at the base of one of the chaos altars."
+        },
+        {
+          "by": "Morgan Le Faye",
+          "say": "Which chaos altar I cannot remember."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will go do all that."
+        },
+        {
+          "say": "Morgan Le Faye vanishes."
+        }
+      ],
+      "list": [
+        "Tell me how to untrap Merlin and I might."
+      ],
       "npc": "sir_mordred",
       "stage": "3"
     },
     {
       "title": "Get a black candle",
-      "text": "Back in Catherby, talk to the Candle maker and ask for a black candle. He will make one if you bring him a bucket full of wax. Pick up the Insect repellent in Catherby and use it on one of the beehives west of Catherby so the bees leave, then use your empty bucket on the hive to collect a Bucket of wax. Trying to take wax without the repellent gets you stung. Take the wax back to the Candle maker for an unlit black candle.",
-      "list": ["Have you got any black candles?"],
+      "text": "Ask the Candle maker in Catherby for a black candle, then fill a bucket with wax from a beehive west of Catherby and bring it back. Pick:",
+      "warn": "Pour the Insect repellent on the hive before using your bucket, or the bees sting you.",
+      "options": [
+        "Have you got any black candles?"
+      ],
+      "after": "He swaps the wax for a black candle.",
+      "dialogue": [
+        {
+          "by": "Candle maker",
+          "say": "Hi! Would you be interested in some of my fine candles?"
+        },
+        {
+          "by": "you",
+          "say": "Have you got any black candles?"
+        },
+        {
+          "by": "Candle maker",
+          "say": "BLACK candles???"
+        },
+        {
+          "by": "Candle maker",
+          "say": "Hmmm. In the candle making trade, we have a tradition that it's very bad luck to make black candles."
+        },
+        {
+          "by": "Candle maker",
+          "say": "VERY bad luck."
+        },
+        {
+          "by": "you",
+          "say": "I will pay good money for one..."
+        },
+        {
+          "by": "Candle maker",
+          "say": "I still dunno..."
+        },
+        {
+          "by": "Candle maker",
+          "say": "Tell you what. I'll supply you with a black candle..."
+        },
+        {
+          "by": "Candle maker",
+          "say": "IF you can bring me a bucket FULL of wax."
+        },
+        {
+          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
+        },
+        {
+          "say": "You try to get some wax from the beehive."
+        },
+        {
+          "say": "You get some wax from the hive."
+        },
+        {
+          "say": "The bees fly back to the hive as the repellent wears off."
+        },
+        {
+          "by": "Candle maker",
+          "say": "Have you got any wax yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have some now."
+        },
+        {
+          "say": "You exchange the wax with the candle maker for a black candle."
+        }
+      ],
+      "list": [
+        "Have you got any black candles?"
+      ],
       "npc": "candle_maker",
       "stage": "4"
     },
     {
       "title": "Read the magic words",
-      "text": "Go to the chaos altar in the Wilderness north of Varrock (about level 12 Wilderness) and search it. The inscription reads 'Snarthon Candtrick Termanto'. You must search the altar yourself; the game will not let you summon the spirit until you have.",
+      "text": "Search the chaos altar in the Wilderness north of Varrock and learn the words written on it.",
+      "warn": "The altar is in the Wilderness, where other players can attack you. Take nothing you cannot afford to lose.",
+      "dialogue": [
+        {
+          "say": "You find a small inscription at the bottom of the altar. It reads: 'Snarthon Candtrick Termanto'."
+        }
+      ],
       "loc": "thrantaxaltar",
       "stage": "4"
     },
     {
       "title": "Earn Excalibur",
-      "text": "Talk to the Lady of the Lake by the lake at Taverley and ask for Excalibur. She sets you a test: go to the upstairs room of the jeweller's shop in Port Sarim. When you open the jeweller's door, a beggar asks for bread. Give him a loaf and he turns into the Lady of the Lake, who hands you Excalibur. If you had no bread, open the door again to find the beggar and talk to him.",
-      "list": ["I seek the sword Excalibur.", "Yes certainly."],
+      "text": "Talk to the Lady of the Lake at Taverley, then bring a loaf of bread to the jeweller's shop in Port Sarim and open its door. Pick:",
+      "options": [
+        "I seek the sword Excalibur.",
+        "Yes certainly."
+      ],
+      "after": "The beggar turns into the Lady and gives you Excalibur.",
+      "dialogue": [
+        {
+          "by": "The Lady of the Lake",
+          "say": "Good day to you sir/madam."
+        },
+        {
+          "by": "you",
+          "say": "I seek the sword Excalibur."
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "Aye, I have that artefact in my possession."
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "'Tis very valuable, and not an artefact to be given away lightly."
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "I would want to give it away only to one who is worthy and good."
+        },
+        {
+          "by": "you",
+          "say": "And how am I meant to prove that?"
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "I shall set a test for you."
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "First I need you to travel to Port Sarim. Then go to the upstairs room of the jeweller's shop there."
+        },
+        {
+          "by": "you",
+          "say": "Ok. That seems easy enough."
+        },
+        {
+          "by": "Beggar",
+          "say": "Please kind sir/lady... my family and I are starving..."
+        },
+        {
+          "by": "Beggar",
+          "say": "Could you find it in your heart to spare me a simple loaf of bread?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, certainly."
+        },
+        {
+          "say": "You give bread to the beggar."
+        },
+        {
+          "by": "Beggar",
+          "say": "Thank you very much!"
+        },
+        {
+          "say": "The beggar has turned into the Lady of the Lake!"
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "Well done. You have passed my test."
+        },
+        {
+          "by": "The Lady of the Lake",
+          "say": "Here is Excalibur, guard it well."
+        }
+      ],
+      "list": [
+        "I seek the sword Excalibur.",
+        "Yes certainly."
+      ],
       "npc": "ladyofthelake",
       "stage": "4"
     },
     {
       "title": "Summon and bind Thrantax",
-      "text": "Light the black candle with your tinderbox. Go to the magic symbol, a star in a ring of stone pillars in Camelot, stand on it holding the lit candle and drop the bat bones. Thrantax appears. Choose the words from the altar. The three choices are shown in a random order, so read them carefully. Thrantax weakens the crystal so that Excalibur can break it.",
-      "list": ["Snarthon Candtrick Termanto"],
+      "text": "Light the black candle, stand on the star in the ring of stones in Camelot and drop the bat bones. Thrantax appears. Pick:",
+      "warn": "The three sets of words come in a random order. A wrong pick burns up your candle and Thrantax attacks you.",
+      "options": [
+        "Snarthon Candtrick Termanto"
+      ],
+      "after": "He weakens the crystal for Excalibur.",
+      "dialogue": [
+        {
+          "say": "Suddenly a mighty spirit appears!"
+        },
+        {
+          "by": "you",
+          "say": "Now what were those magic words again?"
+        },
+        {
+          "by": "you",
+          "say": "Snarthon Candtrick Termanto"
+        },
+        {
+          "by": "you",
+          "say": "Snarthon..."
+        },
+        {
+          "by": "you",
+          "say": "Candtrick..."
+        },
+        {
+          "by": "you",
+          "say": "Termanto!"
+        },
+        {
+          "by": "Thrantax The Mighty",
+          "say": "GRAAAAAARGH!"
+        },
+        {
+          "by": "Thrantax The Mighty",
+          "say": "Thou hast me in thine control. So that I mayst return from whence I came, I must grant thee a boon. What dost thou wish of me?"
+        },
+        {
+          "by": "you",
+          "say": "I wish to free Merlin from his giant crystal!"
+        },
+        {
+          "by": "Thrantax The Mighty",
+          "say": "GRAAAAAARGH!"
+        },
+        {
+          "by": "Thrantax The Mighty",
+          "say": "The deed is done. Thou mayst now shatter Merlin's crystal with Excalibur, and I can once more rest. Begone! And leave me once more in peace."
+        }
+      ],
+      "list": [
+        "Snarthon Candtrick Termanto"
+      ],
       "loc": "merlin_star",
       "stage": "4"
     },
     {
       "title": "Shatter the crystal",
-      "text": "Climb to the second floor of Merlin's tower in Camelot Castle and use Excalibur on the giant crystal. It shatters and Merlin is free.",
+      "text": "Climb to the second floor of Merlin's tower in Camelot Castle and use Excalibur on the Giant crystal.",
+      "after": "It shatters and Merlin is free.",
+      "dialogue": [
+        {
+          "by": "Merlin",
+          "say": "Thank you! Thank you! Thank you!"
+        },
+        {
+          "by": "Merlin",
+          "say": "It's not fun being trapped in a giant crystal!"
+        },
+        {
+          "by": "Merlin",
+          "say": "Go speak to King Arthur, I'm sure he'll reward you!"
+        },
+        {
+          "say": "You have set Merlin free. Now talk to King Arthur."
+        }
+      ],
       "loc": "merlins_crystal",
       "stage": "5"
     },
     {
       "title": "Claim your reward",
-      "text": "Talk to King Arthur and tell him you have freed Merlin. He makes you a Knight of the Round Table.",
+      "text": "Talk to King Arthur.",
+      "after": "He makes you a Knight of the Round Table.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have freed Merlin from his crystal!"
+        },
+        {
+          "by": "King Arthur",
+          "say": "Ah. A good job, well done. I dub thee a Knight Of The Round Table. You are now an honorary knight."
+        }
+      ],
       "npc": "king_arthur",
       "stage": "6"
     }

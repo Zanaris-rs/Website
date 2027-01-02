@@ -2,7 +2,7 @@
   "id": "arena",
   "summary": "Lady Servil's husband and son have been kidnapped by the evil General Khazard and are being forced to fight in his arena. Sneak into the arena, free them, and survive what the General sends against you.",
   "start": {
-    "text": "Talk to Lady Servil by her broken cart just north-west of Khazard Port and pick \"Can I help you?\".",
+    "text": "Talk to Lady Servil by her broken cart just north-west of Khazard Port.",
     "npc": "lady_servil"
   },
   "requirements": {
@@ -45,19 +45,98 @@
   "steps": [
     {
       "title": "Offer to help Lady Servil",
-      "text": "Talk to Lady Servil by her cart north-west of Khazard Port and pick \"Can I help you?\". She tells you General Khazard's men ambushed her family and took her husband and son to fight in his arena to the south.",
+      "text": "Talk to Lady Servil by her broken cart north-west of Khazard Port and pick:",
+      "options": [
+        "Can I help you?"
+      ],
+      "after": "Khazard's men have taken her husband and son.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi there, looks like you're in some trouble."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "Oh I wish this broken cart was my only problem. sob.. I've got to find my family.. sob."
+        },
+        {
+          "by": "you",
+          "say": "Can I help you?"
+        },
+        {
+          "by": "Lady Servil",
+          "say": "Would you? Please?"
+        },
+        {
+          "by": "Lady Servil",
+          "say": "I'm Lady Servil, my husband is Sir Servil. We were travelling north together with our son Jeremy when we were ambushed by General Khazard's men."
+        },
+        {
+          "by": "you",
+          "say": "General Khazard?"
+        },
+        {
+          "by": "Lady Servil",
+          "say": "He's been after me ever since I declined his hand in marriage."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "Now he's kidnapped my husband and son to fight in his battle arena to the south of here. I hate to think what he'll do to them. He's a sick and twisted man."
+        },
+        {
+          "by": "you",
+          "say": "I'll try my best to return your family."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "Please do. My family is wealthy and can reward you handsomely. I'll be waiting here for you."
+        }
+      ],
       "npc": "lady_servil",
       "stage": "0"
     },
     {
       "title": "Steal a Khazard guard's uniform",
-      "text": "The guards will not let you into the arena buildings. Go to the house on the north-east edge of the town, open the chest inside and search it. You find the Khazard helmet and Khazard armour. The guard in the house only tells you to get out. Wear both pieces.",
+      "text": "Go into the house on the north-east edge of town. Open the chest and search it, then wear the helmet and armour you find.",
+      "dialogue": [
+        {
+          "say": "You search the chest, and find the helmet and armour of a Khazard guard."
+        }
+      ],
       "loc": "arena_guard_chest_shut",
       "stage": "1"
     },
     {
       "title": "Talk to the bored guard in the prison",
-      "text": "Wearing the Khazard helmet and Khazard armour, go to the prison building along the south side of the arena. The door only opens while a Khazard Guard is standing next to it; try the door and the guard lets you in because of your uniform. Inside, talk to the Khazard Guard at the east end of the prison. You automatically say \"Long live General Khazard!\" and he tells you all he wants is a decent drink, though too much Khali brew would put him to sleep.",
+      "text": "Go to the prison on the south side of the arena and try the door; the guard lets you in. Talk to the guard at the east end.",
+      "warn": "Wear both the Khazard helmet and the Khazard armour, or the guards turn you away.",
+      "after": "He wants a decent drink.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "This door appears to be locked."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Nice observation guard. You could have just asked to be let in like a normal person."
+        },
+        {
+          "by": "you",
+          "say": "Long live General Khazard!"
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Erm.. yes.. quite right."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Have you come to laugh at the fight slaves? I used to really enjoy it, but after a while they become quite boring."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Now I just want a decent drink. Mind you, too much Khali brew and I'll fall asleep."
+        }
+      ],
       "at": [
         2615,
         3141,
@@ -67,13 +146,92 @@
     },
     {
       "title": "Buy a Khali brew",
-      "text": "Go to the Khazard barman in the bar just west of the prison. Talk to him and pick \"I'd like a Khali brew please.\" It costs 5 coins. This option only appears after you have spoken to the bored guard.",
+      "text": "Talk to the Khazard barman in the bar west of the prison and pick:",
+      "options": [
+        "I'd like a Khali brew please."
+      ],
+      "after": "It costs 5 coins.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Khazard barman",
+          "say": "Hi, what can I get you? We have a range of quality brews."
+        },
+        {
+          "by": "you",
+          "say": "I'd like a Khali brew please."
+        },
+        {
+          "by": "Khazard barman",
+          "say": "There you go, that's five gold coins. I suggest lying down before you drink it. That way you have less distance to collapse."
+        }
+      ],
       "npc": "khazard_barman",
       "stage": "3"
     },
     {
       "title": "Get the guard drunk and take his keys",
-      "text": "Go back to the bored guard, still wearing the full uniform, and talk to him with the Khali brew in your inventory. He gladly drinks it, gets drunk and hands you the Khazard cell keys.",
+      "text": "Still in uniform, take the Khali brew back to the bored guard and talk to him.",
+      "after": "He gets drunk and gives you the cell keys.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello again."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Bored, bored, bored. You'd think the slaves would be more entertaining. Selfish the lot of them."
+        },
+        {
+          "by": "you",
+          "say": "Do you still fancy a drink?"
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "I really shouldn't... oh... ok then just the one."
+        },
+        {
+          "say": "You hand a bottle of Khali brew to the guard. He takes a mouthful of the drink."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Blimey this stuff is pretty good. It's not too strong is it?"
+        },
+        {
+          "by": "you",
+          "say": "No, not at all. You'll be fine."
+        },
+        {
+          "say": "The guard quickly finishes the rest of the bottle and begins to sway slightly."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "That is some gooood stuff... yeah... wooh yeah!"
+        },
+        {
+          "by": "you",
+          "say": "Are you alright?"
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Yeesshh, hiccup! Oooh, maybe I sshould relax for a while."
+        },
+        {
+          "by": "you",
+          "say": "Good idea. I'll look after the prisoners."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "Yeesh, yes that shounds reasonable. Here, 'hiccup', take the keysch. Any trouble, you give... you givem a good beating."
+        },
+        {
+          "by": "you",
+          "say": "No problem, I'll keep them in line."
+        }
+      ],
       "at": [
         2615,
         3141,
@@ -83,37 +241,184 @@
     },
     {
       "title": "Free Jeremy Servil",
-      "text": "Go to the cells on the east side of the arena; the door is guarded, but your uniform gets you in. Use the Khazard cell keys on Jeremy Servil's cell gate (or talk to Jeremy with the keys). He tells you his father has been taken to the arena, and you are both taken into the arena.",
+      "text": "Go to the cells on the east side of the arena and use the Khazard cell keys on Jeremy Servil's cell gate.",
+      "after": "You are both taken into the arena.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Jeremy look, I have the keys."
+        },
+        {
+          "by": "Jeremy Servil",
+          "say": "Wow! Please set me free, then we can find my dad. I overheard a guard talking. I think they've taken him to the arena."
+        },
+        {
+          "by": "you",
+          "say": "Ok, we'd better hurry."
+        },
+        {
+          "by": "Jeremy Servil",
+          "say": "Quick, help him! That beast will kill him. He's too old to fight."
+        }
+      ],
       "loc": "arena_jeremydoor",
       "stage": "5"
     },
     {
       "title": "Kill the Khazard Ogre",
-      "text": "In the arena a Khazard Ogre is released and goes for Justin Servil, who is too old to fight. Kill it. General Khazard then appears, congratulates you and says you can win the Servils' freedom by staying to fight for him, and his guards throw you in the cells.",
+      "text": "Kill the Khazard Ogre before it kills Justin Servil. General Khazard then has you thrown in the cells.",
+      "dialogue": [
+        {
+          "by": "Justin Servil",
+          "say": "You saved my life and my son's, I am eternally in your debt brave traveller."
+        },
+        {
+          "by": "General Khazard",
+          "say": "Haha, well done, well done that was rather entertaining. I am the great General Khazard, and the two men you just 'saved' are my property."
+        },
+        {
+          "by": "you",
+          "say": "They belong to nobody."
+        },
+        {
+          "by": "General Khazard",
+          "say": "Well, I suppose we could find some arrangement for their freedom... hmmm?"
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "General Khazard",
+          "say": "I'll let them go, but you must stay and fight for me. You'll make me double the gold if you manage to last a few fights."
+        },
+        {
+          "by": "General Khazard",
+          "say": "Guards! Take him to the cells."
+        },
+        {
+          "by": "Khazard Guard",
+          "say": "The General seems to have taken a liking to you. He'd normally kill imposters like you without a second thought."
+        }
+      ],
       "npc": "arena_ogre",
       "stage": "6-8"
     },
     {
       "title": "Fight the Khazard Scorpion",
-      "text": "In the cell, talk to Hengrad, the prisoner next to you. After a short chat a guard comes to march you out into the arena, and a Khazard Scorpion is let loose on you. Kill it.",
+      "text": "Talk to Hengrad in the next cell. A guard then marches you into the arena. Kill the Khazard Scorpion.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Are you ok stranger?"
+        },
+        {
+          "by": "Hengrad",
+          "say": "I'm fine thanks."
+        },
+        {
+          "by": "Hengrad",
+          "say": "So Khazard got his hands on you too?"
+        },
+        {
+          "by": "you",
+          "say": "I'm afraid so."
+        },
+        {
+          "by": "Hengrad",
+          "say": "If you're lucky you may last as long as me."
+        },
+        {
+          "by": "you",
+          "say": "How long have you been here?"
+        },
+        {
+          "by": "Hengrad",
+          "say": "I've been in Khazard's prisons ever since I can remember. I was a child when his men kidnapped me. My whole life has been spent killing and fighting, all in the hope that one day I might escape."
+        },
+        {
+          "by": "you",
+          "say": "Don't give up."
+        },
+        {
+          "by": "Hengrad",
+          "say": "Thanks friend."
+        },
+        {
+          "by": "Hengrad",
+          "say": "Wait.. sshh, the guard is coming. Looks like you'll be going into the arena. Good luck friend."
+        },
+        {
+          "say": "From above you hear a voice..... 'Ladies and gentlemen! Let today's first fight between the outsider and everyone's favourite scorpion commence.'"
+        }
+      ],
       "npc": "hengrad",
       "stage": "9"
     },
     {
       "title": "Fight Bouncer",
-      "text": "As soon as the scorpion dies, General Khazard calls for his pet and Bouncer is released. Kill Bouncer. The General is furious but keeps his word and lets the Servils go, then attacks you himself.",
+      "text": "When the scorpion dies, Khazard sends in his pet Bouncer. Kill it.",
+      "after": "Khazard frees the Servils, then attacks you himself.",
+      "dialogue": [
+        {
+          "by": "General Khazard",
+          "say": "Not bad, not bad at all. I think you need a tougher challenge. Time for my puppy. Guards! Guards! Bring on Bouncer!"
+        },
+        {
+          "say": "From above you hear a voice..... 'Ladies and gentlemen! Today's second round of battle is between the outsider and Bouncer.'"
+        },
+        {
+          "by": "General Khazard",
+          "say": "Nooooo! Bouncer! How dare you? You've taken the life of my only friend. Now you'll suffer traveller, prepare to meet your maker."
+        },
+        {
+          "by": "you",
+          "say": "You agreed to let the Servils go if I stayed to fight."
+        },
+        {
+          "by": "General Khazard",
+          "say": "Indeed. I obviously underestimated you, although you still pale in comparison to the might of General Khazard."
+        },
+        {
+          "by": "General Khazard",
+          "say": "You shall see that I am not cowardly enough to make false promises. They may go."
+        },
+        {
+          "by": "General Khazard",
+          "say": "You however have caused me much trouble today. You must remain here so that I may at least have the pleasure of killing you myself."
+        }
+      ],
       "npc": "arena_bouncer",
       "stage": "10"
     },
     {
       "title": "Deal with General Khazard",
-      "text": "You can either fight General Khazard in the arena or simply walk out through the arena door and leave. Either way the Servils are free. Khazard's guards will now attack you if you talk to them, so leave the town.",
+      "text": "Fight General Khazard, or just walk out through the arena door. The Servils are free either way. Then leave town.",
+      "warn": "Khazard's guards now attack you if you talk to them.",
       "npc": "general_khazard",
       "stage": "12"
     },
     {
       "title": "Return to Lady Servil",
-      "text": "Go back to Lady Servil by her cart north-west of Khazard Port and talk to her. She thanks you for saving her husband and son and rewards you.",
+      "text": "Go back to Lady Servil by her cart and talk to her. She thanks you and pays you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Lady Servil."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "You're alive, I thought Khazard's men had taken you."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "My son and husband are safe and recovering at home. Without you they would certainly be dead. I am truly grateful for your service."
+        },
+        {
+          "by": "Lady Servil",
+          "say": "All I can offer in return is material wealth. Please take these coins as a sign of my gratitude."
+        }
+      ],
       "npc": "lady_servil",
       "stage": "12-13"
     }

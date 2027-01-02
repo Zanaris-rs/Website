@@ -28,67 +28,204 @@
   "steps": [
     {
       "title": "Talk to the Zealot",
-      "text": "Talk to the Zealot south of Mort'ton. When he asks your allegiance, any answer except the Zamorak one will do, but choose \"I follow the path of Saradomin.\" and then \"I come seeking challenges and quests.\" He mentions his quest; choose \"What quest is that then?\" and listen to the history of the Mort Ridge mines. The quest starts once he finishes the story.",
+      "text": "Talk to the Zealot south of Mort'ton and hear the history of the mines. Pick:",
+      "options": [
+        "I follow the path of Saradomin.",
+        "I come seeking challenges and quests.",
+        "What quest is that then?"
+      ],
+      "after": "The quest starts when his story ends.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Zealot",
+          "say": "State thy allegiance stranger."
+        },
+        {
+          "by": "you",
+          "say": "I follow the path of Saradomin."
+        },
+        {
+          "by": "you",
+          "say": "I follow the path of Saradomin. Strength through wisdom."
+        },
+        {
+          "by": "Zealot",
+          "say": "Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?"
+        },
+        {
+          "by": "you",
+          "say": "I come seeking challenges and quests."
+        },
+        {
+          "by": "Zealot",
+          "say": "A noble cause indeed. One that I can sympathise with, for I myself am upon a quest.  One that will allow Saradomin to be glorified even in these dark lands."
+        },
+        {
+          "by": "you",
+          "say": "What quest is that then?"
+        },
+        {
+          "by": "Zealot",
+          "say": "Well, below the very ground you stand upon lies an intricate network of tunnels that make up the abandoned Mort Ridge mines. These mines used to be a valuable resource to the inhabitants of Morytania."
+        },
+        {
+          "by": "Zealot",
+          "say": "As with many things, this changed when Misthalin was finally able to push the minions of Morytania back, and Saradomin himself blessed the river Salve."
+        },
+        {
+          "by": "Zealot",
+          "say": "The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine."
+        },
+        {
+          "by": "Zealot",
+          "say": "These crystals are thought to be formed by the blessed water of the river Salve as it percolates through the rocks to the lower levels of the mine."
+        },
+        {
+          "by": "Zealot",
+          "say": "It is not known what happened to the salve amulet, but it is generally believed that by encapsulating within it some of the goodness of Saradomin himself, it afforded the bearer power over evil."
+        },
+        {
+          "by": "Zealot",
+          "say": "Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers."
+        },
+        {
+          "by": "you",
+          "say": "How can an abandoned mine be dangerous?"
+        },
+        {
+          "by": "Zealot",
+          "say": "Because the mines are said to be haunted. The crystals and the ridge used to be protected by Zamorak's mage, Treus Dayth."
+        },
+        {
+          "by": "Zealot",
+          "say": "Dayth failed and fell during an incursion by Saradominists, who then made it into the mines and were able to remove a shard of crystal."
+        },
+        {
+          "by": "Zealot",
+          "say": "Zamorak, furious at his mage, condemned Dayth's soul indefinitely to an existence of turmoil in the mines. Dayth's soul is bound to prevent the crystals from ever being reached again."
+        },
+        {
+          "by": "Zealot",
+          "say": "Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed."
+        }
+      ],
       "npc": "saradominist_zealot",
       "stage": "0"
     },
     {
       "title": "Learn about the key and steal it",
-      "text": "While he is still talking, choose \"Is there any other way into the mines?\". He tells you a second entrance may exist and that he has a key to the lower levels. He will not lend it, whatever you say, so right-click the Zealot and Pickpocket him instead. You take the Zealot's key, a small silvery key. Pickpocketing only works once he has told you about the key, and there is no Thieving level needed.",
+      "text": "Ask him about the mines. He will not lend his key, so Pickpocket him once he has mentioned it. Pick:",
+      "options": [
+        "Is there any other way into the mines?"
+      ],
+      "after": "You take the Zealot's key. No Thieving level needed.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Is there any other way into the mines?"
+        },
+        {
+          "by": "Zealot",
+          "say": "Indeed I have found hope that this may be so. By making discreet inquiries I have been led to believe that a second entrance may exist into the mines."
+        },
+        {
+          "by": "Zealot",
+          "say": "Further, I have come into possession of a key that will apparently afford entrance to the lower levels of the mines once inside."
+        }
+      ],
       "npc": "saradominist_zealot",
       "stage": "1"
     },
     {
       "title": "Find the second entrance",
-      "text": "Go up the ridge south of the Zealot. A Mine cart blocks the way: use Climb over on it. Past it are the Cart tunnels. Crawl down any of them to get into the upper level of the mines. Glowing fungus crumbles to dust whenever you crawl or step out of the mines into the sunlight, so don't try to bring any out.",
+      "text": "Go up the ridge south of the Zealot, climb over the Mine cart, and crawl down one of the Cart tunnels into the mines.",
+      "warn": "Glowing fungus crumbles to dust in sunlight, so never try to carry it out of the mines.",
       "loc": "hauntedmine_secondary_entrance",
       "stage": "1"
     },
     {
       "title": "Head down to the lift",
-      "text": "Climb down the ladders through the mines to the level with the lift. Bronze pickaxes lying around come to life as Possessed Pickaxes, corpses rise as Skeletal miners, and ghosts fade in and out. Next to the lift is a Water Valve. Turn it: it is locked, with a small keyhole in the side. Use the Zealot's key on the valve, or turn it again once it has been unlocked, and water starts to flow through the lift mechanism. Don't get in the lift yet: you need a glowing fungus first, because the levels below are too dark to explore.",
+      "text": "Climb down the ladders to the level with the lift. Use the Zealot's key on the Water Valve beside it to start the water.",
+      "warn": "Do not ride the lift yet: you need a glowing fungus first to see below.",
       "loc": "hauntedmine_lift_valve",
       "stage": "3-4"
     },
     {
       "title": "Pick a glowing fungus",
-      "text": "On the same level as the lift, some way west of it, glowing fungus grows in the water. Pick one (you need a free inventory space). The quest sets up a mine cart route to carry the fungus towards the lift, so send it that way. Use the fungus on the Mine cart just north of where it grows.",
+      "text": "West of the lift, pick a glowing fungus from the water. Put it in the Mine cart just north of it.",
       "loc": "glowing_mushroom",
       "stage": "4"
     },
     {
       "title": "Set the points and send the cart",
-      "text": "Go to the Points settings board and Check it to see how each set of points is currently set. The starting positions are random for every player. Each Lever near the track is inscribed with a letter (A, B, C, D, E, I, J and K; F, G and H are flooded and do nothing) and pulling it switches that set of points. Press START on the board to send the cart. The cart reaches the far end only when it goes straight through points B, D, A, C and J in that order. At any other setting it either sinks in the flooded tunnels (you will need another fungus) or rolls back to where it started. Points E, I and K don't matter once B is right. Change one lever at a time and test with START until your character says \"I wonder if that cart is anywhere useful now?\".",
+      "text": "Check the Points settings board, then pull lettered Levers until the cart goes straight through points B, D, A, C and J. Press START to test.",
+      "after": "The cart has reached the far end.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I wonder if that cart is anywhere useful now?"
+        }
+      ],
       "loc": "hauntedmine_points_info",
       "stage": "4"
     },
     {
       "title": "Collect the fungus and ride the lift",
-      "text": "Walk round to the Mine cart at the end of the track and Search it. Choose \"Take it.\" to get your glowing fungus back. Go to the lift, make sure the Water Valve is open, and get in. As soon as you open the valve, head for the lift: if you walk off to the north-west, a Mischievous Ghost runs over and turns the valve off again. The lift drops you into a flooded chamber. Lit light sources go out and any tinderbox becomes a damp tinderbox, but the glowing fungus is fine.",
+      "text": "Search the Mine cart at the end of the track to take your fungus back. Open the Water Valve and get in the lift. Pick:",
+      "warn": "Go straight to the lift after opening the valve: wander north-west and a Mischievous Ghost shuts it. The flood below soaks tinderboxes and puts out lights.",
+      "options": [
+        "Take it."
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Take it."
+        }
+      ],
       "at": [2774, 4537, 0],
       "stage": "4-5"
     },
     {
       "title": "Take the stairs down with the fungus",
-      "text": "On the flooded level there are two sets of stairs down. Go down either one while carrying the glowing fungus and it lights your way to the lowest level. Without the fungus you only reach a pitch-dark area and your character says they should find some form of light.",
+      "text": "On the flooded level, take either stairs down while carrying the glowing fungus. It lights your way to the lowest level.",
       "loc": "hauntedmine_dark_stairs_top",
       "stage": "5-7"
     },
     {
       "title": "Take the key and defeat Treus Dayth",
-      "text": "Go through the door into the big room full of loading cranes and mine carts. An Innocent looking key sits on a crate in the middle. Try to Take it and Treus Dayth appears. Fight him. Stay off the cart tracks and away from the cranes when you can. When he dies, the machinery falls silent. Then Take the key: it gives you the Crystal-mine key.",
+      "text": "In the big room of cranes and carts, try to take the Innocent looking key. Treus Dayth appears: kill him, then take the key.",
+      "warn": "Keep off the cart tracks and away from the cranes when you can.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "What the... ?"
+        },
+        {
+          "say": "You hear a disembodied voice laughing at you....Poor puny mortal. I'm going to have fun with you."
+        },
+        {
+          "say": "As you make the killing strike, the machinery within the room falls silent."
+        },
+        {
+          "say": "You take the key. It doesn't resist anymore."
+        }
+      ],
       "npc": "hauntedmine_boss_key",
       "stage": "7-9"
     },
     {
       "title": "Open the crystal chamber",
-      "text": "Head west to the Large door and open it while carrying the Crystal-mine key.",
+      "text": "Go west and open the Large door with the Crystal-mine key.",
       "at": [2773, 4450, 0],
       "stage": "9"
     },
     {
       "title": "Cut a salve shard",
-      "text": "Go on through to the Crystal outcrops, to the south-east. With a chisel in your inventory and a free space, use Cut on one to get a Salve shard. The quest is complete. Use a ball of wool on the shard to string it into a Salve amulet.",
+      "text": "Cut a Crystal outcrop with a chisel to get a Salve shard and finish the quest. String it with a ball of wool to make a Salve amulet.",
       "loc": "largecrystals",
       "stage": "10"
     }

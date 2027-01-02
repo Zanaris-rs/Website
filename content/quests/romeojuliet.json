@@ -22,37 +22,193 @@
   "steps": [
     {
       "title": "Talk to Romeo",
-      "text": "Talk to Romeo in Varrock Square. He asks if you have seen Juliet. Pick \"Can I help find her for you?\" to agree straight away. (\"Yes, I have seen her.\" followed by \"Yes, I will tell her.\" works too.)",
+      "text": "Talk to Romeo in Varrock Square and pick:",
+      "options": [
+        "Can I help find her for you?"
+      ],
+      "after": "He asks you to tell Juliet he longs for her.",
+      "dialogue": [
+        {
+          "by": "Romeo",
+          "say": "Juliet, Juliet, Juliet!  Wherefore Art thou?"
+        },
+        {
+          "by": "Romeo",
+          "say": "Kind friend, have you seen Juliet?"
+        },
+        {
+          "by": "Romeo",
+          "say": "She's disappeared and I can't find her anywhere."
+        },
+        {
+          "by": "you",
+          "say": "Can I help find her for you?"
+        },
+        {
+          "by": "Romeo",
+          "say": "Oh would you? That would be wonderful!"
+        },
+        {
+          "by": "Romeo",
+          "say": "Please tell her I long to be with her."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I will tell her how you feel."
+        },
+        {
+          "by": "Romeo",
+          "say": "You are the saviour of my heart, thank you."
+        },
+        {
+          "by": "you",
+          "say": "Err, yes. Ok. Thats.... Nice."
+        }
+      ],
       "npc": "romeo",
       "stage": "0"
     },
     {
       "title": "Get a message from Juliet",
-      "text": "Go to Juliet on the first floor of her house on the western edge of Varrock and talk to her. She gives you a Message for Romeo. If you lose it, she gives you another.",
+      "text": "Talk to Juliet upstairs in her house on the western edge of Varrock. She gives you a Message for Romeo.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Juliet, I come from Romeo."
+        },
+        {
+          "by": "you",
+          "say": "He begs I tell you he cares still."
+        },
+        {
+          "by": "Juliet",
+          "say": "Please, take this message to him."
+        },
+        {
+          "by": "you",
+          "say": "Certainly, I will deliver your message straight away."
+        },
+        {
+          "by": "Juliet",
+          "say": "It may be our only hope."
+        },
+        {
+          "say": "Juliet gives you a message."
+        }
+      ],
       "npc": "juliet",
       "stage": "10"
     },
     {
       "title": "Deliver the message to Romeo",
-      "text": "Talk to Romeo in Varrock Square. He learns that Juliet's father opposes their marriage and asks you to find Father Lawrence.",
+      "text": "Talk to Romeo in Varrock Square. Juliet's father opposes the match, so he sends you to Father Lawrence.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Romeo, I have a message from Juliet."
+        },
+        {
+          "say": "You pass Juliet's message to Romeo."
+        },
+        {
+          "by": "Romeo",
+          "say": "Tragic news. Her father is opposing our marriage."
+        },
+        {
+          "by": "Romeo",
+          "say": "If her father sees me, he will kill me."
+        },
+        {
+          "by": "Romeo",
+          "say": "I dare not go near his lands."
+        },
+        {
+          "by": "Romeo",
+          "say": "She says Father Lawrence can help us."
+        },
+        {
+          "by": "Romeo",
+          "say": "Please find him for me. Tell him of our plight."
+        }
+      ],
       "npc": "romeo",
       "stage": "20"
     },
     {
       "title": "Ask Father Lawrence for help",
-      "text": "Talk to Father Lawrence in the church in north-east Varrock. He suggests a potion to make Juliet appear dead so Romeo can collect her from the crypt, and sends you to the Apothecary for a Cadava potion.",
+      "text": "Talk to Father Lawrence in the church in north-east Varrock. He sends you to the Apothecary for a Cadava potion.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Romeo sent me. He says you can help."
+        },
+        {
+          "by": "Father Lawrence",
+          "say": "Ah Romeo, yes. A fine lad, but a little bit confused."
+        },
+        {
+          "by": "you",
+          "say": "Juliet must be rescued from her father's control."
+        },
+        {
+          "by": "Father Lawrence",
+          "say": "I know just the thing. A potion to make her appear dead."
+        },
+        {
+          "by": "Father Lawrence",
+          "say": "Then Romeo can collect her from the crypt."
+        },
+        {
+          "by": "Father Lawrence",
+          "say": "Go to the Apothecary, tell him I sent you."
+        },
+        {
+          "by": "Father Lawrence",
+          "say": "You will need a Cadava potion."
+        }
+      ],
       "npc": "father_lawrence",
       "stage": "30"
     },
     {
       "title": "Talk to the Apothecary",
-      "text": "Talk to the Apothecary in his house in south-west Varrock. He has everything for the Cadava potion except some Cadava berries, which you must fetch.",
+      "text": "Talk to the Apothecary in south-west Varrock. He needs Cadava berries for the potion.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Apothecary. Father Lawrence sent me."
+        },
+        {
+          "by": "you",
+          "say": "I need a Cadava potion to help Romeo and Juliet."
+        },
+        {
+          "by": "Apothecary",
+          "say": "Cadava potion. It's pretty nasty. And hard to make."
+        },
+        {
+          "by": "Apothecary",
+          "say": "Wing of rat, tail of frog. Ear of snake and horn of dog."
+        },
+        {
+          "by": "Apothecary",
+          "say": "I have all of that, but I need some Cadava berries."
+        },
+        {
+          "by": "Apothecary",
+          "say": "You will have to find them while I get the rest ready."
+        },
+        {
+          "by": "Apothecary",
+          "say": "Bring them here when you have them. But be careful. They are nasty."
+        }
+      ],
       "npc": "apothecary",
       "stage": "40"
     },
     {
       "title": "Get Cadava berries",
-      "text": "Pick up some Cadava berries. A few lie on the ground south-east of Varrock, near the mine, and imps drop them now and then.",
+      "text": "Pick up Cadava berries from the ground south-east of Varrock, near the mine. Imps sometimes drop them too.",
       "stage": "50",
       "at": [
         3277,
@@ -62,19 +218,94 @@
     },
     {
       "title": "Have the potion made",
-      "text": "Take the Cadava berries to the Apothecary and talk to him. He shakes them up in a vial and gives you a Cadava potion.",
+      "text": "Bring the Cadava berries to the Apothecary. He makes you a Cadava potion.",
+      "dialogue": [
+        {
+          "by": "Apothecary",
+          "say": "Well done. You have the berries."
+        },
+        {
+          "say": "You hand over the berries, which the Apothecary shakes up in a vial of strange liquid."
+        },
+        {
+          "by": "Apothecary",
+          "say": "Here is what you need."
+        },
+        {
+          "say": "The Apothecary gives you a Cadava potion."
+        }
+      ],
       "npc": "apothecary",
       "stage": "50"
     },
     {
       "title": "Give the potion to Juliet",
-      "text": "Take the Cadava potion to Juliet and talk to her. She takes it and asks you to make sure Romeo understands the plan.",
+      "text": "Take the Cadava potion to Juliet and talk to her. She asks you to tell Romeo the plan.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have a Cadava potion from Father Lawrence."
+        },
+        {
+          "by": "you",
+          "say": "It should make you seem dead, and get you away from this place."
+        },
+        {
+          "say": "You pass the potion to Juliet."
+        },
+        {
+          "by": "Juliet",
+          "say": "Wonderful. I just hope Romeo can remember to get me from the crypt."
+        },
+        {
+          "by": "Juliet",
+          "say": "Many thanks kind friend."
+        },
+        {
+          "by": "Juliet",
+          "say": "Please go to Romeo, make sure he understands."
+        },
+        {
+          "by": "Juliet",
+          "say": "He can be a bit dense sometimes."
+        }
+      ],
       "npc": "juliet",
       "stage": "50"
     },
     {
       "title": "Tell Romeo",
-      "text": "Talk to Romeo in Varrock Square and tell him Juliet has the potion. He doesn't quite follow, but thanks you, and the quest is complete.",
+      "text": "Talk to Romeo in Varrock Square. He does not quite follow, but the quest is complete.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Romeo, it's all set. Juliet has the potion."
+        },
+        {
+          "by": "Romeo",
+          "say": "Ah right."
+        },
+        {
+          "by": "Romeo",
+          "say": "What potion would that be then?"
+        },
+        {
+          "by": "you",
+          "say": "The one to get her to the crypt."
+        },
+        {
+          "by": "Romeo",
+          "say": "Ah right."
+        },
+        {
+          "by": "Romeo",
+          "say": "So, she is dead then. Aww that's a shame."
+        },
+        {
+          "by": "Romeo",
+          "say": "Thanks for your help anyway."
+        }
+      ],
       "npc": "romeo",
       "stage": "60"
     }

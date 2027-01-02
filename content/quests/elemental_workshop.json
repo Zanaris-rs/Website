@@ -67,32 +67,34 @@
   "steps": [
     {
       "title": "Find and read the book",
-      "text": "Search the bookcase in the house in Seers' Village to get the Battered book (you need a free inventory space). Read it: this starts the quest. Keep the book, as you need it again at the very end.",
+      "text": "Search the bookcase in the house in Seers' Village for the Battered book, then read it to start the quest.",
+      "warn": "Keep the book: you need it again to make the shield.",
       "loc": "elemental_workshop_bookcase"
     },
     {
       "title": "Cut the key out of the book",
-      "text": "Use a Knife (or a slashing weapon) on the Battered book. You make a small cut in the spine and find a Battered key inside. The book is not destroyed.",
+      "text": "Use a knife, or any slashing weapon, on the Battered book. A Battered key is hidden in its spine.",
       "anywhere": true
     },
     {
       "title": "Get into the workshop",
-      "text": "Go to the smithy in Seers' Village. At the back is an Odd looking wall. Pushing it does nothing; use the Battered key on it to open it. Walk through and climb down the Staircase behind it to reach the workshop underground.",
+      "text": "Use the Battered key on the Odd looking wall at the back of the Seers' Village smithy. Go through and climb down the staircase.",
       "loc": "elemental_workshop_oddwall_l"
     },
     {
       "title": "Search the crates",
-      "text": "The workshop has a central room with four areas around it: water to the north, air to the east, fire to the south and earth to the west. Search the crates: one just north of the centre holds A stone bowl, one to the west holds a needle, and one to the east holds some leather. The other crates are empty.",
+      "text": "In the workshop, search the crates for A stone bowl, a needle and some leather.",
       "list": [
         "A stone bowl: crate north of the central room",
         "Needle: crate to the west",
-        "Leather: crate to the east"
+        "Leather: the pile of boxes to the north-east"
       ],
       "loc": "elemental_workshop_box_1"
     },
     {
       "title": "Start the water wheel",
-      "text": "Go to the water area in the north. There are two Water Valves and a Lever. The order matters: turn the eastern valve first, then turn the western valve, then pull the Lever. You hear the sound of a water wheel starting up. If you turned them in the wrong order, pull the Lever once to reset the flow gates and start again.",
+      "text": "In the water area to the north, turn the valves and pull the Lever in this order. The water wheel starts up.",
+      "warn": "Order matters. If it goes wrong, pull the Lever once to reset the gates and start again.",
       "list": [
         "1. Turn the eastern Water Valve",
         "2. Turn the western Water Valve",
@@ -102,27 +104,29 @@
     },
     {
       "title": "Fix the bellows and start the air",
-      "text": "Go to the air area in the east. With a needle, a piece of leather and some thread in your inventory, use Fix on the Bellows to stitch the leather over the hole (Crafting 20 needed; the leather and one thread are used up). Then pull the Lever in the air area: the bellows pump air down the pipe. This only works while the water wheel is running.",
+      "text": "In the air area to the east, Fix the Bellows with the needle, leather and thread. Then pull the Lever there to pump air.",
+      "warn": "The Lever only works while the water wheel is running.",
       "loc": "elemental_workshop_air_lever"
     },
     {
       "title": "Light the furnace",
-      "text": "Go to the fire area in the south. Use A stone bowl on a Lava trough to fill it with lava, then use the bowl of lava on the Furnace. The furnace bursts into life and stays lit from then on.",
+      "text": "In the fire area to the south, fill A stone bowl at a Lava trough and use it on the Furnace to light it.",
       "loc": "elemental_workshop_furnace"
     },
     {
       "title": "Get the elemental ore",
-      "text": "Go to the earth area in the west. With a pickaxe, Mine one of the Piles of Rock (Mining 20 needed). An Earth elemental rises out of it (\"Grr... Ge'roff my rock!\") and attacks you. Kill it and pick up the Elemental ore it drops.",
+      "text": "In the earth area to the west, mine a Pile of Rock with a pickaxe. Kill the Earth elemental that rises and take its ore.",
       "loc": "elemental_workshop_rock"
     },
     {
       "title": "Smelt the ore",
-      "text": "Take the Elemental ore and four coal to the Furnace in the fire area and use the ore on it. You get a bar of Elemental metal. The bellows must be pumping: if the furnace is not hot enough, check that the water wheel is running and pull the air Lever again.",
+      "text": "Use the Elemental ore on the Furnace with four coal in your inventory. You get a bar of Elemental metal.",
+      "warn": "The bellows must be pumping. Pulling the water Lever again stops the wheel and the bellows.",
       "loc": "elemental_workshop_furnace"
     },
     {
       "title": "Make the Elemental shield",
-      "text": "Go to a Workbench in the central room and use the Elemental metal on it, with a hammer and the Battered book in your inventory (Smithing 20 needed). You make an Elemental shield and the quest is complete.",
+      "text": "Use the Elemental metal on a Workbench in the central room, with a hammer and the Battered book on you. You make the Elemental shield.",
       "loc": "elemental_workshop_workbench"
     }
   ],

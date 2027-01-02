@@ -47,13 +47,60 @@
   "steps": [
     {
       "title": "Ask Wizard Mizgog for a quest",
-      "text": "Talk to Wizard Mizgog on the top floor of the Wizards' Tower. Pick \"Give me a quest!\", and when he asks \"Give me a quest what?\" pick \"Give me a quest please.\" The other two answers get you nowhere. He tells you the imps stole his red, yellow, black and white beads, and the quest starts.",
+      "text": "Climb to the top floor of the Wizards' Tower and talk to Wizard Mizgog. Pick:",
+      "options": [
+        "Give me a quest!",
+        "Give me a quest please."
+      ],
+      "after": "He asks you to find his four beads.",
+      "dialogue": [
+        {
+          "by": "Wizard Mizgog",
+          "say": "Hello there."
+        },
+        {
+          "by": "you",
+          "say": "Give me a quest!"
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "Give me a quest what?"
+        },
+        {
+          "by": "you",
+          "say": "Give me a quest please."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "Well seeing as you asked nicely... I could do with some help."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "The wizard Grayzag next door decided he didn't like me. So he cast a spell of summoning, and summoned hundreds of little imps."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "These imps stole all sorts of my things. Most of these things I don't really care about, just eggs and balls of string and things."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "These imps have now spread out all over the kingdom. Could you get my beads back for me?"
+        },
+        {
+          "by": "you",
+          "say": "I'll try."
+        }
+      ],
       "npc": "wizard_mizgog",
       "stage": "0"
     },
     {
       "title": "Kill imps for the beads",
-      "text": "Kill imps until you have one Red bead, one Yellow bead, one Black bead and one White bead. Imps are found all over the kingdom. The quest journal shows which beads you still need by striking out the ones you are carrying.",
+      "text": "Kill imps anywhere in the kingdom until you carry one bead of each colour. The quest journal strikes out the beads you have.",
       "list": [
         "1 Red bead",
         "1 Yellow bead",
@@ -90,7 +137,30 @@
     },
     {
       "title": "Return the beads",
-      "text": "Go back to Wizard Mizgog with all four beads in your inventory and talk to him. He takes them and gives you an Amulet of accuracy. He will not take the beads until you have all four at once.",
+      "text": "Take all four beads back to Wizard Mizgog and talk to him.",
+      "warn": "Carry all four beads at once, in your inventory. He takes none until you have them all.",
+      "after": "He gives you an Amulet of accuracy.",
+      "dialogue": [
+        {
+          "by": "Wizard Mizgog",
+          "say": "So how are you doing finding my beads?"
+        },
+        {
+          "by": "you",
+          "say": "I've got all four beads. It was hard work I can tell you."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "Give them here and I'll sort out a reward."
+        },
+        {
+          "say": "You give four coloured beads to Wizard Mizgog."
+        },
+        {
+          "by": "Wizard Mizgog",
+          "say": "Here's your reward then, an amulet of accuracy."
+        }
+      ],
       "npc": "wizard_mizgog",
       "stage": "1"
     }

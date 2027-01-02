@@ -18,32 +18,219 @@
   "steps": [
     {
       "title": "Offer to help Kaqemeex",
-      "text": "Talk to Kaqemeex at the stone circle north of Taverley. Pick \"I'm in search of a quest.\" (or ask about the stone circle full of dark wizards). When he explains that dark wizards cursed the circle south of Varrock, pick \"Ok, I will try and help.\" You can ask \"So... is there anything in this for me?\" first; he then offers the same choice again.",
+      "text": "Talk to Kaqemeex at the stone circle north of Taverley and pick:",
+      "options": [
+        "I'm in search of a quest.",
+        "Ok, I will try and help."
+      ],
+      "after": "He sends you to Sanfew in Taverley.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "What brings you to our holy monument?"
+        },
+        {
+          "by": "you",
+          "say": "I'm in search of a quest."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Hmm. I think I may have a worthwhile quest for you actually. I don't know if you are familiar with the stone circle south of Varrock or not, but..."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "That used to be OUR stone circle. Unfortunately, many many years ago, dark wizards cast a wicked spell upon it so that they could corrupt its power for their own evil ends."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "When they cursed the rocks for their rituals they made them useless to us and our magics. We require a brave adventurer to go on a quest for us to help purify the circle of Varrock."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will try and help."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will try to help."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Excellent. Go to the village south of this place and speak to my fellow Sanfew who is working on the purification ritual. He knows better than I what is required to complete it."
+        },
+        {
+          "by": "you",
+          "say": "Will do."
+        }
+      ],
       "npc": "kaqemeex",
       "stage": "0"
     },
     {
       "title": "Speak to Sanfew",
-      "text": "Go south into Taverley and find Sanfew on the first floor of his house. Pick \"I've been sent to help purify the Varrock stone circle.\" He needs the raw meat of four different animals, each dipped into the Cauldron of Thunder. Asking \"Where can I find this cauldron?\" tells you it is in the underground halls in the woods south of the village.",
+      "text": "Go south into Taverley and talk to Sanfew on the first floor of his house. Pick:",
+      "options": [
+        "I've been sent to help purify the Varrock stone circle.",
+        "Where can I find this cauldron?"
+      ],
+      "after": "He needs four raw meats dipped in the Cauldron of Thunder.",
+      "dialogue": [
+        {
+          "by": "Sanfew",
+          "say": "What can I do for you young 'un?"
+        },
+        {
+          "by": "you",
+          "say": "I've been sent to help purify the Varrock stone circle."
+        },
+        {
+          "by": "you",
+          "say": "I've been sent to assist you with the ritual to purify the Varrockian stone circle."
+        },
+        {
+          "by": "Sanfew",
+          "say": "Well, what I'm struggling with right now is the meats needed for the potion to honour Guthix. I need the raw meat of four different animals for it, but not just any old meats will do."
+        },
+        {
+          "by": "Sanfew",
+          "say": "Each meat has to be dipped individually into the Cauldron of Thunder for it to work correctly."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find this cauldron?"
+        },
+        {
+          "by": "Sanfew",
+          "say": "It is located somewhere in the mysterious underground halls which are located somewhere in the woods just South of here. They are too dangerous for me to go myself however."
+        }
+      ],
       "npc": "sanfew",
       "stage": "1"
     },
     {
       "title": "Dip the meats in the Cauldron of Thunder",
-      "text": "Go down into Taverley Dungeon and find the room with the Cauldron of Thunder behind a pair of iron doors. When you open the doors from outside, a suit of armour next to them comes to life and attacks; kill it or get past it. Use each raw meat on the cauldron to turn it into its enchanted version. The cauldron only works after you have spoken to Sanfew, and only on these four meats.",
-      "list": ["Raw beef becomes Enchanted beef", "Raw rat meat becomes Enchanted rat meat", "Raw bear meat becomes Enchanted bear meat", "Raw chicken becomes Enchanted chicken"],
+      "text": "In Taverley Dungeon, go through the iron doors to the Cauldron of Thunder. Use each raw meat on the cauldron.",
+      "warn": "Talk to Sanfew first: the cauldron does nothing until you have. Opening the doors from outside wakes a suit of armour, which attacks.",
+      "list": [
+        "Raw beef becomes Enchanted beef",
+        "Raw rat meat becomes Enchanted rat meat",
+        "Raw bear meat becomes Enchanted bear meat",
+        "Raw chicken becomes Enchanted chicken"
+      ],
       "loc": "cauldron_of_thunder",
       "stage": "2"
     },
     {
       "title": "Give the enchanted meats to Sanfew",
-      "text": "Take all four enchanted meats back to Sanfew and talk to him. He takes them and tells you to go and see Kaqemeex. He will not take them until you have all four at once.",
+      "text": "Take all four enchanted meats back to Sanfew and talk to him.",
+      "warn": "Bring all four at once: he takes none until you have them all.",
+      "after": "He sends you back to Kaqemeex.",
+      "dialogue": [
+        {
+          "by": "Sanfew",
+          "say": "Did you bring me the required ingredients for the potion?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have all four now!"
+        },
+        {
+          "by": "Sanfew",
+          "say": "Well hand 'em over then lad/lass!"
+        },
+        {
+          "by": "Sanfew",
+          "say": "Thank you so much adventurer! These meats will allow our potion to honour Guthix to be completed, and bring one step closer to reclaiming our stone circle!"
+        },
+        {
+          "by": "Sanfew",
+          "say": "Now go and talk to Kaqemeex and he will introduce you to the wonderful world of herblore and potion making!"
+        }
+      ],
       "npc": "sanfew",
       "stage": "2"
     },
     {
       "title": "Return to Kaqemeex",
-      "text": "Talk to Kaqemeex at the stone circle again. He completes the quest and explains the fundamentals of Herblore. You can ask him to explain them again later with \"Can you explain the fundamentals again?\"",
+      "text": "Talk to Kaqemeex at the stone circle again. He completes the quest and teaches you the basics of Herblore.",
+      "after": "He will explain the fundamentals again whenever you ask.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "I have word from Sanfew that you have been very helpful in assisting him with his preparations for the purification ritual. As promised I will now teach you the ancient arts of Herblore."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "I will now explain the fundamentals of Herblore:"
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Herblore is the skill of working with herbs and other ingredients, to make useful potions and poison."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "First you will need a vial, which can be found or made with the crafting skill."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Then you must gather the herbs needed to make the potion you want."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Refer to the Council's instructions in the Skills section of the website for the items needed to make a particular kind of potion."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "You must fill your vial with water and add the ingredients you need. There are normally 2 ingredients to each type of potion."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Bear in mind, you must first identify each herb, to see what it is."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "You may also have to grind some herbs before you can use them. You will need a pestle and mortar in order to do this."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Herbs can be found on the ground, and are also dropped by some monsters when you kill them."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Let's try an example Attack potion: The first ingredient is Guam leaf; the next is Eye of Newt."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Mix these in your water-filled vial, and you will produce an Attack potion."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Drink this potion to increase your Attack level."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Different potions also require different Herblore levels before you can make them."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Once again, check the instructions found on the Council's website for the levels needed to make a particular potion."
+        },
+        {
+          "by": "Kaqemeex",
+          "say": "Good luck with your Herblore practices, Good day adventurer."
+        },
+        {
+          "by": "you",
+          "say": "Thanks for your help."
+        }
+      ],
       "npc": "kaqemeex",
       "stage": "3"
     }

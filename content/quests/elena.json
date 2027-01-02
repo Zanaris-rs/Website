@@ -67,7 +67,73 @@
   "steps": [
     {
       "title": "Talk to Edmond",
-      "text": "Talk to Edmond. Choose \"What's happened to her?\" and then \"Can I help find her?\". He explains that his wife made Elena a gas mask rubbed with dwellberries, and that more are needed. He tells you to look in McGrubor's Wood to the north.",
+      "text": "Talk to Edmond in his house in East Ardougne and pick:",
+      "options": [
+        "What's happened to her?",
+        "Can I help find her?"
+      ],
+      "after": "He sends you for dwellberries from McGrubor's Wood.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello old man."
+        },
+        {
+          "say": "The man looks upset."
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Edmond",
+          "say": "I've got to find my daughter. I pray that she is still alive..."
+        },
+        {
+          "by": "you",
+          "say": "What's happened to her?"
+        },
+        {
+          "by": "Edmond",
+          "say": "Elena's a missionary and a healer. Three weeks ago she managed to cross the Ardougne wall."
+        },
+        {
+          "by": "Edmond",
+          "say": "No one's allowed to cross the wall in case they spread the plague, but after hearing the screams of suffering, she felt she had to help."
+        },
+        {
+          "by": "Edmond",
+          "say": "She said she'd be gone for a few days, but we've heard nothing since."
+        },
+        {
+          "by": "you",
+          "say": "Can I help find her?"
+        },
+        {
+          "by": "Edmond",
+          "say": "Really, would you? I've been working on a plan to get over the wall, but I'm too old and tired to carry it through."
+        },
+        {
+          "by": "Edmond",
+          "say": "If you're going over, the first thing you'll need is protection. My wife made a special gasmask for Elena with dwellberries rubbed into it."
+        },
+        {
+          "by": "Edmond",
+          "say": "Dwellberries help repel the virus. We need some more though..."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find these Dwellberries?"
+        },
+        {
+          "by": "Edmond",
+          "say": "The only place I know is McGrubor's Wood to the north."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'll go get some."
+        }
+      ],
       "at": [
         2568,
         3334,
@@ -77,19 +143,62 @@
     },
     {
       "title": "Fetch some dwellberries",
-      "text": "Go to McGrubor's Wood, north of Ardougne. Squeeze through the loose railing on the north side of its fence and pick up some dwellberries from the ground.",
+      "text": "Go to McGrubor's Wood, north of Ardougne. Squeeze through the loose railing on the north side and pick some dwellberries.",
       "loc": "mcgruborlooserailing",
       "stage": "1"
     },
     {
       "title": "Give the berries to Alrena",
-      "text": "Talk to Alrena, Edmond's wife, in the same house. She crushes the berries into a paste and gives you a Gas mask. She also says she will hide a spare in the cupboard in case the mourners come in.",
+      "text": "Talk to Alrena, Edmond's wife, in the same house. She makes you a Gas mask.",
+      "after": "She hides a spare in the cupboard.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, Edmond has asked me to help find your daughter."
+        },
+        {
+          "by": "Alrena",
+          "say": "Yes he told me. I've begun making your special gas mask, but I need some dwellberries to finish it."
+        },
+        {
+          "by": "you",
+          "say": "Yes I've got some here."
+        },
+        {
+          "say": "You give the dwellberries to Alrena."
+        },
+        {
+          "by": "Alrena",
+          "say": "There we go, all done. While in West Ardougne you must wear this at all times, or you'll never make it back."
+        },
+        {
+          "say": "Alrena has given you a gas mask."
+        },
+        {
+          "by": "Alrena",
+          "say": "While you two are digging, I'll make a spare mask. I'll hide it in the cupboard incase the mourners come in."
+        }
+      ],
       "npc": "alrena",
       "stage": "1"
     },
     {
       "title": "Ask Edmond how to get in",
-      "text": "Talk to Edmond again. He says the Ardougne sewers lie beneath his garden, but the soil is rock hard and needs softening with water first.",
+      "text": "Talk to Edmond again. The sewers lie beneath his garden, but the soil needs softening with water.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi Edmond, I've got the gas mask now."
+        },
+        {
+          "by": "Edmond",
+          "say": "Good stuff, now for the digging. Beneath are the Ardougne sewers. There you'll find access to West Ardougne."
+        },
+        {
+          "by": "Edmond",
+          "say": "The problem is the soil is rock hard. You'll need to pour on some buckets of water to soften it up. I'll keep an eye out for the mourners."
+        }
+      ],
       "at": [
         2568,
         3334,
@@ -99,25 +208,63 @@
     },
     {
       "title": "Soften the soil",
-      "text": "Use a bucket of water on the patch of soil in Edmond's garden, just outside the house. Do it four times in all. After the fourth bucket you are told the soil is now soft enough to dig into.",
+      "text": "Use a bucket of water on the mud patch in Edmond's garden. Do it four times, until the soil is soft enough to dig.",
+      "dialogue": [
+        {
+          "say": "You pour the water onto the soil. The soil softens slightly."
+        },
+        {
+          "say": "You pour water onto the soil. The soil is now soft enough to dig into."
+        }
+      ],
       "loc": "plaguemudpatch1",
       "stage": "3-6"
     },
     {
       "title": "Dig into the sewer",
-      "text": "Use your spade on the softened soil. The ground crumbles away and you fall into the Ardougne sewer, with Edmond following you down.",
+      "text": "Use your spade on the softened soil. You fall into the Ardougne sewer, and Edmond follows.",
+      "dialogue": [
+        {
+          "say": "You dig deep into the soft soil... Suddenly it crumbles away!"
+        },
+        {
+          "say": "You fall through... ...you land in the sewer. Edmond follows you down the hole."
+        }
+      ],
       "loc": "plaguemudpatch1",
       "stage": "7"
     },
     {
       "title": "Tie the rope to the grill",
-      "text": "Walk through the sewer to the pipe with an iron grill over it. The grill is too secure to pull off alone, so use your rope on it to tie one end to the grill.",
+      "text": "Walk through the sewer to the pipe with an iron grill. Use your rope on it.",
+      "dialogue": [
+        {
+          "say": "You tie the end of the rope to the sewer pipe's grill and hold the other end in your hand."
+        }
+      ],
       "loc": "plaguesewerpipe",
       "stage": "8"
     },
     {
       "title": "Pull the grill off with Edmond",
-      "text": "Talk to Edmond, who is down in the sewer with you. Together you pull on the rope and the grill comes off.",
+      "text": "Talk to Edmond in the sewer. Together you pull the grill off.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I've tied the other end of this rope to the grill."
+        },
+        {
+          "say": "Edmond gets a good grip on the rope. Together you tug the rope. You hear a clunk as you both fly backwards..."
+        },
+        {
+          "by": "Edmond",
+          "say": "That's done the job."
+        },
+        {
+          "by": "Edmond",
+          "say": "Remember to always wear the gasmask, otherwise you'll die over there for certain... Please bring my Elena back safe and sound."
+        }
+      ],
       "at": [
         2535,
         9719,
@@ -127,55 +274,269 @@
     },
     {
       "title": "Climb into West Ardougne",
-      "text": "Wear your Gas mask (Edmond will not let you through without it on), then climb through the sewer pipe. You come out by a manhole in the middle of West Ardougne. Make sure you have the Picture of Elena with you.",
+      "text": "Climb through the sewer pipe. You come out by a manhole in the middle of West Ardougne.",
+      "warn": "Wear your Gas mask, or Edmond will not let you through. Bring the Picture of Elena.",
       "loc": "plaguesewerpipe",
       "stage": "10"
     },
     {
       "title": "Show Jethick the picture",
-      "text": "Find Jethick in the middle of West Ardougne and talk to him. Choose \"I'm looking for a woman from East Ardougne.\". When he asks what she looks like you show him the picture. He recognises her, says she was staying with the Rehnison family in the small timbered house at the far north of the town, and asks you to return a book he borrowed from them.",
+      "text": "Find Jethick in the middle of West Ardougne and pick:",
+      "options": [
+        "I'm looking for a woman from East Ardougne."
+      ],
+      "after": "He sends you to the Rehnisons with a book.",
+      "dialogue": [
+        {
+          "by": "Jethick",
+          "say": "Hello, I don't recognise you. We don't get many newcomers around here."
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for a woman from East Ardougne."
+        },
+        {
+          "by": "Jethick",
+          "say": "East Ardougnian women are easier to find in East Ardougne. Not many would come to West Ardougne to find one. Any particular woman you have in mind?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, a lady called Elena."
+        },
+        {
+          "by": "Jethick",
+          "say": "What does she look like?"
+        },
+        {
+          "say": "You show the picture to Jethick."
+        },
+        {
+          "by": "Jethick",
+          "say": "Ah yes, I recognise her. She was over here to help aid plague victims."
+        },
+        {
+          "by": "Jethick",
+          "say": "I think she is staying over with the Rehnison family. They live in the small timbered building at the far north side of town."
+        },
+        {
+          "by": "Jethick",
+          "say": "I've not seen her around here in a while mind you."
+        },
+        {
+          "by": "Jethick",
+          "say": "I don't suppose you could run me a little errand while you're over there? I borrowed this book from them, can you return it?"
+        },
+        {
+          "say": "Jethick gives you a book."
+        }
+      ],
       "npc": "jethick",
       "stage": "10"
     },
     {
       "title": "Return the book to the Rehnisons",
-      "text": "Go to the Rehnisons' timbered house at the north of West Ardougne and open the front door. Ted Rehnison tells you to go away, but because you have the book you tell him you are returning it for Jethick, and he lets you in. Ted has to be standing near the door for this to happen.",
+      "text": "Open the front door of the Rehnisons' timbered house at the north of the town. Ted lets you in for the book.",
+      "warn": "Ted must be standing near the door, or nothing happens.",
+      "dialogue": [
+        {
+          "by": "Ted Rehnison",
+          "say": "Go away. We don't want any."
+        },
+        {
+          "by": "you",
+          "say": "I'm a friend of Jethick's, I have come to return a book he borrowed."
+        },
+        {
+          "by": "Ted Rehnison",
+          "say": "Oh... Why didn't you say, come in then."
+        },
+        {
+          "say": "You hand the book to Ted as you enter."
+        },
+        {
+          "by": "Ted Rehnison",
+          "say": "Thanks, I've been missing that."
+        }
+      ],
       "loc": "rehnisondoorshut",
       "stage": "20"
     },
     {
       "title": "Talk to Ted or Martha",
-      "text": "Talk to Ted Rehnison or Martha Rehnison. They say Elena was about to go home when their daughter Milli saw some men grab her, and that Milli is upstairs.",
+      "text": "Talk to Ted or Martha Rehnison. Their daughter Milli saw Elena taken.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi, I hear a woman called Elena is staying here."
+        },
+        {
+          "by": "Martha Rehnison",
+          "say": "Yes she was staying here, but slightly over a week ago she was getting ready to go back."
+        },
+        {
+          "by": "Martha Rehnison",
+          "say": "However she never managed to leave. My daughter Milli was playing near the west wall when she saw some shadowy figures jump out and grab her. Milli is upstairs if you wish to speak to her."
+        }
+      ],
       "npc": "martha_rehnison",
       "stage": "21"
     },
     {
       "title": "Talk to Milli",
-      "text": "Go up the stairs and talk to Milli Rehnison. She saw men put a sack over Elena's head and drag her into the mossy, windowless building in the south-east corner of West Ardougne. If you try Milli before talking to her parents, she just ignores you.",
+      "text": "Go upstairs and talk to Milli Rehnison. She saw Elena dragged into a building in the south-east corner.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello. Your parents say you saw what happened to Elena..."
+        },
+        {
+          "by": "Milli Rehnison",
+          "say": "*sniff* Yes I was near the south east corner when I saw Elena walking by."
+        },
+        {
+          "by": "Milli Rehnison",
+          "say": "I was about to run to greet her when some men jumped out. Shoved a sack over her head and dragged her into a building."
+        },
+        {
+          "by": "you",
+          "say": "Which building?"
+        },
+        {
+          "by": "Milli Rehnison",
+          "say": "It was the mossy windowless building in that south east corner of West Ardougne."
+        }
+      ],
       "npc": "milli",
       "stage": "22"
     },
     {
       "title": "Try the plague house door",
-      "text": "Go to the plague house in the south-east corner of the city and try its west door (the east door is simply locked). It will not open, and the mourner standing nearby warns you off. Choose \"But I think a kidnap victim is in here.\" and then \"I want to check anyway.\", or choose \"I fear not a mere plague.\". Either way you ask how to get clearance, and the mourner says you need the Head mourner or Bravek, the city warder.",
+      "text": "Try the west door of the plague house in the south-east corner. The mourner nearby warns you off. Pick:",
+      "options": [
+        "But I think a kidnap victim is in here.",
+        "I want to check anyway."
+      ],
+      "after": "You need clearance from the Head mourner or Bravek.",
+      "dialogue": [
+        {
+          "say": "The door won't open. You notice a black cross on the door."
+        },
+        {
+          "by": "Mourner",
+          "say": "I'd stand away from there. That black cross means that house has been touched by the plague."
+        },
+        {
+          "by": "you",
+          "say": "But I think a kidnap victim is in here."
+        },
+        {
+          "by": "Mourner",
+          "say": "Sounds unlikely, even kidnappers wouldn't go in there. Even if someone is in there, they're probably dead by now."
+        },
+        {
+          "by": "you",
+          "say": "I want to check anyway."
+        },
+        {
+          "by": "Mourner",
+          "say": "You don't have clearance to go in there."
+        },
+        {
+          "by": "you",
+          "say": "How do I get clearance?"
+        },
+        {
+          "by": "Mourner",
+          "say": "Well you'd need to apply to the head mourner, or I suppose Bravek the city warder."
+        },
+        {
+          "by": "Mourner",
+          "say": "I wouldn't get your hopes up though."
+        }
+      ],
       "loc": "loc_2535",
       "stage": "23"
     },
     {
       "title": "Get past the clerk",
-      "text": "Go to the Civic Office and talk to the Clerk. Choose \"I need permission to enter a plague house.\" and then \"This is urgent though!\" (or ask \"Who is through that door?\" and then \"This is urgent though!\"). The clerk calls through to Bravek, who agrees to see you. Bravek must be close enough to hear; if nothing happens, try again. Asking the Head mourner for clearance gets you nowhere.",
+      "text": "Talk to the Clerk in the Civic Office and pick:",
+      "options": [
+        "I need permission to enter a plague house.",
+        "This is urgent though!"
+      ],
+      "after": "Bravek agrees to see you. If he does not answer, try again.",
+      "dialogue": [
+        {
+          "by": "Clerk",
+          "say": "Hello, welcome to the Civic Office of West Ardougne. How can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "I need permission to enter a plague house."
+        },
+        {
+          "by": "Clerk",
+          "say": "Rather you than me! Well, the mourners normally deal with that stuff, you should speak to them. Their headquarters are right near the city gate."
+        },
+        {
+          "by": "you",
+          "say": "This is urgent though!"
+        },
+        {
+          "by": "Clerk",
+          "say": "I'll see what I can do I suppose."
+        },
+        {
+          "by": "Clerk",
+          "say": "Mr Bravek there's a man/lady here who really needs to speak to you."
+        },
+        {
+          "by": "Bravek",
+          "say": "I suppose they can come in then. If they keep it short."
+        }
+      ],
       "npc": "clerk",
       "stage": "24"
     },
     {
       "title": "Talk to Bravek",
-      "text": "Go through the door into Bravek's room and talk to him. He has a terrible hangover. Choose \"This is really important though!\" and then \"Do you know what is in the cure?\" (\"You shouldn't drink so much then!\" also leads to that option). He gives you A scruffy note with the recipe for Trudi's hangover cure.",
+      "text": "Go through the door and talk to Bravek, who has a terrible hangover. Pick:",
+      "options": [
+        "This is really important though!",
+        "Do you know what is in the cure?"
+      ],
+      "after": "He gives you A scruffy note with the recipe.",
+      "dialogue": [
+        {
+          "by": "Bravek",
+          "say": "My head hurts! I'll speak to you another day..."
+        },
+        {
+          "by": "you",
+          "say": "This is really important though!"
+        },
+        {
+          "by": "Bravek",
+          "say": "I can't possibly speak to you with my head spinning like this... I went a bit heavy on the drink again last night. Curse my herbalist, she made the best hang over cures. Darn inconvenient of her catching the plague."
+        },
+        {
+          "by": "you",
+          "say": "Do you know what is in the cure?"
+        },
+        {
+          "by": "Bravek",
+          "say": "Hmmm let me think... Ouch! Thinking isn't clever. Ah here, she did scribble it down for me."
+        },
+        {
+          "say": "Bravek hands you a tatty piece of paper."
+        }
+      ],
       "npc": "bravek",
       "stage": "25"
     },
     {
       "title": "Make the hangover cure",
-      "text": "The note is hard to read, but it says: get a bucket of milk, grind some chocolate with a pestle and mortar, add the ground chocolate to the milk, then add some snape grass. Use the pestle and mortar on a chocolate bar to get chocolate dust, use the dust on the bucket of milk to make Chocolaty milk, then use snape grass on it to make the Hangover cure.",
+      "text": "Grind a chocolate bar with a pestle and mortar, add the dust to a bucket of milk, then add snape grass.",
       "list": [
         "Pestle and mortar on chocolate bar: chocolate dust",
         "Chocolate dust on bucket of milk: Chocolaty milk",
@@ -186,13 +547,100 @@
     },
     {
       "title": "Cure Bravek and get the warrant",
-      "text": "Give Bravek the Hangover cure by talking to him or using it on him. His head clears, and you explain that you need permission to enter the plague house. When he says the mourners deal with that, choose \"They won't listen to me!\" and he hands you a Warrant. If you pick another option and leave without the warrant, talk to him again and choose \"They won't listen to me!\" this time.",
+      "text": "Talk to Bravek with the Hangover cure. He drinks it. Pick:",
+      "options": [
+        "They won't listen to me!"
+      ],
+      "after": "He gives you a Warrant.",
+      "dialogue": [
+        {
+          "by": "Bravek",
+          "say": "*uurgh* My head still hurts too much to think straight. Oh for one of Trudi's hangover cures..."
+        },
+        {
+          "by": "you",
+          "say": "Try this."
+        },
+        {
+          "say": "You give Bravek the hangover cure. Bravek gulps down the foul-looking liquid."
+        },
+        {
+          "by": "Bravek",
+          "say": "Ooh that's much better! Thanks, that's the clearest my head has felt in a month. Ah now, what was it you wanted me to do for you?"
+        },
+        {
+          "by": "you",
+          "say": "I need to rescue a kidnap victim called Elena. She's being held in a plague house, I need permission to enter."
+        },
+        {
+          "by": "Bravek",
+          "say": "Well the mourners deal with that sort of thing..."
+        },
+        {
+          "by": "you",
+          "say": "They won't listen to me!"
+        },
+        {
+          "by": "you",
+          "say": "They say I'm not properly equipped to go in the house, though I do have a very effective gas mask."
+        },
+        {
+          "by": "Bravek",
+          "say": "Hmmm, well I guess they're not taking the issue of a kidnapping seriously enough. They do go a bit far sometimes."
+        },
+        {
+          "by": "Bravek",
+          "say": "I've heard of Elena, she has helped us a lot... Okay, I'll give you this warrant to enter the house."
+        },
+        {
+          "say": "Bravek hands you a warrant."
+        }
+      ],
       "npc": "bravek",
       "stage": "26-27"
     },
     {
       "title": "Rescue Elena",
-      "text": "With the warrant in your inventory, open the west door of the plague house again while the mourner is nearby. He goes to speak to the Head mourner and you sneak in. Search the barrel on the ground floor to find A small key, then go down the stairs. Open the door to Elena's room with the key and talk to Elena. She thanks you and tells you to go and see her father.",
+      "text": "With the warrant, try the plague house's west door again and sneak in. Search the barrel for a key, go downstairs, unlock Elena's door and talk to her.",
+      "dialogue": [
+        {
+          "by": "Mourner",
+          "say": "I'd stand away from there. That black cross means that house has been touched by the plague."
+        },
+        {
+          "by": "you",
+          "say": "I have a warrant from Bravek to enter here."
+        },
+        {
+          "by": "Mourner",
+          "say": "This is highly irregular. Please wait while I speak to the Head Mourner."
+        },
+        {
+          "say": "You wait until the mourner's back is turned and sneak into the building."
+        },
+        {
+          "say": "You find a small key in the barrel."
+        },
+        {
+          "say": "You unlock the door."
+        },
+        {
+          "by": "you",
+          "say": "Hi, you're free to go! Your kidnappers don't seem to be about right now."
+        },
+        {
+          "by": "Elena",
+          "say": "Thank you, being kidnapped was so inconvenient. I was on my way back to East Ardougne with some samples, I want to see if I can diagnose a cure for this plague."
+        },
+        {
+          "by": "you",
+          "say": "Well you can leave via the manhole in the middle of the city."
+        },
+        {
+          "by": "Elena",
+          "say": "Go and see my father, I'll make sure he adequately rewards you."
+        }
+      ],
       "list": [
         "Search the barrel: A small key",
         "Go down the stairs",
@@ -203,7 +651,17 @@
     },
     {
       "title": "Return to Edmond",
-      "text": "Leave West Ardougne the way you came: climb down the manhole in the middle of the city, go back through the sewer and climb up the mud pile into Edmond's garden. Talk to Edmond to finish the quest. He gives you A magic scroll.",
+      "text": "Go back down the manhole, through the sewer and up the mud pile into Edmond's garden. Talk to Edmond for your reward.",
+      "dialogue": [
+        {
+          "by": "Edmond",
+          "say": "Thank you, thank you! Elena beat you back by minutes. Now I said I'd give you a reward. What can I give you as a reward I wonder? Here take this magic scroll, I have little use for it but it may help you."
+        },
+        {
+          "by": "Edmond",
+          "say": "Now I'd recommend you go and see Elena. She'll want to thank you herself. She lives in the house opposite ours."
+        }
+      ],
       "at": [
         2568,
         3334,
@@ -213,7 +671,15 @@
     },
     {
       "title": "Read the scroll",
-      "text": "Read A magic scroll to memorise it. From then on you can cast the Ardougne Teleport spell, as long as you have the runes and Magic level it needs.",
+      "text": "Read A magic scroll. You can then cast Ardougne Teleport, with the runes and Magic level it needs.",
+      "dialogue": [
+        {
+          "say": "You memorise what is written on the scroll."
+        },
+        {
+          "say": "You can now cast the Ardougne Teleport spell provided you have the required runes and magic level."
+        }
+      ],
       "stage": "29",
       "anywhere": true
     }

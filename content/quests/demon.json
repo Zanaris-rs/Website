@@ -19,7 +19,143 @@
   "steps": [
     {
       "title": "Have your fortune told",
-      "text": "Talk to Gypsy Aris in her tent in Varrock's main square. Pick \"Ok, here you go.\" and she takes one coin. She sees you holding Silverlight and sees the demon Delrith, who was trapped in the stone circle south of Varrock 150 years ago by the hero Wally. Keep talking until she explains how Wally beat him; this starts the quest. Then ask her \"What is the magical incantation?\" and note it down: Carlem... Aber... Camerinthum... Purchai... Gabindo. She also tells you Silverlight is kept by Sir Prysin in Varrock Palace.",
+      "text": "Talk to Gypsy Aris in her tent in Varrock's main square and pick:",
+      "options": [
+        "Ok, here you go.",
+        "Very interesting. What does that Aaargh bit mean?",
+        "Who's Delrith?",
+        "How am I meant to fight a demon who can destroy cities?",
+        "What is the magical incantation?",
+        "Where can I find Silverlight?",
+        "Okay, thanks. I'll do my best to stop the demon."
+      ],
+      "after": "Note the incantation: Carlem Aber Camerinthum Purchai Gabindo.",
+      "dialogue": [
+        {
+          "by": "Gypsy",
+          "say": "Hello young one. Cross my palm with silver and the future will be revealed to you."
+        },
+        {
+          "by": "you",
+          "say": "Ok, here you go."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Come closer, and listen carefully to what the future holds for you, as I peer into the swirling mists of the crystal ball."
+        },
+        {
+          "by": "Gypsy",
+          "say": "I can see images forming. I can see you."
+        },
+        {
+          "by": "Gypsy",
+          "say": "You are holding a very impressive looking sword. I'm sure I recognise that sword..."
+        },
+        {
+          "by": "Gypsy",
+          "say": "There is a big dark shadow appearing now."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Aaargh!"
+        },
+        {
+          "by": "you",
+          "say": "Very interesting. What does that Aaargh bit mean?"
+        },
+        {
+          "by": "Gypsy",
+          "say": "It's Delrith! Delrith is coming!"
+        },
+        {
+          "by": "you",
+          "say": "Who's Delrith?"
+        },
+        {
+          "by": "Gypsy",
+          "say": "Delrith..."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Delrith is a powerful demon."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Oh! I really hope he didn't see me looking at him through my crystal ball!"
+        },
+        {
+          "by": "Gypsy",
+          "say": "He tried to destroy this city 150 years ago. He was stopped just in time by the great hero Wally."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Using his magic sword Silverlight, Wally managed to trap the demon in the stone circle just south of this city."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Ye gods! Silverlight was the sword you were holding in my vision! You are the one destined to stop the demon this time."
+        },
+        {
+          "by": "you",
+          "say": "How am I meant to fight a demon who can destroy cities?"
+        },
+        {
+          "by": "Gypsy",
+          "say": "I admit it won't be easy."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Wally managed to arrive at the stone circle just as Delrith was summoned by a cult of chaos druids..."
+        },
+        {
+          "by": "Gypsy",
+          "say": "By reciting the correct magical incantation, and thrusting Silverlight into Delrith while he was newly summoned, Wally was able to imprison Delrith in the stone block in the centre of the circle."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Delrith will come forth from the stone circle again."
+        },
+        {
+          "by": "Gypsy",
+          "say": "I would imagine an evil sorcerer is already starting on the rituals to summon Delrith as we speak."
+        },
+        {
+          "by": "you",
+          "say": "What is the magical incantation?"
+        },
+        {
+          "by": "Gypsy",
+          "say": "Oh yes, let me think a second..."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Alright, I think I've got it now, it goes.... Carlem... Aber... Camerinthum... Purchai... Gabindo. Have you got that?"
+        },
+        {
+          "by": "you",
+          "say": "I think so, yes."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find Silverlight?"
+        },
+        {
+          "by": "Gypsy",
+          "say": "Silverlight has been passed down through Wally's descendants. I believe it is currently in the care of one of the King's knights called Sir Prysin."
+        },
+        {
+          "by": "Gypsy",
+          "say": "He shouldn't be too hard to find. He lives in the royal palace in this city. Tell him Gypsy Aris sent you."
+        },
+        {
+          "by": "you",
+          "say": "Okay, thanks. I'll do my best to stop the demon."
+        },
+        {
+          "by": "Gypsy",
+          "say": "Good luck, and may Guthix be with you!"
+        }
+      ],
       "list": [
         "You need at least one coin in your inventory, or you only say \"Oh dear. I don't have any money.\"",
         "You can ask her for the incantation again at any time during the quest."
@@ -29,7 +165,128 @@
     },
     {
       "title": "Ask Sir Prysin for Silverlight",
-      "text": "Go into Varrock Palace and talk to Sir Prysin. Pick \"Gypsy Aris said I should come and talk to you.\", then \"I need to find Silverlight.\" He keeps the sword in a box that needs three keys. Once he has told you who has the keys, you can ask him where each one is.",
+      "text": "Go into Varrock Palace and talk to Sir Prysin. Pick:",
+      "options": [
+        "Gypsy Aris said I should come and talk to you.",
+        "I need to find Silverlight.",
+        "He's back and unfortunately I've got to deal with him.",
+        "And why is this a problem?",
+        "Can you give me your key?",
+        "Where can I find Captain Rovin?",
+        "Where does the wizard live?",
+        "Well I'd better go key hunting."
+      ],
+      "after": "Three keys open Silverlight's box.",
+      "dialogue": [
+        {
+          "by": "Sir Prysin",
+          "say": "Hello, who are you?"
+        },
+        {
+          "by": "you",
+          "say": "Gypsy Aris said I should come and talk to you."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Gypsy Aris? Is she still alive? I remember her from when I was pretty young. Well what do you need to talk to me about?"
+        },
+        {
+          "by": "you",
+          "say": "I need to find Silverlight."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "What do you need to find that for?"
+        },
+        {
+          "by": "you",
+          "say": "I need it to fight Delrith."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Delrith? I thought the world was rid of him."
+        },
+        {
+          "by": "you",
+          "say": "He's back and unfortunately I've got to deal with him."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "You don't look up to much. I suppose Silverlight may be good enough to carry you through though."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "The problem is getting Silverlight."
+        },
+        {
+          "by": "you",
+          "say": "You mean you don't have it?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Oh I do have it, but it is so powerful that I have to put it in a special box which needs three different keys to open it. That way it won't fall into the wrong hands."
+        },
+        {
+          "by": "you",
+          "say": "And why is this a problem?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "I kept one of the keys. I gave the other two to other people for safe keeping."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "One I gave to Rovin, the captain of the palace guard."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "I gave the other to the wizard Traiborn."
+        },
+        {
+          "by": "you",
+          "say": "Can you give me your key?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Um.... ah...."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Well there's a problem there as well."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "I managed to drop the key in the drain just outside the palace kitchen. It is just inside and I can't reach it."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find Captain Rovin?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Captain Rovin lives at the top of the guards' quarters in the north-west wing of this palace."
+        },
+        {
+          "by": "you",
+          "say": "Where does the wizard live?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Wizard Traiborn?"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "He is one of the wizards who lives in the tower on the little island just off the south coast. I believe his quarters are on the first floor of the tower."
+        },
+        {
+          "by": "you",
+          "say": "Well I'd better go key hunting."
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Ok, goodbye."
+        }
+      ],
       "list": [
         "Sir Prysin's own key fell down the drain just outside the palace kitchen.",
         "Captain Rovin, captain of the palace guard, lives at the top of the guards' quarters in the north-west wing of the palace.",
@@ -40,13 +297,78 @@
     },
     {
       "title": "Get Captain Rovin's key",
-      "text": "Climb to the top of the guards' quarters in the north-west wing of the palace and talk to Captain Rovin. Pick \"Yes I know, but this is important.\", then \"There's a demon who wants to invade this city.\" He hands you a key.",
+      "text": "Climb to the top of the guards' quarters in the palace's north-west wing and talk to Captain Rovin. Pick:",
+      "options": [
+        "Yes I know, but this is important.",
+        "There's a demon who wants to invade this city."
+      ],
+      "after": "He hands you a key.",
+      "dialogue": [
+        {
+          "by": "Captain Rovin",
+          "say": "What are you doing up here? Only the palace guards are allowed up here."
+        },
+        {
+          "by": "you",
+          "say": "Yes I know, but this is important."
+        },
+        {
+          "by": "Captain Rovin",
+          "say": "Ok, I'm listening. Tell me what's so important."
+        },
+        {
+          "by": "you",
+          "say": "There's a demon who wants to invade this city."
+        },
+        {
+          "by": "Captain Rovin",
+          "say": "Is it a powerful demon?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, very."
+        },
+        {
+          "by": "Captain Rovin",
+          "say": "As good as the palace guards are, I don't know if they're up to taking on a very powerful demon."
+        },
+        {
+          "by": "you",
+          "say": "It's not them who are going to fight the demon, it's me."
+        },
+        {
+          "by": "Captain Rovin",
+          "say": "What, all by yourself? How are you going to do that?"
+        },
+        {
+          "by": "you",
+          "say": "I'm going to use the powerful sword Silverlight, which I believe you have one of the keys for?"
+        },
+        {
+          "by": "Captain Rovin",
+          "say": "Yes you are right. Here you go."
+        }
+      ],
       "npc": "captain_rovin",
       "stage": "2-29"
     },
     {
       "title": "Wash Sir Prysin's key into the sewer",
-      "text": "Find the drain just outside the palace kitchen. Searching it shows the key stuck part way down. Use a bucket of water on the drain: you pour it away and wash the key down into the sewer. Climb down into the Varrock sewers and pick the key up off the floor beneath the drain.",
+      "text": "Search the drain just outside the palace kitchen, then use a bucket of water on it to wash the key down into the sewer.",
+      "dialogue": [
+        {
+          "say": "This is the drainpipe running from the kitchen sink to the sewer."
+        },
+        {
+          "say": "I can see a key just inside the drain. That must be the key Sir Prysin dropped."
+        },
+        {
+          "say": "I don't seem to be able to quite reach it. It's stuck part way down."
+        },
+        {
+          "say": "I wonder if I can dislodge it somehow and knock it down into the sewer."
+        }
+      ],
       "list": [
         "The key only lies there for a limited time, and anyone can pick it up. If it has gone, pour another bucket of water down the drain.",
         "Pouring water does nothing if you already have this key in your inventory or bank."
@@ -56,31 +378,159 @@
     },
     {
       "title": "Pick up the key from the sewer",
-      "text": "The key washed down from the drain lands on the sewer floor here.",
+      "text": "Climb down into the Varrock sewers and pick the key up off the floor beneath the drain.",
       "at": [3225, 9897, 0],
       "stage": "2-29"
     },
     {
       "title": "Agree to collect bones for Wizard Traiborn",
-      "text": "Go to the Wizards' Tower south of Draynor Village and climb to the first floor. Talk to Wizard Traiborn and pick \"I need to get a key given to you by Sir Prysin.\" He has forgotten about it. Pick \"Well, have you got any keys knocking around?\" He remembers a key locked in his closet, but to open it he needs 25 sets of bones. Pick \"I'll get the bones for you.\"",
+      "text": "Climb to the first floor of the Wizards' Tower, south of Draynor Village, and talk to Wizard Traiborn. Pick:",
+      "options": [
+        "I need to get a key given to you by Sir Prysin.",
+        "Well, have you got any keys knocking around?",
+        "I'll get the bones for you."
+      ],
+      "after": "He needs 25 sets of bones.",
+      "dialogue": [
+        {
+          "by": "Traiborn",
+          "say": "Ello young thingummywut."
+        },
+        {
+          "by": "you",
+          "say": "I need to get a key given to you by Sir Prysin."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Sir Prysin? Who's that? What would I want his key for?"
+        },
+        {
+          "by": "you",
+          "say": "Well, have you got any keys knocking around?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "Now you come to mention it, yes I do have a key. It's in my special closet of valuable stuff. Now how do I get into that?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again."
+        },
+        {
+          "by": "you",
+          "say": "So do you know what ritual to use?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "Let me think a second."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Yes a simple drazier style ritual should suffice. Hmm, main problem with that is I'll need 25 sets of bones. Now where am I going to get hold of something like that?"
+        },
+        {
+          "by": "you",
+          "say": "I'll get the bones for you."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Ooh that would be very good of you."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'll speak to you when I've got some bones."
+        }
+      ],
       "npc": "traiborn",
       "stage": "2"
     },
     {
       "title": "Give Traiborn 25 bones",
-      "text": "Bring bones to Traiborn and talk to him; he takes every set of bones in your inventory, one at a time. When he has had 25 sets he performs a ritual and hands you his key. You can bring the bones over several trips.",
+      "text": "Bring bones to Traiborn and talk to him. He takes every set you carry; you can bring them over several trips.",
+      "after": "At 25 he performs a ritual and gives you his key.",
+      "dialogue": [
+        {
+          "by": "Traiborn",
+          "say": "How are you doing finding bones?"
+        },
+        {
+          "by": "you",
+          "say": "I have some bones."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Give 'em here then."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Hurrah! That's all 25 sets of bones."
+        },
+        {
+          "say": "Traiborn places the bones in a circle on the floor."
+        },
+        {
+          "say": "Traiborn waves his arms about."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me."
+        },
+        {
+          "say": "The wizard waves his arms some more."
+        },
+        {
+          "by": "you",
+          "say": "Thank you very much."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Not a problem for a friend of Sir What's-his-face."
+        }
+      ],
       "npc": "traiborn",
       "stage": "3-27"
     },
     {
       "title": "Collect Silverlight",
-      "text": "With all three keys in your inventory, talk to Sir Prysin in Varrock Palace. He takes the keys and hands you Silverlight.",
+      "text": "With all three keys in your inventory, talk to Sir Prysin in Varrock Palace.",
+      "after": "He takes the keys and hands you Silverlight.",
+      "dialogue": [
+        {
+          "by": "Sir Prysin",
+          "say": "So how are you doing with getting the keys?"
+        },
+        {
+          "by": "you",
+          "say": "I've got all three keys!"
+        },
+        {
+          "by": "Sir Prysin",
+          "say": "Excellent! Now I can give you Silverlight."
+        }
+      ],
       "npc": "sir_prysin",
       "stage": "28"
     },
     {
       "title": "Defeat Delrith",
-      "text": "Wield Silverlight and go to the stone circle just outside Varrock's south gate. Attack Delrith. When his hitpoints reach 0 he is weakened, and you are asked for the incantation. Pick \"Carlem Aber Camerinthum Purchai Gabindo\". Delrith is sucked back into the dark dimension and the quest is complete.",
+      "text": "Wield Silverlight and attack Delrith in the stone circle outside Varrock's south gate. At 0 hitpoints he weakens. Pick:",
+      "options": [
+        "Carlem Aber Camerinthum Purchai Gabindo"
+      ],
+      "after": "Delrith is sent back to the dark dimension.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Now what was that incantation again?"
+        },
+        {
+          "by": "you",
+          "say": "Carlem Aber Camerinthum Purchai Gabindo"
+        },
+        {
+          "say": "As you chant, Delrith is sucked towards the vortex... Back to the dark dimension from which he came..."
+        }
+      ],
       "list": [
         "If you pick a wrong incantation, Delrith recovers to full health and you have to beat him again.",
         "Without Silverlight wielded you cannot attack him at all."

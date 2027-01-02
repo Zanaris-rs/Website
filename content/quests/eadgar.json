@@ -27,40 +27,135 @@
   "steps": [
     {
       "title": "Agree to find goutweed",
-      "text": "Talk to Sanfew on the first floor of his house in Taverley and ask for more work. He asks you to find goutweed, a herb only the trolls still know where to find, and suggests his friend Eadgar may help.",
-      "list": ["Have you any more work for me, to help reclaim the circle?", "I'll do it."],
+      "text": "Talk to Sanfew upstairs in his house in Taverley and ask for more work. Pick:",
+      "options": ["Have you any more work for me, to help reclaim the circle?", "I'll do it."],
+      "after": "He wants goutweed, and says his friend Eadgar may help.",
+      "dialogue": [
+        { "by": "Sanfew", "say": "What can I do for you young 'un?" },
+        { "by": "you", "say": "Have you any more work for me, to help reclaim the circle?" },
+        { "by": "you", "say": "Have you any more work for me to help reclaim the stone circle?" },
+        { "by": "Sanfew", "say": "Ah, you've come just in time. I need a certain herb for the next part of the purification ritual..." },
+        {
+          "by": "Sanfew",
+          "say": "It used to be quite common, but nowadays only the trolls know where to find it. They use it in their cooking, you see. It's a very prized ingredient."
+        },
+        { "by": "you", "say": "And what exactly do you want me to do?" },
+        { "by": "Sanfew", "say": "Journey to the north into the land of the trolls, and find the secret of the herb the trolls call 'goutweed'." },
+        {
+          "by": "Sanfew",
+          "say": "My friend Eadgar lives in the area, and he may be able to help you. Bring some goutweed back and I will teach you something useful."
+        },
+        { "by": "you", "say": "I'll do it." },
+        { "by": "Sanfew", "say": "Thank you, adventurer!" }
+      ],
       "npc": "sanfew",
       "stage": "0"
     },
     {
       "title": "Ask Eadgar about goutweed",
-      "text": "Climb to Mad Eadgar's home at the top of Trollheim and tell him you need goutweed. He tells you to ask one of the troll cooks.",
-      "list": ["I need to find some goutweed."],
+      "text": "Climb to Mad Eadgar's home at the top of Trollheim and talk to him. Pick:",
+      "options": ["I need to find some goutweed."],
+      "after": "He tells you to ask a troll cook.",
+      "dialogue": [
+        { "by": "you", "say": "Hi!" },
+        { "by": "Eadgar", "say": "Welcome to Mad Eadgar's! Happiness in a bowl!" },
+        { "by": "Eadgar", "say": "Would you care to sample our delicious home cooking?" },
+        { "by": "you", "say": "I need to find some goutweed." },
+        { "by": "you", "say": "I need to find some goutweed. Sanfew said you might be able to help." },
+        { "by": "Eadgar", "say": "Sanfew, you say? Ah, haven't seen him in a while..." },
+        { "by": "Eadgar", "say": "Goutweed is used as an ingredient in troll cooking. You should ask one of their cooks." }
+      ],
       "at": [2890, 10086, 2],
       "stage": "10"
     },
     {
       "title": "Talk to the troll cook",
-      "text": "Go to the kitchen on the first floor of the Troll Stronghold and talk to Burntmeat, the troll cook. He won't give away his secret, but promises a reward if you bring him a tasty human for his stew. You can talk to him before Eadgar if you like.",
+      "text": "Go to the kitchen on the first floor of the Troll Stronghold and talk to Burntmeat, the troll cook.",
+      "after": "He wants a tasty human for his stew.",
+      "dialogue": [
+        { "by": "you", "say": "Er, hi." },
+        { "by": "Burntmeat", "say": "Hmm? What human do in troll kitchen? Burntmeat tired of cooking goats. Human look tasty." },
+        { "by": "you", "say": "Oh, you don't want to eat me! I'm a tough, hardened adventurer, not tender or tasty at all!" },
+        { "by": "Burntmeat", "say": "Hmm. Burntmeat think you probably right. What human doing here?" },
+        { "by": "you", "say": "I'm on a quest to find some goutweed." },
+        { "by": "Burntmeat", "say": "Bwahahaha! Burntmeat not give his greatest cooking secret away so easily!" },
+        { "by": "Burntmeat", "say": "But Burntmeat also has quest for human!" },
+        { "by": "you", "say": "Really? What is it?" },
+        { "by": "Burntmeat", "say": "Bring back a tasty human for Burntmeat's stew. If you find tasty human, Burntmeat will give you good reward." },
+        { "by": "you", "say": "Right. I'll just...go fetch that for you then. Bye!" }
+      ],
       "npc": "eadgar_troll_chief_cook",
       "stage": "10-15"
     },
     {
       "title": "Eadgar's plan",
-      "text": "Go back to Eadgar and tell him what the cook said. He has a plan, and the first thing he needs is a parrot from the zoo in Ardougne.",
+      "text": "Go back to Eadgar and talk to him.",
+      "after": "He has a plan, and first needs a parrot from Ardougne zoo.",
+      "dialogue": [
+        { "by": "you", "say": "I talked to the troll cook but he wouldn't tell me anything, and now he wants me to find him some tasty human for his stew." },
+        { "by": "Eadgar", "say": "Oh dear, that's no good. You can't just go hand over a human to those trolls..." },
+        { "by": "Eadgar", "say": "Aha! I have a plan!" },
+        { "by": "you", "say": "Really?" },
+        { "by": "Eadgar", "say": "Yes! It's bound to work. First of all, I will need a parrot!" },
+        { "by": "you", "say": "A PARROT? Where am I going to find one of those?" },
+        { "by": "Eadgar", "say": "At the zoo, where else?" },
+        { "by": "Eadgar", "say": "Anything else I can do for you?" }
+      ],
       "at": [2890, 10086, 2],
       "stage": "20-25"
     },
     {
       "title": "Catch a parrot",
-      "text": "At Ardougne zoo, talk to Parroty Pete by the new parrot aviary. You must hear two of his answers, one per conversation: ask 'When did you add it?' (someone replaced the parrots' water with vodka) and, talking to him again, 'What do you feed them?' (their favourite is pineapple chunks). Only then can you use pineapple chunks on a bottle of vodka, gin, brandy or whisky to make alco-chunks. Use the alco-chunks on the aviary hatch to catch a drunk parrot.",
-      "list": ["When did you add it?", "What do you feed them?"],
+      "text": "Talk to Parroty Pete at Ardougne zoo twice, one pick each time. Then use alco-chunks on the Aviary Hatch. Pick:",
+      "warn": "Hear both answers before using pineapple chunks on vodka, or they will not mix. Plain pineapple chunks used on the hatch are lost.",
+      "options": ["When did you add it?", "What do you feed them?"],
+      "after": "You catch a drunk parrot.",
+      "dialogue": [
+        { "by": "Parroty Pete", "say": "Good day, good day. Come to admire the new parrot aviary have we?" },
+        { "by": "you", "say": "When did you add it?" },
+        {
+          "by": "Parroty Pete",
+          "say": "Just recently. It would have been sooner, but some wretch thought it would be amusing to replace their drinking water with vodka. The vet had to nurse them back to health for weeks!"
+        },
+        { "by": "Parroty Pete", "say": "Good day, good day. Come to admire the new parrot aviary have we?" },
+        { "by": "you", "say": "What do you feed them?" },
+        { "by": "Parroty Pete", "say": "Well, fruit and grain mostly. I try to give them a balanced diet, but their favourite treat is pineapple chunks." },
+        { "say": "You manage to attract a parrot and catch it." },
+        { "by": "you", "say": "Hah! Got you now!" },
+        { "by": "Parrot", "say": "Sqwaawk...*hic*" },
+        { "by": "Parroty Pete", "say": "Hey! What are you doing with that parrot?" },
+        { "by": "you", "say": "Nothing." },
+        { "by": "Parroty Pete", "say": "It looks drunk! You should NEVER feed alcohol to a parrot!" },
+        { "by": "you", "say": "Well, good thing I found it! I'll just take it to the vet for you, shall I?" },
+        { "by": "Parroty Pete", "say": "Oh, thank you! We're ever so busy here at the Zoo." }
+      ],
       "npc": "eadgar_zoo_keeper_aviary",
       "stage": "30"
     },
     {
       "title": "Show Eadgar the parrot",
-      "text": "Bring the parrot to Eadgar. He explains the plan: a scarecrow made from logs and ten sheaves of grain, dressed in dirty clothes, stuffed with five raw chickens, and voiced by the parrot. First the parrot has to learn what trolls expect a human to sound like.",
+      "text": "Bring the parrot to Eadgar and talk to him.",
+      "after": "He explains the scarecrow plan.",
+      "dialogue": [
+        { "by": "Eadgar", "say": "Oh, it's you. Have you got me a parrot yet?" },
+        { "by": "Parrot", "say": "Raaawk! Polly wanna cracker!" },
+        { "by": "you", "say": "Here it is! How are you going to explain your plan?" },
+        { "by": "Eadgar", "say": "Yes, yes, of course. It's quite ingenious really!" },
+        { "by": "Eadgar", "say": "What we need is something that looks like a human, sounds like a human, smells like a human and tastes like a human." },
+        { "by": "you", "say": "How are we going to make it look like a human?" },
+        { "by": "Eadgar", "say": "We'll just make a scarecrow. We'll need logs, and 10 sheaves of wheat for stuffing." },
+        { "by": "you", "say": "How are we going to make it sound like a human?" },
+        { "by": "Eadgar", "say": "That's what the parrot's for, of course." },
+        { "by": "Parrot", "say": "Who's a pretty boy then?" },
+        { "by": "Eadgar", "say": "Although the trolls might get suspicious if it doesn't say what they expect a human to say..." },
+        { "by": "Eadgar", "say": "You should hide it for a while somewhere it can pick up some more appropriate catchphrases." },
+        { "by": "you", "say": "How are we going to make it smell like a human?" },
+        { "by": "Eadgar", "say": "Well, we'll need to dress it up anyway; if we use dirty clothes it'll smell human to the trolls." },
+        { "by": "Eadgar", "say": "I'm a man of few clothes myself, so you might want to ask old Sanfew about that one." },
+        { "by": "you", "say": "And how are we going to make it taste like a human?" },
+        { "by": "Eadgar", "say": "That's easy, we'll just stuff it with a few chickens. Everything tastes like chicken! Five raw chickens should be enough!" },
+        { "by": "Eadgar", "say": "That's the plan. Anything else I can do for you?" }
+      ],
       "at": [2890, 10086, 2],
       "stage": "30"
     },
@@ -72,65 +167,149 @@
     },
     {
       "title": "Get some dirty clothes",
-      "text": "Tell Eadgar you hid the parrot; he then asks for the scarecrow materials. For the dirty clothes, Tegid is doing his laundry outdoors in Taverley (Sanfew will point you to him). Talk to him, ask for a robe, and persuade him. He only gives you a robe once you have told Eadgar about the parrot.",
-      "list": ["Sanfew won't be happy...", "You'll give me those robes right now..."],
+      "text": "Tell Eadgar you hid the parrot. Then talk to Tegid, doing his laundry in Taverley, and pick:",
+      "warn": "Tell Eadgar about the parrot first, or Tegid will not give you a robe.",
+      "options": ["Sanfew won't be happy..."],
+      "after": "Tegid lends you a dirty robe.",
+      "dialogue": [
+        { "by": "you", "say": "I hid the parrot under the rack in the troll prison." },
+        { "by": "Eadgar", "say": "Good work. How about those other items?" },
+        { "by": "you", "say": "I have no logs, no chickens, no grain and no dirty clothes." },
+        { "by": "Eadgar", "say": "You now need the logs, 5 chickens, 10 bundles of grain and the dirty clothes." },
+        { "by": "Eadgar", "say": "Anything else I can do for you?" },
+        { "by": "you", "say": "So, you're doing laundry, eh?" },
+        { "by": "Tegid", "say": "Yes. What is it to you?" },
+        { "by": "you", "say": "Nice day for it." },
+        { "by": "Tegid", "say": "I suppose it is." },
+        { "by": "you", "say": "You wouldn't be able to spare any of those dirty robes by any chance? It's a matter of the utmost importance." },
+        { "by": "Tegid", "say": "What? No! These are my robes!" },
+        { "by": "you", "say": "Sanfew won't be happy..." },
+        { "by": "you", "say": "I'm sure Sanfew won't be happy when I tell him it's your fault he can't perform the purification ritual." },
+        { "by": "Tegid", "say": "What? Oh well, if it's a matter of that much importance, I suppose you can borrow one..." }
+      ],
       "npc": "eadgar_druid_washing",
       "stage": "60-70"
     },
     {
       "title": "Give Eadgar the materials",
-      "text": "Bring Eadgar the logs, five raw chickens, ten sheaves of grain and the dirty robe. You can hand them over over several visits; he takes what you have each time and tells you what is still missing.",
+      "text": "Bring Eadgar the logs, five raw chickens, ten sheaves of grain and the dirty robe. You can bring them over several visits.",
+      "after": "He asks for a troll truth potion.",
+      "dialogue": [
+        { "by": "Eadgar", "say": "How are you getting on?" },
+        { "by": "you", "say": "I have the logs, 5 chickens, 10 bundles of grain and the dirty clothes." },
+        { "by": "Eadgar", "say": "That's everything!" },
+        { "by": "Eadgar", "say": "Good, good, everything is almost finished." },
+        { "by": "Eadgar", "say": "Of course, we can't just give him the dummy and expect to get anything useful out of him." },
+        { "by": "you", "say": "Oh?" },
+        { "by": "Eadgar", "say": "No, of course not. We need to make sure he'll tell you what you need to know." },
+        { "by": "you", "say": "And how do we do that?" },
+        {
+          "by": "Eadgar",
+          "say": "I happen to know that the trolls are susceptible to a certain kind of plant that grows around this mountain. I call it Troll Thistle. If properly prepared, it can be made into a sort of Troll truth potion."
+        },
+        { "by": "you", "say": "How do you prepare it?" },
+        { "by": "Eadgar", "say": "You'll have to dry it in a fire, then grind it and mix it into a potion with Ranarr weed." },
+        { "by": "you", "say": "Okay, I'll be back with that soon." },
+        { "by": "Eadgar", "say": "Anything else I can do for you?" }
+      ],
       "at": [2890, 10086, 2],
       "stage": "70"
     },
     {
       "title": "Make the troll potion",
-      "text": "Eadgar now wants a troll truth potion. Pick troll thistle on the mountainside near Trollheim, dry it over a fire, grind it with a pestle and mortar, and add it to a ranarr potion (unfinished). This needs Herblore 31. Dropped thistle withers away, so pick more if you drop it.",
+      "text": "Pick troll thistle on the slopes near Trollheim. Dry it over a fire, grind it, and add it to a ranarr potion (unfinished).",
+      "warn": "Do not drop the thistle: it withers away.",
       "npc": "eadgar_troll_thistle",
       "stage": "80"
     },
     {
       "title": "Give Eadgar the potion",
-      "text": "Give the troll potion to Eadgar. He asks you to fetch the parrot back.",
-      "list": ["I've got the troll truth potion."],
+      "text": "Give the troll potion to Eadgar.",
+      "after": "He asks you to fetch the parrot back.",
+      "dialogue": [
+        { "by": "you", "say": "I've got the troll truth potion." },
+        { "by": "Eadgar", "say": "Excellent, hand it here. Now just go fetch that poor parrot back, it's probably had enough by now." }
+      ],
       "at": [2890, 10086, 2],
       "stage": "80"
     },
     {
       "title": "Fetch the parrot",
       "text": "Search the torture rack in the troll prison to take the parrot back.",
+      "dialogue": [
+        { "say": "You look under the rack and find the drunk parrot." },
+        { "by": "Parrot", "say": "Ah, hello Sir. Could you please free me? I seem to have ... OW! What are you doing? That's my spleen!" },
+        { "by": "you", "say": "I think it's probably heard enough." }
+      ],
       "loc": "eadgar_rack",
       "stage": "85"
     },
     {
       "title": "Collect the fake man",
-      "text": "Bring the parrot to Eadgar. He finishes the scarecrow and gives you a fake man. If you lose it, he gives you another.",
+      "text": "Bring the parrot to Eadgar.",
+      "after": "He gives you a fake man. Lose it and he makes another.",
+      "dialogue": [
+        { "by": "you", "say": "I've brought the parrot." },
+        { "by": "Eadgar", "say": "Hand it here...there we go! Can you tell this isn't a bona fide human being? I sure can't!" },
+        { "by": "Fake man", "say": "What am I doing here? Ow! Where's the rest of the Guard? Agh! I won't tell you anything!" }
+      ],
       "at": [2890, 10086, 2],
       "stage": "86"
     },
     {
       "title": "Feed the cook",
-      "text": "Give the fake man to Burntmeat in the troll kitchen (talk to him or use it on him). He rewards you with a piece of burnt meat. Ask him where to get goutweed: the key to the storeroom is hidden in a fake bottom of the kitchen drawers.",
-      "list": ["So, where can I get some goutweed?"],
+      "text": "Give the fake man to Burntmeat in the troll kitchen. Pick:",
+      "options": ["So, where can I get some goutweed?"],
+      "after": "The storeroom key is hidden in the kitchen drawers.",
+      "dialogue": [
+        { "by": "Burntmeat", "say": "Did you find tasty human? Burntmeat smell something good." },
+        { "by": "you", "say": "Yes! Look!" },
+        { "by": "Fake man", "say": "Heeeeeeelp!" },
+        { "by": "Burntmeat", "say": "Ah, dat look like nice tasty human." },
+        { "by": "Fake man", "say": "Aaaargh! Somebody save me!" },
+        { "by": "Burntmeat", "say": "Yep, sound like human too. Burntmeat put it in stew. Good work, human. Burnmeat give precious reward." },
+        { "by": "you", "say": "This is burnt meat." },
+        { "by": "Burntmeat", "say": "It first thing I ever try to cook! Very precious to Burntmeat." },
+        { "by": "you", "say": "Thank you... and how's the stew?" },
+        { "by": "Burntmeat", "say": "Slurp, mmm... Human stew cheer Burntmeat up!" },
+        { "by": "you", "say": "So, where can I get some goutweed?" },
+        { "by": "Burntmeat", "say": "Hah! Trolls pick it all until none left, many years ago. Only remaining stock in storeroom." },
+        { "by": "Burntmeat", "say": "It well guarded, and Burntmeat hide key in fake bottom of kitchen drawer. Nobody find it there." },
+        { "by": "you", "say": "That's some well-guarded secret alright. I'll just be off on my way now." }
+      ],
       "npc": "eadgar_troll_chief_cook",
       "stage": "87"
     },
     {
       "title": "Find the storeroom key",
-      "text": "Open the drawers in the troll kitchen and search them to find the storeroom key.",
+      "text": "Open the Kitchen Drawers in the troll kitchen and search them for the storeroom key.",
       "loc": "eadgar_kitchen_drawers",
       "stage": "90"
     },
     {
       "title": "Take the goutweed",
-      "text": "Use the key to unlock the storeroom door on the ground floor of the stronghold. Inside, search the crates for goutweed. The sleeping guard wakes up when you take it and knocks you out, dumping you outside the storeroom, but you keep the goutweed. Patrolling guards do the same if they catch you in their path.",
+      "text": "Unlock the Storeroom Door on the ground floor of the stronghold and search the crates for goutweed.",
+      "warn": "Keep out of the patrolling guards' path, or they knock you out.",
+      "after": "The guard wakes and knocks you out, but you keep it.",
+      "dialogue": [{ "say": "You've found some goutweed!" }],
       "loc": "eadgar_crate_goutweed",
       "stage": "100"
     },
     {
       "title": "Bring the goutweed to Sanfew",
       "text": "Talk to Sanfew in Taverley while carrying the goutweed.",
-      "list": ["I have some goutweed!"],
+      "dialogue": [
+        { "by": "Sanfew", "say": "What can I do for you young 'un?" },
+        { "by": "you", "say": "I have some goutweed!" },
+        {
+          "by": "Sanfew",
+          "say": "Excellent! I will be able to complete the next part of the ritual now. I will teach you a new spell and give you some of my knowledge in herblore as a token of thanks."
+        },
+        {
+          "by": "Sanfew",
+          "say": "If you ever come across more goutweed, bring it to me; I don't need any more for the ritual, but it's still quite difficult for me to get. I'll exchange it for some other herbs."
+        }
+      ],
       "npc": "sanfew",
       "stage": "100"
     }

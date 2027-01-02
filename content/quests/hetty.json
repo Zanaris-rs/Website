@@ -44,13 +44,60 @@
   "steps": [
     {
       "title": "Ask Hetty for a quest",
-      "text": "Talk to Hetty in Rimmington and pick \"I am in search of a quest.\" When she asks whether you want to become more proficient in the dark arts, pick \"Yes help me become one with my darker side.\" (Picking \"What, you mean improve my magic?\" also works if you then pick \"Yes I'd like to improve my magic.\" or \"Show me the mysteries of the dark arts....\") She asks for an eye of newt, a rat's tail, an onion and a piece of burnt meat.",
+      "text": "Talk to Hetty in her house in Rimmington. Pick:",
+      "options": [
+        "I am in search of a quest.",
+        "Yes help me become one with my darker side."
+      ],
+      "after": "She asks for four ingredients.",
+      "dialogue": [
+        {
+          "by": "Hetty",
+          "say": "What could you want with an old woman like me?"
+        },
+        {
+          "by": "you",
+          "say": "I am in search of a quest."
+        },
+        {
+          "by": "Hetty",
+          "say": "Hmmm... Maybe I can think of something for you."
+        },
+        {
+          "by": "Hetty",
+          "say": "Would you like to become more proficient in the dark arts?"
+        },
+        {
+          "by": "you",
+          "say": "Yes help me become one with my darker side."
+        },
+        {
+          "by": "Hetty",
+          "say": "Ok I'm going to make a potion to help bring out your darker self."
+        },
+        {
+          "by": "Hetty",
+          "say": "You will need certain ingredients."
+        },
+        {
+          "by": "you",
+          "say": "What do I need?"
+        },
+        {
+          "by": "Hetty",
+          "say": "You need an eye of newt, a rat's tail, an onion... Oh and a piece of burnt meat."
+        },
+        {
+          "by": "you",
+          "say": "Great, I'll go and get them."
+        }
+      ],
       "npc": "hetty",
       "stage": "0"
     },
     {
       "title": "Gather the ingredients",
-      "text": "Collect the four ingredients. The rat's tail only appears after you have started the quest: kill a rat and it drops one, as long as you don't already have a Rat's tail in your inventory or bank. The quest journal crosses off each ingredient you are carrying.",
+      "text": "Collect the four ingredients. Kill a rat for its tail: rats only drop one once the quest has started and you have none.",
       "list": [
         "An eye of newt",
         "A rat's tail",
@@ -91,13 +138,45 @@
     },
     {
       "title": "Give Hetty the ingredients",
-      "text": "Talk to Hetty with all four ingredients in your inventory. She puts them in her cauldron, chants, and tells you to drink from it.",
+      "text": "Talk to Hetty with all four ingredients in your inventory.",
+      "after": "She brews them in her cauldron.",
+      "dialogue": [
+        {
+          "by": "Hetty",
+          "say": "So have you found the things for the potion?"
+        },
+        {
+          "by": "you",
+          "say": "Yes I have everything!"
+        },
+        {
+          "by": "Hetty",
+          "say": "Excellent, can I have them then?"
+        },
+        {
+          "say": "You pass the ingredients to Hetty and she puts them all into her cauldron. Hetty closes her eyes and begins to chant. The cauldron bubbles mysteriously."
+        },
+        {
+          "by": "you",
+          "say": "Well, is it ready?"
+        },
+        {
+          "by": "Hetty",
+          "say": "Ok, now drink from the cauldron."
+        }
+      ],
       "npc": "hetty",
       "stage": "1"
     },
     {
       "title": "Drink from the cauldron",
-      "text": "Use the Drink From option on the cauldron in Hetty's house. It tastes horrible, but you feel imbued with power, and the quest is complete.",
+      "text": "Use Drink From on the cauldron in Hetty's house.",
+      "after": "The quest is complete.",
+      "dialogue": [
+        {
+          "say": "You drink from the cauldron, it tastes horrible! You feel yourself imbued with power."
+        }
+      ],
       "loc": "hettycauldron",
       "stage": "2"
     }

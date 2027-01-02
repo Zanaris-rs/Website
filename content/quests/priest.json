@@ -1,31 +1,227 @@
 {
   "id": "priest",
   "summary": "Father Aereck's church graveyard at Lumbridge is haunted by a ghost. Find out why it cannot rest and put it to peace.",
-  "start": { "text": "Talk to Father Aereck in the church next to Lumbridge Castle and pick \"I'm looking for a quest!\".", "npc": "father_aereck" },
+  "start": {
+    "text": "Talk to Father Aereck in the church next to Lumbridge Castle.",
+    "npc": "father_aereck"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Be able to survive or outrun a level 13 skeleton in the basement of the Wizards' Tower"]
+    "other": [
+      "Be able to survive or outrun a level 13 skeleton in the basement of the Wizards' Tower"
+    ]
   },
   "items": [],
-  "recommended": ["Some food for the skeleton", "Weapon and armour if you would rather kill the skeleton than run from it"],
-  "enemies": [{ "npc": "skull_skeleton", "note": "Appears and attacks when you pick up the skull. You do not have to kill it." }],
+  "recommended": [
+    "Some food for the skeleton",
+    "Weapon and armour if you would rather kill the skeleton than run from it"
+  ],
+  "enemies": [
+    {
+      "npc": "skull_skeleton",
+      "note": "Appears and attacks when you pick up the skull. You do not have to kill it."
+    }
+  ],
   "steps": [
     {
       "title": "Ask Father Aereck for a quest",
-      "text": "Talk to Father Aereck in the church by Lumbridge Castle and pick \"I'm looking for a quest!\". He asks you to get rid of the ghost in the church graveyard and tells you to see his friend Father Urhney, a hermit living in a shack in the swamp south of Lumbridge.",
+      "text": "Talk to Father Aereck in the church by Lumbridge Castle and pick:",
+      "options": [
+        "I'm looking for a quest!"
+      ],
+      "after": "He sends you to Father Urhney in the swamp.",
+      "dialogue": [
+        {
+          "by": "Father Aereck",
+          "say": "Welcome to the church of holy Saradomin."
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for a quest."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "That's lucky, I need someone to do a quest for me."
+        },
+        {
+          "by": "you",
+          "say": "Ok, let me help then."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "Thank you. The problem is, there is a ghost in the church graveyard: I would like you to get rid of it."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "If you need any help, my friend Father Urhney is an expert on ghosts."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "I believe he is currently living as a hermit. He has a little shack somewhere in the swamps south of here. I'm sure if you told him that I sent you he'd be willing to help."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "My name is Father Aereck by the way. Pleased to meet you."
+        },
+        {
+          "by": "you",
+          "say": "Likewise."
+        },
+        {
+          "by": "Father Aereck",
+          "say": "Take care travelling through the swamps, I have heard they can be quite dangerous."
+        },
+        {
+          "by": "you",
+          "say": "I will, thanks."
+        }
+      ],
       "npc": "father_aereck",
       "stage": "0"
     },
     {
       "title": "Get the Ghostspeak amulet from Father Urhney",
-      "text": "Go round the back of Lumbridge Castle, through the woods to the west to get past the fence, and into the eastern part of Lumbridge Swamp to Father Urhney's shack. Talk to him, pick \"Father Aereck sent me to talk to you.\" and then \"He's got a ghost haunting his graveyard.\" He hands you a Ghostspeak amulet.",
+      "text": "Go round the castle fence through the wood to the west, then east into the swamp to Father Urhney's shack. Talk to him and pick:",
+      "options": [
+        "Father Aereck sent me to talk to you.",
+        "He's got a ghost haunting his graveyard."
+      ],
+      "after": "He hands you a Ghostspeak amulet.",
+      "dialogue": [
+        {
+          "by": "Father Urhney",
+          "say": "Go away! I'm meditating!"
+        },
+        {
+          "by": "you",
+          "say": "Father Aereck sent me to talk to you."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "I suppose I'd better talk to you then. What problems has he got himself into this time?"
+        },
+        {
+          "by": "you",
+          "say": "He's got a ghost haunting his graveyard."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "Oh, the silly fool."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "I leave town for just five months, and ALREADY he can't manage."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "(sigh)"
+        },
+        {
+          "by": "Father Urhney",
+          "say": "Well, I can't go back and exorcise it. I vowed not to leave this place. Until I had done a full two years of prayer and meditation."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "Tell you what I can do though; take this amulet."
+        },
+        {
+          "say": "Father Urhney hands you an amulet."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "It is an Amulet of Ghostspeak."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "So called, because when you wear it you can speak to ghosts. A lot of ghosts are doomed to be ghosts because they have left some important task uncompleted."
+        },
+        {
+          "by": "Father Urhney",
+          "say": "Maybe if you know what this task is, you can get rid of the ghost. I'm not making any guarantees mind you, but it is the best I can do right now."
+        },
+        {
+          "by": "you",
+          "say": "Thank you. I'll give it a try!"
+        }
+      ],
       "npc": "father_urhney",
       "stage": "1"
     },
     {
       "title": "Talk to the ghost",
-      "text": "Go back to the graveyard next to the church and wear the Ghostspeak amulet. The Restless ghost appears when you open, close or search the coffin in the small building in the graveyard. Talk to it. Pick \"Yep, now tell me what the problem is.\" It tells you a warlock stole its skull and that the warlock lives in the big tower by the sea to the south-west. Without the amulet on, all you hear is \"Wooo\".",
+      "text": "Back in the graveyard, open or search the coffin in the small building. The Restless ghost appears. Talk to it and pick:",
+      "warn": "Wear the Ghostspeak amulet first. Without it, all the ghost says is \"Wooo\".",
+      "options": [
+        "Yep, now tell me what the problem is."
+      ],
+      "after": "A warlock in the tower south-west stole its skull.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello ghost, how are you?"
+        },
+        {
+          "by": "Restless ghost",
+          "say": "Not very good actually."
+        },
+        {
+          "by": "you",
+          "say": "What's the problem then?"
+        },
+        {
+          "by": "Restless ghost",
+          "say": "Did you just understand what I said???"
+        },
+        {
+          "by": "you",
+          "say": "Yep, now tell me what the problem is."
+        },
+        {
+          "by": "Restless ghost",
+          "say": "WOW! This is INCREDIBLE! I didn't expect anyone to ever understand me again!"
+        },
+        {
+          "by": "you",
+          "say": "Ok, Ok, I can understand you!"
+        },
+        {
+          "by": "you",
+          "say": "But have you any idea WHY you're doomed to be a ghost?"
+        },
+        {
+          "by": "Restless ghost",
+          "say": "Well, to be honest... I'm not sure."
+        },
+        {
+          "by": "you",
+          "say": "I've been told a certain task may need to be completed so you can rest in peace."
+        },
+        {
+          "by": "Restless ghost",
+          "say": "I should think it is probably because a warlock has come along and stolen my skull. If you look inside my coffin there, you'll find my corpse without a head on it."
+        },
+        {
+          "by": "you",
+          "say": "Do you know where this warlock might be now?"
+        },
+        {
+          "by": "Restless ghost",
+          "say": "I think it was one of the warlocks who lives in the big tower by the sea southwest from here."
+        },
+        {
+          "by": "you",
+          "say": "Ok. I will try and get the skull back for you, so you can rest in peace."
+        },
+        {
+          "by": "Restless ghost",
+          "say": "Ooh, thank you. That would be such a great relief!"
+        },
+        {
+          "by": "Restless ghost",
+          "say": "It is so dull being a ghost..."
+        }
+      ],
       "list": [
         "Other routes that also work: \"Wow, this amulet works!\" then \"Yes, ok. Do you know why you're a ghost?\"",
         "Avoid \"No, you sound like you're speaking nonsense to me.\" followed by \"No I can't.\", and \"No, you're scary!\": these end the chat without progress"
@@ -35,18 +231,37 @@
     },
     {
       "title": "Take the skull from the Wizards' Tower basement",
-      "text": "Go to the Wizards' Tower south-west of Lumbridge and climb down to the basement. Pick up the Skull lying there. A level 13 skeleton appears out of nowhere and attacks you; kill it or run. You cannot pick the skull up before the ghost has told you about it.",
-      "at": [3120, 9567, 0],
+      "text": "In the basement of the Wizards' Tower, south-west of Lumbridge, pick up the Skull. A level 13 skeleton attacks: kill it or run.",
+      "warn": "You cannot take the skull until the ghost has told you about it.",
+      "at": [
+        3120,
+        9567,
+        0
+      ],
       "stage": "3"
     },
     {
       "title": "Put the skull in the coffin",
-      "text": "Take the Skull back to the graveyard. Open the coffin (using the skull on the closed coffin only tells you to open it first), then use the Skull on the open coffin. The ghost vanishes and the quest is complete.",
+      "text": "Take the Skull back to the graveyard. Open the coffin, then use the Skull on it.",
+      "after": "The ghost vanishes and the quest is complete.",
+      "dialogue": [
+        {
+          "say": "You put the skull in the coffin."
+        },
+        {
+          "say": "The ghost vanishes."
+        },
+        {
+          "say": "You think you hear a faint voice on the wind...Thank... you..."
+        }
+      ],
       "loc": "shutghostcoffin",
       "stage": "4"
     }
   ],
-  "rewards": ["1,125 Prayer experience"],
+  "rewards": [
+    "1,125 Prayer experience"
+  ],
   "notes": [
     "If you lose the Ghostspeak amulet, talk to Father Urhney again and pick \"I've lost the amulet.\" for a spare.",
     "Dropping the Skull destroys it (you are asked to confirm). You can pick up another in the basement as long as you do not already have one in your inventory or bank; the skeleton appears again each time.",

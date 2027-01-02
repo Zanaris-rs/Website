@@ -36,31 +36,352 @@
   "steps": [
     {
       "title": "Offer King Bolren your help",
-      "text": "Make your way through the maze to King Bolren by the Spirit Tree in the middle of the village. Pick \"Can I help at all?\" and then \"I would be glad to help.\" His assistant Elkoy then leads you straight back out of the maze. From now on Elkoy, at the maze entrance and inside the village, will take you through the maze whenever you ask.",
+      "text": "Go through the maze to King Bolren by the Spirit Tree in the village. Pick:",
+      "options": [
+        "Can I help at all?",
+        "I would be glad to help."
+      ],
+      "after": "Elkoy leads you out, and through the maze whenever asked.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Well hello stranger. My name's Bolren, I'm the king of the tree gnomes."
+        },
+        {
+          "by": "King Bolren",
+          "say": "I'm surprised you made it in, maybe I made the maze too easy."
+        },
+        {
+          "by": "you",
+          "say": "Maybe."
+        },
+        {
+          "by": "King Bolren",
+          "say": "I'm afraid I have more serious concerns at the moment. Very serious."
+        },
+        {
+          "by": "you",
+          "say": "Can I help at all?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "I'm glad you asked."
+        },
+        {
+          "by": "King Bolren",
+          "say": "The truth is my people are in grave danger. We have always been protected by the Spirit Tree. No creature of dark can harm us while its three orbs are in place."
+        },
+        {
+          "by": "King Bolren",
+          "say": "We are not a violent race, but we fight when we must. Many gnomes have fallen battling the dark forces of Khazard to the North."
+        },
+        {
+          "by": "King Bolren",
+          "say": "We became desperate, so we took one orb of protection to the battlefield. It was a foolish move."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Khazard troops seized the orb. Now we are completely defenceless."
+        },
+        {
+          "by": "you",
+          "say": "How can I help?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "You would be a huge benefit on the battlefield. If you would go there and try to retrieve the orb, my people and I will be forever grateful."
+        },
+        {
+          "by": "you",
+          "say": "I would be glad to help."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Thank you. The battlefield is to the north of the maze. Commander Montai will inform you of their current situation."
+        },
+        {
+          "by": "King Bolren",
+          "say": "That is if he's still alive."
+        },
+        {
+          "by": "King Bolren",
+          "say": "My assistant shall guide you out. Good luck friend, try your best to return the orb."
+        },
+        {
+          "by": "Elkoy",
+          "say": "We're out of the maze now. Please hurry, we must have the orb if we are to survive."
+        }
+      ],
       "npc": "king_bolren",
       "stage": "0"
     },
     {
       "title": "Report to Commander Montai",
-      "text": "Go north of the maze to the battlefield and talk to Commander Montai. He asks for six loads of normal logs to rebuild the battlements. Pick \"Ok, I'll gather some wood.\"",
+      "text": "Go north of the maze to the battlefield and talk to Commander Montai. Pick:",
+      "options": [
+        "Ok, I'll gather some wood."
+      ],
+      "after": "He wants six loads of normal logs.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Hello traveller, are you here to help or just to watch?"
+        },
+        {
+          "by": "you",
+          "say": "I've been sent by King Bolren to retrieve the orb of protection."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Excellent we need all the help we can get."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "I'm commander Montai. The orb is in the Khazard stronghold to the north, but until we weaken their defences we can't get close."
+        },
+        {
+          "by": "you",
+          "say": "What can I do?"
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Firstly we need to strengthen our own defences. We desperately need wood to make more battlements, once the battlements are gone it's all over. Six loads of normal logs should do it."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll gather some wood."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Please be as quick as you can, I don't know how much longer we can hold out."
+        }
+      ],
       "npc": "commander_montai",
       "stage": "1"
     },
     {
       "title": "Give Montai six logs",
-      "text": "Bring six normal Logs to Commander Montai and talk to him. He takes them all at once; with fewer than six he takes none.",
+      "text": "Bring six normal Logs to Commander Montai and talk to him. He takes none until you have all six.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Hello again, we're still desperate for wood soldier."
+        },
+        {
+          "by": "you",
+          "say": "I have some here. (You give six loads of logs to the commander.)"
+        },
+        {
+          "by": "Commander Montai",
+          "say": "That's excellent, now we can make more defensive battlements.  Give me a moment to organise the troops and then come speak to me. I'll inform you of our next phase of attack."
+        }
+      ],
       "npc": "commander_montai",
       "stage": "2"
     },
     {
       "title": "Agree to find the trackers",
-      "text": "Talk to Commander Montai again. He needs the coordinates of the Khazard stronghold for the ballista and has sent out three tracker gnomes. Pick \"I'll try my best.\"",
+      "text": "Talk to Commander Montai again. Pick:",
+      "options": [
+        "I'll try my best."
+      ],
+      "after": "He needs the stronghold's coordinates from three trackers.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "How are you doing Montai?"
+        },
+        {
+          "by": "Commander Montai",
+          "say": "We're hanging in there soldier. For the next phase of our attack we need to breach their stronghold."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "The ballista can break through the stronghold wall, and then we can advance and seize back the orb."
+        },
+        {
+          "by": "you",
+          "say": "So what's the problem?"
+        },
+        {
+          "by": "Commander Montai",
+          "say": "From this distance we can't get an accurate enough shot. We need the correct coordinates of the stronghold for a direct hit. I've sent out three tracker gnomes to gather them."
+        },
+        {
+          "by": "you",
+          "say": "Have they returned?"
+        },
+        {
+          "by": "Commander Montai",
+          "say": "I'm afraid not, and we're running out of time. I need you to go into the heart of the battlefield, find the trackers, and bring back the coordinates."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Do you think you can do it?"
+        },
+        {
+          "by": "you",
+          "say": "I'll try my best."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "Thank you, you're braver than most."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "I don't know how long I will be able to hold out. Once you have the coordinates come back and fire the ballista right into those monsters."
+        },
+        {
+          "by": "Commander Montai",
+          "say": "If you can retrieve the orb and bring safety back to my people, none of the blood spilled on this field will be in vain."
+        }
+      ],
       "npc": "commander_montai",
       "stage": "3"
     },
     {
       "title": "Get the coordinates from the three gnomes",
-      "text": "Find the three tracker gnomes on the battlefield; each is called simply Gnome. One tells you the height coordinate is 4. One, held prisoner inside the Khazard stronghold, can be spoken to through the bars and tells you the y coordinate is 5. The third has lost his mind and speaks in riddles (\"More than me, less than our feet\"): the x coordinate is 3.",
+      "text": "Find the three tracker gnomes, each called Gnome. Talk to the prisoner through the stronghold's bars. The mad one's riddle means 3.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Do you know the coordinates of the Khazard stronghold?"
+        },
+        {
+          "by": "Gnome",
+          "say": "I managed to get one, although it wasn't easy."
+        },
+        {
+          "by": "Gnome",
+          "say": "The height coordinate is 4."
+        },
+        {
+          "by": "you",
+          "say": "Well done."
+        },
+        {
+          "by": "Gnome",
+          "say": "The other two tracker gnomes should have the other coordinates if they're still alive."
+        },
+        {
+          "by": "you",
+          "say": "OK, take care."
+        },
+        {
+          "by": "you",
+          "say": "Are you OK?"
+        },
+        {
+          "by": "Gnome",
+          "say": "They caught me spying on the stronghold. They beat and tortured me."
+        },
+        {
+          "by": "Gnome",
+          "say": "But I didn't crack. I told them nothing. They can't break me!"
+        },
+        {
+          "by": "you",
+          "say": "I'm sorry little man."
+        },
+        {
+          "by": "Gnome",
+          "say": "Don't be. I have the position of the stronghold!"
+        },
+        {
+          "by": "Gnome",
+          "say": "The y coordinate is 5."
+        },
+        {
+          "by": "you",
+          "say": "Well done."
+        },
+        {
+          "by": "Gnome",
+          "say": "Now leave before they find you and all is lost."
+        },
+        {
+          "by": "you",
+          "say": "Hang in there."
+        },
+        {
+          "by": "Gnome",
+          "say": "Go!"
+        },
+        {
+          "by": "you",
+          "say": "Are you OK?"
+        },
+        {
+          "by": "Gnome",
+          "say": "OK? Who's OK? Not me! Hee hee!"
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Gnome",
+          "say": "You can't see me, no one can. Monsters, demons, they're all around me!"
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Gnome",
+          "say": "They're dancing, all of them, hee hee."
+        },
+        {
+          "say": "He's clearly lost the plot."
+        },
+        {
+          "by": "you",
+          "say": "Do you have the coordinate for the Khazard stronghold?"
+        },
+        {
+          "by": "Gnome",
+          "say": "Who holds the stronghold?"
+        },
+        {
+          "by": "you",
+          "say": "What?"
+        },
+        {
+          "by": "Gnome",
+          "say": "More than me, less than our feet."
+        },
+        {
+          "by": "you",
+          "say": "You're mad."
+        },
+        {
+          "by": "Gnome",
+          "say": "More than we, and Khazard's men are beat."
+        },
+        {
+          "say": "The toll of war has affected his mind."
+        },
+        {
+          "by": "you",
+          "say": "I'll pray for you little man."
+        },
+        {
+          "by": "Gnome",
+          "say": "All day we pray in the hay, hee hee."
+        }
+      ],
       "list": [
         "Height coordinate: 4",
         "x coordinate: 3",
@@ -84,7 +405,36 @@
     },
     {
       "title": "Fire the ballista",
-      "text": "Go to the ballista by Commander Montai's camp and pick Fire. Enter the coordinates in the order the game asks for them. On a direct hit the front of the Khazard stronghold is reduced to rubble; if you miss you can simply fire again.",
+      "text": "Fire the ballista by Montai's camp. Pick the coordinates in the order asked:",
+      "options": [
+        "0004",
+        "0003",
+        "0005"
+      ],
+      "after": "A direct hit wrecks the front. If you miss, fire again.",
+      "dialogue": [
+        {
+          "say": "To fire the ballista you must first set the coordinates."
+        },
+        {
+          "by": "you",
+          "say": "0004"
+        },
+        {
+          "by": "you",
+          "say": "0003"
+        },
+        {
+          "by": "you",
+          "say": "0005"
+        },
+        {
+          "say": "You fire the ballista. The huge spear flies through the air..."
+        },
+        {
+          "say": "...and screams down directly into the Khazard stronghold. A deafening crash echoes over the battlefield as the front entrance is reduced to rubble."
+        }
+      ],
       "list": [
         "Height-coordinate: 0004",
         "X-coordinate: 0003",
@@ -95,25 +445,195 @@
     },
     {
       "title": "Take the orb from the stronghold",
-      "text": "Climb over the Crumbled wall on the south side of the Khazard stronghold. The Khazard commander attacks you. Go up to the first floor, open the chest and search it to find the Orb of protection. The commander attacks again if he is nearby.",
+      "text": "Climb the Crumbled wall on the stronghold's south side. Go upstairs, open the chest and search it for the Orb of protection.",
+      "warn": "The Khazard commander attacks when you climb in and at the chest.",
+      "dialogue": [
+        {
+          "say": "The wall has been reduced to rubble. It should be possible to climb over the remains."
+        },
+        {
+          "say": "You search the chest. Inside you find the gnomes' stolen orb of protection."
+        }
+      ],
       "loc": "chestclosed_khazard",
       "stage": "5"
     },
     {
       "title": "Return the orb to King Bolren",
-      "text": "Take the Orb of protection back to King Bolren (Elkoy at the maze entrance will take you to the village). Khazard's men have raided the village and taken the other two orbs north of the stronghold. Pick \"I will find the warlord and bring back the orbs.\" He keeps the first orb and Elkoy leads you out of the maze.",
+      "text": "Take the orb to King Bolren. Pick:",
+      "options": [
+        "I will find the warlord and bring back the orbs."
+      ],
+      "after": "The other two orbs were stolen. He keeps this one.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have the orb."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Oh my... The misery, the horror!"
+        },
+        {
+          "by": "you",
+          "say": "King Bolren, are you OK?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "Thank you traveller, but it's too late. We're all doomed."
+        },
+        {
+          "by": "you",
+          "say": "What happened?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "They came in the night. I don't know how many, but enough."
+        },
+        {
+          "by": "you",
+          "say": "Who?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "Khazard troops. They slaughtered anyone who got in their way. Women, children, my wife."
+        },
+        {
+          "by": "you",
+          "say": "I'm sorry."
+        },
+        {
+          "by": "King Bolren",
+          "say": "They took the other orbs, now we are defenceless."
+        },
+        {
+          "by": "you",
+          "say": "Where did they take them?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "They headed north of the stronghold. A warlord carries the orbs."
+        },
+        {
+          "by": "you",
+          "say": "I will find the warlord and bring back the orbs."
+        },
+        {
+          "by": "King Bolren",
+          "say": "You are brave, but this task will be tough even for you. I wish you the best of luck. Once again you are our only hope."
+        },
+        {
+          "by": "King Bolren",
+          "say": "I will safeguard this orb and pray for your safe return. My assistant will guide you out."
+        },
+        {
+          "by": "Elkoy",
+          "say": "Good luck friend."
+        }
+      ],
       "npc": "king_bolren",
       "stage": "6"
     },
     {
       "title": "Kill the Khazard warlord",
-      "text": "Go north-west of the battlefield and find the Khazard warlord (level 112). Talking to him or attacking him starts the fight. When he dies you search his satchel and find the Orbs of protection. If they drop to the ground instead, pick them up.",
+      "text": "Find the Khazard warlord (level 112) north-west of the battlefield and kill him.",
+      "after": "You find the orbs in his satchel.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "You there, stop!"
+        },
+        {
+          "by": "Khazard warlord",
+          "say": "Go back to your pesky little green friends."
+        },
+        {
+          "by": "you",
+          "say": "I've come for the orbs."
+        },
+        {
+          "by": "Khazard warlord",
+          "say": "You're out of your depth traveller. These orbs are part of a much larger picture."
+        },
+        {
+          "by": "you",
+          "say": "They're stolen goods, now give them here!"
+        },
+        {
+          "by": "Khazard warlord",
+          "say": "Ha, you really think you stand a chance? I'll crush you."
+        },
+        {
+          "say": "As the warlord falls to the ground, a ghostly vapour floats upwards from his battle worn armour. Out of sight you hear a shrill scream in the still air of the valley. You search his satchel and find the orbs of protection."
+        }
+      ],
       "npc": "khazard_warlord",
       "stage": "7"
     },
     {
       "title": "Give the orbs to King Bolren",
-      "text": "Take the Orbs of protection back to King Bolren and talk to him. The gnomes chant as he places the orbs in the branches of the Spirit Tree, and he gives you a Gnome amulet.",
+      "text": "Take the orbs back to King Bolren and talk to him.",
+      "after": "The orbs return to the tree. He gives you an amulet.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Bolren, I have returned."
+        },
+        {
+          "by": "King Bolren",
+          "say": "You made it back! Do you have the orbs?"
+        },
+        {
+          "by": "you",
+          "say": "I have them here."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Hooray, you're amazing. I didn't think it was possible but you've saved us."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Once the orbs are replaced we will be safe once more. We must begin the ceremony immediately."
+        },
+        {
+          "by": "you",
+          "say": "What does the ceremony involve?"
+        },
+        {
+          "by": "King Bolren",
+          "say": "The spirit tree has looked over us for centuries. Now we must pay our respects."
+        },
+        {
+          "say": "The gnomes begin to chant. Meanwhile, King Bolren holds the orbs of protection out in front of him."
+        },
+        {
+          "say": "The orbs of protection come to rest gently in the branches of the ancient spirit tree."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Now at last my people are safe once more. We can live in peace again."
+        },
+        {
+          "by": "you",
+          "say": "I'm pleased I could help."
+        },
+        {
+          "by": "King Bolren",
+          "say": "You are modest brave traveller."
+        },
+        {
+          "by": "King Bolren",
+          "say": "Please, for your efforts take this amulet. It's made from the same sacred stone as the orbs of protection. It will help keep you safe on your journeys."
+        },
+        {
+          "by": "you",
+          "say": "Thank you King Bolren."
+        },
+        {
+          "by": "King Bolren",
+          "say": "The tree has many other powers, some of which I cannot reveal. As a friend of the gnome people, I can now allow you to use the tree's magic to teleport to other trees grown from related seeds."
+        }
+      ],
       "npc": "king_bolren",
       "stage": "8"
     }

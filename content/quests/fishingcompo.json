@@ -50,37 +50,236 @@
   "steps": [
     {
       "title": "Talk to the Mountain Dwarf",
-      "text": "Talk to the Dwarf by the stairs at either end of the White Wolf Mountain tunnel. Choose \"I was just wondering what was down those stairs?\", then \"Why not?\", then \"If you were my friend I wouldn't mind.\", then \"Well, let's be friends!\", then \"And how am I meant to do that?\". He explains the dwarves want the Hemenster fishing trophy. Choose \"Fortunately I'm alright at fishing!\" and he gives you a fishing competition pass.",
+      "text": "Talk to the Dwarf by the stairs at either end of the White Wolf Mountain tunnel. Pick:",
+      "options": [
+        "I was just wondering what was down those stairs?",
+        "Why not?",
+        "If you were my friend I wouldn't mind.",
+        "Well, let's be friends!",
+        "And how am I meant to do that?",
+        "Fortunately I'm alright at fishing!"
+      ],
+      "after": "He gives you a fishing competition pass.",
+      "dialogue": [
+        {
+          "by": "Mountain Dwarf",
+          "say": "Hmmph. What do you want?"
+        },
+        {
+          "by": "you",
+          "say": "I was just wondering what was down those stairs?"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "You can't go down there!"
+        },
+        {
+          "by": "you",
+          "say": "Why not?"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "This is the home of the Mountain Dwarves. How would you like it if I wanted to take a shortcut through your home?"
+        },
+        {
+          "by": "you",
+          "say": "If you were my friend I wouldn't mind."
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Yes, but I don't even know you."
+        },
+        {
+          "by": "you",
+          "say": "Well, let's be friends!"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "I don't make friends easily. People need to earn my trust first."
+        },
+        {
+          "by": "you",
+          "say": "And how am I meant to do that?"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "My, we are the persistent one aren't we?"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Well, there's a certain gold artefact we're after. We dwarves are big fans of gold! This artefact is the first prize at the Hemenster fishing competition."
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Fortunately we have acquired a pass to enter that competition..."
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Unfortunately Dwarves don't make good fishermen."
+        },
+        {
+          "by": "you",
+          "say": "Fortunately I'm alright at fishing!"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Okay, I entrust you with our competition pass. Go to Hemenster and do us proud!"
+        }
+      ],
       "npc": "tunnel_dwarf",
       "stage": "0"
     },
     {
       "title": "Ask Grandpa Jack for hints",
-      "text": "This is optional but explains the trick. Talk to Grandpa Jack in his house near Hemenster and choose \"Are you entering the fishing competition?\", then \"I don't suppose you could give me any hints?\" He tells you that big carp live by the outflow pipes and bite on red vine worms from McGrubor's Wood.",
+      "text": "Optional, but it explains the trick. Talk to Grandpa Jack in his house near Hemenster and pick:",
+      "options": [
+        "Are you entering the fishing competition?",
+        "I don't suppose you could give me any hints?"
+      ],
+      "after": "Big carp by the pipes bite on red vine worms.",
+      "dialogue": [
+        {
+          "by": "Grandpa Jack",
+          "say": "Hello young man/lady! Come to visit old Grandpa Jack? I can tell ye stories for sure. I used to be the best fisherman these parts have seen!"
+        },
+        {
+          "by": "you",
+          "say": "Are you entering the fishing competition?"
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "Ah... the Hemenster fishing competition..."
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "I know all about that... I won that four years straight! I'm too old for that lark now though..."
+        },
+        {
+          "by": "you",
+          "say": "I don't suppose you could give me any hints?"
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "Well, you sometimes get these really big fish in the water just by the outflow pipes."
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "I think they're some kind of carp..."
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "Try to get a spot round there. The best sort of bait for them is red vine worms."
+        },
+        {
+          "by": "Grandpa Jack",
+          "say": "I used to get those from McGrubor's wood, north of here. Just dig around in the red vines up there."
+        }
+      ],
       "npc": "grandpa_jack",
       "stage": "1"
     },
     {
       "title": "Dig up red vine worms",
-      "text": "McGrubor's Wood is north of Hemenster. The Forester won't let you through the gate, so squeeze through the loose railing in the fence instead. Dig among the red vines with a spade in your inventory to find red vine worms. Get a few.",
+      "text": "Squeeze through the loose railing into McGrubor's Wood, north of Hemenster. Dig in the red vines with a spade for a few red vine worms.",
       "loc": "mcgruborlooserailing",
       "stage": "1"
     },
     {
       "title": "Enter the competition",
-      "text": "Go to the gate of the Hemenster fishing competition and show Morris your pass. Inside, talk to Bonzo and choose \"I'll enter the competition please.\" Pay the 5 coins. Bonzo puts you in the spot by the willow tree and the Sinister Stranger by the pipes.",
+      "text": "Show Morris your pass at the competition gate. Inside, talk to Bonzo, pick the option below and pay 5 coins. Pick:",
+      "options": [
+        "I'll enter the competition please."
+      ],
+      "after": "You get the willow spot; the Stranger gets the pipes.",
+      "dialogue": [
+        {
+          "by": "Morris",
+          "say": "Competition pass please."
+        },
+        {
+          "say": "You show Morris your pass."
+        },
+        {
+          "by": "Morris",
+          "say": "Move on through."
+        },
+        {
+          "by": "Bonzo",
+          "say": "Roll up, roll up!"
+        },
+        {
+          "by": "Bonzo",
+          "say": "Enter the great Hemenster fishing competition!"
+        },
+        {
+          "by": "Bonzo",
+          "say": "Only 5gp entrance fee!"
+        },
+        {
+          "by": "you",
+          "say": "I'll enter the competition please."
+        },
+        {
+          "by": "Bonzo",
+          "say": "Marvelous!"
+        },
+        {
+          "say": "You pay Bonzo 5 coins."
+        },
+        {
+          "by": "Bonzo",
+          "say": "Ok, we've got all the fishermen! It's time to roll!"
+        },
+        {
+          "by": "Bonzo",
+          "say": "Ok, nearly everyone is in their place already. You fish in the spot by the willow tree, and the Sinister Stranger, you fish by the pipes."
+        },
+        {
+          "say": "Your fishing competition spot is beside the willow tree."
+        }
+      ],
       "npc": "bonzo",
       "stage": "1"
     },
     {
       "title": "Stash the garlic in the pipe",
-      "text": "Before you catch any fish, use your garlic on the outflow pipe. The Sinister Stranger can't stand the smell and moves to the willow tree spot, and Bonzo tells you to take the spot beside the pipes. (If you put the garlic in the pipe before paying Bonzo, this happens as soon as he hands out places.)",
+      "text": "Use your garlic on the outflow pipe. The Sinister Stranger moves off and Bonzo gives you the spot by the pipes.",
+      "warn": "Do this before you catch any fish. After your first catch the garlic no longer moves him.",
+      "dialogue": [
+        {
+          "by": "A Sinister Stranger",
+          "say": "Arrgh! WHAT is that GHASTLY smell??? I think I will move over here instead..."
+        },
+        {
+          "by": "Bonzo",
+          "say": "Hmm. You'd better go and take the area by the pipes then."
+        },
+        {
+          "say": "Your fishing competition spot is now beside the pipes."
+        }
+      ],
       "loc": "garlicpipe",
       "stage": "2"
     },
     {
       "title": "Catch a giant carp",
-      "text": "Fish at the spot beside the pipes with your fishing rod and red vine worms in your inventory. Red vine worms are used before ordinary bait, and at this spot they catch a giant carp. After three catches, or whenever you talk to Bonzo after catching a fish, Bonzo takes your catch. If it includes a giant carp you win and are given the Hemenster fishing trophy.",
+      "text": "Fish by the pipes with your rod and red vine worms to catch giant carp. After three catches Bonzo judges and gives you the trophy.",
+      "dialogue": [
+        {
+          "by": "Bonzo",
+          "say": "Okay folks, time's up! Let's see who caught the biggest fish!"
+        },
+        {
+          "say": "You hand over your catch."
+        },
+        {
+          "by": "Bonzo",
+          "say": "We have a new winner! The heroic-looking person who was fishing by the pipes has caught the biggest carp I've seen since Grandpa Jack used to compete!"
+        },
+        {
+          "say": "You are given the Hemenster fishing trophy!"
+        }
+      ],
       "at": [
         2637,
         3444,
@@ -90,7 +289,32 @@
     },
     {
       "title": "Take the trophy to the dwarf",
-      "text": "Go back to the Dwarf at the tunnel and give him the trophy when he asks if you have won.",
+      "text": "Take the trophy back to the Dwarf at the tunnel and talk to him.",
+      "dialogue": [
+        {
+          "by": "Mountain Dwarf",
+          "say": "Have you won yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes I have!"
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Well done! So where is the trophy?"
+        },
+        {
+          "by": "you",
+          "say": "I have it right here!"
+        },
+        {
+          "say": "You give the trophy to the dwarf."
+        },
+        {
+          "by": "Mountain Dwarf",
+          "say": "Okay, we will let you in now."
+        }
+      ],
       "npc": "tunnel_dwarf",
       "stage": "4",
       "at": [

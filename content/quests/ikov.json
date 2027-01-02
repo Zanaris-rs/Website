@@ -2,7 +2,7 @@
   "id": "ikov",
   "summary": "Lucien, a stranger at the Flying Horse Inn in Ardougne, is looking for a hero to fetch the Staff of Armadyl from the deserted Temple of Ikov near Hemenster. He warns that a dangerous monster lives in the temple and can only be killed with a weapon of ice.",
   "start": {
-    "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne and choose \"I'm a mighty hero!\"",
+    "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne.",
     "npc": "ikov_lucien1"
   },
   "requirements": {
@@ -62,13 +62,68 @@
   "steps": [
     {
       "title": "Accept Lucien's mission",
-      "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne. Choose \"I'm a mighty hero!\", then \"That sounds like a laugh!\" (you can ask the other questions first). He gives you his Pendant, without which you cannot enter the Chamber of Fear, and says he will wait at his small holding in the forest north of Varrock.",
+      "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne and pick:",
+      "options": [
+        "I'm a mighty hero!",
+        "That sounds like a laugh!"
+      ],
+      "after": "He gives you his pendant and leaves for Varrock.",
+      "dialogue": [
+        {
+          "by": "Lucien",
+          "say": "I seek a hero to go on an important mission!"
+        },
+        {
+          "by": "you",
+          "say": "I'm a mighty hero!"
+        },
+        {
+          "by": "you",
+          "say": "I am a mighty hero!"
+        },
+        {
+          "by": "Lucien",
+          "say": "I require the Staff of Armadyl. It is in the deserted Temple of Ikov, near Hemenster, north east of here."
+        },
+        {
+          "by": "Lucien",
+          "say": "Take care hero! There is a dangerous monster somewhere in the temple!"
+        },
+        {
+          "by": "you",
+          "say": "That sounds like a laugh!"
+        },
+        {
+          "by": "Lucien",
+          "say": "It's not as easy as it sounds. The monster can only be killed with a weapon of ice. There are many other dangers."
+        },
+        {
+          "by": "you",
+          "say": "I'm up for it!"
+        },
+        {
+          "by": "Lucien",
+          "say": "Take this pendant. Without it you will not be able to enter the Chamber of Fear."
+        },
+        {
+          "say": "Lucien has given you a pendant!"
+        },
+        {
+          "by": "Lucien",
+          "say": "I cannot stay here much longer."
+        },
+        {
+          "by": "Lucien",
+          "say": "I will be in the forest north of Varrock. I have a small holding up there."
+        }
+      ],
       "npc": "ikov_lucien1",
       "stage": "0"
     },
     {
       "title": "Fetch the boots of lightness",
-      "text": "Go to the Temple of Ikov north-east of Hemenster and climb down the trapdoor. Light a candle or other light source and go down the dark stairs; without a light you only get a few steps before turning back. Pick up the Boots of lightness on the lower level, then climb back up the stairs.",
+      "text": "Climb down the trapdoor in the Temple of Ikov, north-east of Hemenster. Go down the dark stairs and pick up the Boots of lightness.",
+      "warn": "Carry a lit candle or other light, or you turn back at the foot of the stairs.",
       "at": [
         2654,
         9767,
@@ -78,7 +133,8 @@
     },
     {
       "title": "Cross the lava bridge for the lever",
-      "text": "Wear the boots of lightness and bank or drop everything heavy: the bridge over the lava collapses unless your total weight is below zero. If it gives way you fall into the lava for 20 damage. Cross the bridge, pick up the Lever on the far side, and cross back.",
+      "text": "Cross the bridge over the lava, pick up the Lever on the far side and cross back.",
+      "warn": "Wear the boots of lightness and bank everything heavy first. Unless you weigh less than nothing, the bridge drops you in the lava for 20 damage.",
       "at": [
         2637,
         9819,
@@ -88,13 +144,27 @@
     },
     {
       "title": "Mend the lever and open the south gate",
-      "text": "Use the Lever on the lever bracket south-east of the start and pull it. You hear hidden machinery, and the south gate now opens for you.",
+      "text": "Use the Lever on the lever bracket south-east of the start, then pull it. The south gate now opens.",
+      "warn": "Pull it straight away: the fitted lever is gone again after about two minutes.",
+      "dialogue": [
+        {
+          "say": "You fit the lever into the bracket."
+        },
+        {
+          "say": "You hear the clunking of some hidden machinery."
+        }
+      ],
       "loc": "ikov_leverbracket",
       "stage": "10"
     },
     {
       "title": "Find ice arrows",
-      "text": "Go through the south gate into the Ice Cavern, full of ice spiders. Open the closed chests and search them: only one of them holds ice arrows at a time, giving 1 to 5 arrows, after which they turn up in a different chest. Keep searching until you have enough to kill the Fire Warrior.",
+      "text": "Go through the south gate into the Ice Cavern and search the chests. One chest at a time holds 1 to 5 ice arrows; then they move.",
+      "dialogue": [
+        {
+          "say": "You found some ice arrows!"
+        }
+      ],
       "at": [
         2719,
         9838,
@@ -104,13 +174,20 @@
     },
     {
       "title": "Disable the trap and pull the lever",
-      "text": "Wear Lucien's Pendant and open the north gate into the Chamber of Fear; without the pendant a great terror drives you back. Find the lever and use Search for traps on it (this needs 42 Thieving) to disable the trap. Then pull it. Pulling it with the trap still armed drops you through a trapdoor for 20 damage.",
+      "text": "Wear Lucien's Pendant and go through the north gate into the Chamber of Fear. Search the lever for traps (42 Thieving), then pull it.",
+      "warn": "Pull it before you disable the trap and you drop through a trapdoor for 20 damage.",
+      "dialogue": [
+        {
+          "say": "You find a trap on the lever! You disable the trap."
+        }
+      ],
       "loc": "ikov_traplever",
       "stage": "10-20"
     },
     {
       "title": "Kill the Fire Warrior of Lesarkus",
-      "text": "The door beside the lever now opens. Go on to the next door: when you try to open it the Fire Warrior of Lesarkus appears, says \"You will not pass!\" and blasts you back. Wield your yew bow and ice arrows and kill it. Melee, magic and other arrows do nothing. The kill only counts once you have pulled the lever.",
+      "text": "Go through the door by the lever and try the next one. The Fire Warrior of Lesarkus appears: kill it with a yew bow and ice arrows.",
+      "warn": "Only ice arrows hurt it. Melee, magic and other arrows do nothing.",
       "npc": "ikov_firewarrior",
       "stage": "30",
       "at": [
@@ -121,13 +198,75 @@
     },
     {
       "title": "Help Winelda",
-      "text": "Go through the Fire Warrior's door. Lava blocks the way on, but the witch Winelda offers help: choose \"Yes I do!\" (or \"Yes we do!\"). She wants 20 limpwurt roots for her pot. Give her all 20 at once and she teleports you across the lava. Later she will teleport you again whenever you ask.",
+      "text": "Go through the Fire Warrior's door and talk to the witch Winelda by the lava. Pick:",
+      "options": [
+        "Yes I do!"
+      ],
+      "after": "Bring her 20 limpwurt roots and she teleports you over.",
+      "dialogue": [
+        {
+          "by": "Winelda",
+          "say": "Hehe! We see you're in a pickle!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Wants to be getting over the nasty lava do we?"
+        },
+        {
+          "by": "you",
+          "say": "Yes I do!"
+        },
+        {
+          "by": "Winelda",
+          "say": "I'm knowing some magic trickesses! I could get over easy as that!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Don't tell them! They always come! They pester poor Winelda!"
+        },
+        {
+          "by": "you",
+          "say": "If you're such a great witch, get me over!"
+        },
+        {
+          "by": "Winelda",
+          "say": "See! They pester Winelda!"
+        },
+        {
+          "by": "you",
+          "say": "I can do something for you!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Good! Don't pester! Help!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Get Winelda 20 limpwurt roots for my pot."
+        },
+        {
+          "by": "Winelda",
+          "say": "Then we shows them some magic!"
+        },
+        {
+          "by": "you",
+          "say": "I've got you the limpwurt roots!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Good! Good! My potion is nearly ready! Bubble, bubble, toil and trouble!"
+        },
+        {
+          "by": "Winelda",
+          "say": "Now we shows them ours magic! Hold on tight!"
+        }
+      ],
       "npc": "ikov_winelda",
       "stage": "40-50"
     },
     {
       "title": "Reach the Staff of Armadyl",
-      "text": "Beyond the lava are the Guardians of Armadyl and the Staff of Armadyl. Now decide whose side you are on. A Shiny key lies in the temple; it opens a locked door on the surface north of the temple, by McGrubor's Wood, whose ladder leads straight down to the guardians, handy for later trips.",
+      "text": "Across the lava are the Guardians of Armadyl and the Staff of Armadyl: choose a side. A Shiny key here opens a shortcut door by McGrubor's Wood.",
       "at": [
         2638,
         9906,
@@ -137,13 +276,128 @@
     },
     {
       "title": "Lucien's ending: take the staff",
-      "text": "Pick up the Staff of Armadyl. Any guardian within five squares who can see you shouts \"That is not thine to take!\" and attacks, and the guardians will not let you talk your way out while you carry it, so be ready to fight or take it out of their sight. Then take the staff to Lucien at his house in the forest north of Varrock (on a members' world), and choose \"Yes! Here it is.\"",
+      "text": "Pick up the Staff of Armadyl. Take it to Lucien's house in the forest north of Varrock, on a members' world, and pick:",
+      "warn": "A guardian within five squares who sees you reach for the staff attacks, and you do not get it. Kill them or take it unseen.",
+      "options": [
+        "Yes! Here it is."
+      ],
+      "after": "Lucien takes the staff, and the quest is done.",
+      "dialogue": [
+        {
+          "by": "Lucien",
+          "say": "Have you got the Staff of Armadyl yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes! Here it is."
+        },
+        {
+          "say": "You give Lucien the Staff of Armadyl."
+        },
+        {
+          "by": "Lucien",
+          "say": "Muhahahhahahaha!"
+        },
+        {
+          "by": "Lucien",
+          "say": "I can feel the power of the staff running through me! I will be more powerful and they shall bow down to me!"
+        },
+        {
+          "by": "Lucien",
+          "say": "I suppose you want your reward? I shall grant you much power!"
+        }
+      ],
       "npc": "ikov_lucien2",
       "stage": "60"
     },
     {
       "title": "Armadyl's ending: side with the guardians",
-      "text": "Take off Lucien's Pendant and do not pick up the staff, or the guardians attack. Talk to a Guardian of Armadyl. Choose \"What are your kind and what are you doing here?\", \"Who are the Mahjarrat?\", \"Did you say Lucien?\", then \"You're right, it's time for my yearly bath.\" After the holy water, choose \"Ok! I'll help!\" The guardian gives you the Pendant of Armadyl. (\"I seek the Staff of Armadyl.\" followed by \"Lucien will give me a grand reward for it!\" also leads to the bath. Any other answer at those points makes the guardians attack.)",
+      "text": "Talk to a Guardian of Armadyl and pick:",
+      "warn": "Take off Lucien's Pendant and leave the staff alone, or they attack. Calling them fools back or refusing to help also starts a fight.",
+      "options": [
+        "What are your kind and what are you doing here?",
+        "Who are the Mahjarrat?",
+        "Did you say Lucien?",
+        "You're right, it's time for my yearly bath.",
+        "Ok! I'll help!"
+      ],
+      "after": "The guardian gives you the Pendant of Armadyl.",
+      "dialogue": [
+        {
+          "by": "Guardian of Armadyl",
+          "say": "Thou hast ventured deep into the tunnels, you have reached the temple of our master. It is many ages since a pilgrim has come here."
+        },
+        {
+          "by": "you",
+          "say": "What are your kind and what are you doing here?"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "We are the Guardians of Armadyl. We have kept the temple safe for many ages. The evil in the dungeons seek what lies here. The Mahjarrat are the worse."
+        },
+        {
+          "by": "you",
+          "say": "Who are the Mahjarrat?"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "They are ancient and powerful beings! They are very evil! It is said that they once dominated this plane of existence, Zamorak was supposedly of their blood. They are far fewer in number now."
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "Some still have presence in this world in their liche forms. Mahjarrat such as Lucien and Azzanadra would become very powerful if they came into possession of the Staff of Armadyl."
+        },
+        {
+          "by": "you",
+          "say": "Did you say Lucien?"
+        },
+        {
+          "by": "you",
+          "say": "Did you say Lucien? It was Lucien that asked me to get the staff!"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "You are a fool to be working for Lucien! Your soul must be cleansed to save you!"
+        },
+        {
+          "by": "you",
+          "say": "You're right, it's time for my yearly bath."
+        },
+        {
+          "say": "The guardian splashes holy water over you."
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "You have been cleansed!"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "Lucien must not get hold of the staff! He would become too powerful!"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "Hast thou come across the undead necromancer? It was he that raised an army of the undead against Varrock a generation ago. If you know where he is you can help us defeat him."
+        },
+        {
+          "by": "you",
+          "say": "Ok! I'll help!"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "So he is close by?"
+        },
+        {
+          "by": "you",
+          "say": "Yes!"
+        },
+        {
+          "by": "Guardian of Armadyl",
+          "say": "He must be gaining in power again. If you can defeat him he will be banished from this plane for a while. You will need this pendant to attack him."
+        },
+        {
+          "say": "The guardian has given you a pendant."
+        }
+      ],
       "list": [
         "What are your kind and what are you doing here?",
         "Who are the Mahjarrat?",
@@ -156,7 +410,15 @@
     },
     {
       "title": "Armadyl's ending: kill Lucien",
-      "text": "On a members' world, wear the Pendant of Armadyl and go to Lucien's house north of Varrock. Attack and kill Lucien (level 14). Without the pendant he says he is your friend and you decide not to attack. He vows to reappear in the north, and the quest is complete.",
+      "text": "On a members' world, go to Lucien's house north of Varrock. Attack and kill Lucien (level 14).",
+      "warn": "Wear the Pendant of Armadyl, or he talks you out of attacking him.",
+      "after": "He vows to return, and the quest is done.",
+      "dialogue": [
+        {
+          "by": "Lucien",
+          "say": "You have defeated me for now! I shall reappear in the North!"
+        }
+      ],
       "npc": "ikov_lucien2",
       "stage": "70"
     }

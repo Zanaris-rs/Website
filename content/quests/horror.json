@@ -41,52 +41,117 @@
   "steps": [
     {
       "title": "Talk to Larrissa",
-      "text": "Talk to Larrissa outside the lighthouse and agree to help.",
+      "text": "Talk to Larrissa outside the lighthouse. Pick:",
+      "options": ["With what?", "But how can I help?", "Okay, I'll help!"],
+      "after": "She needs her spare key and the bridge mended.",
+      "dialogue": [
+        { "by": "you", "say": "Hello there." },
+        { "by": "Larrissa", "say": "Oh, thank Armadyl! I am in such a worry... please help me!" },
+        { "by": "you", "say": "With what?" },
+        { "by": "Larrissa", "say": "Oh... it is terrible... horrible... My boyfriend lives here in this lighthouse, but I haven't seen him the last few days! I think something terrible has happened!" },
+        { "by": "Larrissa", "say": "Look, you can see for yourself that the light has gone out, and the front door is locked up tight! He would NEVER do that!" },
+        { "by": "Larrissa", "say": "With the light off this coastline is terribly dangerous to ships! And to lock the front door so that nobody can turn the light back on?" },
+        { "by": "you", "say": "Maybe he just went on holiday or something? Must be pretty boring living in a lighthouse." },
+        { "by": "Larrissa", "say": "That is terribly irresponsible! He is far too thoughtful for that! He would never leave it unattended! He would also never leave without telling me!" },
+        { "by": "Larrissa", "say": "Please, I know something terrible has happened to him... I can sense it! Please... please help me adventurer!" },
+        { "by": "you", "say": "But how can I help?" },
+        { "by": "Larrissa", "say": "Well, we have to do something to get the lighthouse working again! Also, as you may have noticed, the storm that knocked the bridge out" },
+        { "by": "Larrissa", "say": "has trapped me on this causeway! You seem to have got here okay somehow, so if you could go and visit my cousin and get the spare key I left him," },
+        { "by": "Larrissa", "say": "as well as fix the bridge enough so that I can go and speak to my family in Rellekka and tell them whats happened, I will be eternally grateful!" },
+        { "by": "you", "say": "Okay, I'll help!" },
+        { "by": "Larrissa", "say": "OH! THANK YOU SO MUCH! I know my darling would never have left with the lighthouse lights off and without even telling me where he's gone!" }
+      ],
       "list": ["With what?", "But how can I help?", "Okay, I'll help!"],
       "npc": "horror_girlfriend_prequest",
       "stage": "0"
     },
     {
       "title": "Get the spare key from Gunnjorn",
-      "text": "Larrissa's cousin Gunnjorn runs the agility course at the Barbarian Outpost. Talk to him with a free inventory slot and he hands over the Lighthouse key. If you lose it before the door is unlocked, he gives you another.",
+      "text": "Talk to Larrissa's cousin Gunnjorn at the Barbarian Outpost agility course.",
+      "warn": "Have a free inventory slot, or he cannot give you the key.",
+      "after": "He gives you the key, and another if you lose it.",
+      "dialogue": [
+        { "by": "Gunnjorn", "say": "Haha welcome to my obstacle course. Have fun, but remember this isn't a child's playground. People have died here." },
+        { "by": "you", "say": "Hi, are you called Gunnjorn?" },
+        { "by": "Gunnjorn", "say": "Why, indeed I am. I own this agility course, it can be very dangerous!" },
+        { "by": "you", "say": "Yeah, that's great. Anyway, I understand you have a cousin named Larrissa who gave you a key...?" },
+        { "by": "Gunnjorn", "say": "Yes, she did! How do you know of this? She said she probably wouldn't need it, but gave it to me for safe keeping just in case." },
+        { "by": "you", "say": "Well, something has happened at the lighthouse, and she has been locked out. I need you to give me her key." },
+        { "by": "Gunnjorn", "say": "Sure. Here you go." }
+      ],
       "npc": "gunnjorn",
       "stage": "1"
     },
     {
       "title": "Mend the bridge",
-      "text": "Go to the broken bridge on the way from the lighthouse to Rellekka. Use a plank on each side of the Broken bridge, with a hammer and at least four nails in your inventory each time. Each side uses one plank and four nails.",
+      "text": "At the broken bridge between the lighthouse and Rellekka, use a plank on each side. Each needs a hammer and four nails.",
+      "dialogue": [
+        { "say": "You create half a makeshift walkway out of the plank." },
+        { "say": "You have now made a makeshift walkway over the bridge." }
+      ],
       "loc": "horror_broken_bridge_left_spot",
       "stage": "1"
     },
     {
       "title": "Unlock the lighthouse",
-      "text": "Use the Lighthouse key on the lighthouse Doorway (or simply walk through it with the key) to unlock it; the key is used up. Once the bridge is mended, walk through the Doorway to go inside. Larrissa follows you in.",
+      "text": "Use the Lighthouse key on the lighthouse Doorway to unlock it. With the bridge mended, walk in; Larrissa follows.",
       "loc": "horror_lighthouse_doorway",
       "stage": "1"
     },
     {
       "title": "Repair the light",
-      "text": "Climb the Staircase to the top of the lighthouse. Use the Swamp tar on the Lighting mechanism first, then light it with your Tinderbox, and use the Molten glass on it to mend the lens (the glass can go in at any point). The tinderbox does nothing until the tar is on. If you are stuck, search the Bookcase on the first floor for the Lighthouse Manual, which explains all three repairs.",
+      "text": "Climb to the top. Use Swamp tar on the Lighting mechanism, light it with the Tinderbox, and mend the lens with Molten glass.",
+      "after": "Tar first: the tinderbox does nothing until then.",
       "list": ["Swamp tar", "Tinderbox", "Molten glass"],
       "loc": "horror_lighthouse_cog_broken",
       "stage": "2"
     },
     {
       "title": "Open the Strange wall",
-      "text": "Go back down to the ground floor and climb down the Iron ladder into the basement. A Strange wall blocks the way north. Use one of each of these on either of the two middle sections of the wall and confirm each time; they are lost. Studying the wall shows which slots are still empty. When all six are in you hear something move, and you can open the right-hand (eastern) section of the wall.",
+      "text": "Climb down the Iron ladder to the basement. Use each item on a middle section of the Strange wall and pick:",
+      "warn": "Everything you put in the wall is lost. Use a cheap weapon.",
+      "options": ["Yes"],
+      "after": "When all six are in, open the wall's eastern section.",
+      "dialogue": [
+        { "by": "you", "say": "I don't think I'll get that back if I put it in there." },
+        { "by": "you", "say": "Yes" }
+      ],
       "list": ["Fire rune", "Water rune", "Earth rune", "Air rune", "A stabbing or slashing weapon", "An arrow"],
       "loc": "horror_far_right_door",
       "stage": "4"
     },
     {
       "title": "Find Jossik and kill the Dagannoth",
-      "text": "Climb down the Iron ladder beyond the wall into the cavern and talk to Jossik, who is hurt. As you talk, a Dagannoth attacks. Kill it. If you leave, it is gone when you come back; talk to Jossik again to make it return.",
+      "text": "Climb down the Iron ladder beyond the wall and talk to Jossik. A Dagannoth attacks: kill it.",
+      "dialogue": [
+        { "by": "Jossik", "say": "*cough* Please... please help me... I think my leg is broken, and those creatures will be back any minute now!" },
+        { "by": "you", "say": "I guess you're Jossik then... What creatures are you talking about?" },
+        { "by": "Jossik", "say": "I... I do not know. I have never seen their like before!" },
+        { "by": "Jossik", "say": "I was searching for information about my uncle Silas, who vanished mysteriously from this lighthouse many months ago. I found the secret of that strange wall, and discovered that I could use it as a door, but when I" },
+        { "by": "Jossik", "say": "came down here I was attacked by..." },
+        { "by": "Jossik", "say": "Well, I do not know what they are, but they are very strong! They hurt me badly enough to trap me here, and I have been fearing for my life ever since!" },
+        { "by": "you", "say": "Don't worry, I'm here now. Larrissa was worried about you and asked for my help." },
+        { "by": "you", "say": "I'll go back upstairs and let her know that I've found you and that you're still alive, and then we can work out some way of getting you out of here, okay?" },
+        { "by": "Jossik", "say": "NO! No, you can't leave me now! Look! They're coming again! Do something!" }
+      ],
       "npc": "horror_lighthousekeeeper_injured",
       "stage": "4"
     },
     {
       "title": "Kill the Dagannoth mother",
-      "text": "That was only one of the young. The Dagannoth mother now appears. She changes colour every 18 seconds, and each colour can only be hurt by one kind of attack; anything else does no damage, but the damage you do stays between colours. She uses melee and ranged attacks, and switches to the other style if you pray against the one she is using. If you move too far away she disappears; talk to Jossik again to bring her back. Kill her in the cavern to finish the quest.",
+      "text": "Talk to Jossik again and the Dagannoth mother appears. Hit each colour with its attack type, as listed, and kill her in the cavern.",
+      "warn": "Stay close: if you move too far away she disappears.",
+      "after": "You are taken up to the lighthouse with a Rusty casket.",
+      "dialogue": [
+        { "by": "you", "say": "Okay, now that the creature's dead we can get you out of here." },
+        { "by": "Jossik", "say": "No... you do not understand..." },
+        { "by": "Jossik", "say": "That was not the creature that attacked me..." },
+        { "by": "Jossik", "say": "That was one of its babies..." },
+        { "by": "you", "say": "Okay, it's dead! Let's get out of here!" },
+        { "by": "Jossik", "say": "Yes, quickly, the mother might be dead, but it's children are not!" },
+        { "by": "Jossik", "say": "Follow me upstairs, I might be able to help you with that casket you found." },
+        { "by": "Jossik", "say": "Bring it to my library, it looks familiar somehow..." }
+      ],
       "list": [
         "White: wind spells",
         "Blue: water spells",
@@ -100,7 +165,24 @@
     },
     {
       "title": "Open the casket with Jossik (optional)",
-      "text": "You are taken back up to the lighthouse with a Rusty casket from the mother's body. Talk to Jossik on the first floor with it. He asks what the faint writing says: pick the god whose book you want, and when he asks if you are sure, pick the same god again. He opens the casket and gives you that god's damaged book.",
+      "text": "Talk to Jossik on the first floor with the Rusty casket. Pick the god whose book you want, twice:",
+      "options": ["Saradomin", "Saradomin"],
+      "after": "He opens the casket and gives you that god's damaged book.",
+      "dialogue": [
+        { "by": "you", "say": "I see you managed to escape from those monsters intact!" },
+        { "by": "Jossik", "say": "It seems I was not as injured as I thought I was after all! I must thank you again for all of your help! Now, about that casket you found on that monster's corpse..." },
+        { "by": "you", "say": "I have it here. You said you might be able to tell me something about it..." },
+        { "by": "Jossik", "say": "I can indeed! Here, let me have a closer look..." },
+        { "by": "Jossik", "say": "Yes! There is something written on it!" },
+        { "by": "Jossik", "say": "It is very faint however... Can you read it?" },
+        { "by": "you", "say": "Saradomin" },
+        { "by": "you", "say": "I think it says... Saradomin..." },
+        { "by": "Jossik", "say": "Are you sure? I mean, are you REALLY sure? Maybe you'd better look again..." },
+        { "by": "you", "say": "Saradomin" },
+        { "by": "you", "say": "Nope, it definitely says Saradomin." },
+        { "by": "Jossik", "say": "I think you're right! Hand it here, and let's see what's inside!" },
+        { "by": "Jossik", "say": "Wow! It's a Holy Book of Saradomin! I thought these things had all vanished! Well, it's all yours, I hope you appreciate it." }
+      ],
       "list": ["Saradomin", "Zamorak", "Guthix"],
       "npc": "horror_lighthousekeeeper_well",
       "stage": "10"

@@ -15,87 +15,742 @@
   "steps": [
     {
       "title": "Talk to Sir Ceril",
-      "text": "Talk to Sir Ceril Carnillean and ask what is wrong. He tells you cultists stole a suit of armour and hide near a cave entrance in the forest south of the mansion. Agree to help.",
-      "list": ["What's wrong?", "Yes, of course, I'd be happy to help."],
+      "text": "Talk to Sir Ceril Carnillean in his mansion west of Ardougne Zoo. Pick:",
+      "options": [
+        "What's wrong?",
+        "Yes, of course, I'd be happy to help."
+      ],
+      "after": "He sends you to the cult's cave south of the mansion.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Blooming, thieving, weirdo cultists! Why don't they leave me alone? String 'em all up, that's what I say!"
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "It's those blooming cultists from the forest! Those freaks keep breaking into my house!"
+        },
+        {
+          "by": "you",
+          "say": "Have they taken much?"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "They first broke in months ago and stole a suit of armour. The strange thing is that they've broken in four more times since but taken nothing."
+        },
+        {
+          "by": "you",
+          "say": "And you are...?"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Why, I am Sir Ceril Carnillean! We really are quite a famous bloodline... who've played a vital role in the politics of Ardougne for many generations."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Perhaps you would be able to assist me in returning the stolen armour? For a modest cash reward of course!"
+        },
+        {
+          "by": "you",
+          "say": "Yes, of course, I'd be happy to help."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "That's very noble of you sirrah! I caught a glimpse of the thieves leaving but due to... uh.. yeah, my cold I was unable to give chase."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "They're some kind of crazy cult who dress all in black, and hang out near the cave entrance in the forest south of here."
+        },
+        {
+          "by": "you",
+          "say": "How do you know that?"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "My old butler, Higson, once followed them to their hideout there. Unfortunately the next night he died in his sleep."
+        },
+        {
+          "by": "you",
+          "say": "That's awful!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "No, it's ok. A replacement arrived the next day. He's been great - cooks an excellent broth!"
+        },
+        {
+          "by": "you",
+          "say": "Ok. I'll see what I can do."
+        }
+      ],
       "npc": "sir_ceril_carnillean",
       "stage": "0"
     },
     {
       "title": "Find Clivet",
-      "text": "Go south of the mansion into the forest and enter the cave. Inside, talk to Clivet, the cultist by the raft. He tells you there is more to the Carnilleans than meets the eye. Ask what he means to hear the cult's side; if you say you have heard enough, you can come back and talk to him again later.",
-      "list": ["What do you mean?"],
+      "text": "Enter the cave in the forest south of the mansion and talk to Clivet, the cultist by the raft. Pick:",
+      "options": [
+        "What do you mean?"
+      ],
+      "after": "He tells the cult's side and asks you to join.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Do you know the Carnilleans?"
+        },
+        {
+          "by": "Clivet",
+          "say": "You mind your business, I'll mind mine."
+        },
+        {
+          "by": "you",
+          "say": "Look, I KNOW you're hiding something. I've heard theres a cult hideout down here."
+        },
+        {
+          "by": "Clivet",
+          "say": "If you want to stay healthy you'll leave now."
+        },
+        {
+          "by": "you",
+          "say": "I have my orders."
+        },
+        {
+          "by": "Clivet",
+          "say": "So... that two faced cold hearted snob has made you fall for his propaganda eh?"
+        },
+        {
+          "by": "you",
+          "say": "Sir Ceril Carnillean is a man of honour!"
+        },
+        {
+          "by": "Clivet",
+          "say": "Is he now? Is he REALLY? There is a lot more to the Carnilleans than meets the eye you fool..."
+        },
+        {
+          "by": "Clivet",
+          "say": "And none of it is honourable."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Clivet",
+          "say": "The Carnillean home does not belong to them. The builder of the house was Lord Hazeel, one of the Mahjarrat followers of Zamorak. Many years ago there was a civil war"
+        },
+        {
+          "by": "Clivet",
+          "say": "in this land, and the hateful Saradominists declared war upon all Zamorakians who lived here. Lord Hazeel nobly would not repent his beliefs, and the Carnilleans harrassed"
+        },
+        {
+          "by": "Clivet",
+          "say": "Hazeel and his followers for many decades. One fateful night, under cover of darkness, they stormed his home in an angry mob torturing and butchering all loyal"
+        },
+        {
+          "by": "Clivet",
+          "say": "Zamorakians they encountered inside. The following morning, the Carnillean forefathers moved into the empty household and claimed it as their own."
+        },
+        {
+          "by": "Clivet",
+          "say": "They have grown fat on the hard work of Lord Hazeel ever since. Unluckily for them Lord Hazeel as a Mahjarrat had access to powers and enchantments they knew nothing"
+        },
+        {
+          "by": "Clivet",
+          "say": "about, and made preparations for his return when first they began to storm his home. Soon the day will come when he will return to wreak his vengeance upon the thieves!"
+        },
+        {
+          "by": "you",
+          "say": "The politics and histories of Ardougne do not concern me. I have been given a job and intend to see it through to the end."
+        },
+        {
+          "by": "Clivet",
+          "say": "Well then friend, perhaps I can offer you a different job then? Sooner or later Our master WILL return to this land; those faithful to him will be well rewarded."
+        },
+        {
+          "by": "Clivet",
+          "say": "Join our cult and assist us in his restoration, and you will be well rewarded; try and prevent his return and suffer the wrath of Zamorak and the Mahjarrat."
+        }
+      ],
       "npc": "clivet_hazeel_cultist",
       "stage": "2-3"
     },
     {
-      "title": "Choose a side",
-      "text": "Clivet explains that the mansion was built by Lord Hazeel, a Mahjarrat follower of Zamorak, and that the Carnilleans' ancestors murdered his followers and took it. He asks you to join the cult. This choice is final. To stay loyal to the Carnilleans, refuse: Clivet jumps on the raft and escapes into the sewers. To join the cult, ask what you would have to do and agree: he gives you poison to put in the family's food.",
-      "list": [
-        "Carnillean side: \"You're crazy, I'd never help you.\" (or \"So what would I have to do?\" then \"No. I won't do it.\")",
-        "Cult side: \"So what would I have to do?\" then \"Ok, count me in.\""
+      "title": "Carnillean side: refuse Clivet",
+      "text": "To stay loyal to the Carnilleans, turn Clivet down. Pick:",
+      "warn": "Your answer to Clivet is final: you cannot change sides afterwards.",
+      "options": [
+        "You're crazy, I'd never help you."
+      ],
+      "after": "He escapes down the sewer on the raft.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "You're crazy, I'd never help you."
+        },
+        {
+          "by": "Clivet",
+          "say": "Then you are a fool. Go back to your small minded mundane little life; you will never know the glories you could have tasted as one of us!"
+        },
+        {
+          "say": "The man jumps onto the raft and pushes off down into the sewer system."
+        }
       ],
       "npc": "clivet_hazeel_cultist",
       "stage": "3"
     },
     {
       "title": "Carnillean side: set the sewer valves",
-      "text": "The cult's hideout can only be reached by raft, and only when all five sewer valves in the forest south of the mansion are set correctly. Counting the valves from west to east, turn them: first valve right, second right, third left, fourth right, fifth right. If only some are right, the raft stops at an island part-way and any other raft takes you back to the start.",
+      "text": "Turn the five sewer valves in the forest south of the mansion, counting them from west to east:",
+      "after": "If any valve is wrong, the raft stops at an island.",
+      "dialogue": [
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the left. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        }
+      ],
       "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
       "loc": "sewervalve1",
       "stage": "4"
     },
     {
       "title": "Carnillean side: defeat Alomone",
-      "text": "Go back into the cave and board the raft. It carries you all the way to the end of the sewer passage. The cultists here turn on you. Talk to or attack Alomone, the cult leader, who gives away that Jones the butler is one of them. Kill him and pick up the Carnillean armour he drops.",
+      "text": "Board the raft in the cave to reach the hideout. Talk to Alomone, the cult leader, then kill him and pick up the armour he drops.",
+      "warn": "Bring a weapon and armour: the cultists in the hideout fight you.",
+      "dialogue": [
+        {
+          "say": "The raft washes up the sewer, past the islands until it reaches the end of the sewer passage."
+        },
+        {
+          "by": "Alomone",
+          "say": "How did YOU get in here?"
+        },
+        {
+          "by": "you",
+          "say": "I've come for the Carnillean family armour. Hand it over, or face the consequences."
+        },
+        {
+          "by": "Alomone",
+          "say": "I thought I made it clear to the butler you could not be allowed to interfere with our mission. The incompetent fool must be going soft."
+        },
+        {
+          "by": "you",
+          "say": "So the butler's part of your sordid little cult huh? Why is it ALWAYS the butler? I should have known..."
+        },
+        {
+          "by": "Alomone",
+          "say": "Well you won't live long enough to tell anyone! DIE!!!"
+        }
+      ],
       "npc": "alomone_hazeel_cultist",
       "stage": "4"
     },
     {
       "title": "Carnillean side: return the armour",
-      "text": "Take the armour back to the mansion and give it to Sir Ceril. If you talk to him on the ground floor he tells you to come upstairs, so go to the first floor and talk to him again there. When you accuse Jones, Ceril does not believe you: he gives you only 5 coins and a fake quest scroll, and gives Jones the rest. You need proof.",
+      "text": "Take the armour to Sir Ceril. On the ground floor he calls you upstairs, so talk to him again on the first floor.",
+      "after": "He pays you 5 coins and gives Jones the rest.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Ceril. How are you?"
+        },
+        {
+          "by": "you",
+          "say": "Look! I've recovered your armour!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Well done! I must say I am very impressed! Come on, hand it over."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Before we send you on your way with your payment, I'll just get Jones to whip you up a batch of his special broth."
+        },
+        {
+          "by": "you",
+          "say": "I'd rather not if it's all the same to you. I overheard the cultists talking, and apparently Jones is in league with them."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "W-what? RIGHT! You! Come with me upstairs! We're going to blooming well sort this out right now once and for all!"
+        },
+        {
+          "by": "you",
+          "say": "Look! I've recovered your armour!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Well done! I must say I am very impressed! Come on, hand it over."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Before we send you on your way with your payment, I'll just get Jones to whip you up a batch of his special broth."
+        },
+        {
+          "by": "you",
+          "say": "I'd rather not if it's all the same to you. I overheard the cultists talking, and apparently Jones is in league with them."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "W-what? RIGHT! You! We're going to blooming well sort this out right now once and for all!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Jones! This commoner says you had something to do with the theft of my armour. What do you have to say for yourself about that?"
+        },
+        {
+          "by": "Butler Jones",
+          "say": "It wasn't me m'lud. I am, as you know, a loyal servant."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Humph. Quite right too. I cannot fathom why this scoundrel would accuse you of such a crime without evidence to back up his accusations."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Right. I have decided. I have given my word as a nobleman to reward you for your efforts in retrieving my armour."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "but I must also compensate Jones for this terrible slander you have made against him."
+        },
+        {
+          "say": "Sir Ceril gives you 5 gold. Sir Ceril gives Jones 1995 gold."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Now take it and leave you scoundrel! And don't darken my doorstep again!"
+        },
+        {
+          "by": "Butler Jones",
+          "say": "Don't worry m'lud, this fool won't be bothering us any more."
+        },
+        {
+          "say": "Jones smirks at you. You are going to need more than words to prove Jones' treachery."
+        }
+      ],
       "npc": "sir_ceril_carnillean",
       "stage": "6"
     },
     {
       "title": "Carnillean side: find the evidence",
-      "text": "While Sir Ceril and Jones are both in the room on the first floor, open the cupboard there and search it. You find a bottle of poison and an amulet like the ones the thieves wore, and hand them to Ceril. Jones is taken away to jail and Ceril rewards you properly.",
+      "text": "Open the cupboard in the first-floor room and search it.",
+      "warn": "Sir Ceril and Jones must both be standing close to you when you search, or nothing comes of it.",
+      "after": "Jones goes to jail and Ceril rewards you.",
+      "dialogue": [
+        {
+          "say": "You search the cupboard thoroughly. You find a bottle of poison and a mysterious amulet. You pass your discovery on to Ceril."
+        },
+        {
+          "by": "you",
+          "say": "Ceril!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "What do you want now you scoundrel?"
+        },
+        {
+          "by": "you",
+          "say": "Look what I've found in the cupboard!"
+        },
+        {
+          "say": "You hand Ceril the bottle of poison."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "I... I don't believe it! Poison! JONES!"
+        },
+        {
+          "by": "Butler Jones",
+          "say": "You called m'lud?"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "JONES! Just WHAT is this POISON doing here???"
+        },
+        {
+          "by": "Butler Jones",
+          "say": "P-p-poison??? yeah... uh... well, hmm... Oh, it's for Killing rats."
+        },
+        {
+          "by": "Butler Jones",
+          "say": "Yes, that's right. Killing rats. I am but a loyal butler sir."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Rats eh? Yes, fair enough. Sorry to have doubted you old boy."
+        },
+        {
+          "by": "you",
+          "say": "Then how about this?"
+        },
+        {
+          "say": "You show Ceril the amulet from the cupboard."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Wh-what??? I've seen this amulet before... The thieves that broke in... One of them was wearing an identical amulet! Jones! I don't believe it!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Jones! We trusted you! We took you into our home!"
+        },
+        {
+          "by": "Butler Jones",
+          "say": "You senile old fool... It was all too easy! I should have killed you and your pathetic family weeks ago!"
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "To think we took you in and trusted you... and this is how you repay us..."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "GUARD!"
+        },
+        {
+          "say": "A Guard rushes into the house."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "Take him away. Attempted murder and burglary."
+        },
+        {
+          "by": "Butler Jones",
+          "say": "Don't think this is the last you have heard of me Ceril. You and your family will pay dearly for this. GLORY TO HAZEEL! ALL PRAISE ZAMORAK!"
+        },
+        {
+          "by": "Guard",
+          "say": "Now now. Come along quietly. There'll be no revenge where YOU'RE going - Port Sarim Jail."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "It looks like I am indebted to you sirrah!"
+        },
+        {
+          "by": "you",
+          "say": "No problem. We all make mistakes."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "But if it weren't for you... My whole family... we could have been... I apologise for my harshness before."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "the very least I can do is to reward you for your noble efforts, and to offer my sincerest apologies as a Lord and gentleman."
+        },
+        {
+          "by": "you",
+          "say": "Thank you Lord Ceril."
+        },
+        {
+          "by": "Ceril Carnillean",
+          "say": "No, no, thank YOU! Feel free to stop by anytime adventurer!"
+        }
+      ],
       "loc": "hazeelcbshut",
       "stage": "7"
     },
     {
+      "title": "Cult side: join the cult",
+      "text": "To join the cult instead, answer Clivet this way. Pick:",
+      "warn": "Your answer to Clivet is final: you cannot change sides afterwards.",
+      "options": [
+        "So what would I have to do?",
+        "Ok, count me in."
+      ],
+      "after": "He gives you poison for the family's food.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "So what would I have to do?"
+        },
+        {
+          "by": "Clivet",
+          "say": "You must prove your loyalty to our cause. Killing one of the Carnillean household should be sufficient proof of your dedication to resurrecting our master Lord Hazeel."
+        },
+        {
+          "by": "Clivet",
+          "say": "So what say you adventurer? Join our side against the Carnillean thieves?"
+        },
+        {
+          "by": "you",
+          "say": "Ok, count me in."
+        },
+        {
+          "by": "Clivet",
+          "say": "Excellent. It takes a rare character to see through the cursed Carnillean lies. I can tell you are a man/lady of exactly the right character to join the followers of Hazeel."
+        },
+        {
+          "by": "Clivet",
+          "say": "Here. Take this poison. Pour it into their food, and once the deed is done, return here and speak to me once more."
+        }
+      ],
+      "npc": "clivet_hazeel_cultist",
+      "stage": "3"
+    },
+    {
       "title": "Cult side: poison the family's food",
-      "text": "Go down the ladder to the kitchen in the basement of the mansion and use the poison on the range. It dissolves into the soup. It does not go to plan: the family dog, Scruffy, eats it instead.",
+      "text": "Go down to the kitchen in the mansion's basement and use the poison on the range.",
+      "after": "Scruffy, the family dog, eats it instead.",
+      "dialogue": [
+        {
+          "say": "You pour the poison into the hot pot. The poison dissolves into the soup."
+        }
+      ],
       "loc": "carnilleanrange",
       "stage": "4"
     },
     {
       "title": "Cult side: report to Clivet",
-      "text": "Go back to the cave and talk to Clivet. He gives you the Mark of Hazeel, an amulet whose design shows how to set the five sewer valves in the forest. Counting the valves from west to east, turn them: first valve right, second right, third left, fourth right, fifth right.",
+      "text": "Go back to the cave and talk to Clivet for the Mark of Hazeel. Then turn the five sewer valves, west to east:",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "you",
+          "say": "I poured the poison into the Carnillean's meal as requested. It didn't quite go to plan however."
+        },
+        {
+          "by": "Clivet",
+          "say": "Yes, we heard all about it from one of our sources. Hazeel has eyes everywhere! You have now proved your loyalty and will be rewarded when Hazeel is revived!"
+        },
+        {
+          "by": "you",
+          "say": "Ok. So what's next?"
+        },
+        {
+          "by": "Clivet",
+          "say": "Here. Wear this amulet; it is called The Sign Of Hazeel. Not only will it identify you as one of our brotherhood to other followers but it is also key to finding our hideout."
+        },
+        {
+          "by": "you",
+          "say": "How does this amulet help do that then?"
+        },
+        {
+          "by": "Clivet",
+          "say": "Hazeel in his wisdom when he built this lair did so by making it inaccessible unless the flow of the sewers is controlled exactly by the sewer valves above ground."
+        },
+        {
+          "by": "Clivet",
+          "say": "Each sewer valve must be correctly set before the water level is such that you may enter. The secret of the correct settings is contained in these amulets which honour him."
+        },
+        {
+          "by": "Clivet",
+          "say": "Starting from left to right, follow the design of the amulet to locate each sewer valve, and then turn each so as to follow the amulet design."
+        },
+        {
+          "by": "Clivet",
+          "say": "When you solve the sequence you may enter our hideout where our leader, Alomone, awaits you."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the left. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        }
+      ],
       "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
       "npc": "clivet_hazeel_cultist",
       "stage": "5"
     },
     {
       "title": "Cult side: meet Alomone",
-      "text": "Board the raft in the cave to reach the hideout and talk to Alomone. He tells you a scroll that can restore Hazeel is hidden somewhere in the mansion, and that Jones the butler has failed to find it.",
+      "text": "Board the raft in the cave to reach the hideout and talk to Alomone.",
+      "after": "He sends you to find Hazeel's scroll in the mansion.",
+      "dialogue": [
+        {
+          "say": "The raft washes up the sewer, past the islands until it reaches the end of the sewer passage."
+        },
+        {
+          "by": "you",
+          "say": "Hi there."
+        },
+        {
+          "by": "Alomone",
+          "say": "Well well well... So we have a new recruit. Clivet told me of your desire to join us in our glorious task to resurrect the mighty Hazeel from his slumber."
+        },
+        {
+          "by": "Alomone",
+          "say": "To accomplish this, we require the ancient words of summoning which will restore his shattered body, so that he can bring vengeance upon his enemies."
+        },
+        {
+          "by": "Alomone",
+          "say": "Hazeel in his mighty cunning anticipated that he might be defeated and secured within his home somewhere a powerful magical scroll that could restore him."
+        },
+        {
+          "by": "Alomone",
+          "say": "The words to this powerful enchantment are hidden within the Carnillean mansion, right under the nose of his unsuspecting foes. We already have an agent in place there"
+        },
+        {
+          "by": "Alomone",
+          "say": "in their Butler Jones, a faithful follower to Hazeel. His loyalty to Hazeel is beyond questioning, yet he has been unsuccessful in locating the scroll containing the spell so far."
+        },
+        {
+          "by": "Alomone",
+          "say": "Go back to the mansion, and assist us in finding this enchantment, so that together we can restore Hazeel to his true power and glory!"
+        }
+      ],
       "npc": "alomone_hazeel_cultist",
       "stage": "5"
     },
     {
       "title": "Cult side: find the rusty key",
-      "text": "Go back to the kitchen in the basement of the mansion and search the crate. Under the food packages you find an old rusty key.",
+      "text": "Go back to the basement kitchen of the mansion and search the crate for an old rusty key.",
+      "dialogue": [
+        {
+          "say": "You search the crate. Under various food package you find an old rusty key."
+        }
+      ],
       "loc": "carnilleancrate",
       "stage": "6"
     },
     {
       "title": "Cult side: find the Scroll of Hazeel",
-      "text": "Go up to the first floor of the mansion and knock at the wall there to find a secret passage. Climb the ladder behind it to the second floor, use the rusty key on the chest to unlock it, then search the chest to take the Scroll of Hazeel.",
+      "text": "On the first floor, knock at the wall to find a secret passage. Climb to the second floor, use the key on the chest, then search it.",
+      "dialogue": [
+        {
+          "say": "Inside the chest you find the Scroll of Hazeel."
+        }
+      ],
       "loc": "loc_2854",
       "stage": "6"
     },
     {
       "title": "Cult side: revive Hazeel",
-      "text": "Take the scroll back to Alomone in the hideout and hand it over. He performs the ritual and Hazeel rises from his coffin, thanks you and rewards you before leaving for the north.",
+      "text": "Take the scroll back to Alomone in the hideout and talk to him.",
+      "after": "Hazeel rises, rewards you and leaves for the north.",
+      "dialogue": [
+        {
+          "say": "The raft washes up the sewer, past the islands until it reaches the end of the sewer passage."
+        },
+        {
+          "by": "you",
+          "say": "Hi."
+        },
+        {
+          "by": "Alomone",
+          "say": "Have you brought me the scroll of restoration to complete the ritual?"
+        },
+        {
+          "by": "you",
+          "say": "Yep. Got it right here."
+        },
+        {
+          "by": "Alomone",
+          "say": "FINALLY! Quickly, give it to me and I will begin the ritual!"
+        },
+        {
+          "say": "You hand Alomone the scroll of Hazeel."
+        },
+        {
+          "by": "Alomone",
+          "say": "Yes... YES! With the words contained within this scroll our Lord shall return to this realm and bring destruction to our enemies!"
+        },
+        {
+          "by": "Alomone",
+          "say": "Watch adventurer, and witness the glorious rebirth of Hazeel!"
+        },
+        {
+          "by": "Alomone",
+          "say": "Lord Hazeel... Lord Zamorak... I call upon the powers of evil... The forces of chaos... The strength of hatred..."
+        },
+        {
+          "by": "Alomone",
+          "say": "Sentente sillaberi junque dithmento! Ia! Ia! dextrimon encanto! termando... imcando... solly enty rando... sentente! Ia! Ia! Indenti zaggarati g'thxa!"
+        },
+        {
+          "say": "Alomone continues to recite the scroll. It is a language you have never heard and do not understand at all."
+        },
+        {
+          "by": "Alomone",
+          "say": "Dintenta! Sententa! Retenta! Q'exjta! Ia! Sottottott! Ia! Dysmenta junque fammatio svelken! Sottey! Sentey! SOLOMENT!"
+        },
+        {
+          "say": "As Alomone finishes reading from the scroll you hear a shrill scream emanate from Hazeel's coffin."
+        },
+        {
+          "by": "Hazeel",
+          "say": "My loyal followers. I have pride in you all. Never did I expect to return to this land and I see I have much to attend to."
+        },
+        {
+          "by": "Hazeel",
+          "say": "Soon this world will cower once more at the name Hazeel, and my fury will blaze across mine enemies just as my loyal followers gain their rewards."
+        },
+        {
+          "say": "Hazeel turns to look at your directly."
+        },
+        {
+          "by": "Hazeel",
+          "say": "Adventurer. I know that thy efforts were principal in my return to this plane of existence. I offer you my thanks directly."
+        },
+        {
+          "by": "Hazeel",
+          "say": "You may not be a follower of Zamorak directly but your cunning and treachery mark you as a friend to the Mahjarrat. Rest assured; I will call on your assistance again."
+        },
+        {
+          "by": "Hazeel",
+          "say": "Weak as I am now, my strength shall return, and my followers will be greatly rewarded when my powers peak once more. Join me in my cause as my servant, and all"
+        },
+        {
+          "by": "Hazeel",
+          "say": "the riches of this plane shall be yours to share, in domination over all who oppose my kind. You would be wise to pledge yourself now while you still may."
+        },
+        {
+          "by": "you",
+          "say": "I serve nobody but myself."
+        },
+        {
+          "by": "Hazeel",
+          "say": "Your insolence shall be overlooked this time for I am in truth in your debt. Come close: I shall reward you with wealth such as you deserve."
+        },
+        {
+          "by": "Hazeel",
+          "say": "Although your true reward will be later, when Zamorak and I, together, lay waste to this miserable planet, and you are spared as an ally to us."
+        },
+        {
+          "say": "Hazeel gives you some coins. They seem to be extremely ancient."
+        },
+        {
+          "by": "Hazeel",
+          "say": "And now I must leave you loyal subjects for time is short, and I have many pressing matters to address before I may make my return. I must leave now, and head Northwards"
+        },
+        {
+          "by": "Hazeel",
+          "say": "to join my fellow mahjarrat and regain my strength and powers. I shall return when I am ready to fight my enemies and much blood shall flow across these lands!"
+        },
+        {
+          "say": "The cultists let out a mighty cheer"
+        }
+      ],
       "npc": "alomone_hazeel_cultist",
       "stage": "7"
     }
