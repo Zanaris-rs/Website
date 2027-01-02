@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 // `server-only` throws outside a React Server build; the test is the server.
 vi.mock("server-only", () => ({}));
 
-import { CLUE_MAX, FIND_MAX, findThings } from "./find";
+import { FIND_MAX, findThings } from "./find";
 import { goItems, GROUP_TITLES, stillFound } from "./goto";
 import { normal, wordTier } from "./match";
 import { sidebarSections } from "./sidebar";
@@ -64,9 +64,7 @@ describe("go to's finds", () => {
   it("answers a few of each at most, and nothing under two letters", () => {
     const found = findThings("dragon");
     for (const rows of Object.values(found)) expect(rows.length).toBeLessThanOrEqual(FIND_MAX);
-    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], clues: [], shops: [] });
-    // Clues ask for a word of three letters or more.
-    expect(findThings("ok").clues).toEqual([]);
+    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], shops: [] });
   });
 });
 
@@ -75,8 +73,7 @@ describe("go to's list with finds", () => {
     const items = goItems(sidebarSections(null), "goblin", undefined, findThings("goblin"));
     const runs = items.map((i) => i.group).filter((g, i, all) => g !== all[i - 1]);
     // The Goblin is the very name; Goblin Village and Goblin Diplomacy only start with it.
-    // Clues, found by any words on them, come after everything named for it.
-    expect(runs).toEqual(["monsters", "map", "items", "quests", "clues", "people"]);
+    expect(runs).toEqual(["monsters", "map", "items", "quests", "people"]);
     expect(items[0]).toMatchObject({ label: "Goblin (level 2)", address: "/drops/goblin-2", icon: "drops" });
     expect(runs.every((g) => g && GROUP_TITLES[g])).toBe(true);
   });
@@ -92,21 +89,5 @@ describe("go to's list with finds", () => {
     const now = stillFound(older, "rune scim");
     expect(now.items.every((r) => r.label.toLowerCase().startsWith("rune scim"))).toBe(true);
     expect(stillFound(findThings("gob"), "gobl").monsters.map((r) => r.label)).toContain("Goblin (level 2)");
-  });
-});
-
-describe("clue scrolls in go to", () => {
-  it("finds a clue by the words on it, its answer for a hint", () => {
-    const [duke] = findThings("duke of lumbridge").clues;
-    expect(duke).toMatchObject({ address: "/clues/easy/simple001", tier: 3 });
-    expect(duke.hint).toMatch(/^easy clue · Open the closed chest/);
-    expect(findThings("okco").clues.map((r) => r.address)).toContain("/clues/medium/anagram002");
-    expect(findThings("degrees").clues.length).toBeLessThanOrEqual(CLUE_MAX);
-  });
-
-  it("keeps a clue while its words still answer", () => {
-    const older = findThings("duke");
-    expect(stillFound(older, "duke lum").clues.map((r) => r.address)).toContain("/clues/easy/simple001");
-    expect(stillFound(older, "duke zzz").clues).toEqual([]);
   });
 });

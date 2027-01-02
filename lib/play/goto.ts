@@ -11,7 +11,7 @@ import type { SidebarEntry, SidebarSection } from "./sidebar";
 import type { ToolId } from "./tools";
 
 /** The headed runs of Go to's list, in the order they fall when none answers better than another. */
-export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "clues" | "shops" | "people";
+export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "shops" | "people";
 
 export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   app: "Places",
@@ -19,18 +19,16 @@ export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   monsters: "Monsters",
   items: "Items",
   quests: "Quests",
-  clues: "Clue scrolls",
   shops: "Shops",
   people: "Players and clans",
 };
 
-const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "clues", "shops", "people"];
+const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "shops", "people"];
 
 /**
  * One thing `/api/play/find` found: a monster's drop table, an item, a quest
- * guide, a clue scroll, a shop. `tier` is how well its name answered
- * (`wordTier`; 3 for a shop found by its place or keeper, and for a clue,
- * found by the words on it).
+ * guide, a shop. `tier` is how well its name answered (`wordTier`; 3 for a
+ * shop found by its place or keeper).
  */
 export type FoundRow = {
   readonly key: string;
@@ -47,30 +45,18 @@ export type Found = {
   readonly monsters: readonly FoundRow[];
   readonly items: readonly FoundRow[];
   readonly quests: readonly FoundRow[];
-  readonly clues: readonly FoundRow[];
   readonly shops: readonly FoundRow[];
 };
 
-export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], clues: [], shops: [] };
+export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], shops: [] };
 
 /** The groups of `found`, with the tool each group's rows are pictured by. */
 const FOUND_GROUPS: readonly (readonly [keyof Found & GoGroup, ToolId])[] = [
   ["monsters", "drops"],
   ["items", "market"],
   ["quests", "quests"],
-  ["clues", "clues"],
   ["shops", "shops"],
 ];
-
-/** Numbers match without their leading zeros, as on a coordinate clue: "05" and "5". */
-const unzero = (w: string) => (/^\d+$/.test(w) ? String(Number(w)) : w);
-
-/** Every word of `typed` starts a word of `text`: how a clue found by its words is kept. */
-function wordsAnswer(text: string, typed: string): boolean {
-  const words = normal(text).split(" ").map(unzero);
-  const q = normal(typed).split(" ").filter(Boolean).map(unzero);
-  return q.length > 0 && q.every((w) => words.some((x) => x.startsWith(w)));
-}
 
 /**
  * The rows of `found` that still answer `typed`, for showing an answer to
@@ -85,9 +71,7 @@ export function stillFound(found: Found, typed: string): Found {
       const tier = wordTier(normal(r.label), q);
       return tier === null ? [] : [{ ...r, tier }];
     });
-  // A clue is found by the words on it, so it stays while they still start its words.
-  const clues = found.clues.filter((r) => wordsAnswer(r.label, typed));
-  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), clues, shops: keep(found.shops) };
+  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), shops: keep(found.shops) };
 }
 
 export type GoItem = {
