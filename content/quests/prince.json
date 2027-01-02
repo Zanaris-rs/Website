@@ -14,57 +14,57 @@
     {
       "obj": "softclay",
       "count": 1,
-      "note": "Use a bucket, jug or bowl of water on clay."
+      "note": "Bring it from the start: use a bucket, jug or bowl of water on clay."
     },
     {
       "obj": "bronze_bar",
       "count": 1,
-      "note": "Smelt a copper ore and a tin ore at a furnace."
+      "note": "Bring it from the start: smelt a copper ore and a tin ore at a furnace."
     },
     {
       "obj": "ball_of_wool",
       "count": 3,
-      "note": "For the wig. Spin wool from sheep on a spinning wheel. Bring 4 more if you want Ned to make the rope from wool instead of buying it."
+      "note": "Bring them from the start, for the wig: spin wool from sheep on a spinning wheel. Bring 4 more if you want Ned to make the rope from wool instead of buying it."
     },
     {
       "obj": "onion",
       "count": 2,
-      "note": "For the yellow dye."
+      "note": "Bring them from the start, for the yellow dye."
     },
     {
       "obj": "redberries",
       "count": 1,
-      "note": "For the skin paste."
+      "note": "Bring them from the start, for the skin paste."
     },
     {
       "obj": "ashes",
       "count": 1,
-      "note": "For the skin paste. Left behind when a fire burns out."
+      "note": "Bring them from the start, for the skin paste. Left behind when a fire burns out."
     },
     {
       "obj": "pot_flour",
       "count": 1,
-      "note": "For the skin paste."
+      "note": "Bring it from the start, for the skin paste."
     },
     {
       "obj": "jug_water",
       "count": 1,
-      "note": "For the skin paste. A bucket of water also works."
+      "note": "Bring it from the start, for the skin paste. A bucket of water also works, and Hassan hands you a jug of water if you pick It's just too hot here. How can you stand it? before taking the quest."
     },
     {
       "obj": "pink_skirt",
       "count": 1,
-      "note": "Sold at Thessalia's clothes shop in Varrock."
+      "note": "Buy it before you start, at Thessalia's clothes shop in Varrock."
     },
     {
       "obj": "rope",
       "count": 1,
-      "note": "Ned in Draynor Village sells one for 15 coins, or makes one from 4 balls of wool."
+      "note": "Ned in Draynor Village sells one for 15 coins at any time, or makes one from 4 balls of wool."
     },
     {
       "obj": "beer",
       "count": 3,
-      "note": "Sold by bartenders, for example in Varrock and Port Sarim. You need all three at the same time."
+      "note": "Buy them before you start: bartenders sell them, for example in Varrock and Port Sarim. You need all three at the same time."
     },
     {
       "obj": "coins",
@@ -73,10 +73,37 @@
     }
   ],
   "recommended": [
-    "Wait until Hassan's spymaster, Osman, has given you your instructions before you collect the wig and skin paste: Ned and Aggie only offer to make them once you have spoken to Osman."
+    "Ned's wig, Aggie's skin paste and the key print only work once Osman has given you your instructions, so gather their ingredients ahead but have them made after Osman."
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Buy a pink skirt and three beers in Varrock",
+      "text": "Before you start, buy a pink skirt from Thessalia's clothes shop in Varrock and three beers from a bartender, such as the one in Varrock's Blue Moon Inn.",
+      "prep": true,
+      "saves": "Leela wants the skirt and Joe the beers the moment you reach them, so you never walk back to Varrock mid-quest.",
+      "stage": "0",
+      "npc": "thessalia"
+    },
+    {
+      "title": "Pack the disguise and key materials",
+      "text": "Before you talk to Hassan, check your pack holds all of these:",
+      "prep": true,
+      "saves": "Keli, Ned, Aggie and Osman each use these on your first visit, so the key print and the whole disguise take one trip to Draynor.",
+      "list": [
+        "Soft clay",
+        "A bronze bar",
+        "3 balls of wool",
+        "2 onions",
+        "Redberries",
+        "Ashes",
+        "A pot of flour",
+        "A jug or bucket of water",
+        "At least 20 coins"
+      ],
+      "stage": "0",
+      "npc": "hassan"
+    },
     {
       "title": "Talk to Hassan",
       "text": "Talk to Hassan in the Al-Kharid palace. Pick:",
@@ -180,181 +207,8 @@
       "stage": "10"
     },
     {
-      "title": "Make the blonde wig",
-      "text": "In Draynor Village, bring Ned 3 balls of wool for a wig. Then ask Aggie for yellow dye and use it on the wig. Pick:",
-      "options": [
-        "Ned, could you make other things from wool?",
-        "How about some sort of wig?",
-        "I have that now. Please, make me a wig.",
-        "Can you make dyes for me please?",
-        "What do you need to make yellow dye?",
-        "Okay, make me some yellow dye please."
-      ],
-      "after": "Aggie takes 2 onions and 5 coins. You dye the wig blonde.",
-      "dialogue": [
-        {
-          "by": "Ned",
-          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
-        },
-        {
-          "by": "you",
-          "say": "Ned, could you make other things from wool?"
-        },
-        {
-          "by": "Ned",
-          "say": "I am sure I can. What are you thinking of?"
-        },
-        {
-          "by": "you",
-          "say": "How about some sort of wig?"
-        },
-        {
-          "by": "Ned",
-          "say": "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
-        },
-        {
-          "by": "you",
-          "say": "I have that now. Please, make me a wig."
-        },
-        {
-          "by": "Ned",
-          "say": "Okay, I will have a go."
-        },
-        {
-          "say": "You hand Ned 3 balls of wool. Ned works with the wool. His hands move with a speed you couldn't imagine."
-        },
-        {
-          "by": "Ned",
-          "say": "Here you go, how's that for a quick effort? Not bad I think!"
-        },
-        {
-          "say": "Ned gives you a pretty good wig."
-        },
-        {
-          "by": "you",
-          "say": "Thanks Ned, there's more to you than meets the eye."
-        },
-        {
-          "by": "Aggie",
-          "say": "What can I help you with?"
-        },
-        {
-          "by": "you",
-          "say": "Can you make dyes for me please?"
-        },
-        {
-          "by": "Aggie",
-          "say": "What sort of dye would you like? Red, yellow or blue?"
-        },
-        {
-          "by": "you",
-          "say": "What do you need to make yellow dye?"
-        },
-        {
-          "by": "Aggie",
-          "say": "Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye."
-        },
-        {
-          "by": "you",
-          "say": "Okay, make me some yellow dye please."
-        },
-        {
-          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
-        }
-      ],
-      "npc": "ned",
-      "stage": "20"
-    },
-    {
-      "title": "Buy or make the rope",
-      "text": "Talk to Ned again and buy a rope for 15 coins, or bring 4 balls of wool and have him make one. Pick:",
-      "options": [
-        "Yes, I would like some rope.",
-        "Okay, please sell me some rope."
-      ],
-      "dialogue": [
-        {
-          "by": "Ned",
-          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
-        },
-        {
-          "by": "you",
-          "say": "Yes, I would like some rope."
-        },
-        {
-          "by": "Ned",
-          "say": "Well, I can sell you some rope for 15 coins. Or I can be making you some if you gets me 4 balls of wool. I strands them together I does, makes em strong."
-        },
-        {
-          "by": "you",
-          "say": "Okay, please sell me some rope."
-        },
-        {
-          "by": "Ned",
-          "say": "There you go, finest rope in RuneScape."
-        },
-        {
-          "say": "You hand Ned 15 coins. Ned gives you a coil of rope."
-        }
-      ],
-      "npc": "ned",
-      "stage": "20"
-    },
-    {
-      "title": "Get skin paste from Aggie",
-      "text": "Talk to Aggie with a redberry, a pot of flour, ashes and a jug or bucket of water. Pick:",
-      "options": [
-        "Could you think of a way to make skin paste?",
-        "Yes please. Mix me some skin paste."
-      ],
-      "dialogue": [
-        {
-          "by": "Aggie",
-          "say": "What can I help you with?"
-        },
-        {
-          "by": "you",
-          "say": "Could you think of a way to make skin paste?"
-        },
-        {
-          "by": "Aggie",
-          "say": "Yes I can, I see you already have the ingredients. Would you like me to mix some for you now?"
-        },
-        {
-          "by": "you",
-          "say": "Yes please. Mix me some skin paste."
-        },
-        {
-          "by": "Aggie",
-          "say": "That should be simple. Hand the things to Aggie then."
-        },
-        {
-          "say": "You hand the ash, flour, water and redberries to Aggie. Aggie tips the ingredients into a cauldron and mutters some words."
-        },
-        {
-          "by": "Aggie",
-          "say": "Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch."
-        },
-        {
-          "say": "Aggie hands you the skin paste."
-        },
-        {
-          "by": "Aggie",
-          "say": "There you go dearie, your skin potion. That will make you look good at the Varrock dances."
-        }
-      ],
-      "npc": "aggie",
-      "stage": "20"
-    },
-    {
-      "title": "Buy a pink skirt",
-      "text": "Buy a pink skirt from Thessalia's clothes shop in Varrock.",
-      "npc": "thessalia",
-      "stage": "20"
-    },
-    {
       "title": "Take an imprint of Keli's key",
-      "text": "Take soft clay to Lady Keli in the building east of Draynor Village. Flatter her into showing you the key. Pick:",
+      "text": "Go to Lady Keli in the building east of Draynor Village with the soft clay you brought. Flatter her into showing you the key. Pick:",
       "options": [
         "Heard of you? You are famous in RuneScape!",
         "What is your latest plan then?",
@@ -459,6 +313,144 @@
         "Could I touch the key for a moment?"
       ],
       "npc": "lady_keli",
+      "stage": "20"
+    },
+    {
+      "title": "Have Ned make a wig, then sell you a rope",
+      "text": "Talk to Ned in Draynor Village and have him make a wig from 3 of your balls of wool. Then talk to him again straight away and buy a rope for 15 coins.",
+      "options": [
+        "Ned, could you make other things from wool?",
+        "How about some sort of wig?",
+        "I have that now. Please, make me a wig.",
+        "Yes, I would like some rope.",
+        "Okay, please sell me some rope."
+      ],
+      "after": "You have a plain wig and a rope.",
+      "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "Ned, could you make other things from wool?"
+        },
+        {
+          "by": "Ned",
+          "say": "I am sure I can. What are you thinking of?"
+        },
+        {
+          "by": "you",
+          "say": "How about some sort of wig?"
+        },
+        {
+          "by": "Ned",
+          "say": "Well... That's an interesting thought. Yes, I think I could do something. Give me 3 balls of wool and I might be able to do it."
+        },
+        {
+          "by": "you",
+          "say": "I have that now. Please, make me a wig."
+        },
+        {
+          "by": "Ned",
+          "say": "Okay, I will have a go."
+        },
+        {
+          "say": "You hand Ned 3 balls of wool. Ned works with the wool. His hands move with a speed you couldn't imagine."
+        },
+        {
+          "by": "Ned",
+          "say": "Here you go, how's that for a quick effort? Not bad I think!"
+        },
+        {
+          "say": "Ned gives you a pretty good wig."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Ned, there's more to you than meets the eye."
+        },
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I would like some rope."
+        },
+        {
+          "by": "Ned",
+          "say": "Well, I can sell you some rope for 15 coins. Or I can be making you some if you gets me 4 balls of wool. I strands them together I does, makes em strong."
+        },
+        {
+          "by": "you",
+          "say": "Okay, please sell me some rope."
+        },
+        {
+          "by": "Ned",
+          "say": "There you go, finest rope in RuneScape."
+        },
+        {
+          "say": "You hand Ned 15 coins. Ned gives you a coil of rope."
+        }
+      ],
+      "npc": "ned",
+      "stage": "20"
+    },
+    {
+      "title": "Get yellow dye and skin paste from Aggie",
+      "text": "Use an onion on Aggie: she makes yellow dye from 2 onions and 5 coins at once. Then talk to her for skin paste. Use the dye on the wig to make it blonde.",
+      "options": [
+        "Could you think of a way to make skin paste?",
+        "Yes please. Mix me some skin paste."
+      ],
+      "after": "You have the blonde wig and the paste.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Okay, make me some yellow dye please."
+        },
+        {
+          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
+        },
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Could you think of a way to make skin paste?"
+        },
+        {
+          "by": "Aggie",
+          "say": "Yes I can, I see you already have the ingredients. Would you like me to mix some for you now?"
+        },
+        {
+          "by": "you",
+          "say": "Yes please. Mix me some skin paste."
+        },
+        {
+          "by": "Aggie",
+          "say": "That should be simple. Hand the things to Aggie then."
+        },
+        {
+          "say": "You hand the ash, flour, water and redberries to Aggie. Aggie tips the ingredients into a cauldron and mutters some words."
+        },
+        {
+          "by": "Aggie",
+          "say": "Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch."
+        },
+        {
+          "say": "Aggie hands you the skin paste."
+        },
+        {
+          "by": "Aggie",
+          "say": "There you go dearie, your skin potion. That will make you look good at the Varrock dances."
+        },
+        {
+          "say": "You dye the wig blonde."
+        }
+      ],
+      "npc": "aggie",
       "stage": "20"
     },
     {
@@ -647,7 +639,11 @@
     "Leela does not check for the rope; you only need it when you tie up Keli.",
     "Lady Keli comes back after about a minute. If she is back before you get through the cell door, the door will not open; tie her up again with another rope. Talking to her after she has been tied up makes her call the jail guards to attack you.",
     "If you lose the key after collecting it, Leela gives you another for 15 coins (only if it is not in your bank either).",
-    "There is no experience reward for this quest."
+    "There is no experience reward for this quest.",
+    "The pink skirt, the beers, Ned's rope and Aggie's yellow dye are not tied to the quest, so any of them can be had before you start. The wig, the skin paste and the key print cannot: Ned, Aggie and Keli only offer them after Osman.",
+    "Using an onion on Aggie makes the yellow dye at once, without her dye questions.",
+    "Leela hands over the key and checks the disguise in the same talk, so arriving with the wig, skirt and paste moves you straight on to the guard.",
+    "If you have no water for the paste, pick It's just too hot here. How can you stand it? when you first meet Hassan: he gives you a jug of water. Talk to him again to take the quest."
   ],
   "sources": [
     "scripts/quests/quest_prince/scripts/quest_prince.rs2",

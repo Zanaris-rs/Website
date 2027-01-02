@@ -14,22 +14,22 @@
     {
       "obj": "eye_of_newt",
       "count": 1,
-      "note": "Sold in the magic shop in Port Sarim."
+      "note": "Buy it before you start from Betty's magic shop in Port Sarim."
     },
     {
       "obj": "onion",
       "count": 1,
-      "note": "Pick one from the onion patches near Rimmington or on Farmer Fred's farm north-west of Lumbridge."
+      "note": "Pick one before you start from the onion patches north of Rimmington or on Farmer Fred's farm north-west of Lumbridge."
     },
     {
       "obj": "burnt_meat",
       "count": 1,
-      "note": "Cook a piece of Cooked meat again on a fire or range and it always burns. Raw meat you accidentally burn works too."
+      "note": "Make it before you start: cook a piece of Cooked meat again on a fire or range and it always burns. Raw beef from Wydin's food store in Port Sarim works, and raw meat you accidentally burn works too."
     },
     {
       "obj": "rats_tail",
       "count": 1,
-      "note": "Only dropped by rats after you have started the quest. See the steps."
+      "note": "Only dropped by rats after you have started the quest, so it is the one ingredient you cannot bring. Rats run just outside Hetty's house."
     }
   ],
   "recommended": [
@@ -42,6 +42,44 @@
     }
   ],
   "steps": [
+    {
+      "title": "Gather three of the ingredients first",
+      "text": "In Port Sarim, buy raw beef from Wydin's food store and an eye of newt from Betty's magic shop. Pick an onion north of Rimmington. Cook the beef twice on the range in Rimmington: the second time always burns it.",
+      "list": [
+        "An eye of newt",
+        "An onion",
+        "A piece of burnt meat"
+      ],
+      "prep": true,
+      "saves": "Only the rat's tail is left to get once Hetty asks, and the rats are just outside her house, so you never walk to Port Sarim and the onion field mid-quest.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Wydin (raw beef)",
+          "npc": "wydin"
+        },
+        {
+          "label": "Betty (eye of newt)",
+          "npc": "betty"
+        },
+        {
+          "label": "Onions",
+          "at": [
+            2950,
+            3250,
+            0
+          ]
+        },
+        {
+          "label": "Range",
+          "at": [
+            2970,
+            3210,
+            0
+          ]
+        }
+      ]
+    },
     {
       "title": "Ask Hetty for a quest",
       "text": "Talk to Hetty in her house in Rimmington. Pick:",
@@ -96,49 +134,19 @@
       "stage": "0"
     },
     {
-      "title": "Gather the ingredients",
-      "text": "Collect the four ingredients. Kill a rat for its tail: rats only drop one once the quest has started and you have none.",
-      "list": [
-        "An eye of newt",
-        "A rat's tail",
-        "An onion",
-        "A piece of burnt meat"
-      ],
+      "title": "Kill a rat for its tail",
+      "text": "Kill a rat just outside Hetty's house and pick up the Rat's tail it drops.",
+      "warn": "Rats only drop the tail once Hetty has started the quest and you have none, so this cannot be done ahead.",
       "stage": "1",
-      "places": [
-        {
-          "label": "Rats",
-          "at": [
-            2957,
-            3203,
-            0
-          ]
-        },
-        {
-          "label": "Range",
-          "at": [
-            2970,
-            3210,
-            0
-          ]
-        },
-        {
-          "label": "Onions",
-          "at": [
-            2950,
-            3250,
-            0
-          ]
-        },
-        {
-          "label": "Betty (eye of newt)",
-          "npc": "betty"
-        }
+      "at": [
+        2957,
+        3203,
+        0
       ]
     },
     {
       "title": "Give Hetty the ingredients",
-      "text": "Talk to Hetty with all four ingredients in your inventory.",
+      "text": "Go back in and talk to Hetty with all four ingredients in your inventory.",
       "after": "She brews them in her cauldron.",
       "dialogue": [
         {
@@ -185,7 +193,8 @@
     "325 Magic experience"
   ],
   "notes": [
-    "Only rats (not giant rats) drop the Rat's tail, and only while the quest is under way."
+    "Only rats (not giant rats) drop the Rat's tail, and only while the quest is under way.",
+    "Hetty takes the ingredients on any talk after the first, so the eye of newt, onion and burnt meat can be gathered before you meet her; only the rat's tail has to wait."
   ],
   "sources": [
     "scripts/quests/quest_hetty/scripts/quest_hetty.rs2",
@@ -193,6 +202,7 @@
     "scripts/areas/area_rimmington/scripts/hetty.rs2",
     "scripts/drop tables/scripts/rat.rs2",
     "scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow",
-    "scripts/areas/area_port_sarim/configs/port_sarim.inv"
+    "scripts/areas/area_port_sarim/configs/port_sarim.inv",
+    "scripts/general_use/scripts/pickables.rs2"
   ]
 }

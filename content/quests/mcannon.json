@@ -447,6 +447,7 @@
       "stage": "10"
     }
   ],
+  "noPrep": "The Dwarf Commander hands you the railings and the tool kit himself, and the watch tower trapdoor, the crate in the goblin cave and Nulodion's door only work once he has sent you there.",
   "rewards": [
     "750 Crafting experience",
     "You can buy a cannon from Nulodion: he quotes 750,000 coins for the full set or 200,000 for each part, and his shop (open only after the quest) also sells ammo moulds and instruction manuals",

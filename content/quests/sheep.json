@@ -14,7 +14,7 @@
     {
       "obj": "ball_of_wool",
       "count": 20,
-      "note": "Shear sheep with shears to get wool, then use the wool on a spinning wheel (or pick Spin on the wheel) to make balls of wool. There is a spinning wheel upstairs in Lumbridge Castle."
+      "note": "Make all 20 before you start: shear the sheep in Fred's field for wool, then spin it on the spinning wheel upstairs in Lumbridge Castle (use the wool on the wheel, or pick Spin on the wheel)."
     },
     {
       "obj": "shears",
@@ -26,13 +26,42 @@
   "enemies": [],
   "steps": [
     {
-      "title": "Ask Farmer Fred for a quest",
-      "text": "Talk to Farmer Fred at his farm north-west of Lumbridge and pick:",
+      "title": "Shear 20 sheep first",
+      "text": "Before you talk to Fred, bring shears (the Lumbridge general store sells them) and use them on the woolly sheep in his field. Each gives one wool, but some run off. Get 20 wool.",
+      "prep": true,
+      "saves": "Fred takes the wool on your second word with him, so you never walk back to the field after starting.",
+      "dialogue": [
+        {
+          "say": "You get some wool."
+        }
+      ],
+      "stage": "0",
+      "at": [
+        3202,
+        3266,
+        0
+      ]
+    },
+    {
+      "title": "Spin 20 balls of wool",
+      "text": "Spin all 20 wool into balls of wool on the spinning wheel on the first floor of Lumbridge Castle, then walk back to Fred's farm.",
+      "prep": true,
+      "saves": "You arrive at Fred with every ball he wants, so the quest ends in one visit instead of a trip to the castle and back.",
+      "stage": "0",
+      "at": [
+        3210,
+        3213,
+        1
+      ]
+    },
+    {
+      "title": "Talk to Farmer Fred, then again",
+      "text": "Talk to Farmer Fred at his farm north-west of Lumbridge and pick these. He asks for 20 balls of wool: talk to him again straight away and he takes all 20 you brought, one by one, and pays you.",
       "options": [
         "I'm looking for a quest.",
         "Yes okay. I can do that."
       ],
-      "after": "He wants 20 balls of wool.",
+      "after": "The twentieth ball finishes the quest.",
       "dialogue": [
         {
           "by": "Fred the Farmer",
@@ -61,40 +90,7 @@
         {
           "by": "Fred the Farmer",
           "say": "Ok I'll see you when you have some wool."
-        }
-      ],
-      "npc": "fred_the_farmer",
-      "stage": "0"
-    },
-    {
-      "title": "Shear the sheep",
-      "text": "Use shears on the woolly sheep in Fred's field. Each gives one wool, but some run off. You need 20 wool.",
-      "dialogue": [
-        {
-          "say": "You get some wool."
-        }
-      ],
-      "stage": "1-20",
-      "at": [
-        3202,
-        3266,
-        0
-      ]
-    },
-    {
-      "title": "Spin the wool",
-      "text": "Spin the wool into balls of wool on a spinning wheel, such as the one on the first floor of Lumbridge Castle.",
-      "stage": "1-20",
-      "at": [
-        3210,
-        3213,
-        1
-      ]
-    },
-    {
-      "title": "Hand the wool to Fred",
-      "text": "Talk to Farmer Fred with balls of wool. He takes them all; you can bring them a few at a time. The twentieth finishes the quest.",
-      "dialogue": [
+        },
         {
           "by": "Fred the Farmer",
           "say": "How are you doing getting those balls of wool?"
@@ -117,7 +113,7 @@
         }
       ],
       "npc": "fred_the_farmer",
-      "stage": "1-20"
+      "stage": "0"
     }
   ],
   "rewards": [
@@ -126,7 +122,9 @@
   ],
   "notes": [
     "Wool is given one ball at a time while Fred talks; the last ball is taken when the quest completes, so you need exactly 20 in total.",
-    "The Thing that Fred mentions is only talk: nothing in the quest attacks you."
+    "The Thing that Fred mentions is only talk: nothing in the quest attacks you.",
+    "Fred only asks for the wool once the quest has started, but he takes it the very next time you talk to him, so shearing and spinning all 20 before you meet him finishes the quest in two talks back to back.",
+    "Shearing and spinning are not tied to the quest: the sheep and the wheel work the same before you start."
   ],
   "sources": [
     "scripts/quests/quest_sheep/scripts/quest_sheep.rs2",

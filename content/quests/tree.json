@@ -16,7 +16,7 @@
     {
       "obj": "logs",
       "count": 6,
-      "note": "Normal logs, for Commander Montai."
+      "note": "Normal logs, for Commander Montai. Bring them before you start."
     }
   ],
   "recommended": [
@@ -34,6 +34,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring six logs",
+      "text": "Bring six normal Logs from the bank, or cut them from ordinary trees on the way to the Tree Gnome maze. They are for Commander Montai on the battlefield.",
+      "prep": true,
+      "saves": "Montai takes the logs on your second word with him, instead of sending you off to gather wood and come back.",
+      "stage": "0",
+      "npc": "commander_montai"
+    },
     {
       "title": "Offer King Bolren your help",
       "text": "Go through the maze to King Bolren by the Spirit Tree in the village. Pick:",
@@ -120,12 +128,13 @@
       "stage": "0"
     },
     {
-      "title": "Report to Commander Montai",
-      "text": "Go north of the maze to the battlefield and talk to Commander Montai. Pick:",
+      "title": "Talk to Commander Montai three times",
+      "text": "Go north of the maze to the battlefield and talk to Commander Montai. He asks for logs: talk to him again straight away to hand over the six you brought, then a third time for his next job. Pick:",
       "options": [
-        "Ok, I'll gather some wood."
+        "Ok, I'll gather some wood.",
+        "I'll try my best."
       ],
-      "after": "He wants six loads of normal logs.",
+      "after": "He needs the stronghold's coordinates. You already know them, so skip the trackers.",
       "dialogue": [
         {
           "by": "you",
@@ -162,15 +171,7 @@
         {
           "by": "Commander Montai",
           "say": "Please be as quick as you can, I don't know how much longer we can hold out."
-        }
-      ],
-      "npc": "commander_montai",
-      "stage": "1"
-    },
-    {
-      "title": "Give Montai six logs",
-      "text": "Bring six normal Logs to Commander Montai and talk to him. He takes none until you have all six.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Hello."
@@ -186,19 +187,7 @@
         {
           "by": "Commander Montai",
           "say": "That's excellent, now we can make more defensive battlements.  Give me a moment to organise the troops and then come speak to me. I'll inform you of our next phase of attack."
-        }
-      ],
-      "npc": "commander_montai",
-      "stage": "2"
-    },
-    {
-      "title": "Agree to find the trackers",
-      "text": "Talk to Commander Montai again. Pick:",
-      "options": [
-        "I'll try my best."
-      ],
-      "after": "He needs the stronghold's coordinates from three trackers.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "How are you doing Montai?"
@@ -249,163 +238,11 @@
         }
       ],
       "npc": "commander_montai",
-      "stage": "3"
-    },
-    {
-      "title": "Get the coordinates from the three gnomes",
-      "text": "Find the three tracker gnomes, each called Gnome. Talk to the prisoner through the stronghold's bars. The mad one's riddle means 3.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Do you know the coordinates of the Khazard stronghold?"
-        },
-        {
-          "by": "Gnome",
-          "say": "I managed to get one, although it wasn't easy."
-        },
-        {
-          "by": "Gnome",
-          "say": "The height coordinate is 4."
-        },
-        {
-          "by": "you",
-          "say": "Well done."
-        },
-        {
-          "by": "Gnome",
-          "say": "The other two tracker gnomes should have the other coordinates if they're still alive."
-        },
-        {
-          "by": "you",
-          "say": "OK, take care."
-        },
-        {
-          "by": "you",
-          "say": "Are you OK?"
-        },
-        {
-          "by": "Gnome",
-          "say": "They caught me spying on the stronghold. They beat and tortured me."
-        },
-        {
-          "by": "Gnome",
-          "say": "But I didn't crack. I told them nothing. They can't break me!"
-        },
-        {
-          "by": "you",
-          "say": "I'm sorry little man."
-        },
-        {
-          "by": "Gnome",
-          "say": "Don't be. I have the position of the stronghold!"
-        },
-        {
-          "by": "Gnome",
-          "say": "The y coordinate is 5."
-        },
-        {
-          "by": "you",
-          "say": "Well done."
-        },
-        {
-          "by": "Gnome",
-          "say": "Now leave before they find you and all is lost."
-        },
-        {
-          "by": "you",
-          "say": "Hang in there."
-        },
-        {
-          "by": "Gnome",
-          "say": "Go!"
-        },
-        {
-          "by": "you",
-          "say": "Are you OK?"
-        },
-        {
-          "by": "Gnome",
-          "say": "OK? Who's OK? Not me! Hee hee!"
-        },
-        {
-          "by": "you",
-          "say": "What's wrong?"
-        },
-        {
-          "by": "Gnome",
-          "say": "You can't see me, no one can. Monsters, demons, they're all around me!"
-        },
-        {
-          "by": "you",
-          "say": "What do you mean?"
-        },
-        {
-          "by": "Gnome",
-          "say": "They're dancing, all of them, hee hee."
-        },
-        {
-          "say": "He's clearly lost the plot."
-        },
-        {
-          "by": "you",
-          "say": "Do you have the coordinate for the Khazard stronghold?"
-        },
-        {
-          "by": "Gnome",
-          "say": "Who holds the stronghold?"
-        },
-        {
-          "by": "you",
-          "say": "What?"
-        },
-        {
-          "by": "Gnome",
-          "say": "More than me, less than our feet."
-        },
-        {
-          "by": "you",
-          "say": "You're mad."
-        },
-        {
-          "by": "Gnome",
-          "say": "More than we, and Khazard's men are beat."
-        },
-        {
-          "say": "The toll of war has affected his mind."
-        },
-        {
-          "by": "you",
-          "say": "I'll pray for you little man."
-        },
-        {
-          "by": "Gnome",
-          "say": "All day we pray in the hay, hee hee."
-        }
-      ],
-      "list": [
-        "Height coordinate: 4",
-        "x coordinate: 3",
-        "y coordinate: 5"
-      ],
-      "stage": "4",
-      "places": [
-        {
-          "label": "Crazed gnome",
-          "npc": "tracker3"
-        },
-        {
-          "label": "Gnome on the battlefield",
-          "npc": "tracker1"
-        },
-        {
-          "label": "Prisoner gnome",
-          "npc": "tracker2"
-        }
-      ]
+      "stage": "1"
     },
     {
       "title": "Fire the ballista",
-      "text": "Fire the ballista by Montai's camp. Pick the coordinates in the order asked:",
+      "text": "Fire the ballista by Montai's camp straight away; the tracker gnomes need no visit. Pick the coordinates in the order asked:",
       "options": [
         "0004",
         "0003",
@@ -644,10 +481,11 @@
     "Use of the spirit trees: the Spirit Tree in the village and the young spirit trees take you to the Battlefield of Khazard, the forest north of Varrock and the Gnome Stronghold"
   ],
   "notes": [
-    "The ballista coordinates are fixed in these scripts (height 4, x 3, y 5) for everyone, and you do not actually have to talk to the gnomes before firing.",
+    "The ballista coordinates are fixed in these scripts (height 4, x 3, y 5) for everyone, and you do not have to talk to the tracker gnomes before firing, so this guide skips them. If you want to hear them anyway: one is on the battlefield, one is a prisoner behind the stronghold's bars, and the crazed one's riddle means 3.",
     "If you lose the Gnome amulet, talk to King Bolren and he gives you another.",
     "If you lose the first Orb of protection before handing it in, search the stronghold chest again.",
-    "The tree in the Gnome Stronghold only talks to you once you have also finished The Grand Tree."
+    "The tree in the Gnome Stronghold only talks to you once you have also finished The Grand Tree.",
+    "Montai takes the logs on the talk after he asks for them, and gives the next job on the talk after that, so three talks in a row cover it all when you carry the logs."
   ],
   "sources": [
     "scripts/quests/quest_tree/scripts/quest_tree.rs2",

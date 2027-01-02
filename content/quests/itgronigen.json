@@ -14,17 +14,17 @@
     {
       "obj": "woodplank",
       "count": 3,
-      "note": "Planks lie on the ground at the Barbarian Outpost, north-east of Ardougne, as the assistant suggests."
+      "note": "Bring them from the start. Planks lie on the ground at the Barbarian Outpost, north-east of Ardougne, as the assistant suggests."
     },
     {
       "obj": "bronze_bar",
       "count": 1,
-      "note": "Smelt a copper ore and a tin ore at a furnace."
+      "note": "Bring it from the start: smelt a copper ore and a tin ore at a furnace."
     },
     {
       "obj": "molten_glass",
       "count": 1,
-      "note": "The professor gives it back to you later, so you only need one."
+      "note": "Bring it from the start. The professor gives it back to you later, so you only need one."
     }
   ],
   "recommended": [
@@ -39,13 +39,59 @@
   ],
   "steps": [
     {
-      "title": "Talk to the professor",
-      "text": "Talk to the Observatory professor in the reception and pick:",
+      "title": "Pack three planks, a bronze bar and molten glass",
+      "text": "Before you go to the Observatory, get three planks, a bronze bar and one molten glass. Planks lie on the ground at the Barbarian Outpost; smelt the bar from copper and tin ore.",
+      "prep": true,
+      "saves": "The professor takes each one on the spot, instead of sending you away three times for them one after another.",
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Find the Keep key",
+      "text": "Before you talk to the professor, climb down the reception ladder. Follow the cavern's east side to the chest in the far south-east corner, open it, then right-click the Chest and choose Search.",
+      "prep": true,
+      "saves": "The key, gate and mould have no quest checks, so the mould is in your pack before the professor ever asks for it, instead of costing a trip into the cavern in the middle.",
+      "warn": "Leave the other chests alone. Most hold a poisonous spider that attacks and poisons you.",
+      "dialogue": [
+        {
+          "by": "Observatory assistant",
+          "say": "Take great care down there. Remember the goblins have taken over the cavern."
+        },
+        {
+          "by": "you",
+          "say": "Oh, okay thanks for the warning."
+        },
+        {
+          "say": "You find a keep key."
+        }
+      ],
+      "stage": "0",
+      "loc": "loc_2197"
+    },
+    {
+      "title": "Get the lens mould",
+      "text": "Use the Keep key on the Keep gate in the west of the cavern. Search the sack in the room beyond for the Lens mould, then climb back up the ladder to the reception.",
+      "prep": true,
+      "saves": "The professor takes the mould straight after the glass, in the same visit, instead of sending you down to look for it.",
+      "after": "The Goblin guard attacks you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'd better be quick, there may be more guards about."
+        }
+      ],
+      "stage": "0",
+      "loc": "loc_2212"
+    },
+    {
+      "title": "Talk to the professor, then four times more",
+      "text": "Talk to the Observatory professor and pick the lines below. Then talk to him four more times straight away: he takes the planks, the bronze bar, the molten glass and the lens mould you brought, and gives the glass back.",
+      "warn": "Have a free inventory space for the glass he gives back, and bring unnoted planks: he refuses notes.",
       "options": [
         "I'd like to have a look through that telescope.",
         "Sounds interesting, what can I do for you?"
       ],
-      "after": "He needs three planks first. His assistant gives hints.",
+      "after": "He cannot make the lens himself, so you make it.",
       "dialogue": [
         {
           "by": "Observatory professor",
@@ -126,15 +172,7 @@
         {
           "by": "Observatory professor",
           "say": "First I need three planks of wood for the tripod."
-        }
-      ],
-      "npc": "observatory_professor",
-      "stage": "0"
-    },
-    {
-      "title": "Bring three planks",
-      "text": "Bring the professor three planks and talk to him, or use a plank on him. Noted planks are refused.",
-      "dialogue": [
+        },
         {
           "by": "Observatory professor",
           "say": "It's my helping hand, back again!"
@@ -154,15 +192,7 @@
         {
           "by": "Observatory professor",
           "say": "Now, the bronze for the tube."
-        }
-      ],
-      "npc": "observatory_professor",
-      "stage": "1"
-    },
-    {
-      "title": "Bring a bronze bar",
-      "text": "Bring the professor a bronze bar.",
-      "dialogue": [
+        },
         {
           "by": "Observatory professor",
           "say": "Hello again, do you have the bronze yet?"
@@ -178,15 +208,7 @@
         {
           "by": "Observatory professor",
           "say": "Please get me some molten glass."
-        }
-      ],
-      "npc": "observatory_professor",
-      "stage": "2"
-    },
-    {
-      "title": "Bring some molten glass",
-      "text": "Bring the professor a piece of molten glass. He then needs his lens mould, which the goblins have probably hidden.",
-      "dialogue": [
+        },
         {
           "by": "Observatory professor",
           "say": "How are you getting on finding me some glass?"
@@ -214,49 +236,7 @@
         {
           "by": "Observatory professor",
           "say": "I'll have to ask you to try and find it."
-        }
-      ],
-      "npc": "observatory_professor",
-      "stage": "3"
-    },
-    {
-      "title": "Find the Keep key",
-      "text": "Climb down the reception ladder. Follow the cavern's east side to the chest in the far south-east corner, open it, then right-click the Chest and choose Search.",
-      "warn": "Leave the other chests alone. Most hold a poisonous spider that attacks and poisons you.",
-      "dialogue": [
-        {
-          "by": "Observatory assistant",
-          "say": "Take great care down there. Remember the goblins have taken over the cavern."
         },
-        {
-          "by": "you",
-          "say": "Oh, okay thanks for the warning."
-        },
-        {
-          "say": "You find a keep key."
-        }
-      ],
-      "loc": "loc_2197",
-      "stage": "4"
-    },
-    {
-      "title": "Get the lens mould",
-      "text": "Use the Keep key on the Keep gate in the west of the cavern. Search the sack in the room beyond for the Lens mould.",
-      "after": "The Goblin guard attacks you.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "I'd better be quick, there may be more guards about."
-        }
-      ],
-      "loc": "loc_2212",
-      "stage": "4"
-    },
-    {
-      "title": "Show the professor the mould",
-      "text": "Go back up the ladder and give the professor the Lens mould. He gives back the glass for you to make the lens yourself.",
-      "warn": "Have a free inventory space, or he cannot give you the glass.",
-      "dialogue": [
         {
           "by": "Observatory professor",
           "say": "Did you bring me the mould?"
@@ -293,12 +273,12 @@
           "say": "The professor gives you back the molten glass."
         }
       ],
-      "npc": "observatory_professor",
-      "stage": "4"
+      "stage": "0",
+      "npc": "observatory_professor"
     },
     {
       "title": "Make the lens and hand it over",
-      "text": "Use the molten glass on the Lens mould to make a Lens, then give it to the professor.",
+      "text": "Use the molten glass on the Lens mould to make a Lens, then talk to the professor once more and give it to him.",
       "after": "He tells you to meet him at the Observatory.",
       "dialogue": [
         {
@@ -377,7 +357,9 @@
     "The telescope does nothing for the quest unless the professor is standing near it.",
     "The professor says you need crafting skill to make the lens, but the scripts do not check any Crafting level.",
     "You can only carry one Lens mould and one Keep key at a time, and once the Keep gate has been unlocked you no longer need the key.",
-    "After the quest, chaos druids can also drop the Unholy mould."
+    "After the quest, chaos druids can also drop the Unholy mould.",
+    "Each talk with the professor takes only one item, so with everything in your pack you talk to him again and again until he hands the glass back.",
+    "The cavern ladder, the Keep key chest, the Keep gate and the sack have no quest checks: the lens mould can be fetched before you ever speak to the professor."
   ],
   "sources": [
     "scripts/quests/quest_itgronigen/scripts/quest_itgronigen.rs2",

@@ -80,12 +80,12 @@
     {
       "obj": "papyrus",
       "count": 3,
-      "note": "One per section of the map, more if you botch it. Sold by Jiminua's jungle store, the Shilo Village store and the adventurers' store in East Ardougne."
+      "note": "One per section of the map, more if you botch it. Bring them before you start. Sold by Jiminua's jungle store, the Shilo Village store and the adventurers' store in East Ardougne."
     },
     {
       "obj": "charcoal",
       "count": 3,
-      "note": "One per section of the map, more if you snap a stick. Sold by Jiminua's jungle store and the Shilo Village store."
+      "note": "One per section of the map, more if you snap a stick. Bring them before you start. Sold by Jiminua's jungle store and the Shilo Village store."
     },
     {
       "obj": "knife",
@@ -95,11 +95,12 @@
     {
       "obj": "gold_bar",
       "count": 2,
-      "note": "Bring spares: a failed attempt at the bowl wastes one or both bars."
+      "note": "Bring them before you start, with spares: a failed attempt at the bowl wastes one or both bars."
     },
     {
       "obj": "hammer",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start, for the gold bowl."
     },
     {
       "obj": "lockpick",
@@ -177,17 +178,17 @@
     {
       "obj": "vial_water",
       "count": 1,
-      "note": "For the bravery potion."
+      "note": "For the bravery potion. Mix the Snake weed into it before you start."
     },
     {
       "obj": "snake_weed",
       "count": 1,
-      "note": "Pick from the snake vines in the marsh south of Tai Bwo Wannai, then identify it."
+      "note": "Pick it from the snake vines in the marsh south of Tai Bwo Wannai before you start, identify it and mix it into the vial of water."
     },
     {
       "obj": "ardrigal",
       "count": 1,
-      "note": "Pick from the palms east of Tai Bwo Wannai, then identify it."
+      "note": "Pick it from the palms east of Tai Bwo Wannai before you start and identify it. It can only go into the potion once Gujuo has given you the recipe."
     }
   ],
   "recommended": [
@@ -216,6 +217,31 @@
     }
   ],
   "steps": [
+    {
+      "title": "Pick the bravery herbs and mix the snake weed",
+      "text": "Pick a herb from the snake vines in the marsh south of Tai Bwo Wannai and one from the palms east of it. Identify both, then use the Snake weed on a vial of water. Keep the Snakeweed mixture and the Ardrigal.",
+      "prep": true,
+      "saves": "The bravery potion is mixed the moment Gujuo gives you the recipe, instead of a walk out of the jungle to the marsh and palms and back.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Snake vines, in the marsh south of Tai Bwo Wannai",
+          "loc": "snake_vine_full"
+        },
+        {
+          "label": "Ardrigal palms, east of Tai Bwo Wannai",
+          "loc": "ardrigal_palm_full"
+        }
+      ]
+    },
+    {
+      "title": "Bring the jungle and gold bowl kit",
+      "text": "Before you see Radimus, bring a rune axe, three papyrus, three charcoal, a knife, two gold bars and a hammer, with the herbs you picked.",
+      "prep": true,
+      "saves": "The mapping, the gold bowl and the sacred water all follow one another in the far south of Karamja, so no bank trip breaks them up.",
+      "stage": "0",
+      "npc": "radimus_erkle"
+    },
     {
       "title": "Get into the Legends' Guild grounds",
       "text": "Talk to a guard at the Legends' Guild gates. Pick:",
@@ -654,7 +680,7 @@
     },
     {
       "title": "Make a gold bowl",
-      "text": "With a hammer and two gold bars, use a gold bar on an anvil. Pick:",
+      "text": "With the hammer and two gold bars you brought, use a gold bar on an anvil. Pick:",
       "warn": "This only works after Gujuo has told you about the vessel.",
       "options": [
         "Yes"
@@ -946,7 +972,7 @@
         "Where is the source of the spring of pure water?",
         "If I went, could you help me?"
       ],
-      "after": "He gives you the bravery potion recipe.",
+      "after": "He gives you the bravery potion recipe. You already have both herbs.",
       "dialogue": [
         {
           "by": "Gujuo",
@@ -1001,7 +1027,7 @@
     },
     {
       "title": "Make and drink the bravery potion",
-      "text": "Identify the Snake weed and Ardrigal, add them to a vial of water one after the other, then drink the potion. Pick:",
+      "text": "Straight away, use the Ardrigal you brought on the Snakeweed mixture, then drink the potion. Pick:",
       "options": [
         "Yes, I'll bravely drink the bravery potion."
       ],
@@ -1557,7 +1583,9 @@
     "The Book of binding can also enchant empty vials (Magic 10 and Prayer 10, costing Magic and Prayer points) to hold holy water. Nothing in the quest requires this.",
     "Casting a spell on Ungadulu while he is cursed makes him tell you to seek the Book of Binding. This is only a hint.",
     "The magic gate costs one unpowered orb and one Charge orb spell every time you pass it going north. Going back to Ungadulu for Holy Force means passing it twice.",
-    "No pickaxe for the boulders? Search the Buried skeleton in the Shaman caves: if you carry no pickaxe you can use, it offers you a Bronze pickaxe."
+    "No pickaxe for the boulders? Search the Buried skeleton in the Shaman caves: if you carry no pickaxe you can use, it offers you a Bronze pickaxe.",
+    "Picking, identifying and mixing the Snake weed into water work before the quest; only adding the Ardrigal waits until Gujuo has given you the recipe. So both herbs, and the Snakeweed mixture, can be ready in your pack long before they are needed.",
+    "The gold bowl cannot be made ahead: the anvil only makes it once Gujuo has told you about the vessel. Everything the quest asks for at once will not fit in one pack, so bring the cave things (lockpick, pickaxe, the SMELL runes and the seven gems) and the later things (orbs, charge runes, rope) as room allows."
   ],
   "sources": [
     "scripts/quests/quest_legends/scripts/quest_legends.rs2",

@@ -14,75 +14,56 @@
     {
       "obj": "bucket_milk",
       "count": 1,
-      "note": "Use an empty bucket on a cow, for example in the cow field east of the River Lum, to get a bucket of milk. Any cow will do."
+      "note": "Get it before you start: an empty bucket lies at the farm north of Lumbridge Castle, and using it on any cow, such as those in the field beside the farm, fills it."
     },
     {
       "obj": "egg",
       "count": 1,
-      "note": "Eggs lie on the ground in the chicken pen at the farm north of Lumbridge."
+      "note": "Pick one up before you start: eggs lie on the ground in the chicken pen at the farm north of Lumbridge Castle."
     },
     {
       "obj": "pot_flour",
       "count": 1,
-      "note": "Pick wheat for grain, put the grain in the hopper on the top floor of the windmill north-west of Lumbridge and operate the hopper controls, then use an empty pot on the flour bin on the ground floor. An empty pot lies in the castle kitchen."
+      "note": "Make it before you start. Pick wheat for grain, put the grain in the hopper on the top floor of the windmill north-west of Lumbridge and operate the hopper controls, then use an empty pot on the flour bin on the ground floor. An empty pot lies in the castle kitchen."
     }
   ],
   "recommended": [],
   "enemies": [],
   "steps": [
     {
-      "title": "Talk to the Cook",
-      "text": "Talk to the Cook in Lumbridge Castle's kitchen and pick:",
-      "options": [
-        "What's wrong?",
-        "Yes, I'll help you."
-      ],
-      "after": "He needs milk, an egg and flour.",
-      "dialogue": [
-        {
-          "by": "Cook",
-          "say": "What am I to do?"
-        },
-        {
-          "by": "you",
-          "say": "What's wrong?"
-        },
-        {
-          "by": "Cook",
-          "say": "Ooh dear I'm in a terrible mess. It's the Duke's birthday today, and I'm meant to be making him a big cake for this evening."
-        },
-        {
-          "by": "Cook",
-          "say": "Unfortunately, I've forgotten to buy some of the ingredients. I'll never get them in time now. I don't suppose you could help me?"
-        },
-        {
-          "by": "you",
-          "say": "Yes, I'll help you."
-        },
-        {
-          "by": "Cook",
-          "say": "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them to me."
-        }
-      ],
-      "npc": "cook",
-      "stage": "0"
-    },
-    {
-      "title": "Gather the ingredients",
-      "text": "Use a bucket on a cow for milk and pick up an egg. Put wheat in the windmill's hopper upstairs and operate the Hopper controls.",
-      "after": "Then collect the flour from the Flour bin downstairs with a pot.",
+      "title": "Gather the milk, egg and flour first",
+      "text": "Before you talk to the Cook, take the empty pot from his kitchen. Pick up the bucket and an egg at the farm north of the castle, and milk a cow in the field beside it. Then make flour at the windmill.",
+      "after": "Put wheat in the hopper upstairs, operate the Hopper controls, then use the pot on the Flour bin downstairs.",
       "list": [
         "A bucket of milk",
         "An egg",
         "A pot of flour"
       ],
-      "stage": "1",
+      "prep": true,
+      "saves": "The Cook takes all three on your second word with him, instead of sending you out to the farm and the windmill and back.",
+      "stage": "0",
       "places": [
         {
           "label": "Cows",
           "at": [
             3258,
             3270,
+            0
+          ]
+        },
+        {
+          "label": "Pot",
+          "at": [
+            3210,
+            3212,
+            0
+          ]
+        },
+        {
+          "label": "Bucket",
+          "at": [
+            3225,
+            3294,
             0
           ]
         },
@@ -113,10 +94,38 @@
       ]
     },
     {
-      "title": "Bring them to the Cook",
-      "text": "Talk to the Cook with the milk, egg and flour in your inventory.",
-      "after": "He takes them and bakes the cake.",
+      "title": "Talk to the Cook, then again",
+      "text": "Talk to the Cook in Lumbridge Castle's kitchen and pick:",
+      "options": [
+        "What's wrong?",
+        "Yes, I'll help you."
+      ],
+      "after": "He needs milk, an egg and flour: talk to him again straight away and he takes the ones you brought.",
       "dialogue": [
+        {
+          "by": "Cook",
+          "say": "What am I to do?"
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Cook",
+          "say": "Ooh dear I'm in a terrible mess. It's the Duke's birthday today, and I'm meant to be making him a big cake for this evening."
+        },
+        {
+          "by": "Cook",
+          "say": "Unfortunately, I've forgotten to buy some of the ingredients. I'll never get them in time now. I don't suppose you could help me?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll help you."
+        },
+        {
+          "by": "Cook",
+          "say": "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them to me."
+        },
         {
           "by": "Cook",
           "say": "How are you getting on with finding the ingredients?"
@@ -138,7 +147,7 @@
         }
       ],
       "npc": "cook",
-      "stage": "1"
+      "stage": "0"
     }
   ],
   "rewards": [
@@ -148,7 +157,8 @@
   "notes": [
     "Before the quest is finished, the Cook stops you using his range.",
     "The cake on the quest complete scroll is only a picture; you are not given a cake.",
-    "You can milk any cow here by using an empty bucket on it, not only a dairy cow."
+    "You can milk any cow here by using an empty bucket on it, not only a dairy cow.",
+    "Nothing in the quest gates the milk, egg or flour: the windmill, the cows and the eggs work the same before you meet the Cook. He does not take them on your first talk, which only starts the quest, but takes all three as soon as you talk to him again."
   ],
   "sources": [
     "scripts/quests/quest_cook/scripts/quest_cook.rs2",
@@ -157,6 +167,8 @@
     "scripts/npc/scripts/cow_milking.rs2",
     "scripts/general_use/scripts/windmills.rs2",
     "scripts/general_use/configs/hopper.loc",
-    "scripts/skill_cooking/scripts/cooking.rs2"
+    "scripts/skill_cooking/scripts/cooking.rs2",
+    "maps/m50_50.jm2",
+    "maps/m50_51.jm2"
   ]
 }

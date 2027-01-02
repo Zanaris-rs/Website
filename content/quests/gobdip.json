@@ -14,69 +14,42 @@
     {
       "obj": "goblin_armour",
       "count": 3,
-      "note": "Goblin mail. Goblins and hobgoblins sometimes drop it. Two of the three get dyed."
+      "note": "Get all three before you start. Goblins and hobgoblins sometimes drop Goblin mail, whether or not you are on the quest. Two of the three get dyed."
     },
     {
       "obj": "orangedye",
       "count": 1,
-      "note": "Use red dye on yellow dye. Aggie the witch in Draynor Village makes red dye from 3 redberries and 5 coins, and yellow dye from 2 onions and 5 coins."
+      "note": "Make it before you start: use red dye on yellow dye. Aggie the witch in Draynor Village makes red dye from 3 redberries and 5 coins, and yellow dye from 2 onions and 5 coins."
     },
     {
       "obj": "bluedye",
       "count": 1,
-      "note": "Aggie makes it from 2 woad leaves and 5 coins. Wyson the gardener in Falador park sells woad leaves: offer \"How about 20 coins?\" for two (15 coins gets you one)."
+      "note": "Make it before you start. Aggie makes it from 2 woad leaves and 5 coins. Wyson the gardener in Falador park sells woad leaves: offer \"How about 20 coins?\" for two (15 coins gets you one)."
     }
   ],
-  "recommended": [
-    "Bring all three goblin mails, dyed, on your first visit to the generals and you can finish in one trip"
-  ],
+  "recommended": [],
   "enemies": [],
   "steps": [
     {
-      "title": "Hear the rumour",
-      "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim. Pick:",
-      "options": [
-        "Not very busy in here today, is it?"
-      ],
-      "after": "He tells you the goblins are arguing over armour.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Not very busy in here today, is it?"
-        },
-        {
-          "by": "Bartender",
-          "say": "No, it was earlier. There was a guy in here saying the goblins up by the mountain are arguing again. Of all things, about the colour of their armour."
-        },
-        {
-          "by": "Bartender",
-          "say": "Knowing the goblins, it could easily turn into a full blown war. Which wouldn't be good. Goblin wars make such a mess of the countryside."
-        },
-        {
-          "by": "you",
-          "say": "Well, if I have time, I'll see if I can go and knock some sense into them."
-        }
-      ],
-      "npc": "rustyanchor_bartender",
-      "stage": "0"
+      "title": "Collect three goblin mails first",
+      "text": "Before you start, kill goblins and hobgoblins, such as those in the Goblin Village, until you have three Goblin mail.",
+      "prep": true,
+      "saves": "You already carry the armour when the generals ask for it, so you never walk back to hunt goblins.",
+      "stage": "0",
+      "at": [
+        2957,
+        3511,
+        0
+      ]
     },
     {
       "title": "Get red, yellow and blue dye",
-      "text": "Buy two woad leaves from Wyson in Falador park, then ask Aggie in Draynor Village for red, yellow and blue dye. Pick:",
+      "text": "Buy two woad leaves from Wyson in Falador park, pick two onions and get three redberries. Then use the onions, the redberries and the woad leaves on Aggie in Draynor Village: she makes each dye for 5 coins. Pick:",
       "options": [
         "I'm looking for woad leaves.",
-        "How about 20 coins?",
-        "Can you make dyes for me please?",
-        "What do you need to make red dye?",
-        "Okay, make me some red dye please.",
-        "Can you make dyes for me please?",
-        "What do you need to make yellow dye?",
-        "Okay, make me some yellow dye please.",
-        "Can you make dyes for me please?",
-        "What do you need to make blue dye?",
-        "Okay, make me some blue dye please."
+        "How about 20 coins?"
       ],
-      "after": "Aggie wants 5 coins and the ingredients for each dye.",
+      "after": "Using the ingredients on Aggie skips her questions.",
       "dialogue": [
         {
           "by": "Wyson the gardener",
@@ -103,24 +76,11 @@
           "say": "Here, have two, you're a generous person."
         },
         {
-          "by": "Aggie",
-          "say": "What can I help you with?"
-        },
-        {
           "by": "you",
-          "say": "Can you make dyes for me please?"
+          "say": "Okay, make me some yellow dye please."
         },
         {
-          "by": "Aggie",
-          "say": "What sort of dye would you like? Red, yellow or blue?"
-        },
-        {
-          "by": "you",
-          "say": "What do you need to make red dye?"
-        },
-        {
-          "by": "Aggie",
-          "say": "3 lots of redberries and 5 coins to you."
+          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
         },
         {
           "by": "you",
@@ -130,53 +90,6 @@
           "say": "You hand the berries and payment to Aggie. Aggie takes a red bottle from nowhere and hands it to you."
         },
         {
-          "by": "Aggie",
-          "say": "What can I help you with?"
-        },
-        {
-          "by": "you",
-          "say": "Can you make dyes for me please?"
-        },
-        {
-          "by": "Aggie",
-          "say": "What sort of dye would you like? Red, yellow or blue?"
-        },
-        {
-          "by": "you",
-          "say": "What do you need to make yellow dye?"
-        },
-        {
-          "by": "Aggie",
-          "say": "Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye."
-        },
-        {
-          "by": "you",
-          "say": "Okay, make me some yellow dye please."
-        },
-        {
-          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
-        },
-        {
-          "by": "Aggie",
-          "say": "What can I help you with?"
-        },
-        {
-          "by": "you",
-          "say": "Can you make dyes for me please?"
-        },
-        {
-          "by": "Aggie",
-          "say": "What sort of dye would you like? Red, yellow or blue?"
-        },
-        {
-          "by": "you",
-          "say": "What do you need to make blue dye?"
-        },
-        {
-          "by": "Aggie",
-          "say": "2 woad leaves and 5 coins to you."
-        },
-        {
           "by": "you",
           "say": "Okay, make me some blue dye please."
         },
@@ -184,33 +97,84 @@
           "say": "You hand the woad leaves and payment to Aggie. Aggie takes a blue bottle from nowhere and hands it to you."
         }
       ],
-      "npc": "aggie"
-    },
-    {
-      "title": "Collect three goblin mails",
-      "text": "Kill goblins and hobgoblins, such as those in the Goblin Village, until you have three Goblin mail.",
-      "at": [
-        2957,
-        3511,
-        0
+      "list": [
+        "Onions: the field north of Rimmington.",
+        "Redberries: three lie on the ground by the mine south-east of Varrock, and Wydin's food store in Port Sarim sells them one at a time.",
+        "Bring 15 coins for Aggie and 20 for Wyson."
+      ],
+      "prep": true,
+      "saves": "The generals get each colour the moment they ask for it, instead of sending you to Draynor and back between talks.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Aggie",
+          "npc": "aggie"
+        },
+        {
+          "label": "Woad leaves",
+          "npc": "wyson"
+        },
+        {
+          "label": "Onions",
+          "at": [
+            2950,
+            3251,
+            0
+          ]
+        },
+        {
+          "label": "Redberries",
+          "at": [
+            3271,
+            3366,
+            0
+          ]
+        }
       ]
     },
     {
       "title": "Dye two goblin mails",
-      "text": "Use orange dye on one goblin mail and blue dye on another. Keep the third brown. You can do this at any time.",
-      "list": [
-        "Orange dye: use red dye on yellow dye.",
-        "Dyeing can be done at any time, before or after talking to the generals."
-      ],
+      "text": "Use the red dye on the yellow dye to make orange dye. Use the orange dye on one goblin mail and the blue dye on another. Keep the third brown.",
+      "prep": true,
+      "saves": "All three colours are ready in your pack, so the generals take them one after another in a single visit.",
+      "stage": "0",
       "anywhere": true
     },
     {
-      "title": "Offer to pick a colour",
-      "text": "Go to the Goblin Village north of Falador and talk to General Wartface or General Bentnoze. Pick:",
+      "title": "Hear the rumour",
+      "text": "With the three mails ready, talk to the Bartender in the Rusty Anchor in Port Sarim. Pick:",
+      "options": [
+        "Not very busy in here today, is it?"
+      ],
+      "after": "He tells you the goblins are arguing over armour.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Not very busy in here today, is it?"
+        },
+        {
+          "by": "Bartender",
+          "say": "No, it was earlier. There was a guy in here saying the goblins up by the mountain are arguing again. Of all things, about the colour of their armour."
+        },
+        {
+          "by": "Bartender",
+          "say": "Knowing the goblins, it could easily turn into a full blown war. Which wouldn't be good. Goblin wars make such a mess of the countryside."
+        },
+        {
+          "by": "you",
+          "say": "Well, if I have time, I'll see if I can go and knock some sense into them."
+        }
+      ],
+      "npc": "rustyanchor_bartender",
+      "stage": "0"
+    },
+    {
+      "title": "Talk to the generals four times",
+      "text": "Go to the Goblin Village north of Falador and talk to General Wartface or General Bentnoze. Pick the option below, then talk to them three more times straight away: they take the orange, then the blue, then the brown mail.",
       "options": [
         "Do you want me to pick an armour colour for you?"
       ],
-      "after": "They ask for orange armour.",
+      "after": "Brown it is. The quest is complete.",
       "dialogue": [
         {
           "by": "General Wartface",
@@ -243,16 +207,7 @@
         {
           "by": "General Wartface",
           "say": "Yep orange might be good."
-        }
-      ],
-      "npc": "general_wartface",
-      "stage": "1"
-    },
-    {
-      "title": "Give them orange armour",
-      "text": "Talk to either general with the Orange goblin mail.",
-      "after": "They don't like it and ask for blue.",
-      "dialogue": [
+        },
         {
           "by": "General Wartface",
           "say": "Green armour best."
@@ -287,16 +242,7 @@
         {
           "by": "General Wartface",
           "say": "Try bringing us blue armour."
-        }
-      ],
-      "npc": "general_wartface",
-      "stage": "2"
-    },
-    {
-      "title": "Give them blue armour",
-      "text": "Talk to either general with the Blue goblin mail.",
-      "after": "Not quite right: they ask for brown.",
-      "dialogue": [
+        },
         {
           "by": "General Wartface",
           "say": "Green armour best."
@@ -331,16 +277,7 @@
         {
           "by": "you",
           "say": "I thought that was the armour you were changing from? But never mind, anything is worth a try."
-        }
-      ],
-      "npc": "general_wartface",
-      "stage": "3"
-    },
-    {
-      "title": "Give them brown armour",
-      "text": "Talk to either general with an undyed Goblin mail.",
-      "after": "Brown it is. The quest is complete.",
-      "dialogue": [
+        },
         {
           "by": "General Wartface",
           "say": "Green armour best."
@@ -378,7 +315,7 @@
         }
       ],
       "npc": "general_wartface",
-      "stage": "4-5"
+      "stage": "1"
     }
   ],
   "rewards": [
@@ -387,8 +324,10 @@
   ],
   "notes": [
     "The generals say nothing useful until the Port Sarim bartender has told you the rumour.",
-    "Each talk with the generals moves you on one colour, so you need to talk to them three times after agreeing to help. Either general works.",
-    "The dyed goblin mails cannot be traded."
+    "Each talk with the generals moves you on one colour, so after agreeing to help you talk to them three more times, one after another. Either general works.",
+    "The dyed goblin mails cannot be traded.",
+    "Goblin mail drops, Aggie's dyes and the dyeing itself take no notice of the quest, so everything can be ready before you hear the rumour. The generals only need the rumour first.",
+    "Using onions, redberries or woad leaves on Aggie makes that dye straight away, without her questions."
   ],
   "sources": [
     "scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2",
@@ -401,6 +340,8 @@
     "scripts/areas/area_falador/scripts/wyson_the_gardener.rs2",
     "scripts/skill_crafting/scripts/dye_cape/dye_cape.rs2",
     "scripts/drop tables/scripts/goblin.rs2",
-    "scripts/drop tables/scripts/hobgoblin.rs2"
+    "scripts/drop tables/scripts/hobgoblin.rs2",
+    "scripts/areas/area_port_sarim/configs/port_sarim.inv",
+    "scripts/general_use/scripts/pickables.rs2"
   ]
 }

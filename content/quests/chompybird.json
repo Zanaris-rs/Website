@@ -42,30 +42,92 @@
     {
       "obj": "feather",
       "count": 48,
-      "note": "Four per arrow. Fycie sells you 25 feathers for 50 coins once, early in the quest."
+      "note": "Bring them before you start: four per arrow. If you run short, Fycie in the cave sells 25 feathers for 50 coins, once, after the quest starts."
     },
     {
       "obj": "knife",
       "count": 1,
-      "note": "To cut achey tree logs. Bugs sells a knife and a chisel together for 10 coins."
+      "note": "Bring one before you start, to cut achey tree logs. If you forget, Bugs in the cave sells a knife and a chisel together for 10 coins once the quest starts."
     },
     {
       "obj": "chisel",
       "count": 1,
-      "note": "To chisel the wolf bones."
+      "note": "Bring one before you start, to chisel the wolf bones."
     },
     {
       "obj": "bronze_axe",
       "count": 1,
-      "note": "Or any other axe, to chop the achey trees around Rantz's home (no Woodcutting level needed)."
+      "note": "Bring it before you start: any axe chops the achey trees around Rantz's home (no Woodcutting level needed)."
+    },
+    {
+      "obj": "potato",
+      "count": 2,
+      "note": "Bring two before you start, in case Rantz wants potato. A burnt bird uses one up."
+    },
+    {
+      "obj": "onion",
+      "count": 2,
+      "note": "Bring two before you start, in case Rantz wants onion."
+    },
+    {
+      "obj": "cabbage",
+      "count": 2,
+      "note": "Bring two before you start, in case Bugs wants cabbage."
+    },
+    {
+      "obj": "tomato",
+      "count": 2,
+      "note": "Bring two before you start, in case Fycie wants tomato. One also lies on the ground west of Rantz's home."
+    },
+    {
+      "obj": "equa_leaves",
+      "count": 2,
+      "note": "In case Bugs wants them. They lie around the clearing south of Rantz's home."
+    },
+    {
+      "obj": "doogleleaves",
+      "count": 2,
+      "note": "In case Fycie wants them. They lie west of Rantz's home."
     }
   ],
   "recommended": [
-    "Some food: bloated toads that nobody eats explode and hit anyone next to them.",
-    "Bring one each of potato, onion, tomato and cabbage so you do not have to come back for the seasoning. Equa leaves and doogle leaves can be picked up near Rantz's home."
+    "Some food: bloated toads that nobody eats explode and hit anyone next to them."
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring tools, feathers and vegetables",
+      "text": "Before you head to Rantz, bring a knife, a chisel, an axe, about 48 feathers, and two each of potato, onion, cabbage and tomato.",
+      "prep": true,
+      "saves": "You can fletch the moment Rantz asks, without buying tools from his children, and whichever seasoning Rantz or Bugs picks later is already in your pack.",
+      "stage": "0",
+      "npc": "rantz"
+    },
+    {
+      "title": "Pick up equa and doogle leaves on the way",
+      "text": "On your way to Rantz, pick up two equa leaves around the clearing south of his home and two doogle leaves west of it.",
+      "prep": true,
+      "saves": "Fycie and Bugs only say which seasoning they want near the end, so having every choice with you spares a walk back out for leaves.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Equa leaves, around the clearing south of Rantz",
+          "at": [
+            2635,
+            2966,
+            0
+          ]
+        },
+        {
+          "label": "Doogle leaves, west of Rantz",
+          "at": [
+            2562,
+            2972,
+            0
+          ]
+        }
+      ]
+    },
     {
       "title": "Talk to Rantz",
       "text": "Talk to Rantz, east of the Ogre City. You can ask about stabbers and the chompy first. Pick:",
@@ -91,89 +153,8 @@
       "stage": "0"
     },
     {
-      "title": "Get tools and feathers from the children (optional)",
-      "text": "For a knife and chisel, or feathers, go into the cave north of Rantz. Talk to Bugs, then Fycie, and pick:",
-      "options": [
-        "Ok, I'll give you 10 bright pretties.",
-        "Ok, I'll give you 50 bright pretties."
-      ],
-      "after": "Bugs sells the tools; Fycie sells 25 feathers, once only.",
-      "dialogue": [
-        {
-          "by": "Bugs",
-          "say": "Hey you Creature, Dad says you's is gonna get da stabbers!"
-        },
-        {
-          "by": "you",
-          "say": "That's right... I'm making some 'stabbers' for Rantz."
-        },
-        {
-          "by": "Bugs",
-          "say": "Dat's great...Dad want's to hunt da chompy... Da chompy is our bestest yumms! Yous needies da scratchers for makin' dem huh? I's wants some bright pretties for em!"
-        },
-        {
-          "say": "Bugs shows you a chisel and a knife."
-        },
-        {
-          "by": "you",
-          "say": "How many 'bright pretties' do you want?"
-        },
-        {
-          "by": "Bugs",
-          "say": "Bugs wants lots of bright pretties, this many! ~ Bugs quickly opens and closes his hands in front ~ ~ of you to indicate a number of bright pretties. ~ ~ It looks like he wants 10 gold coins.~"
-        },
-        {
-          "by": "you",
-          "say": "Ok, I'll give you 10 bright pretties."
-        },
-        {
-          "say": "You offer the 10 coins for the tools."
-        },
-        {
-          "by": "Bugs",
-          "say": "Ok, dat's a good 'un, I got da bright pretties and you got da scratchers!"
-        },
-        {
-          "by": "Fycie",
-          "say": "Hey you Creature, I know's what you is You's a 'uman!"
-        },
-        {
-          "by": "you",
-          "say": "That's right... I'm making some 'stabbers' for Rantz."
-        },
-        {
-          "by": "Fycie",
-          "say": "Dat's great...Dad want's to hunt da chompy... Da chompy is our bestest yumms! Yous needies da scratchers for makin' dem huh? I's wants some bright pretties for em!"
-        },
-        {
-          "say": "Fycie shows you the flufsies...you count 25 of them."
-        },
-        {
-          "by": "you",
-          "say": "How many 'bright pretties' do you want?"
-        },
-        {
-          "by": "Fycie",
-          "say": "Mee's wants lots of bright pretties, this many! ~ Fycie quickly opens and closes her hands in front ~ ~ of you to indicate a number of bright pretties. ~ ~ It looks like she wants 50 gold coins.~"
-        },
-        {
-          "by": "you",
-          "say": "Ok, I'll give you 50 bright pretties."
-        },
-        {
-          "say": "You offer the 50 coins for the 25 flufsies."
-        },
-        {
-          "by": "Fycie",
-          "say": "Ok, dat's a good 'un, I got da bright pretties and you got da flufsies!"
-        }
-      ],
-      "npc": "bugs",
-      "stage": "5"
-    },
-    {
       "title": "Fletch at least six ogre arrows",
-      "text": "Chop achey trees and kill wolves for their bones, then fletch at least six ogre arrows, as the list shows.",
+      "text": "Chop achey trees and kill wolves for their bones, then fletch at least six ogre arrows with the tools and feathers you brought, as the list shows.",
       "warn": "Make the arrows yourself. Rantz refuses ogre arrows you did not fletch since starting the quest.",
       "list": [
         "Knife on Achey tree logs: ogre arrow shafts",
@@ -378,7 +359,7 @@
     },
     {
       "title": "Show Rantz the chompy and ask about seasoning",
-      "text": "Show Rantz the raw chompy. Then ask Fycie and Bugs in the cave which seasoning they want.",
+      "text": "Show Rantz the raw chompy. Then ask Fycie and Bugs in the cave which seasoning they want. You brought every choice, so you need not go looking.",
       "after": "Each seasoning is picked at random for you.",
       "dialogue": [
         {
@@ -430,8 +411,8 @@
     },
     {
       "title": "Cook the chompy",
-      "text": "With all three seasonings in your pack, use the raw chompy on the spit roast near Rantz.",
-      "warn": "Burning the bird uses up the seasonings too, so bring spares if you can.",
+      "text": "With the three seasonings they asked for in your pack, use the raw chompy on the spit roast near Rantz.",
+      "warn": "Burning the bird uses up the seasonings too: that is why you brought two of each.",
       "dialogue": [
         {
           "say": "You use the potato, equa leaves and the tomato with the chompy bird to make a seasoned chompy."
@@ -486,7 +467,8 @@
     "If you lose the ogre bow, Rantz sells you another for 500 to 550 coins.",
     "Bloated toads that are not eaten burst after a while, damaging anyone standing next to them.",
     "Fletching the arrows also gives Fletching and Crafting experience on top of the quest reward.",
-    "For the hats, talk to Rantz after the quest and choose \"Can I have a hat please?\" with the ogre bow you hunt with; he looks at the notches on it."
+    "For the hats, talk to Rantz after the quest and choose \"Can I have a hat please?\" with the ogre bow you hunt with; he looks at the notches on it.",
+    "None of the fletching works before Rantz has asked for the arrows, so only the raw materials can be gathered ahead. The seasonings are chosen when you ask, so the only way to skip a second trip is to carry every choice."
   ],
   "sources": [
     "scripts/quests/quest_chompybird/scripts/quest_chompybird.rs2",

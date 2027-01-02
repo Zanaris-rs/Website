@@ -1,18 +1,36 @@
 {
   "id": "sheepherder",
   "summary": "Four sheep have escaped from a farm north of Ardougne and the mourners believe they carry the plague. Councillor Halgrive needs someone to herd them into a safe enclosure, kill them and burn their remains.",
-  "start": { "text": "Talk to Councillor Halgrive near the zoo in East Ardougne.", "npc": "councillor_halgrive" },
+  "start": {
+    "text": "Talk to Councillor Halgrive near the zoo in East Ardougne.",
+    "npc": "councillor_halgrive"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "coins", "count": 100, "note": "To buy the protective suit from Doctor Orbon. You get the 100 coins back at the end." }
+    {
+      "obj": "coins",
+      "count": 100,
+      "note": "Bring them from the bank before you start, to buy the protective suit from Doctor Orbon. You get the 100 coins back at the end."
+    }
   ],
-  "recommended": ["Empty inventory space for the Prod, the suit and the four sets of bones", "Take off any gloves and boots first: the Plague jacket also covers the hands and the Plague trousers also cover the feet"],
+  "recommended": [
+    "Empty inventory space for the Prod, the suit and the four sets of bones",
+    "Take off any gloves and boots first: the Plague jacket also covers the hands and the Plague trousers also cover the feet"
+  ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring 100 coins",
+      "text": "Take 100 coins from the bank before you go to Councillor Halgrive near the zoo in East Ardougne. Doctor Orbon wants them for the protective suit.",
+      "prep": true,
+      "saves": "Doctor Orbon hands over the suit the moment you ask, instead of sending you away to find the money and come back.",
+      "stage": "0",
+      "npc": "councillor_halgrive"
+    },
     {
       "title": "Agree to help Councillor Halgrive",
       "text": "Talk to Councillor Halgrive near the zoo in East Ardougne. Pick:",
@@ -95,7 +113,7 @@
     },
     {
       "title": "Buy a protective suit from Doctor Orbon",
-      "text": "Talk to Doctor Orbon in the chapel just north of the zoo. Pick:",
+      "text": "Talk to Doctor Orbon in the chapel just north of the zoo and pay with the coins you brought. Pick:",
       "options": [
         "Ok, I'll take it."
       ],
@@ -191,14 +209,17 @@
       "stage": "2"
     }
   ],
-  "rewards": ["3,100 coins (100 to cover the protective suit plus a 3,000 coin reward)"],
+  "rewards": [
+    "3,100 coins (100 to cover the protective suit plus a 3,000 coin reward)"
+  ],
   "notes": [
     "A sheep herded into the enclosure only stays there for a short while (about a minute and a half) before it disappears and goes back to where it roams, so poison it straight away.",
     "The Feed is not used up, so one is enough for all four sheep. If you lose it, Councillor Halgrive gives you another when you talk to him.",
     "You cannot kill a sheep outside the enclosure, and you cannot prod a sheep with your bare hands, with the Prod only in your inventory, or with another weapon: it has to be wielded.",
     "Poisoning a sheep that is inside the enclosure works even if it wandered in by itself; what counts is that it is inside the fence.",
     "If you lose the suit, Doctor Orbon sells you another for 100 coins. Only the first 100 coins are refunded.",
-    "There is no combat and no experience reward in this quest."
+    "There is no combat and no experience reward in this quest.",
+    "The suit cannot be bought ahead: until Councillor Halgrive has given you the job, Doctor Orbon only talks about the plague. Without 100 coins he sends you away empty-handed."
   ],
   "sources": [
     "scripts/quests/quest_sheepherder/scripts/quest_sheepherder.rs2",

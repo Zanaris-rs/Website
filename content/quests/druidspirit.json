@@ -19,12 +19,12 @@
     {
       "obj": "amulet_of_ghostspeak",
       "count": 1,
-      "note": "Must be worn whenever you talk to Filliman. Father Urhney in Lumbridge Swamp gives a replacement if you lose it."
+      "note": "Wear it before you set off: it must be worn whenever you talk to Filliman. Father Urhney in Lumbridge Swamp gives a replacement if you lose it."
     },
     {
       "obj": "silver_sickle",
       "count": 1,
-      "note": "Needed part-way through. Made with a silver bar and a Sickle mould at a furnace (Crafting 18); the mould is sold at the crafting shops in Rimmington and Al Kharid."
+      "note": "Make it before you start: a silver bar and a Sickle mould at a furnace (Crafting 18); the mould is sold at the crafting shops in Rimmington and Al Kharid."
     }
   ],
   "recommended": [
@@ -40,6 +40,26 @@
     }
   ],
   "steps": [
+    {
+      "title": "Make a silver sickle first",
+      "text": "Before you start, buy a Sickle mould from the crafting shop in Rimmington or Al Kharid and use a silver bar on a furnace, such as this one in East Ardougne, to make a Silver sickle. Crafting 18.",
+      "prep": true,
+      "saves": "The Nature Spirit blesses the sickle on your next word with him after he transforms, instead of sending you out of the swamp to make one.",
+      "stage": "0",
+      "at": [
+        2602,
+        3309,
+        0
+      ]
+    },
+    {
+      "title": "Wear your Amulet of ghostspeak",
+      "text": "Bring your Amulet of ghostspeak and wear it before you set off. If you have lost it, Father Urhney in Lumbridge Swamp gives you another.",
+      "prep": true,
+      "saves": "Filliman only moans at you without it, which would cost a trip back to the bank or to Lumbridge Swamp.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Agree to look for Filliman",
       "text": "Talk to Drezel beneath the temple at Paterdomus. Pick:",
@@ -117,13 +137,32 @@
       "stage": "5"
     },
     {
-      "title": "Talk to the spirit",
-      "text": "At the camp, Enter the Grotto. Filliman's spirit appears. Talk to him and pick:",
-      "warn": "Wear your Amulet of ghostspeak first, or you only hear moaning.",
-      "options": [
-        "I'm wearing an amulet of ghost speak!"
+      "title": "Pick up the mirror and the journal",
+      "text": "At the camp, pick up the Washing bowl: a Mirror lies under it. Then right-click the Grotto tree and choose Search to find the Journal. Both are there before Filliman asks for them.",
+      "dialogue": [
+        {
+          "say": "You find a small mirror under the washing bowl."
+        },
+        {
+          "say": "You search the strange rock. You find a knot and inside of it you discover a small tome. The words on the front are a bit vague, but you make out the words 'Tarlock' and 'journal'."
+        }
       ],
-      "after": "He refuses to believe he is dead.",
+      "at": [
+        3437,
+        3337,
+        0
+      ],
+      "stage": "10-15"
+    },
+    {
+      "title": "Talk to the spirit, then show him the mirror and journal",
+      "text": "Enter the Grotto. Filliman's spirit appears: talk to him and pick the first option. He refuses to believe he is dead, so straight away use the Mirror on him, then the Journal, and pick the second option.",
+      "warn": "Wear your Amulet of ghostspeak, or you only hear moaning.",
+      "options": [
+        "I'm wearing an amulet of ghost speak!",
+        "How can I help?"
+      ],
+      "after": "He gives you a spell and sends you to be blessed.",
       "dialogue": [
         {
           "say": "A shifting apparition appears in front of you."
@@ -167,28 +206,6 @@
         {
           "by": "Filliman Tarlock",
           "say": "Don't be silly now! That in no way reflects the truth!"
-        }
-      ],
-      "loc": "grotto_door_druidicspirit",
-      "stage": "10-15"
-    },
-    {
-      "title": "Show him his reflection",
-      "text": "Pick up the Washing bowl in the camp to find a Mirror. Enter the Grotto to call Filliman, then use the Mirror on him.",
-      "warn": "Keep the Amulet of ghostspeak on.",
-      "after": "He accepts he is dead and asks for his journal.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello again!"
-        },
-        {
-          "by": "Filliman Tarlock",
-          "say": "Oh, hello there, do you still think I'm dead? It's hard to see how I could be dead when I'm still in the world. I can see everything quite clearly. And nothing of what you say reflects the truth."
-        },
-        {
-          "by": "you",
-          "say": "Yes, I do think you're dead and I'll prove it somehow."
         },
         {
           "say": "You use the mirror on the spirit of the dead Filliman Tarlock."
@@ -215,41 +232,6 @@
         {
           "by": "Filliman Tarlock",
           "say": "It must be a sign... Yes a sign... I must try to find out what it means. Now, where did I put my journal?"
-        }
-      ],
-      "at": [
-        3437,
-        3337,
-        0
-      ],
-      "stage": "20"
-    },
-    {
-      "title": "Give him his journal",
-      "text": "Right-click the Grotto tree and choose Search to find the Journal. Enter the Grotto, use the Journal on Filliman, and pick:",
-      "options": [
-        "How can I help?"
-      ],
-      "after": "He gives you a spell and sends you to be blessed.",
-      "dialogue": [
-        {
-          "say": "You search the strange rock. You find a knot and inside of it you discover a small tome. The words on the front are a bit vague, but you make out the words 'Tarlock' and 'journal'."
-        },
-        {
-          "by": "you",
-          "say": "Hello again.."
-        },
-        {
-          "by": "Filliman Tarlock",
-          "say": "Oh, hello... Sorry, you've caught me at a bad time, it's just that I've had a sign you see and I need to find my journal."
-        },
-        {
-          "by": "you",
-          "say": "Where did you put it?"
-        },
-        {
-          "by": "Filliman Tarlock",
-          "say": "Well, if I knew that, I wouldn't still be looking for it. However, I do remember something about a knot? Perhaps I was meant to tie a knot or something?"
         },
         {
           "say": "You give the journal to Filliman Tarlock."
@@ -309,8 +291,8 @@
           "say": "It is required if you're to cast this druid spell. Once you've cast the spell, you should find something from nature. Bring it back to me and then we'll try to figure out the other things we need."
         }
       ],
-      "loc": "grotto_druidicspirit",
-      "stage": "25-30"
+      "loc": "grotto_door_druidicspirit",
+      "stage": "10-15"
     },
     {
       "title": "Get blessed by Drezel",
@@ -428,9 +410,9 @@
       "stage": "55"
     },
     {
-      "title": "Watch the transformation",
-      "text": "Enter the Grotto to go underground. Search the Grotto there to call Filliman.",
-      "after": "He becomes the Nature Spirit and asks for a silver sickle.",
+      "title": "Watch the transformation, then hand over the sickle",
+      "text": "Enter the Grotto to go underground. Search the Grotto there to call Filliman and watch him become the Nature Spirit. Search it again straight away and hand over the Silver sickle you brought.",
+      "after": "He blesses it, gives you a pouch and asks you to kill three Ghasts.",
       "dialogue": [
         {
           "by": "Filliman Tarlock",
@@ -451,16 +433,7 @@
         {
           "by": "Nature Spirit",
           "say": "The sickle is the symbol and weapon of the Druid, you need to construct one of silver so that I can bless it, with its powers you will be able to defeat the Ghasts of Mort Myre."
-        }
-      ],
-      "loc": "druidic_spirit_grotto",
-      "stage": "60-65"
-    },
-    {
-      "title": "Have the sickle blessed",
-      "text": "Bring a Silver sickle, search the Grotto underground and talk to the Nature Spirit.",
-      "after": "He blesses it and asks you to kill three Ghasts.",
-      "dialogue": [
+        },
         {
           "by": "Nature Spirit",
           "say": "Have you brought me the silver sickle?"
@@ -493,7 +466,7 @@
         }
       ],
       "loc": "druidic_spirit_grotto",
-      "stage": "70"
+      "stage": "60-65"
     },
     {
       "title": "Make the swamp bloom and fill the pouch",
@@ -556,7 +529,9 @@
     "If you lose the Druidic spell before it is placed on the spirit stone, Filliman gives you another when you talk to him.",
     "If you lose the Silver sickle(b), use a new silver sickle on the grotto water (the Grotto or the Altar of nature) to bless it yourself.",
     "The Ghasts cannot be attacked at all until you have filled your Druid pouch for the first time.",
-    "A Ghast only counts towards the three if you did most of the damage to it."
+    "A Ghast only counts towards the three if you did most of the damage to it.",
+    "The mirror under the washing bowl and the journal in the Grotto tree can be picked up as soon as you reach the camp, and Filliman takes each the moment it is his turn, so the mirror and journal never cost a trip of their own.",
+    "The Nature Spirit takes the silver sickle on the talk right after his transformation, so a sickle made before the quest saves the walk out of the swamp."
   ],
   "sources": [
     "scripts/quests/quest_druidspirit/scripts/quest_druidspirit.rs2",

@@ -1,24 +1,62 @@
 {
   "id": "troll_love",
   "summary": "Ug, a troll in the Troll Stronghold, is heartbroken: he loves Aga, but she is with the much stronger Arrg. Help Ug win her over.",
-  "start": { "text": "Talk to Ug inside the Troll Stronghold.", "npc": "trollromance_ug" },
+  "start": {
+    "text": "Talk to Ug inside the Troll Stronghold.",
+    "npc": "trollromance_ug"
+  },
   "requirements": {
     "skills": [
-      { "skill": "agility", "level": 28, "note": "To ride the sled down the slopes." }
+      {
+        "skill": "agility",
+        "level": 28,
+        "note": "To ride the sled down the slopes."
+      }
     ],
-    "quests": ["troll", "death"],
+    "quests": [
+      "troll",
+      "death"
+    ],
     "other": [
       "Must be able to defeat Arrg, a level 113 troll with 140 hitpoints who throws rocks as well as fighting in melee."
     ]
   },
   "items": [
-    { "obj": "maple_logs", "count": 1, "note": "Or yew logs. For the sled." },
-    { "obj": "iron_bar", "count": 1, "note": "For the sled." },
-    { "obj": "rope", "count": 1, "note": "For the sled." },
-    { "obj": "bucket_empty", "count": 1, "note": "To collect wax from a beehive." },
-    { "obj": "insect_repellent", "count": 1, "note": "To drive the bees out of the hive. One lies in a house in Catherby." },
-    { "obj": "swamp_tar", "count": 1, "note": "Found in the swamp south of Lumbridge." },
-    { "obj": "cake_tin", "count": 1, "note": "To hold the sled wax. You get it back when you wax the sled." }
+    {
+      "obj": "maple_logs",
+      "count": 1,
+      "note": "Or yew logs. For the sled: bring them from the bank before you start."
+    },
+    {
+      "obj": "iron_bar",
+      "count": 1,
+      "note": "For the sled: bring it from the bank before you start."
+    },
+    {
+      "obj": "rope",
+      "count": 1,
+      "note": "For the sled. Arhein in Catherby sells it."
+    },
+    {
+      "obj": "bucket_empty",
+      "count": 1,
+      "note": "To collect wax from a beehive before you start. Arhein in Catherby sells them, and one lies by the beehives."
+    },
+    {
+      "obj": "insect_repellent",
+      "count": 1,
+      "note": "To drive the bees out of the hive before you start. One lies in a house in Catherby."
+    },
+    {
+      "obj": "swamp_tar",
+      "count": 1,
+      "note": "Pick it up before you start, in the swamp south of Lumbridge."
+    },
+    {
+      "obj": "cake_tin",
+      "count": 1,
+      "note": "To hold the sled wax, which you make before you start. Arhein in Catherby sells them. You get it back when you wax the sled."
+    }
   ],
   "recommended": [
     "Food and armour for Arrg.",
@@ -26,9 +64,63 @@
     "A free inventory space when you reach the Trollweiss."
   ],
   "enemies": [
-    { "npc": "trollromance_arrg_attackable", "note": "Arrg, level 113. He mixes melee attacks with thrown rocks." }
+    {
+      "npc": "trollromance_arrg_attackable",
+      "note": "Arrg, level 113. He mixes melee attacks with thrown rocks."
+    }
   ],
   "steps": [
+    {
+      "title": "Pick up Swamp tar",
+      "text": "Go to the swamp south of Lumbridge and pick up a Swamp tar. Several lie on the ground just west of the shed in the middle of the swamp.",
+      "prep": true,
+      "saves": "The sled wax is made before Dunstan asks for it, instead of a trip to Lumbridge Swamp once he has built the sled.",
+      "stage": "0",
+      "at": [
+        3202,
+        3169,
+        0
+      ]
+    },
+    {
+      "title": "Shop and bank in Catherby",
+      "text": "In Catherby, take maple or yew logs and an iron bar from the bank. Buy an empty bucket, a cake tin and a rope from Arhein on the quay to the south. Pick up the Insect repellent in the house just north of the bank.",
+      "prep": true,
+      "saves": "Dunstan builds the sled on your second word with him, and the beehive needs no second trip for a bucket or repellent.",
+      "stage": "0",
+      "at": [
+        2800,
+        3439,
+        0
+      ]
+    },
+    {
+      "title": "Make the sled wax",
+      "text": "At the beehives south of Camelot, use the Insect repellent on a hive, then use the empty bucket on it. Then use the Swamp tar on the Bucket of wax, with the cake tin in your pack, to make Sled wax.",
+      "prep": true,
+      "saves": "The sled is waxed in Burthorpe the moment Dunstan hands it over, instead of a trip to the bees and back.",
+      "warn": "Use the insect repellent first: taking from the hive without it gets you stung.",
+      "after": "You get a bucket of wax, then the Sled wax.",
+      "dialogue": [
+        {
+          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
+        },
+        {
+          "say": "You try to get some wax from the beehive."
+        },
+        {
+          "say": "You get some wax from the hive."
+        },
+        {
+          "say": "The bees fly back to the hive as the repellent wears off."
+        },
+        {
+          "say": "You make some sled wax."
+        }
+      ],
+      "loc": "merlin_beehive",
+      "stage": "0"
+    },
     {
       "title": "Talk to Ug",
       "text": "Talk to Ug in the Troll Stronghold and pick:",
@@ -229,13 +321,13 @@
       "stage": "10"
     },
     {
-      "title": "Ask Dunstan for a sled",
-      "text": "Talk to Dunstan the smith in Burthorpe and pick:",
+      "title": "Get the sled from Dunstan, then wax it",
+      "text": "Talk to Dunstan the smith in Burthorpe and pick the options below. Talk to him again straight away: he takes the logs, iron bar and rope you brought and hands you a Sled. Use your Sled wax on it.",
       "options": [
         "I need a sled!!",
         "Yes."
       ],
-      "after": "Either answer works. He needs yew or maple logs, an iron bar and rope.",
+      "after": "Either answer works. Waxing the sled gives you the cake tin back.",
       "dialogue": [
         {
           "by": "you",
@@ -284,21 +376,7 @@
         {
           "by": "Dunstan",
           "say": "I should have my designs ready by the time you have brought me all the materials."
-        }
-      ],
-      "npc": "death_smithy",
-      "stage": "15"
-    },
-    {
-      "title": "Get the sled made",
-      "text": "Bring Dunstan the maple or yew logs, iron bar and rope. He makes a Sled. Ask where to find the wax and tar, then pick:",
-      "options": [
-        "Where can I get wax from?",
-        "Where can I get swamp tar from?",
-        "See you!"
-      ],
-      "after": "Wax comes from bees; swamp tar from the swamp south of Lumbridge.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Hi!"
@@ -327,61 +405,11 @@
           "say": "Maybe if you mix some wax with a bit of swamp tar it will achieve the desired effect. You'll also need something to store the wax in... like a cake tin."
         },
         {
-          "by": "you",
-          "say": "Where can I get wax from?"
-        },
-        {
-          "by": "Dunstan",
-          "say": "I don't know. I'm a smith! But maybe you should look for some bees."
-        },
-        {
-          "by": "you",
-          "say": "Where can I get swamp tar from?"
-        },
-        {
-          "by": "Dunstan",
-          "say": "The swamp of course! It's south of Lumbridge."
-        },
-        {
-          "by": "you",
-          "say": "See you!"
-        },
-        {
-          "by": "Dunstan",
-          "say": "Thank you, come again."
+          "say": "You wax the sled. You're now ready to go."
         }
       ],
       "npc": "death_smithy",
-      "stage": "20"
-    },
-    {
-      "title": "Get wax from a beehive",
-      "text": "At the beehives south of Camelot, use insect repellent on a hive, then use an empty bucket on it.",
-      "warn": "Use the insect repellent first: taking from the hive without it gets you stung.",
-      "after": "You get a bucket of wax.",
-      "dialogue": [
-        {
-          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
-        },
-        {
-          "say": "You try to get some wax from the beehive."
-        },
-        {
-          "say": "You get some wax from the hive."
-        },
-        {
-          "say": "The bees fly back to the hive as the repellent wears off."
-        }
-      ],
-      "loc": "merlin_beehive",
-      "stage": "22"
-    },
-    {
-      "title": "Make the wax and wax the sled",
-      "text": "With a cake tin in your pack, use the swamp tar on the bucket of wax. Then use the Wax on the Sled.",
-      "after": "You get the cake tin back.",
-      "stage": "22",
-      "anywhere": true
+      "stage": "15"
     },
     {
       "title": "Reach Trollweiss Mountain",
@@ -400,7 +428,11 @@
       "title": "Leave the mountain",
       "text": "Sled down the second slope nearby, then take the tunnel at the bottom through a cave towards Rellekka. The tunnel takes the sled off.",
       "warn": "You cannot climb back up the slopes.",
-      "at": [2785, 3771, 0],
+      "at": [
+        2785,
+        3771,
+        0
+      ],
       "stage": "30"
     },
     {
@@ -534,7 +566,8 @@
     "Very rarely (1 in 250) the first sled ride ends in a crash. You still end up at the bottom of the slope, but the sled drops on the ground beside you; pick it up and wield it again before the second slope.",
     "If you lose the sled, Dunstan makes another from the same materials. You would have to wax it again.",
     "Aga won't take the Trollweiss from you directly.",
-    "Instead of \"I am here to kill you!\", you can pick \"Aga deserves better than you.\" when you talk to Arrg: it also ends in the fight outside."
+    "Instead of \"I am here to kill you!\", you can pick \"Aga deserves better than you.\" when you talk to Arrg: it also ends in the fight outside.",
+    "Nothing about the sled wax is tied to the quest: the beehive, the swamp tar and the cake tin work before you start, so the wax can be made first. Dunstan builds the sled on the talk after he asks for the materials, so carrying them makes it one visit."
   ],
   "sources": [
     "scripts/quests/quest_troll_love/scripts/quest_troll_love.rs2",

@@ -32,26 +32,27 @@
     {
       "obj": "knife",
       "count": 1,
-      "note": "To cut open the book's spine. Using a weapon with a slash attack on the book works too."
+      "note": "Pick one up in the Seer's house in Seers' Village before you start. Using a weapon with a slash attack on the book works too."
     },
     {
       "obj": "thread",
       "count": 1,
-      "note": "Used up when fixing the bellows."
+      "note": "Bring it from the bank before you start. Used up when fixing the bellows."
     },
     {
       "obj": "hammer",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start: the workbench needs it."
     },
     {
       "obj": "bronze_pickaxe",
       "count": 1,
-      "note": "Or any pickaxe you have the Mining level to use."
+      "note": "Or any pickaxe you have the Mining level to use. Bring it before you start."
     },
     {
       "obj": "coal",
       "count": 4,
-      "note": "All four are used to smelt the elemental ore."
+      "note": "Bring all four before you start: they are used to smelt the elemental ore, and none are found in the workshop."
     }
   ],
   "recommended": [
@@ -65,6 +66,24 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring the tools and four coal",
+      "text": "Before you start, take a hammer, thread, four coal and a pickaxe you have the Mining level to use from the bank. Nothing in the workshop or Seers' Village gives you any of them.",
+      "prep": true,
+      "saves": "The bellows, the furnace, the rock and the workbench each work the first time you reach them, instead of sending you back up the stairs to a bank.",
+      "anywhere": true
+    },
+    {
+      "title": "Pick up the knife in Seers' Village",
+      "text": "Pick up the Knife lying in the Seer's house in Seers' Village, just south-west of the bookcase. Skip this if you are carrying any slashing weapon.",
+      "prep": true,
+      "saves": "You cut the key out of the book the moment you have read it, instead of hunting for a knife first.",
+      "at": [
+        2702,
+        3475,
+        0
+      ]
+    },
     {
       "title": "Find and read the book",
       "text": "Search the bookcase in the house in Seers' Village for the Battered book, then read it to start the quest.",
@@ -142,7 +161,8 @@
     "The crates only give out the needle and the leather once each; after that you need your own.",
     "Smelting gives 8 Smithing experience and making the shield gives 20 Smithing experience, on top of the quest reward.",
     "The Fire, Water, Air and Earth elementals walking around the four areas can be fought but you do not have to kill any of them, only the one from the Pile of Rock.",
-    "If you lose the Battered book, search the bookcase again. If you lose the key, cut the book again."
+    "If you lose the Battered book, search the bookcase again. If you lose the key, cut the book again.",
+    "The bookcase hands over the book at any time, and the only gate on cutting the key is having read the book, so everything the quest uses can be in your pack before you touch the bookcase."
   ],
   "sources": [
     "scripts/quests/quest_elemental_workshop/scripts/quest_elemental_workshop.rs2",
