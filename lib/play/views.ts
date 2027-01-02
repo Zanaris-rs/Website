@@ -273,6 +273,8 @@ const PATTERNS: readonly Pattern[] = [
   // The tools whose data ships with the app. `/worldmap/full` was the map
   // alone, framed by the old Map pane: it is the same place.
   { test: /^\/worldmap(?:\/full)?$/, kind: "map", keep: MAP_KEYS, canon: plain("/worldmap") },
+  // The Atlas, folded into the Map; a link to one reaches the app redirected (`proxy.ts`).
+  { test: /^\/atlas$/, kind: "map", keep: [], canon: plain("/worldmap") },
   {
     test: /^\/grounditems$/,
     kind: "grounditems",

@@ -17,6 +17,9 @@ export function areaOf(x: number, z: number): number {
 export const ZOOMS = [1, 2, 3, 4, 6, 8, 12, 16] as const;
 export const HOME_ZOOM = 4;
 
+/** Tiles of the game to a side of one of the pane's pictures, at a zoom: 256 pixels, or 384 or 512 at the odd zooms. */
+export const spanAt = (zoom: number) => (zoom >= 8 ? 32 : zoom >= 4 ? 64 : zoom >= 2 ? 128 : 256);
+
 export type Spot = { x: number; z: number; level: number };
 export type MapQuery = {
   at: { x: number; z: number; zoom: number } | null;
@@ -31,9 +34,18 @@ export type MapQuery = {
   /** What the route does without: "run", "members", "spells", "jewellery"; or "levels", to take any level as met. */
   off: readonly string[];
   avoid: readonly string[];
+  /** Everyone of these names marked where they stand (`lib/npcs`). */
+  npc: readonly string[];
+  /** A quest whose steps are shown, by id, and the one of them picked out (1 on; 0 for its start). */
+  quest: string;
+  step: number | null;
+  /** Whether each quest's start is marked; on unless turned off. */
+  quests: boolean;
+  /** A spot a link points at, drawn as a pin. */
+  pin: Spot | null;
 };
 
-export const MAP_KEYS = ["at", "items", "mark", "stops", "from", "to", "who", "off", "avoid"] as const;
+export const MAP_KEYS = ["at", "items", "mark", "stops", "from", "to", "who", "off", "avoid", "npc", "quest", "step", "quests", "pin"] as const;
 export const OFF = ["run", "members", "spells", "jewellery", "levels"] as const;
 export const MAX_STOPS = 12;
 
@@ -63,6 +75,11 @@ export function parseMap(params: URLSearchParams): MapQuery {
     who: /^[a-z0-9_ ]{1,12}$/i.test(who) ? who.trim() : "",
     off: OFF.filter((o) => (params.get("off") ?? "").split(".").includes(o)),
     avoid: names("avoid"),
+    npc: names("npc"),
+    quest: /^[a-z][a-z0-9_]{0,40}$/.test(params.get("quest") ?? "") ? params.get("quest")! : "",
+    step: /^\d{1,2}$/.test(params.get("step") ?? "") ? Number(params.get("step")) : null,
+    quests: params.get("quests") !== "0",
+    pin: spot(params.get("pin")),
   };
 }
 
@@ -76,8 +93,40 @@ export function mapHref(q: Partial<MapQuery>): string {
   if (q.who) params.set("who", q.who);
   if (q.off?.length) params.set("off", q.off.join("."));
   if (q.avoid?.length) params.set("avoid", q.avoid.join("_"));
+  if (q.npc?.length) params.set("npc", q.npc.join("_"));
+  if (q.quest) params.set("quest", q.quest);
+  if (q.quest && q.step !== null && q.step !== undefined) params.set("step", String(q.step));
+  if (q.quests === false) params.set("quests", "0");
+  if (q.pin) params.set("pin", `${q.pin.x}.${q.pin.z}.${q.pin.level}`);
   const text = params.toString();
   return text ? `/worldmap?${text}` : "/worldmap";
+}
+
+/**
+ * The retired Atlas's address (`/atlas?at=x.z.zoom`, 2^zoom pixels to a tile,
+ * -3 to 6) as the Map's, at the nearest zoom the Map has.
+ */
+export function atlasToMap(at: string | null): string {
+  const m = at?.match(/^(\d{1,5})\.(\d{1,5})\.(-?\d)$/);
+  if (!m || areaOf(Number(m[1]), Number(m[2])) < 0) return mapHref({});
+  const want = Number(m[3]);
+  const zoom = ZOOMS.reduce((a, b) => (Math.abs(Math.log2(b) - want) < Math.abs(Math.log2(a) - want) ? b : a));
+  return mapHref({ at: { x: Number(m[1]), z: Number(m[2]), zoom } });
+}
+
+/** The map at a spot, with a pin in it. */
+export function pinHref(x: number, z: number, level = 0, zoom = 8): string {
+  return mapHref({ at: { x, z, zoom }, pin: { x, z, level } });
+}
+
+/** The map where someone stands, with everyone of that name marked. */
+export function npcHref(name: string, at: readonly [number, number, ...number[]] | null, zoom = 8): string {
+  return mapHref({ ...(at ? { at: { x: at[0], z: at[1], zoom } } : {}), npc: [name] });
+}
+
+/** The map showing a quest's steps, at one of them (0 for the start). */
+export function questMapHref(id: string, step: number | null, at: readonly [number, number, ...number[]] | null, zoom = 8): string {
+  return mapHref({ ...(at ? { at: { x: at[0], z: at[1], zoom } } : {}), quest: id, step });
 }
 
 /** The map, at a ground spawn, with only items of that name on it. */

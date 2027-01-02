@@ -126,9 +126,11 @@ type ListProps = { filter: ShopFilter; words: string; clear: (() => void) | null
 
 /** Where a shop is, and the way to it on the map when its keeper has a fixed spot. */
 function Where({ shop }: { shop: Shop }) {
-  const spot = shop.openers.flatMap((o) => o.spawns)[0];
+  const opener = shop.openers.find((o) => o.spawns.length > 0);
+  const spot = opener?.spawns[0];
+  // The keeper picked out, and a pin where they stand: the one who sells this.
   return spot ? (
-    <a className={v.a} href={mapHref({ at: { x: spot.x, z: spot.z, zoom: 8 } })}>
+    <a className={v.a} href={mapHref({ at: { x: spot.x, z: spot.z, zoom: 8 }, pin: { x: spot.x, z: spot.z, level: spot.level }, npc: opener.name ? [opener.name] : [] })}>
       {shopArea(shop)}
     </a>
   ) : (

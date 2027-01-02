@@ -519,3 +519,43 @@
     display: none;
   }
 }
+
+/* What a link or a pick put on the map: a quest's steps, people, a pin. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 7px;
+  background: var(--menu);
+  border: 1px solid var(--el);
+  border-right-color: var(--ed);
+  border-bottom-color: var(--ed);
+}
+
+.chip > button:last-child {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip > button:last-child:hover {
+  color: var(--gold);
+}
+
+/* Links under a line in the menu: a drop table, a shop, a quest. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 1px 0 4px;
+}

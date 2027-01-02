@@ -1,4 +1,4 @@
-import { mapHref } from "@/lib/map/areas";
+import { mapHref, pinHref, questMapHref } from "@/lib/map/areas";
 import { MAP_LABELS } from "@/lib/map/labels";
 import { SKILLS } from "@/lib/skills/icons";
 
@@ -34,6 +34,8 @@ export type Step = {
   readonly at?: Spot;
   /** Who stands there, when it is a person. */
   readonly who?: string;
+  /** Their debugname, for the map (`lib/npcs`). */
+  readonly npc?: string;
   /** The quest's varp while this is the next thing to do. */
   readonly stage?: string;
   /** A picture from the game, under `/img/quests/`. */
@@ -55,7 +57,14 @@ export type Quest = {
   readonly done: number;
   /** Everything below is missing for a quest with no guide yet. */
   readonly summary?: string;
-  readonly start?: { readonly text: string; readonly at: Spot | null; /** A picture of the place, under `/img/quests/`. */ readonly shot?: string };
+  readonly start?: {
+    readonly text: string;
+    readonly at: Spot | null;
+    /** Who starts it, by debugname (`lib/npcs`), when it is a person. */
+    readonly npc?: string;
+    /** A picture of the place, under `/img/quests/`. */
+    readonly shot?: string;
+  };
   readonly skills?: readonly { readonly skill: string; readonly level: number; readonly note?: string }[];
   readonly quests?: readonly string[];
   readonly other?: readonly string[];
@@ -146,9 +155,19 @@ export function skillStat(skill: string): number | null {
   return SKILLS.find((s) => s.name.toLowerCase() === skill)?.id ?? null;
 }
 
-/** The map at a step's place. */
-export function spotHref([x, z]: Spot): string {
-  return mapHref({ at: { x, z, zoom: 8 } });
+/** The map at a spot, with a pin in it. */
+export function spotHref([x, z, level]: Spot): string {
+  return pinHref(x, z, level);
+}
+
+/** The map showing the quest's steps, at one of them: 0 is the start, 1 on the guide's numbers. */
+export function stepMapHref(q: Pick<Quest, "id">, n: number, at: Spot): string {
+  return questMapHref(q.id, n, at);
+}
+
+/** The map with every step of the quest on it, from its start. */
+export function questMapLink(q: Pick<Quest, "id" | "start">): string {
+  return q.start?.at ? questMapHref(q.id, 0, q.start.at, 4) : mapHref({ quest: q.id });
 }
 
 const FLOORS = ["", "first floor", "second floor", "top floor"];

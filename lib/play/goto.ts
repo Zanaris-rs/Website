@@ -11,7 +11,7 @@ import type { SidebarEntry, SidebarSection } from "./sidebar";
 import type { ToolId } from "./tools";
 
 /** The headed runs of Go to's list, in the order they fall when none answers better than another. */
-export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "shops" | "people";
+export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "shops" | "npcs" | "people";
 
 export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   app: "Places",
@@ -20,14 +20,15 @@ export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   items: "Items",
   quests: "Quests",
   shops: "Shops",
+  npcs: "Where they stand",
   people: "Players and clans",
 };
 
-const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "shops", "people"];
+const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "shops", "npcs", "people"];
 
 /**
  * One thing `/api/play/find` found: a monster's drop table, an item, a quest
- * guide, a shop. `tier` is how well its name answered (`wordTier`; 3 for a
+ * guide, a shop, or everyone of a name, marked on the map. `tier` is how well its name answered (`wordTier`; 3 for a
  * shop found by its place or keeper).
  */
 export type FoundRow = {
@@ -46,9 +47,10 @@ export type Found = {
   readonly items: readonly FoundRow[];
   readonly quests: readonly FoundRow[];
   readonly shops: readonly FoundRow[];
+  readonly npcs: readonly FoundRow[];
 };
 
-export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], shops: [] };
+export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], shops: [], npcs: [] };
 
 /** The groups of `found`, with the tool each group's rows are pictured by. */
 const FOUND_GROUPS: readonly (readonly [keyof Found & GoGroup, ToolId])[] = [
@@ -56,6 +58,7 @@ const FOUND_GROUPS: readonly (readonly [keyof Found & GoGroup, ToolId])[] = [
   ["items", "market"],
   ["quests", "quests"],
   ["shops", "shops"],
+  ["npcs", "map"],
 ];
 
 /**
@@ -71,7 +74,7 @@ export function stillFound(found: Found, typed: string): Found {
       const tier = wordTier(normal(r.label), q);
       return tier === null ? [] : [{ ...r, tier }];
     });
-  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), shops: keep(found.shops) };
+  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), shops: keep(found.shops), npcs: keep(found.npcs) };
 }
 
 export type GoItem = {

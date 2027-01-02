@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 #
-# The deep-zoom world map's tiles (/atlas): drawn from public/worldmap.jag by
-# the client's own MapView (scripts/worldmap/pyramid.ts), then, if asked,
-# published to GitHub Pages or to the R2 bucket.
+# The map pane's tiles, drawn ahead of time from public/worldmap.jag by the
+# client's own MapView (scripts/worldmap/pane-tiles.ts), then, if asked,
+# published to GitHub Pages or to the R2 bucket. With none published the pane
+# draws its own, in a worker, as it always has.
 #
 #   npm run map:tiles                  draw into .cache/map-tiles/<version>/
 #   npm run map:tiles -- --local       ...and copy them to public/map-tiles/ to
 #                                      try with NEXT_PUBLIC_MAP_TILES (printed)
 #   npm run map:tiles -- --pages       ...and push them to the GitHub Pages
 #                                      repo behind TILE_HOST, then write the
-#                                      version into lib/map/deep-zoom.json
+#                                      version into lib/map/tiles.json
 #   npm run map:tiles -- --publish     ...or upload them to R2 instead
 #
 # Run it after `npm run worldmap:update` brings in a new worldmap.jag, and
-# commit lib/map/deep-zoom.json. Whichever you publish to, lib/map/tile-host.ts
+# commit lib/map/tiles.json. Whichever you publish to, lib/map/tile-host.ts
 # must name it.
 #
 # --pages pushes to PAGES_REPO (default Zanaris-rs/atlas-tiles, served from
@@ -55,10 +56,10 @@ if [ -z "${CLIENT_DIR:-}" ]; then
   (cd "$CACHE_DIR" && bun install --frozen-lockfile > /dev/null)
   CLIENT_DIR="$CACHE_DIR"
 fi
-CLIENT_DIR="$CLIENT_DIR" bun scripts/worldmap/bundle.mjs pyramid
+CLIENT_DIR="$CLIENT_DIR" bun scripts/worldmap/bundle.mjs tiles
 
 OUT=.cache/map-tiles
-VERSION="$(bun .cache/worldmap-pyramid.js public/worldmap.jag "$OUT" | tee /dev/stderr | sed -n 's/^VERSION=//p')"
+VERSION="$(bun .cache/worldmap-pane-tiles.js public/worldmap.jag "$OUT" | tee /dev/stderr | sed -n 's/^VERSION=//p')"
 if [ -z "$VERSION" ]; then
   echo "error: the renderer did not say which version it drew" >&2
   exit 1
@@ -71,7 +72,7 @@ if [ "$MODE" = --local ]; then
   cp -R "$TILES" "public/map-tiles/$VERSION"
   echo
   echo "copied   public/map-tiles/$VERSION (not committed)"
-  echo "try it:  NEXT_PUBLIC_MAP_TILES=/map-tiles/$VERSION npm run dev, then open /atlas"
+  echo "try it:  NEXT_PUBLIC_MAP_TILES=/map-tiles/$VERSION npm run dev, then open the Map"
   exit 0
 fi
 
@@ -107,8 +108,8 @@ if [ "$MODE" = --pages ]; then
       git push --quiet --force origin publish:main
     )
   fi
-  printf '{ "version": "%s" }\n' "$VERSION" > lib/map/deep-zoom.json
-  echo "wrote    lib/map/deep-zoom.json ($VERSION); commit it to point /atlas at these tiles"
+  printf '{ "version": "%s" }\n' "$VERSION" > lib/map/tiles.json
+  echo "wrote    lib/map/tiles.json ($VERSION); commit it to point the Map at these tiles"
   exit 0
 fi
 
@@ -159,5 +160,5 @@ fi
 
 printf '{ "version": "%s" }\n' "$VERSION" > .cache/map-current.json
 r2 copyto .cache/map-current.json ":s3:$BUCKET/map/current.json" --header-upload "$SHORT"
-cp .cache/map-current.json lib/map/deep-zoom.json
-echo "wrote    lib/map/deep-zoom.json ($VERSION); commit it to point /atlas at these tiles"
+cp .cache/map-current.json lib/map/tiles.json
+echo "wrote    lib/map/tiles.json ($VERSION); commit it to point the Map at these tiles"

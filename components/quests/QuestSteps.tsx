@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 
 import { nextStep, readProgress, writeProgress } from "@/lib/quests/progress";
-import { spotHref, spotText, type Step } from "@/lib/quests/quests";
+import { spotHref, spotText, stepMapHref, type Step } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
 import { saveProgress, useStoredProgress } from "./useQuestProgress";
@@ -48,7 +48,7 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
         {steps.map((step, i) => {
           const isDone = done.has(i);
           return (
-            <li key={i} className={`${q.step} ${isDone ? q.stepDone : ""} ${i === next && done.size ? q.stepNext : ""}`}>
+            <li key={i} id={`step-${i + 1}`} className={`${q.step} ${isDone ? q.stepDone : ""} ${i === next && done.size ? q.stepNext : ""}`}>
               <label className={q.stepCheck} title={isDone ? "Done: untick to undo" : "Tick when done"}>
                 <input type="checkbox" checked={isDone} onChange={(e) => tick(i, e.target.checked)} aria-label={`Step ${i + 1} done: ${step.title}`} />
                 <span aria-hidden="true">{isDone ? "✓" : i + 1}</span>
@@ -89,7 +89,7 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
                   ))}
                 </ul>
               ) : null}
-              {step.at ? <span className={q.where}>{a(spotHref(step.at), step.who ? `${step.who}, ${spotText(step.at)}` : `On the map, ${spotText(step.at)}`)}</span> : null}
+              {step.at ? <span className={q.where}>{a(stepMapHref({ id: questId }, i + 1, step.at), step.who ? `${step.who}, ${spotText(step.at)}` : `On the map, ${spotText(step.at)}`)}</span> : null}
               {step.places?.length ? (
                 <span className={q.where}>
                   {step.places.map((p, j) => (

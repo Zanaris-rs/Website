@@ -28,7 +28,7 @@ import {
   type Monster,
 } from "@/lib/drops/drops";
 import { formatNumber } from "@/lib/hiscores/format";
-import { mapHref } from "@/lib/map/areas";
+import { npcHref } from "@/lib/map/areas";
 import { viewOf } from "@/lib/play/views";
 
 import s from "../Play.module.css";
@@ -200,13 +200,13 @@ function SourceList({ filter, set }: ListProps) {
   );
 }
 
-function KindLine({ kind }: { kind: Kind }) {
+function KindLine({ kind, name }: { kind: Kind; name: string }) {
   if (!kind.at) return <>Not placed on the map: it appears during a fight or a quest.</>;
   const place = placeNear(kind.at);
   return (
     <>
       {kind.n} on the map, the most{" "}
-      <a className={v.a} href={mapHref({ at: { x: kind.at[0], z: kind.at[1], zoom: 8 } })}>
+      <a className={v.a} href={npcHref(name, kind.at)} title="Everyone of this name, marked on the map">
         {place ?? `at ${kind.at[0]}, ${kind.at[1]}`}
       </a>
     </>
@@ -294,7 +294,7 @@ function MonsterPage({ monster }: { monster: Monster }) {
         </span>
       </div>
       <p className={r.para}>
-        <KindLine kind={first} />
+        <KindLine kind={first} name={monster.name} />
         {" · "}
         <a className={v.a} href={`${COMBAT_PATH}?npc=${encodeURIComponent(monster.id)}`}>
           fight it in the combat calculator
@@ -306,7 +306,7 @@ function MonsterPage({ monster }: { monster: Monster }) {
         <section key={kind.src ?? index} className={r.dropKind}>
           <h3 className={s.h3}>Another {monster.name} that drops differently</h3>
           <p className={r.para}>
-            It looks and fights the same. <KindLine kind={kind} />
+            It looks and fights the same. <KindLine kind={kind} name={monster.name} />
             <Source kind={kind} />
           </p>
           <KindTables kind={kind} />
