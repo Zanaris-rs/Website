@@ -82,6 +82,12 @@ function Post({ data }: { data: Extract<Data, { page: "post" }> }) {
   const { post, newer, older } = data;
   return (
     <div className={v.stack}>
+      <p className={v.crumb}>
+        <a className={v.a} href={listHref()}>
+          News
+        </a>{" "}
+        › {post.title}
+      </p>
       <article className={`${s.well} ${v.newsPost}`} aria-labelledby="news-post">
         <h3 className={s.h3} id="news-post">
           {post.title}

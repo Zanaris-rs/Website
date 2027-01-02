@@ -116,7 +116,10 @@
   padding: 0 2px;
 }
 
+/* A section's way to more: small type, but a finger's worth of room to hit. */
 .sectionHead .a {
+  padding-block: 4px;
+  margin-block: -4px;
   font-size: 12px;
 }
 
@@ -186,6 +189,11 @@
 .when {
   color: var(--faint);
   font-size: 12px;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .motto {
@@ -199,31 +207,86 @@
   gap: 6px;
 }
 
-/* --- Community ----------------------------------------------------------- */
+/* --- Community: the Square ------------------------------------------------ */
 
-.hub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+/* One column in a narrow pane, in the order a glance wants: the square, the
+   worlds, the news, what is going on, then the rest. The two columns are only
+   boxes for the wide layout; narrow, they fall away (`display: contents`) and
+   `order` interleaves what they hold. */
+.sq {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
+.sqCol {
+  display: contents;
+}
+
 .hubSquare {
+  order: 1;
   display: flex;
   justify-content: center;
   min-width: 0;
 }
 
+.sqWorlds {
+  order: 2;
+}
+
+.sqNews {
+  order: 3;
+}
+
+.sqNow {
+  order: 4;
+}
+
+.sqInvolved {
+  order: 5;
+}
+
+.sqYou {
+  order: 6;
+}
+
+.sqFind {
+  order: 7;
+}
+
+.sqTop {
+  order: 8;
+}
+
+.sqRecords {
+  order: 9;
+}
+
+.sqClans {
+  order: 10;
+}
+
 /* The square's picture at the pane's size, not the window's: its own 240x300
    in a narrow pane, 1.5x once the pane has room for it. The site's rule asks
    the window (`Community.module.css` `.frame`), which in the app is always
-   wide. Still stretched by layout, so its pixels stay square (pixelated). */
+   wide. Still stretched by layout, so its pixels stay square (pixelated);
+   below its own width (a pane squeezed beside the game) it shrinks a little
+   rather than push the pane sideways. */
 .hubSquare > figure > div {
   --square-scale: 1;
   width: 240px;
   height: 300px;
 }
 
-@container (min-width: 470px) {
+@container (max-width: 241px) {
+  .hubSquare > figure > div {
+    --square-scale: 0.9;
+    width: 216px;
+    height: 270px;
+  }
+}
+
+@container (min-width: 500px) {
   .hubSquare > figure > div {
     --square-scale: 1.5;
     width: 360px;
@@ -231,26 +294,117 @@
   }
 }
 
-.hubSide,
-.hubWide {
+/* Wide: the square, the worlds and the ways in down the left; the news and
+   what is going on beside them, with the boards under. */
+@container (min-width: 740px) {
+  .sq {
+    display: grid;
+    grid-template-columns: 362px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .sqCol {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+}
+
+/* A line of facts in a well: the worlds, the latest news post. */
+.sqWorlds,
+.sqNews {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 6px 10px;
+}
+
+.sqWorlds img,
+.sqNews img {
+  flex: none;
+  margin-right: -6px;
+}
+
+.sqWorld[aria-current] b {
+  color: var(--gold);
+}
+
+.sqNews {
+  gap: 2px 8px;
+}
+
+.sqNewsText {
+  flex: 1 1 10em;
   min-width: 0;
 }
 
-@container (min-width: 640px) {
-  .hub {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-  }
+.sqNews .when {
+  flex: none;
+}
 
-  .hubWide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
-  }
+/* A line of what is going on: a face (or a crest), who, then what and when. */
+.line {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ed);
+}
+
+.line:last-child {
+  border-bottom: 0;
+}
+
+/* The words take the room beside their picture; the time follows them, or
+   drops under them when the line is full. */
+.line .activity {
+  align-items: baseline;
+}
+
+.line .icon {
+  align-self: flex-start;
+}
+
+.lineText {
+  flex: 1 1 7em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.online {
+  color: var(--good);
+  font-size: 12px;
+}
+
+.sqMissing {
+  border-top: 1px solid var(--ed);
+  font-size: 12px;
+}
+
+/* Get involved: a few plain lines, each with the sidebar's own picture. */
+.prompts {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 2px 10px;
+}
+
+.prompt img {
+  flex: none;
+}
+
+.prompt .dim {
+  font-size: 12px;
 }
 
 .you {
@@ -291,8 +445,32 @@
 
 .pages {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 2px 12px;
   padding: 0 2px;
+}
+
+/* Paging links are small words at a list's foot: each gets a row's height to hit. */
+.pages > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 4px;
+}
+
+/* A find box at the top of a long list keeps to a name's width in a wide pane. */
+.sticky > .find {
+  max-width: 420px;
+}
+
+/* In a pane squeezed beside the game, a table's columns give up some air
+   rather than push its last column out of sight. */
+@container (max-width: 320px) {
+  .view table tr > :is(th, td) {
+    padding-inline: 4px;
+  }
 }
 
 /* --- a clan ---------------------------------------------------------------- */
@@ -308,6 +486,12 @@
     grid-template-columns: 260px minmax(0, 1fr);
     align-items: start;
   }
+}
+
+/* The crumb spans both columns, over the card and the rest alike. */
+.clanCrumb {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 .clanSide,
@@ -496,6 +680,13 @@
   max-width: 300px;
 }
 
+/* The links beside a board's controls (Find me, Set a record): a control's height to hit. */
+.boardTop > .a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
 .boardSearch input {
   flex: 1;
   width: auto;
@@ -571,6 +762,25 @@
   margin: 0;
   padding: 10px;
   color: var(--dim);
+}
+
+/* A board's well: it scrolls sideways rather than cut a column off. */
+.boardWell {
+  overflow-x: auto;
+}
+
+/* Up and Down the hiscores, a window of ranks at a time, as in 2004. */
+.boardPages {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.boardPages > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 4px;
 }
 
 .boardNote {
@@ -781,6 +991,7 @@ tr.lit td {
    (`green`, `stone-button`) are global because a Markdown file cannot name a
    module's hashed class. */
 .newsBody {
+  max-width: 72ch;
   margin-top: 6px;
   overflow-x: auto;
   line-height: 1.45;

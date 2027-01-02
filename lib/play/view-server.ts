@@ -10,6 +10,7 @@ import { INVALID_NAME, toDisplayName, toSafeName } from "@/lib/base37";
 import type { Look } from "@/lib/chathead/look";
 import { loadClan, loadClanDirectory, loadPhotoSitters, type PhotoSitter } from "@/lib/clans/page-data";
 import { loadHub, loadYourLook } from "@/lib/community/hub";
+import { loadNow } from "@/lib/community/now";
 import { query } from "@/lib/db";
 import { readAllPosts } from "@/lib/news";
 import { chatheadLooks } from "@/lib/outfits/looks";
@@ -60,8 +61,8 @@ export async function loadView(address: string, session: Session | null): Promis
 
   switch (view.kind) {
     case "community": {
-      const [hub, look] = await Promise.all([loadHub(), viewer ? loadYourLook(viewer).catch(() => null) : null]);
-      return { title: "Community", view: { kind: "community", hub, you: viewer ? { username: viewer, look } : null } };
+      const [hub, now, look] = await Promise.all([loadHub(), loadNow(), viewer ? loadYourLook(viewer).catch(() => null) : null]);
+      return { title: "Community", view: { kind: "community", hub, now, you: viewer ? { username: viewer, look } : null } };
     }
 
     case "logs":

@@ -30,6 +30,7 @@ import type { Look } from "@/lib/chathead/look";
 import type { LoadedClan, PhotoSitter } from "@/lib/clans/page-data";
 import type { ClanListing } from "@/lib/clans/queries";
 import type { Hub } from "@/lib/community/hub";
+import type { Now } from "@/lib/community/now";
 import { slugFrom } from "@/lib/clans/names";
 import { COMBAT_KEYS, XP_KEYS } from "@/lib/calc/keys";
 import { MAP_KEYS } from "@/lib/map/areas";
@@ -96,7 +97,13 @@ export type View = { kind: ViewKind; address: string; key: string | null };
  * field is plain JSON.
  */
 export type ViewData =
-  | { kind: "community"; hub: Hub; you: { username: string; look: Look | null } | null }
+  | {
+      kind: "community";
+      hub: Hub;
+      /** What is going on now, for a player sitting beside the game (`lib/community/now.ts`). */
+      now: Now;
+      you: { username: string; look: Look | null } | null;
+    }
   | {
       kind: "logs";
       page: DirectoryPage;

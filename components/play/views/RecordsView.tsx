@@ -53,7 +53,7 @@ export default function RecordsView({ ctx }: { ctx: ViewCtx }) {
           <h3 className={s.h3}>
             {duration.adjective} {categoryName(category) ?? "Unknown"} records
           </h3>
-          <div className={s.well}>
+          <div className={`${s.well} ${v.boardWell}`}>
             {!parsed.ok ? (
               <BoardStatus>{MESSAGES[parsed.error] ?? "That request makes no sense."}</BoardStatus>
             ) : state.kind === "loading" ? (
@@ -61,7 +61,12 @@ export default function RecordsView({ ctx }: { ctx: ViewCtx }) {
             ) : state.kind === "failed" ? (
               <BoardStatus>Records unavailable right now. Try again shortly.</BoardStatus>
             ) : state.data.rows.length === 0 ? (
-              <BoardStatus>No records yet. Be the first.</BoardStatus>
+              <BoardStatus>
+                No records yet.{" "}
+                <a className={v.a} href={SET_RECORD_HREF}>
+                  Be the first
+                </a>
+              </BoardStatus>
             ) : (
               <table className={s.table}>
                 <thead>

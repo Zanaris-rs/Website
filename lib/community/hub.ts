@@ -56,7 +56,7 @@ export const HUB_TOP = 5;
 export const HUB_RECENT = 5;
 export const HUB_CLANS = 3;
 
-async function box<T>(what: string, load: () => Promise<T>): Promise<HubBox<T>> {
+export async function box<T>(what: string, load: () => Promise<T>): Promise<HubBox<T>> {
   try {
     return { ok: true, value: await load() };
   } catch (error) {
@@ -110,7 +110,7 @@ export async function loadSquare(): Promise<SquareSitter[]> {
 }
 
 /** Chatheads for a box's rows: a nicety, so a failed read is logged and draws empty frames. */
-async function lookupLooks(usernames: readonly string[]): Promise<Map<string, Look>> {
+export async function lookupLooks(usernames: readonly string[]): Promise<Map<string, Look>> {
   try {
     return await chatheadLooks(usernames);
   } catch (error) {

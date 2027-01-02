@@ -20,9 +20,21 @@ import v from "./Views.module.css";
  */
 
 /** A titled section: a heading in the kit's gold, and what it holds in a well. */
-export function Section({ title, more, children, id }: { title: string; more?: { href: string; text: string }; children: React.ReactNode; id?: string }) {
+export function Section({
+  title,
+  more,
+  children,
+  id,
+  className,
+}: {
+  title: string;
+  more?: { href: string; text: string };
+  children: React.ReactNode;
+  id?: string;
+  className?: string;
+}) {
   return (
-    <section className={v.section} aria-labelledby={id}>
+    <section className={className ? `${v.section} ${className}` : v.section} aria-labelledby={id}>
       <header className={v.sectionHead}>
         <h3 className={s.h3} id={id}>
           {title}
