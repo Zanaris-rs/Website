@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
   log: null as unknown,
   header: {} as Record<string, unknown>,
   hub: null as unknown,
+  now: null as unknown,
   accountDown: false,
 }));
 
@@ -32,6 +33,7 @@ vi.mock("@/lib/community/hub", () => ({
   loadHub: vi.fn(async () => state.hub),
   loadYourLook: vi.fn(async () => null),
 }));
+vi.mock("@/lib/community/now", () => ({ loadNow: vi.fn(async () => state.now) }));
 vi.mock("@/lib/adventurer-log/directory", async (real) => ({
   ...(await real<typeof import("@/lib/adventurer-log/directory")>()),
   loadDirectory: vi.fn(async () => ({ entries: [], next: null })),
@@ -149,10 +151,13 @@ describe("GET /api/play/view", () => {
 
   it("keeps a failing hub box failing and the rest ok", async () => {
     state.hub = { square: { ok: true, value: [] }, top: { ok: false }, records: { ok: true, value: [] }, recent: { ok: true, value: [] }, clans: { ok: true, value: [] } };
+    state.now = { market: { ok: false }, runs: { ok: true, value: [] }, clans: { ok: true, value: [] }, news: { ok: true, value: null }, worlds: { ok: true, value: [] } };
     const { body } = await view("/community");
     expect(body.view.hub.top).toEqual({ ok: false });
     expect(body.view.hub.recent.ok).toBe(true);
     expect(body.view.you).toBeNull();
+    expect(body.view.now.market).toEqual({ ok: false });
+    expect(body.view.now.runs.ok).toBe(true);
   });
 
   it("says when a clan does not exist", async () => {

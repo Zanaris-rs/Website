@@ -4,7 +4,7 @@ import { logHref } from "@/lib/adventurer-log/href";
 import { INVALID_NAME, toSafeName } from "@/lib/base37";
 import { parseHiscoresResponse } from "@/lib/hiscores/api";
 import { categoryName } from "@/lib/hiscores/categories";
-import { formatNumber } from "@/lib/hiscores/format";
+import { formatNumber, WINDOW_ROWS } from "@/lib/hiscores/format";
 import { apiQuery, DEFAULT_PROFILE, hiscoreRowHref, parseTableParams, tableHref } from "@/lib/hiscores/params";
 
 import s from "../Play.module.css";
@@ -80,7 +80,7 @@ export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
         <CategoryList current={category} href={(id) => tableHref({ profile, category: id })} onPick={(address) => ctx.open(address)} />
         <div className={v.boardMain}>
           <h3 className={s.h3}>{categoryName(category) ?? "Unknown"} Hiscores</h3>
-          <div className={s.well}>
+          <div className={`${s.well} ${v.boardWell}`}>
             {!parsed.ok ? (
               <BoardStatus>{MESSAGES[parsed.error] ?? "That request makes no sense."}</BoardStatus>
             ) : state.kind === "loading" ? (
@@ -126,8 +126,39 @@ export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
               </table>
             )}
           </div>
+          {parsed.ok && state.kind === "ok" && state.data.rows.length > 0 ? (
+            <Paging profile={profile} category={category} first={state.data.rows[0].rank} last={state.data.rows[state.data.rows.length - 1].rank} full={state.data.rows.length >= WINDOW_ROWS} />
+          ) : null}
         </div>
       </div>
     </ViewLinks>
+  );
+}
+
+/**
+ * Up and Down: the window of ranks above this one and below it, as the 2004
+ * hiscores' arrows moved. A rank on the address shows the window ending at
+ * it (`tableQuery`), so Up asks for the rank just above the first row and
+ * Down for a full window past the last. Down shows only under a full window:
+ * a short one is the bottom of the table.
+ */
+function Paging({ profile, category, first, last, full }: { profile: string; category: number; first: number; last: number; full: boolean }) {
+  if (first <= 1 && !full) return null;
+  const at = (rank: number) => `${tableHref({ profile, category })}&rank=${rank}`;
+  return (
+    <nav className={v.boardPages} aria-label="Ranks">
+      {first > 1 ? (
+        <a className={v.a} href={at(Math.max(first - 1, WINDOW_ROWS))}>
+          &laquo; Up
+        </a>
+      ) : (
+        <span />
+      )}
+      {full ? (
+        <a className={v.a} href={at(last + WINDOW_ROWS)}>
+          Down &raquo;
+        </a>
+      ) : null}
+    </nav>
   );
 }
