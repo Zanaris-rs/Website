@@ -15,7 +15,6 @@
   padding: 9px;
   color: var(--cream);
   font: 13px Arial, sans-serif;
-  scrollbar-color: var(--lit) var(--well);
   /* A pane is any size, so what is inside it asks the pane, not the window. */
   container-type: inline-size;
   /* One measure for every view: a pane filled across a wide window keeps its

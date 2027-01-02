@@ -1,17 +1,28 @@
 import { describe, expect, it } from "vitest";
 
-import { PHONE_QUERY, placeGame } from "./game-frame";
+import { PHONE_QUERY, SCROLLBAR, placeGame } from "./game-frame";
 import { GAME_CLIENT } from "./tree";
 
 const box = (width: number, height: number) => ({ left: 0, top: 113, width, height });
 
 describe("placeGame", () => {
-  it("leaves the frame the size of its pane when it isn't asked to shrink", () => {
-    expect(placeGame(box(388, 550), false)).toEqual({ width: 388, height: 550, scale: 1, left: 0, top: 0 });
+  it("keeps the frame the client's size in a small pane with a mouse, so the pane scrolls and the world page never does", () => {
+    expect(placeGame(box(388, 400), false)).toEqual({ width: GAME_CLIENT.x, height: GAME_CLIENT.y, scale: 1, left: 0, top: 0, crop: true });
+  });
+
+  it("crops only the short side, leaving the other the pane's less the scrollbar", () => {
+    expect(placeGame(box(900, 400), false)).toEqual({ width: 900 - SCROLLBAR, height: GAME_CLIENT.y, scale: 1, left: 0, top: 0, crop: true });
+    expect(placeGame(box(600, 700), false)).toEqual({ width: GAME_CLIENT.x, height: 700 - SCROLLBAR, scale: 1, left: 0, top: 0, crop: true });
+  });
+
+  it("crops both sides when one side's scrollbar leaves the other short", () => {
+    const at = placeGame(box(GAME_CLIENT.x + 5, 400), false);
+    expect([at.width, at.height, at.crop]).toEqual([GAME_CLIENT.x, GAME_CLIENT.y, true]);
   });
 
   it("leaves a pane with room for the whole client alone", () => {
-    expect(placeGame(box(900, 700), true)).toEqual({ width: 900, height: 700, scale: 1, left: 0, top: 0 });
+    expect(placeGame(box(900, 700), true)).toEqual({ width: 900, height: 700, scale: 1, left: 0, top: 0, crop: false });
+    expect(placeGame(box(900, 700), false)).toEqual({ width: 900, height: 700, scale: 1, left: 0, top: 0, crop: false });
   });
 
   // The panes measured on an upright phone, a phone on its side, and a tablet.
@@ -36,7 +47,8 @@ describe("placeGame", () => {
   });
 
   it("has no negative or broken size for a pane not laid out yet", () => {
-    expect(placeGame(box(0, 0), true)).toEqual({ width: 0, height: 0, scale: 1, left: 0, top: 0 });
+    expect(placeGame(box(0, 0), true)).toEqual({ width: 0, height: 0, scale: 1, left: 0, top: 0, crop: false });
+    expect(placeGame(box(0, 0), false)).toEqual({ width: 0, height: 0, scale: 1, left: 0, top: 0, crop: false });
   });
 });
 

@@ -96,3 +96,43 @@ a:hover {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
+
+/*
+ * Scrollbars in the site's grey, shaped as /play's themed ones
+ * (components/play/Play.module.css, after the kit's): a raised thumb, its lit
+ * edge on the top and left and its dark one on the bottom and right, in a
+ * dark track. A page in a /play pane keeps the site's look, scrollbars
+ * included. Firefox gets two colours.
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 24px;
+  min-width: 24px;
+  background: #3a3a3a;
+  border: 1px solid;
+  border-color: #5c5c5c #141414 #141414 #5c5c5c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #474747;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #474747;
+  border-color: #141414 #5c5c5c #5c5c5c #141414;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: #5c5c5c #141414;
+  }
+}

@@ -9,11 +9,21 @@
   gap: 2px;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: thin;
   padding: 6px 4px;
   background: var(--stone);
   border-right: 2px solid var(--ed);
   isolation: isolate;
+}
+
+/* The list is narrow: a slimmer bar still (Play.module.css draws them). */
+.sidebar.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .sidebar {
+    scrollbar-width: thin;
+  }
 }
 
 /*
