@@ -129,12 +129,11 @@
 }
 
 /* Timers, as small clocks in the game pane's bar. */
+/* The clocks keep their width; the world's name beside the title gives way first. */
 .chips {
   display: inline-flex;
   gap: 4px;
-  min-width: 0;
-  overflow: hidden;
-  flex-shrink: 1;
+  flex-shrink: 0;
 }
 
 .chip {
