@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SPAWNS } from "@/lib/ground-items/spawns";
 import { normaliseAddress, viewOf } from "@/lib/play/views";
 
-import { AREAS, areaOf, keepOn, mapHref, parseMap, spawnHref, toScreen, toWorld, zoomAbout, type MapQuery } from "./areas";
+import { AREAS, areaOf, atlasToMap, keepOn, mapHref, npcHref, parseMap, pinHref, questMapHref, spawnHref, toScreen, toWorld, zoomAbout, type MapQuery } from "./areas";
 
 const read = (address: string) => parseMap(new URL(address, "http://x").searchParams);
 
@@ -17,6 +17,11 @@ describe("the map's address", () => {
       who: "lynx titan",
       off: ["run", "spells"],
       avoid: ["Prince Ali Rescue", "agility 5", "Grips' keyring"],
+      npc: ["Cook", "Man"],
+      quest: "troll_love",
+      step: 3,
+      quests: false,
+      pin: { x: 3208, z: 3214, level: 0 },
     };
     const address = normaliseAddress(mapHref(q));
     expect(address).not.toBeNull();
@@ -25,13 +30,22 @@ describe("the map's address", () => {
   });
 
   it("reads nonsense as not set", () => {
-    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], stops: [], who: "", off: [], avoid: [] });
+    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], stops: [], who: "", off: [], avoid: [], npc: [], quest: "", step: null, quests: true, pin: null });
+    expect(read("/worldmap?quest=Bad-Id&step=x&pin=1.2&quests=no")).toMatchObject({ quest: "", step: null, pin: null, quests: true });
     expect(read("/worldmap?at=3222.3218.5").at).toBeNull();
     expect(mapHref({})).toBe("/worldmap");
   });
 
   it("still reads the two ends a route used to have", () => {
     expect(read("/worldmap?from=3222.3218.0&to=2965.3378.1").stops).toEqual([{ x: 3222, z: 3218, level: 0 }, { x: 2965, z: 3378, level: 1 }]);
+  });
+
+  it("links to a spot, to someone and to a quest's steps", () => {
+    expect(read(pinHref(3208, 3214, 1))).toMatchObject({ at: { x: 3208, z: 3214, zoom: 8 }, pin: { x: 3208, z: 3214, level: 1 } });
+    expect(read(npcHref("Cook", [3208, 3214, 0]))).toMatchObject({ at: { x: 3208, z: 3214, zoom: 8 }, npc: ["Cook"] });
+    expect(read(questMapHref("cook", 0, [3208, 3214, 0]))).toMatchObject({ quest: "cook", step: 0 });
+    // A step means nothing without its quest.
+    expect(mapHref({ step: 2 })).toBe("/worldmap");
   });
 
   it("shows ground items unless told not to", () => {
@@ -67,5 +81,19 @@ describe("the camera", () => {
       expect([k.x, k.z]).toEqual([a.x, a.z + a.h]);
       expect(areaOf(...a.home)).toBe(i);
     });
+  });
+});
+
+describe("the retired Atlas's links", () => {
+  it("land on the same spot of the Map, at the nearest zoom it has", () => {
+    expect(atlasToMap("3222.3218.2")).toBe("/worldmap?at=3222.3218.4");
+    expect(atlasToMap("3222.3218.-3")).toBe("/worldmap?at=3222.3218.1");
+    expect(atlasToMap("3222.3218.6")).toBe("/worldmap?at=3222.3218.16");
+    expect(atlasToMap("3096.9868.3")).toBe("/worldmap?at=3096.9868.8");
+  });
+  it("land on the Map's home for anything else", () => {
+    expect(atlasToMap(null)).toBe("/worldmap");
+    expect(atlasToMap("1.1.1")).toBe("/worldmap");
+    expect(atlasToMap("junk")).toBe("/worldmap");
   });
 });

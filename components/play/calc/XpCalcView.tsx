@@ -9,7 +9,7 @@ import { actionsFor, actionsLeft, chosenActions, type Action } from "@/lib/calc/
 import { COMBAT_STATS, levelForXp, MAX_LEVEL, MAX_XP, xpForLevel, type Stats } from "@/lib/calc/levels";
 import { combatHref, parseXp, SKILLS, xpHref, type XpQuery } from "@/lib/calc/query";
 import { chosenPrey, isFighting, kitFor, preyFor, type FightingSkill, type Prey } from "@/lib/calc/training";
-import { mapHref } from "@/lib/map/areas";
+import { npcHref, pinHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
 import { Choice, Finder, Heading, SortHead, Tabs } from "../views/Finder";
@@ -178,7 +178,7 @@ function Row({ action, onKind, level, left }: { action: Action; onKind: ((kind: 
       <td className={s.r}>{action.level}</td>
       <td className={r.name}>
         {action.at ? (
-          <a className={v.a} title="See it on the map" href={mapHref({ at: { x: action.at[0], z: action.at[1], zoom: 8 } })}>
+          <a className={v.a} title="See it on the map" href={pinHref(action.at[0], action.at[1])}>
             {action.name}
           </a>
         ) : (
@@ -287,7 +287,7 @@ function Monsters({ q, level, left, to, stats, typed, set }: { q: XpQuery; level
                   <td className={`${s.r} ${r.slim}`}>{count(Math.ceil((left * 10) / p.xp))}</td>
                   <td className={r.low}>
                     {p.npc.at ? (
-                      <a className={v.a} href={mapHref({ at: { x: p.npc.at[0], z: p.npc.at[1], zoom: 4 } })}>
+                      <a className={v.a} href={npcHref(p.npc.name, p.npc.at, 4)}>
                         Map
                       </a>
                     ) : null}
