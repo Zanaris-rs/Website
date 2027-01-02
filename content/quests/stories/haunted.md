@@ -100,7 +100,7 @@ Veronica let out an ear piercing shriek. Crows burst from the chimneys.
 
 The manor was large and full of odd things, and the adventurer searched it room by room. On the first floor, lying where some careless gremlin had dropped it, was a tub of fish food, the sort that keeps a pet fish strong and healthy. On the ground floor, in a shadowy corner, stood a bottle of poison. It looked nasty. Nearby lay a spade, left by a gardener who had evidently given up on the grounds long ago.
 
-In the gardens outside stood an ornamental fountain, its basin green with weed. When the adventurer leaned over it, something glinted beneath the surface.
+The front doors would not open from inside, but a plain door at the back, on the east side of the house, let the adventurer out into the gardens. There stood an ornamental fountain, its basin green with weed. When the adventurer leaned over it, something glinted beneath the surface.
 
 "There seems to be a pressure gauge in here..."
 

@@ -150,7 +150,7 @@
     },
     {
       "title": "Talk to the ghost",
-      "text": "Back in the graveyard, open or search the coffin in the small building. The Restless ghost appears. Talk to it and pick:",
+      "text": "Back in the graveyard, open the coffin in the small building. The Restless ghost appears. Talk to it and pick:",
       "warn": "Wear the Ghostspeak amulet first. Without it, all the ghost says is \"Wooo\".",
       "options": [
         "Yep, now tell me what the problem is."

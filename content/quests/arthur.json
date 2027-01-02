@@ -154,7 +154,7 @@
     },
     {
       "title": "Stow away in Arhein's crate",
-      "text": "On the Catherby docks, search Arhein's empty crate and hide inside. Pick:",
+      "text": "In the candle shop in Catherby, click the empty crate to hide inside it. Pick:",
       "options": [
         "Yes.",
         "Yes."
@@ -246,7 +246,14 @@
         "Would you like to hide inside the crate? Yes."
       ],
       "loc": "merlincrate_empty",
-      "stage": "3"
+      "at": [
+        2801,
+        3442,
+        0
+      ],
+      "stage": "3",
+      "shot": "at/2800_3439_0.webp",
+      "shotAlt": "The candle shop in Catherby, where the crate stands, seen in the game"
     },
     {
       "title": "Defeat Sir Mordred",
@@ -343,13 +350,12 @@
       "stage": "3"
     },
     {
-      "title": "Get a black candle",
-      "text": "Ask the Candle maker in Catherby for a black candle, then fill a bucket with wax from a beehive west of Catherby and bring it back. Pick:",
-      "warn": "Pour the Insect repellent on the hive before using your bucket, or the bees sting you.",
+      "title": "Ask for a black candle",
+      "text": "Talk to the Candle maker in Catherby and pick:",
       "options": [
         "Have you got any black candles?"
       ],
-      "after": "He swaps the wax for a black candle.",
+      "after": "He wants a bucket full of wax.",
       "dialogue": [
         {
           "by": "Candle maker",
@@ -386,7 +392,20 @@
         {
           "by": "Candle maker",
           "say": "IF you can bring me a bucket FULL of wax."
-        },
+        }
+      ],
+      "list": [
+        "Have you got any black candles?"
+      ],
+      "npc": "candle_maker",
+      "stage": "4"
+    },
+    {
+      "title": "Fill a bucket with wax",
+      "text": "Pick up the Insect repellent in the house north of the candle shop. Go to the beehives west of Catherby, use the repellent on a hive, then your empty bucket.",
+      "warn": "Use the repellent first, or the bees sting you.",
+      "after": "You get a Bucket of wax.",
+      "dialogue": [
         {
           "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
         },
@@ -398,7 +417,29 @@
         },
         {
           "say": "The bees fly back to the hive as the repellent wears off."
+        }
+      ],
+      "stage": "4",
+      "places": [
+        {
+          "label": "Beehives",
+          "loc": "merlin_beehive"
         },
+        {
+          "label": "Insect repellent",
+          "at": [
+            2807,
+            3450,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trade the wax for a candle",
+      "text": "Take the Bucket of wax back to the Candle maker and talk to him.",
+      "after": "He gives you a Black candle.",
+      "dialogue": [
         {
           "by": "Candle maker",
           "say": "Have you got any wax yet?"
@@ -411,15 +452,19 @@
           "say": "You exchange the wax with the candle maker for a black candle."
         }
       ],
-      "list": [
-        "Have you got any black candles?"
-      ],
       "npc": "candle_maker",
       "stage": "4"
     },
     {
+      "title": "Get bat bones",
+      "text": "Kill a Giant bat and pick up its Bat bones. Some fly by Keep Le Faye, south-west of Catherby.",
+      "npc": "bat",
+      "stage": "4"
+    },
+    {
       "title": "Read the magic words",
-      "text": "Search the chaos altar in the Wilderness north of Varrock and learn the words written on it.",
+      "text": "Go to the chaos altar in the Wilderness north of Varrock. Right-click the Chaos altar and choose Check.",
+      "after": "You learn the words of binding.",
       "warn": "The altar is in the Wilderness, where other players can attack you. Take nothing you cannot afford to lose.",
       "dialogue": [
         {
@@ -430,13 +475,12 @@
       "stage": "4"
     },
     {
-      "title": "Earn Excalibur",
-      "text": "Talk to the Lady of the Lake at Taverley, then bring a loaf of bread to the jeweller's shop in Port Sarim and open its door. Pick:",
+      "title": "Ask for Excalibur",
+      "text": "Talk to the Lady of the Lake at Taverley and pick:",
       "options": [
-        "I seek the sword Excalibur.",
-        "Yes certainly."
+        "I seek the sword Excalibur."
       ],
-      "after": "The beggar turns into the Lady and gives you Excalibur.",
+      "after": "She sends you to the jeweller's shop in Port Sarim.",
       "dialogue": [
         {
           "by": "The Lady of the Lake",
@@ -473,7 +517,23 @@
         {
           "by": "you",
           "say": "Ok. That seems easy enough."
-        },
+        }
+      ],
+      "list": [
+        "I seek the sword Excalibur."
+      ],
+      "npc": "ladyofthelake",
+      "stage": "4"
+    },
+    {
+      "title": "Feed the beggar",
+      "text": "Go to the jeweller's shop in Port Sarim and open its door. A Beggar appears. Pick:",
+      "warn": "Have a loaf of bread with you before you open the door.",
+      "options": [
+        "Yes certainly."
+      ],
+      "after": "The beggar turns into the Lady and gives you Excalibur.",
+      "dialogue": [
         {
           "by": "Beggar",
           "say": "Please kind sir/lady... my family and I are starving..."
@@ -506,15 +566,14 @@
         }
       ],
       "list": [
-        "I seek the sword Excalibur.",
         "Yes certainly."
       ],
-      "npc": "ladyofthelake",
+      "loc": "jewellersdoor",
       "stage": "4"
     },
     {
       "title": "Summon and bind Thrantax",
-      "text": "Light the black candle, stand on the star in the ring of stones in Camelot and drop the bat bones. Thrantax appears. Pick:",
+      "text": "Use your tinderbox on the Black candle. Stand on the star in the ring of stones in Camelot and drop the Bat bones. Pick:",
       "warn": "The three sets of words come in a random order. A wrong pick burns up your candle and Thrantax attacks you.",
       "options": [
         "Snarthon Candtrick Termanto"
@@ -622,7 +681,9 @@
     "If you choose the wrong words at the symbol, your lit black candle is used up and Thrantax attacks you. You need to get another bucket of wax and a new candle from the Candle maker.",
     "If you tell Morgan Le Faye 'No. He deserves to die.' or 'Ok then.', you learn nothing and must beat Sir Mordred again to get another chance.",
     "The Candle maker only offers black candles after Morgan Le Faye has told you what you need, and the Lady of the Lake only offers Excalibur after that point too.",
-    "To leave the fortress, search the empty crate inside it to be shipped back to Catherby.",
+    "To leave the fortress, hide in the empty crate inside it to be shipped back to Catherby.",
+    "If you had no bread for the beggar, or said no, he stays outside the jeweller's shop when you open its door again. Talk to him with bread and pick \"Yes, here you go.\"",
+    "Dropping the bat bones on the star does nothing until you have read the words on the chaos altar.",
     "If you lose Excalibur after the quest, the Lady of the Lake will give you another for 500 coins."
   ],
   "sources": [

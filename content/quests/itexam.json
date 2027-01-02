@@ -257,7 +257,7 @@
     },
     {
       "title": "Find the green-topped student's rock sample",
-      "text": "Talk to the Student in the green top. Pickpocket Digsite workmen (Thieving 25) until you steal Rock sample 1, then give it to him.",
+      "text": "Talk to the Student in green. Right-click the Digsite workman and choose Steal-from. Repeat (Thieving 25) until you get Rock sample 1; give it to him.",
       "dialogue": [
         {
           "by": "you",
@@ -476,7 +476,7 @@
     },
     {
       "title": "Pan for the orange-topped student's sample",
-      "text": "Pick up the Panning tray by the river, use it on a panning point and search the muddy tray. Repeat until you find Rock sample 2, then give it to the orange-topped student.",
+      "text": "Take the Panning tray by the river. Click a Panning point, then click the muddy tray. Repeat until you find Rock sample 2; give it to the orange-topped student.",
       "dialogue": [
         {
           "say": "You lift the full tray from the water."
@@ -953,6 +953,24 @@
       "stage": "4"
     },
     {
+      "title": "Get a specimen jar and brush",
+      "text": "Open and search the cupboard by the Archaeological expert for a Specimen jar. Right-click the Digsite workman and choose Steal-from until you get a Specimen brush.",
+      "after": "Sacks around the dig site can also hide a jar.",
+      "dialogue": [
+        {
+          "say": "You find a specimen jar."
+        }
+      ],
+      "at": [
+        3354,
+        3332,
+        0
+      ],
+      "stage": "5",
+      "shot": "at/3355_3333_0.webp",
+      "shotAlt": "The Archaeological expert's room in the Exam Centre, where the cupboard stands, seen in the game"
+    },
+    {
       "title": "Dig up the Talisman of Zaros",
       "text": "Carry a Specimen jar and a Specimen brush and use your Trowel on the soil of a level 3 dig site. Keep digging until you find a Talisman of zaros.",
       "after": "It is roughly a one in twenty chance each dig.",
@@ -1083,7 +1101,7 @@
         "Pretty please!",
         "Pretty please with sugar on top!"
       ],
-      "after": "He gives you a Chest key. Pick an Arcenia root before you leave.",
+      "after": "He gives you a Chest key.",
       "dialogue": [
         {
           "by": "you",
@@ -1160,6 +1178,19 @@
       ],
       "npc": "digworkman2",
       "stage": "6"
+    },
+    {
+      "title": "Pick up an Arcenia root",
+      "text": "In the same cavern, pick up an Arcenia root from the ground. It is the last ingredient of the explosive.",
+      "after": "Several grow around the cavern.",
+      "at": [
+        3351,
+        9760,
+        0
+      ],
+      "stage": "6",
+      "shot": "at/3352_9757_0.webp",
+      "shotAlt": "The cavern under the private dig, where the Arcenia roots grow, seen in the game"
     },
     {
       "title": "Collect the ammonium nitrate",

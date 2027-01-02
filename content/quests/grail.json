@@ -133,19 +133,28 @@
       "title": "Get into the castle",
       "text": "Talk to the fisherman by the river and pick:",
       "options": ["Any idea how to get into the castle?"],
-      "after": "A bell appears outside. Ring it by the maiden to go in.",
+      "after": "A Grail bell appears just outside the castle.",
       "dialogue": [
         { "by": "Fisherman", "say": "Hi! I don't get many visitors here!" },
         { "by": "you", "say": "Any idea how to get into the castle?" },
         { "by": "Fisherman", "say": "Why, that's easy!" },
         { "by": "Fisherman", "say": "Just ring one of the bells outside." },
         { "by": "you", "say": "...I didn't see any bells." },
-        { "by": "Fisherman", "say": "You must be blind then. There's ALWAYS bells there when I go to the castle." },
+        { "by": "Fisherman", "say": "You must be blind then. There's ALWAYS bells there when I go to the castle." }
+      ],
+      "npc": "grail_fisherman",
+      "stage": "4-7"
+    },
+    {
+      "title": "Ring the Grail bell",
+      "text": "Pick up the Grail bell just outside the castle gate, then ring it near a Grail Maiden.",
+      "after": "She takes you inside.",
+      "dialogue": [
         { "say": "Ting-a-ling-a-ling!" },
         { "by": "Grail Maiden", "say": "Welcome to the Grail castle. You should come inside, it's cold out here." },
         { "say": "Somehow you are now inside the castle." }
       ],
-      "npc": "grail_fisherman",
+      "at": [2762, 4694, 0],
       "stage": "4-7"
     },
     {
@@ -186,7 +195,7 @@
     },
     {
       "title": "Free Sir Percival",
-      "text": "Find the lumpy Sacks in the Goblin Village and choose Open. Sir Percival climbs out. Pick:",
+      "text": "Find the lumpy Sacks in the Goblin Village. Right-click the Sacks and choose Open. Sir Percival climbs out. Pick:",
       "options": ["Your father wishes to speak to you."],
       "after": "You give him a whistle and he goes on ahead.",
       "dialogue": [

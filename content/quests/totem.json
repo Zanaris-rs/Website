@@ -99,7 +99,7 @@
     },
     {
       "title": "Find the trap on the stairs",
-      "text": "Investigate the stairs. With Thieving 21 you spot and note the trap, then Climb-up safely.",
+      "text": "Right-click the Stairs and choose Investigate. With Thieving 21 you spot the trap and note it, and can then climb up safely.",
       "warn": "Do not climb the stairs before you investigate them. You fall through a trap into the room below and lose about a fifth of your hitpoints.",
       "dialogue": [
         { "say": "Your trained senses as a thief enable you to see that there is a trap in these stairs. You make a note of its location for future reference when using these stairs." }

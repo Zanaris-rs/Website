@@ -306,7 +306,8 @@
     },
     {
       "title": "Rebuild the temple",
-      "text": "Buy planks, limestone bricks, swamp paste and a hammer from Razmire. Repair all fifteen walls of the temple north of town, killing the shades that attack.",
+      "text": "Right-click Razmire Keelgan and choose Trade-Builders-Store for planks, limestone bricks and swamp paste. Then repair all fifteen walls of the temple north of town.",
+      "warn": "Use serum on Razmire first, or he will not trade. Each set is one plank, one brick and five swamp paste. Bring a hammer.",
       "after": "You may then light the holy fire altar.",
       "loc": "templefire_altar_nofire_broken",
       "stage": "50-55"
@@ -423,7 +424,8 @@
     "Walls knocked down after the temple is complete do not undo your progress: once every wall has been rebuilt, you are allowed to light the altar from then on.",
     "Each set of materials adds to a resource pool rather than being used at once. How many sets you need depends on your Crafting level and how many walls the shades knock down; the scripts do not give a fixed number.",
     "Optional: once you have made the serum, use the diary on the Apothecary in Varrock and trade it to him for 335 Herblore experience.",
-    "Optional: with 20% sanctity you can use serum 207 on the sacred flame to make a permanent serum. Using it on Razmire or Ulsquire earns you around 200 coins from each."
+    "Optional: with 20% sanctity you can use serum 207 on the sacred flame to make a permanent serum. Using it on Razmire or Ulsquire earns you around 200 coins from each.",
+    "If you lose the diary, the shelf gives you another, but the table gives its herbs only once."
   ],
   "sources": [
     "scripts/quests/quest_mortton/scripts/quest_mortton.rs2",

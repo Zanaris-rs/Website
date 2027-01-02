@@ -577,3 +577,8 @@
   color: var(--dim, #9db8c3);
   font-weight: normal;
 }
+
+/* A right-click action: not the option a plain click does. */
+.click {
+  color: #7fc8ff;
+}

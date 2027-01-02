@@ -84,7 +84,7 @@ The adventurer did not go straight to the mill. A cat who had stayed away from a
 
 Behind Gertrude's house, in the patch of ground just south of it, grew a low green herb with a sharp, savoury smell. Doogle leaves: a tasty herb good for seasoning, and, if Gertrude was to be believed, Fluffs' very favourite. Had the adventurer come back to ask her, she would have told them so herself. *She loves doogle sardines,* she would say, *raw sardines seasoned with doogle leaves,* and she would have sent them out to the woods behind the house to find some.
 
-The adventurer picked a handful and took out a raw sardine. They rubbed the doogle leaves over the sardine until it glistened and the smell of it made even a human mouth water. It was now a sardine flavoured with doogle leaves, and it went into their pack beside a bucket of fresh milk.
+The adventurer picked up a handful and took out a raw sardine. They rubbed the doogle leaves over the sardine until it glistened and the smell of it made even a human mouth water. It was now a sardine flavoured with doogle leaves, and it went into their pack beside a bucket of fresh milk.
 
 ## The Lumber Mill
 

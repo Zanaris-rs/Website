@@ -1018,8 +1018,8 @@
     },
     {
       "title": "Make the marinated Jogre bones",
-      "text": "Kill a Jogre for its bones and burn them. Cover them in raw Karambwanji paste, then cook them (Cooking 30).",
-      "warn": "Use raw paste, not cooked: cooked Karambwanji paste explodes in the fire.",
+      "text": "Kill a Jogre for its bones. Burn them with a tinderbox (Firemaking 30), on a furnace or with Superheat Item. Cover them in raw Karambwanji paste, then cook them (Cooking 30).",
+      "warn": "Burn the bones before adding the paste, and use raw paste: cooked Karambwanji paste explodes in the fire.",
       "list": [
         "Burn the Jogre bones",
         "Grind a raw Karambwanji into paste",
@@ -1049,6 +1049,7 @@
     {
       "title": "Give Tinsay the bones",
       "text": "Use the burnt Jogre bones marinated in Karambwanji on Tinsay.",
+      "warn": "He eats any other version of the bones and sends you to make them again, which means another Jogre.",
       "after": "He agrees to return to the village.",
       "dialogue": [
         {

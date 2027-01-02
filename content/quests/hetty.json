@@ -170,7 +170,7 @@
     },
     {
       "title": "Drink from the cauldron",
-      "text": "Use Drink From on the cauldron in Hetty's house.",
+      "text": "Click the cauldron in Hetty's house to Drink From it.",
       "after": "The quest is complete.",
       "dialogue": [
         {

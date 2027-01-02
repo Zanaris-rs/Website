@@ -176,7 +176,7 @@
     {
       "title": "Get the pressure gauge from the fountain",
       "text": "Use the Poisoned fish food on the fountain in the grounds, then search the fountain for the Pressure gauge.",
-      "warn": "Poison the fish first: searching before then only gets you bitten.",
+      "warn": "The front doors only open from outside. Leave the house by the back door on its east side. Poison the fish first, or they bite you.",
       "dialogue": [
         {
           "by": "you",
@@ -208,7 +208,7 @@
     },
     {
       "title": "Solve the lever puzzle for the oil can",
-      "text": "Work the basement levers A to F to open the doors, as listed, and take the Oil can. Inspect shows a lever's position.",
+      "text": "Work the basement levers A to F, as listed, to reach the Oil can. Right-click a Lever and choose Inspect to see which way it is.",
       "list": [
         "Pull lever A down and lever B down.",
         "Go through the door north into the large room and pull lever D down.",
@@ -271,6 +271,7 @@
     "300 coins"
   ],
   "notes": [
+    "The manor's front doors slam shut behind you and will not open from inside. Leave by the back door on the east side of the house.",
     "All the parts can be collected before you talk to Professor Oddenstein, but he only takes them once he has told you what is missing. He needs all three at once.",
     "The basement levers reset to up whenever you climb the ladder out of the basement, so a mistake can be undone by leaving and starting again.",
     "The move list above is the shortest route through the doors as the scripts check them. Every door checks the same levers from both sides.",

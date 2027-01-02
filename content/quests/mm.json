@@ -1470,7 +1470,7 @@
     {
       "title": "Collect the amulet materials",
       "text": "Search a crate in the cavern for a mould, and the crate in the warehouse for dentures. At each, pick:",
-      "warn": "Reach the dentures crate from its east side. Any nearer the Sleeping Monkey and he wakes and calls the guards.",
+      "warn": "Reach the dentures crate from its east side: any nearer the Sleeping Monkey and he wakes and calls the guards. The rope where you land in the cavern climbs up right beside him.",
       "options": [
         "Yes"
       ],
@@ -1542,6 +1542,7 @@
     {
       "title": "Make the monkey speech amulet",
       "text": "Climb down the trapdoor in the monkey temple. Carrying the mould, use the Enchanted bar on the Wall of flame, then string the amulet with wool.",
+      "warn": "The gorilla Monkey Guards around the temple and its trapdoor attack humans and hit hard. Bring food and pray against melee.",
       "after": "Wear this M'speak amulet from now on to understand monkeys.",
       "loc": "mm_iban_firewall_straight",
       "stage": "3"
@@ -1993,8 +1994,44 @@
       "stage": "4"
     },
     {
+      "title": "Leave Ape Atoll",
+      "text": "Talk to Lumdo on the beach where you landed to cross to Crash Island. Then talk to Waydar and pick:",
+      "options": [
+        "I need to return to your kingdom."
+      ],
+      "after": "He flies you back to the Gnomeball pitch.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Can you take me back to Crash Island?"
+        },
+        {
+          "by": "Lumdo",
+          "say": "As you wish."
+        },
+        {
+          "by": "you",
+          "say": "I need to return to your kingdom."
+        },
+        {
+          "by": "Waydar",
+          "say": "Hmmm... as you wish... Why are you looking at me like that?"
+        },
+        {
+          "by": "you",
+          "say": "Oh, no reason..."
+        }
+      ],
+      "at": [
+        2897,
+        2727,
+        0
+      ],
+      "stage": "4"
+    },
+    {
       "title": "Rescue a monkey from Ardougne Zoo",
-      "text": "Go to Ardougne Zoo in disguise and talk to a Monkey Minder. In the cage, talk to a monkey, then unwield the greegree and call the Minder.",
+      "text": "At Ardougne Zoo, wield the greegree and talk to a Monkey Minder. In the cage, talk to a monkey, then unwield the greegree and call the Minder.",
       "warn": "Don't drop the monkey from your backpack on Karamja or near Rimmington: it runs off free.",
       "after": "The Minder lets you out, monkey and all.",
       "dialogue": [
@@ -2124,6 +2161,62 @@
         }
       ],
       "npc": "mm_monkey_minder",
+      "stage": "4"
+    },
+    {
+      "title": "Return to Ape Atoll",
+      "text": "Talk to Daero at the Grand Tree bar, then to Waydar in the hangar, then to Lumdo on Crash Island. Pick:",
+      "options": [
+        "Yes",
+        "Yes"
+      ],
+      "after": "Lumdo rows you back to the atoll.",
+      "dialogue": [
+        {
+          "by": "Daero",
+          "say": "Hello again, adventurer. Would you like to return to the hangar?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        },
+        {
+          "say": "You wear the blindfold Daero hands you."
+        },
+        {
+          "by": "Waydar",
+          "say": "Shall we return to Crash Island?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes, let's go."
+        },
+        {
+          "by": "Waydar",
+          "say": "As you wish."
+        },
+        {
+          "by": "you",
+          "say": "Can you take me back to Ape Atoll?"
+        },
+        {
+          "by": "Lumdo",
+          "say": "As you wish."
+        }
+      ],
+      "at": [
+        2484,
+        3486,
+        1
+      ],
       "stage": "4"
     },
     {
@@ -2620,6 +2713,7 @@
     "While Tai Bwo Wannai Trio is in progress, Karamja monkeys drop a monkey corpse instead of bones; Tamayu can skin it for the bones.",
     "The Monkey Child asks for twenty bananas, but any amount of five or more is accepted, and it takes every banana you are carrying.",
     "Don't drop the monkey from your backpack on Karamja or around Rimmington: it runs away free. (Freeing one there gives Thieving experience, twice your Thieving level.) Dropped anywhere else, it waits for you to talk to it again with the amulet on.",
+    "You can leave Ape Atoll and come back at any time after reaching it, the way the \"Leave Ape Atoll\" and \"Return to Ape Atoll\" steps do it. Use this if you arrive without the gold bar, the wool or Monkey bones from Karamja.",
     "If you lose items, Narnode replaces the seal and the orders, Zooknock makes another amulet if you bring the materials again, the Monkey Child lends the toy again after it stops crying, and Waymottin gives you another sigil.",
     "Smithing the amulet gives 200 Crafting experience and stringing it gives 4. Each successful lock-pick in the jail gives 1.5 Thieving experience.",
     "Taking off the sigil within a few seconds of putting it on cancels the teleport. Once the demon is dead the sigil no longer does anything.",

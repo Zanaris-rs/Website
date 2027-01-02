@@ -262,7 +262,7 @@
         { "by": "Advisor Ghrim", "say": "Currently, 25% of the population supports you." },
         { "by": "Advisor Ghrim", "say": "You will need 75 % of the population in your support in order to become Regent." }
       ],
-      "list": ["Weed the herbs in the castle garden for Gardener Gunnhild: 35 Herblore and a sickle worn", "Mine the coal rocks in the north for Miner Magnus; gems you find count double", "Fish at the port for Fisherman Frodi with a lobster pot or harpoon", "Cut the maple trees in the east for Lumberjack Leif, once the treaty is signed", "Buy flowers from the Flower Girl: each purchase has an even chance of raising your support"],
+      "list": ["Weed the herbs in the castle garden for Gardener Gunnhild: 35 Herblore and a sickle worn", "Mine the coal rocks in the north for Miner Magnus; gems you find count double", "Fish at the port for Fisherman Frodi with a lobster pot, or with a harpoon. Right-click the Fishing spot and choose Harpoon.", "Cut the maple trees in the east for Lumberjack Leif, once the treaty is signed", "Buy flowers from the Flower Girl: each purchase has an even chance of raising your support"],
       "npc": "misc_advisor_ghrim",
       "stage": "10-90"
     },

@@ -183,6 +183,18 @@
       "stage": "1"
     },
     {
+      "title": "Pick up the picture of Elena",
+      "text": "Pick up the Picture of Elena from the floor in Edmond and Alrena's house. You need it to show people over the wall.",
+      "at": [
+        2576,
+        3334,
+        0
+      ],
+      "stage": "2-9",
+      "shot": "at/2573_3333_0.webp",
+      "shotAlt": "Edmond and Alrena's house, seen in the game"
+    },
+    {
       "title": "Ask Edmond how to get in",
       "text": "Talk to Edmond again. The sewers lie beneath his garden, but the soil needs softening with water.",
       "dialogue": [
@@ -274,7 +286,7 @@
     },
     {
       "title": "Climb into West Ardougne",
-      "text": "Climb through the sewer pipe. You come out by a manhole in the middle of West Ardougne.",
+      "text": "Click the Sewer pipe to climb through it. You come out by a manhole in the middle of West Ardougne.",
       "warn": "Wear your Gas mask, or Edmond will not let you through. Bring the Picture of Elena.",
       "loc": "plaguesewerpipe",
       "stage": "10"

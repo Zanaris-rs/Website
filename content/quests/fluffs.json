@@ -77,7 +77,7 @@
     },
     {
       "title": "Season a sardine",
-      "text": "Pick Doogle leaves from the patch just south of Gertrude's house and use them on a raw sardine. Fluffs will want it later.",
+      "text": "Take the Doogle leaves lying on the ground just south of Gertrude's house and use them on a raw sardine. Fluffs will want it later.",
       "dialogue": [{ "say": "You rub the doogle leaves over the sardine." }],
       "at": [3154, 3400, 0]
     },

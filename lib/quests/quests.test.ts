@@ -38,7 +38,7 @@ describe("a guide", () => {
   it("shows every placed step's place from the game, and every picture it names is there", () => {
     // Under the grill in Plague City the game draws only bare sewer floor:
     // a picture of it would say less than the words.
-    const bare = new Set(["elena#7", "elena#9"]);
+    const bare = new Set(["elena#8", "elena#10"]);
     const missing = QUESTS.flatMap((q) =>
       (q.steps ?? []).flatMap((s, i) => ((s.at || s.places?.length) && !s.shot && !bare.has(`${q.id}#${i + 1}`) ? [`${q.id}#${i + 1}`] : [])),
     );

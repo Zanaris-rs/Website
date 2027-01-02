@@ -203,13 +203,13 @@
     },
     {
       "title": "Get Godric's cell key",
-      "text": "Twig, asleep in front of the cells, holds Cell key 1. Pick his pocket (30 Thieving) or kill him for it. If you fail, he wakes and attacks.",
+      "text": "Twig, asleep in front of the cells, holds Cell key 1. Right-click Twig and choose Pickpocket (30 Thieving), or kill him for it.",
       "npc": "troll_prison_guard1",
       "stage": "30"
     },
     {
       "title": "Free Godric",
-      "text": "Open Godric's cell with Cell key 1. To free Mad Eadgar next door too, take Cell key 2 from Berry the same way.",
+      "text": "Open Godric's cell with Cell key 1. Right-click Berry and choose Pickpocket for Cell key 2 to free Mad Eadgar too.",
       "after": "Godric walks free.",
       "dialogue": [
         {

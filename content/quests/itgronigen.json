@@ -221,7 +221,7 @@
     },
     {
       "title": "Find the Keep key",
-      "text": "Climb down the reception ladder into the goblins' cavern. Follow its east side to the chest in the far south-east corner and search it for the Keep key.",
+      "text": "Climb down the reception ladder. Follow the cavern's east side to the chest in the far south-east corner, open it, then right-click the Chest and choose Search.",
       "warn": "Leave the other chests alone. Most hold a poisonous spider that attacks and poisons you.",
       "dialogue": [
         {

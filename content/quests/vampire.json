@@ -86,7 +86,7 @@
     },
     {
       "title": "Get the garlic",
-      "text": "Go upstairs in Morgan's house and search the cupboard for a clove of garlic.",
+      "text": "Go upstairs in Morgan's house, open the cupboard and search it for a clove of garlic.",
       "loc": "garliccupboardshut"
     },
     {

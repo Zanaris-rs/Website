@@ -70,7 +70,7 @@ The adventurer asked, as innocently as they could, whether he might drop them of
 
 Did it not trouble him, the adventurer wondered aloud, to be supplying evil knights? Arhein only shrugged. "Hey, you gotta take business where you can find it these days! Besides, if I didn't supply them, someone else would."
 
-When the merchant turned away to his ledger, the adventurer looked at the crates. One stood open. *The crate is empty. It's just about big enough to hide inside.* They glanced once along the jetty, then climbed in and pulled the lid down over their head.
+When the merchant turned away to his ledger, the adventurer walked back up into the village, to the little candle shop whose goods Arhein carried down the coast. There, waiting to be fetched to the ship, stood a crate. *The crate is empty. It's just about big enough to hide inside.* They glanced once towards the door, then climbed in and pulled the lid down over their head.
 
 They waited. And waited. And waited.
 

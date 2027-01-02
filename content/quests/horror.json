@@ -139,7 +139,7 @@
     },
     {
       "title": "Kill the Dagannoth mother",
-      "text": "Talk to Jossik again and the Dagannoth mother appears. Hit each colour with its attack type, as listed, and kill her in the cavern.",
+      "text": "When the Dagannoth dies, its mother appears (talk to Jossik to call her back). Hit each colour with its attack type, as listed, and kill her here.",
       "warn": "Stay close: if you move too far away she disappears.",
       "after": "You are taken up to the lighthouse with a Rusty casket.",
       "dialogue": [

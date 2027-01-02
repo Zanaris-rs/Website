@@ -532,7 +532,7 @@
     },
     {
       "title": "Find out about the captain's hobby",
-      "text": "Go back into the camp with the Metal key and climb the ladder to Captain Siad's office. Search his bookcase: he loves sailing.",
+      "text": "Go back into the camp with the Metal key and climb the ladder to Captain Siad's office. Right-click his Bookcase and choose Search: he loves sailing.",
       "dialogue": [
         {
           "say": "You notice several books on the subject of sailing."
@@ -540,6 +540,20 @@
       ],
       "loc": "capt_siad_bookcase",
       "stage": "11"
+    },
+    {
+      "title": "Search the captain's desk",
+      "text": "In the same office, search Captain Siad's desk while he is not looking. You find a Cell door key.",
+      "after": "Keep it: it opens the cell the guards throw you in.",
+      "dialogue": [
+        {
+          "say": "You find a cell door key."
+        }
+      ],
+      "loc": "loc_2679",
+      "stage": "11",
+      "shot": "at/3291_3032_1.webp",
+      "shotAlt": "Captain Siad at his desk, seen in the game"
     },
     {
       "title": "Distract Captain Siad and steal the plans",
@@ -791,7 +805,7 @@
     },
     {
       "title": "Ride the mine cart to the deep mine",
-      "text": "Walk through the Mine cave. In the barrel loading room, search an empty barrel to take one, then search the Mine Cart. Pick:",
+      "text": "Walk through the Mine cave. In the barrel loading room, right-click an empty Barrel and choose Search to take one. Then right-click the Mine Cart and choose Search. Pick:",
       "options": [
         "Yeah, cool!",
         "Yes, of course."
@@ -847,7 +861,7 @@
     },
     {
       "title": "Send Ana back on the cart",
-      "text": "Use Ana in a barrel on the Mine Cart you came by, and it carries her back. Then search the cart and pick:",
+      "text": "Use Ana in a barrel on the Mine Cart you came by, and it carries her back. Then right-click the Mine Cart and choose Search. Pick:",
       "options": [
         "Yes, of course."
       ],
@@ -876,7 +890,7 @@
     },
     {
       "title": "Pick Ana up again",
-      "text": "In the barrel loading room, search the empty barrels right next to the cart. One of them holds Ana.",
+      "text": "In the barrel loading room, right-click the Barrels right next to the cart and choose Search. One of them holds Ana.",
       "warn": "You need a free inventory space, and you must not already carry an empty barrel.",
       "dialogue": [
         {
@@ -974,7 +988,7 @@
     },
     {
       "title": "Haul Ana up with the winch",
-      "text": "Go back through the Mine cave and out of the mine. Use the Winch on the west side of the compound, south of the gate.",
+      "text": "Go back through the Mine cave and out of the mine. Right-click the Winch, west in the compound, south of the gate, and choose Use.",
       "dialogue": [
         {
           "say": "You see a barrel coming to the surface. Before too long you haul it onto the side. The barrel seems quite heavy and you hear a muffled sound coming from inside."
@@ -989,7 +1003,7 @@
     },
     {
       "title": "Take the barrel from beside the winch",
-      "text": "Search the barrel right next to the winch to pick up Ana in a barrel again.",
+      "text": "Right-click the Barrel right next to the winch and choose Search, to pick up Ana in a barrel again.",
       "warn": "You need a free inventory space.",
       "dialogue": [
         {
@@ -1132,7 +1146,7 @@
     },
     {
       "title": "Escape on the cart",
-      "text": "Search the Mine Cart and pick:",
+      "text": "Right-click the Mine Cart and choose Search. Pick:",
       "options": [
         "Yes, I'll get on."
       ],
@@ -1203,12 +1217,13 @@
     "10 Fletching experience for making the prototype dart"
   ],
   "notes": [
+    "Whenever the guards catch you, they may take your Metal key or your Cell door key. Search the desk in Captain Siad's office again for another, and use the Cell door key from the desk on the door to get out of the cell below it.",
     "Irena does not check your levels when you start; the Fletching and Smithing levels are checked at the anvil and on the dart, and a boost counts.",
     "Instead of the captain dialogue above, you can ask Al Shabim \"I am looking for Al Zaba Bhasim.\" after the captain has asked you to find that bandit. Tell the captain \"I've some information for you about Al Zaba Bhasim\" and he challenges you to a duel.",
     "Before fighting, a Mercenary at the camp will take a bet on you beating the captain (through \"Can I have a bet on that?\" deep in his dialogue). After the fight he pays out much less than he promised, less than your stake: 1, 2, 4 or 10 coins for bets of 5, 10, 15 or 20.",
     "Attacking the captain or the outer guards directly, or insulting the captain for the fourth time (the guards only warn you the first three times), gets you roughed up and dumped at a random spot in the desert, and the guards empty your waterskins.",
     "If the guards catch you they search you (they may take the Metal key or the Cell door key) and lock you in a cell. On the surface you can bend a bar of the cell window (a Strength roll) and climb down the rocks (an Agility roll), or unlock the cell door with a Cell door key. In the underground cell the guard only lets you out once you bring him 15 loads of rock from the rocks inside in one go.",
-    "Lost the Metal key? Search Captain Siad's desk: it gives a new Metal key and a Cell door key, and after the escape a Wrought iron key. Al Shabim replaces a lost Bedobin key, and gives another Tenti pineapple if you lose yours.",
+    "Lost the Metal key? Search Captain Siad's desk: it gives a new Metal key and a Cell door key, and after the escape a Wrought iron key. Al Shabim replaces a lost Bedobin key, and gives another Tenti pineapple if you lose yours. Lost the plans (or the dart tip before making the dart)? Tell Al Shabim, and he gives you another key so you can take new plans from the captain's chest.",
     "If Captain Siad cannot be talked round, \"Fire! Fire!\" and \"Oh my, a dragon just flew straight past your window!\" also distract him, but only by chance.",
     "The slave's trade does not stop you if a desert item is missing: you only get slave clothing for the desert pieces you hand over. If you end up without a full set, the slave will trade again if you talk to him while not wearing it, and a Rowdy slave drops whichever slave pieces you lack when killed.",
     "With the mine cart driver you can bribe him instead of scaring him: after \"Well, you see, it's like this...\", pick \"There's ten gold in it for you if you leave now - no questions asked.\" and then \"A hundred it is!\", and pay 100 coins. Without 100 coins he calls the guards.",

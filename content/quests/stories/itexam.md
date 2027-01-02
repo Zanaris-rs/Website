@@ -240,7 +240,7 @@ The Examiner's eyes twinkled. "Perhaps you should use your newfound skills to fi
 
 ## The Talisman
 
-The level 3 sites lay in the deepest trenches, where the soil was darker and older, and the rules were strictest. A workman watched every digger there with a jealous eye. *Wait just a minute. I can't let you dig here unless you have a specimen brush with you. Rules are rules!* So the adventurer came with jar and brush and trowel, and knelt, and dug.
+The level 3 sites lay in the deepest trenches, where the soil was darker and older, and the rules were strictest. A workman watched every digger there with a jealous eye. *Wait just a minute. I can't let you dig here unless you have a specimen brush with you. Rules are rules!* So the adventurer found a specimen jar in a cupboard near the expert, picked a workman's pocket until a brush turned up, and came with jar and brush and trowel, and knelt, and dug.
 
 *You dig through the earth... You carefully clean your find with the specimen brush.* They found belt buckles and buttons, broken arrows and old boots, a pie dish, a needle, a bronze spear-head, a black helmet, and a great many bones. They found nothing at all, more often than not. And then, one long afternoon, when the sun was slanting low across the trench and their knees had long since gone numb, the trowel turned up something that was not like the rest.
 
@@ -310,7 +310,7 @@ The workman threw up his hands. "All right, all right! Stop begging I can't stan
 
 ## The Chemist's Recipe
 
-In a cupboard in the Exam Centre, among the rock picks and the specimen jars, the adventurer had found an old book on chemicals. *Volatile chemicals - Experimental Test Notes*, its cover read, and inside some long-gone digger had written of how he and his colleagues had wanted something stronger than picks to delve under the surface. He had invented "a compound of tremendous power that, if subjected to a spark, would literally explode." What was left of the recipe was short: a measure of ammonium nitrate powder, a measure of nitroglycerin, a measure of ground charcoal, and a fourth measure unnamed, though the writer believed "a certain root grows around these parts that was used to very good effect..."
+On a bookcase in the Exam Centre the adventurer had found an old book on chemicals. *Volatile chemicals - Experimental Test Notes*, its cover read, and inside some long-gone digger had written of how he and his colleagues had wanted something stronger than picks to delve under the surface. He had invented "a compound of tremendous power that, if subjected to a spark, would literally explode." What was left of the recipe was short: a measure of ammonium nitrate powder, a measure of nitroglycerin, a measure of ground charcoal, and a fourth measure unnamed, though the writer believed "a certain root grows around these parts that was used to very good effect..."
 
 By the river stood a row of barrels, their lids shut tight. A trowel made a fine lever. "Great! It's opened it." Inside was a foul-smelling liquid, and the adventurer dipped an empty vial into it with great care. *You fill the vial with the liquid.*
 

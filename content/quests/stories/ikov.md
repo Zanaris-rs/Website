@@ -116,9 +116,13 @@ Winelda snatched them and dropped them in, one after another, and the pot began 
 
 The world vanished in a puff of smoke. When it came back, the lava was behind them.
 
+They stood in a rough passage on the far bank, with the heat at their backs. It led north, then turned west, a long low tunnel of bare rock. The adventurer followed it to its western end and down a dark side passage to the south, where something glinted on the floor: a shiny key that caught the light. They pocketed it without knowing yet what it opened.
+
+Coming back along the tunnel, they slowed by one stretch of its northern side. The stones there were mossy bricks, not rock, and there was something strange about this wall. The adventurer set their shoulder to it and pushed. It swung inward with a grinding sigh, and cool air breathed out from behind it.
+
 ## The Guardians of Armadyl
 
-On the far side of the lava the caves became a temple again. The walls were dressed stone, the floor was swept, and the air was cool and still. Men and women in robes kept watch there, devoted and unsmiling. They were guards who had given their lives to Armadyl, and beyond them, resting where all could see it, lay the Staff of Armadyl itself.
+Beyond the wall the caves became a temple again. The walls were dressed stone, the floor was swept, and the air was cool and still. Men and women in robes kept watch there, devoted and unsmiling. They were guards who had given their lives to Armadyl, and beyond them, resting where all could see it, lay the Staff of Armadyl itself.
 
 Even from a distance the adventurer could feel it. The power in the staff made it vibrate gently, a faint hum at the edge of hearing, like a struck bell that never quite fell silent. One of the guardians stepped forward before the adventurer could go nearer.
 
@@ -138,7 +142,7 @@ The adventurer had heard many names of gods in many towns, but not this one. "Wh
 
 The warmth vanished. "Saradominists. Bleh. They only acknowledge those three. There are at least twenty gods!"
 
-The adventurer left it there for a while and walked the edges of the temple, watching the guardians watch them. Among the stones they found a shiny key that caught the light, and later learned that it opened a locked door on the surface, near McGrubor's Wood, whose ladder came straight down into this hall. The guardians, it seemed, had their own way in and out. But the word they had used kept coming back, and at last the adventurer returned to the same guardian.
+The adventurer left it there for a while and walked the edges of the temple, watching the guardians watch them. In a small cave off the passage outside, they had seen a ladder leading up, and they wondered whether the shiny key belonged to whatever lay at its top. The guardians, it seemed, had their own way in and out. But the word they had used kept coming back, and at last the adventurer returned to the same guardian.
 
 "Who are the Mahjarrat?"
 
@@ -168,7 +172,7 @@ The forest north of Varrock. A small holding. The adventurer thought of the pend
 
 "He must be gaining in power again," the guardian said heavily. "If you can defeat him he will be banished from this plane for a while. You will need this pendant to attack him."
 
-*The guardian has given you a pendant.* Yet another amulet, the adventurer thought wryly, but this one felt clean in the hand. They left the staff where it lay, for they had given their word, and went back up into the light.
+*The guardian has given you a pendant.* Yet another amulet, the adventurer thought wryly, but this one felt clean in the hand. They left the staff where it lay, for they had given their word. The ladder in the little cave brought them up into a dusty house near McGrubor's Wood, its door locked fast; the shiny key turned in the lock, and the adventurer stepped out into the light.
 
 ## The Small Holding
 

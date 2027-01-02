@@ -1287,7 +1287,8 @@
     "The King gives you the twigs in a random order, never the right one, so check each bundle's letter with Examine.",
     "When you first pass through the Stronghold gate, Femi may ask you to help lift her boxes. Saying yes now saves 1,000 coins later.",
     "While the King is sending you away, the guards stop you leaving by the Stronghold gate. Use the King's glider.",
-    "King Narnode first tells you Hazelmere lives on an island east of Yanille, but later says it is south of the Khazard Fight Arena. Both describe the same island."
+    "King Narnode first tells you Hazelmere lives on an island east of Yanille, but later says it is south of the Khazard Fight Arena. Both describe the same island.",
+    "Anita gives you Glough's key again, the Foreman hands out another Lumber order, and the cupboard and chest give the journal and the Invasion plans again if you lose them."
   ],
   "sources": [
     "scripts/quests/quest_grandtree/scripts/quest_grandtree.rs2",

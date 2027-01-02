@@ -349,7 +349,7 @@
     },
     {
       "title": "Map the Kharazi Jungle",
-      "text": "Cut into the Kharazi Jungle in Karamja's far south. In each of its three sections, read the notes with papyrus and charcoal. Pick:",
+      "text": "Cut into the Kharazi Jungle in Karamja's far south. In each of its three sections, read the notes with papyrus and charcoal (or right-click the Radimus notes and choose Complete). Pick:",
       "warn": "You need the notes, an axe and a machete to cut through the jungle.",
       "options": [
         "Start Mapping Kharazi Jungle."
@@ -565,7 +565,7 @@
     },
     {
       "title": "Speak to Ungadulu through the flames",
-      "text": "Investigate the flames around Ungadulu. Search the table, crate, bed and desk for his notes if you like. Pick:",
+      "text": "Right-click the Fire Wall and choose Investigate to reach Ungadulu. For his notes, right-click the Table, Crate and Desk and choose Search, and search the Bed. Pick:",
       "warn": "Do not touch or walk into the flames: they burn you.",
       "options": [
         "Who are you?"
@@ -702,7 +702,7 @@
     },
     {
       "title": "Collect sacred water",
-      "text": "At the sacred pool in the middle of the jungle, cut a Hollow reed from the tall reeds, then use it on the pool.",
+      "text": "At the sacred pool in the middle of the jungle, use a knife or machete on the Tall Reeds for a Hollow reed, then use the reed on the Water Pool.",
       "warn": "Do not hack through jungle with water in the bowl: it evaporates.",
       "dialogue": [
         {
@@ -717,7 +717,7 @@
     },
     {
       "title": "Get through the trials for the Book of Binding",
-      "text": "In the Shaman caves, squeeze through behind the bamboo bookcase, then pass the trials: lock, boulders, metal doors and crumbled wall. Pick:",
+      "text": "In the Shaman caves, right-click the Bookcase and choose Search, and squeeze through. Right-click the Ancient Gate and choose Search to pick its lock. Mine the boulders, force the metal doors, then right-click the Jagged wall and choose Jump-over. Pick:",
       "options": [
         "Yes please!",
         "Yes, I'm very strong, I'll force them open."
@@ -1043,7 +1043,7 @@
     },
     {
       "title": "Climb down into the Viyeldi caves",
-      "text": "Use a rope on the wooden beams by the hole, then climb down. You might slip and take damage. Pick:",
+      "text": "Use a rope on the Winch by the hole, then click the Winch to climb down. You might slip and take damage. Pick:",
       "warn": "Drink the bravery potion first, or fear stops you going down.",
       "options": [
         "Yes, I'll shimmy down the rope into possible doom."
@@ -1062,7 +1062,7 @@
     },
     {
       "title": "Defeat the three heroes",
-      "text": "In the Viyeldi caves, touch the blue hat to hear Viyeldi's warning. Then kill the three heroes for three pieces of crystal.",
+      "text": "In the Viyeldi caves, try to take the Blue hat to hear Viyeldi's warning. Then right-click each hero in turn and choose Attack: San Tojalon, Irvig Senay and Ranalph Devere. Each leaves a piece of crystal.",
       "dialogue": [
         {
           "say": "Your hand passes through the hat as though it wasn't there at all. Instantly, the other clothes begin to animate and walk towards you!"
@@ -1171,7 +1171,7 @@
     },
     {
       "title": "Bring life to the dragon's eye",
-      "text": "Use the Heart crystal on the manufactured-looking rocks so it glows, then on the heart-shaped depression by the barrier.",
+      "text": "Use the Heart crystal on the Mossy rock that looks manufactured, so it glows, then on the heart-shaped Recess by the barrier.",
       "after": "The barrier now lets you pass.",
       "dialogue": [
         {
@@ -1311,7 +1311,7 @@
     },
     {
       "title": "Defeat Nezikchened again",
-      "text": "Return to the boulder (charge an orb on the gate again, climb down) and push it. Read the Holy Force spell near Echned Zekin, then kill Nezikchened.",
+      "text": "Return to the boulder (charge an orb on the gate again, climb down) and push it. Near Echned Zekin, click the Holy Force spell in your inventory to cast it, then kill Nezikchened.",
       "warn": "Do not tell him you have to be going: he fades away. His thrown dagger can hit hard.",
       "dialogue": [
         {
@@ -1556,7 +1556,8 @@
     "The Book of binding disappears a few minutes after it appears. Taking it resets the gem rocks, so you would need a new set of gems to make it appear again.",
     "The Book of binding can also enchant empty vials (Magic 10 and Prayer 10, costing Magic and Prayer points) to hold holy water. Nothing in the quest requires this.",
     "Casting a spell on Ungadulu while he is cursed makes him tell you to seek the Book of Binding. This is only a hint.",
-    "The magic gate costs one unpowered orb and one Charge orb spell every time you pass it going north. Going back to Ungadulu for Holy Force means passing it twice."
+    "The magic gate costs one unpowered orb and one Charge orb spell every time you pass it going north. Going back to Ungadulu for Holy Force means passing it twice.",
+    "No pickaxe for the boulders? Search the Buried skeleton in the Shaman caves: if you carry no pickaxe you can use, it offers you a Bronze pickaxe."
   ],
   "sources": [
     "scripts/quests/quest_legends/scripts/quest_legends.rs2",
