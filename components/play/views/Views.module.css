@@ -15,7 +15,6 @@
   padding: 9px;
   color: var(--cream);
   font: 13px Arial, sans-serif;
-  scrollbar-color: var(--lit) var(--well);
 }
 
 .state {

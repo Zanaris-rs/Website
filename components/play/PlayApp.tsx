@@ -2010,7 +2010,9 @@ export default function PlayApp(props: Props) {
           transform: `translate(${gameAt.left}px, ${gameAt.top}px) scale(${gameAt.scale})`,
           transformOrigin: "0 0",
         }
-      : undefined;
+      : gameAt?.crop
+        ? { width: gameAt.width, height: gameAt.height }
+        : undefined;
 
   const trailMenuAt = (leafId: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -2932,7 +2934,7 @@ export default function PlayApp(props: Props) {
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && !arriving && game && (gameSrc || onHome) ? (
         <div
-          className={`${s.gameFrame} ${gameCovers ? s.gameFull : ""}`}
+          className={`${s.gameFrame} ${gameCovers ? s.gameFull : gameAt?.crop ? s.gameCrop : ""}`}
           style={
             gameCovers ? undefined : rect
               ? {

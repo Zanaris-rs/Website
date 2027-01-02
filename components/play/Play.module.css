@@ -92,6 +92,52 @@
   box-sizing: border-box;
 }
 
+/*
+ * Scrollbars in the theme, the kit's (its `renderer/styles.css`): a stone thumb
+ * with the bevel every raised button has, the lit edge on the top and left,
+ * the dark one on the bottom and right, in a track of the dark edge. Under the
+ * pointer it lifts as a button does, and pressed, the edges trade places.
+ * Every colour is a theme token, so a theme, and a player's own, dresses them.
+ *
+ * Chromium (the kit) and Safari draw these. A browser that doesn't know them
+ * (Firefox) gets two colours as `scrollbar-color` below. An element must not
+ * set `scrollbar-color` or `scrollbar-width` itself: in Chromium either one
+ * switches these off for it. `scrollbar-width: none` still hides one.
+ * The width is `SCROLLBAR` in lib/play/game-frame.ts.
+ */
+.app ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.app ::-webkit-scrollbar-track,
+.app ::-webkit-scrollbar-corner {
+  background: var(--ed);
+}
+
+.app ::-webkit-scrollbar-thumb {
+  min-height: 24px;
+  min-width: 24px;
+  background: var(--stone);
+  border: 2px solid;
+  border-color: var(--el) var(--ed) var(--ed) var(--el);
+}
+
+.app ::-webkit-scrollbar-thumb:hover {
+  background: var(--stone-hov);
+}
+
+.app ::-webkit-scrollbar-thumb:active {
+  background: var(--stone-hov);
+  border-color: var(--ed) var(--el) var(--el) var(--ed);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .app {
+    scrollbar-color: var(--el) var(--ed);
+  }
+}
+
 :where(.app) a {
   color: var(--link);
   text-decoration: none;
@@ -1135,7 +1181,6 @@
   min-height: 0;
   overflow: auto;
   padding: 9px;
-  scrollbar-color: var(--lit) var(--well);
 }
 
 .pbFlush {
@@ -1170,6 +1215,11 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* A pane smaller than the client: the frame keeps the client's size and this box scrolls to the rest (lib/play/game-frame.ts). */
+.gameCrop {
+  overflow: auto;
 }
 
 /* A phone's full screen: over the bars, under the app's menus and boxes. */
