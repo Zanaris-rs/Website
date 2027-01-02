@@ -386,6 +386,25 @@ export function matchingPane(root: Node, address: string, match: Match): Leaf | 
 }
 
 /**
+ * A pane kept in the tab that shows the kind of place `address` is, other
+ * than `match.from`: the one used last. Where a link to that kind goes instead
+ * of the Look (`linkGoes` "kept"). Null when the tab keeps none.
+ */
+export function keptOfKind(root: Node, address: string, match: Match): Leaf | null {
+  const kind = matchKind(address, match.you);
+  if (kind === null) return null;
+  const used = match.used ?? {};
+  const same = leaves(root)
+    .filter((l) => {
+      if (l.id === match.from || !isPlace(l.content)) return false;
+      const at = addressOfTool(l.content as ToolId);
+      return at !== null && matchKind(at, match.you) === kind;
+    })
+    .sort((a, b) => (used[b.id] ?? 0) - (used[a.id] ?? 0));
+  return same[0] ?? null;
+}
+
+/**
  * Opens an address in the active tab. Already open: shown. `into`, the pane
  * a link was clicked in, moves on to it (its back arrow returns). The same
  * place on another page (Records on another length) moves on in its own

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import SkillIcon from "@/components/game/SkillIcon";
 import { statOfCategory } from "@/lib/skills/icons";
@@ -13,6 +13,7 @@ import { mapHref } from "@/lib/map/areas";
 
 import s from "../Play.module.css";
 import { Choice, Finder, Heading, SortHead, Tabs } from "../views/Finder";
+import ItemName from "../views/ItemName";
 import type { ViewCtx } from "../views/NativeView";
 import { ViewLinks } from "../views/NativeView";
 import r from "../views/Reference.module.css";
@@ -36,6 +37,14 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
   const skill = asked.skill;
   const query = { ...asked, xp: asked.xp ?? levels.xp(skill) ?? (skill === "hitpoints" ? xpForLevel(10) : 0) };
   const set = (patch: Partial<XpQuery>) => ctx.replace(xpHref({ ...asked, ...patch }));
+  // In a narrow pane the skills are one row that scrolls: keep the chosen one in sight.
+  const skillRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = skillRow.current;
+    const on = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !on || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  }, [skill]);
 
   const level = levelForXp(query.xp);
   const to = Math.max(query.to ?? 0, Math.min(MAX_LEVEL, level + 1));
@@ -57,7 +66,7 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
 
   return (
     <ViewLinks ctx={ctx}>
-      <div className={c.skills} role="tablist" aria-label="Skill">
+      <div ref={skillRow} className={c.skills} role="tablist" aria-label="Skill">
         {SKILLS.map(([key, name, category]) => (
           <button key={key} type="button" role="tab" aria-selected={key === query.skill} title={name} aria-label={name} onClick={() => set({ skill: key, xp: null, to: null, q: "", kind: "", sort: "level", dir: 1 })}>
             <SkillIcon stat={statOfCategory(category)} />
@@ -138,7 +147,7 @@ export default function XpCalcView({ ctx }: { ctx: ViewCtx }) {
       )}
 
       <details className={r.notes}>
-        <summary>Where these numbers come from</summary>
+        <summary>How this works</summary>
         <p>Every level and XP amount is read from the game’s own content, so it is what this server pays. Dimmed rows are above your level.</p>
         {fighting ? (
           <p>
@@ -173,7 +182,7 @@ function Row({ action, onKind, level, left }: { action: Action; onKind: ((kind: 
             {action.name}
           </a>
         ) : (
-          action.name
+          <ItemName id={action.item}>{action.name}</ItemName>
         )}
         {action.members ? (
           <span className={s.faint} title="Members only">

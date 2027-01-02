@@ -10,7 +10,7 @@
   gap: 4px 12px;
   margin: 0 0 6px;
   color: var(--gold);
-  font: 400 17px var(--px);
+  font: 400 16px var(--px);
 }
 
 .title span,
@@ -118,6 +118,20 @@
 .skills button:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: -2px;
+}
+
+/* A narrow pane: one row of skills that scrolls sideways, not three rows
+   before anything else. The chosen one is scrolled into sight. */
+@container (max-width: 479px) {
+  .skills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .skills button {
+    flex: none;
+  }
 }
 
 .xpTop {

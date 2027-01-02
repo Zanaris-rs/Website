@@ -72,7 +72,13 @@ import {
   switchTab,
   tabById,
   toolInNewTab,
+  keptOfKind,
+  matchKind,
 } from "@/lib/play/layout";
+import { type Look as LookTrail, linkGoes, lookAt, lookBox, lookOpen, lookReplace, lookStep } from "@/lib/play/look";
+import FloatWindow from "./FloatWindow";
+import Look from "./Look";
+import lk from "./Look.module.css";
 import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
 import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
@@ -107,9 +113,10 @@ import {
   type Settings,
 } from "./tools";
 import { Swatch } from "./Appearance";
+import { useEscape } from "@/lib/play/escape";
 import { useAppearance } from "./useAppearance";
 import { type ChatMode, useChat } from "./useChat";
-import { type Timer, useTimers } from "./useTimers";
+import { formatClock, secondsLeft, type Timer, useTimers } from "./useTimers";
 import { useWriteWhenChanged } from "./useWriteWhenChanged";
 import s from "./Play.module.css";
 
@@ -167,6 +174,11 @@ type Menu =
   /** A pane's back or forward: every step it has been. */
   | { kind: "trail"; leafId: string; x: number; y: number }
   | { kind: "seam"; splitId: string; x: number; y: number }
+  /** The Look's Keep, right-clicked: where to keep it. */
+  | { kind: "keep"; x: number; y: number }
+  /** The worlds, over the game pane from its globe: a look, not a pane. */
+  | { kind: "worlds"; x: number; y: number }
+  | { kind: "timers"; x: number; y: number }
   /** A phone's list of everything, from the bar. */
   | { kind: "places" }
   /** The bar's Theme menu. */
@@ -192,6 +204,10 @@ type Neighbour = { side: "left" | "right" | "above" | "below"; leafId: string };
 const SETTINGS_KEY = "zanaris.play.settings.v1";
 /** Whether the sidebar is folded to icons, by the player's choice. */
 const SIDEBAR_KEY = "zanaris.play.sidebar.v1";
+/** The Look's width, when the reader dragged it; empty for its own width beside the game. */
+const LOOK_KEY = "zanaris.play.look.v1";
+/** The Look's key where panes use their leaf id: its framed page's trail. */
+const LOOK_LEAF = "look";
 /** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
 const INVITE_KEY = "zanaris.play.invite";
 const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
@@ -202,11 +218,6 @@ let noteId = 0;
 
 /** The places whose panes hold forms: typing in one leaves something to save. */
 const EDITING_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages"]);
-
-/** How a plain click on a link in the pane `leafId` opens, by the setting. */
-function linkOpts(linkTo: Settings["linkTo"], leafId: string): OpenOpts {
-  return linkTo === "pane" ? { near: leafId } : linkTo === "here" ? { into: leafId } : { linkFrom: leafId };
-}
 
 /** Which part of Edit your log a page is, for the pane's title. */
 const OWNER_PAGE_NAMES: Record<string, string> = {
@@ -233,6 +244,40 @@ function subscribeShrink(onChange: () => void) {
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
+/**
+ * What pops over instead of opening a pane: Settings is a window of its own,
+ * the worlds and the timers pop up from the game pane's bar. Each has "Keep"
+ * to make it a pane.
+ */
+const POP_TOOLS: ReadonlySet<ToolId> = new Set<ToolId>(["settings", "timers", "worlds"]);
+/** The popovers' width. */
+const POP_W = 360;
+/** The Settings window's width. */
+const SETTINGS_W = 400;
+
+/** Where a popover opens: under its button in the game pane's bar, or high in the middle if that isn't shown. */
+function popAt(kind: "timers" | "worlds"): { x: number; y: number } {
+  const anchor = document.querySelector<HTMLElement>(`[data-pop="${kind}"]`);
+  const r = anchor?.getBoundingClientRect();
+  if (r && r.width > 0) return { x: r.right - POP_W, y: r.bottom };
+  return { x: Math.round(window.innerWidth / 2 - POP_W / 2), y: 56 };
+}
+
+/** Where the Settings window opens: top right, clear of the bar. */
+function settingsHome(): { x: number; y: number } {
+  const w = Math.min(SETTINGS_W, window.innerWidth - 16);
+  return { x: Math.max(8, window.innerWidth - w - 16), y: 48 };
+}
+
+/**
+ * What opens in the Look when opened plainly: a place, native or framed. The
+ * Welcome pane and chat are things you keep, and open as panes; Settings, the
+ * worlds and the timers pop over (`POP_TOOLS`).
+ */
+function lookable(tool: ToolId): boolean {
+  return tool !== "you" && tool !== "settings" && tool !== "chat" && tool !== "worlds" && tool !== "timers" && (addressOfTool(tool) !== null || pathFor(tool) !== null);
+}
+
 /** Below this width the sidebar folds to icons, so the panes keep their room. */
 const NARROW_QUERY = "(max-width: 1099.98px)";
 const isNarrowNow = () => typeof window !== "undefined" && window.matchMedia(NARROW_QUERY).matches;
@@ -275,13 +320,37 @@ export default function PlayApp(props: Props) {
   const [account, setAccount] = useState(props.account);
   const [invite, setInvite] = useState(props.invite);
   const mod = useModKey();
-  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true, linkTo: "match" }));
+  const [settings, setSettingsState] = useState<Settings>(() => ({ world: props.worlds[0]?.id ?? 1, nick: "", sound: true }));
   const [menu, setMenu] = useState<Menu | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
   const [sheet, setSheet] = useState<"help" | "rules" | "keys" | null>(null);
+  /** Of the Look and the Settings window, the one used last, drawn over the other. */
+  const [front, setFront] = useState<"look" | "settings">("settings");
+  /** The Settings window, where it is; null while it is shut. */
+  const [settingsWin, setSettingsWin] = useState<{ x: number; y: number } | null>(null);
   /** Go to anything (Ctrl+K) is open. */
   const [finding, setFinding] = useState(false);
+  /**
+   * The Look: the window a glance opens in, over the panes (`lib/play/look.ts`).
+   * Not kept: a reload shows the layout. One for the window, whichever tab.
+   */
+  const [lookTrail, setLookState] = useState<LookTrail | null>(null);
+  const lookRef = useRef<LookTrail | null>(null);
+  const setLook = useCallback((next: LookTrail | null) => {
+    lookRef.current = next;
+    setLookState(next);
+  }, []);
+  /** The width the reader dragged the Look to, kept; null for its own width beside the game. */
+  const [lookWidth, setLookWidth] = useState<number | null>(null);
+  /** The address bar's place before the Look opened, which closing it puts back. */
+  const lookBase = useRef<string | null>(null);
+  /** A form in the Look has been typed in and not sent. */
+  const lookDirty = useRef(false);
+  /** Closes the Look when a pane is asked for (set once `closeLook` exists). */
+  const giveWayRef = useRef<(opts: OpenOpts) => void>(() => {});
+  /** `closeLook`, for the Escape handler set up before it. */
+  const closeLookRef = useRef<() => void>(() => {});
   /** The pane shown alone over the tab, until restored. Not kept: a reload shows the layout. */
   /**
    * The pane filling its tab, with the tab and the panes it had then. Any
@@ -421,20 +490,20 @@ export default function PlayApp(props: Props) {
       setNote({ id: ++noteId, tone: "ok", text: <>The game is starting at its login screen in the <b>{where.name}</b> tab (the green dot).</> });
     }
     try {
-      const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as (Partial<Settings> & { links?: unknown }) | null;
+      const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null") as Partial<Settings> | null;
       if (raw && typeof raw === "object") {
         setSettingsState((cur) => ({
           world: typeof raw.world === "number" && (props.worlds.some((w) => w.id === raw.world) || (raw.world === HOME_WORLD_ID && kitBridge() !== null)) ? raw.world : cur.world,
           nick: typeof raw.nick === "string" ? raw.nick.slice(0, 30) : cur.nick,
           sound: typeof raw.sound === "boolean" ? raw.sound : cur.sound,
-          // `linkTo` replaced `links`, whose default was "here": only a chosen "pane" carries over.
-          linkTo: raw.linkTo === "match" || raw.linkTo === "here" || raw.linkTo === "pane" ? raw.linkTo : raw.links === "pane" ? "pane" : cur.linkTo,
         }));
       }
     } catch {
       /* first visit, or something unreadable: keep the defaults */
     }
     setSideFolded(localStorage.getItem(SIDEBAR_KEY) === "folded");
+    const width = Number(localStorage.getItem(LOOK_KEY));
+    if (Number.isFinite(width) && width > 0) setLookWidth(width);
     setReady(true);
   }, [props.worlds, props.invite]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -451,6 +520,7 @@ export default function PlayApp(props: Props) {
 
   useWriteWhenChanged(ready, SETTINGS_KEY, JSON.stringify(settings));
   useWriteWhenChanged(ready, SIDEBAR_KEY, sideFolded ? "folded" : "open");
+  useWriteWhenChanged(ready, LOOK_KEY, lookWidth === null ? "" : String(Math.round(lookWidth)));
 
   const setSettings = useCallback((next: Partial<Settings>) => setSettingsState((cur) => ({ ...cur, ...next })), []);
 
@@ -594,7 +664,12 @@ export default function PlayApp(props: Props) {
     if (!menuOpener.current && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
       menuOpener.current = document.activeElement;
     }
-    const first = document.querySelector<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled), [data-menu] input");
+    // A popover (the worlds, the timers) takes the focus itself, not its first field:
+    // on a phone, a field would bring the keyboard up over what you came to see.
+    const first =
+      document.querySelector<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled)") ??
+      document.querySelector<HTMLElement>("[data-menu]:not([data-pop-dialog]) input") ??
+      document.querySelector<HTMLElement>("[data-menu][data-pop-dialog]");
     first?.focus({ preventScroll: true });
   }, [menuKey]);
 
@@ -602,7 +677,7 @@ export default function PlayApp(props: Props) {
   // the screen opens its menu upward rather than off the bottom.
   useLayoutEffect(() => {
     if (!menuKey) return;
-    for (const el of document.querySelectorAll<HTMLElement>("[data-menu][role=menu]")) {
+    for (const el of document.querySelectorAll<HTMLElement>("[data-menu][role=menu], [data-menu][role=dialog]")) {
       const r = el.getBoundingClientRect();
       const fixed = getComputedStyle(el).position === "fixed";
       if (!fixed) continue;
@@ -623,14 +698,6 @@ export default function PlayApp(props: Props) {
         }
         return;
       }
-      if (e.key !== "Escape") return;
-      if (dialog) setDialog(null);
-      else if (menu) {
-        setMenu(null);
-        menuOpener.current?.focus();
-        menuOpener.current = null;
-      } else if (sheet) setSheet(null);
-      else if (renaming) setRenaming(null);
     };
     const onDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -639,6 +706,9 @@ export default function PlayApp(props: Props) {
     const onBlur = () => {
       if (document.activeElement instanceof HTMLIFrameElement) setMenu(null);
     };
+    // A menu hangs from where it was opened, which a resized window moves.
+    const onResize = () => setMenu(null);
+    window.addEventListener("resize", onResize);
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
     window.addEventListener("blur", onBlur);
@@ -646,8 +716,24 @@ export default function PlayApp(props: Props) {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
       window.removeEventListener("blur", onBlur);
+      window.removeEventListener("resize", onResize);
     };
-  }, [dialog, menu, sheet, renaming]);
+  }, [menu]);
+
+  // Escape closes the window on top, and only that (`lib/play/escape.ts`).
+  useEscape(dialog !== null, () => setDialog(null));
+  useEscape(sheet !== null, () => setSheet(null));
+  useEscape(
+    menu !== null,
+    () => {
+      setMenu(null);
+      menuOpener.current?.focus();
+      menuOpener.current = null;
+    },
+    { returnFocus: false },
+  );
+  // Not while the disclaimer or welcome is up: the Look isn't drawn under them, so it can't take the key.
+  useEscape(lookTrail !== null && !arriving, () => closeLookRef.current(), { raise: front === "look" });
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -763,6 +849,25 @@ export default function PlayApp(props: Props) {
 
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [rect, setRect] = useState<Box | null>(null);
+  /** The pane area, in the app's own coordinates: what the Look sits over. */
+  const [rootBox, setRootBox] = useState<Box | null>(null);
+  const looking = lookTrail !== null;
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    const app = appRef.current;
+    if (!looking || !el || !app) return;
+    const update = () => {
+      const a = app.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const next = { left: r.left - a.left, top: r.top - a.top, width: r.width, height: r.height };
+      setRootBox((cur) => (cur && cur.left === next.left && cur.top === next.top && cur.width === next.width && cur.height === next.height ? cur : next));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    observer.observe(app);
+    return () => observer.disconnect();
+  }, [looking, ready]);
   /** The app's own size, which the game has when it covers it. */
   const [appSize, setAppSize] = useState<Size>({ width: 0, height: 0 });
 
@@ -952,6 +1057,7 @@ export default function PlayApp(props: Props) {
   const openAt = useCallback(
     (address: string, opts: OpenOpts = {}) => {
       setMenu(null);
+      giveWayRef.current(opts);
       const before = stateRef.current;
       const match = opts.linkFrom ? { from: opts.linkFrom, used: { ...used.current }, you: account?.username ?? null } : undefined;
       const tool = toolForAddress(address);
@@ -1015,15 +1121,151 @@ export default function PlayApp(props: Props) {
     openAgain.current = openAt;
   });
 
-  /** A framed page's link to a place the app draws: opened as any link in that pane is. */
+  /**
+   * Shows `address` in the Look (`lib/play/look.ts`): opens it, or moves it on.
+   * A place already kept as a pane in this tab is shown there instead. The
+   * first look is a step in the browser's history, so Back closes it; moving
+   * it on replaces that step, as a pane's own trail does.
+   */
+  const openLook = useCallback(
+    (address: string, opts: { history?: boolean } = {}) => {
+      setMenu(null);
+      setHoverTool(null);
+      const tool = toolForAddress(address);
+      const kept = leafHolding(activeTab(stateRef.current).root, tool);
+      if (kept) {
+        flashOn(kept.id, "Already open");
+        lastPlace.current = kept.id;
+        return;
+      }
+      const go = () => {
+        const was = lookRef.current;
+        const shown = addressOfTool(tool) ?? address;
+        const next = lookOpen(was, shown);
+        // Opened without a step of its own (the address the page arrived at), closing leaves the front door.
+        if (!was) lookBase.current = opts.history === false ? "/" : window.location.pathname + window.location.search;
+        lookDirty.current = false;
+        setLook(next);
+        if (opts.history !== false) showAddress(lookAt(next), was ? "replace" : "push");
+      };
+      const cur = lookRef.current;
+      if (cur && lookDirty.current && lookAt(cur) !== (addressOfTool(tool) ?? address)) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Opening <b>{nameOf(tool)}</b> there loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: "Discard and open", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
+    },
+    [setLook, flashOn, showAddress, ask, nameOf],
+  );
+
+  /** Closes the Look, asking first when a form in it is half typed. The address bar goes back to what it showed before. */
+  const closeLook = useCallback(
+    (opts: { force?: boolean; history?: boolean } = {}) => {
+      const cur = lookRef.current;
+      if (!cur) return;
+      const go = () => {
+        lookDirty.current = false;
+        setLook(null);
+        trails.delete(LOOK_LEAF);
+        // Only the Look's own step goes back to what the bar showed before: a
+        // pane that moved on while the Look was open has a step of its own now.
+        const own = (window.history.state as { playAt?: unknown } | null)?.playAt === lookAt(cur);
+        if (opts.history !== false && own) {
+          const base = lookBase.current;
+          window.history.replaceState({ playAt: base }, "", base ?? "/");
+        }
+        lookBase.current = null;
+      };
+      if (lookDirty.current && !opts.force) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Closing it loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: "Discard and close", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
+    },
+    [setLook, ask, trails],
+  );
+
+  useEffect(() => {
+    closeLookRef.current = () => closeLook();
+    // A pane asked for (Shift, a menu, Go to's Shift+Enter) would open under
+    // the Look, as if nothing happened: the Look gives way, unless it holds typing.
+    giveWayRef.current = (opts) => {
+      if ((opts.how === "pane" || opts.how === "tab" || opts.side || opts.near) && lookRef.current && !lookDirty.current) closeLook();
+    };
+  });
+
+  /** The Look one step back (-1) or forward (+1) on its own trail. */
+  const stepLook = useCallback(
+    (delta: number) => {
+      const cur = lookRef.current;
+      if (!cur) return;
+      const next = lookStep(cur, delta);
+      if (next === cur) return;
+      const go = () => {
+        lookDirty.current = false;
+        setLook(next);
+        showAddress(lookAt(next), "replace");
+      };
+      if (lookDirty.current) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Going {delta < 0 ? "back" : "forward"} loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: delta < 0 ? "Discard and go back" : "Discard and go forward", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
+    },
+    [setLook, showAddress, ask],
+  );
+
+  /**
+   * A link clicked in the kept pane `leafId`, which shows `from` (null for a
+   * framed page): the same kind of place moves that pane on, a kind another
+   * pane keeps goes there, and anything else opens in the Look (`linkGoes`).
+   */
+  const followLink = useCallback(
+    (leafId: string, from: string | null, to: string) => {
+      const you = accountRef.current?.username ?? null;
+      const root = activeTab(stateRef.current).root;
+      const match = { from: leafId, used: { ...used.current }, you };
+      const goes = linkGoes({
+        fromKind: from === null ? null : matchKind(from, you),
+        toKind: matchKind(to, you),
+        keptKind: keptOfKind(root, to, match) !== null,
+      });
+      if (goes === "here" || goes === "kept") openAt(to, { linkFrom: leafId });
+      else openLook(to);
+    },
+    [openAt, openLook],
+  );
+
+  /** A framed page's link to a place the app draws: followed as any link in that pane is. */
   const openViewFromPage = useCallback(
     (path: string, leafId: string): boolean => {
       const target = linkTarget(path, "/", window.location.origin);
       if (target.kind !== "pane") return false;
-      openAt(target.address, linkOpts(settings.linkTo, leafId));
+      followLink(leafId, null, target.address);
       return true;
     },
-    [openAt, settings.linkTo],
+    [followLink],
   );
 
   /** A native pane shows `address` instead, keeping its place on its own trail. */
@@ -1077,12 +1319,28 @@ export default function PlayApp(props: Props) {
   const open = useCallback(
     (tool: ToolId, opts: OpenOpts = {}) => {
       setMenu(null);
+      giveWayRef.current(opts);
       // A click ends the preview of where it would open: the pane is there
       // now, and its flash says so. Pointing at the tool again shows it anew.
       setHoverTool(null);
       // The rules are for reading: they open over the window, never in a pane.
       if (tool === "page:/rules") {
         setSheet("rules");
+        return;
+      }
+      // Settings, the worlds and the timers pop over rather than taking a pane,
+      // unless one is kept here already or a pane is asked for.
+      if (POP_TOOLS.has(tool) && !opts.how && !opts.into && !opts.near && !opts.side) {
+        const kept = leafHolding(activeTab(stateRef.current).root, tool);
+        if (kept) flashOn(kept.id, "Already open");
+        else if (tool === "settings") {
+          setSettingsWin((w) => w ?? settingsHome());
+          setFront("settings");
+        }
+        else {
+          const kind = tool === "timers" ? "timers" : "worlds";
+          setMenu({ kind, ...popAt(kind) });
+        }
         return;
       }
       const address = addressOfTool(tool);
@@ -1114,6 +1372,7 @@ export default function PlayApp(props: Props) {
       }
       stateRef.current = r.state;
       setState(r.state);
+      if (tool === "settings") setSettingsWin(null);
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (address !== null && opts.history !== false) showAddress(address, "push");
     },
@@ -1154,9 +1413,15 @@ export default function PlayApp(props: Props) {
         say("That address doesn’t lead anywhere in Zanaris.", "bad");
         return;
       }
+      // A plain open is a look: it never changes the layout. Asking for a
+      // pane (Shift, Keep, a menu) or a tab, or naming a pane, still does.
+      if (normal !== null && !opts.how && !opts.into && !opts.near && !opts.side && !opts.linkFrom && lookable(tool)) {
+        openLook(normal, { history: opts.history });
+        return;
+      }
       open(tool, opts);
     },
-    [open, say],
+    [open, openLook, say],
   );
 
   // Next's router refreshing this document asks for /play, never for the
@@ -1237,6 +1502,13 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
       const at = (event.state as { playAt?: unknown } | null)?.playAt;
+      // Back with the Look open closes it, as Back closes any overlay.
+      const looking = lookRef.current;
+      if (looking) {
+        if (at === lookAt(looking)) return;
+        closeLook({ force: true, history: false });
+        return;
+      }
       if (typeof at !== "string") return;
       // A link that moved a pane on left this entry: that pane steps back to
       // it on its own trail, rather than the place opening in another pane.
@@ -1257,7 +1529,7 @@ export default function PlayApp(props: Props) {
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [openPlace, viewTrails, stepTrail]);
+  }, [openPlace, viewTrails, stepTrail, closeLook]);
 
   /** Puts back what was there before a close, if the game is where it was then. */
   const undoTo = useCallback(
@@ -1541,9 +1813,14 @@ export default function PlayApp(props: Props) {
     (entry: SidebarEntry, how: PickHow) => {
       setMenu(null);
       if (entry.helper === "game") {
+        // The game is shown where it runs: its tab comes to the front, and
+        // nothing moves. Bringing it to this tab is in its right-click menu.
         const here = gameLeaf(stateRef.current);
-        if (here && gameTabOf(stateRef.current)?.id === stateRef.current.active) flashOn(here.id, "Your game");
-        else bringGameHere();
+        const where = gameTabOf(stateRef.current);
+        if (here && where && how !== "tab") {
+          if (where.id !== stateRef.current.active) setState((st) => switchTab(st, where.id));
+          flashOn(here.id, "Your game");
+        } else bringGameHere();
         return;
       }
       if (entry.helper) open(entry.helper, { how: how === "default" ? undefined : how });
@@ -1599,13 +1876,68 @@ export default function PlayApp(props: Props) {
   const goFromFind = useCallback(
     (item: GoItem, how: GoHow) => {
       setFinding(false);
-      const here = lastPlace.current && findLeaf(activeTab(stateRef.current).root, lastPlace.current) ? lastPlace.current : null;
+      // Enter looks, as a click does; Shift+Enter keeps it as a pane, Ctrl+Enter a tab.
       const address = item.address ?? item.entry?.address;
-      if (address && how === "here" && here) openPlace(address, { into: here });
-      else if (item.entry) pickEntry(item.entry, how === "here" ? "default" : how);
+      if (item.entry) pickEntry(item.entry, how === "here" ? "default" : how);
       else if (address) openPlace(address, { how: how === "here" ? undefined : how });
     },
     [openPlace, pickEntry],
+  );
+
+  /** The pane now keeping `tool` takes over the Look's trail `cur` (and a framed page's), so its back arrow goes where the Look had been. */
+  const handTrail = useCallback(
+    (cur: LookTrail, tool: ToolId, pageTrail: ReturnType<typeof trails.get>) => {
+      const leaf = leafHolding(activeTab(stateRef.current).root, tool);
+      if (!leaf) return;
+      if (cur.stack.length > 1) setViewTrails((ts) => ({ ...ts, [leaf.id]: cur }));
+      if (pageTrail) trails.set(leaf.id, pageTrail);
+    },
+    [trails],
+  );
+
+  /**
+   * Keeps what the Look shows as a pane (to the right of the biggest place,
+   * or below), or in a tab of its own: the Look closes and the pane takes
+   * over its trail, so the pane's back arrow still goes where the Look had been.
+   */
+  const keepLook = useCallback(
+    (how: "pane" | "bottom" | "tab" = "pane") => {
+      setMenu(null);
+      const cur = lookRef.current;
+      if (!cur) return;
+      const address = lookAt(cur);
+      const tool = toolForAddress(address);
+      const go = () => {
+        const pageTrail = trails.get(LOOK_LEAF);
+        trails.delete(LOOK_LEAF);
+        lookDirty.current = false;
+        setLook(null);
+        lookBase.current = null;
+        // Kept already (Shift-click, Go to, the link menu, while the Look was open): that pane is shown, its trail its own.
+        const already = how === "tab" ? null : leafHolding(activeTab(stateRef.current).root, tool);
+        if (already) {
+          flashOn(already.id, "Already open");
+          showAddress(address, "replace");
+          return;
+        }
+        openPlace(address, how === "tab" ? { how: "tab", history: false } : { how: "pane", side: how === "bottom" ? "bottom" : undefined, history: false });
+        handTrail(cur, tool, pageTrail);
+        showAddress(address, "replace");
+      };
+      if (lookDirty.current) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Keeping it as a pane opens it afresh, and loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: "Discard and keep", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
+    },
+    [setLook, openPlace, showAddress, trails, flashOn, ask, handTrail],
   );
 
   // The disclaimer and welcome sit over everything: no shortcut opens a box
@@ -1749,7 +2081,7 @@ export default function PlayApp(props: Props) {
   );
 
   const startDrag = useCallback(
-    (e: React.PointerEvent, source: DragSource, label: string, icon: string | null) => {
+    (e: React.PointerEvent, source: DragSource, label: string, icon: string | null, dropped?: () => void) => {
       if (e.button !== 0) return;
       const x0 = e.clientX;
       const y0 = e.clientY;
@@ -1795,6 +2127,7 @@ export default function PlayApp(props: Props) {
         setState(result.state);
         const opened = "tool" in source && !leafHolding(activeTab(stateRef.current).root, source.tool);
         flashOn(result.leafId, target.zone === "centre" && "leafId" in source ? "Swapped" : opened ? "Opened here" : "Moved here");
+        dropped?.();
       };
       const onUp = () => end(true);
       const onCancel = () => end(false);
@@ -1810,6 +2143,29 @@ export default function PlayApp(props: Props) {
       window.addEventListener("keydown", onKey, true);
     },
     [hitTest, setState, flashOn],
+  );
+
+  /** The Look's title dragged onto the panes: kept where it lands, and the Look closes. */
+  const dragLook = useCallback(
+    (e: React.PointerEvent) => {
+      const cur = lookRef.current;
+      if (!cur) return;
+      // A pane opens the place afresh: what was typed in the Look would go without a word.
+      if (lookDirty.current) {
+        say("Save what you typed first, or press Keep.", "bad");
+        return;
+      }
+      const tool = toolForAddress(lookAt(cur));
+      startDrag(e, { tool }, nameOf(tool), iconFor(tool), () => {
+        const pageTrail = trails.get(LOOK_LEAF);
+        trails.delete(LOOK_LEAF);
+        lookDirty.current = false;
+        setLook(null);
+        lookBase.current = null;
+        handTrail(cur, tool, pageTrail);
+      });
+    },
+    [startDrag, nameOf, setLook, say, trails, handTrail],
   );
 
   // ---- the tab strip: keep the current tab in view, and offer the rest when they overflow
@@ -1878,6 +2234,8 @@ export default function PlayApp(props: Props) {
   const chatUnread = chatHere ? 0 : Object.values(chat.unread).reduce((a, b) => a + b, 0);
 
   function previewOf(tool: ToolId) {
+    // What pops over opens no pane, so there is nowhere to show.
+    if (POP_TOOLS.has(tool)) return undefined;
     return (on: boolean) => setHoverTool((t) => (on ? tool : t === tool ? null : t));
   }
 
@@ -1887,7 +2245,7 @@ export default function PlayApp(props: Props) {
       address,
       account,
       stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
-      open: (to) => openAt(to, linkOpts(settings.linkTo, leafId)),
+      open: (to) => followLink(leafId, address, to),
       openNew: (to) => openPlace(to, { how: "tab" }),
       openPane: (to) => openAt(to, { near: leafId }),
       replace: (to) => replaceHere(leafId, to),
@@ -1918,6 +2276,81 @@ export default function PlayApp(props: Props) {
         else openPlace(to);
       },
     };
+  }
+
+  /** What a native view in the Look, showing `address`, may ask of the window: its links move the Look on. */
+  function lookCtx(address: string): ViewCtx {
+    return {
+      address,
+      account,
+      stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
+      open: (to) => openLook(to),
+      openNew: (to) => openPlace(to, { how: "tab" }),
+      openPane: (to) => openPlace(to, { how: "pane" }),
+      replace: (to) => {
+        const cur = lookRef.current;
+        if (!cur) return;
+        const shown = addressOfTool(toolForAddress(to)) ?? to;
+        setLook(lookReplace(cur, shown));
+        showAddress(shown, "replace");
+      },
+      openPage: (to) => {
+        if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
+          showGame();
+          return;
+        }
+        openPlace(to);
+      },
+      linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y }),
+      gameLink: (url) => {
+        if (!gameHosts.includes(url.host)) return false;
+        showGame(url);
+        return true;
+      },
+      openLogin: () => setMenu({ kind: "login" }),
+      say: (text) => say(text),
+      go: (to) => {
+        lookDirty.current = false;
+        if (to.split("?")[0] === "/account/login") {
+          setAccount(null);
+          say("Signed out of the website. The game wasn’t touched.");
+          return;
+        }
+        if (viewOf(to)) openLook(to);
+        else openPlace(to);
+      },
+    };
+  }
+
+  /** What the Look draws for `tool`: a native view, or a framed page with its own trail. */
+  function renderLook(tool: ToolId) {
+    const address = addressOfTool(tool);
+    const view = address === null ? null : viewOf(address);
+    if (address !== null && view !== null && NATIVE_KINDS.has(view.kind)) return <NativeBody kind={view.kind} ctx={lookCtx(address)} />;
+    const path = pathFor(tool);
+    if (!path) return <div className={s.pb}>Nothing to show.</div>;
+    return (
+      <PagePane
+        key={path}
+        start={path}
+        saved={trails.get(LOOK_LEAF)?.stack[0] === path ? trails.get(LOOK_LEAF) : undefined}
+        gameHosts={gameHosts}
+        onTrail={(tr) => {
+          const was = trails.get(LOOK_LEAF);
+          trails.set(LOOK_LEAF, tr);
+          const now = tr.stack[tr.at];
+          if (was && now !== undefined && was.stack[was.at] !== now) showAddress(now, "replace");
+        }}
+        onLoaded={refreshSoon}
+        onGameLink={showGame}
+        onView={(to) => {
+          const target = linkTarget(to, "/", window.location.origin);
+          if (target.kind !== "pane") return false;
+          openLook(target.address);
+          return true;
+        }}
+      />
+    );
   }
 
   function renderTool(tool: ToolId, leafId: string) {
@@ -2090,7 +2523,31 @@ export default function PlayApp(props: Props) {
                 Full screen
               </button>
             ) : null}
-            <button type="button" className={s.iconBtn} onClick={() => open("worlds")} title="Worlds: see them and switch" aria-label="Worlds">
+            {timerChips()}
+            <button
+              type="button"
+              className={s.iconBtn}
+              data-menu-trigger
+              data-pop="timers"
+              aria-haspopup="dialog"
+              aria-expanded={menu?.kind === "timers"}
+              onClick={() => togglePop("timers")}
+              title="Timers: start one, see them all"
+              aria-label="Timers"
+            >
+              <img src={iconFor("timers")} alt="" />
+            </button>
+            <button
+              type="button"
+              className={s.iconBtn}
+              data-menu-trigger
+              data-pop="worlds"
+              aria-haspopup="dialog"
+              aria-expanded={menu?.kind === "worlds"}
+              onClick={() => togglePop("worlds")}
+              title="Worlds: see them and switch"
+              aria-label="Worlds"
+            >
               <img src={iconFor("worlds")} alt="" />
             </button>
             {restoreBtn}
@@ -2258,7 +2715,8 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  const hintFor = (tool: ToolId) => placementWords(openListed(state, tool, size, account !== null).placement);
+  const hintFor = (tool: ToolId) =>
+    POP_TOOLS.has(tool) && !leafHolding(tab.root, tool) ? (tool === "settings" ? "a window" : "pops up") : placementWords(openListed(state, tool, size, account !== null).placement);
   const toolItem = (tool: ToolId, label?: React.ReactNode) =>
     <MenuItem icon={iconFor(tool)} label={label ?? nameOf(tool)} hint={hintFor(tool)} onClick={() => open(tool)} onPreview={previewOf(tool)} />;
   const clampX = (x: number, width: number) => Math.max(6, Math.min(x, (typeof window === "undefined" ? 1200 : window.innerWidth) - width - 6));
@@ -2313,6 +2771,55 @@ export default function PlayApp(props: Props) {
           }}
         />
       </div>
+    );
+  }
+
+  /** A game-bar button's popover: shut if open, the kept pane shown if there is one, else open under the button. */
+  function togglePop(kind: "timers" | "worlds") {
+    if (menu?.kind === kind) return setMenu(null);
+    const kept = leafHolding(tab.root, kind);
+    if (kept) {
+      setMenu(null);
+      flashOn(kept.id, "Already open");
+      return;
+    }
+    setMenu({ kind, ...popAt(kind) });
+  }
+
+  /** The timers, as small clocks in the game pane's bar: finished ones first, then the soonest. A click shows them all. */
+  function timerChips() {
+    if (timers.timers.length === 0) return null;
+    const shown = [...timers.timers].sort((a, b) => Number(b.done) - Number(a.done) || secondsLeft(a, timers.now) - secondsLeft(b, timers.now));
+    const room = phone ? 1 : 3;
+    const more = shown.length - room;
+    const openPop = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      togglePop("timers");
+    };
+    return (
+      <span className={lk.chips}>
+        {shown.slice(0, room).map((timer) => (
+          <button
+            key={timer.id}
+            type="button"
+            data-menu-trigger
+            aria-haspopup="dialog"
+            aria-expanded={menu?.kind === "timers"}
+            aria-label={timer.done ? `Timer ${timer.name} finished` : timer.endsAt === null ? `Timer ${timer.name}, paused` : `Timer ${timer.name}, ${formatClock(secondsLeft(timer, timers.now))} left`}
+            className={`${lk.chip} ${timer.done ? lk.chipDone : timer.endsAt === null ? lk.chipPaused : ""}`}
+            title={timer.done ? `${timer.name} finished` : timer.endsAt === null ? `${timer.name}, paused` : `${timer.name}: ${formatClock(secondsLeft(timer, timers.now))} left`}
+            onClick={openPop}
+          >
+            {phone || /^\d+(\.\d+)? min$/.test(timer.name) ? null : <span className={lk.chipName}>{timer.name}</span>}
+            <b>{timer.done ? "done" : formatClock(secondsLeft(timer, timers.now))}</b>
+          </button>
+        ))}
+        {more > 0 ? (
+          <button type="button" data-menu-trigger aria-haspopup="dialog" aria-expanded={menu?.kind === "timers"} className={lk.chip} title={`${more} more timer${more === 1 ? "" : "s"}`} onClick={openPop}>
+            +{more}
+          </button>
+        ) : null}
+      </span>
     );
   }
 
@@ -2427,16 +2934,13 @@ export default function PlayApp(props: Props) {
       <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 }}>
         <div className={s.menuH}>{player ? `${displayName(player)}’s log` : placeLabel(m.address)}</div>
         {shownAt ? (
-          <MenuItem icon={iconFor(tool)} label="Show it" hint="already open" onClick={() => { setMenu(null); flashOn(shownAt.id, "Already open"); }} />
-        ) : from ? (
-          <MenuItem icon={iconFor(tool)} label="Open here" hint="this pane moves on" onClick={() => openPlace(m.address, { into: from })} />
+          <MenuItem icon={iconFor(tool)} label="Show it" hint="kept as a pane" onClick={() => { setMenu(null); flashOn(shownAt.id, "Already open"); }} />
         ) : (
-          <MenuItem icon={iconFor(tool)} label="Open" hint={hintFor(tool)} onClick={() => openPlace(m.address)} onPreview={previewOf(tool)} />
-        )}
-        {shownAt ? null : (
           <>
-            <MenuItem icon={<I.SplitIcon />} label="Open in a new pane" hint={from ? "Shift-click" : "to the right"} onClick={() => openPlace(m.address, { how: "pane", side: "right", near: from })} />
-            <MenuItem icon={<I.SplitIcon down />} label="Open in a new pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
+            <MenuItem icon={iconFor(tool)} label="Look" hint="click" onClick={() => openLook(m.address)} />
+            {from ? <MenuItem icon={<I.NavArrow forward size={16} />} label="Open in this pane" hint="it moves on" onClick={() => openPlace(m.address, { into: from })} /> : null}
+            <MenuItem icon={<I.SplitIcon />} label="Keep as a pane" hint="Shift-click" onClick={() => openPlace(m.address, { how: "pane", side: "right", near: from })} onPreview={previewOf(tool)} />
+            <MenuItem icon={<I.SplitIcon down />} label="Keep as a pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
           </>
         )}
         <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" hint={`${mod}-click`} onClick={() => openPlace(m.address, { how: "tab" })} />
@@ -2540,9 +3044,12 @@ export default function PlayApp(props: Props) {
     const normal = entry.address ? normaliseAddress(entry.address) : null;
     return normal === null ? null : pageTool(normal);
   };
+  const lookTool = lookTrail ? toolForAddress(lookAt(lookTrail)) : null;
+  const lookAddress = lookTool === null ? null : addressOfTool(lookTool);
   const sidebarProps = {
     sections,
     lit,
+    looking: lookAddress === null ? null : litEntry(lookAddress, account),
     counts,
     onPick: pickEntry,
     onMenu: (entry: SidebarEntry, x: number, y: number) => {
@@ -2894,7 +3401,7 @@ export default function PlayApp(props: Props) {
 
       {/* ---------------- the tab’s panes ---------------- */}
       <div className={s.body} ref={bodyRef}>
-        {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry ? entryTool(entry) : null)} />}
+        {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry?.helper && entry.helper !== "game" && !POP_TOOLS.has(entry.helper) ? entryTool(entry) : null)} />}
         {/* Filling the tab keeps every pane mounted: a page keeps its place, a form its words. */}
         <div className={s.root} ref={rootRef} data-max={maximised ? true : undefined}>
           {renderNode(tab.root)}
@@ -2930,6 +3437,53 @@ export default function PlayApp(props: Props) {
       {menu?.kind === "entry" ? entryMenu(menu) : null}
       {menu?.kind === "trail" ? trailMenu(menu) : null}
       {menu?.kind === "seam" ? seamMenu(menu) : null}
+      {menu?.kind === "worlds" ? (
+        <div className={`${s.menu} ${lk.worldsPop}`} data-menu data-pop-dialog tabIndex={-1} role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
+          <div className={s.menuH}>Worlds</div>
+          <div className={lk.worldsPopBody}>
+            <WorldsPane ctx={ctx} />
+          </div>
+          <button type="button" className={s.linkBtn} onClick={() => open("worlds", { how: "pane" })}>
+            Keep the worlds as a pane
+          </button>
+        </div>
+      ) : null}
+      {menu?.kind === "timers" ? (
+        <div className={`${s.menu} ${lk.timersPop}`} data-menu data-pop-dialog tabIndex={-1} role="dialog" aria-label="Timers" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
+          <div className={s.menuH}>Timers</div>
+          <div className={lk.worldsPopBody}>
+            <TimersPane ctx={ctx} />
+          </div>
+          <button type="button" className={s.linkBtn} onClick={() => open("timers", { how: "pane" })}>
+            Keep the timers as a pane
+          </button>
+        </div>
+      ) : null}
+      {settingsWin ? (
+        <FloatWindow
+          name="Settings"
+          icon={iconFor("settings")}
+          at={settingsWin}
+          width={Math.min(SETTINGS_W, window.innerWidth - 16)}
+          onMove={setSettingsWin}
+          behind={front === "look" && lookTrail !== null}
+          onFront={() => setFront("settings")}
+          onKeep={() => open("settings", { how: "pane" })}
+          onClose={() => setSettingsWin(null)}
+        >
+          <div className={s.pb}>
+            <SettingsPane ctx={ctx} />
+          </div>
+        </FloatWindow>
+      ) : null}
+      {menu?.kind === "keep" ? (
+        <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
+          <div className={s.menuH}>Keep it</div>
+          <MenuItem icon={<I.SplitIcon />} label="As a pane" hint="Shift+Enter" onClick={() => keepLook("pane")} />
+          <MenuItem icon={<I.SplitIcon down />} label="As a pane below" onClick={() => keepLook("bottom")} />
+          <MenuItem icon={<I.ToNewTab />} label="In a new tab" onClick={() => keepLook("tab")} />
+        </div>
+      ) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && !arriving && game && (gameSrc || onHome) ? (
@@ -2986,6 +3540,59 @@ export default function PlayApp(props: Props) {
           ) : null}
         </div>
       ) : null}
+
+      {/* ---------------- the Look: a glance, over the panes ---------------- */}
+      {lookTrail && lookTool && rootBox && ready && !arriving ? (() => {
+        const gameBox = gameVisible && rect && !phone ? { left: rect.left - 1, top: rect.top, width: rect.width + 2, height: rect.height } : null;
+        // A phone: under the game when it's shown and leaves room (a sheet over the empty space there), else over the one shown pane.
+        const under = phone && gameVisible && rect && gameAt ? rect.top + gameAt.top + gameAt.height * gameAt.scale + 2 : null;
+        const rootBottom = rootBox.top + rootBox.height;
+        const box = phone
+          ? under !== null && rootBottom - under >= 300
+            ? { left: rootBox.left, top: under, width: rootBox.width, height: rootBottom - under, side: "right" as const }
+            : { ...rootBox, side: "right" as const }
+          : lookBox(rootBox, gameBox, lookWidth);
+        const view = lookAddress === null ? null : viewOf(lookAddress);
+        const lookName = view?.kind === "log" && view.key && lookAddress !== null && modeSwitch(lookAddress, account) ? "Your log" : nameOf(lookTool);
+        return (
+          <Look
+            box={box}
+            onFront={() => setFront("look")}
+            side={box.side === "left" ? "left" : "right"}
+            sheet={phone || box.side === "below"}
+            hidden={dragging !== null}
+            icon={iconFor(lookTool)}
+            at={lookAt(lookTrail)}
+            name={lookName}
+            meta={view?.kind === "log" && view.key && lookName !== "Your log" ? displayName(view.key) : undefined}
+            canBack={lookTrail.at > 0}
+            canForward={lookTrail.at < lookTrail.stack.length - 1}
+            onBack={() => stepLook(-1)}
+            onForward={() => stepLook(1)}
+            onKeep={() => keepLook("pane")}
+            onKeepMenu={(e) => {
+              e.preventDefault();
+              setMenu({ kind: "keep", x: e.clientX, y: e.clientY });
+            }}
+            onClose={() => closeLook()}
+            onResize={(w) => setLookWidth(Math.round(w))}
+            onResetWidth={() => setLookWidth(null)}
+            onDragTitle={(e) => {
+              if (!phone) dragLook(e);
+            }}
+            onEdit={(e) => {
+              const el = e.target;
+              if (el instanceof HTMLInputElement && (el.type === "search" || el.type === "hidden")) return;
+              if (view && EDITING_KINDS.has(view.kind)) lookDirty.current = true;
+            }}
+            onSent={() => {
+              lookDirty.current = false;
+            }}
+          >
+            {renderLook(lookTool)}
+          </Look>
+        );
+      })() : null}
 
       {/* While a drag runs, nothing under the pointer (the game, a page) may take it. */}
       {dragging ? (
@@ -3053,6 +3660,9 @@ export default function PlayApp(props: Props) {
           >
             <header className={s.dialogHead}>
               <h2>{dialog.title}</h2>
+              <button type="button" className={s.iconBtn} onClick={() => setDialog(null)} title="Close (Esc)" aria-label="Close">
+                <I.Close />
+              </button>
             </header>
             <div className={s.dialogBody}>{dialog.body}</div>
             <div className={s.dialogActions}>
@@ -3086,13 +3696,18 @@ function KeysSheet({ onClose }: { onClose: () => void }) {
   const rows: [string, React.ReactNode[]][] = [
     ["Finding", []],
     [`${mod} K`, ["Go to anything: a place, a player, a clan"]],
-    [`Enter · Shift Enter · ${mod} Enter`, ["…in the pane you were reading · a new pane · a new tab"]],
+    [`Enter · Shift Enter · ${mod} Enter`, ["…look at it · keep it as a pane · a new tab"]],
     ["?", ["This list"]],
     ["Opening", []],
-    ["Click", ["In the sidebar: a pane of its own. In a pane: that pane moves on (Settings can change this)"]],
-    ["Shift-click · middle-click", ["A new pane"]],
+    ["Click", ["A look: it opens over the panes and changes nothing under it. A link to the same kind of place moves its pane on"]],
+    ["Shift-click · middle-click", ["Keep it as a pane"]],
     [`${mod}-click`, ["A new tab"]],
-    ["Right-click", ["Every choice: here, a new pane right or below, a new tab, copy the link or name"]],
+    ["Right-click", ["Every choice: look, this pane, keep it right or below, a new tab, copy the link or name"]],
+    ["The look", []],
+    ["Keep · Shift Enter", ["It becomes a pane beside the game, back arrow and all"]],
+    ["Esc · Back · ✕", ["Close it"]],
+    ["Alt ← · Alt →", ["Back and forward in it"]],
+    ["Drag its title · its edge", ["Drop it on the panes to keep it there · make it wider"]],
     ["Panes", []],
     ["Double-click a pane’s bar", ["It fills the tab; again to restore"]],
     ["Right-click ◀ or ▶", ["Every step that pane has been"]],
@@ -3101,7 +3716,7 @@ function KeysSheet({ onClose }: { onClose: () => void }) {
     ["Tabs", []],
     ["Double-click · F2", ["Rename"]],
     ["Right-click a tab", ["Duplicate, close others, close to the right, reopen a closed tab"]],
-    ["Escape", ["Closes a menu, a box or this sheet"]],
+    ["Escape", ["Closes the window on top (a menu, a box, the look, Settings, this sheet), and only that"]],
   ];
   return (
     <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -3306,7 +3921,10 @@ function TabButton({
           onBlur={(e) => onRename(e.currentTarget.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") onRename(e.currentTarget.value);
-            if (e.key === "Escape") onRename(tab.name);
+            if (e.key === "Escape") {
+              e.preventDefault();
+              onRename(tab.name);
+            }
           }}
         />
       ) : (

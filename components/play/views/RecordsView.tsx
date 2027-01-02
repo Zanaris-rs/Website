@@ -11,6 +11,7 @@ import s from "../Play.module.css";
 import { BoardStatus, CategoryList, useJson } from "./boards";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
+import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
 const MESSAGES: Record<string, string> = {
@@ -34,7 +35,7 @@ export default function RecordsView({ ctx }: { ctx: ViewCtx }) {
 
   return (
     <ViewLinks key={ctx.address} ctx={ctx}>
-      <div className={v.boardTop}>
+      <div className={`${v.boardTop} ${v.sticky}`}>
         <nav className={s.seg} aria-label="Record length">
           {RECORD_DURATIONS.map((entry) => (
             <a key={entry.seconds} href={boardHref({ durationSeconds: entry.seconds, category })} aria-current={entry.seconds === durationSeconds ? "page" : undefined}>
@@ -88,10 +89,13 @@ export default function RecordsView({ ctx }: { ctx: ViewCtx }) {
               </table>
             )}
           </div>
-          <p className={v.boardNote}>
-            Every record here was started and stopped on this site and measured by the server itself, from the hiscores at
-            a logout before the start and the last logout inside the window.
-          </p>
+          <details className={r.notes}>
+            <summary>How this works</summary>
+            <p>
+              Every record here was started and stopped on this site and measured by the server itself, from the hiscores at
+              a logout before the start and the last logout inside the window.
+            </p>
+          </details>
         </div>
       </div>
     </ViewLinks>

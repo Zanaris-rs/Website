@@ -602,7 +602,7 @@ function Spells({ q, set }: Part) {
 function Notes() {
   return (
     <details className={r.notes}>
-      <summary>How this is worked out</summary>
+      <summary>How this works</summary>
       <p>
         These are this server’s own combat scripts, step for step, with every stat, bonus and monster read from the game’s content. Both sides roll from nothing up to their best, and you hit when
         yours is higher; a hit then does anything from 0 to your max.

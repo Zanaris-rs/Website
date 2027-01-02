@@ -38,11 +38,16 @@ export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
           <StoryPane quest={quest} />
         ) : quest ? (
           <>
-            <nav className={`${s.seg} ${r.sections}`} aria-label="Quests">
-              <a href="/quests">Every quest</a>
-            </nav>
+            <p className={v.crumb}>
+              <a className={v.a} href="/quests">
+                Every quest
+              </a>{" "}
+              › {quest.name}
+            </p>
             <h3 className={s.h3}>{quest.name}</h3>
-            <QuestGuide quest={quest} link={v.a} heading="h4" />
+            <div className={r.guide}>
+              <QuestGuide quest={quest} link={v.a} heading="h4" />
+            </div>
           </>
         ) : (
           <p className={v.quiet}>There is no such quest.</p>
@@ -108,9 +113,12 @@ function QuestList({ filter, set }: { filter: QuestFilter; set: (patch: Partial<
           <QuestTable quests={found.filter((q) => q.members)} link={v.a} table={`${s.table} ${r.table}`} caption="Members’ quests" />
         </div>
       )}
-      <p className={v.boardNote}>
-        {QUESTS.length} quests, in the quest tab’s order. Each guide is written from the quest’s own scripts, so it is this world’s quest, step by step.
-      </p>
+      <details className={r.notes}>
+        <summary>How this works</summary>
+        <p>
+          {QUESTS.length} quests, in the quest tab’s order. Each guide is written from the quest’s own scripts, so it is this world’s quest, step by step.
+        </p>
+      </details>
     </>
   );
 }

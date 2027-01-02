@@ -37,39 +37,37 @@ export default function HiscoresView({ ctx }: { ctx: ViewCtx }) {
 
   return (
     <ViewLinks key={ctx.address} ctx={ctx}>
-      <div className={v.boardTop}>
-        <form className={v.boardSearch} action="/hiscores">
-          <input type="hidden" name="category" value={category} />
-          <input
-            className={s.input}
-            type="number"
-            name="rank"
-            min={1}
-            aria-label="Rank"
-            placeholder="Rank"
-            defaultValue={selection.kind === "rank" ? String(selection.rank) : ""}
-          />
-          <button type="submit" className={s.btn}>
-            Go
-          </button>
-        </form>
+      <div className={`${v.boardTop} ${v.sticky}`}>
+        {/* One box: digits go to that rank on this table, anything else to that player's log. */}
         <form
           className={v.boardSearch}
           autoComplete="off"
           onSubmit={(e) => {
+            e.preventDefault();
+            const typed = String(new FormData(e.currentTarget).get("find") ?? "").trim();
+            if (typed === "") return;
+            if (/^\d+$/.test(typed)) {
+              ctx.open(`${tableHref({ profile, category })}&rank=${Number(typed)}`);
+              return;
+            }
             // Straight to the log: the site goes by way of the directory's name
             // box, which here would leave a directory pane open beside it.
-            e.preventDefault();
-            const typed = String(new FormData(e.currentTarget).get("name") ?? "").trim();
-            if (typed === "") return;
             const username = toSafeName(typed);
             if (username === INVALID_NAME) ctx.say(MESSAGES.bad_name);
             else ctx.open(logHref(username));
           }}
         >
-          <input className={s.input} type="text" name="name" maxLength={12} aria-label="Player name" placeholder="Player name" autoComplete="off" />
+          <input
+            className={s.input}
+            type="search"
+            name="find"
+            maxLength={12}
+            aria-label="Rank or player name"
+            placeholder="Rank or player name"
+            defaultValue={selection.kind === "rank" ? String(selection.rank) : ""}
+          />
           <button type="submit" className={s.btn}>
-            Find
+            Open
           </button>
         </form>
         {you ? (
