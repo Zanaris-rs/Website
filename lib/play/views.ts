@@ -65,6 +65,8 @@ export type ViewKind =
   | "drops"
   /** Quest guides: every quest, or one (`key` is its quest tab id). */
   | "quests"
+  /** Clue scrolls: the tiers, one tier's load-out and clues (`key` is the tier), or one clue (`key` is `<tier>/<id>`). */
+  | "clues"
   /** What it takes to reach a level. */
   | "xpcalc"
   /** Max hits, accuracy and time to kill. */
@@ -301,6 +303,10 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}`, key: m[1] }) },
   // A quest told as a story: the key is `<id>/story`.
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})\/story$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}/story`, key: `${m[1]}/story` }) },
+  { test: /^\/clues$/, kind: "clues", keep: ["q"], canon: plain("/clues") },
+  { test: /^\/clues\/(easy|medium|hard)$/, kind: "clues", keep: ["kind"], canon: (m) => ({ path: `/clues/${m[1]}`, key: m[1] }) },
+  // A clue's id is its object's name without `trail_clue_`: `easy-map001`.
+  { test: /^\/clues\/(easy|medium|hard)\/((?:easy|medium|hard)-[a-z]{3,8}\d{3})$/, kind: "clues", keep: [], canon: (m) => ({ path: `/clues/${m[1]}/${m[2]}`, key: `${m[1]}/${m[2]}` }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
   // The news. A post's slug is its file's (`lib/news/parse.ts`), and `page`
@@ -377,6 +383,7 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   market: "/market",
   drops: "/drops",
   quests: "/quests",
+  clues: "/clues",
   xpcalc: "/calculators/xp",
   combatcalc: "/calculators/combat",
 };
@@ -464,6 +471,8 @@ export function nameOfView(address: string): string {
       return "Drop tables";
     case "quests":
       return "Quests";
+    case "clues":
+      return "Clue scrolls";
     case "map":
       return "Map";
     case "xpcalc":

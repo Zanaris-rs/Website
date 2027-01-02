@@ -11,7 +11,7 @@ import type { SidebarEntry, SidebarSection } from "./sidebar";
 import type { ToolId } from "./tools";
 
 /** The headed runs of Go to's list, in the order they fall when none answers better than another. */
-export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "shops" | "npcs" | "people";
+export type GoGroup = "app" | "map" | "monsters" | "items" | "quests" | "clues" | "shops" | "npcs" | "people";
 
 export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   app: "Places",
@@ -19,12 +19,13 @@ export const GROUP_TITLES: Readonly<Record<GoGroup, string>> = {
   monsters: "Monsters",
   items: "Items",
   quests: "Quests",
+  clues: "Clue scrolls",
   shops: "Shops",
   npcs: "Where they stand",
   people: "Players and clans",
 };
 
-const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "shops", "npcs", "people"];
+const GROUP_ORDER: readonly GoGroup[] = ["app", "map", "monsters", "items", "quests", "clues", "shops", "npcs", "people"];
 
 /**
  * One thing `/api/play/find` found: a monster's drop table, an item, a quest
@@ -46,17 +47,20 @@ export type Found = {
   readonly monsters: readonly FoundRow[];
   readonly items: readonly FoundRow[];
   readonly quests: readonly FoundRow[];
+  /** Clues whose scroll has the words typed: the label is the scroll, the hint its answer. */
+  readonly clues: readonly FoundRow[];
   readonly shops: readonly FoundRow[];
   readonly npcs: readonly FoundRow[];
 };
 
-export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], shops: [], npcs: [] };
+export const NOTHING_FOUND: Found = { monsters: [], items: [], quests: [], clues: [], shops: [], npcs: [] };
 
 /** The groups of `found`, with the tool each group's rows are pictured by. */
 const FOUND_GROUPS: readonly (readonly [keyof Found & GoGroup, ToolId])[] = [
   ["monsters", "drops"],
   ["items", "market"],
   ["quests", "quests"],
+  ["clues", "clues"],
   ["shops", "shops"],
   ["npcs", "map"],
 ];
@@ -74,7 +78,10 @@ export function stillFound(found: Found, typed: string): Found {
       const tier = wordTier(normal(r.label), q);
       return tier === null ? [] : [{ ...r, tier }];
     });
-  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), shops: keep(found.shops), npcs: keep(found.npcs) };
+  // A clue is found by words anywhere in its scroll, so it stays while every word typed is still one of them.
+  const words = q.split(" ").filter(Boolean);
+  const clues = found.clues.filter((r) => words.length > 0 && words.every((w) => ` ${normal(r.label)} `.includes(` ${w} `) || normal(r.label).includes(w)));
+  return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), clues, shops: keep(found.shops), npcs: keep(found.npcs) };
 }
 
 export type GoItem = {

@@ -15,6 +15,7 @@ const ICONS: Record<string, string> = {
   market: "1004", // a tall stack of coins: players' money, not a shop's
   drops: "2366", // a shield left half: the drop everyone hopes for
   quests: "sideicons-2", // the quest tab
+  clues: "2714", // a treasure trail casket
   xpcalc: "2528", // the lamp that grants experience
   combatcalc: "1333", // a rune scimitar
   news: "755", // a parchment
@@ -39,6 +40,7 @@ export function iconFor(tool: ToolId | "game"): string {
     if (path.startsWith("/market")) return "/play/img/1004.png";
     if (path.startsWith("/drops")) return "/play/img/2366.png";
     if (path.startsWith("/quests")) return "/play/img/sideicons-2.png";
+    if (path.startsWith("/clues")) return "/play/img/2714.png";
     if (path.startsWith("/calculators/xp")) return "/play/img/2528.png";
     if (path.startsWith("/calculators/combat")) return "/play/img/1333.png";
     if (path.startsWith("/hiscores")) return "/play/img/sideicons-1.png";

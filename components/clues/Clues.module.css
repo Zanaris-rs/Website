@@ -1,0 +1,279 @@
+/*
+ * Treasure trails, drawn the same on the site (`/clues`) and in the Clues
+ * pane of /play. As with the quest guides, the pane's colours come through
+ * its own variables and the site, which has none, falls back to its palette.
+ */
+
+.guide {
+  container-type: inline-size;
+  text-align: left;
+  line-height: 1.45;
+}
+
+/* The three tiers side by side on the overview: each a card to open. */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.tierCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--ed, #382418);
+  background: var(--well, rgba(0, 0, 0, 0.28));
+}
+
+.tierName {
+  color: var(--gold, #ffe139);
+  font: 700 15px Arial, sans-serif;
+}
+
+.tierFacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.tierKit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+/* The scroll as the game shows it: black words on parchment, a line each. */
+.scroll {
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border: 1px solid #5b4327;
+  border-radius: 2px;
+  background: linear-gradient(#e2d2a9, #cdb98a);
+  color: #000;
+  font: 16px/1.15 "Zanaris b12", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: none;
+}
+
+.scroll p {
+  margin: 0;
+  min-height: 1.15em;
+}
+
+/* A map clue's picture, at the game's own pixels. */
+.map {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+  image-rendering: pixelated;
+  border: 1px solid #382418;
+}
+
+/* One clue. */
+.card {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ed, #382418);
+  background: var(--well, rgba(0, 0, 0, 0.2));
+  scroll-margin-top: 12px;
+}
+
+.card:target {
+  border-color: var(--gold, #ffe139);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0 0 6px;
+}
+
+.kind {
+  color: var(--gold, #ffe139);
+  font: 700 12px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cardId {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.cardId:hover {
+  text-decoration: underline;
+}
+
+.answer {
+  margin: 0 0 6px;
+  color: var(--cream, #fff);
+}
+
+.answerLabel {
+  color: var(--gold, #ffe139);
+  font-weight: bold;
+}
+
+/* What the clue asks for, as small tags: spade, sextant kit, a fight, a key. */
+.needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.need {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px 1px 2px;
+  border: 1px solid var(--ed, #382418);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.needDanger {
+  border-color: #8a2a1c;
+  color: #ff8a78;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.rows dt {
+  color: var(--gold, #ffe139);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.rows dd {
+  margin: 0;
+}
+
+.ways {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways li {
+  margin: 0 0 1px;
+}
+
+.off {
+  color: var(--dim, #9db8c3);
+  text-decoration: line-through;
+}
+
+.dim {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+/* The kinds across the top of a tier's list, to jump or filter. */
+.kinds {
+  margin: 0 0 8px;
+}
+
+.kindHead {
+  margin: 14px 0 8px;
+  color: var(--gold, #ffe139);
+  font: 700 14px Arial, sans-serif;
+}
+
+/* The run table: how long a full run lasts at each weight. */
+.runTable {
+  border-collapse: collapse;
+  margin: 4px 0 6px;
+  font-size: 12px;
+}
+
+.runTable th,
+.runTable td {
+  padding: 3px 10px;
+  border: 1px solid var(--ed, #382418);
+  text-align: right;
+}
+
+.runTable th {
+  color: var(--gold, #ffe139);
+}
+
+.runTable th[scope="row"] {
+  text-align: left;
+}
+
+/* The monsters that drop a tier's clue, in columns. */
+.droppers {
+  columns: 200px auto;
+  column-gap: 18px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.droppers li {
+  break-inside: avoid;
+  margin: 0 0 1px;
+}
+
+.rare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 4px 0 6px;
+}
+
+.rareSlot {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--ed, #382418);
+}
+
+.steps {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin: 0 0 3px;
+}
+
+@container (max-width: 440px) {
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows dd {
+    margin-bottom: 4px;
+  }
+}
+
+.source {
+  margin: 6px 0 0;
+  font-size: 11px;
+}
+
+.kit {
+  margin-bottom: 10px !important;
+}
