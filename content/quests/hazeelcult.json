@@ -208,7 +208,7 @@
     },
     {
       "title": "Carnillean side: set the sewer valves",
-      "text": "Turn the five sewer valves in the forest south of the mansion, counting them from west to east:",
+      "text": "Set the five sewer valves in the forest south of the mansion, west to east. Right-click the Sewer valve and choose Turn-right for all but the third.",
       "after": "If any valve is wrong, the raft stops at an island.",
       "dialogue": [
         {
@@ -265,9 +265,12 @@
     },
     {
       "title": "Carnillean side: return the armour",
-      "text": "Take the armour to Sir Ceril. On the ground floor he calls you upstairs, so talk to him again on the first floor.",
+      "text": "Board the raft back and climb the stairs out. Take the armour to Sir Ceril; if he calls you upstairs, talk to him again on the first floor.",
       "after": "He pays you 5 coins and gives Jones the rest.",
       "dialogue": [
+        {
+          "say": "The raft flows with the current back to the cave entrance."
+        },
         {
           "by": "you",
           "say": "Ceril. How are you?"
@@ -520,7 +523,7 @@
     },
     {
       "title": "Cult side: report to Clivet",
-      "text": "Go back to the cave and talk to Clivet for the Mark of Hazeel. Then turn the five sewer valves, west to east:",
+      "text": "Talk to Clivet in the cave for the Mark of Hazeel. Then set the valves: Right-click the Sewer valve and choose Turn-right for all but the third.",
       "dialogue": [
         {
           "by": "you",
@@ -635,7 +638,7 @@
     },
     {
       "title": "Cult side: find the Scroll of Hazeel",
-      "text": "On the first floor, knock at the wall to find a secret passage. Climb to the second floor, use the key on the chest, then search it.",
+      "text": "On the first floor, knock at the wall beside the bookcase in the cupboard room. Climb the ladder behind it, use the key on the chest, then search it.",
       "dialogue": [
         {
           "say": "Inside the chest you find the Scroll of Hazeel."
@@ -766,6 +769,7 @@
     "On the Carnillean side, the first reward scroll is a trick: it says you have 'kind of' completed the quest. You still need to search the cupboard upstairs to finish.",
     "The cupboard only gives the evidence once you have returned the armour, and the ending only plays out if Sir Ceril and Jones are both standing close to you when you search it.",
     "On the cult side, if you lose the poison, Clivet gives you more. The secret wall only opens for cult members who have spoken to Alomone.",
+    "Lost something? On the Carnillean side Alomone drops the armour again if you kill him. On the cult side the crate gives another key and the chest another scroll.",
     "Once the quest is over, the family and their guard are rude to you if you sided with the cult, and the cultists attack you if you sided with the family."
   ],
   "sources": [

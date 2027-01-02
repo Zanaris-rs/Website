@@ -344,8 +344,8 @@
     },
     {
       "title": "Mend the rope bridge",
-      "text": "Go north to an unusual tree and climb it. Repair the three rotten parts of the bridge, cross, and climb down the far tree.",
-      "warn": "Each repair needs a plank, 10 nails and a hammer. Walking onto a rotten part breaks it under you.",
+      "text": "Climb the unusual tree to the north. For each of the three rotten parts, right-click the Rope bridge and choose Repair. Cross, then right-click the Tree and choose Climb down.",
+      "warn": "Each repair needs a plank, 10 nails and a hammer. A plain click walks onto a rotten part and breaks it; then click the Broken rope bridge to repair it.",
       "loc": "harmless_dead_palm_mid",
       "stage": "25"
     },
@@ -422,7 +422,7 @@
     },
     {
       "title": "Meet Veliaf",
-      "text": "Squeeze past the Stalagmite in the tunnels (Agility 25) and talk to Veliaf Hurtz, the Myreque's leader.",
+      "text": "Right-click the Stalagmite in the tunnels and choose Squeeze-past (Agility 25). Talk to Veliaf Hurtz, the Myreque's leader.",
       "after": "He asks you to meet the others first.",
       "dialogue": [
         {

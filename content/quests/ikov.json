@@ -159,7 +159,7 @@
     },
     {
       "title": "Find ice arrows",
-      "text": "Go through the south gate into the Ice Cavern and search the chests. One chest at a time holds 1 to 5 ice arrows; then they move.",
+      "text": "Go through the south gate into the Ice Cavern. Open the chests and search them. One chest at a time holds 1 to 5 ice arrows; then they move.",
       "dialogue": [
         {
           "say": "You found some ice arrows!"
@@ -174,7 +174,7 @@
     },
     {
       "title": "Disable the trap and pull the lever",
-      "text": "Wear Lucien's Pendant and go through the north gate into the Chamber of Fear. Search the lever for traps (42 Thieving), then pull it.",
+      "text": "Wearing Lucien's Pendant, go through the north gate into the Chamber of Fear. Right-click the Lever and choose Search for traps (42 Thieving), then pull it.",
       "warn": "Pull it before you disable the trap and you drop through a trapdoor for 20 damage.",
       "dialogue": [
         {
@@ -265,8 +265,31 @@
       "stage": "40-50"
     },
     {
+      "title": "Take the Shiny key",
+      "text": "From where Winelda leaves you, follow the passage west, then south to its end, and pick up the Shiny key.",
+      "warn": "Take it: it opens the only door out of this side, unless you teleport.",
+      "at": [
+        2628,
+        9859,
+        0
+      ],
+      "stage": "60"
+    },
+    {
+      "title": "Push the strange wall",
+      "text": "Back in the passage, find the Wall on its north side, west of the landing. Push it to open a way into the guardians' hall.",
+      "at": [
+        2643,
+        9891,
+        0
+      ],
+      "stage": "60",
+      "shot": "at/2638_9899_0.webp",
+      "shotAlt": "The guardians' hall behind the strange wall, seen in the game"
+    },
+    {
       "title": "Reach the Staff of Armadyl",
-      "text": "Across the lava are the Guardians of Armadyl and the Staff of Armadyl: choose a side. A Shiny key here opens a shortcut door by McGrubor's Wood.",
+      "text": "In the hall are the Guardians of Armadyl and the Staff of Armadyl. Choose a side: take the staff for Lucien, or talk to a guardian.",
       "at": [
         2638,
         9906,
@@ -433,7 +456,8 @@
     "If you lose Lucien's Pendant he gives you another, and a guardian replaces a lost Pendant of Armadyl.",
     "The boots of lightness weigh -10 lb when worn, so everything else you carry must weigh under that. If you die, worn boots of lightness return to their normal form.",
     "The Fire Warrior despawns if you leave it for about ten minutes; trying its door again brings it back.",
-    "Lucien's house door only opens once you have started the quest."
+    "Lucien's house door only opens once you have started the quest.",
+    "To leave the far side of the lava, climb the ladder in the small cave north-east of where Winelda leaves you. It comes up in a locked house by McGrubor's Wood, and the Shiny key in your inventory opens its door. Winelda cannot be reached from that side."
   ],
   "sources": [
     "scripts/quests/quest_ikov/scripts/quest_ikov.rs2",

@@ -43,7 +43,7 @@
     },
     {
       "title": "Knock at the temple door",
-      "text": "Walk east to the temple on the River Salve. The doors are locked, so Knock-at them and pick:",
+      "text": "Walk east to the temple on the River Salve. The doors are locked. Right-click the Large door and choose Knock-at. Pick:",
       "options": ["Roald sent me to check on Drezel.", "Sure."],
       "after": "He wants you to kill the dog under the mausoleum.",
       "dialogue": [
@@ -92,7 +92,7 @@
     },
     {
       "title": "Find the real Drezel",
-      "text": "Enter the temple, fight past the Monks of Zamorak and climb to the second floor. Use Talk-through on Drezel's cell door and pick:",
+      "text": "Enter the temple, fight past the monks and climb to the second floor. Right-click the Cell door and choose Talk-through. Pick:",
       "options": ["Tell me anyway.", "Yes."],
       "after": "He asks you to find his cell key and deal with the vampire.",
       "dialogue": [
@@ -155,7 +155,7 @@
     },
     {
       "title": "Swap it for the Iron key and fill your bucket",
-      "text": "Under the mausoleum, go through the now open door to the seven monuments. Use the Golden key on the one showing an iron key, then fill a bucket at the well.",
+      "text": "Under the mausoleum, go through the now open door to the monuments. Study them, use the Golden key on the one showing an iron key, then fill a bucket at the well.",
       "warn": "Do not use Take-from on a monument: a holy power stops you and hurts you.",
       "list": ["Study the monuments to find the one with the iron key.", "Use the Golden key on that monument.", "Use a bucket on the well."],
       "loc": "priestperil_well",

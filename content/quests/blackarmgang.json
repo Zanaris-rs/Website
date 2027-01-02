@@ -59,7 +59,7 @@
     },
     {
       "title": "Phoenix Gang: find and read the book",
-      "text": "Search the library bookcases until you find 'The Shield of Arrav'. Take the book and read it.",
+      "text": "Check the library bookcases until you find 'The Shield of Arrav'. Take the book and read it.",
       "dialogue": [
         {
           "by": "you",
@@ -455,7 +455,7 @@
     },
     {
       "title": "Black Arm Gang: take your half of the shield",
-      "text": "Climb the stairs in the Black Arm Gang's building, then open and search the cupboard.",
+      "text": "Climb the stairs in the Black Arm Gang's building and open the cupboard. Right-click the Cupboard and choose Search.",
       "after": "You take half of the Shield of Arrav.",
       "dialogue": [
         {

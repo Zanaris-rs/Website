@@ -355,10 +355,10 @@
       "stage": "20"
     },
     {
-      "title": "Make the sled wax",
-      "text": "At the beehives south of Camelot, use insect repellent, then an empty bucket, on a hive. With a cake tin, use swamp tar on the wax.",
+      "title": "Get wax from a beehive",
+      "text": "At the beehives south of Camelot, use insect repellent on a hive, then use an empty bucket on it.",
       "warn": "Use the insect repellent first: taking from the hive without it gets you stung.",
-      "after": "Use the Wax on the Sled. You get the cake tin back.",
+      "after": "You get a bucket of wax.",
       "dialogue": [
         {
           "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
@@ -375,6 +375,13 @@
       ],
       "loc": "merlin_beehive",
       "stage": "22"
+    },
+    {
+      "title": "Make the wax and wax the sled",
+      "text": "With a cake tin in your pack, use the swamp tar on the bucket of wax. Then use the Wax on the Sled.",
+      "after": "You get the cake tin back.",
+      "stage": "22",
+      "anywhere": true
     },
     {
       "title": "Reach Trollweiss Mountain",

@@ -96,7 +96,7 @@ The cook, a stout man who smelt of fish, was the only one who seemed himself, an
 
 ## The Boy Behind the Wall
 
-On the upper level of the platform, the adventurer heard something: a small sound, muffled, like someone trying very hard not to cry. It came from behind a wooden wall. There was a gap between the boards, just wide enough to speak through.
+On the upper level of the platform, the adventurer heard something: a small sound, muffled, like someone trying very hard not to cry. It came from behind a stack of crates, crates of packed fish piled high against the wall. There was no way round them, but a voice would carry across.
 
 "Are you okay young one?"
 
@@ -196,7 +196,7 @@ With the torch held high, the adventurer climbed the ladder. The fishermen turne
 
 There was no arguing with that, and the adventurer did not try. "Okay, you wait here and I'll go figure another way to get you out."
 
-They looked around. The wall that hid Kennith was old, the boards grey and soft with salt and rot, and one panel in it looked looser than the rest. The adventurer kicked it. The wood was rotten and crumbled away, leaving an opening big enough for Kennith to climb through.
+They looked around. The wall of Kennith's hiding place was old, the boards grey and soft with salt and rot, and one panel in it looked looser than the rest. The adventurer kicked it. The wood was rotten and crumbled away, leaving an opening big enough for Kennith to climb through.
 
 "Kennith, I've made an opening in the wall. You can come out through there."
 

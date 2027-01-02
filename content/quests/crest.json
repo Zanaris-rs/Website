@@ -668,6 +668,12 @@
       "stage": "10"
     },
     {
+      "title": "Pick up the last crest part",
+      "text": "Chronozon leaves Johnathon's Crest part on the ground where he dies. Pick it up.",
+      "npc": "chronozon",
+      "stage": "10"
+    },
+    {
       "title": "Restore the crest",
       "text": "With all three Crest parts in your inventory, use one on another to make the Family crest.",
       "stage": "10",
@@ -725,7 +731,8 @@
     "If you lose a crest part, Caleb or Avan will give you theirs again (choose \"I have lost the piece you gave me.\" or \"I have lost the fragment you gave me.\"), unless it is in your bank.",
     "Dimintheis takes every Family crest from both your inventory and your bank when you hand it in.",
     "The choice of gauntlets is permanent in these scripts: once one son has changed them, none of the others will.",
-    "After the quest, the door into the gold mine always opens, whatever the levers say."
+    "After the quest, the door into the gold mine always opens, whatever the levers say.",
+    "Dropping the gauntlets destroys them. If you have none, Dimintheis gives you your pair back, with whatever skill a son gave them."
   ],
   "sources": [
     "scripts/quests/quest_crest/scripts/quest_crest.rs2",

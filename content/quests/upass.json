@@ -235,7 +235,7 @@
     {
       "title": "Meet the Paladins",
       "text": "Across the bridge, talk to Sir Jerro for food and potions.",
-      "after": "Kill all three Paladins sometime: you need their badges.",
+      "after": "Later you must kill all three Paladins for their badges.",
       "dialogue": [
         {
           "by": "you",
@@ -333,7 +333,7 @@
     },
     {
       "title": "Reach the caged unicorn",
-      "text": "Work south through the lower cavern, past the locked cages or the pile of mud, to the unicorn caged beneath a boulder.",
+      "text": "Head south to the unicorn caged under a boulder. Pick the locks of the cages on the way, or use a spade on the pile of mud.",
       "stage": "3",
       "at": [
         2397,
@@ -363,8 +363,16 @@
       "stage": "3-4"
     },
     {
+      "title": "Kill the three Paladins for their badges",
+      "text": "Go back to the Paladins' camp by the river. Kill Sir Jerro, Sir Carl and Sir Harry, and pick up the Paladin's badge each drops.",
+      "warn": "Each Paladin is level 62. Bring food.",
+      "after": "A Paladin only drops his badge if you do not already have it.",
+      "npc": "upass_paladin1",
+      "stage": "4"
+    },
+    {
       "title": "Feed the well and open Iban's door",
-      "text": "Go back up to the old well by the skull-topped door in the far west. Use the horn and all three Paladin's badges on it.",
+      "text": "Take the Tunnel by the unicorn back up. Use the horn and all three Paladin's badges on the old well by the skull-topped door.",
       "after": "Then go through the door.",
       "list": [
         "Unicorn horn",

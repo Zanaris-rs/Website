@@ -263,7 +263,7 @@
     },
     {
       "title": "Get the ogre bellows",
-      "text": "In the cave north of Rantz, search the chest until you lift the rock off it, then search it again for ogre bellows.",
+      "text": "In the cave north of Rantz, unlock the Locked Ogre chest by lifting its rock (it can take a few tries), then search it.",
       "dialogue": [
         {
           "say": "You search the chest and find a pair of ogre bellows."

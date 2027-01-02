@@ -140,7 +140,7 @@
     },
     {
       "title": "Hide the rum and fill the crate",
-      "text": "Use the rum on the banana crate to hide it. Pick bananas from the trees and put 10 in the crate.",
+      "text": "Use the rum on the banana crate to hide it. Search the banana trees for bananas and use 10 on the crate.",
       "dialogue": [
         {
           "say": "You stash the rum in the crate."

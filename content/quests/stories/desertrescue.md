@@ -206,6 +206,8 @@ He pressed a key into their hand. It fitted the chest in Captain Siad's room, an
 
 Back through the camp gate went the adventurer, and up a ladder to the office above the compound. Captain Siad was in control of the whole mining camp, and his room showed it: a heavy desk, a locked chest, and shelves upon shelves of books. *The captain seems to collect lots of books!* the adventurer thought. They ran an eye along the spines while his back was turned. Several were on the subject of sailing, which was a strange taste for a man who lived in a sea of sand.
 
+The desk stood nearer the door. While the captain bent over his papers at the far end of the room, the adventurer searched it, quick and quiet, and their fingers closed on a metallic key of the kind prison guards carry. It was a cell door key. In a camp where every guard was looking for a reason to lock them up, it seemed wise to keep it.
+
 The captain looked up from his work as they addressed him.
 
 "What are you doing in here?"

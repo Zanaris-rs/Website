@@ -1016,7 +1016,7 @@
     },
     {
       "title": "Mix the ogre potion",
-      "text": "Add the Jangerberries to an unfinished guam potion, then add the Ground bat bones.",
+      "text": "Grind Bat bones with a Pestle and mortar. Put a Guam leaf in a vial of water, add the Jangerberries, then the Ground bat bones.",
       "warn": "Mix them in that order: the wrong order explodes the vial and hurts you.",
       "list": [
         "Unfinished guam potion + Jangerberries",
@@ -1052,8 +1052,9 @@
     },
     {
       "title": "Destroy the six shamans and take the crystals",
-      "text": "Use another nightshade on the Enclave guard. Use the Magic ogre potion on all six ogre shamans, then mine the Rock of Dalgroth. Leave by the cave exit.",
-      "after": "You get the third and fourth Crystals.",
+      "text": "Use another nightshade on the Enclave guard and the Magic ogre potion on all six ogre shamans. Right-click the Rock of Dalgroth and choose Mine.",
+      "warn": "Bring a pickaxe: mining the rock needs Mining 40.",
+      "after": "You get the third and fourth Crystals. Leave by the cave exit.",
       "dialogue": [
         {
           "by": "Enclave guard",

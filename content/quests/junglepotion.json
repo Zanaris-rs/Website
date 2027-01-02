@@ -92,7 +92,7 @@
     },
     {
       "title": "Snake Weed",
-      "text": "Search the Marshy jungle vine south-west of the village, where the ground turns soft by the water. Clean the herb, then talk to Trufitus and pick:",
+      "text": "Search the Marshy jungle vine south-west of the village, where the ground turns soft by the water. Identify the herb, then talk to Trufitus and pick:",
       "options": [
         "Of course!"
       ],
@@ -126,7 +126,7 @@
     },
     {
       "title": "Ardrigal",
-      "text": "Search the Palm trees on the small peninsula to the east, just past where the cliffs meet the sand. Clean the herb, then talk to Trufitus and pick:",
+      "text": "Search the Palm trees on the small peninsula to the east, just past where the cliffs meet the sand. Identify the herb, then talk to Trufitus and pick:",
       "options": [
         "Of course!"
       ],
@@ -160,7 +160,7 @@
     },
     {
       "title": "Sito Foil",
-      "text": "Search the Scorched earth south of the village. Clean the herb, then talk to Trufitus and pick:",
+      "text": "Search the Scorched earth south of the village. Identify the herb, then talk to Trufitus and pick:",
       "options": [
         "Of course!"
       ],
@@ -198,7 +198,7 @@
     },
     {
       "title": "Volencia Moss",
-      "text": "Search the mossy Rocks south-east of the village. Clean the herb, then talk to Trufitus and pick:",
+      "text": "Search the mossy Rocks south-east of the village. Identify the herb, then talk to Trufitus and pick:",
       "options": [
         "Of course!"
       ],
@@ -256,7 +256,7 @@
     },
     {
       "title": "Rogues Purse",
-      "text": "Search a Fungus covered Cavern wall, then climb the Hand holds back out. Clean the herb, then talk to Trufitus and pick:",
+      "text": "Search a Fungus covered Cavern wall, then climb the Hand holds back out. Identify the herb, then talk to Trufitus and pick:",
       "options": [
         "Of course!"
       ],

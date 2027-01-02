@@ -69,7 +69,8 @@
     },
     {
       "title": "Gather the ingredients",
-      "text": "Milk a cow with an empty bucket, take an egg from the farm's chicken pen and grind flour at the windmill. Carry all three together.",
+      "text": "Use a bucket on a cow for milk and pick up an egg. Put wheat in the windmill's hopper upstairs and operate the Hopper controls.",
+      "after": "Then collect the flour from the Flour bin downstairs with a pot.",
       "list": [
         "A bucket of milk",
         "An egg",

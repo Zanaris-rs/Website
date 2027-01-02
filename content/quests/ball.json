@@ -73,7 +73,7 @@
     },
     {
       "title": "Find the door key and get into the house",
-      "text": "Search the potted plant by the house's front door for a Door key, then use the key on the door.",
+      "text": "Look under the potted plant by the house's front door for a Door key, then use the key on the door.",
       "dialogue": [
         {
           "say": "You find a key hidden under the flower pot."
@@ -126,7 +126,7 @@
     },
     {
       "title": "Get the shed key from the fountain",
-      "text": "Go out of the back door into the garden and search the fountain for the shed Key.",
+      "text": "Go out of the back door into the garden and check the fountain for the shed Key.",
       "warn": "Keep the hedges between you and Nora T. Hagg. If she sees you she throws you out and takes the shed key and the ball.",
       "dialogue": [
         {

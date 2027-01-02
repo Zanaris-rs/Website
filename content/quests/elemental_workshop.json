@@ -141,7 +141,8 @@
     "Turning a valve a second time turns it back. If the western valve is turned on first, the eastern one cannot be turned until you reset them.",
     "The crates only give out the needle and the leather once each; after that you need your own.",
     "Smelting gives 8 Smithing experience and making the shield gives 20 Smithing experience, on top of the quest reward.",
-    "The Fire, Water, Air and Earth elementals walking around the four areas can be fought but you do not have to kill any of them, only the one from the Pile of Rock."
+    "The Fire, Water, Air and Earth elementals walking around the four areas can be fought but you do not have to kill any of them, only the one from the Pile of Rock.",
+    "If you lose the Battered book, search the bookcase again. If you lose the key, cut the book again."
   ],
   "sources": [
     "scripts/quests/quest_elemental_workshop/scripts/quest_elemental_workshop.rs2",

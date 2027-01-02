@@ -128,7 +128,7 @@
       "text": "In Taverley Dungeon, search the wall by the spiders and two coffins to find a secret door. Use the cage on the scorpion inside.",
       "list": [
         "The wall is just a wall until a Seer has told you about this scorpion.",
-        "Only use the cage on a scorpion. Attacking or picking Talk on it just gets you stung."
+        "Only use the cage on a scorpion. Clicking it (Pick-up) just gets you stung."
       ],
       "loc": "scorpionwall",
       "stage": "2"

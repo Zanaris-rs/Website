@@ -197,7 +197,7 @@
     },
     {
       "title": "Find Kennith",
-      "text": "Climb the ladder to the platform's upper level. Kennith is hiding behind a wall; talk to him through it.",
+      "text": "Climb the ladder to the platform's upper level. Kennith is hiding behind the crates: click the Crates to shout across to him.",
       "after": "His father went for help days ago.",
       "dialogue": [
         {
@@ -401,7 +401,7 @@
     },
     {
       "title": "Talk to Kennith again",
-      "text": "With the lit torch, climb the ladder; the fishermen keep away. Talk to Kennith. He is too scared to walk past the slugs.",
+      "text": "With the lit torch, climb the ladder; the fishermen keep away. Click the Crates to shout across to Kennith. He is too scared to pass the slugs.",
       "dialogue": [
         {
           "by": "you",
@@ -437,7 +437,7 @@
     },
     {
       "title": "Kick the loose panel",
-      "text": "Kick the loose panel on the same floor to open the wall. Then talk to Kennith again.",
+      "text": "Kick the loose panel on the same floor to open the wall. Then click the Crates to shout across to Kennith again.",
       "after": "He asks how he will get downstairs.",
       "dialogue": [
         {

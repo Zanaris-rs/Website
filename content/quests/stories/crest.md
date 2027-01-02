@@ -256,7 +256,7 @@ If any mage had tried to beat him down by simple strength before all four had la
 
 But the adventurer had one spell still to cast. They called up Fire Blast, and the flame broke over Chronozon in a roar. *Chronozon weakens...* Now, at last, the demon could be killed, and the adventurer pressed on until the great body fell and did not rise.
 
-Where he had stood lay a scatter of ashes, and among them a third fragment of the Fitzharmon family crest.
+Where he had stood lay a scatter of ashes, and among them a third fragment of the Fitzharmon family crest. The adventurer bent and picked it up before anything else in that place could think to claim it, and closed their hand tight around it.
 
 ## The Crest Made Whole
 

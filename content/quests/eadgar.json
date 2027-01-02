@@ -106,7 +106,7 @@
     },
     {
       "title": "Catch a parrot",
-      "text": "Talk to Parroty Pete at Ardougne zoo twice, one pick each time. Then use alco-chunks on the Aviary Hatch. Pick:",
+      "text": "Talk to Parroty Pete at Ardougne zoo twice, one pick each time. Mix pineapple chunks with vodka and use them on the Aviary Hatch. Pick:",
       "warn": "Hear both answers before using pineapple chunks on vodka, or they will not mix. Plain pineapple chunks used on the hatch are lost.",
       "options": ["When did you add it?", "What do you feed them?"],
       "after": "You catch a drunk parrot.",
@@ -282,13 +282,13 @@
     },
     {
       "title": "Find the storeroom key",
-      "text": "Open the Kitchen Drawers in the troll kitchen and search them for the storeroom key.",
+      "text": "In the troll kitchen, open the Kitchen Drawers. Then right-click the Kitchen Drawers and choose Search to find the storeroom key.",
       "loc": "eadgar_kitchen_drawers",
       "stage": "90"
     },
     {
       "title": "Take the goutweed",
-      "text": "Unlock the Storeroom Door on the ground floor of the stronghold and search the crates for goutweed.",
+      "text": "With the key in your inventory, open the Storeroom Door on the ground floor of the stronghold. Then search the Goutweed Crate inside.",
       "warn": "Keep out of the patrolling guards' path, or they knock you out.",
       "after": "The guard wakes and knocks you out, but you keep it.",
       "dialogue": [{ "say": "You've found some goutweed!" }],
@@ -324,7 +324,8 @@
     "Using plain pineapple chunks on the hatch loses the chunks; the parrot is too quick to catch without alcohol.",
     "Parroty Pete makes you take off a greegree before he will talk to you.",
     "Each time you are knocked out by a troll guard you take up to 6 damage.",
-    "Troll thistle grows again nearby after you pick it, at one of five spots on the slope."
+    "Troll thistle grows again nearby after you pick it, at one of five spots on the slope.",
+    "If you lose the fake man, Eadgar gives you another. The drawers give a new storeroom key if you lose it before the door is unlocked, and the crate always has more goutweed."
   ],
   "sources": [
     "scripts/quests/quest_eadgar/scripts/quest_eadgar.rs2",

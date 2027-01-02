@@ -104,7 +104,7 @@ An old man sat near the manhole, watching the newcomer with a cynical eye.
 
 "What does she look like?"
 
-Edmond had given them a picture before they went down into the garden: a small painted portrait of a young woman with a serious face and kind eyes. The adventurer showed the picture to Jethick.
+Before going down into the garden they had picked up a picture from the floor of Edmond's house: a small painted portrait of a young woman with a serious face and kind eyes. The adventurer showed the picture to Jethick.
 
 "Ah yes, I recognise her. She was over here to help aid plague victims." He tapped the picture. "I think she is staying over with the Rehnison family. They live in the small timbered building at the far north side of town. I've not seen her around here in a while mind you."
 

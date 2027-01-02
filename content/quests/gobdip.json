@@ -61,6 +61,141 @@
       "stage": "0"
     },
     {
+      "title": "Get red, yellow and blue dye",
+      "text": "Buy two woad leaves from Wyson in Falador park, then ask Aggie in Draynor Village for red, yellow and blue dye. Pick:",
+      "options": [
+        "I'm looking for woad leaves.",
+        "How about 20 coins?",
+        "Can you make dyes for me please?",
+        "What do you need to make red dye?",
+        "Okay, make me some red dye please.",
+        "Can you make dyes for me please?",
+        "What do you need to make yellow dye?",
+        "Okay, make me some yellow dye please.",
+        "Can you make dyes for me please?",
+        "What do you need to make blue dye?",
+        "Okay, make me some blue dye please."
+      ],
+      "after": "Aggie wants 5 coins and the ingredients for each dye.",
+      "dialogue": [
+        {
+          "by": "Wyson the gardener",
+          "say": "I'm the gardener around here. Do you have any gardening that needs doing?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for woad leaves."
+        },
+        {
+          "by": "Wyson the gardener",
+          "say": "How much are you willing to pay?"
+        },
+        {
+          "by": "you",
+          "say": "How about 20 coins?"
+        },
+        {
+          "by": "Wyson the gardener",
+          "say": "Okay, that's more than fair."
+        },
+        {
+          "by": "Wyson the gardener",
+          "say": "Here, have two, you're a generous person."
+        },
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Can you make dyes for me please?"
+        },
+        {
+          "by": "Aggie",
+          "say": "What sort of dye would you like? Red, yellow or blue?"
+        },
+        {
+          "by": "you",
+          "say": "What do you need to make red dye?"
+        },
+        {
+          "by": "Aggie",
+          "say": "3 lots of redberries and 5 coins to you."
+        },
+        {
+          "by": "you",
+          "say": "Okay, make me some red dye please."
+        },
+        {
+          "say": "You hand the berries and payment to Aggie. Aggie takes a red bottle from nowhere and hands it to you."
+        },
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Can you make dyes for me please?"
+        },
+        {
+          "by": "Aggie",
+          "say": "What sort of dye would you like? Red, yellow or blue?"
+        },
+        {
+          "by": "you",
+          "say": "What do you need to make yellow dye?"
+        },
+        {
+          "by": "Aggie",
+          "say": "Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye."
+        },
+        {
+          "by": "you",
+          "say": "Okay, make me some yellow dye please."
+        },
+        {
+          "say": "You hand the onions and payment to Aggie. Aggie takes a yellow bottle from nowhere and hands it to you."
+        },
+        {
+          "by": "Aggie",
+          "say": "What can I help you with?"
+        },
+        {
+          "by": "you",
+          "say": "Can you make dyes for me please?"
+        },
+        {
+          "by": "Aggie",
+          "say": "What sort of dye would you like? Red, yellow or blue?"
+        },
+        {
+          "by": "you",
+          "say": "What do you need to make blue dye?"
+        },
+        {
+          "by": "Aggie",
+          "say": "2 woad leaves and 5 coins to you."
+        },
+        {
+          "by": "you",
+          "say": "Okay, make me some blue dye please."
+        },
+        {
+          "say": "You hand the woad leaves and payment to Aggie. Aggie takes a blue bottle from nowhere and hands it to you."
+        }
+      ],
+      "npc": "aggie"
+    },
+    {
+      "title": "Collect three goblin mails",
+      "text": "Kill goblins and hobgoblins, such as those in the Goblin Village, until you have three Goblin mail.",
+      "at": [
+        2957,
+        3511,
+        0
+      ]
+    },
+    {
       "title": "Dye two goblin mails",
       "text": "Use orange dye on one goblin mail and blue dye on another. Keep the third brown. You can do this at any time.",
       "list": [

@@ -118,7 +118,7 @@
     },
     {
       "title": "Learn about the key and steal it",
-      "text": "Ask him about the mines. He will not lend his key, so Pickpocket him once he has mentioned it. Pick:",
+      "text": "Ask him about the mines; he will not lend his key. Once he has mentioned it, right-click the Zealot and choose Pickpocket. Pick:",
       "options": [
         "Is there any other way into the mines?"
       ],
@@ -237,6 +237,7 @@
   "notes": [
     "The quest must go in order. Turn the Water Valve before you ever ride the lift. The lift works without power until you have touched the valve, but if you use it that way the quest does not move on and Treus Dayth's death will not count.",
     "Stage 2 of the quest varp is never used.",
+    "If you lose the Zealot's key, pickpocket him again: he only checks your inventory, not your bank.",
     "Glowing fungus crumbles to dust if you leave the mines, teleport or die. If you drop one it also crumbles.",
     "Only the mine cart at the start of the track takes fungus; the one at the far end refuses it.",
     "The Zealot's key is never taken back by the scripts. After the quest he asks for it; choose \"Ok, I've finished with it now anyway.\" to return it.",

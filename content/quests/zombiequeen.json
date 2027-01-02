@@ -218,7 +218,7 @@
     },
     {
       "title": "Find and dig up the mound",
-      "text": "Find the mound of earth in the jungle between the lakes east of Shilo Village. Search it, then use a spade on it to uncover a fissure.",
+      "text": "Find the mound of earth in the jungle between the lakes east of Shilo Village. Right-click the Mound of earth and choose Search, then use a spade on it.",
       "after": "You hit granite and find a small fissure.",
       "dialogue": [
         {
@@ -251,7 +251,7 @@
     },
     {
       "title": "Climb down into Ah Za Rhoon",
-      "text": "Search the fissure and crawl through. You need Agility level 32. You lower yourself down the rope into the ruined temple. Pick:",
+      "text": "Right-click the Fissure and choose Search, then crawl through (Agility 32). You lower yourself down the rope into the ruined temple. Pick:",
       "options": [
         "Yes, I'll give it a go!"
       ],
@@ -270,8 +270,8 @@
     },
     {
       "title": "Search the temple",
-      "text": "Search the ruins for two scrolls and Zadimus' corpse, and read both scrolls. You cannot go on without reading them. Pick:",
-      "warn": "The rocks over the bookcase can fall on you and hurt you; just try again.",
+      "text": "Search the Loose rocks and the Old sacks for two scrolls, and read both. Right-click the Ancient gallows and choose Search. Pick:",
+      "warn": "You cannot go on without reading both scrolls. The loose rocks can fall on you; just try again.",
       "options": [
         "Yes, I'm quite sure.",
         "Yes please.",
@@ -329,7 +329,7 @@
       "list": [
         "Tattered scroll: search the rocks hiding a bookcase (they may fall on you; try again). Read it.",
         "Crumpled scroll: search the sacks. Read it.",
-        "Zadimus' corpse: search the gallows and pick \"Yes, I may find something else on the corpse.\"",
+        "Zadimus' corpse: Right-click the Ancient gallows and choose Search, then pick \"Yes, I may find something else on the corpse.\"",
         "Stone plaque (optional): use a chisel (Crafting 9), pickaxe (Crafting 19) or spade (Crafting 29) on the stone with strange markings. Trufitus can read it for you."
       ],
       "loc": "zqgallows",
@@ -337,12 +337,12 @@
     },
     {
       "title": "Leave Ah Za Rhoon",
-      "text": "There is no way back up the rope. Search the rocks by the waterfall and follow the slippery path out into the jungle. Pick:",
+      "text": "There is no way back up the rope. Right-click the Waterfall rocks and choose Search, then follow the slippery path out. Pick:",
       "warn": "You can slip into the water and take heavy damage. Heal, then try again.",
       "options": [
         "Yes, I'll follow the path."
       ],
-      "after": "Or turn the old table into a crude raft.",
+      "after": "Right-click the Smashed table and choose Craft for a raft instead.",
       "dialogue": [
         {
           "say": "You see a huge waterfall blocking your path.  The path leads on through the cascading waterfall, but it looks quite dangerous. Would you like to try and follow the path?"
@@ -406,7 +406,7 @@
     },
     {
       "title": "Crawl into Bervirius' tomb on Cairn Isle",
-      "text": "Cross the narrow bridge to Cairn Isle, south-west of Tai Bwo Wannai. Search the stacked rocks and crawl in (Agility 32). Pick:",
+      "text": "Cross the narrow bridge to Cairn Isle, south-west of Tai Bwo Wannai. Right-click the Well stacked rocks and choose Search (Agility 32). Pick:",
       "warn": "You can fall off the bridge into the river, or get stuck in the hole and get hurt.",
       "options": [
         "Yes Please, I can think of nothing nicer!"
@@ -435,7 +435,7 @@
     },
     {
       "title": "Search Bervirius' dolmen",
-      "text": "Search the dolmen in the tomb. You take a sword pommel, a Locating crystal and notes copied from the dolmen. Climb the handholds out.",
+      "text": "Right-click the Tomb dolmen and choose Search. You take a sword pommel, a Locating crystal and notes from the dolmen. Climb the handholds out.",
       "dialogue": [
         {
           "say": "The dolmen is intricately decorated with the symbol of two crossed palm trees. It might be the family crest? You can see that there are some items on the dolmen."
@@ -474,7 +474,8 @@
     },
     {
       "title": "Find Rashiliyia's tomb",
-      "text": "Go north of Ah Za Rhoon. The Locating crystal (Prayer 10) glows brighter as you near. Search the palm trees, then the hidden doors. Pick:",
+      "text": "North of Ah Za Rhoon the Locating crystal (Prayer 10) blazes. Search the palm trees. Right-click the Carved doors and choose Search. Pick:",
+      "warn": "Search the doors, not Open, and only after you have been inside Bervirius' tomb, or you cannot carve the key.",
       "options": [
         "Yes, just this once."
       ],
@@ -499,7 +500,7 @@
     },
     {
       "title": "Carve the bone key and open the doors",
-      "text": "Once you have examined the bone lock, use a chisel on the Bone shard to carve a Bone key (Crafting 20). Use the key on the doors.",
+      "text": "Once you have searched the bone lock, use a chisel on the Bone shard to carve a Bone key (Crafting 20). Use the key on the Carved doors.",
       "after": "The doors creak open.",
       "dialogue": [
         {
@@ -553,8 +554,8 @@
     },
     {
       "title": "Defeat Nazastarool",
-      "text": "Search the dolmen in the inner chamber. Kill Nazastarool as a zombie (91), a skeleton (68) and a ghost (93), then search the dolmen again.",
-      "warn": "The three forms come one after another with no rest between. Bring plenty of food.",
+      "text": "Right-click the Tomb dolmen in the inner chamber and choose Search. Kill Nazastarool as a zombie, skeleton and ghost, then search the dolmen again.",
+      "warn": "The three forms (levels 91, 68 and 93) come one after another with no rest between. Bring plenty of food.",
       "after": "You take Rashiliyia's remains.",
       "dialogue": [
         {

@@ -226,7 +226,7 @@
     },
     {
       "title": "Give him his journal",
-      "text": "Search the Grotto tree in the camp for the Journal. Enter the Grotto to call Filliman, use the Journal on him, and pick:",
+      "text": "Right-click the Grotto tree and choose Search to find the Journal. Enter the Grotto, use the Journal on Filliman, and pick:",
       "options": [
         "How can I help?"
       ],
@@ -497,7 +497,7 @@
     },
     {
       "title": "Make the swamp bloom and fill the pouch",
-      "text": "In Mort Myre, Cast Bloom with the Silver sickle(b) beside logs, branches or bushes. Pick what grows, then Fill the Druid pouch with three.",
+      "text": "Stand by a log, branch or bush in Mort Myre. Right-click the Silver sickle(b) and choose Cast Bloom. Pick what grows; Fill the Druid pouch with three.",
       "warn": "Each cast costs a few Prayer points. Bring some Prayer.",
       "stage": "75-85",
       "at": [

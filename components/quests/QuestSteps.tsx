@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { nextStep, readProgress, writeProgress } from "@/lib/quests/progress";
 import { spotHref, spotText, type Step } from "@/lib/quests/quests";
@@ -72,7 +72,7 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
                   {step.warn}
                 </p>
               ) : null}
-              <p className={q.stepText}>{step.text}</p>
+              <p className={q.stepText}>{clicks(step.text)}</p>
               {step.options?.length ? (
                 <ol className={q.picks} aria-label="Pick, in order">
                   {step.options.map((o, j) => (
@@ -106,6 +106,25 @@ export default function QuestSteps({ questId, steps, link }: { questId: string; 
         })}
       </ol>
     </>
+  );
+}
+
+/**
+ * "Right-click the Bookcase and choose Search", picked out: an action that is not the left-click
+ * option is the one people miss.
+ */
+const RIGHT_CLICK = /(right-click\b.*?\bchoose [A-Z][\w'-]*(?: (?:in|on|at|up|down|through|to|from))?)/gi;
+export function clicks(text: string): ReactNode {
+  const parts = text.split(RIGHT_CLICK);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className={q.click}>
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }
 

@@ -276,7 +276,7 @@
     },
     {
       "title": "Map piece: Melzar's Maze",
-      "text": "Open Melzar's Maze, north-west of Rimmington, with Oziach's key. Its monsters drop coloured keys for the matching doors; search the chest past the green door.",
+      "text": "Use Oziach's key on the door of Melzar's Maze, north-west of Rimmington. Use each coloured key on its door. Open and search the chest behind the green one.",
       "dialogue": [
         {
           "say": "You find a map piece in the chest."
@@ -368,7 +368,7 @@
     },
     {
       "title": "Open the magic door",
-      "text": "In the Dwarven Mine under Ice Mountain, open the magic door with a wizard's mind bomb, silk, a lobster pot and an unfired bowl. Search the chest inside.",
+      "text": "In the Dwarven Mine under Ice Mountain, open the magic door with a wizard's mind bomb, silk, a lobster pot and an unfired bowl in your pack. Open and search the chest inside.",
       "after": "The four items are used up; the door opens freely after that.",
       "dialogue": [
         {
@@ -593,7 +593,8 @@
     "If you leave Crandor or die before killing Elvarg, talk to Ned in Draynor and ask him to take you again. The crash reopens the hole in the hull, so you must patch it again with three more planks and twelve nails.",
     "A secret door links the caves under Crandor with the Karamja volcano dungeon. Before the quest is complete it can only be found from one side; once found, it is remembered and opens from both sides.",
     "Elvarg's gate only opens from outside while you are on the quest's final stage.",
-    "The Duke will give you a new Anti-dragon breath shield whenever you have none with you."
+    "The Duke will give you a new Anti-dragon breath shield whenever you have none with you.",
+    "Lost a map piece before Ned has the map? Search the chest in Melzar's Maze or behind the magic door again for its piece, or buy or take Wormbrain's again. The chests give nothing while you still have that piece or the joined map, in your pack or bank."
   ],
   "sources": [
     "scripts/quests/quest_dragon/scripts/quest_dragon.rs2",

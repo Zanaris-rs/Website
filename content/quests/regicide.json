@@ -361,7 +361,7 @@
     },
     {
       "title": "Find the tracks",
-      "text": "Search the tracks at the west end of the old camp. They vanish into thick woods, so go back and tell the tracker.",
+      "text": "Click the Tracks at the west end of the old camp to follow them. They vanish into thick woods, so go back and tell the tracker.",
       "after": "He tells you what signs to look for.",
       "dialogue": [
         {
@@ -482,7 +482,7 @@
     },
     {
       "title": "Collect coal tar and sulphur",
-      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar. Break off some Sulphur nearby and grind it with your pestle and mortar.",
+      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar. Take some Sulphur nearby and grind it with your pestle and mortar.",
       "loc": "regicide_tar_collection",
       "at": [
         2263,
@@ -826,7 +826,8 @@
     "The messenger who starts the quest is only sent when you log in after finishing Underground Pass, so log out and back in if he does not come.",
     "The Arandar pass gates always open when you leave Tirannwn northwards; coming in from the north needs the quest to have reached Lord Iorwerth's letter.",
     "The still's exact behaviour is in the scripts rather than any dialogue: on each update, a fully open tar flow with the heat needle in the green band adds to the batch, and 13 such updates finish it. Progress is kept if you close the window early, but the tar you added is spent. The amount of coal listed is an estimate worked out from the scripts, not a figure from the game.",
-    "Once you have shown the letter to the elf it can be read; before that its seal cannot be broken."
+    "Once you have shown the letter to the elf it can be read; before that its seal cannot be broken.",
+    "If you lose Lord Iorwerth's crystal pendant before showing it, the Big Book o' Bangs, or his letter for King Lathas, talk to Lord Iorwerth again for another."
   ],
   "sources": [
     "scripts/quests/quest_regicide/scripts/quest_regicide.rs2",
