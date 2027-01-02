@@ -27,7 +27,6 @@ export const BAR_TOOLS = [
   "drops",
   "quests",
   "items",
-  "clues",
   "xpcalc",
   "combatcalc",
 ] as const;
@@ -55,7 +54,6 @@ const PAGE_TITLES: Record<string, string> = {
   "/drops": "Drop tables",
   "/quests": "Quests",
   "/items": "Items",
-  "/clues": "Clue scrolls",
   "/calculators/xp": "XP calculator",
   "/calculators/combat": "Combat calculator",
   "/clans": "Clans",
@@ -100,8 +98,6 @@ export function toolName(tool: ToolId): string {
       return "Quests";
     case "items":
       return "Items";
-    case "clues":
-      return "Clue scrolls";
     case "xpcalc":
       return "XP calculator";
     case "combatcalc":

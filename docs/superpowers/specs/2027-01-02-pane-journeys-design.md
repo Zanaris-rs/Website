@@ -65,6 +65,10 @@ shop and the market links here, and the peek card works on it.
 
 `/clues`: easy, medium and hard trails, from the game's own scripts.
 
+Built in its own pull request (the Clues pane with hand-checked answers and
+drawn maps), not in this one. This design's pages, `useViewTitle` and map pins
+are what it plugs into.
+
 - **Find my clue**: type any words from the clue (or the coordinates, or the
   anagram) and get its answer: where to dig, search or talk, with a map link.
 - **Bring**: a load-out per tier (spade, teleport runes, jewellery, items an

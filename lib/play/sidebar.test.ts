@@ -14,7 +14,7 @@ describe("the sidebar's list", () => {
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
       ["Play", ["game", "chat", "worlds", "timers"]],
-      ["Guides", ["quests", "clues", "xpcalc", "combatcalc"]],
+      ["Guides", ["quests", "xpcalc", "combatcalc"]],
       ["Look up", ["items", "map", "atlas", "market", "shops", "drops", "grounditems"]],
     ]);
     const you = sidebarSections(me())[0].entries;
@@ -34,7 +34,7 @@ describe("the sidebar's list", () => {
     const [, game, guides, tools] = sidebarSections(null);
     expect([...game.entries, ...guides.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual([
       "game", "chat", "worlds", "timers",
-      "/quests", "/clues", "/calculators/xp", "/calculators/combat",
+      "/quests", "/calculators/xp", "/calculators/combat",
       "/items", "/worldmap", "/atlas", "/market", "/shops/items", "/drops", "/grounditems",
     ]);
   });
@@ -65,8 +65,6 @@ describe("the lit entry", () => {
     ["/drops/goblin-5", "drops"],
     ["/items/bucket-1925", "items"],
     ["/items?q=bucket", "items"],
-    ["/clues/hard", "clues"],
-    ["/clues/easy/simple001", "clues"],
     ["/drops/items?q=rune", "drops"],
     ["/quests", "quests"],
     ["/quests/troll_love", "quests"],

@@ -217,7 +217,7 @@ const EDITING_KINDS: ReadonlySet<string> = new Set(["owner", "account", "message
 /** Your own places, named by their pane whatever page they are on. */
 const PERSONAL_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages", "news"]);
 /** Keys that name a list, not a thing: their page is called by its pane's name. */
-const LIST_KEYS: ReadonlySet<string> = new Set(["items", "about", "post", "mine", "easy", "medium", "hard"]);
+const LIST_KEYS: ReadonlySet<string> = new Set(["items", "about", "post", "mine"]);
 
 /** Which part of Edit your log a page is, for the pane's title. */
 const OWNER_PAGE_NAMES: Record<string, string> = {
