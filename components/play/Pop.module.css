@@ -1,96 +1,9 @@
 /*
- * The Look: a glance, over the panes. The game's own interface windows (the
- * bank, a shop) are a stone frame with a gold title and a close button that
- * pop open with no motion; this is one of those, not a modern drawer. Nothing
- * behind it dims: the game beside it keeps playing.
+ * What pops over the panes without taking one: the worlds and the timers from
+ * the game pane's bar, the timer chips, and floating windows (Settings). The
+ * game's own interface windows are a stone frame with a gold title that pop
+ * open with no motion; these are those, not modern drawers.
  */
-
-.look {
-  position: absolute;
-  /* Over the game frame (5) and the panes, under the notes (45), menus (50) and dialogs (60). */
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  /* Opaque on a picture theme too: the stone is laid over the window's own colour. */
-  background: linear-gradient(var(--stone), var(--stone)), var(--window);
-  border: 2px solid var(--ed);
-  border-top-color: var(--el);
-  border-left-color: var(--el);
-  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.55);
-  outline: none;
-}
-
-/* The Look takes focus only to hold Tab and Escape: it is a window, not a control, so no ring. */
-.look[tabindex][role]:focus-visible {
-  outline: none;
-}
-
-.left {
-  box-shadow: 10px 0 28px rgba(0, 0, 0, 0.55);
-}
-
-.head {
-  cursor: grab;
-  padding-left: 8px;
-}
-
-.head > img {
-  width: 20px;
-  height: 20px;
-  image-rendering: pixelated;
-  object-fit: contain;
-}
-
-.keep {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* The game's own close square is red. */
-.close:hover {
-  background: #7a1a10;
-}
-
-.body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* The inner edge: drag it to make the Look wider, over the game if you like. */
-.grip {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -5px;
-  width: 8px;
-  cursor: col-resize;
-  z-index: 1;
-  touch-action: none;
-}
-
-.left .grip {
-  left: auto;
-  right: -5px;
-}
-
-.grip:hover {
-  background: linear-gradient(90deg, transparent 3px, var(--gold) 3px, var(--gold) 5px, transparent 5px);
-  opacity: 0.6;
-}
-
-/* A phone: the Look covers the one shown pane, as a sheet. */
-.sheet {
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
-}
-
-.sheet .grip {
-  display: none;
-}
 
 /* The worlds, popped over the game pane from its globe: a glance, not a pane. */
 .worldsPop {
@@ -111,17 +24,60 @@
   padding: 8px 10px 0;
 }
 
-/* A window of the app's own (Settings): where you put it, over the Look and under the notes. */
+/* A stone window with a gold title, like the bank or a shop. */
+.window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Opaque on a picture theme too: the stone is laid over the window's own colour. */
+  background: linear-gradient(var(--stone), var(--stone)), var(--window);
+  border: 2px solid var(--ed);
+  border-top-color: var(--el);
+  border-left-color: var(--el);
+  outline: none;
+}
+
+/* It takes focus only to hold Tab and Escape: a window, not a control, so no ring. */
+.window[tabindex][role]:focus-visible {
+  outline: none;
+}
+
+.head {
+  padding-left: 8px;
+}
+
+.head > img {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.toPane {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The game's own close square is red. */
+.close:hover {
+  background: #7a1a10;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* A window of the app's own (Settings): where you put it, over the panes and under the notes. */
 .float {
   position: fixed;
   z-index: 44;
   max-height: calc(100vh - 24px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-}
-
-/* The Look used since: it is drawn over this window (see .lookFront). */
-.floatBehind {
-  z-index: 39;
 }
 
 .moveHead {

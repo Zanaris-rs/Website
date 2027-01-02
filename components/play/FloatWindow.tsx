@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef } from "react";
 import { useEscape } from "@/lib/play/escape";
 
 import * as I from "./Glyphs";
-import l from "./Look.module.css";
+import l from "./Pop.module.css";
 import s from "./Play.module.css";
 
 /** How much of its title bar stays on screen at the bottom. */
@@ -22,9 +22,10 @@ export function keepOnScreen(x: number, y: number, width: number, view: { width:
 
 /**
  * A small window of the app's own (Settings): a stone frame with a gold title,
- * like the Look, but it floats where you put it. Drag its title to move it;
- * nothing behind it dims, so a theme being edited shows on the app as you go.
- * Keep makes it a pane; ×, Escape or the key that opened it closes it.
+ * like the game's own interface windows, floating where you put it. Drag its
+ * title to move it; nothing behind it dims, so a theme being edited shows on
+ * the app as you go. Pane puts it in a pane; ×, Escape or the key that opened
+ * it closes it.
  */
 export default function FloatWindow({
   name,
@@ -34,8 +35,6 @@ export default function FloatWindow({
   onMove,
   onKeep,
   onClose,
-  behind,
-  onFront,
   children,
 }: {
   name: string;
@@ -45,14 +44,10 @@ export default function FloatWindow({
   onMove(at: { x: number; y: number }): void;
   onKeep?: () => void;
   onClose(): void;
-  /** Another window (the Look) was used since: drawn under it. */
-  behind?: boolean;
-  /** Clicked or focused: it should come to the front. */
-  onFront?: () => void;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  useEscape(true, onClose, { raise: !behind });
+  useEscape(true, onClose, { raise: true });
 
   // It takes the focus when it opens, so Tab and Escape work in it at once.
   useEffect(() => {
@@ -89,9 +84,7 @@ export default function FloatWindow({
   return (
     <section
       ref={ref}
-      className={`${l.look} ${l.float} ${behind ? l.floatBehind : ""}`}
-      onPointerDownCapture={onFront}
-      onFocusCapture={onFront}
+      className={`${l.window} ${l.float}`}
       style={{ left: at.x, top: at.y, width, maxHeight: `max(160px, calc(100vh - ${at.y + 8}px))` }}
       role="dialog"
       aria-modal="false"
@@ -104,8 +97,8 @@ export default function FloatWindow({
         <span className={s.pn}>{name}</span>
         <span className={s.psp} />
         {onKeep ? (
-          <button type="button" className={`${s.paneTextBtn} ${l.keep}`} title="Keep it as a pane" onClick={onKeep}>
-            <I.Bookmark size={16} /> Keep
+          <button type="button" className={`${s.paneTextBtn} ${l.toPane}`} title="Put it in a pane" onClick={onKeep}>
+            <I.SplitIcon size={16} /> Pane
           </button>
         ) : null}
         <button type="button" className={`${s.iconBtn} ${l.close}`} title="Close (Esc)" aria-label={`Close ${name}`} onClick={onClose}>

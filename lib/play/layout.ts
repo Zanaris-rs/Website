@@ -93,8 +93,17 @@ export const STACK_MAX = 4;
 
 // --- layouts ------------------------------------------------------------------
 
-/** A layout, written compactly: a content, or a split of [spec, share] pairs. */
-export type Spec = Content | { readonly axis: "x" | "y"; readonly children: readonly (readonly [Spec, number])[] };
+/** A pane of pages written down: its pages in order, and the one it shows. */
+export type PagesSpec = { readonly pages: readonly ToolId[]; readonly shown: ToolId };
+
+/** A layout, written compactly: a content, a pane of pages, or a split of [spec, share] pairs. */
+export type Spec = Content | PagesSpec | { readonly axis: "x" | "y"; readonly children: readonly (readonly [Spec, number])[] };
+
+/** A spec that is one pane: its content, or the page it shows. */
+export function specContent(spec: Spec): Content | null {
+  if (typeof spec === "string") return spec;
+  return "pages" in spec ? spec.shown : null;
+}
 
 export type Layout = { readonly id: string; readonly name: string; readonly holds: string; readonly spec: Spec };
 
@@ -118,6 +127,7 @@ export function layoutById(id: string): Layout | null {
 
 function build(spec: Spec, ids: { next: number }): Node {
   if (typeof spec === "string") return leaf(`p${ids.next++}`, spec);
+  if ("pages" in spec) return leaf(`p${ids.next++}`, spec.shown, spec.pages);
   const id = `s${ids.next++}`;
   return split(
     id,
@@ -129,7 +139,7 @@ function build(spec: Spec, ids: { next: number }): Node {
 
 /** A tab's shape written down as a layout, with the game kept as a place. */
 export function specOf(node: Node): Spec {
-  if (node.kind === "leaf") return node.content;
+  if (node.kind === "leaf") return node.pages && isPlace(node.content) ? { pages: node.pages, shown: node.content as ToolId } : node.content;
   return { axis: node.axis, children: node.children.map((c, i) => [specOf(c), node.fractions[i]] as const) };
 }
 
@@ -870,7 +880,8 @@ export function describeLayout(layout: { spec: Spec }): string {
       if (s === "game") parts.push("game");
       else if (s === "community") parts.push("the Square");
       else if (s !== "empty") parts.push(toolName(s).toLowerCase());
-    } else s.children.forEach(([c]) => walk(c));
+    } else if ("pages" in s) s.pages.forEach(walk);
+    else s.children.forEach(([c]) => walk(c));
   };
   walk(layout.spec);
   return parts.length ? parts.join(", ") : "nothing yet";
@@ -896,6 +907,21 @@ function deduplicate(tabs: Tab[]): Tab[] {
     const fix = (node: Node): Node => {
       if (node.kind === "split") return { ...node, children: node.children.map(fix) };
       if (node.content === "empty") return node;
+      if (node.pages) {
+        // Each page once per tab too: a page already seen lets go, and a pane left with none is empty.
+        const keyOf = (p: ToolId) => {
+          const address = addressOfTool(p);
+          return address === null ? p : toolForAddress(address);
+        };
+        const kept = node.pages.filter((p) => {
+          const key = keyOf(p);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        if (kept.length === 0) return leaf(node.id, "empty");
+        return leaf(node.id, kept.includes(node.content as ToolId) ? node.content : kept[0], kept);
+      }
       // A bar tool and the page id of its address are one tool (`logs`, `page:/adventurers`).
       const address = node.content === "game" ? null : addressOfTool(node.content);
       const key = address === null ? node.content : toolForAddress(address);
@@ -913,6 +939,10 @@ function readSpec(value: unknown, depth = 0): Spec | null {
   if (typeof value === "string") return value === "game" || value === "empty" || isToolId(value) ? (value as Content) : null;
   if (typeof value !== "object" || value === null) return null;
   const v = value as Record<string, unknown>;
+  if (Array.isArray(v.pages)) {
+    const pages = [...new Set(v.pages.slice(0, 16))].filter(isToolId);
+    return isToolId(v.shown) && pages.includes(v.shown) ? { pages, shown: v.shown } : null;
+  }
   if ((v.axis !== "x" && v.axis !== "y") || !Array.isArray(v.children) || v.children.length < 2 || v.children.length > 10) return null;
   const children: [Spec, number][] = [];
   for (const c of v.children) {

@@ -51,7 +51,7 @@ const EDGE = 8;
  * A peek card: the game's own mouse-over, a few facts about the player,
  * item or monster a link names, in a small stone box beside the link. It
  * takes no pointer and no focus; the link under it still does what it does.
- * Drawn in `container` (the app), over the panes and the Look, under menus.
+ * Drawn in `container` (the app), over the panes, under menus.
  */
 export default function Peek({ at, container, anchor, onClose }: { at: PeekAt; container: Element; anchor: Element | null; onClose(): void }) {
   const [loaded, setLoaded] = useState<{ address: string; card: PeekCard | null } | null>(null);

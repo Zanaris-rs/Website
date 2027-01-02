@@ -9,7 +9,7 @@
 
 .peek {
   position: fixed;
-  /* Over the Look (40) and the notes (45), under menus (50). */
+  /* Over Go to (40) and the notes (45), under menus (50). */
   z-index: 48;
   left: 0;
   top: 0;
