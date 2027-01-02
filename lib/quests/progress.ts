@@ -34,3 +34,29 @@ export function nextStep(done: ReadonlySet<number>, stepCount: number): number {
   for (let i = 0; i < stepCount; i++) if (!done.has(i)) return i;
   return -1;
 }
+
+/* --- the shopping list ----------------------------------------------------- */
+
+/** Which of a quest's items you already carry, stored per quest as a list of item ids. */
+export const itemsKey = (questId: string) => `zanaris.quest-items.${questId}`;
+
+/** The items ticked as carried, from what was stored: only ids the guide still lists. */
+export function readCarried(raw: string | null, ids: readonly number[]): Set<number> {
+  if (!raw) return new Set();
+  try {
+    const list: unknown = JSON.parse(raw);
+    if (!Array.isArray(list)) return new Set();
+    const listed = new Set(ids);
+    return new Set(list.filter((n): n is number => Number.isInteger(n) && listed.has(n)));
+  } catch {
+    return new Set();
+  }
+}
+
+/** What to store after ticking or unticking one item; null when nothing is left ticked. */
+export function writeCarried(carried: ReadonlySet<number>, id: number, ticked: boolean): string | null {
+  const next = new Set(carried);
+  if (ticked) next.add(id);
+  else next.delete(id);
+  return next.size ? JSON.stringify([...next].sort((x, y) => x - y)) : null;
+}

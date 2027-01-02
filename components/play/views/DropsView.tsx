@@ -175,7 +175,7 @@ function SourceList({ filter, set }: ListProps) {
                       <tr key={`${row.monster.id}-${row.item}`}>
                         <td className={r.icon}>{icon === null ? null : <ItemIcon id={icon} size={24} />}</td>
                         <td className={r.name}>
-                          <ItemName id={icon}>{row.name}</ItemName> <span className={s.dim}>× {countText(row)}</span>
+                          <ItemName id={typeof row.item === "number" ? row.item : null}>{row.name}</ItemName> <span className={s.dim}>× {countText(row)}</span>
                         </td>
                         <td className={r.name}>
                           <a className={v.a} href={monsterHref(row.monster)}>
@@ -258,7 +258,7 @@ function KindTables({ kind }: { kind: Kind }) {
                     <tr key={`${d.item}-${d.lo}-${d.hi}-${d.again}`}>
                       <td className={r.icon}>{icon === null ? null : <ItemIcon id={icon} size={24} />}</td>
                       <td className={r.name}>
-                        <ItemName id={icon}>{dropName(d.item)}</ItemName>
+                        <ItemName id={typeof d.item === "number" ? d.item : null}>{dropName(d.item)}</ItemName>
                         {d.again ? <span className={s.dim}> · {d.again === 1 ? "a second pile" : `pile ${d.again + 1}`}</span> : null}
                       </td>
                       <td className={s.r}>{countText(d)}</td>

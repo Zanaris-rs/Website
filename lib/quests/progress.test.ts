@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nextStep, progressKey, readProgress, writeProgress } from "./progress";
+import { nextStep, progressKey, readCarried, readProgress, writeCarried, writeProgress } from "./progress";
 
 describe("quest step ticks", () => {
   it("keeps each quest's ticks apart", () => {
@@ -25,5 +25,18 @@ describe("quest step ticks", () => {
     expect(nextStep(new Set(), 3)).toBe(0);
     expect(nextStep(new Set([0, 2]), 3)).toBe(1);
     expect(nextStep(new Set([0, 1, 2]), 3)).toBe(-1);
+  });
+});
+
+describe("the shopping list's ticks", () => {
+  it("keeps only the items the guide still lists, by id", () => {
+    expect([...readCarried("[960,1539,4151]", [960, 1539, 2347])]).toEqual([960, 1539]);
+    expect(readCarried("not json", [960]).size).toBe(0);
+    expect(readCarried(null, [960]).size).toBe(0);
+  });
+
+  it("stores ticks sorted, and nothing once none is left", () => {
+    expect(writeCarried(new Set([1539]), 960, true)).toBe("[960,1539]");
+    expect(writeCarried(new Set([960]), 960, false)).toBeNull();
   });
 });

@@ -370,6 +370,12 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
       <p className={v.boardNote}>
         Buying all {formatNumber(line.count)} at once costs {formatNumber(buyTotal(line.cost, shop, line.count, line.count, line.count))} coins:
         each one is priced at the stock left before it. From empty it takes about {ticks(line.count * line.rate)} to restock.
+        {line.id !== null ? (
+          <>
+            {" "}
+            <ItemName id={line.id}>Every way to get {line.name}</ItemName>
+          </>
+        ) : null}
       </p>
     </>
   );

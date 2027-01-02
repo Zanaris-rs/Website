@@ -349,6 +349,73 @@
   font-size: 11px;
 }
 
+/* The quickest way to get it: where to go, a click from the shop, the monster or the map. */
+.itemGet {
+  display: block;
+  font-size: 11px;
+}
+
+/* The shopping list: how much is left to get, above the items. */
+.carry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 6px;
+  font-size: 11px;
+}
+
+/* Each item's tick: a small box beside its slot, green once it is in your pack. */
+.have {
+  position: relative;
+  flex: none;
+  margin-top: 9px;
+  cursor: pointer;
+}
+
+.have input {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.have span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gold, #ffe139);
+  color: #fff;
+  font: 700 11px/14px Arial, sans-serif;
+  text-align: center;
+}
+
+.have:hover span {
+  background: var(--hov, rgba(255, 225, 57, 0.15));
+}
+
+.have input:focus-visible + span {
+  outline: 2px solid var(--gold, #ffe139);
+  outline-offset: 2px;
+}
+
+.have input:checked + span {
+  border-color: var(--good, #04a800);
+  background: var(--good, #04a800);
+}
+
+/* Carried: dimmed and struck through, so what is left stands out. */
+.itemHave .slot,
+.itemHave .itemName,
+.itemHave .itemNote {
+  opacity: 0.5;
+}
+
+.itemHave .itemName {
+  text-decoration: line-through;
+}
+
 /* Skills: an icon, then the level and name. */
 .skills {
   display: flex;

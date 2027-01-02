@@ -11,6 +11,12 @@
  *                              item named in a guide checked against the
  *                              content and turned into a map spot or an icon
  *
+ * Beside each item a guide lists goes its address (`slug`) and the quickest
+ * way to get it (`get`), from the shop, drop and spawn tables the site
+ * already ships (`lib/items/ways.ts`), so a guide can say "3 gp · Rising Sun
+ * Inn, Falador" without the browser loading those tables. Re-run this after
+ * any of them is regenerated.
+ *
  * A guide names things by their content debugnames (`"npc": "cook"`,
  * `"obj": "bucket_milk"`), so a renamed or missing one fails here rather than
  * showing a wrong place on the site.
@@ -30,6 +36,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 
 import { marked } from "marked";
+
+import { bestWay, waysOf } from "../lib/items/ways";
+import { itemSlug } from "../lib/market/rules";
 
 import { readSayings } from "./quests-sayings";
 
@@ -319,7 +328,16 @@ const quests = lines
       items: (g.items ?? []).map((item) => {
         const id = objIds.get(item.obj);
         if (id === undefined) problems.push(`${q}: no obj called ${item.obj}`);
-        return { id: id ?? -1, name: first(objs.get(item.obj), "name") ?? item.obj, count: item.count ?? 1, ...(item.note ? { note: text(q, `item ${item.obj}`, item.note) } : {}) };
+        // Everyone has coins: they need no way to get them.
+        const get = id === undefined || item.obj === "coins" ? null : bestWay(waysOf(id), !base.members);
+        return {
+          id: id ?? -1,
+          name: first(objs.get(item.obj), "name") ?? item.obj,
+          ...(id === undefined ? {} : { slug: itemSlug(id) }),
+          count: item.count ?? 1,
+          ...(item.note ? { note: text(q, `item ${item.obj}`, item.note) } : {}),
+          ...(get ? { get } : {}),
+        };
       }),
       recommended: texts(q, "recommended", g.recommended),
       enemies: (g.enemies ?? []).map((e) => {

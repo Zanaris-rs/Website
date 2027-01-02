@@ -13,7 +13,7 @@ import { viewOf } from "./views";
 
 export type PeekKind = "player" | "item" | "monster";
 
-/** What a link names: a log's name, a market slug, or a monster's id. */
+/** What a link names: a log's name, an item's slug (its place's or its market's), or a monster's id. */
 export type PeekTarget = { readonly kind: PeekKind; readonly key: string; readonly address: string };
 
 /** The market's own pages, which are not items. */
@@ -22,7 +22,8 @@ const MARKET_PAGES = new Set(["mine", "about", "post"]);
 /**
  * The thing an address names, for a card, or null when it names none: a log
  * (`/adventurer/<name>`, and the hiscores' player pages, which are the log),
- * an item's market page (`/market/<slug>`), a monster's drop table
+ * an item's place (`/items/<slug>`) or its market page (`/market/<slug>`),
+ * a monster's drop table
  * (`/drops/<id>`). The key is only its shape here; the server says whether
  * there is such a player, item or monster.
  */
@@ -36,6 +37,8 @@ export function peekTarget(address: string): PeekTarget | null {
       return { kind: "player", key: view.key, address: view.address.split("?")[0] };
     case "market":
       return MARKET_PAGES.has(view.key) || !/\d$/.test(view.key) ? null : { kind: "item", key: view.key, address: view.address };
+    case "item":
+      return { kind: "item", key: view.key, address: view.address };
     case "drops":
       return view.key === "items" ? null : { kind: "monster", key: view.key, address: view.address };
     default:

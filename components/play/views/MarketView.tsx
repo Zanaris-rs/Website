@@ -6,6 +6,7 @@ import ItemIcon from "@/components/game/ItemIcon";
 import { fresh, sendMarket } from "@/components/market/send";
 import { logHref } from "@/lib/adventurer-log/href";
 import { displayName } from "@/lib/hiscores/format";
+import { itemHref } from "@/lib/items/href";
 import { itemName } from "@/lib/items/names";
 import { marketPane, ownOffer, parseMineBody, parseOffersBody } from "@/lib/market/client";
 import { searchListable } from "@/lib/market/items";
@@ -255,14 +256,8 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
         <a className={v.a} href={`/market/post?item=${item}&side=buy`}>
           Buy one
         </a>
-        <a className={v.a} href={`/shops/items?q=${encodeURIComponent(name)}`}>
-          In the shops
-        </a>
-        <a className={v.a} href={`/drops/items?q=${encodeURIComponent(name)}`}>
-          Who drops it
-        </a>
-        <a className={v.a} href={`/grounditems?q=${encodeURIComponent(name)}`}>
-          On the ground
+        <a className={v.a} href={itemHref(item)} title="The shops, the drop tables and the ground">
+          Other ways to get it
         </a>
       </div>
       {side("Selling, cheapest first", sells, "Nobody is selling.")}
