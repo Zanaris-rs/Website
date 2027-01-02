@@ -10,7 +10,7 @@ import { QUESTS, TOTAL_POINTS, parseQuestFilter, questById, questHref, questsHre
 import s from "../Play.module.css";
 import { Finder, Heading } from "./Finder";
 import type { ViewCtx } from "./NativeView";
-import { ViewLinks } from "./NativeView";
+import { ViewLinks, useViewTitle } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
@@ -27,6 +27,7 @@ export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
   const reading = key?.endsWith("/story") ?? false;
   const quest = key === null ? null : questById(reading ? key.slice(0, -"/story".length) : key);
   const filter = parseQuestFilter(params);
+  useViewTitle(ctx, quest ? (reading ? `${quest.name}: the story` : quest.name) : null);
   const set = (patch: Partial<QuestFilter>) => ctx.replace(questsHref({ ...filter, ...patch }));
 
   return (

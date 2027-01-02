@@ -35,7 +35,7 @@ import s from "../Play.module.css";
 import { Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
 import ItemName from "./ItemName";
 import type { ViewCtx } from "./NativeView";
-import { ViewLinks } from "./NativeView";
+import { ViewLinks, useViewTitle } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
@@ -53,6 +53,7 @@ export default function DropsView({ ctx }: { ctx: ViewCtx }) {
   const key = viewOf(ctx.address)?.key ?? null;
   const list: DropList | null = key === "items" ? "/drops/items" : key === null ? "/drops" : null;
   const monster = list === null && key !== null ? monsterById(key) : null;
+  useViewTitle(ctx, monster?.name ?? null);
   const filter = parseDropFilter(params, list === "/drops/items" ? ITEM_SORTS : MONSTER_SORTS);
   // The box's words carry over between the lists; a sort is each list's own.
   const other = (path: DropList) => dropsHref({ query: filter.query, sort: (path === "/drops" ? MONSTER_SORTS : ITEM_SORTS)[0], dir: path === "/drops" ? 1 : -1, page: 1 }, path);

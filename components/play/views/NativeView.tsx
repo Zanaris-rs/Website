@@ -16,6 +16,17 @@ import v from "./Views.module.css";
  * What a native view may ask of the window, bound to the pane it is in.
  * Nothing in a view navigates the window: the game runs in it.
  */
+/**
+ * A view whose data ships with the app says what it shows, for its page's
+ * tab ("Dragon Slayer"); null for a list, which keeps its pane's name.
+ */
+export function useViewTitle(ctx: ViewCtx, title: string | null): void {
+  const say = useEffectEvent((t: string | null) => ctx.setTitle?.(t));
+  useEffect(() => {
+    say(title);
+  }, [title]);
+}
+
 export type ViewCtx = {
   /** The address this pane shows. */
   readonly address: string;
