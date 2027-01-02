@@ -47,8 +47,8 @@ describe("deep-zoom map", () => {
 });
 
 describe("the app's content policy", () => {
-  // /atlas opens inside the app, whose policy is the one the browser obeys:
-  // without the tile host in img-src every tile is refused.
+  // /atlas opens in a pane's frame, whose page sends no policy; should it be
+  // drawn in the app itself, the app's policy must let its tiles through.
   it("lets the app draw pictures from the tile host", () => {
     expect(APP_CSP).toMatch(new RegExp(`img-src [^;]*${TILE_ORIGIN.replace(/[.]/g, "\\.")}(;| )`));
     expect(TILE_HOST.startsWith(TILE_ORIGIN)).toBe(true);

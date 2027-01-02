@@ -30,9 +30,10 @@ export type EntryRequest = {
  * (the sanitiser lets an owner's stylesheet use /img/ and nothing else);
  * and `blob:` ones, for a theme's picture, which the player's own browser
  * keeps and only this page's own script can make a URL for; and the deep-zoom
- * map's tile host (Atlas draws its tiles as pictures), which serves only those
- * tiles, so it tells no one anything an owner's stylesheet could want sent. It
- * is never framed: it holds signed-in panes.
+ * map's tile host, which serves only those tiles, so it tells no one anything
+ * an owner's stylesheet could want sent. Atlas opens in a pane's frame today,
+ * whose page sends no policy, so this is for the day it is drawn in the app
+ * itself, as the Map pane is. It is never framed: it holds signed-in panes.
  */
 export const APP_CSP = `frame-ancestors 'none'; img-src 'self' data: blob: ${TILE_ORIGIN}; font-src 'self'; style-src 'self' 'unsafe-inline'`;
 
