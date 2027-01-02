@@ -7,10 +7,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AREAS, areaOf } from "@/lib/map/areas";
 import {
-  CDN_BASE,
   MAX_NATIVE_ZOOM,
   MAX_ZOOM,
   MIN_ZOOM,
+  TILE_HOST,
   atlasHref,
   sheetBounds,
   tileBase,
@@ -29,12 +29,12 @@ const placeName = (p: Place) => (p.near ? `${p.name} (${p.near})` : p.name);
 
 /**
  * The deep-zoom world map: the map pane's own drawing (the client's
- * `MapView`), drawn ahead of time into a tile pyramid on the CDN and shown
+ * `MapView`), drawn ahead of time into a tile pyramid on `TILE_HOST` and shown
  * with Leaflet. Nothing is drawn in the browser, so it is as quick on a phone
  * as on anything else.
  *
  * The tiles' version comes from `lib/map/deep-zoom.json` when the site names
- * one, or else from the CDN's own `map/current.json`, so publishing tiles is
+ * one, or else from the tile host's own `map/current.json`, so publishing tiles is
  * enough to bring the page up.
  */
 export default function Atlas({ start }: { start: AtlasView }) {
@@ -55,16 +55,16 @@ export default function Atlas({ start }: { start: AtlasView }) {
     return byName;
   }, []);
 
-  // No version named here: ask the CDN which is newest.
+  // No version named here: ask the tile host which is newest.
   useEffect(() => {
     if (base !== undefined) return;
     let live = true;
-    fetch(`${CDN_BASE}/map/current.json`, { cache: "no-cache" })
+    fetch(`${TILE_HOST}/map/current.json`, { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .then((current: { version?: unknown } | null) => {
         if (!live) return;
         const version = typeof current?.version === "string" && /^[0-9a-f]{6,64}$/.test(current.version) ? current.version : null;
-        setBase(version ? `${CDN_BASE}/map/${version}` : null);
+        setBase(version ? `${TILE_HOST}/map/${version}` : null);
       })
       .catch(() => live && setBase(null));
     return () => {

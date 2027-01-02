@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { APP_CSP } from "@/lib/play/entry";
+
 import { AREAS } from "./areas";
 import { atlasHref, MAP_SHEETS, parseAtlas, sheetBounds, tileBase, tileTemplate, toLatLng, toTile } from "./deep-zoom";
+import { TILE_HOST, TILE_ORIGIN } from "./tile-host";
 
 describe("deep-zoom map", () => {
   it("names a sheet for every area", () => {
@@ -37,8 +40,17 @@ describe("deep-zoom map", () => {
 
   it("finds the tiles from the published version or an override", () => {
     expect(tileBase("", null)).toBeNull();
-    expect(tileBase("", "abc123")).toBe("https://cdn.zanaris.rs/map/abc123");
+    expect(tileBase("", "abc123")).toBe("https://zanaris-rs.github.io/atlas-tiles/map/abc123");
     expect(tileBase("http://localhost:3000/map-tiles/x/", "abc123")).toBe("http://localhost:3000/map-tiles/x");
     expect(tileTemplate("B", 1)).toBe("B/underground/{z}/{x}/{y}.png");
+  });
+});
+
+describe("the app's content policy", () => {
+  // /atlas opens inside the app, whose policy is the one the browser obeys:
+  // without the tile host in img-src every tile is refused.
+  it("lets the app draw pictures from the tile host", () => {
+    expect(APP_CSP).toMatch(new RegExp(`img-src [^;]*${TILE_ORIGIN.replace(/[.]/g, "\\.")}(;| )`));
+    expect(TILE_HOST.startsWith(TILE_ORIGIN)).toBe(true);
   });
 });

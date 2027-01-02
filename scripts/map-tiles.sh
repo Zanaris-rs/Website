@@ -2,17 +2,26 @@
 #
 # The deep-zoom world map's tiles (/atlas): drawn from public/worldmap.jag by
 # the client's own MapView (scripts/worldmap/pyramid.ts), then, if asked,
-# published to the CDN bucket.
+# published to GitHub Pages or to the R2 bucket.
 #
 #   npm run map:tiles                  draw into .cache/map-tiles/<version>/
 #   npm run map:tiles -- --local       ...and copy them to public/map-tiles/ to
 #                                      try with NEXT_PUBLIC_MAP_TILES (printed)
-#   npm run map:tiles -- --publish     ...and upload them to R2, then write the
+#   npm run map:tiles -- --pages       ...and push them to the GitHub Pages
+#                                      repo behind TILE_HOST, then write the
 #                                      version into lib/map/deep-zoom.json
+#   npm run map:tiles -- --publish     ...or upload them to R2 instead
 #
 # Run it after `npm run worldmap:update` brings in a new worldmap.jag, and
-# commit lib/map/deep-zoom.json. Publishing needs rclone and these in the
-# environment (or in .env.r2, which is never committed):
+# commit lib/map/deep-zoom.json. Whichever you publish to, lib/map/tile-host.ts
+# must name it.
+#
+# --pages pushes to PAGES_REPO (default Zanaris-rs/atlas-tiles, served from
+# its main branch) as a single commit holding the version now live and the new
+# one, so the repository never grows past two versions.
+#
+# --publish needs rclone and these in the environment (or in .env.r2, which is
+# never committed):
 #
 #   R2_ACCOUNT_ID  R2_ACCESS_KEY_ID  R2_SECRET_ACCESS_KEY  [R2_BUCKET=zanaris-cdn]
 #
@@ -26,9 +35,9 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-}"
 case "$MODE" in
-  "" | --local | --publish) ;;
+  "" | --local | --pages | --publish) ;;
   *)
-    echo "usage: npm run map:tiles [-- --local | --publish]" >&2
+    echo "usage: npm run map:tiles [-- --local | --pages | --publish]" >&2
     exit 2
     ;;
 esac
@@ -66,9 +75,40 @@ if [ "$MODE" = --local ]; then
   exit 0
 fi
 
-if [ "$MODE" != --publish ]; then
+if [ -z "$MODE" ]; then
   echo
-  echo "drawn    $TILES (pass --publish to upload, --local to try it here)"
+  echo "drawn    $TILES (pass --pages or --publish to publish, --local to try it here)"
+  exit 0
+fi
+
+# --- GitHub Pages -------------------------------------------------------
+
+if [ "$MODE" = --pages ]; then
+  REPO="${PAGES_REPO:-git@github.com:Zanaris-rs/atlas-tiles.git}"
+  SITE=.cache/atlas-pages
+  rm -rf "$SITE"
+  git clone --quiet --depth 1 "$REPO" "$SITE" 2> /dev/null || git clone --quiet "$REPO" "$SITE"
+  LIVE="$(sed -n 's/.*"version": *"\([0-9a-f]*\)".*/\1/p' "$SITE/map/current.json" 2> /dev/null || true)"
+  if [ "$LIVE" = "$VERSION" ]; then
+    echo "present  map/$VERSION is already live"
+  else
+    # Keep the version live now, for pages still open on it; drop the rest.
+    mkdir -p "$SITE/map"
+    find "$SITE/map" -mindepth 1 -maxdepth 1 -type d ! -name "${LIVE:-none}" -exec rm -rf {} +
+    cp -R "$TILES" "$SITE/map/$VERSION"
+    printf '{ "version": "%s" }\n' "$VERSION" > "$SITE/map/current.json"
+    touch "$SITE/.nojekyll"
+    echo "push     map/$VERSION -> $REPO"
+    (
+      cd "$SITE"
+      git checkout --quiet --orphan publish
+      git add -A
+      git commit --quiet -m "Tiles $VERSION"
+      git push --quiet --force origin publish:main
+    )
+  fi
+  printf '{ "version": "%s" }\n' "$VERSION" > lib/map/deep-zoom.json
+  echo "wrote    lib/map/deep-zoom.json ($VERSION); commit it to point /atlas at these tiles"
   exit 0
 fi
 
@@ -108,7 +148,7 @@ r2() {
 IMMUTABLE="Cache-Control: public, max-age=31536000, immutable"
 SHORT="Cache-Control: public, max-age=300"
 
-if r2 lsf ":s3:$BUCKET/map/$VERSION/meta.json" 2> /dev/null | grep -q meta.json; then
+if grep -q meta.json <<< "$(r2 lsf ":s3:$BUCKET/map/$VERSION/meta.json" 2> /dev/null || true)"; then
   echo "present  map/$VERSION is already published"
 else
   echo "upload   $TILES -> $BUCKET/map/$VERSION/"
