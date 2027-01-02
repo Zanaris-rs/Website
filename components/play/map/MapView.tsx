@@ -8,7 +8,7 @@ import { itemIconSrc } from "@/lib/items/icons";
 import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, MAX_STOPS, parseMap, pinHref, spanAt, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
 import { kindsOf, sortsAt, type Kind, type Point } from "@/lib/map/kinds";
 import type { Route } from "@/lib/nav/route";
-import { levelsText, NPC_NAMES, npcNamed, QUEST_STARTS, questStart, type Npc, type NpcName, type QuestStart, type Spot as NpcSpot } from "@/lib/npcs/npcs";
+import { howThere, levelsText, NPC_NAMES, npcNamed, QUEST_STARTS, questStart, type Npc, type NpcName, type QuestStart, type Spot as NpcSpot } from "@/lib/npcs/npcs";
 
 import { SKILLS } from "@/lib/calc/query";
 
@@ -991,10 +991,12 @@ function StepLine({ quest, point }: { quest: QuestStart; point: FocusPoint }) {
 
 function NpcLine({ npc }: { npc: Npc }) {
   const about = [npc.level > 0 ? `level ${npc.level}` : "", npc.ops.join(", ")].filter(Boolean).join(" · ");
+  const how = howThere(npc);
   return (
     <p>
       <b>{npc.name}</b>
       {about ? <span className={s.dim}>: {about}</span> : null}
+      {how ? <span className={s.dim}> ({how})</span> : null}
     </p>
   );
 }

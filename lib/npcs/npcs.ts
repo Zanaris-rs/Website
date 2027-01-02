@@ -1,7 +1,7 @@
 import table from "./npcs.json";
 
 /**
- * Everyone the map files stand in the world when the server starts, where,
+ * Everyone in the world, where (the map files' spawns, and where scripts bring the rest),
  * and what the site has on them (`npcs.json`, written by `npm run
  * npcs:update`, `scripts/update-npcs.mts`), with each quest's start. Small
  * enough for the Map pane to carry, so it needs none of the bigger tables.
@@ -22,7 +22,22 @@ export type Npc = {
   readonly drop?: string;
   readonly shops?: readonly { readonly slug: string; readonly title: string }[];
   readonly quests?: readonly { readonly id: string; readonly start?: true }[];
+  /**
+   * For one no map file places: a script spawns it ("spawns"), someone changes
+   * into it ("changes", `from` naming them when the script says surely who),
+   * or it is only where its quest guide says ("guide").
+   */
+  readonly how?: "spawns" | "changes" | "guide";
+  readonly from?: string;
 };
+
+/** How someone comes to be on the map, when no map file stands them there; null when one does. */
+export function howThere(npc: Pick<Npc, "how" | "from">): string | null {
+  if (npc.how === "spawns") return "a script brings them";
+  if (npc.how === "changes") return npc.from ? `${npc.from} turns into them` : "someone here turns into them";
+  if (npc.how === "guide") return "where the quest guide finds them";
+  return null;
+}
 
 export type QuestStep = { readonly n: number; readonly title: string; readonly at: Spot };
 export type QuestStart = {

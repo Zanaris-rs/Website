@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { areaOf } from "@/lib/map/areas";
 import { QUESTS } from "@/lib/quests/quests";
 
-import { levelsText, npcById, npcNamed, NPCS, QUEST_STARTS, questStart } from "./npcs";
+import { howThere, levelsText, npcById, npcNamed, NPCS, QUEST_STARTS, questStart } from "./npcs";
 
 describe("npcs", () => {
   it("places everyone named, once each by debugname", () => {
@@ -50,5 +50,15 @@ describe("npcs", () => {
     expect(levelsText([])).toBe("");
     expect(levelsText([{ level: 2 }, { level: 0 }] as never)).toBe("level 2");
     expect(levelsText([{ level: 5 }, { level: 2 }, { level: 2 }, { level: 9 }] as never)).toBe("levels 2, 5 and 9");
+  });
+
+  it("finds everyone a quest guide names, and says how those no map file places get there", () => {
+    const ids = new Set(NPCS.map((n) => n.id));
+    for (const q of QUESTS) for (const id of [q.start?.npc, ...(q.steps ?? []).map((st) => st.npc)]) if (id) expect(ids, `${q.id}: ${id}`).toContain(id);
+    expect(npcById("canafis_stranger")).toMatchObject({ how: "changes", from: "Vanstrom Klause", at: [[3503, 3477, 0]] });
+    expect(npcById("skeleton_hellhound")).toMatchObject({ how: "spawns", at: [[3506, 9834, 0]] });
+    expect(npcById("chompy_bird")?.how).toBe("guide");
+    expect(howThere(npcById("canafis_stranger")!)).toBe("Vanstrom Klause turns into them");
+    expect(howThere(npcById("cook")!)).toBeNull();
   });
 });
