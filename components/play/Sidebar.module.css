@@ -235,7 +235,8 @@
 .goScrim {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  /* Over the Look (40), the Settings window (44) and the notes (45); under peek cards (48), menus (50) and dialogs (60). */
+  z-index: 46;
   display: flex;
   justify-content: center;
   align-items: flex-start;

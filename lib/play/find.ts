@@ -8,6 +8,8 @@
  * The index is built once, on the first search, and kept.
  */
 
+import "server-only";
+
 import { dropIcon, dropName, MONSTERS, monsterHref, monsterLabel, placeNear } from "@/lib/drops/drops";
 import { ITEMS as GROUND_ITEMS, SPAWNS } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";

@@ -550,6 +550,18 @@ describe("opening an address", () => {
       expect(keptOfKind(root, "/clan/archers", { from: clan.id })).toBeNull();
     });
 
+    it("picks the one used last when two keep that kind", () => {
+      const BIGGER = { width: 2400, height: 1400 };
+      let state = openAddress(initialState(), "/adventurer/a", BIGGER).state;
+      state = openAddress(state, "/adventurer/b", BIGGER).state;
+      const root = activeTab(state).root;
+      const a = leafOf(state, "page:/adventurer/a");
+      const b = leafOf(state, "page:/adventurer/b");
+      const square = leafOf(state, "community");
+      expect(keptOfKind(root, "/adventurer/c", { from: square.id, used: { [a.id]: 2, [b.id]: 1 } })?.id).toBe(a.id);
+      expect(keptOfKind(root, "/adventurer/c", { from: square.id, used: { [a.id]: 1, [b.id]: 2 } })?.id).toBe(b.id);
+    });
+
     it("is null when none is kept, so the link looks instead", () => {
       const state = initialState();
       const square = leafOf(state, "community");

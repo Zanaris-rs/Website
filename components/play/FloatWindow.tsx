@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 
 import { useEscape } from "@/lib/play/escape";
 
@@ -51,6 +51,14 @@ export default function FloatWindow({
   useEffect(() => {
     const el = ref.current;
     if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+  }, []);
+
+  // A window made smaller doesn't leave it off screen, where only Escape could reach it.
+  const refit = useEffectEvent(() => onMove(keepOnScreen(at.x, at.y, width, { width: window.innerWidth, height: window.innerHeight })));
+  useEffect(() => {
+    const onResize = () => refit();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   function startMove(e: React.PointerEvent<HTMLElement>) {

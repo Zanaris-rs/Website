@@ -107,7 +107,10 @@ export default function Look({
       tabIndex={-1}
       data-look=""
       onKeyDown={(e) => {
-        if (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        // In a field, Alt (Option) and an arrow moves by words: the field's, not the Look's.
+        const t = e.target as HTMLElement;
+        const inField = t.closest("input, textarea, select") !== null || t.isContentEditable;
+        if (e.altKey && !inField && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
           e.preventDefault();
           if (e.key === "ArrowLeft") onBack();
           else onForward();
@@ -118,8 +121,14 @@ export default function Look({
       }}
       onMouseUp={(e) => {
         // The mouse's own back and forward buttons step the Look, as a browser's do.
-        if (e.button === 3) onBack();
-        else if (e.button === 4) onForward();
+        // Cancelled, so the browser doesn't also step its own history (which would close the Look).
+        if (e.button === 3) {
+          e.preventDefault();
+          onBack();
+        } else if (e.button === 4) {
+          e.preventDefault();
+          onForward();
+        }
       }}
     >
       <div

@@ -2,11 +2,12 @@
 
 /* eslint-disable @next/next/no-img-element -- the game's item icons, at their exact size */
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { formatNumber } from "@/lib/hiscores/format";
-import type { ItemPeek, MonsterPeek, PeekCard, PlayerPeek } from "@/lib/play/peek";
+import { useEscape } from "@/lib/play/escape";
+import type { ItemPeek, MonsterPeek, PeekCard, PeekKind, PlayerPeek } from "@/lib/play/peek";
 
 import p from "./Peek.module.css";
 
@@ -17,10 +18,30 @@ export type PeekRect = { readonly left: number; readonly top: number; readonly r
 export type PeekAt = { readonly address: string; readonly rect: PeekRect };
 
 /**
- * Every card read this visit, by address; null for an address with none.
- * Hovering the same link again shows it at once.
+ * The cards read lately, by address; null for an address with none.
+ * Hovering the same link again shows it at once. Each keeps as long as the
+ * server says it does (an item's prices half a minute, a player a minute, a
+ * monster's table till the page is loaded again), and the oldest go first.
  */
-const cards = new Map<string, PeekCard | null>();
+const cards = new Map<string, { card: PeekCard | null; read: number }>();
+const KEEP_MS: Readonly<Record<PeekKind | "none", number>> = { item: 30_000, player: 60_000, monster: Infinity, none: 60_000 };
+const MOST_CARDS = 200;
+
+function cached(address: string): PeekCard | null | undefined {
+  const hit = cards.get(address);
+  if (!hit) return undefined;
+  if (Date.now() - hit.read > KEEP_MS[hit.card?.kind ?? "none"]) {
+    cards.delete(address);
+    return undefined;
+  }
+  return hit.card;
+}
+
+function keep(address: string, card: PeekCard | null) {
+  cards.delete(address);
+  cards.set(address, { card, read: Date.now() });
+  while (cards.size > MOST_CARDS) cards.delete(cards.keys().next().value!);
+}
 
 /** The gap between the link and the card, and the card and the window's edge. */
 const GAP = 4;
@@ -32,13 +53,30 @@ const EDGE = 8;
  * takes no pointer and no focus; the link under it still does what it does.
  * Drawn in `container` (the app), over the panes and the Look, under menus.
  */
-export default function Peek({ at, container }: { at: PeekAt; container: Element }) {
+export default function Peek({ at, container, anchor, onClose }: { at: PeekAt; container: Element; anchor: Element | null; onClose(): void }) {
   const [loaded, setLoaded] = useState<{ address: string; card: PeekCard | null } | null>(null);
-  const card = cards.has(at.address) ? cards.get(at.address)! : loaded?.address === at.address ? loaded.card : undefined;
+  const [kept] = useState(() => cached(at.address));
+  const card = loaded?.address === at.address ? loaded.card : kept;
   const box = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  // Escape is the card's only while there is a card to see: a link with none
+  // (still coming, or nothing to say) leaves the key to the window under it.
+  useEscape(Boolean(card), onClose, { returnFocus: false });
+
+  // The link is described by its card, for a screen reader, while it shows.
+  useEffect(() => {
+    if (!card || !anchor) return;
+    const was = anchor.getAttribute("aria-describedby");
+    anchor.setAttribute("aria-describedby", was ? `${was} ${id}` : id);
+    return () => {
+      if (was === null) anchor.removeAttribute("aria-describedby");
+      else anchor.setAttribute("aria-describedby", was);
+    };
+  }, [card, anchor, id]);
 
   useEffect(() => {
-    if (cards.has(at.address)) return;
+    if (kept !== undefined) return;
     const address = at.address;
     const abort = new AbortController();
     void (async () => {
@@ -47,14 +85,14 @@ export default function Peek({ at, container }: { at: PeekAt; container: Element
         // A failed read is tried again next time; "there is none" is kept.
         if (!response.ok && response.status !== 404 && response.status !== 400) return;
         const read = response.ok ? ((await response.json()) as PeekCard) : null;
-        cards.set(address, read);
+        keep(address, read);
         setLoaded({ address, card: read });
       } catch {
         // Left before it came, or the network failed: no card.
       }
     })();
     return () => abort.abort();
-  }, [at.address]);
+  }, [at.address, kept]);
 
   // Under the link, or over it when there is no room below, inside the window.
   useLayoutEffect(() => {
@@ -71,7 +109,7 @@ export default function Peek({ at, container }: { at: PeekAt; container: Element
 
   if (!card) return null;
   return createPortal(
-    <div ref={box} className={`${p.peek} ${p[card.kind]}`} role="tooltip" aria-live="polite">
+    <div ref={box} id={id} className={`${p.peek} ${p[card.kind]}`} role="tooltip">
       <div className={p.strip}>{card.name}</div>
       {card.kind === "player" ? <Player card={card} /> : card.kind === "item" ? <Item card={card} /> : <Monster card={card} />}
     </div>,
@@ -160,8 +198,8 @@ function Monster({ card }: { card: MonsterPeek }) {
       </dl>
       {card.drops.length ? (
         <ul className={p.drops}>
-          {card.drops.map((drop) => (
-            <li key={drop.name}>
+          {card.drops.map((drop, i) => (
+            <li key={`${i}:${drop.name}`}>
               {drop.icon ? <img src={drop.icon} alt="" width={32} height={32} /> : <span className={p.noIcon} />}
               <span className={p.dropName}>{drop.name}</span>
               <span className={p.rate}>{drop.rate}</span>

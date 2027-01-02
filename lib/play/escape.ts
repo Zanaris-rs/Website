@@ -110,11 +110,6 @@ function listen() {
   window.addEventListener("keydown", onKey);
 }
 
-/** True while anything is open on the stack (so the app's own keys can wait). */
-export function escapeOpen(): boolean {
-  return stack.size > 0;
-}
-
 /**
  * Puts a window on the Escape stack while `open` is true. `onEscape` is
  * called when Escape reaches it; pass `null` to hold Escape without closing.

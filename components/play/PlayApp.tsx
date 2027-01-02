@@ -218,9 +218,6 @@ let noteId = 0;
 /** The places whose panes hold forms: typing in one leaves something to save. */
 const EDITING_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages"]);
 
-/** How a plain click on a link in the pane `leafId` opens, by the setting. */
-
-
 /** Which part of Edit your log a page is, for the pane's title. */
 const OWNER_PAGE_NAMES: Record<string, string> = {
   look: "Character",
@@ -246,12 +243,6 @@ function subscribeShrink(onChange: () => void) {
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
-/** Below this width the sidebar folds to icons, so the panes keep their room. */
-/**
- * What opens in the Look when opened plainly: a place, native or framed. The
- * game's helpers (chat, worlds, timers), the Welcome pane and Settings are
- * things you keep, and open as panes.
- */
 /**
  * What pops over instead of opening a pane: Settings is a window of its own,
  * the worlds and the timers pop up from the game pane's bar. Each has "Keep"
@@ -277,10 +268,16 @@ function settingsHome(): { x: number; y: number } {
   return { x: Math.max(8, window.innerWidth - w - 16), y: 48 };
 }
 
+/**
+ * What opens in the Look when opened plainly: a place, native or framed. The
+ * Welcome pane and chat are things you keep, and open as panes; Settings, the
+ * worlds and the timers pop over (`POP_TOOLS`).
+ */
 function lookable(tool: ToolId): boolean {
   return tool !== "you" && tool !== "settings" && tool !== "chat" && tool !== "worlds" && tool !== "timers" && (addressOfTool(tool) !== null || pathFor(tool) !== null);
 }
 
+/** Below this width the sidebar folds to icons, so the panes keep their room. */
 const NARROW_QUERY = "(max-width: 1099.98px)";
 const isNarrowNow = () => typeof window !== "undefined" && window.matchMedia(NARROW_QUERY).matches;
 function subscribeNarrow(onChange: () => void) {
@@ -662,7 +659,12 @@ export default function PlayApp(props: Props) {
     if (!menuOpener.current && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
       menuOpener.current = document.activeElement;
     }
-    const first = document.querySelector<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled), [data-menu] input");
+    // A popover (the worlds, the timers) takes the focus itself, not its first field:
+    // on a phone, a field would bring the keyboard up over what you came to see.
+    const first =
+      document.querySelector<HTMLElement>("[data-menu] [role=menuitem]:not(:disabled)") ??
+      document.querySelector<HTMLElement>("[data-menu]:not([data-pop-dialog]) input") ??
+      document.querySelector<HTMLElement>("[data-menu][data-pop-dialog]");
     first?.focus({ preventScroll: true });
   }, [menuKey]);
 
@@ -670,7 +672,7 @@ export default function PlayApp(props: Props) {
   // the screen opens its menu upward rather than off the bottom.
   useLayoutEffect(() => {
     if (!menuKey) return;
-    for (const el of document.querySelectorAll<HTMLElement>("[data-menu][role=menu]")) {
+    for (const el of document.querySelectorAll<HTMLElement>("[data-menu][role=menu], [data-menu][role=dialog]")) {
       const r = el.getBoundingClientRect();
       const fixed = getComputedStyle(el).position === "fixed";
       if (!fixed) continue;
@@ -721,7 +723,8 @@ export default function PlayApp(props: Props) {
     },
     { returnFocus: false },
   );
-  useEscape(lookTrail !== null, () => closeLookRef.current(), { returnFocus: false });
+  // Not while the disclaimer or welcome is up: the Look isn't drawn under them, so it can't take the key.
+  useEscape(lookTrail !== null && !arriving, () => closeLookRef.current(), { returnFocus: false });
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -1160,7 +1163,11 @@ export default function PlayApp(props: Props) {
       const go = () => {
         lookDirty.current = false;
         setLook(null);
-        if (opts.history !== false) {
+        trails.delete(LOOK_LEAF);
+        // Only the Look's own step goes back to what the bar showed before: a
+        // pane that moved on while the Look was open has a step of its own now.
+        const own = (window.history.state as { playAt?: unknown } | null)?.playAt === lookAt(cur);
+        if (opts.history !== false && own) {
           const base = lookBase.current;
           window.history.replaceState({ playAt: base }, "", base ?? "/");
         }
@@ -1179,7 +1186,7 @@ export default function PlayApp(props: Props) {
       }
       go();
     },
-    [setLook, ask],
+    [setLook, ask, trails],
   );
 
   useEffect(() => {
@@ -1193,11 +1200,25 @@ export default function PlayApp(props: Props) {
       if (!cur) return;
       const next = lookStep(cur, delta);
       if (next === cur) return;
-      lookDirty.current = false;
-      setLook(next);
-      showAddress(lookAt(next), "replace");
+      const go = () => {
+        lookDirty.current = false;
+        setLook(next);
+        showAddress(lookAt(next), "replace");
+      };
+      if (lookDirty.current) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Going {delta < 0 ? "back" : "forward"} loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: delta < 0 ? "Discard and go back" : "Discard and go forward", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
     },
-    [setLook, showAddress],
+    [setLook, showAddress, ask],
   );
 
   /**
@@ -1844,6 +1865,17 @@ export default function PlayApp(props: Props) {
     [openPlace, pickEntry],
   );
 
+  /** The pane now keeping `tool` takes over the Look's trail `cur` (and a framed page's), so its back arrow goes where the Look had been. */
+  const handTrail = useCallback(
+    (cur: LookTrail, tool: ToolId, pageTrail: ReturnType<typeof trails.get>) => {
+      const leaf = leafHolding(activeTab(stateRef.current).root, tool);
+      if (!leaf) return;
+      if (cur.stack.length > 1) setViewTrails((ts) => ({ ...ts, [leaf.id]: cur }));
+      if (pageTrail) trails.set(leaf.id, pageTrail);
+    },
+    [trails],
+  );
+
   /**
    * Keeps what the Look shows as a pane (to the right of the biggest place,
    * or below), or in a tab of its own: the Look closes and the pane takes
@@ -1856,18 +1888,37 @@ export default function PlayApp(props: Props) {
       if (!cur) return;
       const address = lookAt(cur);
       const tool = toolForAddress(address);
-      const pageTrail = trails.get(LOOK_LEAF);
-      lookDirty.current = false;
-      setLook(null);
-      lookBase.current = null;
-      openPlace(address, how === "tab" ? { how: "tab", history: false } : { how: "pane", side: how === "bottom" ? "bottom" : undefined, history: false });
-      const leaf = leafHolding(activeTab(stateRef.current).root, tool);
-      if (leaf && cur.stack.length > 1) setViewTrails((ts) => ({ ...ts, [leaf.id]: cur }));
-      if (leaf && pageTrail) trails.set(leaf.id, pageTrail);
-      trails.delete(LOOK_LEAF);
-      showAddress(address, "replace");
+      const go = () => {
+        const pageTrail = trails.get(LOOK_LEAF);
+        trails.delete(LOOK_LEAF);
+        lookDirty.current = false;
+        setLook(null);
+        lookBase.current = null;
+        // Kept already (Shift-click, Go to, the link menu, while the Look was open): that pane is shown, its trail its own.
+        const already = how === "tab" ? null : leafHolding(activeTab(stateRef.current).root, tool);
+        if (already) {
+          flashOn(already.id, "Already open");
+          showAddress(address, "replace");
+          return;
+        }
+        openPlace(address, how === "tab" ? { how: "tab", history: false } : { how: "pane", side: how === "bottom" ? "bottom" : undefined, history: false });
+        handTrail(cur, tool, pageTrail);
+        showAddress(address, "replace");
+      };
+      if (lookDirty.current) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>The look has changes you haven’t saved. Keeping it as a pane opens it afresh, and loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: "Discard and keep", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
     },
-    [setLook, openPlace, showAddress, trails],
+    [setLook, openPlace, showAddress, trails, flashOn, ask, handTrail],
   );
 
   // The disclaimer and welcome sit over everything: no shortcut opens a box
@@ -2080,14 +2131,22 @@ export default function PlayApp(props: Props) {
     (e: React.PointerEvent) => {
       const cur = lookRef.current;
       if (!cur) return;
+      // A pane opens the place afresh: what was typed in the Look would go without a word.
+      if (lookDirty.current) {
+        say("Save what you typed first, or press Keep.", "bad");
+        return;
+      }
       const tool = toolForAddress(lookAt(cur));
       startDrag(e, { tool }, nameOf(tool), iconFor(tool), () => {
+        const pageTrail = trails.get(LOOK_LEAF);
+        trails.delete(LOOK_LEAF);
         lookDirty.current = false;
         setLook(null);
         lookBase.current = null;
+        handTrail(cur, tool, pageTrail);
       });
     },
-    [startDrag, nameOf, setLook],
+    [startDrag, nameOf, setLook, say, trails, handTrail],
   );
 
   // ---- the tab strip: keep the current tab in view, and offer the rest when they overflow
@@ -2451,7 +2510,7 @@ export default function PlayApp(props: Props) {
               data-pop="timers"
               aria-haspopup="dialog"
               aria-expanded={menu?.kind === "timers"}
-              onClick={() => setMenu((m) => (m?.kind === "timers" ? null : { kind: "timers", ...popAt("timers") }))}
+              onClick={() => togglePop("timers")}
               title="Timers: start one, see them all"
               aria-label="Timers"
             >
@@ -2464,7 +2523,7 @@ export default function PlayApp(props: Props) {
               data-pop="worlds"
               aria-haspopup="dialog"
               aria-expanded={menu?.kind === "worlds"}
-              onClick={() => setMenu((m) => (m?.kind === "worlds" ? null : { kind: "worlds", ...popAt("worlds") }))}
+              onClick={() => togglePop("worlds")}
               title="Worlds: see them and switch"
               aria-label="Worlds"
             >
@@ -2693,6 +2752,18 @@ export default function PlayApp(props: Props) {
     );
   }
 
+  /** A game-bar button's popover: shut if open, the kept pane shown if there is one, else open under the button. */
+  function togglePop(kind: "timers" | "worlds") {
+    if (menu?.kind === kind) return setMenu(null);
+    const kept = leafHolding(tab.root, kind);
+    if (kept) {
+      setMenu(null);
+      flashOn(kept.id, "Already open");
+      return;
+    }
+    setMenu({ kind, ...popAt(kind) });
+  }
+
   /** The timers, as small clocks in the game pane's bar: finished ones first, then the soonest. A click shows them all. */
   function timerChips() {
     if (timers.timers.length === 0) return null;
@@ -2701,7 +2772,7 @@ export default function PlayApp(props: Props) {
     const more = shown.length - room;
     const openPop = (e: React.MouseEvent) => {
       e.stopPropagation();
-      setMenu((m) => (m?.kind === "timers" ? null : { kind: "timers", ...popAt("timers") }));
+      togglePop("timers");
     };
     return (
       <span className={lk.chips}>
@@ -2710,6 +2781,9 @@ export default function PlayApp(props: Props) {
             key={timer.id}
             type="button"
             data-menu-trigger
+            aria-haspopup="dialog"
+            aria-expanded={menu?.kind === "timers"}
+            aria-label={timer.done ? `Timer ${timer.name} finished` : timer.endsAt === null ? `Timer ${timer.name}, paused` : `Timer ${timer.name}, ${formatClock(secondsLeft(timer, timers.now))} left`}
             className={`${lk.chip} ${timer.done ? lk.chipDone : timer.endsAt === null ? lk.chipPaused : ""}`}
             title={timer.done ? `${timer.name} finished` : timer.endsAt === null ? `${timer.name}, paused` : `${timer.name}: ${formatClock(secondsLeft(timer, timers.now))} left`}
             onClick={openPop}
@@ -2719,7 +2793,7 @@ export default function PlayApp(props: Props) {
           </button>
         ))}
         {more > 0 && !phone ? (
-          <button type="button" data-menu-trigger className={lk.chip} title={`${more} more timer${more === 1 ? "" : "s"}`} onClick={openPop}>
+          <button type="button" data-menu-trigger aria-haspopup="dialog" aria-expanded={menu?.kind === "timers"} className={lk.chip} title={`${more} more timer${more === 1 ? "" : "s"}`} onClick={openPop}>
             +{more}
           </button>
         ) : null}
@@ -3342,7 +3416,7 @@ export default function PlayApp(props: Props) {
       {menu?.kind === "trail" ? trailMenu(menu) : null}
       {menu?.kind === "seam" ? seamMenu(menu) : null}
       {menu?.kind === "worlds" ? (
-        <div className={`${s.menu} ${lk.worldsPop}`} data-menu role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
+        <div className={`${s.menu} ${lk.worldsPop}`} data-menu data-pop-dialog tabIndex={-1} role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
           <div className={s.menuH}>Worlds</div>
           <div className={lk.worldsPopBody}>
             <WorldsPane ctx={ctx} />
@@ -3353,7 +3427,7 @@ export default function PlayApp(props: Props) {
         </div>
       ) : null}
       {menu?.kind === "timers" ? (
-        <div className={`${s.menu} ${lk.timersPop}`} data-menu role="dialog" aria-label="Timers" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
+        <div className={`${s.menu} ${lk.timersPop}`} data-menu data-pop-dialog tabIndex={-1} role="dialog" aria-label="Timers" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
           <div className={s.menuH}>Timers</div>
           <div className={lk.worldsPopBody}>
             <TimersPane ctx={ctx} />

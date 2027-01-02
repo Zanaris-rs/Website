@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// `server-only` throws outside a React Server build; the test is the server.
+vi.mock("server-only", () => ({}));
 
 import { FIND_MAX, findThings } from "./find";
 import { goItems, GROUP_TITLES, stillFound } from "./goto";

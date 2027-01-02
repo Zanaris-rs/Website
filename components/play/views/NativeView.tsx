@@ -5,7 +5,6 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { PlaceNavProvider } from "@/components/site/PlaceNav";
 import { logHref } from "@/lib/adventurer-log/href";
 import type { PlayAccount } from "@/lib/play/account";
-import { useEscape } from "@/lib/play/escape";
 import { peekTarget } from "@/lib/play/peek";
 import { linkTarget, type ViewResponse } from "@/lib/play/views";
 
@@ -167,20 +166,21 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
   // focus resting on a link to a player, an item or a monster shows a few
   // facts about it. A click still opens it; the card goes on any click,
   // scroll or Escape, and when the pointer or focus leaves the link.
-  const [peek, setPeek] = useState<{ at: PeekAt; container: Element } | null>(null);
+  const [peek, setPeek] = useState<{ at: PeekAt; container: Element; anchor: Element } | null>(null);
   // The link being waited on or shown, its timer, and its title, held off
   // while the card shows so the browser's own tooltip doesn't cover it.
-  const peeking = useRef<{ anchor: Element | null; timer: number | null; title: string | null }>({ anchor: null, timer: null, title: null });
+  // `by`: what asked for it, so a mouse moving elsewhere leaves a card the keyboard asked for.
+  const peeking = useRef<{ anchor: Element | null; timer: number | null; title: string | null; by: "mouse" | "key" }>({ anchor: null, timer: null, title: null, by: "mouse" });
 
   function hidePeek() {
     const now = peeking.current;
     if (now.timer !== null) window.clearTimeout(now.timer);
     if (now.anchor && now.title !== null) now.anchor.setAttribute("title", now.title);
-    peeking.current = { anchor: null, timer: null, title: null };
+    peeking.current = { anchor: null, timer: null, title: null, by: "mouse" };
     setPeek(null);
   }
 
-  function armPeek(a: Element, root: HTMLElement) {
+  function armPeek(a: Element, root: HTMLElement, by: "mouse" | "key") {
     if (peeking.current.anchor === a) return;
     hidePeek();
     const target = linkTarget(a.getAttribute("href") ?? "", ctx.address, window.location.origin);
@@ -191,13 +191,12 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
       const { left, top, right, bottom } = a.getBoundingClientRect();
       const title = a.getAttribute("title");
       if (title !== null) a.removeAttribute("title");
-      peeking.current = { anchor: a, timer: null, title };
-      setPeek({ at: { address, rect: { left, top, right, bottom } }, container: root.closest("[data-play-app]") ?? document.body });
+      peeking.current = { anchor: a, timer: null, title, by };
+      setPeek({ at: { address, rect: { left, top, right, bottom } }, container: root.closest("[data-play-app]") ?? document.body, anchor: a });
     }, PEEK_DELAY);
-    peeking.current = { anchor: a, timer, title: null };
+    peeking.current = { anchor: a, timer, title: null, by };
   }
 
-  useEscape(peek !== null, hidePeek, { returnFocus: false });
   const onAway = useEffectEvent(() => hidePeek());
   useEffect(() => {
     if (peek === null) return;
@@ -252,13 +251,13 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
       onPointerOver={(e) => {
         if (e.pointerType !== "mouse") return;
         const a = (e.target as Element).closest?.("a[href]");
-        if (a && e.currentTarget.contains(a)) armPeek(a, e.currentTarget);
+        if (a && e.currentTarget.contains(a)) armPeek(a, e.currentTarget, "mouse");
         // What was under the pointer may have been drawn again without it.
-        else if (peeking.current.anchor && !peeking.current.anchor.contains(e.target as Node)) hidePeek();
+        else if (peeking.current.by === "mouse" && peeking.current.anchor && !peeking.current.anchor.contains(e.target as Node)) hidePeek();
       }}
       onPointerOut={(e) => {
         const anchor = peeking.current.anchor;
-        if (e.pointerType !== "mouse" || !anchor) return;
+        if (e.pointerType !== "mouse" || !anchor || peeking.current.by !== "mouse") return;
         if (e.relatedTarget instanceof Node && anchor.contains(e.relatedTarget)) return;
         hidePeek();
       }}
@@ -266,7 +265,7 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
       onFocus={(e) => {
         const a = (e.target as Element).closest?.("a[href]");
         // The keyboard's focus only: a click focuses the link too, and goes.
-        if (a && e.currentTarget.contains(a) && a.matches(":focus-visible")) armPeek(a, e.currentTarget);
+        if (a && e.currentTarget.contains(a) && a.matches(":focus-visible")) armPeek(a, e.currentTarget, "key");
       }}
       onBlur={(e) => {
         const anchor = peeking.current.anchor;
@@ -312,7 +311,7 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
       }}
     >
       {children}
-      {peek ? <Peek at={peek.at} container={peek.container} /> : null}
+      {peek ? <Peek key={peek.at.address} at={peek.at} container={peek.container} anchor={peek.anchor} onClose={hidePeek} /> : null}
     </div>
   );
 }

@@ -67,11 +67,6 @@ export type Settings = {
   readonly world: number;
   readonly nick: string;
   readonly sound: boolean;
-  /**
-   * Where a link clicked in a pane opens: the pane showing that kind of place
-   * if one is open, else that pane (`match`); always that pane, which moves on
-   * and whose back arrow returns (`here`); or a new pane beside it (`pane`).
-   */
 };
 
 // ---------------------------------------------------------------- You / Welcome
