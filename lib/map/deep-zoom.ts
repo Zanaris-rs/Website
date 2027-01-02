@@ -2,14 +2,18 @@
  * The deep-zoom world map (`/atlas`): its tile pyramid's shape and address,
  * and game coordinates to Leaflet's and back. Pure.
  *
- * The tiles are drawn by `scripts/worldmap/pyramid.ts` and served from the
- * CDN under `map/<version>/`. `deep-zoom.json` names the version published;
- * `npm run map:tiles` writes it. `NEXT_PUBLIC_MAP_TILES` overrides the whole
- * base, for trying tiles served from this machine.
+ * The tiles are drawn by `scripts/worldmap/pyramid.ts` and served from
+ * `TILE_HOST` (`./tile-host.ts`) under `map/<version>/`. `deep-zoom.json`
+ * names the version published; `npm run map:tiles` writes it.
+ * `NEXT_PUBLIC_MAP_TILES` overrides the whole base, for trying tiles served
+ * from this machine.
  */
 
 import published from "./deep-zoom.json";
 import { AREAS, areaOf } from "./areas";
+import { TILE_HOST } from "./tile-host";
+
+export { TILE_HOST };
 
 export const TILE = 256;
 /** At zoom z a game tile is 2^z pixels. */
@@ -24,12 +28,10 @@ export const MAP_SHEETS = ["surface", "underground", "elsewhere"] as const;
 
 export type TileMeta = { version: string; tiles: number; bytes: number };
 
-export const CDN_BASE = "https://cdn.zanaris.rs";
-
 /** Where a version's tiles are; null when none is published. */
 export function tileBase(override = process.env.NEXT_PUBLIC_MAP_TILES, version: string | null = published.version): string | null {
   if (override) return override.replace(/\/+$/, "");
-  return version ? `${CDN_BASE}/map/${version}` : null;
+  return version ? `${TILE_HOST}/map/${version}` : null;
 }
 
 export function tileTemplate(base: string, sheet: number): string {
