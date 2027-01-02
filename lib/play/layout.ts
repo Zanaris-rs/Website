@@ -64,6 +64,7 @@ import {
   prependColumn,
   readNode,
   setContent,
+  setPages,
   setFraction,
   split,
   stackBelow,
@@ -266,13 +267,24 @@ export function whereWouldOpen(state: State, tool: ToolId, size: Size): Placemen
 
 export type Opened = { readonly state: State; readonly placement: Placement; readonly leafId: string | null };
 
+/**
+ * A tool this tab already holds, shown: it may be one of a pane's pages,
+ * open behind another, and "already open" means the player should see it.
+ */
+function showHeld(state: State, leafId: string, tool: ToolId): State {
+  const tab = activeTab(state);
+  const held = findLeaf(tab.root, leafId);
+  if (!held || held.content === tool) return state;
+  return replaceRoot(state, tab.id, setContent(tab.root, leafId, tool));
+}
+
 /** Opens `tool` in the active tab where `whereWouldOpen` says. Never replaces anything. */
 export function openTool(state: State, tool: ToolId, size: Size): Opened {
   const placement = whereWouldOpen(state, tool, size);
   const tab = activeTab(state);
   switch (placement.kind) {
     case "already":
-      return { state, placement, leafId: placement.leafId };
+      return { state: showHeld(state, placement.leafId, tool), placement, leafId: placement.leafId };
     case "fill":
       return { state: replaceRoot(state, tab.id, setContent(tab.root, placement.leafId, tool)), placement, leafId: placement.leafId };
     case "below": {
@@ -316,7 +328,7 @@ export function isPlace(content: Content): boolean {
 export function openBeside(state: State, tool: ToolId, size: Size, opts: { side?: "right" | "bottom"; near?: string } = {}): Opened {
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
-  if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
+  if (open) return { state: showHeld(state, open.id, tool), placement: { kind: "already", leafId: open.id }, leafId: open.id };
   const empty = leafHolding(tab.root, "empty");
   if (empty && !opts.side) return { state: replaceRoot(state, tab.id, setContent(tab.root, empty.id, tool)), placement: { kind: "fill", leafId: empty.id }, leafId: empty.id };
 
@@ -424,7 +436,7 @@ export function openAddress(state: State, address: string, size: Size, opts: { i
   const tool = toolForAddress(address);
   const tab = activeTab(state);
   const open = leafHolding(tab.root, tool);
-  if (open) return { state, placement: { kind: "already", leafId: open.id }, leafId: open.id };
+  if (open) return { state: showHeld(state, open.id, tool), placement: { kind: "already", leafId: open.id }, leafId: open.id };
   const fill = (l: Leaf): Opened => ({ state: replaceRoot(state, tab.id, setContent(tab.root, l.id, tool)), placement: { kind: "fill", leafId: l.id }, leafId: l.id });
   const into = opts.into ? findLeaf(tab.root, opts.into) : null;
   if (into && into.content !== "game") return fill(into);
@@ -502,7 +514,7 @@ export function fillPane(state: State, leafId: string, tool: ToolId): State {
   const target = findLeaf(tab.root, leafId);
   if (!target || target.content !== "empty") return state;
   const open = leafHolding(tab.root, tool);
-  if (open) return replaceRoot(state, tab.id, closePane(swapPanes(tab.root, open.id, leafId), leafId));
+  if (open) return showHeld(replaceRoot(state, tab.id, closePane(swapPanes(tab.root, open.id, leafId), leafId)), open.id, tool);
   return replaceRoot(state, tab.id, setContent(tab.root, leafId, tool));
 }
 
@@ -517,7 +529,7 @@ export function closeLeaf(state: State, leafId: string): State {
 }
 
 /** A closed pane, remembered so the close can be undone after other changes: what it held and what it sat beside. */
-export type Closed = { readonly tabId: string; readonly content: ToolId | "empty"; readonly beside: string; readonly side: Side; /** Its share of what it and its neighbour held together. */ readonly share: number };
+export type Closed = { readonly tabId: string; readonly content: ToolId | "empty"; /** Its pages, when it held several. */ readonly pages?: readonly ToolId[]; readonly beside: string; readonly side: Side; /** Its share of what it and its neighbour held together. */ readonly share: number };
 
 export function closedFrom(state: State, leafId: string): Closed | null {
   const tab = activeTab(state);
@@ -529,7 +541,8 @@ export function closedFrom(state: State, leafId: string): Closed | null {
   const beside = parent.children[before ? at - 1 : at + 1].id;
   const side: Side = parent.axis === "x" ? (before ? "right" : "left") : before ? "bottom" : "top";
   const pair = parent.fractions[at] + parent.fractions[before ? at - 1 : at + 1];
-  return { tabId: tab.id, content: target.content, beside, side, share: parent.fractions[at] / pair };
+  const pages = target.pages && target.pages.length > 1 ? target.pages : undefined;
+  return { tabId: tab.id, content: target.content, ...(pages ? { pages } : {}), beside, side, share: parent.fractions[at] / pair };
 }
 
 /**
@@ -546,7 +559,12 @@ export function reopen(state: State, closed: Closed, size: Size): { state: State
   if (nodeIds(tab.root).includes(closed.beside)) {
     const { ids, state: next } = take(shown, 2);
     const leafId = `p${ids[0]}`;
-    const root = insertNear(tab.root, closed.beside, closed.side, { leafId, splitId: `s${ids[1]}` }, closed.content, closed.share);
+    let root = insertNear(tab.root, closed.beside, closed.side, { leafId, splitId: `s${ids[1]}` }, closed.content, closed.share);
+    // Its other pages too, those this tab hasn't opened since.
+    if (closed.pages && closed.content !== "empty") {
+      const back = closed.pages.filter((p) => p === closed.content || !leafHolding(tab.root, p));
+      root = setPages(root, leafId, closed.content, back);
+    }
     return { state: replaceRoot(next, tab.id, root), leafId };
   }
   if (closed.content === "empty") return { state: shown, leafId: null };
@@ -688,9 +706,11 @@ export function dropOn(state: State, source: DragSource, to: string, zone: Zone)
   const tab = activeTab(state);
   const fromId = sourceLeaf(tab.root, source);
   if (fromId) {
-    if (zone === "centre") return { state: replaceRoot(state, tab.id, swapPanes(tab.root, fromId, to)), leafId: fromId };
+    // A tool from the bar that a pane holds as a page brings that pane, showing it.
+    const shown = (s: State) => ("tool" in source ? showHeld(s, fromId, source.tool) : s);
+    if (zone === "centre") return { state: shown(replaceRoot(state, tab.id, swapPanes(tab.root, fromId, to))), leafId: fromId };
     const { ids, state: next } = take(state, 1);
-    return { state: replaceRoot(next, tab.id, movePane(tab.root, fromId, to, zone, `s${ids[0]}`)), leafId: fromId };
+    return { state: shown(replaceRoot(next, tab.id, movePane(tab.root, fromId, to, zone, `s${ids[0]}`))), leafId: fromId };
   }
   const tool = (source as { tool: ToolId }).tool;
   if (zone === "centre") return { state: replaceRoot(state, tab.id, setContent(tab.root, to, tool)), leafId: to };

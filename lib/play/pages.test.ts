@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { activeTab, initialState, restore, specOf, store, type State } from "./layout";
+import { activeTab, closedFrom, closeLeaf, duplicateTab, initialState, openBeside, openTool, reopen, restore, specOf, store, type State } from "./layout";
 import { PAGES_MAX, closeOtherPages, closePage, movePage, nudgePage, openPage, pageKey, pageKind, pageToPane, readingPane, showPage } from "./pages";
 import type { ToolId } from "./tools";
 import { findLeaf, leafHolding, leaves, type Leaf } from "./tree";
@@ -135,7 +135,7 @@ describe("a pane's pages", () => {
     expect(findLeaf(activeTab(out.state).root, "p90")?.content).toBe(BOMB);
     expect(findLeaf(activeTab(out.state).root, id)?.pages).toEqual(["community", DRAGON]);
     const chat = leafHolding(activeTab(s).root, "chat")!;
-    expect(movePage(s, id, BOMB, chat.id, "centre", { leafId: "p90", splitId: "s91" })?.leafId).toBe(chat.id);
+    expect(movePage(s, id, BOMB, chat.id, "centre", { leafId: "p90", splitId: "s91" })).toBeNull();
     expect(movePage(s, id, BOMB, id, "centre", { leafId: "p90", splitId: "s91" })).toBeNull();
   });
 
@@ -174,5 +174,35 @@ describe("a page's kind and key", () => {
     expect(pageKind("chat")).toBe("chat");
     expect(pageKind(page("/adventurer/zezima"), "zezima")).toBe("your-log");
     expect(pageKey("p3", DRAGON)).toBe(pageKey("p3", "quests"));
+  });
+});
+
+describe("pages and the rest of the layout", () => {
+  const two = () => openPage(initialState(), "quests", SIZE).state;
+
+  it("keeps a pane's pages when its tab is duplicated", () => {
+    const a = two();
+    const b = duplicateTab(a, activeTab(a).id);
+    expect(activeTab(b).id).not.toBe(activeTab(a).id);
+    const l = leaves(activeTab(b).root).find((x) => x.pages);
+    expect(l?.pages).toEqual(["community", "quests"]);
+    expect(l?.content).toBe("quests");
+  });
+
+  it("shows a page held behind another when it is opened again any other way", () => {
+    const a = two();
+    expect(openTool(a, "community", SIZE).placement.kind).toBe("already");
+    expect(paneOf(openTool(a, "community", SIZE).state, "community").content).toBe("community");
+    expect(paneOf(openBeside(a, "community", SIZE).state, "community").content).toBe("community");
+  });
+
+  it("brings every page back when a closed pane is undone", () => {
+    const a = two();
+    const id = paneOf(a, "quests").id;
+    const closed = closedFrom(a, id)!;
+    const gone = closeLeaf(a, id);
+    expect(leafHolding(activeTab(gone).root, "quests")).toBeNull();
+    const back = reopen(gone, closed, SIZE);
+    expect(findLeaf(activeTab(back.state).root, back.leafId!)?.pages).toEqual(["community", "quests"]);
   });
 });

@@ -74,14 +74,14 @@ import {
   tabById,
   toolInNewTab,
 } from "@/lib/play/layout";
-import { closeOtherPages, closePage, movePage, nudgePage, openPage, pageKey, pageKind, pageToPane, showPage } from "@/lib/play/pages";
+import { closeOtherPages, closePage, movePage, nudgePage, openPage, pageKey, pageKind, pageToPane, showPage, withRoot } from "@/lib/play/pages";
 import FloatWindow from "./FloatWindow";
 import lk from "./Pop.module.css";
 import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
 import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail } from "@/lib/play/views";
-import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
+import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, setPages, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
 import { HOME_WORLD, HOME_WORLD_ID, homeWorldAction, homeWorldNote, kitBridge } from "@/lib/play/kit";
@@ -249,6 +249,23 @@ function subscribeShrink(onChange: () => void) {
  * the worlds and the timers pop up from the game pane's bar. Each can be put
  * in a pane from there.
  */
+/** Pages with a form typed in and not saved, as `pane|page`: whether one is. */
+const isDirtyIn = (dirty: ReadonlySet<string>, leafId: string, page: Content | undefined) => page !== undefined && dirty.has(`${leafId}|${page}`);
+/** Forgets one page's unsaved changes, or all of a pane's. */
+function clearDirtyIn(dirty: Set<string>, leafId: string, page?: Content) {
+  if (page !== undefined) dirty.delete(`${leafId}|${page}`);
+  else for (const k of [...dirty]) if (k.startsWith(`${leafId}|`)) dirty.delete(k);
+}
+/** The pages of a pane with unsaved changes, among `pages`. */
+const dirtyPagesIn = (dirty: ReadonlySet<string>, leafId: string, pages: readonly Content[]) =>
+  pages.filter((p) => dirty.has(`${leafId}|${p}`));
+
+/** A trail written under `to`, and gone from `from` when a page's kind changed in place. */
+function rekey<T>(ts: Readonly<Record<string, T>>, from: string, to: string, value: T): Record<string, T> {
+  const next = { ...ts, [to]: value };
+  if (from !== to) delete next[from];
+  return next;
+}
 const POP_TOOLS: ReadonlySet<ToolId> = new Set<ToolId>(["settings", "timers", "worlds"]);
 /** The popovers' width. */
 const POP_W = 360;
@@ -426,7 +443,8 @@ export default function PlayApp(props: Props) {
    * showed then: a link asks before replacing one. An entry whose pane has
    * since shown something else counts for nothing.
    */
-  const dirty = useRef(new Map<string, string>());
+  /** Pages with a form typed in and not saved: `pane|page`, so each page of a pane keeps its own. */
+  const dirty = useRef(new Set<string>());
   const flashOn = useCallback((leafId: string | null | undefined, label: string, quiet?: boolean) => {
     if (!leafId) return;
     used.current[leafId] = ++useSeq.current;
@@ -1029,6 +1047,22 @@ export default function PlayApp(props: Props) {
 
   /** Where a pane's page keeps its back and forward: its pane and kind (`pageKey`), or the pane for the game and its helpers. */
   const you = account?.username ?? null;
+  /**
+   * A pane's pages as React children: keyed by kind (so a page moving on
+   * stays mounted), and in a fixed order, so reordering the tabs never moves
+   * a framed page in the document, which would reload it.
+   */
+  const pageBodies = (pages: readonly ToolId[]) => {
+    const seen = new Map<string, number>();
+    return pages
+      .map((p) => {
+        const kind = pageKind(p, you);
+        const n = seen.get(kind) ?? 0;
+        seen.set(kind, n + 1);
+        return { p, key: n ? `${kind}#${n}` : kind };
+      })
+      .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  };
   const keyOf = useCallback((leafId: string, content: Content) => (content === "game" || content === "empty" ? leafId : pageKey(leafId, content, you)), [you]);
 
   /** Opens `tool` in a tab of its own: asked for, or when this tab has no room for another pane. */
@@ -1063,7 +1097,7 @@ export default function PlayApp(props: Props) {
       // A pane with a form typed in and not saved is never replaced unasked.
       const replacing = r.placement.kind === "fill" ? r.leafId : null;
       const held = replacing ? findLeaf(activeTab(before).root, replacing)?.content : undefined;
-      if (replacing && held !== undefined && dirty.current.get(replacing) === held) {
+      if (replacing && held !== undefined && isDirtyIn(dirty.current, replacing, held)) {
         const heldName = held !== "game" && held !== "empty" ? nameOf(held) : "that pane";
         const toName = nameOf(toolForAddress(address));
         ask({
@@ -1080,7 +1114,7 @@ export default function PlayApp(props: Props) {
               label: "Discard and open",
               tone: "red",
               run: () => {
-                dirty.current.delete(replacing);
+                clearDirtyIn(dirty.current, replacing, held);
                 openAgain.current(address, opts);
               },
             },
@@ -1094,18 +1128,28 @@ export default function PlayApp(props: Props) {
         return;
       }
       const leafId = r.leafId;
+      let after = r.state;
       if (r.placement.kind === "fill" && leafId) {
-        const was = findLeaf(activeTab(before).root, leafId)?.content;
+        const l = findLeaf(activeTab(before).root, leafId);
+        const was = l?.content;
+        const newTool = toolForAddress(address);
         const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
-        const to = addressOfTool(toolForAddress(address));
-        if (from && to && from !== to) {
-          const k = keyOf(leafId, toolForAddress(address));
-          setViewTrails((t) => ({ ...t, [k]: pushTrail(t[k], from, to) }));
+        const to = addressOfTool(newTool);
+        const fromKey = was ? keyOf(leafId, was) : leafId;
+        const toKey = keyOf(leafId, newTool);
+        // One page of a kind in a pane: another of the new page's kind gives way to it.
+        const you = accountRef.current?.username ?? null;
+        const twin = l?.pages?.find((p) => p !== was && p !== newTool && pageKind(p, you) === pageKind(newTool, you));
+        if (twin) {
+          const root = activeTab(after).root;
+          const held = findLeaf(root, leafId);
+          if (held?.pages) after = withRoot(after, setPages(root, leafId, newTool, held.pages.filter((p) => p !== twin)));
         }
+        if (from && to && from !== to) setViewTrails((t) => rekey(t, fromKey, toKey, pushTrail(t[fromKey], from, to)));
+        clearDirtyIn(dirty.current, leafId, was);
       }
-      if (leafId && r.placement.kind === "fill") dirty.current.delete(leafId);
-      stateRef.current = r.state;
-      setState(r.state);
+      stateRef.current = after;
+      setState(after);
       // A link that moved its own pane on needs no flash: the pane changing is
       // the sign, where you are looking. One that changed another pane of its
       // kind glows softly there.
@@ -1142,7 +1186,7 @@ export default function PlayApp(props: Props) {
         used: { ...used.current },
         you,
         behind: opts.behind,
-        keep: (leafId, page) => dirty.current.get(leafId) === page,
+        keep: (leafId, page) => isDirtyIn(dirty.current, leafId, page),
       });
       const address = addressOfTool(tool);
       if (r.how === "full") {
@@ -1155,7 +1199,7 @@ export default function PlayApp(props: Props) {
         const l = findLeaf(activeTab(before).root, leafId);
         const kind = pageKind(tool, you);
         const was = l ? (l.pages ?? [l.content]).find((p): p is ToolId => p !== "game" && p !== "empty" && pageKind(p, you) === kind) : undefined;
-        if (was && dirty.current.get(leafId) === was) {
+        if (was && isDirtyIn(dirty.current, leafId, was)) {
           ask({
             title: "Discard your changes?",
             body: (
@@ -1170,7 +1214,7 @@ export default function PlayApp(props: Props) {
                 label: "Discard and open",
                 tone: "red",
                 run: () => {
-                  dirty.current.delete(leafId);
+                  clearDirtyIn(dirty.current, leafId, was);
                   openPageAgain.current(tool, opts);
                 },
               },
@@ -1233,13 +1277,14 @@ export default function PlayApp(props: Props) {
       if (next === before) return;
       const was = findLeaf(activeTab(before).root, leafId)?.content;
       const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
+      const fromKey = was ? keyOf(leafId, was) : leafId;
       const k = keyOf(leafId, toolForAddress(address));
       setViewTrails((ts) => {
-        const t = ts[k];
+        const t = ts[fromKey];
         if (!t || t.stack[t.at] !== from) return ts;
         // In the form the pane's content gives back, so `trailAt` still knows it.
         const shown = addressOfTool(toolForAddress(address)) ?? address;
-        return { ...ts, [k]: { stack: t.stack.map((a, i) => (i === t.at ? shown : a)), at: t.at } };
+        return rekey<ViewTrail>(ts, fromKey, k, { stack: t.stack.map((a, i) => (i === t.at ? shown : a)), at: t.at });
       });
       stateRef.current = next;
       setState(next);
@@ -1265,7 +1310,8 @@ export default function PlayApp(props: Props) {
       }
       stateRef.current = next;
       setState(next);
-      setViewTrails((ts) => ({ ...ts, [k]: { ...t, at } }));
+      const k2 = keyOf(leafId, tool);
+      setViewTrails((ts) => rekey(ts, k, k2, { ...t, at }));
       showAddress(t.stack[at], "replace");
     },
     [viewTrails, setState, flashOn, showAddress, keyOf],
@@ -1399,7 +1445,7 @@ export default function PlayApp(props: Props) {
         // pressed) has nothing unsaved any more.
         () => {
           const last = Object.entries(used.current).sort((a, b) => b[1] - a[1])[0];
-          if (last) dirty.current.delete(last[0]);
+          if (last) clearDirtyIn(dirty.current, last[0], findLeaf(activeTab(stateRef.current).root, last[0])?.content);
         },
       ),
     [],
@@ -1425,11 +1471,11 @@ export default function PlayApp(props: Props) {
       const content = id ? findLeaf(activeTab(stateRef.current).root, id)?.content : undefined;
       const at = content && content !== "game" && content !== "empty" ? addressOfTool(content) : null;
       const kind = at === null ? null : viewOf(at)?.kind;
-      if (id && content && kind && EDITING_KINDS.has(kind)) dirty.current.set(id, content);
+      if (id && content && kind && EDITING_KINDS.has(kind)) dirty.current.add(`${id}|${content}`);
     };
     const onSubmit = (e: Event) => {
       const id = leafOfEl(e.target);
-      if (id) dirty.current.delete(id);
+      if (id) clearDirtyIn(dirty.current, id, findLeaf(activeTab(stateRef.current).root, id)?.content);
     };
     root.addEventListener("pointerdown", onPress, true);
     root.addEventListener("input", onInput, true);
@@ -1505,11 +1551,52 @@ export default function PlayApp(props: Props) {
     [setState, say],
   );
 
+  const closeAgain = useRef<(leafId: string) => void>(() => {});
+  /**
+   * Runs `run` at once, or first asks when any of `pages` in the pane has
+   * changes not saved: closing or moving a page loses what was typed in it.
+   */
+  const guardLose = useCallback(
+    (leafId: string, pages: readonly Content[], run: () => void) => {
+      const lost = dirtyPagesIn(dirty.current, leafId, pages);
+      if (lost.length === 0) {
+        run();
+        return;
+      }
+      const names = lost.map((p) => (p === "game" || p === "empty" ? p : nameOf(p)));
+      ask({
+        title: "Discard your changes?",
+        body: (
+          <p>
+            <b>{names.join(", ")}</b> {lost.length === 1 ? "has" : "have"} changes you haven’t saved. This loses them.
+          </p>
+        ),
+        actions: [
+          { label: "Keep editing", tone: "quiet", run: () => flashOn(leafId, "Unsaved", true) },
+          {
+            label: "Discard",
+            tone: "red",
+            run: () => {
+              for (const p of lost) clearDirtyIn(dirty.current, leafId, p);
+              run();
+            },
+          },
+        ],
+      });
+    },
+    [ask, nameOf, flashOn],
+  );
+
   const closeThis = useCallback(
     (leafId: string) => {
       setMenu(null);
       const target = findLeaf(tab.root, leafId);
       if (!target || target.content === "game") return;
+      const unsaved = dirtyPagesIn(dirty.current, leafId, target.pages ?? [target.content]);
+      if (unsaved.length > 0) {
+        guardLose(leafId, unsaved, () => closeAgain.current(leafId));
+        return;
+      }
       const closed = closedFrom(state, leafId);
       setState(closeLeaf(state, leafId));
       if (target.content !== "empty" && closed) {
@@ -1526,8 +1613,11 @@ export default function PlayApp(props: Props) {
         });
       }
     },
-    [tab.root, state, setState, say, nameOf, sizeNow, flashOn],
+    [tab.root, state, setState, say, nameOf, sizeNow, flashOn, guardLose],
   );
+  useEffect(() => {
+    closeAgain.current = closeThis;
+  });
 
   /** Closes one page of a pane; its only page closes the pane, with Undo. */
   const closePageOf = useCallback(
@@ -1536,11 +1626,12 @@ export default function PlayApp(props: Props) {
       const go = () => {
         const next = closePage(stateRef.current, leafId, tool);
         if (next === null) {
+          clearDirtyIn(dirty.current, leafId, tool);
           closeThis(leafId);
           return;
         }
         const before = stateRef.current;
-        dirty.current.delete(leafId);
+        clearDirtyIn(dirty.current, leafId, tool);
         stateRef.current = next;
         setState(next);
         const shown = findLeaf(activeTab(next).root, leafId)?.content;
@@ -1554,7 +1645,7 @@ export default function PlayApp(props: Props) {
           else openPageAgain.current(tool, { history: false });
         });
       };
-      if (dirty.current.get(leafId) === tool) {
+      if (isDirtyIn(dirty.current, leafId, tool)) {
         ask({
           title: "Discard your changes?",
           body: <p>This page has changes you haven’t saved. Closing it loses them.</p>,
@@ -1589,32 +1680,46 @@ export default function PlayApp(props: Props) {
   const pageOut = useCallback(
     (leafId: string, tool: ToolId) => {
       setMenu(null);
-      const r = pageToPane(stateRef.current, leafId, tool, sizeNow());
-      if (!r || !r.leafId) {
-        say("No room for another pane here: drag the tab to a pane’s edge, or move it to a new tab.", "bad");
-        return;
-      }
-      const from = keyOf(leafId, tool);
-      const to = keyOf(r.leafId, tool);
-      setViewTrails((ts) => (ts[from] ? { ...ts, [to]: ts[from] } : ts));
-      stateRef.current = r.state;
-      setState(r.state);
-      flashOn(r.leafId, "Moved here");
+      guardLose(leafId, [tool], () => {
+        const r = pageToPane(stateRef.current, leafId, tool, sizeNow());
+        if (!r || !r.leafId) {
+          say("No room for another pane here: drag the tab to a pane’s edge, or move it to a new tab.", "bad");
+          return;
+        }
+        const from = keyOf(leafId, tool);
+        const to = keyOf(r.leafId, tool);
+        setViewTrails((ts) => (ts[from] ? rekey(ts, from, to, ts[from]) : ts));
+        stateRef.current = r.state;
+        setState(r.state);
+        flashOn(r.leafId, "Moved here");
+      });
     },
-    [sizeNow, say, keyOf, setState, flashOn],
+    [sizeNow, say, keyOf, setState, flashOn, guardLose],
+  );
+
+  /** Closes every page of a pane but one, asking first for any with changes not saved. */
+  const closeOthersOf = useCallback(
+    (leafId: string, tool: ToolId) => {
+      setMenu(null);
+      const l = findLeaf(activeTab(stateRef.current).root, leafId);
+      guardLose(leafId, (l?.pages ?? []).filter((p) => p !== tool), () => setState((st) => closeOtherPages(st, leafId, tool)));
+    },
+    [guardLose, setState],
   );
 
   /** A page out of its pane and into a tab of its own. */
   const pageToTab = useCallback(
     (leafId: string, tool: ToolId) => {
       setMenu(null);
-      const closed = closePage(stateRef.current, leafId, tool);
-      if (!closed) return;
-      stateRef.current = closed;
-      setState(closed);
-      openInNewTab(tool, false);
+      guardLose(leafId, [tool], () => {
+        const closed = closePage(stateRef.current, leafId, tool);
+        if (!closed) return;
+        stateRef.current = closed;
+        setState(closed);
+        openInNewTab(tool, false);
+      });
     },
-    [setState, openInNewTab],
+    [setState, openInNewTab, guardLose],
   );
 
   const requestCloseGame = useCallback(() => {
@@ -2050,7 +2155,10 @@ export default function PlayApp(props: Props) {
           if (page.leafId === leafId && zone === "centre") return { leafId, zone, ghost: null };
           const after = movePage(st, page.leafId, page.tool, leafId, zone, { leafId: "p0", splitId: "s0" });
           const there = findLeaf(activeTab(st).root, leafId);
-          if (!after || !there) return { leafId, zone, ghost: { box: boxOf(r), label: "Not on the game", tone: "no" } };
+          if (!after || !there) {
+            const label = there?.content === "game" ? "Not on the game" : `Not in ${nameOf(there?.content ?? "empty")}: drop on an edge for a pane of its own`;
+            return { leafId, zone, ghost: { box: boxOf(r), label, tone: "no" } };
+          }
           const ok = gameFitsAfter(st, after.state, sizeNow());
           let box = boxOf(r);
           const root = rootRef.current?.getBoundingClientRect();
@@ -2136,18 +2244,21 @@ export default function PlayApp(props: Props) {
         setGhost(null);
         if (!commit || !target || !target.ghost || target.ghost.tone === "no") return;
         if (page) {
-          const st = stateRef.current;
-          const ids = { leafId: `p${st.nextId}`, splitId: `s${st.nextId + 1}` };
-          const moved = movePage(st, page.leafId, page.tool, target.leafId, target.zone, ids);
-          if (!moved) return;
-          const next = { ...moved.state, nextId: st.nextId + 2 };
-          // Its own back and forward go with it.
-          const from = keyOf(page.leafId, page.tool);
-          const to = keyOf(moved.leafId, page.tool);
-          if (from !== to) setViewTrails((ts) => (ts[from] ? { ...ts, [to]: ts[from] } : ts));
-          stateRef.current = next;
-          setState(next);
-          flashOn(moved.leafId, "Moved here");
+          const { leafId: to0, zone } = target;
+          guardLose(page.leafId, [page.tool], () => {
+            const st = stateRef.current;
+            const ids = { leafId: `p${st.nextId}`, splitId: `s${st.nextId + 1}` };
+            const moved = movePage(st, page.leafId, page.tool, to0, zone, ids, (p) => isDirtyIn(dirty.current, to0, p));
+            if (!moved) return;
+            const next = { ...moved.state, nextId: st.nextId + 2 };
+            // Its own back and forward go with it.
+            const from = keyOf(page.leafId, page.tool);
+            const to = keyOf(moved.leafId, page.tool);
+            if (from !== to) setViewTrails((ts) => (ts[from] ? rekey(ts, from, to, ts[from]) : ts));
+            stateRef.current = next;
+            setState(next);
+            flashOn(moved.leafId, "Moved here");
+          });
           return;
         }
         const result = dropOn(stateRef.current, source, target.leafId, target.zone);
@@ -2170,7 +2281,7 @@ export default function PlayApp(props: Props) {
       window.addEventListener("pointercancel", onCancel);
       window.addEventListener("keydown", onKey, true);
     },
-    [hitTest, setState, flashOn, keyOf],
+    [hitTest, setState, flashOn, keyOf, guardLose],
   );
 
 
@@ -2190,6 +2301,15 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [state.active, state.tabs.length]);
+  // A page newly shown scrolls its tab into view; a strip the player scrolled stays put otherwise.
+  const shownPages = useRef(new Map<string, Content>());
+  useEffect(() => {
+    for (const l of leaves(tab.root)) {
+      if (!l.pages || shownPages.current.get(l.id) === l.content) continue;
+      shownPages.current.set(l.id, l.content);
+      document.querySelector(`[data-strip="${l.id}"] [aria-selected="true"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, [tab.root]);
 
   const ctx: PlayCtx = {
     say: (text: React.ReactNode) => say(text),
@@ -2609,7 +2729,7 @@ export default function PlayApp(props: Props) {
         pages ? (
           <>
             <span className={s.grip} aria-hidden><I.Grip /></span>
-            <div className={s.pageTabs} role="tablist" aria-label="Pages in this pane" onWheel={(e) => {
+            <div className={s.pageTabs} role="tablist" aria-label="Pages in this pane" data-strip={leaf.id} onWheel={(e) => {
               // A mouse wheel scrolls a strip of tabs too wide for its pane sideways.
               if (e.deltaY !== 0 && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) e.currentTarget.scrollLeft += e.deltaY;
             }}>
@@ -2625,7 +2745,6 @@ export default function PlayApp(props: Props) {
                     className={s.pageTab}
                     data-open={menu?.kind === "page" && menu.leafId === leaf.id && menu.tool === p ? true : undefined}
                     title={`${label} · drag out to put it beside · middle-click closes · right-click for more`}
-                    ref={on ? (el) => el?.scrollIntoView({ block: "nearest", inline: "nearest" }) : undefined}
                     onClick={() => {
                       if (justDragged.current) return;
                       showPageOf(leaf.id, p);
@@ -2706,14 +2825,13 @@ export default function PlayApp(props: Props) {
           </>
         )
       } headerProps={headerProps}>
-        {pages
-          ? pages.map((p) => (
-              // Every page stays mounted, the one shown drawn: a form keeps its typing, a list its place.
-              <div key={pageKind(p, account?.username ?? null)} className={s.pageBody} hidden={p !== c || undefined}>
-                {renderTool(p, leaf.id)}
-              </div>
-            ))
-          : renderTool(c, leaf.id)}
+        {pageBodies(pages ?? [c as ToolId]).map(({ p, key }) => (
+          // Every page stays mounted, the one shown drawn: a form keeps its typing, a list its place.
+          // One page or several, the same shape, so gaining a second page never remounts the first.
+          <div key={key} className={s.pageBody} hidden={p !== c || undefined}>
+            {renderTool(p, leaf.id)}
+          </div>
+        ))}
       </Pane>
     );
   }
@@ -2990,10 +3108,7 @@ export default function PlayApp(props: Props) {
         <MenuItem
           icon={<I.CloseLine />}
           label="Close the other pages"
-          onClick={() => {
-            setMenu(null);
-            setState((st) => closeOtherPages(st, m.leafId, m.tool));
-          }}
+          onClick={() => closeOthersOf(m.leafId, m.tool)}
         />
       </div>
     );

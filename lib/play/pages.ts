@@ -52,7 +52,7 @@ export function pageKey(leafId: string, tool: ToolId, you?: string | null): stri
   return `${leafId}:${pageKind(tool, you)}`;
 }
 
-function withRoot(state: State, root: Node): State {
+export function withRoot(state: State, root: Node): State {
   const tab = activeTab(state);
   return root === tab.root ? state : { ...state, tabs: state.tabs.map((t) => (t.id === tab.id ? { ...t, root } : t)) };
 }
@@ -209,6 +209,7 @@ export function movePage(
   to: string,
   zone: Zone,
   ids: { leafId: string; splitId: string },
+  keep?: (page: ToolId) => boolean,
 ): { state: State; leafId: string } | null {
   const root = activeTab(state).root;
   const from = findLeaf(root, leafId);
@@ -220,8 +221,9 @@ export function movePage(
   const rest = activeTab(closed).root;
   if (zone === "centre") {
     const into = findLeaf(rest, to);
-    if (!into || into.content === "game") return null;
-    const next = into.content === "empty" ? setContent(rest, to, tool) : addPage(rest, into, tool);
+    // Only a place pane takes pages: the game, chat, the timers and the worlds never do.
+    if (!into || (into.content !== "empty" && !isPlace(into.content))) return null;
+    const next = into.content === "empty" ? setContent(rest, to, tool) : addPage(rest, into, tool, { keep });
     return { state: withRoot(closed, next), leafId: to };
   }
   return { state: withRoot(closed, insertPane(rest, to, zone as Side, ids, tool)), leafId: ids.leafId };
