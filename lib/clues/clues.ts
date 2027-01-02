@@ -1,4 +1,4 @@
-import { mapHref } from "@/lib/map/areas";
+import { pinHref } from "@/lib/map/areas";
 import { normal } from "@/lib/play/match";
 
 import table from "./clues.json";
@@ -150,9 +150,9 @@ export const cluesHref = (q = "") => (q.trim() ? `/clues?q=${encodeURIComponent(
 export const tierHref = (tier: ClueTier) => `/clues/${tier}`;
 export const clueHref = (c: Pick<Clue, "tier" | "id">) => `/clues/${c.tier}/${c.id}`;
 
-/** The map at a square, the square marked as a route's one stop. */
+/** The map at a square, a pin on it. */
 export function clueMapHref([x, z, level]: Spot): string {
-  return mapHref({ at: { x, z, zoom: 8 }, stops: [{ x, z, level }] });
+  return pinHref({ x, z, level });
 }
 
 /** The script on GitHub at the commit the trails were read from. */

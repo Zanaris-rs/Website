@@ -7,7 +7,7 @@ import { viewOf } from "@/lib/play/views";
 import s from "../Play.module.css";
 import { Heading, LiveSearch } from "./Finder";
 import type { ViewCtx } from "./NativeView";
-import { ViewLinks } from "./NativeView";
+import { ViewLinks, useViewTitle } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
@@ -24,6 +24,7 @@ export default function CluesView({ ctx }: { ctx: ViewCtx }) {
   const [tierName, id] = key ? key.split("/") : [];
   const tier = tierName ? tierByName(tierName) : null;
   const clue = tier && id ? clueById(tier.tier, id) : null;
+  useViewTitle(ctx, clue ? clue.answer : tier ? `${TIER_NAMES[tier.tier]} clues` : null);
 
   return (
     <ViewLinks ctx={ctx}>
