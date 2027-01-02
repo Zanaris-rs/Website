@@ -4,6 +4,7 @@ import { logLook } from "@/lib/adventurer-log/page-data";
 import { readPart } from "@/lib/adventurer-log/parts";
 import { type Cursor, logStatement, parseLog, parseTimeline, timelineStatement } from "@/lib/adventurer-log/queries";
 import { chatheadPng } from "@/lib/chathead/server";
+import { defaultLook } from "@/lib/chathead/validate";
 import { query } from "@/lib/db";
 import { DEFAULT_PROFILE } from "@/lib/hiscores/params";
 import { playerQuery, type PlayerRow } from "@/lib/hiscores/queries";
@@ -18,6 +19,9 @@ import { rarestTrophy, type Trophy, type TrophyLine } from "./trophy";
  * out the kinds the owner hides and the last twenty minutes, and a hidden
  * Adventures part is not read at all (`readPart`).
  */
+
+/** The face the log draws for a player with no saved look (`components/adventurer-log/Card.tsx`). */
+const NEW_CHARACTER = defaultLook(0);
 
 /** How big the chathead is drawn: each game pixel a 3x3 block. */
 export const HEAD_SCALE = 3;
@@ -73,17 +77,16 @@ export async function playerCard(username: string): Promise<PlayerCard | null> {
   ]);
 
   // A chathead that fails to draw leaves the card without one, not without
-  // a card: the name and the rest still make a preview.
+  // a card: the name and the rest still make a preview. A player who never
+  // saved a look gets the new-character face, as the log itself shows them.
   let head: string | null = null;
   let headFailed = false;
-  if (look) {
-    try {
-      const png = await chatheadPng(look, HEAD_SCALE);
-      if (png) head = `data:image/png;base64,${png.toString("base64")}`;
-    } catch (error) {
-      console.error("[og] chathead failed", error);
-      headFailed = true;
-    }
+  try {
+    const png = await chatheadPng(look ?? NEW_CHARACTER, HEAD_SCALE);
+    if (png) head = `data:image/png;base64,${png.toString("base64")}`;
+  } catch (error) {
+    console.error("[og] chathead failed", error);
+    headFailed = true;
   }
 
   return {
