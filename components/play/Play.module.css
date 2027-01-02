@@ -93,8 +93,8 @@
 }
 
 /*
- * Scrollbars in the theme, the kit's (its `renderer/styles.css`): a stone thumb
- * with the bevel every raised button has, the lit edge on the top and left,
+ * Scrollbars in the theme, the kit's (its `renderer/styles.css`) made slimmer:
+ * 8px with a one-pixel bevel, a stone thumb with the bevel every raised button has, the lit edge on the top and left,
  * the dark one on the bottom and right, in a track of the dark edge. Under the
  * pointer it lifts as a button does, and pressed, the edges trade places.
  * Every colour is a theme token, so a theme, and a player's own, dresses them.
@@ -106,8 +106,8 @@
  * The width is `SCROLLBAR` in lib/play/game-frame.ts.
  */
 .app ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
 }
 
 .app ::-webkit-scrollbar-track,
@@ -119,7 +119,7 @@
   min-height: 24px;
   min-width: 24px;
   background: var(--stone);
-  border: 2px solid;
+  border: 1px solid;
   border-color: var(--el) var(--ed) var(--ed) var(--el);
 }
 

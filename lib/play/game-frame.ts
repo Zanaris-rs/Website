@@ -39,7 +39,7 @@ export type GamePlace = {
 };
 
 /** A scrollbar's thickness, as `.app ::-webkit-scrollbar` draws it in Play.module.css. */
-export const SCROLLBAR = 12;
+export const SCROLLBAR = 8;
 
 export function placeGame(pane: { width: number; height: number }, shrink: boolean): GamePlace {
   const scale = Math.min(pane.width / GAME_CLIENT.x, pane.height / GAME_CLIENT.y);

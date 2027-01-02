@@ -15,13 +15,9 @@
   isolation: isolate;
 }
 
-/* The list is narrow: a slimmer bar, its bevel one pixel (Play.module.css draws them). */
+/* The list is narrow: a slimmer bar still (Play.module.css draws them). */
 .sidebar.sidebar::-webkit-scrollbar {
-  width: 8px;
-}
-
-.sidebar.sidebar::-webkit-scrollbar-thumb {
-  border-width: 1px;
+  width: 6px;
 }
 
 @supports not selector(::-webkit-scrollbar) {
