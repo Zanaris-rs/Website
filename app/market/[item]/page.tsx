@@ -12,6 +12,7 @@ import { isConfigured } from "@/lib/db";
 import { itemName } from "@/lib/items/names";
 import type { Offer } from "@/lib/market/queries";
 import { readOffers, requestClock } from "@/lib/market/route";
+import { itemHref } from "@/lib/items/href";
 import { formatGp, itemFromSlug } from "@/lib/market/rules";
 
 export const dynamic = "force-dynamic";
@@ -89,12 +90,8 @@ export default async function MarketItemPage({ params }: PageProps<"/market/[ite
             Buy one
           </a>
           {" - "}
-          <a className={frame.link} href={`/shops/items?q=${encodeURIComponent(name)}`}>
-            In the shops
-          </a>
-          {" - "}
-          <a className={frame.link} href={`/grounditems?q=${encodeURIComponent(name)}`}>
-            On the ground
+          <a className={frame.link} href={itemHref(found.id)}>
+            Other ways to get it
           </a>
         </div>
       </Panel>

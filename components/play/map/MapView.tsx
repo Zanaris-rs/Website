@@ -117,6 +117,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     drawPlaces(g, cam, w, h);
     drawSpawns(g, cam, w, h);
     drawMarked(g, cam, w, h);
+    if (query.pin && areaOf(query.pin.x, query.pin.z) === area) drawPin(g, toScreen(cam, w, h, query.pin.x + 0.5, query.pin.z + 0.5));
     drawFlash(g, cam, w, h);
     query.stops.forEach((stop, i) => {
       if (areaOf(stop.x, stop.z) === area) drawStop(g, toScreen(cam, w, h, stop.x + 0.5, stop.z + 0.5), i, query.stops.length);
@@ -748,6 +749,34 @@ function ring(g: CanvasRenderingContext2D, x: number, y: number, radius: number,
     g.arc(x, y, radius, 0, Math.PI * 2);
     g.stroke();
   }
+}
+
+/**
+ * The pinned spot: a yellow-headed pin standing on it, its point on the tile,
+ * so a link that says "here" is found at a glance at any zoom.
+ */
+function drawPin(g: CanvasRenderingContext2D, [x, y]: [number, number]) {
+  g.lineWidth = 4;
+  g.strokeStyle = "#000";
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y - 16);
+  g.stroke();
+  g.lineWidth = 2;
+  g.strokeStyle = "#ffff00";
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x, y - 16);
+  g.stroke();
+  g.fillStyle = "#000";
+  g.beginPath();
+  g.arc(x, y - 19, 7, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#ffff00";
+  g.beginPath();
+  g.arc(x, y - 19, 5, 0, Math.PI * 2);
+  g.fill();
+  ring(g, x, y, 5, "#ffff00");
 }
 
 /** A stop, by its number: green to start, red to finish. */

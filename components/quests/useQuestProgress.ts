@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { progressKey, readProgress } from "@/lib/quests/progress";
+import { itemsKey, progressKey, readProgress } from "@/lib/quests/progress";
 
 /** Told when this page ticks a step; another tab's ticks arrive as `storage`. */
 export const PROGRESS_CHANGED = "zanaris:quest-steps";
@@ -24,9 +24,7 @@ function stored(key: string): string | null {
   }
 }
 
-/** What is stored for a quest's ticks: null on the server and before any tick. */
-export function useStoredProgress(questId: string): string | null {
-  const key = progressKey(questId);
+function useStored(key: string): string | null {
   return useSyncExternalStore(
     subscribe,
     () => stored(key),
@@ -34,18 +32,37 @@ export function useStoredProgress(questId: string): string | null {
   );
 }
 
+/** What is stored for a quest's ticks: null on the server and before any tick. */
+export function useStoredProgress(questId: string): string | null {
+  return useStored(progressKey(questId));
+}
+
+/** What is stored for the items of a quest you carry: null on the server and before any tick. */
+export function useStoredCarried(questId: string): string | null {
+  return useStored(itemsKey(questId));
+}
+
 /** How many of a quest's steps are ticked. */
 export function useQuestProgress(questId: string, stepCount: number): number {
   return readProgress(useStoredProgress(questId), stepCount).size;
 }
 
-/** Stores a quest's ticks (null clears them) and tells every copy of the guide. */
-export function saveProgress(questId: string, value: string | null) {
+function save(key: string, value: string | null) {
   try {
-    if (value) localStorage.setItem(progressKey(questId), value);
-    else localStorage.removeItem(progressKey(questId));
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
   } catch {
     // Storage refused (private mode): the tick just does not stick.
   }
   window.dispatchEvent(new Event(PROGRESS_CHANGED));
+}
+
+/** Stores a quest's ticks (null clears them) and tells every copy of the guide. */
+export function saveProgress(questId: string, value: string | null) {
+  save(progressKey(questId), value);
+}
+
+/** Stores which of a quest's items you carry (null clears them) and tells every copy of the guide. */
+export function saveCarried(questId: string, value: string | null) {
+  save(itemsKey(questId), value);
 }

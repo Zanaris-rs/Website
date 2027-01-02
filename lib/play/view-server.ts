@@ -11,6 +11,7 @@ import type { Look } from "@/lib/chathead/look";
 import { loadClan, loadClanDirectory, loadPhotoSitters, type PhotoSitter } from "@/lib/clans/page-data";
 import { loadHub, loadYourLook } from "@/lib/community/hub";
 import { loadNow } from "@/lib/community/now";
+import { loadItem, searchItems } from "@/lib/items/sources";
 import { query } from "@/lib/db";
 import { readAllPosts } from "@/lib/news";
 import { chatheadLooks } from "@/lib/outfits/looks";
@@ -133,6 +134,16 @@ export async function loadView(address: string, session: Session | null): Promis
         console.error("[play] news read failed", error);
         return missing("News", "The news is unavailable right now. Try again shortly.");
       }
+
+    case "item": {
+      if (view.key === null) {
+        const q = params.get("q")?.trim() ?? "";
+        return { title: "Items", view: { kind: "item", page: "search", q, hits: searchItems(q) } };
+      }
+      const item = await loadItem(view.key);
+      if (item === null) return missing("Items", "There is no such item.", [{ href: "/items", label: "Find an item" }]);
+      return { title: item.name, view: { kind: "item", page: "item", item } };
+    }
 
     case "account":
     case "owner":

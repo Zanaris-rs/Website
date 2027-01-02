@@ -9,6 +9,13 @@ describe("which links have a peek card", () => {
     expect(peekTarget("/adventurer/zezima?show=quests")).toMatchObject({ kind: "player", address: "/adventurer/zezima" });
   });
 
+  it("reads an item's place, and not its search", () => {
+    expect(peekTarget("/items/lobster-379")).toEqual({ kind: "item", key: "lobster-379", address: "/items/lobster-379" });
+    expect(peekTarget("/items/unfired-bowl-1791")).toMatchObject({ kind: "item", key: "unfired-bowl-1791" });
+    expect(peekTarget("/items")).toBeNull();
+    expect(peekTarget("/items?q=lobster")).toBeNull();
+  });
+
   it("reads an item's market page, not the market's own pages", () => {
     expect(peekTarget("/market/lobster-379")).toEqual({ kind: "item", key: "lobster-379", address: "/market/lobster-379" });
     expect(peekTarget("/market/379")).toMatchObject({ kind: "item", key: "379" });

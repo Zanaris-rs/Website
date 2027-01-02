@@ -31,9 +31,11 @@ export type MapQuery = {
   /** What the route does without: "run", "members", "spells", "jewellery"; or "levels", to take any level as met. */
   off: readonly string[];
   avoid: readonly string[];
+  /** One spot pinned, for a link that says "here": a quest's start, a step, an item on the ground. */
+  pin: Spot | null;
 };
 
-export const MAP_KEYS = ["at", "items", "mark", "stops", "from", "to", "who", "off", "avoid"] as const;
+export const MAP_KEYS = ["at", "items", "mark", "stops", "from", "to", "who", "off", "avoid", "pin"] as const;
 export const OFF = ["run", "members", "spells", "jewellery", "levels"] as const;
 export const MAX_STOPS = 12;
 
@@ -63,6 +65,7 @@ export function parseMap(params: URLSearchParams): MapQuery {
     who: /^[a-z0-9_ ]{1,12}$/i.test(who) ? who.trim() : "",
     off: OFF.filter((o) => (params.get("off") ?? "").split(".").includes(o)),
     avoid: names("avoid"),
+    pin: spot(params.get("pin")),
   };
 }
 
@@ -76,13 +79,20 @@ export function mapHref(q: Partial<MapQuery>): string {
   if (q.who) params.set("who", q.who);
   if (q.off?.length) params.set("off", q.off.join("."));
   if (q.avoid?.length) params.set("avoid", q.avoid.join("_"));
+  if (q.pin) params.set("pin", `${q.pin.x}.${q.pin.z}.${q.pin.level}`);
   const text = params.toString();
   return text ? `/worldmap?${text}` : "/worldmap";
 }
 
-/** The map, at a ground spawn, with only items of that name on it. */
-export function spawnHref(spawn: { x: number; z: number }, name: string): string {
-  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: name });
+/** The map, at a ground spawn, with only items of that name on it; pinned, when its floor is known. */
+export function spawnHref(spawn: { x: number; z: number; level?: number }, name: string): string {
+  const pin = spawn.level === undefined ? null : { x: spawn.x, z: spawn.z, level: spawn.level };
+  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: name, pin });
+}
+
+/** The map at one spot, pinned so it is found at a glance. */
+export function pinHref(spot: Spot, zoom = 8): string {
+  return mapHref({ at: { x: spot.x, z: spot.z, zoom }, pin: spot });
 }
 
 export type Camera = { x: number; z: number; zoom: number };
