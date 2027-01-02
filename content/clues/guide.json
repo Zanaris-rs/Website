@@ -1,0 +1,673 @@
+{
+  "clues": {
+    "easy-map001": {
+      "answer": "South-west of the Champions' Guild, north of the stream: dig two squares west of the lone tree, as the map's dashes say."
+    },
+    "easy-map002": {
+      "answer": "The mine south-east of Varrock: follow the dashed path round the rocks and dig at the cross, past the mine's north-east corner."
+    },
+    "easy-map003": {
+      "answer": "The ring of boulders north of Falador, west of Barbarian Village: dig inside the ring by its east side."
+    },
+    "easy-map004": {
+      "answer": "The fenced house at the Coal Trucks, west of McGrubor's Wood: dig just north of its big double doors."
+    },
+    "easy-map005": {
+      "answer": "The Wizards' Tower, on its island south of Draynor Village: dig at the south side of the tower, where the cross is."
+    },
+    "easy-simple005": {
+      "npc": "hans",
+      "tip": "He walks round Lumbridge Castle's courtyard."
+    },
+    "easy-simple007": {
+      "npc": "zeke"
+    },
+    "easy-simple008": {
+      "npc": "tanner",
+      "tip": "Ellis, the tanner in Al Kharid.",
+      "at": [
+        3276,
+        3193,
+        0
+      ]
+    },
+    "easy-simple010": {
+      "npc": "bluemoon_bartender"
+    },
+    "easy-simple017": {
+      "npc": "squire"
+    },
+    "easy-simple020": {
+      "npc": "rustyanchor_bartender"
+    },
+    "easy-simple021": {
+      "npc": "ned"
+    },
+    "easy-simple022": {
+      "npc": "doric"
+    },
+    "easy-simple023": {
+      "npc": "gaius"
+    },
+    "easy-simple025": {
+      "npc": "arhein"
+    },
+    "easy-simple026": {
+      "npc": "sir_kay"
+    },
+    "easy-vague003": {
+      "at": [
+        2574,
+        3326,
+        1
+      ],
+      "tip": "The drawers upstairs in the Flying Horse Inn, the pub in the west of East Ardougne."
+    },
+    "easy-vague012": {
+      "npc": "captain_tobias",
+      "tip": "Captain Tobias, on the docks: the sailor who takes you to Karamja."
+    },
+    "easy-vague028": {
+      "npc": "louisa_the_cook",
+      "tip": "Louisa the cook, in the mansion's kitchen."
+    },
+    "easy-vague029": {
+      "npc": "duel_crowdfemale3",
+      "tip": "One woman in the crowd answers; it is the one the map shows."
+    },
+    "medium-map001": {
+      "answer": "Draynor Village, south-west of the market: from the rocks, walk the dashes south and east to the cross, by the willows and the fishing spot."
+    },
+    "medium-map003": {
+      "answer": "The headland west of the Crafting Guild, where the hobgoblins stand: dig at the cross by the rock."
+    },
+    "medium-map004": {
+      "answer": "McGrubor's Wood, west of Seers' Village: search the crate in the hut at the south of the wood."
+    },
+    "medium-map005": {
+      "answer": "The wood south of East Ardougne, near the mysterious statue: dig among the trees at the cross."
+    },
+    "medium-map006": {
+      "answer": "The Clock Tower south of East Ardougne: search the crate on the ground floor, by Brother Kojo."
+    },
+    "medium-map007": {
+      "answer": "Rimmington: dig by the west wall of the house with the still in it, on the village's west side."
+    },
+    "medium-riddle001": {
+      "answer": "Varrock, the town with a fountain in its square. The locked chest is in Varrock's chapel, north-east of the square.",
+      "tip": "The key is dropped only by Black Heather, a bandit leader in the Bandit Camp in the Wilderness, and only while you hold this clue."
+    },
+    "medium-riddle002": {
+      "answer": "East Ardougne, where the guards carry maces. Search the drawers upstairs in the Flying Horse Inn.",
+      "tip": "Kill a guard dog for the key while you hold this clue."
+    },
+    "medium-riddle003": {
+      "answer": "East Ardougne, where thieves steal from the market stalls. Search the drawers upstairs in the house by the north bank.",
+      "tip": "Kill an Ardougne guard for the key while you hold this clue."
+    },
+    "medium-riddle004": {
+      "answer": "Seers' Village, where everyone has perfect vision. Search the drawers in the house opposite the workshop.",
+      "tip": "Kill any chicken for the key while you hold this clue: the farm south of Seers' Village is close."
+    },
+    "medium-riddle005": {
+      "answer": "Yanille, home of the Wizards' Guild. Search the chest upstairs in the big house in the north of the town.",
+      "tip": "Kill a man for the key while you hold this clue: any npc named Man will do."
+    },
+    "medium-riddle006": {
+      "answer": "Tai Bwo Wannai, the bamboo village on Karamja. Search the crates under the raised house."
+    },
+    "medium-riddle007": {
+      "answer": "Brimhaven, the pirates' town on Karamja. Search the drawers upstairs in the house the spot marks.",
+      "tip": "Kill any pirate for the key while you hold this clue."
+    },
+    "medium-riddle008": {
+      "answer": "Burthorpe, attacked by the trolls of Death Plateau. Search the drawers in the house the spot marks.",
+      "tip": "The key is dropped by Penda, of the Imperial Guard in Burthorpe, while you hold this clue."
+    },
+    "medium-riddle009": {
+      "answer": "Canifis, the werewolf town. Search the crates in the clothes shop.",
+      "quest": "priestperil"
+    },
+    "medium-riddle010": {
+      "answer": "The monastery south of East Ardougne, whose monks party at the end of Monk's Friend. Search the crate on the ground floor."
+    },
+    "medium-anagram001": {
+      "answer": "Hazelmere, in his house on the island east of Yanille.",
+      "npc": "grandtree_hazelmere",
+      "tip": "He speaks only gnome, but the challenge scroll is in plain words."
+    },
+    "medium-anagram002": {
+      "answer": "OK CO is COOK: the cook in Lumbridge Castle's kitchen.",
+      "npc": "cook"
+    },
+    "medium-anagram003": {
+      "answer": "EEK ZERO OP is ZOO KEEPER, in Ardougne Zoo.",
+      "npc": "zoo_keeper"
+    },
+    "medium-anagram004": {
+      "answer": "EL OW is LOWE, in Lowe's Archery Emporium in Varrock.",
+      "npc": "lowe"
+    },
+    "medium-anagram005": {
+      "answer": "Hajedy, the cart driver in Brimhaven.",
+      "npc": "brimhavencartdriver"
+    },
+    "medium-anagram006": {
+      "answer": "BAR BELL SEEK is KEBAB SELLER: Karim, in Al Kharid.",
+      "npc": "kebab_seller"
+    },
+    "medium-anagram007": {
+      "answer": "ARE COL is ORACLE, at the top of Ice Mountain.",
+      "npc": "oracle"
+    },
+    "medium-anagram008": {
+      "answer": "The gnome ball referee, on the gnome ball field in the Gnome Stronghold.",
+      "npc": "gnomereferee"
+    },
+    "medium-anagram009": {
+      "answer": "Donovan, the Family Handyman, in the Sinclair mansion north of Camelot.",
+      "npc": "donovan_the_family_handyman"
+    },
+    "medium-anagram010": {
+      "answer": "PEATY PERT is PARTY PETE, in the Party Room in Seers' Village.",
+      "npc": "partyroom_pete"
+    },
+    "medium-anagram011": {
+      "answer": "GOBLIN KERN is KING BOLREN, at the middle of the maze in Tree Gnome Village.",
+      "npc": "king_bolren"
+    },
+    "medium-anagram012": {
+      "answer": "HALT US is LUTHAS, who owns the banana plantation on Karamja.",
+      "npc": "luthas"
+    },
+    "medium-anagram013": {
+      "answer": "ME IF is FEMI, by the Grand Tree's gate in the Gnome Stronghold.",
+      "npc": "grandtree_femi"
+    },
+    "medium-anagram014": {
+      "answer": "BAIL TRIMS is BRIMSTAIL, in his cave in the west of the Gnome Stronghold.",
+      "npc": "gnome_brimstail"
+    },
+    "medium-anagram015": {
+      "answer": "A BAS is SABA, the hermit in his cave in the mountain above Burthorpe.",
+      "npc": "death_hermit"
+    },
+    "medium-anagram016": {
+      "answer": "Ulizius, who guards the gate into Mort Myre Swamp.",
+      "npc": "mort_myre_gate_guard",
+      "quest": "priestperil"
+    },
+    "medium-anagram017": {
+      "answer": "Roavar, who keeps the inn in Canifis.",
+      "npc": "werewolfinnkeeper",
+      "quest": "priestperil"
+    },
+    "medium-anagram018": {
+      "answer": "AHA JAR is JARAAH, the surgeon at the Duel Arena's hospital.",
+      "npc": "duel_jaraah"
+    },
+    "medium-anagram019": {
+      "answer": "Kangai Mau, in the Brimhaven food shop.",
+      "npc": "kangai_mau"
+    },
+    "medium-anagram020": {
+      "answer": "ICY FE is FYCIE, Rantz's daughter, down in the family's cave in the Feldip Hills.",
+      "npc": "fycie"
+    },
+    "medium-sextant014": {
+      "quest": "priestperil"
+    },
+    "medium-sextant015": {
+      "quest": "priestperil"
+    },
+    "hard-map001": {
+      "at": [
+        3309,
+        3503,
+        0
+      ],
+      "answer": "The Lumber Yard north-east of Varrock: search the crate the arrow points at, on the north side of the yard."
+    },
+    "hard-map002": {
+      "answer": "Yanille, by the anvils in the east of the town: dig at the tree beside them."
+    },
+    "hard-map003": {
+      "answer": "West Ardougne's streets of houses: dig at the cross by the house in the north-west, among the plague town's rats."
+    },
+    "hard-map004": {
+      "answer": "The wrecked goblin house north-east of the Observatory: search the crate inside, among the smashed chairs."
+    },
+    "hard-map005": {
+      "answer": "The Dark Warriors' Fortress in the Wilderness: search the crate in the middle of the fort.",
+      "tip": "The fort is full of Dark warriors that attack on sight."
+    },
+    "hard-riddle001": {
+      "answer": "Under the cook: Lumbridge Castle's cellar, beneath the kitchen. Search the crate among the barrels."
+    },
+    "hard-riddle002": {
+      "answer": "Evil ledge is Edgeville; yew know you want to is its yew trees; try not to get stung is the nettles. Dig in the nettle patch beside the yew south of Edgeville."
+    },
+    "hard-riddle003": {
+      "answer": "A ruby ring; where money they lend is a bank. Go down to the basement of Varrock's west bank and dig by its locked gate."
+    },
+    "hard-riddle004": {
+      "answer": "A snail carries its house on its back and leaves a silver trail. Its keeper is Gerrant, who sells fishing gear in Port Sarim.",
+      "npc": "gerrant"
+    },
+    "hard-riddle005": {
+      "answer": "Aggie the Witch's house in Draynor Village. Dig inside it at the spot, by the south end of the house."
+    },
+    "hard-riddle006": {
+      "answer": "Lumbridge Castle, the grey stone castle where the Cook's Assistant quest starts. Upstairs, search the drawers across from the spinning wheel."
+    },
+    "hard-riddle007": {
+      "answer": "Ardougne Zoo: scorpions to the east, penguins to the west. Dig by the standing torch between them."
+    },
+    "hard-riddle008": {
+      "answer": "Four blades that mash things to powder: the windmill north of Lumbridge. Climb to its top floor and search the crate by the hopper."
+    },
+    "hard-riddle009": {
+      "answer": "The Graveyard of Shadows in the middle of the Wilderness, where zombies rise. Dig by the small gravestone.",
+      "tip": "Zombies and skeletons there attack, and players may too."
+    },
+    "hard-riddle010": {
+      "answer": "Wilderness level 46, a burnt orange patch crawling with spiders. Dig between the fungus, in the middle of the spiders' den."
+    },
+    "hard-riddle011": {
+      "answer": "The moss giants in the Varrock Sewers, below the market square. Dig by the bubbling green cauldron near them."
+    },
+    "hard-riddle012": {
+      "answer": "Snah backwards is HANS, in Lumbridge Castle's courtyard.",
+      "npc": "hans"
+    },
+    "hard-riddle013": {
+      "answer": "A BAG BELT ONLY is ABBOT LANGLEY, head of the monks at the Monastery west of Edgeville.",
+      "npc": "abbot_langley"
+    },
+    "hard-riddle014": {
+      "answer": "OZIACH, in his hut in Edgeville: the one who sends dragon slayers after Melzar's piece of the map.",
+      "npc": "oziach"
+    },
+    "hard-riddle015": {
+      "answer": "SURPRISING is an anagram of SIR PRYSIN, in Varrock Palace.",
+      "npc": "sir_prysin"
+    },
+    "hard-riddle016": {
+      "answer": "Willow spelt with a g is WILOUGH, beside Baraek the fur trader in Varrock Square.",
+      "npc": "wilough"
+    },
+    "hard-riddle017": {
+      "answer": "GENERAL BENTNOZE, one of the two goblin generals in Goblin Village.",
+      "npc": "general_bentnoze"
+    },
+    "hard-riddle018": {
+      "answer": "WORTHIER LORD is an anagram of LORD IORWERTH, at the elf camp in Tirannwn.",
+      "npc": "lord_iorwerth",
+      "quest": "regicide"
+    },
+    "hard-riddle019": {
+      "answer": "The EXAMINER, at the Exam Centre by the Dig Site.",
+      "npc": "examiner"
+    },
+    "hard-riddle020": {
+      "answer": "An over-actor is a ham, and the back of identify is id: HAMID, the monk at the Duel Arena's hospital, far from his monastery.",
+      "npc": "duel_monk"
+    },
+    "hard-riddle021": {
+      "answer": "The gnome glider pilot at the top of White Wolf Mountain.",
+      "npc": "gnomepilot",
+      "at": [
+        2848,
+        3497,
+        0
+      ]
+    },
+    "hard-riddle022": {
+      "at": [
+        2702,
+        3409,
+        1
+      ],
+      "answer": "O.W. That hurt is a scorpion's sting. Search the bookcase upstairs in the Sorcerer's Tower south of Seers' Village."
+    },
+    "hard-riddle023": {
+      "answer": "The house over Baxtorian Falls, where hides dry above the river. Climb upstairs and search the boxes."
+    },
+    "hard-riddle024": {
+      "answer": "The dwarves' camp from the Dwarf Cannon quest, by the Coal Trucks, whose railings you mend. Search the crate beside the broken cannon."
+    },
+    "hard-riddle025": {
+      "answer": "CITRIC CELLAR is an anagram of HECKEL FUNCH, the gnome grocer in the Gnome Stronghold.",
+      "npc": "gnome_heckelfunch"
+    },
+    "hard-riddle026": {
+      "answer": "The gnome trainer on the Gnome Stronghold's agility course.",
+      "npc": "gnometrainer"
+    },
+    "hard-riddle027": {
+      "answer": "Entrana, the island where no weapons are allowed. Search the drawers in its church.",
+      "tip": "You can bring no weapons or armour to Entrana, so bank them first: the monks search you at Port Sarim."
+    },
+    "hard-riddle028": {
+      "answer": "A spider's egg: the deadly red spiders in the Karamja Volcano, under Karamja. Dig by the stalagmite among them."
+    },
+    "hard-sextant014": {
+      "quest": "death"
+    },
+    "hard-sextant015": {
+      "quest": "death"
+    },
+    "hard-sextant022": {
+      "quest": "priestperil"
+    },
+    "hard-sextant023": {
+      "quest": "priestperil"
+    },
+    "hard-sextant031": {
+      "quest": "regicide"
+    },
+    "hard-sextant032": {
+      "quest": "regicide"
+    }
+  },
+  "loadouts": {
+    "easy": {
+      "summary": "Easy clues stay in the busy towns: Lumbridge, Varrock, Falador, Al Kharid, Draynor, Ardougne, Seers' Village and the gnomes. Nothing fights you and nothing needs digging but one clue and the maps, so travel light and bring teleports.",
+      "groups": [
+        {
+          "title": "Bring every time",
+          "items": [
+            {
+              "obj": "spade",
+              "note": "Five easy maps and the giant mushrooms clue are dug up."
+            },
+            {
+              "obj": "lawrune",
+              "count": 10,
+              "note": "One a teleport; ten covers a long trail."
+            },
+            {
+              "obj": "airrune",
+              "count": 30
+            },
+            {
+              "obj": "waterrune",
+              "count": 5,
+              "note": "Falador Teleport."
+            },
+            {
+              "obj": "earthrune",
+              "count": 5,
+              "note": "Lumbridge Teleport."
+            },
+            {
+              "obj": "firerune",
+              "count": 5,
+              "note": "Varrock Teleport."
+            }
+          ]
+        },
+        {
+          "title": "Jewellery that teleports",
+          "note": "No runes and no Magic level: rub or wear it, and pick where.",
+          "items": [
+            {
+              "obj": "amulet_of_glory_4",
+              "note": "Draynor Village and Al Kharid are both easy-clue towns; Edgeville is a short walk from Barbarian Village."
+            },
+            {
+              "obj": "necklace_of_minigames_8",
+              "note": "The Games Room under Burthorpe, for the Burthorpe drawers and the Imperial Guard tents."
+            },
+            {
+              "obj": "ring_of_dueling_8",
+              "note": "The Duel Arena, for the spectator the vague clue means."
+            }
+          ]
+        },
+        {
+          "title": "To run further",
+          "items": [
+            {
+              "obj": "ikov_bootsoflightness",
+              "note": "Worn, they take 4.5 kg off you. Only weight above nothing counts against your run: see below."
+            },
+            {
+              "obj": "4dose1energy",
+              "count": 2,
+              "note": "Each sip gives back a tenth of your run."
+            }
+          ]
+        }
+      ],
+      "tips": [
+        "Leave armour and weapons in the bank: no easy clue makes you fight, and every kilogram makes your run drain faster.",
+        "Keep a spare inventory space. The casket and the next scroll arrive one at a time, but a full pack means a drop on the floor.",
+        "Easy clues drop from goblins, men, barbarians, rogues, thugs, muggers and the like, and only on members' worlds while you hold no other clue."
+      ]
+    },
+    "medium": {
+      "summary": "Medium clues spread west to Kandarin, Karamja and Morytania and add three new kinds: coordinates that need a sextant, watch and chart, anagrams whose person may set you a sum, and locked chests whose key you take off a monster. Bring a weapon for the keys and the sextant kit once you have it.",
+      "groups": [
+        {
+          "title": "Bring every time",
+          "items": [
+            {
+              "obj": "spade",
+              "note": "Every coordinate and every dig map."
+            },
+            {
+              "obj": "trail_sextant",
+              "note": "From Murphy at Port Khazard. See how to get it, below."
+            },
+            {
+              "obj": "trail_watch",
+              "note": "From Brother Kojo in the Clock Tower."
+            },
+            {
+              "obj": "trail_chart",
+              "note": "From the professor at the Observatory."
+            },
+            {
+              "obj": "lawrune",
+              "count": 15
+            },
+            {
+              "obj": "airrune",
+              "count": 40
+            },
+            {
+              "obj": "waterrune",
+              "count": 10,
+              "note": "Falador and Ardougne Teleports."
+            },
+            {
+              "obj": "earthrune",
+              "count": 5
+            },
+            {
+              "obj": "firerune",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "title": "Jewellery that teleports",
+          "items": [
+            {
+              "obj": "amulet_of_glory_4",
+              "note": "Karamja's Brimhaven, Tai Bwo Wannai and Luthas are all nearest the glory's Karamja spot."
+            },
+            {
+              "obj": "necklace_of_minigames_8",
+              "note": "Burthorpe: Penda, the Burthorpe drawers and Saba on Death Plateau."
+            },
+            {
+              "obj": "ring_of_dueling_8",
+              "note": "The Duel Arena for Jaraah, and Castle Wars for the Observatory and the coordinates south of Ardougne."
+            }
+          ]
+        },
+        {
+          "title": "For the keys",
+          "note": "Seven medium clues are locked chests or drawers. The key drops only while the clue is in your pack.",
+          "items": [
+            {
+              "obj": "rune_scimitar",
+              "note": "Or any weapon: chickens, men, guards, guard dogs and pirates die in a few hits. Black Heather, in the Wilderness Bandit Camp, needs more."
+            },
+            {
+              "obj": "lobster",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "title": "To run further",
+          "items": [
+            {
+              "obj": "ikov_bootsoflightness"
+            },
+            {
+              "obj": "4dose1energy",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "tips": [
+        "The sextant kit is free and you keep it. Get it the first time a coordinate clue turns up, while that clue is in your pack, or the three will not talk about it.",
+        "A challenge scroll is only arithmetic or counting. The answer is here beside each anagram, so you need not count Lumbridge's cannons yourself.",
+        "The Gnome Stronghold has three medium people (Femi, Brimstail and the gnome ball referee) and two coordinates: The Grand Tree's gliders and the spirit trees save the long walk round."
+      ]
+    },
+    "hard": {
+      "summary": "Nearly half the hard clues are coordinates, and digging each but one raises a wizard: a Zamorak wizard (level 65) at the fifteen in the Wilderness, as deep as level 56, and a Saradomin wizard (level 108) at the fifteen outside it. Some lie far off: Tirannwn, the Kharazi Jungle, Trollheim, Morytania. A hard trail is a fight, a run and a puzzle: bring gear you can afford to lose, food, the sextant kit and teleports.",
+      "groups": [
+        {
+          "title": "Bring every time",
+          "items": [
+            {
+              "obj": "spade"
+            },
+            {
+              "obj": "trail_sextant"
+            },
+            {
+              "obj": "trail_watch"
+            },
+            {
+              "obj": "trail_chart"
+            },
+            {
+              "obj": "lawrune",
+              "count": 20
+            },
+            {
+              "obj": "airrune",
+              "count": 50
+            },
+            {
+              "obj": "waterrune",
+              "count": 10
+            },
+            {
+              "obj": "earthrune",
+              "count": 10
+            },
+            {
+              "obj": "firerune",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "title": "For the wizards",
+          "note": "Dig a guarded spot and a wizard appears beside you; dig again after it dies. Only you can fight it, and it leaves if you go more than 17 squares away.",
+          "items": [
+            {
+              "obj": "rune_scimitar",
+              "note": "A Zamorak wizard (level 65) has 80 hitpoints and hardly any defence against magic: any strong combat spell, or a rune scimitar, kills it quickly."
+            },
+            {
+              "obj": "magic_shortbow",
+              "note": "Or range it from where you stand."
+            },
+            {
+              "obj": "rune_arrow",
+              "count": 100
+            },
+            {
+              "obj": "3doseprayerrestore",
+              "count": 2,
+              "note": "Protect from Magic stops a Zamorak wizard dead: it only casts. A Saradomin wizard (level 108) switches to melee, with a poisoned dragon dagger, if you do."
+            },
+            {
+              "obj": "4doseantipoison",
+              "note": "For a Saradomin wizard's dagger."
+            },
+            {
+              "obj": "swordfish",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "title": "Jewellery that teleports",
+          "items": [
+            {
+              "obj": "amulet_of_glory_4",
+              "note": "Works up to Wilderness level 30: the quickest way home from a Wilderness dig. Edgeville is the way in to most of them."
+            },
+            {
+              "obj": "necklace_of_minigames_8",
+              "note": "Burthorpe, for the way up to Trollheim."
+            },
+            {
+              "obj": "ring_of_dueling_8",
+              "note": "Castle Wars, nearest the Feldip Hills coordinates and the Observatory crate; the Duel Arena for Hamid."
+            }
+          ]
+        },
+        {
+          "title": "To run further",
+          "items": [
+            {
+              "obj": "ikov_bootsoflightness"
+            },
+            {
+              "obj": "4dose2energy",
+              "count": 2,
+              "note": "A super energy: twice the run back of an energy potion."
+            }
+          ]
+        }
+      ],
+      "tips": [
+        "Take only what you would not mind losing on a Wilderness clue. Teleport spells, the games necklace and the ring of dueling stop working past Wilderness level 20, the glory past 30.",
+        "A puzzle box is a sliding picture: nine hard clues hand you one. Solve it in your pack and take it back to whoever gave it you.",
+        "Once the wizard dies, dig again for the casket. Walk away and it vanishes; dig there again and a new one rises."
+      ]
+    }
+  },
+  "sextant": {
+    "steps": [
+      {
+        "npc": "observatory_professor",
+        "text": "Talk to the professor at the Observatory, south-west of Ardougne, with a coordinate clue in your pack and ask him to teach you."
+      },
+      {
+        "npc": "murphy",
+        "text": "Murphy, who owns the Fishing Trawler at Port Khazard, gives you his old sextant."
+      },
+      {
+        "npc": "brother_kojo",
+        "text": "Brother Kojo, in the Clock Tower south of East Ardougne, gives you a watch."
+      },
+      {
+        "npc": "observatory_professor",
+        "text": "Back at the Observatory the professor gives you the chart and explains. With all three and a spade you can dig any coordinate. Lose the chart and he gives you another."
+      }
+    ]
+  }
+}

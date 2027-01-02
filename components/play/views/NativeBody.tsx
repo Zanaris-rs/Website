@@ -27,6 +27,7 @@ const GroundItemsView = dynamic(() => import("./GroundItemsView"), { ssr: false,
 const ShopsView = dynamic(() => import("./ShopsView"), { ssr: false, loading });
 const DropsView = dynamic(() => import("./DropsView"), { ssr: false, loading });
 const QuestsView = dynamic(() => import("./QuestsView"), { ssr: false, loading });
+const CluesView = dynamic(() => import("./CluesView"), { ssr: false, loading });
 const MarketView = dynamic(() => import("./MarketView"), { ssr: false, loading });
 const ItemView = dynamic(() => import("./ItemView"), { ssr: false, loading });
 
@@ -48,6 +49,7 @@ export const NATIVE_KINDS: ReadonlySet<ViewKind> = new Set<ViewKind>([
   "market",
   "drops",
   "quests",
+  "clues",
   "xpcalc",
   "combatcalc",
   "news",
@@ -89,6 +91,8 @@ export default function NativeBody({ kind, ctx }: { kind: ViewKind; ctx: ViewCtx
       return <QuestsView ctx={ctx} />;
     case "item":
       return <ItemView ctx={ctx} />;
+    case "clues":
+      return <CluesView ctx={ctx} />;
     case "xpcalc":
       return <XpCalcView ctx={ctx} />;
     case "combatcalc":
