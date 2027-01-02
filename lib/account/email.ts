@@ -5,17 +5,18 @@ import disposableDomains from "./disposable-domains.json";
 /**
  * Email checks for registration.
  *
- * The email is **metadata, not identity**: nothing here proves the player owns
- * the address, because there is no mailer and no verification link. What these
- * checks buy is a contact address that is probably real and a way for staff to
- * see lazy multi-accounting afterwards. Treat them as hygiene, not a gate.
+ * Nothing here proves the player owns the address: it is not verified when it
+ * is entered. It is where a password reset link is sent (`lib/mail/`), so what
+ * these checks buy is an address that can probably receive one, and a way for
+ * staff to see lazy multi-accounting afterwards. Treat them as hygiene, not a
+ * gate.
  *
  * `disposable-domains.json` is the `disposable-email-domains` blocklist
  * (github.com/disposable-email-domains/disposable-email-domains), released
  * under CC0-1.0, sorted and de-duplicated.
  */
 
-/** Deliberately loose: a real address is proven by delivery, and we never send. */
+/** Deliberately loose: a real address is proven by delivery, not by a pattern. */
 const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
 
 const DISPOSABLE: ReadonlySet<string> = new Set(disposableDomains);

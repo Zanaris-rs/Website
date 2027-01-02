@@ -16,10 +16,10 @@ import styles from "./Account.module.css";
  * form: this address is how staff would reach the owner, so a stolen cookie
  * must not be able to repoint it quietly.
  *
- * It is worth being blunt on the page about what the address is and is not.
- * There is no mailer, so it is never verified and never written to — it is a
- * note for staff, not a way to recover an account. A player who believes an
- * address here can reset a password will be disappointed at the worst moment.
+ * It is worth being blunt on the page about what the address is for: it is
+ * where a password reset link goes (`/account/forgot`), so a player who lets
+ * it go stale is locked out at the worst moment. It is not verified when it is
+ * changed; a reset simply reaches it or does not.
  */
 
 const MESSAGES: Record<string, string> = {
@@ -146,9 +146,9 @@ export default function ChangeEmailForm({ current }: { current: string }) {
               </form>
 
               <p className={styles.note}>
-                This address is <b>never verified and never emailed</b>. It is
-                only a contact address for staff — it cannot reset a password
-                and it cannot recover an account.
+                This is where a <b>password reset link</b> is sent if you forget
+                your password, so keep it to an address you can read. It is not
+                shown to other players and nothing else is sent to it.
               </p>
             </>
           )}

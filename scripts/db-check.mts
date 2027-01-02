@@ -205,6 +205,11 @@ async function main(): Promise<void> {
     // guess log is addresses; both are reached only through functions.
     "public.invite",
     "public.invite_attempt",
+    // 21_mail. Who was mailed (as a keyed hash), recovery links (as hashes)
+    // and every recovery ask; reached only through functions.
+    "public.mail_send",
+    "public.recovery_token",
+    "public.recovery_attempt",
     // 8_records. The attempts are every player's XP at two instants and their
     // login times; the site reaches them only through the record functions,
     // which read the XP themselves so the site can never supply one.
@@ -412,8 +417,15 @@ async function main(): Promise<void> {
     "accounts.market_mine(text)",
     "accounts.market_offers(int, int, int[], int)",
     "accounts.staff_market_remove(text, bigint, text)",
+    // 21_mail: invite links by email, and password recovery.
+    "accounts.invite_mail(text, text, text)",
+    "accounts.recovery_begin(text, text, text, text)",
+    "accounts.recovery_check(text)",
+    "accounts.recovery_finish(text, text)",
   ];
   const withheld = [
+    // 21_mail's allowance check, which the mail functions call as the definer.
+    "accounts.mail_room(text)",
     // 20_market's helpers, which the granted functions call as the definer.
     "accounts.market_author(text)",
     "accounts.market_clean_note(text)",
@@ -547,6 +559,7 @@ async function main(): Promise<void> {
   await checkEvidence();
   await checkPublicPages();
   await checkInvites();
+  await checkMail();
   await checkRecords();
   await checkOutfits();
   await checkAdventurerLog();
@@ -928,6 +941,49 @@ async function checkInvites(): Promise<void> {
       console.log("accounts.register_with_invite: refuses a non-bcrypt hash (expected)");
     } else {
       console.error(`FAIL: register_with_invite threw something else: ${message}`);
+      process.exitCode = 1;
+    }
+  }
+}
+
+/**
+ * Migration 21, against `__db_check__` and tokens nobody holds.
+ *
+ * **Nothing here writes a row.** `invite_mail` refuses a malformed code before
+ * it looks anything up, and `recovery_check` / `recovery_finish` find no link
+ * for a hash of zeros. `recovery_begin` is not called: it records every ask,
+ * matched or not, which is its rate limit, so the grant check above is all it
+ * gets.
+ */
+async function checkMail(): Promise<void> {
+  const nobody = "0".repeat(64);
+  const bcryptShaped = `$2a$10$${"a".repeat(53)}`;
+  const answers: [string, string, readonly unknown[], string][] = [
+    ["invite_mail", "select result from accounts.invite_mail($1, $2, $3)", ["__db_check__", "not a code", nobody], "invalid"],
+    ["recovery_check", "select result from accounts.recovery_check($1)", [nobody], "invalid"],
+    ["recovery_finish", "select result from accounts.recovery_finish($1, $2)", [nobody, bcryptShaped], "invalid"],
+  ];
+  for (const [name, text, values, expected] of answers) {
+    const rows = await query<{ result: unknown }>(text, values);
+    if (rows.length === 1 && rows[0]?.result === expected) {
+      console.log(`accounts.${name}: ${expected} (expected)`);
+    } else {
+      const got = rows.map((row) => row.result);
+      console.error(`FAIL: ${name} answered ${JSON.stringify(got)}; expected one ${expected}.`);
+      process.exitCode = 1;
+    }
+  }
+
+  try {
+    await query("select * from accounts.recovery_finish($1, $2)", [nobody, "not bcrypt"]);
+    console.error("FAIL: recovery_finish accepted a hash that is not bcrypt.");
+    process.exitCode = 1;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("recovery_finish: p_new_hash is not a bcrypt hash")) {
+      console.log("accounts.recovery_finish: refuses a non-bcrypt hash (expected)");
+    } else {
+      console.error(`FAIL: recovery_finish threw something else: ${message}`);
       process.exitCode = 1;
     }
   }

@@ -13,7 +13,8 @@ import type { InviteView } from "@/lib/invite/view";
 import styles from "./InviteList.module.css";
 
 /**
- * The list, the Create button, and a Copy and a Cancel per unused link. After
+ * The list, the Create button, the "email a link" form when the site can send
+ * mail, and a Copy and a Cancel per unused link. After
  * any change the server page is re-read with `router.refresh()` rather than
  * patched in place, so what is shown is always what the database says.
  */
@@ -26,6 +27,15 @@ const MESSAGES: Record<string, string> = {
   session_expired: "You are signed out. Log in again.",
   origin: "That request did not come from this site. Reload the page.",
   unavailable: "Invite links are unavailable right now. Try again shortly.",
+  // the email form's own answers
+  mail_too_many: "You have emailed ten invites today. Make a link and send it yourself, or wait until tomorrow.",
+  recipient_recent: "That address was sent an invite in the last week.",
+  quota: "The site has sent all the invite emails it can for today. Make a link and send it yourself.",
+  mail_off: "The site can't send email right now. Make a link and send it yourself.",
+  email_format: "That doesn't look like an email address.",
+  email_disposable: "That is a throwaway address. Use a real one.",
+  email_no_mx: "That address's domain can't receive email. Check the spelling.",
+  bad_request: "Something went wrong sending that. Try again.",
 };
 
 type Busy = { kind: "idle" } | { kind: "working" } | { kind: "failed"; error: string };
@@ -39,9 +49,11 @@ async function errorOf(response: Response): Promise<string> {
 export default function InviteList({
   enabled,
   invites,
+  mail,
 }: {
   enabled: boolean;
   invites: readonly InviteView[];
+  mail: boolean;
 }) {
   const router = useRouter();
   const place = usePlaceNav();
@@ -49,6 +61,8 @@ export default function InviteList({
   const [busy, setBusy] = useState<Busy>({ kind: "idle" });
   const [fresh, setFresh] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [address, setAddress] = useState("");
+  const [emailed, setEmailed] = useState<{ to: string; sent: boolean; url: string } | null>(null);
 
   function urlFor(path: string): string {
     return `${window.location.origin}${path}`;
@@ -65,6 +79,31 @@ export default function InviteList({
       }
       const body = (await response.json()) as { code?: string };
       setFresh(body.code ? urlFor(joinPath(body.code)) : null);
+      setBusy({ kind: "idle" });
+      refresh();
+    } catch {
+      setBusy({ kind: "failed", error: MESSAGES.unavailable });
+    }
+  }
+
+  async function email(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy.kind === "working") return;
+    setBusy({ kind: "working" });
+    setEmailed(null);
+    try {
+      const response = await fetch("/api/account/invites/email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: address }),
+      });
+      if (!response.ok) {
+        setBusy({ kind: "failed", error: await errorOf(response) });
+        return;
+      }
+      const body = (await response.json()) as { code?: string; sent?: boolean };
+      setEmailed({ to: address.trim(), sent: body.sent === true, url: body.code ? urlFor(joinPath(body.code)) : "" });
+      setAddress("");
       setBusy({ kind: "idle" });
       refresh();
     } catch {
@@ -115,6 +154,38 @@ export default function InviteList({
             {busy.kind === "working" ? "Working..." : "Create an invite link"}
           </button>
         </div>
+      ) : null}
+
+      {enabled && mail ? (
+        <form className={styles.emailForm} onSubmit={email}>
+          <label htmlFor="invite-email">Or email one:</label>
+          <input
+            id="invite-email"
+            type="email"
+            value={address}
+            maxLength={254}
+            placeholder="friend@example.com"
+            autoComplete="off"
+            required
+            onChange={(event) => setAddress(event.target.value)}
+          />
+          <button className={account.submit} type="submit" disabled={busy.kind === "working"}>
+            Send
+          </button>
+        </form>
+      ) : null}
+
+      {emailed ? (
+        emailed.sent ? (
+          <p className={account.success} role="status">
+            Invite sent to <b>{emailed.to}</b>. The link is in your list below.
+          </p>
+        ) : (
+          <p className={account.error} role="alert">
+            The link was made but the email could not be sent. Copy it and send it yourself:{" "}
+            <code>{emailed.url}</code>
+          </p>
+        )
       ) : null}
 
       {fresh ? (

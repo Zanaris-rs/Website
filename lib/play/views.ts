@@ -165,7 +165,7 @@ export type AccountView =
     }
   | { kind: "account"; page: "email"; current: string }
   | { kind: "account"; page: "password" }
-  | { kind: "account"; page: "invites"; citizen: Citizen; invites: InviteView[] };
+  | { kind: "account"; page: "invites"; citizen: Citizen; invites: InviteView[]; /** Whether the site can send mail, for the "email a link" form. */ mail: boolean };
 
 /** The character pages' shared reading: the log's card, as its owner sees it. */
 export type CharacterReading = {

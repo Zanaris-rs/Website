@@ -104,7 +104,7 @@ export function AccountPane({ data }: { data: AccountView }) {
       ) : data.page === "password" ? (
         <ChangePasswordForm />
       ) : (
-        <InvitesPanel citizen={data.citizen} invites={data.invites} />
+        <InvitesPanel citizen={data.citizen} invites={data.invites} mail={data.mail} />
       )}
     </Personal>
   );

@@ -63,6 +63,8 @@ project settings, and nothing else is needed.
 | `SITE_URL` | the site's own origin, e.g. `https://zanaris.rs` — `metadataBase` in `app/layout.tsx`, so relative metadata URLs resolve against the real host instead of Next's `localhost:3000` guess. Unset or malformed falls back to `https://zanaris.rs`. |
 | `SESSION_SECRET` | the key the website session cookie is signed with — **unset (or under 32 characters) means nobody can log in**, by design |
 | `DATABASE_SSL_CA` | *optional* override for the vendored Supabase CA — see below |
+| `RESEND_API_KEY` | *optional* — a Resend API key with sending access. **Unset means the site sends no mail**: no password reset by email and no "email an invite". See [Mail](#mail) |
+| `MAIL_FROM` | *optional* — the sender, e.g. `Zanaris <no-reply@zanaris.rs>` (the default). Its domain must be verified in Resend |
 
 Two details in `DATABASE_URL` are load-bearing:
 
@@ -156,11 +158,10 @@ whose every submission is refused. See below for how to tell the two apart.
 
 ## Registration, and how the gate is built
 
-There is **no email verification** and therefore **no password reset**. The
-email is metadata, not identity: it gives staff a contact address that is
-probably real and makes lazy multi-accounting visible afterwards, but it proves
-nothing and blocks nobody. A forgotten password can only be changed by staff
-running the engine's `account.ts reset-password`. The register page says so.
+There is **no email verification**. The address is not proven when it is
+entered; it is where a password reset link goes (see [Mail](#mail)), and it
+makes lazy multi-accounting visible to staff afterwards, but it blocks nobody.
+The register page tells players to use an address they can read.
 
 That leaves Turnstile as the load-bearing half of the gate, so it **fails
 closed**. Every one of these ends the request with `400 { "error": "turnstile" }`
@@ -910,6 +911,72 @@ places in its caller. All of that is still far narrower than before migration
 6, when the same credential could call `accounts.register` and create an
 account outright.
 
+## Mail
+
+The site sends two kinds of message through [Resend](https://resend.com), on
+its free plan (100 a day, 3,000 a month). Engine migration `021_mail` decides
+every send before it happens; `lib/mail/` only delivers what it allowed.
+
+- **Password recovery.** `/account/forgot` takes a username and the account's
+  email (matched on the register form's normalised key, so `Bob.Smith+rs@…`
+  finds `bobsmith@…`) and mails a link to `/account/recover#<token>`. The
+  token is 32 random bytes in the fragment, so it reaches no server log; only
+  its SHA-256 is stored. It works once, for thirty minutes, and a newer one
+  kills it. Finishing sets the password (game and site), clears the name's
+  failed logins, signs this browser in and every other one out.
+- **Invite links by email.** `/account/invites` (and the app's Invites pane)
+  has an "Or email one" box. `accounts.invite_mail` makes the link and
+  records the message in one transaction, so a refused message leaves no link
+  behind.
+
+The limits, all in SQL:
+
+| What | Limit |
+| --- | --- |
+| Whole site, a rolling day | 90 messages, of which invites may use 60, so recovery always has room |
+| Whole site, a calendar month (UTC) | 2,900 |
+| Recovery asks | 10 an hour per IP, 5 a day per username (matched or not) |
+| Recovery messages | 3 a day per account |
+| Invite messages | 10 a day per maker; 1 a week to the same address from anyone |
+
+**Not an address oracle.** `/api/account/recover` answers `200 { ok: true }`
+whether or not the name and address matched, for a staff account, and for an
+account past its three links. The message is sent in `after()`, once the
+response is gone, so its timing says nothing either. Only `rate_limited` and
+`mail_busy` differ, and the database decides both before it looks the account
+up.
+
+**Staff accounts are not recoverable by email**: whoever holds a staff
+member's mailbox would hold their powers. Staff reset with the engine's
+`account.ts reset-password`.
+
+**Links come from `SITE_URL`, never the request's Host header**, or a forged
+Host would mail a victim a real token pointing at someone else's site.
+
+The invite limit on one address stores an HMAC of the normalised address
+under `SESSION_SECRET`, never the address, so `mail_send` cannot be read back
+into a list of emails.
+
+### Turning it on
+
+1. In Resend, add and verify the sending domain (`zanaris.rs`, or a subdomain
+   such as `mail.zanaris.rs`). Resend shows the DNS records: an SPF `TXT`, a
+   DKIM `TXT` and an `MX` on a `send` subdomain. Add them in Cloudflare as
+   **DNS only** (grey cloud).
+2. Create an API key with **sending access** only, for that domain.
+3. On Vercel, set `RESEND_API_KEY`, and `MAIL_FROM` if the sender is not
+   `Zanaris <no-reply@zanaris.rs>`. Redeploy.
+4. Apply engine migration `021_mail` (see
+   [Applying a migration](#applying-a-migration-to-supabase)), then
+   `npm run db:check`.
+
+Until the key is set, `/account/forgot` says reset by email is not switched
+on and points at staff, and the invite page shows no email box.
+
+A send Resend refuses (an unverified domain, a bad key) is logged as
+`[mail] resend refused: <status> <reason>` and is otherwise quiet: an invite's
+link is still in the maker's list, and the page says to copy it instead.
+
 ## Records
 
 Timed XP records (engine migration `8_records`), started and stopped here and
@@ -1089,6 +1156,31 @@ account's own invite list are what dash the code for display. Otherwise 401
 account, or it is banned), 429 `too_many` (twenty live links or a hundred
 minted today), 503 `unavailable`. A code collision on the unique index
 retries once inside the route and is never answered to the caller.
+
+### `POST /api/account/invites/email`
+
+`{ "email": "..." }`. 200 `{ "ok": true, "sent": true, "code": "...",
+"expiresAt": "..." }`; `sent: false` means the link was made but Resend
+refused the message, and the page says to copy it. Otherwise 400
+`email_format` / `email_disposable` / `email_no_mx`, 401 `session_expired`,
+403 `origin`, 403 `disabled`, 409 `recipient_recent` (that address had an
+invite this week), 429 `too_many` (the link caps) or `mail_too_many` (ten
+emailed today), 503 `quota` (the site's invite share of the day is spent),
+`mail_off` (no `RESEND_API_KEY`) or `unavailable`.
+
+### `POST /api/account/recover`
+
+`{ "username", "email", "turnstileToken" }`, Turnstile action `recover`. 200
+`{ "ok": true }` whether or not anything was sent (see [Mail](#mail)).
+Otherwise 400 `turnstile` / `username_format` / `email_format`, 403 `origin`,
+429 `rate_limited`, 503 `mail_busy`, `mail_off` or `unavailable`.
+
+### `POST /api/account/recover/check` and `/finish`
+
+`check`: `{ "token" }` → 200 `{ "ok": true, "username": "..." }` or 400
+`invalid`. `finish`: `{ "token", "newPassword" }` → 200 `{ "ok": true,
+"username": "...", "signedIn": true }`, or 400 `invalid` or a
+`password_*` rule. Both 403 `origin`, 503 `unavailable`.
 
 ### `POST /api/account/invites/[code]/revoke`
 

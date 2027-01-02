@@ -34,8 +34,13 @@ export const APP_CSP =
 
 export type Entry = { kind: "app"; at: string } | { kind: "page" };
 
-/** Paths, and everything under them, that keep their own page. */
-const OWN_PAGES = ["/play", "/api", "/_next", "/_vercel", "/staff", "/dev"];
+/**
+ * Paths, and everything under them, that keep their own page.
+ * `/account/recover` is where a password-reset email lands, with its token in
+ * the fragment: the app would drop the fragment, and must not save the page
+ * in the layout it remembers.
+ */
+const OWN_PAGES = ["/play", "/api", "/_next", "/_vercel", "/staff", "/dev", "/account/recover"];
 
 /** `/join/<code>`: an invite's door shows itself only to a top-level visit. */
 const INVITE = /^\/join\/[^/]+/;

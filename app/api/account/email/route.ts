@@ -26,8 +26,8 @@ import { isConfigured, query } from "@/lib/db";
  *
  * The address itself goes through the register form's checks — format, the
  * disposable-domain blocklist, an MX lookup — and both forms are stored: the
- * address as typed, and the normalised de-duplication key. It is still never
- * verified and never emailed; the account centre says so on the page.
+ * address as typed, and the normalised de-duplication key. It is not verified
+ * here; it is where a password reset link goes, and the page says so.
  *
  * The session is *not* re-minted: the salt has not moved, so every device
  * stays signed in. Only a password change bounces the others.

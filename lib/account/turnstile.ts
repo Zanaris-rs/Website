@@ -48,6 +48,14 @@ export const TURNSTILE_ACTION = "signup";
 export const TURNSTILE_LOGIN_ACTION = "login";
 
 /**
+ * The action the **forgotten password** widget carries. Its own label for the
+ * same reason as `login`: that endpoint sends mail, and a token solved for
+ * either of the other two forms must not be spendable on it.
+ * `components/account/ForgotPasswordForm.tsx` imports this constant.
+ */
+export const TURNSTILE_RECOVER_ACTION = "recover";
+
+/**
  * Hostnames a challenge may legitimately have been solved on.
  *
  * The two live ones, the two local ones (`npm run dev`), and our own Vercel
