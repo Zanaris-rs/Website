@@ -211,7 +211,8 @@ export type Source = { readonly monster: Monster; readonly item: Drop["item"]; r
 
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 
-function add(a: readonly [number, number], b: readonly [number, number]): [number, number] {
+/** Two chances that rule each other out, added, in lowest terms. */
+export function addChances(a: readonly [number, number], b: readonly [number, number]): [number, number] {
   const d = (a[1] / gcd(a[1], b[1])) * b[1];
   const n = a[0] * (d / a[1]) + b[0] * (d / b[1]);
   const g = gcd(n, d);
@@ -236,7 +237,7 @@ export function searchSources(filter: DropFilter): Source[] {
     }
     for (const [key, drops] of byItem) {
       // Without an `any`, an item's rows rule each other out and add up.
-      const [n, d] = kind.any[key] ?? drops.reduce<[number, number]>((total, x) => add(total, [x.n, x.d]), [0, 1]);
+      const [n, d] = kind.any[key] ?? drops.reduce<[number, number]>((total, x) => addChances(total, [x.n, x.d]), [0, 1]);
       const vias = new Set(drops.map((x) => x.via));
       rows.push({
         monster,

@@ -15,9 +15,13 @@ import { formatNumber } from "@/lib/public/format";
 export async function generateMetadata({ params }: PageProps<"/drops/[id]">): Promise<Metadata> {
   const found = monsterById((await params).id);
   if (!found) return { title: "Drop table" };
+  const title = `${monsterLabel(found)} drops`;
+  const description = `What a ${found.name}${found.level ? ` (level ${found.level})` : ""} drops in Zanaris, with the exact chance of each drop.`;
   return {
-    title: `${monsterLabel(found)} drops`,
-    description: `What a ${found.name}${found.level ? ` (level ${found.level})` : ""} drops in Zanaris, with the exact chance of each drop.`,
+    title,
+    description,
+    // The picture is `opengraph-image.tsx` beside this page; Next adds it.
+    openGraph: { title, description },
     alternates: { canonical: monsterHref(found) },
   };
 }
