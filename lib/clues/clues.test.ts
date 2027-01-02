@@ -137,7 +137,7 @@ describe("words and links", () => {
     expect(clueLabel(clueById("easy", "map001")!)).toMatch(/^A map/);
   });
 
-  it("pins the square on the map", () => {
-    expect(clueMapHref([3209, 3218, 1])).toBe("/worldmap?at=3209.3218.8&pin=3209.3218.1");
+  it("marks the square on the map", () => {
+    expect(clueMapHref([3209, 3218, 1])).toBe("/worldmap?at=3209.3218.8&stops=3209.3218.1");
   });
 });
