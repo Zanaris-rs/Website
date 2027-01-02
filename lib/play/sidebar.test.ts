@@ -15,7 +15,7 @@ describe("the sidebar's list", () => {
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
       ["Play", ["game", "chat", "worlds", "timers"]],
       ["Guides", ["quests", "xpcalc", "combatcalc"]],
-      ["Look up", ["items", "map", "atlas", "market", "shops", "drops", "grounditems"]],
+      ["Look up", ["items", "map", "market", "shops", "drops", "grounditems"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -35,7 +35,7 @@ describe("the sidebar's list", () => {
     expect([...game.entries, ...guides.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual([
       "game", "chat", "worlds", "timers",
       "/quests", "/calculators/xp", "/calculators/combat",
-      "/items", "/worldmap", "/atlas", "/market", "/shops/items", "/drops", "/grounditems",
+      "/items", "/worldmap", "/market", "/shops/items", "/drops", "/grounditems",
     ]);
   });
 });
@@ -60,7 +60,6 @@ describe("the lit entry", () => {
     ["/news/12", "news"],
     ["/worldmap", "map"],
     ["/worldmap/full", "map"],
-    ["/atlas?at=3222.3218.2", "atlas"],
     ["/grounditems?q=bones", "grounditems"],
     ["/drops/goblin-5", "drops"],
     ["/items/bucket-1925", "items"],

@@ -54,16 +54,6 @@ export default function WorldMap() {
           </a>{" "}
           list has every spawn in the world, with its coordinates.
         </p>
-        <p>
-          <b>Zooming further</b>
-          <br />
-          The{" "}
-          <a href="/atlas" className={frame.link}>
-            Atlas
-          </a>{" "}
-          is the same map drawn ahead of time, from the whole world down to
-          single tiles, and quick on a phone.
-        </p>
       </Panel>
     </Frame>
   );

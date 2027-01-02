@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { atlasToMap } from "@/lib/map/areas";
 import { APP_CSP, entryFor } from "@/lib/play/entry";
 
 /**
@@ -9,6 +10,8 @@ import { APP_CSP, entryFor } from "@/lib/play/entry";
  */
 export function proxy(request: NextRequest) {
   const url = request.nextUrl;
+  // The Atlas was folded into the Map: its links land on the same spot there.
+  if (url.pathname === "/atlas") return NextResponse.redirect(new URL(atlasToMap(url.searchParams.get("at")), url), 308);
   const entry = entryFor({
     method: request.method,
     path: url.pathname,

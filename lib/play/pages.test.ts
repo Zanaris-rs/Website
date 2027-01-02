@@ -170,7 +170,7 @@ describe("a page's kind and key", () => {
   it("is the view's kind, the path for a framed page, or the tool", () => {
     expect(pageKind(DRAGON)).toBe("quests");
     expect(pageKind("quests")).toBe("quests");
-    expect(pageKind(page("/atlas"))).toBe("page:/atlas");
+    expect(pageKind(page("/terms"))).toBe("page:/terms");
     expect(pageKind("chat")).toBe("chat");
     expect(pageKind(page("/adventurer/zezima"), "zezima")).toBe("your-log");
     expect(pageKey("p3", DRAGON)).toBe(pageKey("p3", "quests"));

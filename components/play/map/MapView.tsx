@@ -5,9 +5,10 @@ import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useS
 import ItemIcon from "@/components/game/ItemIcon";
 import { formatRespawn, isCalled, itemOf, onFreeWorlds, queryHref, parseQuery, SPAWNS, type Spawn } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";
-import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, MAX_STOPS, parseMap, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
+import { AREAS, areaOf, HOME_ZOOM, keepOn, mapHref, MAX_STOPS, parseMap, pinHref, spanAt, toScreen, toWorld, zoomAbout, ZOOMS, type Camera, type MapQuery, type Spot } from "@/lib/map/areas";
 import { kindsOf, sortsAt, type Kind, type Point } from "@/lib/map/kinds";
 import type { Route } from "@/lib/nav/route";
+import { levelsText, NPC_NAMES, npcNamed, QUEST_STARTS, questStart, type Npc, type NpcName, type QuestStart, type Spot as NpcSpot } from "@/lib/npcs/npcs";
 
 import { SKILLS } from "@/lib/calc/query";
 
@@ -21,13 +22,14 @@ import v from "../views/Views.module.css";
 import m from "./Map.module.css";
 import PlacesPanel from "./PlacesPanel";
 import RoutePanel, { nameSpot } from "./RoutePanel";
-import { hasFailed, labelsAt, mapInfo, onlyZoom, onTiles, retry, spanAt, tile, type MapInfo } from "./tiles";
+import { hasFailed, labelsAt, mapInfo, onlyZoom, onTiles, retry, tile, type MapInfo } from "./tiles";
 import { useRoute } from "./useRoute";
 
 /**
  * The world map, filling its pane. The land, its symbols and its lettering
  * are the client's own drawing (`tiles.ts`); on top of them go the ground
- * items and the route.
+ * items, where each quest starts, the people picked out, a quest's steps, a
+ * linked spot's pin and the route.
  *
  * The address is where it looks and what it shows. Moving writes the address
  * once the map is still, and an address that comes from elsewhere (a link
@@ -39,10 +41,32 @@ const icons = new Map<string, HTMLImageElement>();
 /** The zoom the client starts drawing its symbols at. */
 const SYMBOLS_FROM = 3;
 
+/** The client draws its symbols over the middle of a site, so a quest's start this near one is marked by it. */
+const NEAR = 12;
+const QUEST_SYMBOL = "Quest Start";
+
 /** Beside a point of the map, on whichever side has room. */
 type Beside = React.CSSProperties;
-type Under = { spawns: Spawn[]; place: { kind: Kind; at: Point } | null };
+/** Where quests start: the client's own symbol, when one is near, or one drawn here. */
+type QuestMark = { x: number; z: number; drawn: boolean; quests: QuestStart[] };
+/** A quest's start (0) or a step of it, as the guide numbers them. */
+type FocusPoint = { n: number; title: string; x: number; z: number; level: number };
+type Under = {
+  spawns: Spawn[];
+  place: { kind: Kind; at: Point } | null;
+  quests: QuestStart[];
+  npcs: { npc: Npc; at: NpcSpot }[];
+  step: FocusPoint | null;
+};
 type Menu = Under & { at: Beside; spot: Spot };
+
+const nothingUnder = (u: Under) => u.spawns.length === 0 && !u.place && u.quests.length === 0 && u.npcs.length === 0 && !u.step;
+
+/** What the finder finds: a kind of place, a place name, a name people go by, or a quest. */
+type Find = Kind | MapInfo["labels"][number] | NpcName | QuestStart;
+const isNpc = (f: Find): f is NpcName => "npcs" in f;
+const isQuest = (f: Find): f is QuestStart => "steps" in f;
+const isKind = (f: Find): f is Kind => "group" in f;
 
 export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const query = useMemo(() => parseMap(new URL(ctx.address, "http://x").searchParams), [ctx.address]);
@@ -64,6 +88,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   // Open for a route the address brings, until it is opened or shut by hand.
   const panel = opened ?? (query.stops.length > 0 ? "route" : "none");
   const [menu, setMenu] = useState<Menu | null>(null);
+  const [copied, setCopied] = useState(false);
   const [hover, setHover] = useState<(Under & { at: Beside }) | null>(null);
   const [tries, setTries] = useState(0);
   const failed = useSyncExternalStore(onTiles, hasFailed, () => false);
@@ -81,7 +106,37 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
   const marked = kinds.filter((k) => query.mark.includes(k.name));
   const places = useMemo(() => (info ?? []).flatMap((i, n) => i.labels.filter((l) => areaOf(l.x, l.z) === n)), [info]);
 
-  const finds = useMemo<(Kind | (typeof places)[number])[]>(() => [...kinds, ...places], [kinds, places]);
+  const questSymbol = info?.[0].names.indexOf(QUEST_SYMBOL) ?? -1;
+  const questMarks = useMemo<QuestMark[]>(() => {
+    if (!info || !query.quests) return [];
+    const drawnAt = info[area].places.filter((p) => p.symbol === questSymbol);
+    const marks = new Map<string, QuestMark>();
+    for (const q of QUEST_STARTS) {
+      if (!q.at || areaOf(q.at[0], q.at[1]) !== area) continue;
+      const [x, z] = q.at;
+      const by = drawnAt.reduce<{ x: number; z: number } | null>((best, p) => {
+        const d = Math.max(Math.abs(p.x - x), Math.abs(p.z - z));
+        return d <= NEAR && (!best || d < Math.max(Math.abs(best.x - x), Math.abs(best.z - z))) ? p : best;
+      }, null);
+      const at = by ?? { x, z };
+      const key = `${at.x}_${at.z}`;
+      const mark = marks.get(key) ?? { x: at.x, z: at.z, drawn: by !== null, quests: [] };
+      mark.quests.push(q);
+      marks.set(key, mark);
+    }
+    return [...marks.values()];
+  }, [info, area, query.quests, questSymbol]);
+
+  const people = useMemo(() => query.npc.flatMap((name) => npcNamed(name) ?? []), [query.npc]);
+  const standing = useMemo(() => people.flatMap((group) => group.npcs.flatMap((npc) => npc.at.map((at) => ({ npc, at })))), [people]);
+  const focus = query.quest ? questStart(query.quest) : null;
+  const focusPoints = useMemo<FocusPoint[]>(() => {
+    if (!focus) return [];
+    const start = focus.at ? [{ n: 0, title: `Start ${focus.name}`, x: focus.at[0], z: focus.at[1], level: focus.at[2] }] : [];
+    return [...start, ...focus.steps.map((st) => ({ n: st.n, title: st.title, x: st.at[0], z: st.at[1], level: st.at[2] }))];
+  }, [focus]);
+
+  const finds = useMemo<Find[]>(() => [...QUEST_STARTS, ...kinds, ...places, ...NPC_NAMES], [kinds, places]);
 
   /** What `paint` is this render; asked for through `redraw`, at most once a frame. */
   const painter = useRef(() => {});
@@ -115,8 +170,11 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     if (drawLand(g, cam, w, h, cam.zoom, false)) under.current = cam.zoom;
     for (const route of routes ?? []) drawRoute(g, cam, w, h, route, area);
     drawPlaces(g, cam, w, h);
+    drawQuestMarks(g, cam, w, h);
     drawSpawns(g, cam, w, h);
     drawMarked(g, cam, w, h);
+    drawPeople(g, cam, w, h);
+    drawFocus(g, cam, w, h);
     if (query.pin && areaOf(query.pin.x, query.pin.z) === area) drawPin(g, toScreen(cam, w, h, query.pin.x + 0.5, query.pin.z + 0.5));
     drawFlash(g, cam, w, h);
     query.stops.forEach((stop, i) => {
@@ -192,6 +250,42 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         const [x, y] = toScreen(cam, w, h, p.x + 0.5, p.z + 0.5);
         if (areaOf(p.x, p.z) === area && x > -10 && y > -10 && x < w + 10 && y < h + 10) drawSymbol(g, kind.symbol!, x, y);
       }
+    }
+  }
+
+  /** Where the quests start that the client's own map has no symbol near; its symbol is drawn for them, as the client would. */
+  function drawQuestMarks(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    if (cam.zoom < SYMBOLS_FROM || questSymbol < 0) return;
+    for (const mark of questMarks) {
+      if (mark.drawn) continue;
+      const [x, y] = toScreen(cam, w, h, mark.x + 0.5, mark.z + 0.5);
+      if (x > -10 && y > -10 && x < w + 10 && y < h + 10) drawSymbol(g, questSymbol, x, y);
+    }
+  }
+
+  /** Everyone picked out, as the minimap draws people: a yellow dot. */
+  function drawPeople(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    const size = cam.zoom >= 8 ? 7 : 5;
+    for (const { at } of standing) {
+      if (areaOf(at[0], at[1]) !== area) continue;
+      const [x, y] = toScreen(cam, w, h, at[0] + 0.5, at[1] + 0.5);
+      if (x < -8 || y < -8 || x > w + 8 || y > h + 8) continue;
+      g.fillStyle = "#000";
+      g.fillRect(x - (size >> 1) - 1, y - (size >> 1) - 1, size + 2, size + 2);
+      g.fillStyle = "#ffff00";
+      g.fillRect(x - (size >> 1), y - (size >> 1), size, size);
+    }
+  }
+
+  /** A quest's steps, numbered as the guide numbers them; the one a link picked out is ringed. */
+  function drawFocus(g: CanvasRenderingContext2D, cam: Camera, w: number, h: number) {
+    // Later steps first, so an earlier one at the same place stays on top.
+    for (const point of [...focusPoints].reverse()) {
+      if (areaOf(point.x, point.z) !== area) continue;
+      const [x, y] = toScreen(cam, w, h, point.x + 0.5, point.z + 0.5);
+      if (x < -14 || y < -14 || x > w + 14 || y > h + 14) continue;
+      drawBadge(g, [x, y], point.n === 0 ? "S" : String(point.n), "#2a4f9e");
+      if (point.n === query.step) ring(g, x, y, 14, "#ffff00");
     }
   }
 
@@ -321,7 +415,26 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     written.current = ctx.address;
     if (query.stops.length > 0) setPanel(null);
     if (query.at) move({ x: query.at.x + 0.5, z: query.at.z + 0.5, zoom: query.at.zoom }, areaOf(query.at.x, query.at.z));
+    arrive();
   });
+
+  /** What a link points at: gone to when it gave no place, and flashed so it is found. */
+  const arrive = () => {
+    const picked = focusPoints.find((p) => p.n === query.step);
+    const at = query.pin ? [query.pin] : picked ? [picked] : standing.length > 0 ? standing.map((s) => ({ x: s.at[0], z: s.at[1] })) : focusPoints;
+    if (at.length === 0) return;
+    if (!query.at) goNear(at, true);
+    flashAt(at);
+  };
+  const arrived = useRef(false);
+  useEffect(() => {
+    // Once the pane has a size, for the address it opened with.
+    if (arrived.current) return;
+    arrived.current = true;
+    const next = requestAnimationFrame(() => arrive());
+    return () => cancelAnimationFrame(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the first address
+  }, []);
   useEffect(() => {
     const next = requestAnimationFrame(() => follow());
     return () => cancelAnimationFrame(next);
@@ -379,7 +492,18 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         if (d < best) [place, best] = [{ kind, at }, d];
       }
     }
-    return { spawns: spawns.filter((spawn) => off(spawn) <= (dotted(cam.zoom) ? 4 : 10)), place };
+    const quests = cam.zoom >= SYMBOLS_FROM ? (questMarks.find((mark) => off(mark) <= 9)?.quests ?? []) : [];
+    const npcs: Under["npcs"] = [];
+    for (const one of standing) {
+      if (areaOf(one.at[0], one.at[1]) === area && off({ x: one.at[0], z: one.at[1] }) <= 6 && !npcs.some((n) => n.npc.id === one.npc.id)) npcs.push(one);
+    }
+    let step: FocusPoint | null = null;
+    let near = 12;
+    for (const point of focusPoints) {
+      const d = areaOf(point.x, point.z) === area ? off(point) : 99;
+      if (d < near) [step, near] = [point, d];
+    }
+    return { spawns: spawns.filter((spawn) => off(spawn) <= (dotted(cam.zoom) ? 4 : 10)), place, quests, npcs, step };
   };
 
   function onPointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -402,7 +526,7 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     const was = pointers.current.get(e.pointerId);
     if (!was) {
       const on = whatIsAt(px, py);
-      if (on.spawns.length > 0 || on.place) setHover({ at: beside(px, py, e.currentTarget), ...on });
+      if (!nothingUnder(on)) setHover({ at: beside(px, py, e.currentTarget), ...on });
       else if (hover) setHover(null);
       return;
     }
@@ -445,9 +569,10 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     const [x, z] = toWorld(camera.current, c.clientWidth, c.clientHeight, px, py).map(Math.floor);
     if (areaOf(x, z) !== area) return;
     const on = whatIsAt(px, py);
-    const { level, ...at } = on.spawns[0] ?? { x, z, level: 0 };
+    const first = on.spawns[0] ?? on.step ?? (on.npcs[0] ? { x: on.npcs[0].at[0], z: on.npcs[0].at[1], level: on.npcs[0].at[2] } : null) ?? { x, z, level: 0 };
     setHover(null);
-    setMenu({ at: beside(px, py, c), spot: { x: at.x, z: at.z, level }, ...on });
+    setCopied(false);
+    setMenu({ at: beside(px, py, c), spot: { x: first.x, z: first.z, level: first.level }, ...on });
   }
 
   const addStop = ({ x, z, level }: Spot) => {
@@ -537,19 +662,59 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
     flashAt([tour[now]]);
   };
   const press = (which: "route" | "places") => setPanel(panel === which ? "none" : which);
+
+  const spots = (list: readonly (readonly [number, number, ...number[]])[]) => list.map(([x, z]) => ({ x, z }));
+  /** Picks out everyone of a name, and goes to the nearest. */
+  const showPeople = (group: NpcName) => {
+    const has = query.npc.some((name) => name.toLowerCase() === group.name.toLowerCase());
+    if (!has) set({ npc: [...query.npc, group.name] });
+    goNear(spots(group.at), true);
+    flashAt(spots(group.at));
+  };
+  /** Shows a quest's steps, from its start. */
+  const showQuest = (q: QuestStart, n = 0) => {
+    set({ quest: q.id, step: n });
+    const to = n === 0 ? q.at : (q.steps.find((st) => st.n === n)?.at ?? q.at);
+    if (to) {
+      show({ x: to[0], z: to[1] }, Math.max(camera.current.zoom, 4));
+      flashAt([{ x: to[0], z: to[1] }]);
+    }
+    setMenu(null);
+  };
+  const copyLink = async (spot: Spot) => {
+    try {
+      await navigator.clipboard.writeText(new URL(pinHref(spot.x, spot.z, spot.level, camera.current.zoom), window.location.origin).href);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
   const symbols = info?.[area].symbols.map((x) => x.src) ?? [];
 
   return (
     <ViewLinks ctx={ctx} className={m.pane}>
       <div className={m.bar}>
         <Picker
-          label="Find a place"
-          placeholder="Find a place"
+          label="Find a place, a person or a quest"
+          placeholder="Find a place, person, quest"
           items={finds}
-          id={(p) => ("at" in p ? p.name : `${p.name}-${p.x}-${p.z}`)}
+          id={(p) => (isQuest(p) ? `quest-${p.id}` : isNpc(p) ? `npc-${p.name}` : isKind(p) ? p.name : `${p.name}-${p.x}-${p.z}`)}
           text={(p) => p.name}
-          detail={(p) => ("at" in p ? `mark all ${p.at.length}` : AREAS[areaOf(p.x, p.z)]?.name.toLowerCase())}
-          onPick={(p) => ("at" in p ? query.mark.includes(p.name) ? goNear(p.at, true) : toggle(p) : show(p))}
+          detail={(p) =>
+            isQuest(p)
+              ? `quest${p.members ? ", members" : ""}`
+              : isNpc(p)
+                ? [levelsText(p.npcs), p.at.length === 1 ? "1 place" : `${p.at.length} places`].filter(Boolean).join(", ")
+                : isKind(p)
+                  ? `mark all ${p.at.length}`
+                  : AREAS[areaOf(p.x, p.z)]?.name.toLowerCase()
+          }
+          onPick={(p) => {
+            if (isQuest(p)) return showQuest(p);
+            if (isNpc(p)) return showPeople(p);
+            if (isKind(p)) return query.mark.includes(p.name) ? goNear(p.at, true) : toggle(p);
+            show(p);
+          }}
         />
         <div className={m.panels}>
           <button type="button" className={s.btn} aria-pressed={panel === "places"} onClick={() => press("places")}>
@@ -613,6 +778,9 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
           />
           <div className={m.items}>
             <label>
+              <input type="checkbox" checked={query.quests} onChange={(e) => set({ quests: e.target.checked })} /> Quest starts
+            </label>
+            <label>
               <input type="checkbox" checked={query.items !== null} onChange={(e) => set({ items: e.target.checked ? "" : null })} /> Ground items
             </label>
             {query.items !== null ? <LiveSearch value={query.items} label="Filter items" max={60} onSearch={(items) => set({ items })} onEnter={(text) => goNear(SPAWNS.filter((x) => isCalled(x, text)), true)} /> : null}
@@ -626,6 +794,42 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
               )
             ) : null}
           </div>
+          {focus || people.length > 0 || query.pin ? (
+            <div className={m.chips}>
+              {focus ? (
+                <span className={m.chip}>
+                  <a className={v.a} href={`/quests/${focus.id}`} title="The quest guide">
+                    {focus.name}
+                  </a>
+                  <span className={s.dim}>, {focusPoints.length === 1 ? "its start" : `start and ${focusPoints.length - 1} steps`}</span>
+                  <button type="button" aria-label={`Stop showing ${focus.name}`} onClick={() => set({ quest: "", step: null })}>
+                    ×
+                  </button>
+                </span>
+              ) : null}
+              {people.map((group) => (
+                <span key={group.name} className={m.chip}>
+                  <button type="button" className={s.linkBtn} title="Go to the nearest" onClick={() => goNear(spots(group.at), true)}>
+                    {group.name}
+                  </button>
+                  <span className={s.dim}>{group.at.length > 1 ? ` ×${group.at.length}` : ""}</span>
+                  <button type="button" aria-label={`Stop marking ${group.name}`} onClick={() => set({ npc: query.npc.filter((name) => name.toLowerCase() !== group.name.toLowerCase()) })}>
+                    ×
+                  </button>
+                </span>
+              ))}
+              {query.pin ? (
+                <span className={m.chip}>
+                  <button type="button" className={s.linkBtn} title="Go to the pin" onClick={() => (show(query.pin!), flashAt([query.pin!]))}>
+                    Pin
+                  </button>
+                  <button type="button" aria-label="Take the pin out" onClick={() => set({ pin: null })}>
+                    ×
+                  </button>
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <div className={m.zoom}>
           <button type="button" className={s.btn} aria-label="Zoom in" onClick={() => zoomBy(1)}>
@@ -652,6 +856,13 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         ) : null}
         {hover && !menu ? (
           <div className={m.tip} style={hover.at}>
+            {hover.step && focus ? <StepLine quest={focus} point={hover.step} /> : null}
+            {hover.quests.map((q) => (
+              <QuestLine key={q.id} quest={q} />
+            ))}
+            {hover.npcs.slice(0, 3).map(({ npc }) => (
+              <NpcLine key={npc.id} npc={npc} />
+            ))}
             {hover.place ? <PlaceLine place={hover.place} kinds={kinds} /> : null}
             {hover.spawns.length > 0 ? <SpawnLine spawn={hover.spawns[0]} /> : null}
             {hover.spawns.length > 1 ? <p className={s.dim}>and {hover.spawns.length - 1} more here</p> : null}
@@ -659,6 +870,35 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
         ) : null}
         {menu ? (
           <div className={`${m.tip} ${m.menu}`} style={menu.at}>
+            {menu.step && focus ? (
+              <div>
+                <StepLine quest={focus} point={menu.step} />
+                <a className={v.a} href={menu.step.n === 0 ? `/quests/${focus.id}` : `/quests/${focus.id}#step-${menu.step.n}`}>
+                  {menu.step.n === 0 ? "The quest guide" : `Step ${menu.step.n} in the guide`}
+                </a>
+              </div>
+            ) : null}
+            {menu.quests.map((q) => (
+              <div key={q.id}>
+                <QuestLine quest={q} />
+                <span className={m.links}>
+                  <a className={v.a} href={`/quests/${q.id}`}>
+                    Quest guide
+                  </a>
+                  {query.quest !== q.id && q.steps.length > 0 ? (
+                    <button type="button" className={s.linkBtn} onClick={() => showQuest(q)}>
+                      Show its steps
+                    </button>
+                  ) : null}
+                </span>
+              </div>
+            ))}
+            {menu.npcs.slice(0, 3).map(({ npc }) => (
+              <div key={npc.id}>
+                <NpcLine npc={npc} />
+                <NpcLinks npc={npc} />
+              </div>
+            ))}
             {menu.place ? <PlaceLine place={menu.place} kinds={kinds} /> : null}
             {menu.spawns.slice(0, 5).map((spawn, i) => (
               <div key={i}>
@@ -668,11 +908,15 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
                 </a>
               </div>
             ))}
-            {menu.spawns.length === 0 && !menu.place ? <p>{nameSpot(menu.spot, places)}</p> : null}
+            {nothingUnder(menu) ? <p>{nameSpot(menu.spot, places)}</p> : null}
             <p className={s.dim}>
               {menu.spot.x}, {menu.spot.z}
+              {menu.spot.level > 0 ? `, floor ${menu.spot.level}` : ""}
             </p>
             <div className={m.acts}>
+              <button type="button" onClick={() => void copyLink(menu.spot)}>
+                {copied ? "Link copied" : "Copy a link to here"}
+              </button>
               {query.stops.length > 0 && query.stops.length < MAX_STOPS ? (
                 <button type="button" onClick={() => addStop(menu.spot)}>
                   {query.stops.length === 1 ? "Route to here" : "Add as the last stop"}
@@ -722,6 +966,68 @@ function PlaceLine({ place, kinds }: { place: NonNullable<Under["place"]>; kinds
   );
 }
 
+function QuestLine({ quest }: { quest: QuestStart }) {
+  return (
+    <p>
+      <b>{quest.name}</b>
+      <span className={s.dim}>: quest start{quest.members ? ", members" : ""}</span>
+    </p>
+  );
+}
+
+function StepLine({ quest, point }: { quest: QuestStart; point: FocusPoint }) {
+  return (
+    <p>
+      <b>{point.n === 0 ? "Start" : `Step ${point.n}`}</b>
+      {point.n === 0 ? null : <span>: {point.title}</span>}
+      <span className={s.dim}>
+        {" "}
+        ({quest.name}
+        {point.level > 0 ? `, floor ${point.level}` : ""})
+      </span>
+    </p>
+  );
+}
+
+function NpcLine({ npc }: { npc: Npc }) {
+  const about = [npc.level > 0 ? `level ${npc.level}` : "", npc.ops.join(", ")].filter(Boolean).join(" · ");
+  return (
+    <p>
+      <b>{npc.name}</b>
+      {about ? <span className={s.dim}>: {about}</span> : null}
+    </p>
+  );
+}
+
+/** Everything the site has on someone. */
+function NpcLinks({ npc }: { npc: Npc }) {
+  const quests = (npc.quests ?? []).flatMap((q) => {
+    const found = questStart(q.id);
+    return found ? [{ ...found, start: !!q.start }] : [];
+  });
+  if (!npc.drop && !npc.shops?.length && quests.length === 0) return null;
+  return (
+    <span className={m.links}>
+      {npc.drop ? (
+        <a className={v.a} href={`/drops/${npc.drop}`}>
+          Drop table
+        </a>
+      ) : null}
+      {npc.shops?.map((shop) => (
+        <a key={shop.slug} className={v.a} href={`/shops/${shop.slug}`}>
+          {shop.title.replace(/\.$/, "")}
+        </a>
+      ))}
+      {quests.map((q) => (
+        <a key={q.id} className={v.a} href={`/quests/${q.id}`} title={q.start ? "Starts this quest" : "In this quest"}>
+          {q.name}
+          {q.start ? " (starts it)" : ""}
+        </a>
+      ))}
+    </span>
+  );
+}
+
 function SpawnLine({ spawn }: { spawn: Spawn }) {
   const item = itemOf(spawn);
   return (
@@ -751,32 +1057,33 @@ function ring(g: CanvasRenderingContext2D, x: number, y: number, radius: number,
   }
 }
 
-/**
- * The pinned spot: a yellow-headed pin standing on it, its point on the tile,
- * so a link that says "here" is found at a glance at any zoom.
- */
+/** A round badge with a short word in it. */
+function drawBadge(g: CanvasRenderingContext2D, [x, y]: [number, number], text: string, colour: string) {
+  g.fillStyle = colour;
+  g.beginPath();
+  g.arc(x, y, 10, 0, Math.PI * 2);
+  g.fill();
+  ring(g, x, y, 10, "#fff");
+  g.fillStyle = "#fff";
+  g.font = "700 11px Arial, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(text, x, y + 0.5);
+}
+
+/** A linked spot: a red pin standing on it. */
 function drawPin(g: CanvasRenderingContext2D, [x, y]: [number, number]) {
-  g.lineWidth = 4;
-  g.strokeStyle = "#000";
-  g.beginPath();
-  g.moveTo(x, y);
-  g.lineTo(x, y - 16);
-  g.stroke();
   g.lineWidth = 2;
-  g.strokeStyle = "#ffff00";
+  g.strokeStyle = "#000";
+  g.fillStyle = "#e00000";
   g.beginPath();
   g.moveTo(x, y);
-  g.lineTo(x, y - 16);
+  g.arc(x, y - 14, 7, Math.PI * 0.75, Math.PI * 0.25);
+  g.closePath();
+  g.fill();
   g.stroke();
-  g.fillStyle = "#000";
-  g.beginPath();
-  g.arc(x, y - 19, 7, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = "#ffff00";
-  g.beginPath();
-  g.arc(x, y - 19, 5, 0, Math.PI * 2);
-  g.fill();
-  ring(g, x, y, 5, "#ffff00");
+  g.fillStyle = "#fff";
+  g.fillRect(x - 2, y - 16, 4, 4);
 }
 
 /** A stop, by its number: green to start, red to finish. */

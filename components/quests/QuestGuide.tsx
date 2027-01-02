@@ -1,5 +1,5 @@
 import SkillIcon from "@/components/game/SkillIcon";
-import { chainOf, questById, questHref, readingTime, scriptLink, skillName, skillStat, spotHref, spotText, storyHref, unlocks, type Quest } from "@/lib/quests/quests";
+import { chainOf, questById, questHref, questMapLink, readingTime, scriptLink, skillName, skillStat, spotText, stepMapHref, storyHref, unlocks, type Quest } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
 import QuestItems from "./QuestItems";
@@ -66,7 +66,12 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
                     </a>
                   ) : null}
                   {quest.start?.text}
-                  {quest.start?.at ? <span className={q.where}>{a(spotHref(quest.start.at), `Show on map · ${spotText(quest.start.at)}`)}</span> : null}
+                  {quest.start?.at ? (
+                    <span className={q.where}>
+                      {a(stepMapHref(quest, 0, quest.start.at), `Show on map · ${spotText(quest.start.at)}`)}
+                      {quest.steps?.some((step) => step.at) ? <> · {a(questMapLink(quest), "every step on the map")}</> : null}
+                    </span>
+                  ) : null}
                 </td>
               </tr>
               <tr>

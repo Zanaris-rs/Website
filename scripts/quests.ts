@@ -317,7 +317,8 @@ const quests = lines
     for (const other of req.quests ?? []) if (!questIds.has(other)) problems.push(`${q}: needs unknown quest ${other}`);
     if (!Array.isArray(g.steps) || g.steps.length === 0) problems.push(`${q}: no steps`);
     // The start's picture is found by name: `public/img/quests/<id>.webp`.
-    const start = { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) };
+    // `npc` is the debugname, so the map can find everywhere they stand (lib/npcs).
+    const start = { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(g.start?.npc ? { npc: g.start.npc } : {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) };
     return {
       ...base,
       summary: text(q, "summary", g.summary),
@@ -358,7 +359,7 @@ const quests = lines
         ...(step.list?.length ? { list: texts(q, `step ${i + 1} list`, step.list) } : {}),
         ...(() => {
           const at = spotOf(q, step);
-          return at ? { at, ...(step.npc ? { who: displayNpc(step.npc) } : {}) } : {};
+          return at ? { at, ...(step.npc ? { who: displayNpc(step.npc), npc: step.npc } : {}) } : {};
         })(),
         ...(step.places?.length
           ? {

@@ -78,7 +78,6 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
       entries: [
         { id: "items", label: "Items", tool: "items", address: "/items" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
-        { id: "atlas", label: "Atlas", tool: "page:/atlas", address: "/atlas" },
         { id: "market", label: "Market", tool: "market", address: "/market" },
         { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },
         { id: "drops", label: "Drop tables", tool: "drops", address: "/drops" },
@@ -117,7 +116,6 @@ export function litEntry(address: string, account: PlayAccount | null): string |
   if (under(path, "/hiscores")) return "hiscores";
   if (under(path, "/news")) return "news";
   if (under(path, "/worldmap")) return "map";
-  if (path === "/atlas") return "atlas";
   if (path === "/grounditems") return "grounditems";
   if (under(path, "/shops")) return "shops";
   if (under(path, "/market")) return "market";

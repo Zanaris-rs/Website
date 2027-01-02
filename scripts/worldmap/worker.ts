@@ -6,13 +6,15 @@
  * tiles of it at any whole number of pixels to the game tile; it gets back
  * what `renderWorldMap` draws, the same routine the applet uses.
  * `components/play/map/tiles.ts` is the page's end and holds the types; the
- * drawing itself is `draw.ts`, shared with the deep-zoom pyramid.
+ * drawing itself is `draw.ts`, shared with `pane-tiles.ts`, which draws the
+ * same tiles ahead of time. The pane only asks this worker when those are not
+ * to be had (no published version, or the tile host unreachable).
  */
 
 // @ts-expect-error -- resolved by bundle.mjs to the client's source
 import JagFile from "client:JagFile";
 
-import { drawLabels, drawSymbol, drawTile, openSheet, type Drawn, type View } from "./draw";
+import { drawLabels, drawSymbol, drawTile, openSheet, sheetInfo, type Drawn, type View } from "./draw";
 
 let jag: Promise<unknown> | null = null;
 const views = new Map<number, Promise<View>>();
@@ -66,15 +68,9 @@ self.onmessage = (event: MessageEvent) => {
         buffers.push(...labels.map((l) => l.pixels));
         result = labels;
       } else {
-        const symbols = view.mapfunction.map(drawSymbol);
-        buffers.push(...symbols.map((s: Drawn) => s.pixels));
-        const places = [];
-        for (let i = 0; i < view.activeMapFunctionCount; i++) {
-          places.push({ symbol: view.activeMapFunctions[i], x: view.mapOriginX + view.activeMapFunctionX[i], z: view.mapOriginZ + view.mapHeight - 1 - view.activeMapFunctionZ[i] });
-        }
-        const labels = [];
-        for (let i = 0; i < view.mapLabelCount; i++) labels.push({ name: view.mapLabel[i].replaceAll("/", " "), x: view.mapLabelX[i], z: view.mapLabelY[i], size: view.mapLabelSize[i] });
-        result = { names: view.keyNames, symbols, places, labels };
+        const info = sheetInfo(view, drawSymbol);
+        buffers.push(...info.symbols.map((s: Drawn) => s.pixels));
+        result = info;
       }
       (self as unknown as Worker).postMessage({ id: ask.id, result }, buffers);
     } catch (error) {

@@ -144,7 +144,7 @@ function buildDrops(): Map<number, DropWay[]> {
           hi: Math.max(...drops.map((x) => x.hi)),
           shared: drops.every((x) => x.via !== null && x.via !== "tertiary"),
           near,
-          map: kind.at ? pinHref({ x: kind.at[0], z: kind.at[1], level: 0 }) : null,
+          map: kind.at ? pinHref(kind.at[0], kind.at[1]) : null,
           count: kind.n,
         });
       }
