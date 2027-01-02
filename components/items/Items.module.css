@@ -1,0 +1,140 @@
+/*
+ * One item and every way to get it, drawn the same on the site
+ * (`/items/<slug>`) and in the Items pane of /play. The pane's colours come
+ * through its own variables; the site has none of them, so each falls back
+ * to the site's palette, as the quest guides do.
+ */
+
+/* The container the narrow layouts below ask about: the pane is narrow on a wide screen. */
+.ways {
+  container-type: inline-size;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.dim {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+.glance {
+  margin: 0 0 10px;
+}
+
+.nothing {
+  margin: 0 0 10px;
+  color: var(--cream, #fff);
+}
+
+.section {
+  margin: 0 0 12px;
+}
+
+.head {
+  margin: 0 0 5px;
+  color: var(--gold, #ffe139);
+  font: 700 13px Arial, sans-serif;
+}
+
+.table {
+  width: 100%;
+}
+
+.r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price {
+  color: var(--gold, #ffe139);
+  white-space: nowrap;
+}
+
+.always {
+  color: var(--good, #04a800);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.note {
+  margin: 4px 0 0;
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+.market {
+  margin: 6px 0 0;
+}
+
+.sell {
+  color: #ff9a3c;
+  font-weight: bold;
+}
+
+.buy {
+  color: #7fc8ff;
+  font-weight: bold;
+}
+
+.places {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.places li {
+  margin: 2px 0;
+}
+
+/* Too narrow for every column (the Items pane, a phone): the extras go. */
+@container (max-width: 380px) {
+  .wideOnly {
+    display: none;
+  }
+}
+
+/* The search's answers: an inventory slot, the name, where it is had. */
+.hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hits li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--ed, #382418);
+}
+
+.hits li:last-child {
+  border-bottom: 0;
+}
+
+.slot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--ed, #382418);
+}
+
+.hint {
+  display: block;
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+/* The item's picture beside its name, at the top of the pane. */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.title h3 {
+  margin: 0;
+}

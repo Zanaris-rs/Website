@@ -30,6 +30,7 @@ import type { Look } from "@/lib/chathead/look";
 import type { LoadedClan, PhotoSitter } from "@/lib/clans/page-data";
 import type { ClanListing } from "@/lib/clans/queries";
 import type { Hub } from "@/lib/community/hub";
+import type { ItemHit, ItemReading } from "@/lib/items/sources";
 import { slugFrom } from "@/lib/clans/names";
 import { COMBAT_KEYS, XP_KEYS } from "@/lib/calc/keys";
 import { MAP_KEYS } from "@/lib/map/areas";
@@ -121,6 +122,7 @@ export type ViewData =
   | OwnerView
   | MessagesView
   | NewsView
+  | ItemPlace
   /** A place of your own, asked for signed out: what it is, and the app's Log in. */
   | { kind: "signin"; what: string }
   /** Nothing to show: why, and where to look instead, so a pane is never a dead end. */
@@ -161,6 +163,17 @@ export type NewsView =
       /** Its neighbours across all the news, newest first: `newer` is above it. */
       newer: NewsEntry | null;
       older: NewsEntry | null;
+    };
+
+/** An item and every way to get it, or the search for one: read on the server, where the tables are. */
+export type ItemPlace =
+  | { kind: "item"; page: "item"; item: ItemReading }
+  | {
+      kind: "item";
+      page: "search";
+      /** What was typed, as typed; "" for nothing yet. */
+      q: string;
+      hits: ItemHit[];
     };
 
 /** Your account's pages, as the website's pages read them. */

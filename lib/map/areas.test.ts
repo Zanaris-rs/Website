@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SPAWNS } from "@/lib/ground-items/spawns";
 import { normaliseAddress, viewOf } from "@/lib/play/views";
 
-import { AREAS, areaOf, keepOn, mapHref, parseMap, spawnHref, toScreen, toWorld, zoomAbout, type MapQuery } from "./areas";
+import { AREAS, areaOf, keepOn, mapHref, parseMap, pinHref, spawnHref, toScreen, toWorld, zoomAbout, type MapQuery } from "./areas";
 
 const read = (address: string) => parseMap(new URL(address, "http://x").searchParams);
 
@@ -17,6 +17,7 @@ describe("the map's address", () => {
       who: "lynx titan",
       off: ["run", "spells"],
       avoid: ["Prince Ali Rescue", "agility 5", "Grips' keyring"],
+      pin: { x: 3208, z: 3220, level: 2 },
     };
     const address = normaliseAddress(mapHref(q));
     expect(address).not.toBeNull();
@@ -25,7 +26,7 @@ describe("the map's address", () => {
   });
 
   it("reads nonsense as not set", () => {
-    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], stops: [], who: "", off: [], avoid: [] });
+    expect(read("/worldmap?at=1.1.4&from=1.2&to=1.2.9&off=legs")).toEqual({ at: null, items: "", mark: [], stops: [], who: "", off: [], avoid: [], pin: null });
     expect(read("/worldmap?at=3222.3218.5").at).toBeNull();
     expect(mapHref({})).toBe("/worldmap");
   });
@@ -41,6 +42,12 @@ describe("the map's address", () => {
 
   it("has a place on a sheet for every ground item", () => {
     for (const spawn of SPAWNS) expect(read(spawnHref(spawn, "Bones")).at, `${spawn.x},${spawn.z}`).not.toBeNull();
+  });
+
+  it("pins one spot, and a ground spawn on its floor", () => {
+    expect(read(pinHref({ x: 3208, z: 3220, level: 2 }))).toMatchObject({ at: { x: 3208, z: 3220, zoom: 8 }, pin: { x: 3208, z: 3220, level: 2 } });
+    expect(read(spawnHref({ x: 3208, z: 3220, level: 1 }, "Bones")).pin).toEqual({ x: 3208, z: 3220, level: 1 });
+    expect(read("/worldmap?pin=3208.3220.4").pin).toBeNull();
   });
 });
 
