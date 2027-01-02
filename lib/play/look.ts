@@ -87,17 +87,26 @@ export const LOOK_AUTO_MAX = 720;
 /** The least of the pane area a dragged-wide Look leaves showing. */
 export const LOOK_EDGE = 48;
 
+/** Narrower than LOOK_MIN, but beside the game: better a snug Look than a covered game. */
+export const LOOK_SNUG = 280;
+/** The least room under the game for the Look to sit there instead. */
+export const LOOK_BELOW_MIN = 240;
+
 /**
  * Where the Look sits over the pane area `area`. It docks to the right edge,
- * as wide as the room beside the game (so it never covers the game when it
- * can help it), between LOOK_MIN and LOOK_AUTO_MAX. When the game is the
- * rightmost thing, it docks left instead. `chosen` is a width the reader
- * dragged to, which wins (kept inside the area). With no game in the tab it
- * takes LOOK_AUTO_MAX, or less on a narrow window.
+ * as wide as the room beside the game, between LOOK_MIN and LOOK_AUTO_MAX.
+ * When the game is the rightmost thing, it docks left instead. It never
+ * covers the game when it can help it: with less than LOOK_MIN beside the
+ * game it is narrower (down to LOOK_SNUG), else it sits under the game when
+ * there is room there, and only then covers part of it, below the game
+ * pane's bar so the bar's buttons stay in reach. `chosen` is a width the
+ * reader dragged to, which wins (kept inside the area). With no game in the
+ * tab it takes LOOK_AUTO_MAX, or less on a narrow window.
  */
-export function lookBox(area: Box, game: Box | null, chosen: number | null): Box & { readonly side: "left" | "right" } {
+export function lookBox(area: Box, game: Box | null, chosen: number | null): Box & { readonly side: "left" | "right" | "below" } {
   const most = Math.max(LOOK_MIN, area.width - LOOK_EDGE);
   const areaRight = area.left + area.width;
+  const areaBottom = area.top + area.height;
   let side: "left" | "right" = "right";
   let room = LOOK_AUTO_MAX;
   if (game) {
@@ -109,8 +118,17 @@ export function lookBox(area: Box, game: Box | null, chosen: number | null): Box
       room = left;
     } else room = right;
   }
-  const auto = Math.min(LOOK_AUTO_MAX, Math.max(LOOK_MIN, room));
+  let top = area.top;
+  let min = LOOK_MIN;
+  if (game && chosen === null && room < LOOK_MIN) {
+    const gameBottom = game.top + game.height;
+    if (room >= LOOK_SNUG) min = room;
+    else if (areaBottom - gameBottom >= LOOK_BELOW_MIN) {
+      return { left: game.left, top: gameBottom, width: areaRight - game.left, height: areaBottom - gameBottom, side: "below" };
+    } else top = Math.max(area.top, game.top);
+  }
+  const auto = Math.min(LOOK_AUTO_MAX, Math.max(min, room));
   const width = Math.round(Math.min(most, area.width, chosen !== null ? Math.max(LOOK_MIN, chosen) : auto));
   const left = side === "right" ? areaRight - width : area.left;
-  return { left, top: area.top, width, height: area.height, side };
+  return { left, top, width, height: areaBottom - top, side };
 }

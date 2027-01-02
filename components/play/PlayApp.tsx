@@ -324,6 +324,8 @@ export default function PlayApp(props: Props) {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
   const [sheet, setSheet] = useState<"help" | "rules" | "keys" | null>(null);
+  /** Of the Look and the Settings window, the one used last, drawn over the other. */
+  const [front, setFront] = useState<"look" | "settings">("settings");
   /** The Settings window, where it is; null while it is shut. */
   const [settingsWin, setSettingsWin] = useState<{ x: number; y: number } | null>(null);
   /** Go to anything (Ctrl+K) is open. */
@@ -344,6 +346,8 @@ export default function PlayApp(props: Props) {
   const lookBase = useRef<string | null>(null);
   /** A form in the Look has been typed in and not sent. */
   const lookDirty = useRef(false);
+  /** Closes the Look when a pane is asked for (set once `closeLook` exists). */
+  const giveWayRef = useRef<(opts: OpenOpts) => void>(() => {});
   /** `closeLook`, for the Escape handler set up before it. */
   const closeLookRef = useRef<() => void>(() => {});
   /** The pane shown alone over the tab, until restored. Not kept: a reload shows the layout. */
@@ -701,6 +705,9 @@ export default function PlayApp(props: Props) {
     const onBlur = () => {
       if (document.activeElement instanceof HTMLIFrameElement) setMenu(null);
     };
+    // A menu hangs from where it was opened, which a resized window moves.
+    const onResize = () => setMenu(null);
+    window.addEventListener("resize", onResize);
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
     window.addEventListener("blur", onBlur);
@@ -708,6 +715,7 @@ export default function PlayApp(props: Props) {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
       window.removeEventListener("blur", onBlur);
+      window.removeEventListener("resize", onResize);
     };
   }, [menu]);
 
@@ -724,7 +732,7 @@ export default function PlayApp(props: Props) {
     { returnFocus: false },
   );
   // Not while the disclaimer or welcome is up: the Look isn't drawn under them, so it can't take the key.
-  useEscape(lookTrail !== null && !arriving, () => closeLookRef.current(), { returnFocus: false });
+  useEscape(lookTrail !== null && !arriving, () => closeLookRef.current(), { raise: front === "look" });
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -1048,6 +1056,7 @@ export default function PlayApp(props: Props) {
   const openAt = useCallback(
     (address: string, opts: OpenOpts = {}) => {
       setMenu(null);
+      giveWayRef.current(opts);
       const before = stateRef.current;
       const match = opts.linkFrom ? { from: opts.linkFrom, used: { ...used.current }, you: account?.username ?? null } : undefined;
       const tool = toolForAddress(address);
@@ -1191,6 +1200,11 @@ export default function PlayApp(props: Props) {
 
   useEffect(() => {
     closeLookRef.current = () => closeLook();
+    // A pane asked for (Shift, a menu, Go to's Shift+Enter) would open under
+    // the Look, as if nothing happened: the Look gives way, unless it holds typing.
+    giveWayRef.current = (opts) => {
+      if ((opts.how === "pane" || opts.how === "tab" || opts.side || opts.near) && lookRef.current && !lookDirty.current) closeLook();
+    };
   });
 
   /** The Look one step back (-1) or forward (+1) on its own trail. */
@@ -1304,6 +1318,7 @@ export default function PlayApp(props: Props) {
   const open = useCallback(
     (tool: ToolId, opts: OpenOpts = {}) => {
       setMenu(null);
+      giveWayRef.current(opts);
       // A click ends the preview of where it would open: the pane is there
       // now, and its flash says so. Pointing at the tool again shows it anew.
       setHoverTool(null);
@@ -1317,7 +1332,10 @@ export default function PlayApp(props: Props) {
       if (POP_TOOLS.has(tool) && !opts.how && !opts.into && !opts.near && !opts.side) {
         const kept = leafHolding(activeTab(stateRef.current).root, tool);
         if (kept) flashOn(kept.id, "Already open");
-        else if (tool === "settings") setSettingsWin((w) => w ?? settingsHome());
+        else if (tool === "settings") {
+          setSettingsWin((w) => w ?? settingsHome());
+          setFront("settings");
+        }
         else {
           const kind = tool === "timers" ? "timers" : "worlds";
           setMenu({ kind, ...popAt(kind) });
@@ -2694,7 +2712,8 @@ export default function PlayApp(props: Props) {
     );
   }
 
-  const hintFor = (tool: ToolId) => placementWords(openListed(state, tool, size, account !== null).placement);
+  const hintFor = (tool: ToolId) =>
+    POP_TOOLS.has(tool) && !leafHolding(tab.root, tool) ? (tool === "settings" ? "a window" : "pops up") : placementWords(openListed(state, tool, size, account !== null).placement);
   const toolItem = (tool: ToolId, label?: React.ReactNode) =>
     <MenuItem icon={iconFor(tool)} label={label ?? nameOf(tool)} hint={hintFor(tool)} onClick={() => open(tool)} onPreview={previewOf(tool)} />;
   const clampX = (x: number, width: number) => Math.max(6, Math.min(x, (typeof window === "undefined" ? 1200 : window.innerWidth) - width - 6));
@@ -2788,11 +2807,11 @@ export default function PlayApp(props: Props) {
             title={timer.done ? `${timer.name} finished` : timer.endsAt === null ? `${timer.name}, paused` : `${timer.name}: ${formatClock(secondsLeft(timer, timers.now))} left`}
             onClick={openPop}
           >
-            {phone ? null : <span className={lk.chipName}>{timer.name}</span>}
+            {phone || /^\d+(\.\d+)? min$/.test(timer.name) ? null : <span className={lk.chipName}>{timer.name}</span>}
             <b>{timer.done ? "done" : formatClock(secondsLeft(timer, timers.now))}</b>
           </button>
         ))}
-        {more > 0 && !phone ? (
+        {more > 0 ? (
           <button type="button" data-menu-trigger aria-haspopup="dialog" aria-expanded={menu?.kind === "timers"} className={lk.chip} title={`${more} more timer${more === 1 ? "" : "s"}`} onClick={openPop}>
             +{more}
           </button>
@@ -3444,6 +3463,8 @@ export default function PlayApp(props: Props) {
           at={settingsWin}
           width={Math.min(SETTINGS_W, window.innerWidth - 16)}
           onMove={setSettingsWin}
+          behind={front === "look" && lookTrail !== null}
+          onFront={() => setFront("settings")}
           onKeep={() => open("settings", { how: "pane" })}
           onClose={() => setSettingsWin(null)}
         >
@@ -3533,10 +3554,12 @@ export default function PlayApp(props: Props) {
         return (
           <Look
             box={box}
-            side={box.side}
-            sheet={phone}
+            onFront={() => setFront("look")}
+            side={box.side === "left" ? "left" : "right"}
+            sheet={phone || box.side === "below"}
             hidden={dragging !== null}
             icon={iconFor(lookTool)}
+            at={lookAt(lookTrail)}
             name={lookName}
             meta={view?.kind === "log" && view.key && lookName !== "Your log" ? displayName(view.key) : undefined}
             canBack={lookTrail.at > 0}

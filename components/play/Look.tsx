@@ -18,6 +18,8 @@ export default function Look({
   box,
   side,
   icon,
+  at,
+  onFront,
   name,
   meta,
   canBack,
@@ -39,6 +41,10 @@ export default function Look({
   box: Box;
   side: "left" | "right";
   icon: string | null;
+  /** The address it shows: when it moves on, the focus comes to the Look, as the link that had it is gone. */
+  at: string;
+  /** Clicked or focused: it should come to the front. */
+  onFront?: () => void;
   name: string;
   meta?: React.ReactNode;
   canBack: boolean;
@@ -64,19 +70,19 @@ export default function Look({
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const opener = useRef<Element | null>(null);
 
-  // The Look takes focus when it opens, so Tab and Escape work in it at once,
-  // and gives it back to what opened it when it closes.
+  // The Look takes focus when it opens, so Tab and Escape work in it at once
+  // (the Escape stack gives it back to what opened it when it closes). When it
+  // moves on, the link followed goes with the old page: the focus comes here,
+  // so Alt+← and Shift+Enter still work, and Tab starts at its top.
   useEffect(() => {
-    opener.current = document.activeElement;
     const el = ref.current;
-    if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
-    return () => {
-      const was = opener.current;
-      if (was instanceof HTMLElement && was.isConnected && document.activeElement === document.body) was.focus({ preventScroll: true });
-    };
-  }, []);
+    if (!el) return;
+    const active = document.activeElement;
+    // A field being typed in (a search that moves the address on) keeps the focus.
+    if (active?.matches("input, textarea, select, [contenteditable]")) return;
+    if (!el.contains(active) || (active !== el && el.querySelector(`.${l.body}`)?.contains(active))) el.focus({ preventScroll: true });
+  }, [at]);
 
   function startResize(e: React.PointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return;
@@ -100,6 +106,8 @@ export default function Look({
     <section
       ref={ref}
       className={`${l.look} ${side === "left" ? l.left : ""} ${sheet ? l.sheet : ""}`}
+      onPointerDownCapture={onFront}
+      onFocusCapture={onFront}
       style={{ left: box.left, top: box.top, width: box.width, height: box.height, visibility: hidden ? "hidden" : undefined }}
       role="dialog"
       aria-modal="false"

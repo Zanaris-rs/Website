@@ -8,13 +8,14 @@ import * as I from "./Glyphs";
 import l from "./Look.module.css";
 import s from "./Play.module.css";
 
-/** How near the window's edge a moved window may go. */
+/** How much of its title bar stays on screen at the bottom. */
 const EDGE = 40;
 
 /** Keeps a window of this size on screen, with its title bar reachable. */
 export function keepOnScreen(x: number, y: number, width: number, view: { width: number; height: number }): { x: number; y: number } {
+  // Wholly on screen across, so its × is always in reach; down, its title bar.
   return {
-    x: Math.round(Math.min(Math.max(x, EDGE - width), view.width - EDGE)),
+    x: Math.round(Math.max(8, Math.min(x, view.width - width - 8))),
     y: Math.round(Math.min(Math.max(y, 0), view.height - EDGE)),
   };
 }
@@ -33,6 +34,8 @@ export default function FloatWindow({
   onMove,
   onKeep,
   onClose,
+  behind,
+  onFront,
   children,
 }: {
   name: string;
@@ -42,10 +45,14 @@ export default function FloatWindow({
   onMove(at: { x: number; y: number }): void;
   onKeep?: () => void;
   onClose(): void;
+  /** Another window (the Look) was used since: drawn under it. */
+  behind?: boolean;
+  /** Clicked or focused: it should come to the front. */
+  onFront?: () => void;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  useEscape(true, onClose);
+  useEscape(true, onClose, { raise: !behind });
 
   // It takes the focus when it opens, so Tab and Escape work in it at once.
   useEffect(() => {
@@ -82,7 +89,9 @@ export default function FloatWindow({
   return (
     <section
       ref={ref}
-      className={`${l.look} ${l.float}`}
+      className={`${l.look} ${l.float} ${behind ? l.floatBehind : ""}`}
+      onPointerDownCapture={onFront}
+      onFocusCapture={onFront}
       style={{ left: at.x, top: at.y, width, maxHeight: `max(160px, calc(100vh - ${at.y + 8}px))` }}
       role="dialog"
       aria-modal="false"

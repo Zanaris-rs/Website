@@ -74,10 +74,26 @@ describe("where the Look sits", () => {
     expect(box.left).toBeGreaterThanOrEqual(game.left + game.width);
   });
 
-  it("is never narrower than LOOK_MIN, even if it must cover part of the game", () => {
-    const game = { left: 210, top: 40, width: 1000, height: 600 };
+  it("is snug beside the game rather than cover it, down to LOOK_SNUG", () => {
+    const game = { left: 210, top: 40, width: 900, height: 534 };
+    const box = lookBox(area, game, null);
+    expect(box.width).toBe(area.width - 900);
+    expect(box.left).toBe(game.left + game.width);
+  });
+
+  it("sits under the game when there is no room beside it but room below", () => {
+    const game = { left: 210, top: 40, width: 1100, height: 534 };
+    const box = lookBox(area, game, null);
+    expect(box.side).toBe("below");
+    expect(box.top).toBe(game.top + game.height);
+    expect(box.top + box.height).toBe(area.top + area.height);
+  });
+
+  it("covers part of the game only as a last resort, under the game pane's bar", () => {
+    const game = { left: 210, top: 70, width: 1100, height: 700 };
     const box = lookBox(area, game, null);
     expect(box.width).toBe(LOOK_MIN);
+    expect(box.top).toBe(game.top);
   });
 
   it("chooses no wider than LOOK_AUTO_MAX", () => {

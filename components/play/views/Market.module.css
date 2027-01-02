@@ -147,6 +147,12 @@
   white-space: nowrap;
 }
 
+/* An item's own links, one line of five: spaced so each reads as its own. */
+.itemLinks {
+  gap: 2px 16px;
+  flex-wrap: wrap;
+}
+
 /* In a table with room, a row's actions stay on one line. */
 @container (min-width: 480px) {
   .actions {

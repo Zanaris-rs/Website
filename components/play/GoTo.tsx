@@ -23,7 +23,7 @@ const REST_MS = 150;
  * `/api/play/names`; null until they come for this very text, so a slow
  * answer for "fi" never lands under "fish".
  */
-function useNames(typed: string): Names | null {
+function useNames(typed: string): [Names | null, boolean] {
   const wanted = nameFragment(typed) === null ? null : typed.trim();
   const [got, setGot] = useState<{ q: string; names: Names } | null>(null);
   useEffect(() => {
@@ -40,7 +40,8 @@ function useNames(typed: string): Names | null {
       abort.abort();
     };
   }, [wanted]);
-  return got && got.q === wanted ? got.names : null;
+  // Still coming: the answer for this very text isn't here yet.
+  return [got && got.q === wanted ? got.names : null, wanted !== null && got?.q !== wanted];
 }
 
 /**
@@ -50,7 +51,7 @@ function useNames(typed: string): Names | null {
  * doesn't blink at every letter and Enter never opens what the box no longer
  * says.
  */
-function useFound(typed: string): Found | null {
+function useFound(typed: string): [Found | null, boolean] {
   const q = normal(typed);
   const wanted = q.length >= 2 ? q : null;
   const [got, setGot] = useState<{ q: string; found: Found } | null>(null);
@@ -68,8 +69,9 @@ function useFound(typed: string): Found | null {
       abort.abort();
     };
   }, [wanted]);
-  if (wanted === null || got === null) return null;
-  return got.q === wanted ? got.found : stillFound(got.found, typed);
+  const coming = wanted !== null && got?.q !== wanted;
+  if (wanted === null || got === null) return [null, coming];
+  return [got.q === wanted ? got.found : stillFound(got.found, typed), coming];
 }
 
 /**
@@ -90,8 +92,12 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
   const [typed, setTyped] = useState("");
   const [at, setAt] = useState(0);
   const mod = useModKey();
-  const names = useNames(typed);
-  const found = useFound(typed);
+  const [names, namesComing] = useNames(typed);
+  const [found, foundComing] = useFound(typed);
+  const searching = namesComing || foundComing;
+  // Enter pressed before the answers came, on a guess (a search of the logs) or nothing:
+  // it waits for them, then takes the first, so "lobster" then Enter is the lobster.
+  const [waiting, setWaiting] = useState<GoHow | null>(null);
   const items = useMemo(() => goItems(sections, typed, names ?? undefined, found ?? undefined), [sections, typed, names, found]);
   const shown = Math.min(at, Math.max(0, items.length - 1));
   const box = useRef<HTMLDivElement>(null);
@@ -100,6 +106,14 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
   // Escape closes the box even when the focus has left the field (a click
   // on the list, a heading), and nothing under it (`lib/play/escape.ts`).
   useEscape(true, onClose);
+
+  const went = useRef(false);
+  useEffect(() => {
+    if (waiting === null || searching || went.current || !items[0]) return;
+    // Going closes the box; the flag keeps a second render from going twice.
+    went.current = true;
+    onGo(items[0], waiting);
+  }, [waiting, searching, items, onGo]);
 
   return (
     <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -136,20 +150,23 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
             onChange={(e) => {
               setTyped(e.target.value);
               setAt(0);
+              setWaiting(null);
             }}
             onKeyDown={(e) => {
               if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                 e.preventDefault();
                 if (items.length) setAt((shown + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length);
-              } else if (e.key === "Enter" && items[shown]) {
+              } else if (e.key === "Enter") {
                 e.preventDefault();
-                onGo(items[shown], howOf(e));
+                const guess = !items[shown] || items[shown].key.startsWith("find:");
+                if (searching && shown === 0 && guess) setWaiting(howOf(e));
+                else if (items[shown]) onGo(items[shown], howOf(e));
               }
             }}
           />
         </div>
         <div className={sb.goList} role="listbox" id="play-goto-list">
-          {items.length === 0 ? <p className={sb.goNone}>Nothing by that name. A player’s name is 12 letters or fewer.</p> : null}
+          {searching && (waiting !== null || items.length === 0) ? <p className={sb.goNone}>Looking…</p> : items.length === 0 ? <p className={sb.goNone}>Nothing by that name. A player’s name is 12 letters or fewer.</p> : null}
           {items.map((item, i) => (
             <Fragment key={item.key}>
               {headed && item.group && item.group !== items[i - 1]?.group ? (

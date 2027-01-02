@@ -502,7 +502,7 @@ export function TimersPane({ ctx }: { ctx: PlayCtx }) {
   return (
     <div className={s.col}>
       <div className={`${s.well}`}>
-        {t.timers.length === 0 ? <p className={`${s.p} ${s.dim}`} style={{ padding: 10 }}>No timers. Start one below; it keeps running when this pane is closed.</p> : null}
+        {t.timers.length === 0 ? <p className={`${s.p} ${s.dim}`} style={{ padding: 10 }}>No timers. Start one below; it keeps running when this is closed.</p> : null}
         {t.timers.map((timer) => {
           const left = secondsLeft(timer, t.now);
           return (

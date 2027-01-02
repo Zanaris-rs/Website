@@ -21,18 +21,20 @@ export interface EscapeEntry {
   /** What had the focus when it opened. */
   readonly opener: Element | null;
   /**
-   * What had it before that: a window whose field takes the focus as it
-   * appears (`autoFocus`) has it before it joins the stack, so its opener is
-   * its own field, gone when it closes.
+   * What had it before that, newest first: a window whose field takes the
+   * focus as it appears (`autoFocus`) has it before it joins the stack, so
+   * its opener is its own field; a menu item that opened it is gone too.
    */
-  readonly before?: Element | null;
+  readonly before?: readonly Element[];
   readonly returnFocus: boolean;
 }
 
 export interface EscapeStack {
-  push(close: (() => void) | null, opener: Element | null, returnFocus?: boolean, before?: Element | null): number;
+  push(close: (() => void) | null, opener: Element | null, returnFocus?: boolean, before?: readonly Element[]): number;
   /** Takes an entry off; returns it, so its focus can be given back. */
   remove(id: number): EscapeEntry | null;
+  /** Puts an entry back on top: the window was brought to the front. */
+  raise(id: number): void;
   /** Escape was pressed: closes the top one. True when the key was used. */
   escape(): boolean;
   readonly size: number;
@@ -43,7 +45,7 @@ export function escapeStack(): EscapeStack {
   let entries: EscapeEntry[] = [];
   let next = 1;
   return {
-    push(close, opener, returnFocus = true, before = null) {
+    push(close, opener, returnFocus = true, before = []) {
       const id = next++;
       entries = [...entries, { id, close, opener, returnFocus, before }];
       return id;
@@ -52,6 +54,10 @@ export function escapeStack(): EscapeStack {
       const found = entries.find((e) => e.id === id) ?? null;
       if (found) entries = entries.filter((e) => e.id !== id);
       return found;
+    },
+    raise(id) {
+      const found = entries.find((e) => e.id === id);
+      if (found) entries = [...entries.filter((e) => e.id !== id), found];
     },
     escape() {
       const top = entries.at(-1);
@@ -74,30 +80,48 @@ export function focusBack(entry: EscapeEntry, active: Element | null, body: Elem
   // The focus moved on to something else that is still there: leave it be.
   if (active && active !== body && active.isConnected) return null;
   if (entry.opener?.isConnected) return entry.opener;
-  return entry.before?.isConnected ? entry.before : null;
+  return entry.before?.find((e) => e.isConnected && e !== body) ?? null;
 }
 
 const stack = escapeStack();
 let listening = false;
 
-// The last two things to have the focus, for `before`.
-let focusNow: Element | null = null;
-let focusBefore: Element | null = null;
+// The last few things to have the focus, newest first, for `before`.
+const FOCUS_KEPT = 12;
+let focusTrail: Element[] = [];
 if (typeof document !== "undefined") {
   document.addEventListener(
     "focusin",
     (e) => {
       const to = e.target instanceof Element ? e.target : null;
-      if (to === focusNow) return;
-      focusBefore = focusNow;
-      focusNow = to;
+      if (!to || to === focusTrail[0]) return;
+      focusTrail = [to, ...focusTrail.filter((f) => f !== to)].slice(0, FOCUS_KEPT);
     },
     true,
   );
 }
 
+/** A field with something typed in it (outside a modal box like Go to, whose field is the box). */
+function typedIn(t: EventTarget | null): HTMLElement | null {
+  if (!(t instanceof HTMLElement) || t.closest("[aria-modal='true']")) return null;
+  if (t.isContentEditable) return t;
+  if (t instanceof HTMLTextAreaElement && t.value !== "") return t;
+  if (t instanceof HTMLInputElement && t.value !== "" && !["checkbox", "radio", "button", "submit", "range", "color", "file"].includes(t.type)) return t;
+  return null;
+}
+
 function onKey(e: KeyboardEvent) {
   if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+  // The first Escape in a field with typing in it leaves the field, not the
+  // window: what was typed isn't lost to a key pressed once too often.
+  const field = typedIn(e.target);
+  if (field && stack.size > 0) {
+    e.preventDefault();
+    const home = field.parentElement?.closest<HTMLElement>("[tabindex='-1'], [role=dialog]");
+    if (home) home.focus({ preventScroll: true });
+    else field.blur();
+    return;
+  }
   if (stack.escape()) {
     e.preventDefault();
     e.stopPropagation();
@@ -114,12 +138,18 @@ function listen() {
  * Puts a window on the Escape stack while `open` is true. `onEscape` is
  * called when Escape reaches it; pass `null` to hold Escape without closing.
  */
-export function useEscape(open: boolean, onEscape: (() => void) | null, options: { returnFocus?: boolean } = {}): void {
+export function useEscape(open: boolean, onEscape: (() => void) | null, options: { returnFocus?: boolean; raise?: boolean } = {}): void {
   const latest = useRef(onEscape);
   useLayoutEffect(() => {
     latest.current = onEscape;
   });
   const holds = onEscape === null;
+  const pushed = useRef<number | null>(null);
+  // Brought to the front: Escape is for what you see on top.
+  const raise = options.raise ?? false;
+  useLayoutEffect(() => {
+    if (raise && pushed.current !== null) stack.raise(pushed.current);
+  }, [raise]);
   const returnFocus = options.returnFocus ?? true;
   // Before any window's own effects run, so `opener` is what had the focus before it opened.
   useLayoutEffect(() => {
@@ -127,9 +157,11 @@ export function useEscape(open: boolean, onEscape: (() => void) | null, options:
     listen();
     const active = typeof document === "undefined" ? null : document.activeElement;
     const opener = active === document.body ? null : active;
-    const before = opener === focusNow ? focusBefore : focusNow;
+    const before = focusTrail.filter((f) => f !== opener);
     const id = stack.push(holds ? null : () => latest.current?.(), opener, returnFocus, before);
+    pushed.current = id;
     return () => {
+      pushed.current = null;
       const entry = stack.remove(id);
       if (!entry) return;
       // After React has taken the window away, so a focus inside it has fallen to the body.

@@ -42,6 +42,16 @@ describe("escapeStack", () => {
     expect(stack.size).toBe(2);
   });
 
+  it("a window brought to the front takes Escape first", () => {
+    const stack = escapeStack();
+    const closed: string[] = [];
+    const look = stack.push(() => closed.push("look"), null);
+    stack.push(() => closed.push("settings"), null);
+    stack.raise(look);
+    stack.escape();
+    expect(closed).toEqual(["look"]);
+  });
+
   it("removing twice is harmless", () => {
     const stack = escapeStack();
     const id = stack.push(() => {}, null);
@@ -72,7 +82,7 @@ describe("focusBack", () => {
 
   it("to what had it before, when the opener was the window's own field", () => {
     const before = el();
-    const e: EscapeEntry = { id: 1, close: null, opener: el(false), before, returnFocus: true };
+    const e: EscapeEntry = { id: 1, close: null, opener: el(false), before: [el(false), before, el()], returnFocus: true };
     expect(focusBack(e, body, body)).toBe(before);
   });
 

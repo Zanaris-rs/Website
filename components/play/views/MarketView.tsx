@@ -248,7 +248,7 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
         {sells[0] ? <span className={m.sell}>Cheapest seller {formatGp(sells[0].price)}</span> : null}
         {buys[0] ? <span className={m.buy}>Highest buyer {formatGp(buys[0].price)}</span> : null}
       </div>
-      <div className={m.actions}>
+      <div className={`${m.actions} ${m.itemLinks}`}>
         <a className={v.a} href={`/market/post?item=${item}&side=sell`}>
           Sell one
         </a>

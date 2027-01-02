@@ -1403,10 +1403,11 @@
 /* ---- a note: an undo, a refusal, news from another browser tab ---- */
 
 /* Up under the bar, where it covers neither the game's controls nor its chat. */
+/* At the foot of the window: at its top it covered the panes' bars, the game's clocks among them. */
 .note {
   position: absolute;
   left: 50%;
-  top: 8px;
+  bottom: 12px;
   z-index: 45;
   transform: translateX(-50%);
   max-width: min(560px, calc(100% - 32px));
@@ -1488,7 +1489,7 @@ button.cropped:hover {
 @keyframes noteIn {
   from {
     opacity: 0;
-    transform: translate(-50%, -6px);
+    transform: translate(-50%, 6px);
   }
 }
 
