@@ -62,19 +62,28 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "timers", label: "Timers", tool: "timers", helper: "timers" },
       ],
     },
-    // ...and what you look things up in, each a place of its own.
+    // ...what you follow while you play, step by step...
+    {
+      title: "Guides",
+      entries: [
+        { id: "quests", label: "Quests", tool: "quests", address: "/quests" },
+        { id: "clues", label: "Clue scrolls", tool: "clues", address: "/clues" },
+        { id: "xpcalc", label: "XP calculator", tool: "xpcalc", address: "/calculators/xp" },
+        { id: "combatcalc", label: "Combat calculator", tool: "combatcalc", address: "/calculators/combat" },
+      ],
+    },
+    // ...and what you look things up in: an item first, since most lookups
+    // are "where do I get this?", then the places and tables behind it.
     {
       title: "Look up",
       entries: [
+        { id: "items", label: "Items", tool: "items", address: "/items" },
         { id: "map", label: "Map", tool: "map", address: "/worldmap" },
         { id: "atlas", label: "Atlas", tool: "page:/atlas", address: "/atlas" },
-        { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },
-        { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },
         { id: "market", label: "Market", tool: "market", address: "/market" },
+        { id: "shops", label: "Shops", tool: "shops", address: "/shops/items" },
         { id: "drops", label: "Drop tables", tool: "drops", address: "/drops" },
-        { id: "quests", label: "Quests", tool: "quests", address: "/quests" },
-        { id: "xpcalc", label: "XP calculator", tool: "xpcalc", address: "/calculators/xp" },
-        { id: "combatcalc", label: "Combat calculator", tool: "combatcalc", address: "/calculators/combat" },
+        { id: "grounditems", label: "Ground items", tool: "grounditems", address: "/grounditems" },
       ],
     },
   ];
@@ -115,6 +124,8 @@ export function litEntry(address: string, account: PlayAccount | null): string |
   if (under(path, "/market")) return "market";
   if (under(path, "/drops")) return "drops";
   if (under(path, "/quests")) return "quests";
+  if (under(path, "/clues")) return "clues";
+  if (under(path, "/items")) return "items";
   if (path === "/calculators/xp") return "xpcalc";
   if (path === "/calculators/combat") return "combatcalc";
   return null;

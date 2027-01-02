@@ -14,7 +14,8 @@ describe("the sidebar's list", () => {
       ["You", ["your-log", "your-clan", "your-records", "messages", "account"]],
       ["Community", ["square", "logs", "clans", "hiscores", "records", "news"]],
       ["Play", ["game", "chat", "worlds", "timers"]],
-      ["Look up", ["map", "atlas", "grounditems", "shops", "market", "drops", "quests", "xpcalc", "combatcalc"]],
+      ["Guides", ["quests", "clues", "xpcalc", "combatcalc"]],
+      ["Look up", ["items", "map", "atlas", "market", "shops", "drops", "grounditems"]],
     ]);
     const you = sidebarSections(me())[0].entries;
     expect(you.find((e) => e.id === "your-log")?.address).toBe("/adventurer/zezima");
@@ -26,12 +27,16 @@ describe("the sidebar's list", () => {
   });
 
   it("leaves logging in to the bar's own button when you're signed out", () => {
-    expect(ids(null).map(([title]) => title)).toEqual(["Community", "Play", "Look up"]);
+    expect(ids(null).map(([title]) => title)).toEqual(["Community", "Play", "Guides", "Look up"]);
   });
 
   it("opens the game and its helpers as panes beside the game, and the reference tools as places", () => {
-    const [, game, tools] = sidebarSections(null);
-    expect([...game.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual(["game", "chat", "worlds", "timers", "/worldmap", "/atlas", "/grounditems", "/shops/items", "/market", "/drops", "/quests", "/calculators/xp", "/calculators/combat"]);
+    const [, game, guides, tools] = sidebarSections(null);
+    expect([...game.entries, ...guides.entries, ...tools.entries].map((e) => e.helper ?? e.address)).toEqual([
+      "game", "chat", "worlds", "timers",
+      "/quests", "/clues", "/calculators/xp", "/calculators/combat",
+      "/items", "/worldmap", "/atlas", "/market", "/shops/items", "/drops", "/grounditems",
+    ]);
   });
 });
 
@@ -58,6 +63,10 @@ describe("the lit entry", () => {
     ["/atlas?at=3222.3218.2", "atlas"],
     ["/grounditems?q=bones", "grounditems"],
     ["/drops/goblin-5", "drops"],
+    ["/items/bucket-1925", "items"],
+    ["/items?q=bucket", "items"],
+    ["/clues/hard", "clues"],
+    ["/clues/easy/simple001", "clues"],
     ["/drops/items?q=rune", "drops"],
     ["/quests", "quests"],
     ["/quests/troll_love", "quests"],

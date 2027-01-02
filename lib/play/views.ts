@@ -70,7 +70,19 @@ export type ViewKind =
   /** Max hits, accuracy and time to kill. */
   | "combatcalc"
   /** The news: the list (all, or one category) and a post (`key` is its slug). */
-  | "news";
+  | "news"
+  /**
+   * One item, and every way to get it: shops, the market, drops, the ground,
+   * and the quests that need it. `/items` searches; `key` is the market's
+   * item slug (`lib/market/rules.ts` `itemSlug`: words, then its id).
+   */
+  | "item"
+  /**
+   * Treasure trails: the three tiers (`key` is `easy`, `medium`, `hard`), each
+   * with what to bring and what the casket holds, and one clue's answer
+   * (`key` is `<tier>/<clue id>`). `/clues?q=` finds a clue from its words.
+   */
+  | "clues";
 
 /**
  * `address` is normalised; `key` is the name or slug of a log or clan, the
@@ -299,6 +311,16 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}`, key: m[1] }) },
   // A quest told as a story: the key is `<id>/story`.
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})\/story$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}/story`, key: `${m[1]}/story` }) },
+  { test: /^\/items$/, kind: "item", keep: ["q"], canon: plain("/items") },
+  { test: /^\/items\/((?:[a-z0-9]+-){0,12}\d{1,5})$/, kind: "item", keep: [], canon: (m) => ({ path: `/items/${m[1]}`, key: m[1] }) },
+  { test: /^\/clues$/, kind: "clues", keep: ["q"], canon: plain("/clues") },
+  { test: /^\/clues\/(easy|medium|hard)$/, kind: "clues", keep: [], canon: (m) => ({ path: `/clues/${m[1]}`, key: m[1] }) },
+  {
+    test: /^\/clues\/(easy|medium|hard)\/([a-z0-9][a-z0-9_-]{0,40})$/,
+    kind: "clues",
+    keep: [],
+    canon: (m) => ({ path: `/clues/${m[1]}/${m[2]}`, key: `${m[1]}/${m[2]}` }),
+  },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
   // The news. A post's slug is its file's (`lib/news/parse.ts`), and `page`
@@ -375,6 +397,8 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   market: "/market",
   drops: "/drops",
   quests: "/quests",
+  items: "/items",
+  clues: "/clues",
   xpcalc: "/calculators/xp",
   combatcalc: "/calculators/combat",
 };
@@ -462,6 +486,10 @@ export function nameOfView(address: string): string {
       return "Drop tables";
     case "quests":
       return "Quests";
+    case "item":
+      return "Items";
+    case "clues":
+      return "Clue scrolls";
     case "map":
       return "Map";
     case "xpcalc":
