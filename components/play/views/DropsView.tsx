@@ -33,6 +33,7 @@ import { viewOf } from "@/lib/play/views";
 
 import s from "../Play.module.css";
 import { Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
+import ItemName from "./ItemName";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
@@ -174,7 +175,7 @@ function SourceList({ filter, set }: ListProps) {
                       <tr key={`${row.monster.id}-${row.item}`}>
                         <td className={r.icon}>{icon === null ? null : <ItemIcon id={icon} size={24} />}</td>
                         <td className={r.name}>
-                          {row.name} <span className={s.dim}>× {countText(row)}</span>
+                          <ItemName id={icon}>{row.name}</ItemName> <span className={s.dim}>× {countText(row)}</span>
                         </td>
                         <td className={r.name}>
                           <a className={v.a} href={monsterHref(row.monster)}>
@@ -257,7 +258,7 @@ function KindTables({ kind }: { kind: Kind }) {
                     <tr key={`${d.item}-${d.lo}-${d.hi}-${d.again}`}>
                       <td className={r.icon}>{icon === null ? null : <ItemIcon id={icon} size={24} />}</td>
                       <td className={r.name}>
-                        {dropName(d.item)}
+                        <ItemName id={icon}>{dropName(d.item)}</ItemName>
                         {d.again ? <span className={s.dim}> · {d.again === 1 ? "a second pile" : `pile ${d.again + 1}`}</span> : null}
                       </td>
                       <td className={s.r}>{countText(d)}</td>
@@ -282,14 +283,14 @@ function MonsterPage({ monster }: { monster: Monster }) {
     <>
       <h3 className={s.h3}>{monsterLabel(monster)}</h3>
       <div className={r.terms}>
-        <span>
-          <b>{monster.level || "–"}</b> combat level
+        <span title="Combat level">
+          <b>{monster.level || "–"}</b> combat
         </span>
-        <span>
-          <b>{monster.hp}</b> hitpoints
+        <span title="Hitpoints">
+          <b>{monster.hp}</b> HP
         </span>
-        <span>
-          <b>{monster.worth ? formatNumber(monster.worth) : "–"}</b> coins a kill, on average
+        <span title="Coins a kill, on average">
+          <b>{monster.worth ? formatNumber(monster.worth) : "–"}</b> gp a kill
         </span>
       </div>
       <p className={r.para}>
@@ -318,7 +319,7 @@ function MonsterPage({ monster }: { monster: Monster }) {
 function Notes() {
   return (
     <details className={r.notes}>
-      <summary>How these tables work</summary>
+      <summary>How this works</summary>
       <p>
         Every chance is worked out from the monster’s own death script in the game’s content, roll by roll, so it is exact rather
         than counted from kills: {MONSTERS.length} monsters in all. Point at a chance for the exact fraction.

@@ -22,22 +22,25 @@ export default function LogsView({ data, ctx }: { data: Extract<ViewData, { kind
 
   return (
     <div className={v.stack}>
-      <form
-        className={`${s.well} ${v.find}`}
-        onSubmit={(e) => {
-          e.preventDefault();
-          const wanted = name.trim();
-          if (wanted) ctx.open(`${DIRECTORY_HREF}?name=${encodeURIComponent(wanted)}`);
-        }}
-      >
-        <label className={s.srOnly} htmlFor="logs-find-name">
-          Find a player&rsquo;s log
-        </label>
-        <input id="logs-find-name" className={s.input} placeholder="Find a player’s log" maxLength={12} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
-        <button type="submit" className={s.btn}>
-          Go
-        </button>
-      </form>
+      {/* The find box stays in sight down a long page of logs. */}
+      <div className={v.sticky}>
+        <form
+          className={`${s.well} ${v.find}`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            const wanted = name.trim();
+            if (wanted) ctx.open(`${DIRECTORY_HREF}?name=${encodeURIComponent(wanted)}`);
+          }}
+        >
+          <label className={s.srOnly} htmlFor="logs-find-name">
+            Find a player&rsquo;s log
+          </label>
+          <input id="logs-find-name" className={s.input} placeholder="Find a player’s log" maxLength={12} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
+          <button type="submit" className={s.btn}>
+            Go
+          </button>
+        </form>
+      </div>
       {data.notice ? <p className={`${v.quiet} ${v.notice}`} role="status">{data.notice}</p> : null}
 
       <Section title="Recent activity" id="logs-recent">

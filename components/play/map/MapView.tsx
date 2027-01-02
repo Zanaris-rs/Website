@@ -469,6 +469,8 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       Escape: () => setMenu(null),
     };
     if (e.ctrlKey || e.metaKey || !steps[e.key]) return;
+    // With no menu up, Escape is the window's (it closes the Look this map is in).
+    if (e.key === "Escape" && !menu) return;
     e.preventDefault();
     steps[e.key]();
   }
@@ -556,34 +558,6 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
             Route
           </button>
         </div>
-        <Tabs
-          label="Part of the world"
-          value={String(area)}
-          options={AREAS.map((a, i) => [String(i), a.name] as const)}
-          onPick={(key) => {
-            const i = Number(key);
-            if (i === area) return;
-            // Dungeons lie 6400 north of what is above them.
-            const { x, z, zoom } = camera.current;
-            const same = area + i === 1 ? { x, z: z + (i === 1 ? 6400 : -6400) } : { x: AREAS[i].home[0], z: AREAS[i].home[1] };
-            move({ ...same, zoom }, i);
-          }}
-        />
-        <div className={m.items}>
-          <label>
-            <input type="checkbox" checked={query.items !== null} onChange={(e) => set({ items: e.target.checked ? "" : null })} /> Ground items
-          </label>
-          {query.items !== null ? <LiveSearch value={query.items} label="Filter items" max={60} onSearch={(items) => set({ items })} onEnter={(text) => goNear(SPAWNS.filter((x) => isCalled(x, text)), true)} /> : null}
-          {query.items ? (
-            matches.length > 0 ? (
-              <button type="button" className={s.linkBtn} title="Go to the nearest" onClick={() => goNear(matches, true)}>
-                {matches.length} found
-              </button>
-            ) : (
-              <span className={s.dim}>None found</span>
-            )
-          ) : null}
-        </div>
       </div>
 
       <div ref={host} className={m.body}>
@@ -620,6 +594,38 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
             onRetry={() => setTries((n) => n + 1)}
           />
         ) : null}
+        {/* Which part of the world, and the ground items on it: on the map, as
+            the zoom is, so the bar above it is one row. */}
+        <div className={`${m.over} ${panel !== "none" ? m.overBeside : ""}`}>
+          <Tabs
+            label="Part of the world"
+            value={String(area)}
+            options={AREAS.map((a, i) => [String(i), a.name] as const)}
+            onPick={(key) => {
+              const i = Number(key);
+              if (i === area) return;
+              // Dungeons lie 6400 north of what is above them.
+              const { x, z, zoom } = camera.current;
+              const same = area + i === 1 ? { x, z: z + (i === 1 ? 6400 : -6400) } : { x: AREAS[i].home[0], z: AREAS[i].home[1] };
+              move({ ...same, zoom }, i);
+            }}
+          />
+          <div className={m.items}>
+            <label>
+              <input type="checkbox" checked={query.items !== null} onChange={(e) => set({ items: e.target.checked ? "" : null })} /> Ground items
+            </label>
+            {query.items !== null ? <LiveSearch value={query.items} label="Filter items" max={60} onSearch={(items) => set({ items })} onEnter={(text) => goNear(SPAWNS.filter((x) => isCalled(x, text)), true)} /> : null}
+            {query.items ? (
+              matches.length > 0 ? (
+                <button type="button" className={s.linkBtn} title="Go to the nearest" onClick={() => goNear(matches, true)}>
+                  {matches.length} found
+                </button>
+              ) : (
+                <span className={s.dim}>None found</span>
+              )
+            ) : null}
+          </div>
+        </div>
         <div className={m.zoom}>
           <button type="button" className={s.btn} aria-label="Zoom in" onClick={() => zoomBy(1)}>
             +

@@ -31,6 +31,7 @@ import {
 
 import s from "../Play.module.css";
 import { Choice, Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
+import ItemName from "./ItemName";
 import type { ViewCtx } from "./NativeView";
 import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
@@ -78,7 +79,7 @@ export default function ShopsView({ ctx }: { ctx: ViewCtx }) {
         )}
         {/* The website has a page for this; here it is a note like the other tools'. */}
         <details key={key === "about" ? "about" : "list"} className={r.notes} open={key === "about"}>
-          <summary>How prices work</summary>
+          <summary>How this works</summary>
           <div className={r.prose}>
             <PriceRules c={{ heading: r.proseHead, formula: r.formula, link: v.a }} />
           </div>
@@ -87,6 +88,9 @@ export default function ShopsView({ ctx }: { ctx: ViewCtx }) {
     </ViewLinks>
   );
 }
+
+/** The game's shop names end in a full stop ("Aaron's Archery Appendages."); a heading doesn't. */
+const shopTitle = (shop: Shop) => shop.title.replace(/\.$/, "");
 
 const TYPES = [["all", "Any shop"], ["general", "General stores"], ["specialist", "Specialists"]] as const;
 const WORLDS = [["all", "All worlds"], ["free", "Free worlds"], ["members", "Members only"]] as const;
@@ -164,12 +168,14 @@ function OfferList({ filter, words, clear, set }: ListProps) {
               {pageOf(offers, filter.page).map(({ item, shop, line, buy }, index) => (
                 <tr key={`${item.obj}-${shop.slug}-${index}`}>
                   <td className={r.icon}>{item.id === null ? null : <ItemIcon id={item.id} size={24} />}</td>
-                  <td>{item.name}</td>
+                  <td>
+                    <ItemName id={item.id}>{item.name}</ItemName>
+                  </td>
                   <td className={`${s.r} ${r.price}`}>{formatNumber(buy)}</td>
                   <td className={`${s.r} ${r.mid}`}>{formatNumber(line.count)}</td>
                   <td>
                     <a className={v.a} href={`${shopHref(shop)}?item=${encodeURIComponent(item.obj)}`}>
-                      {shop.title}
+                      {shopTitle(shop)}
                     </a>
                     {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
                   </td>
@@ -219,7 +225,7 @@ function ShopList({ filter, words, clear, set }: ListProps) {
                 <tr key={shop.slug}>
                   <td>
                     <a className={v.a} href={shopHref(shop)}>
-                      {shop.title}
+                      {shopTitle(shop)}
                     </a>
                     {shop.general ? <span className={s.dim}> general</span> : null}
                     {shop.worldGate ? <span className={s.dim}> ({shop.worldGate} worlds)</span> : null}
@@ -256,7 +262,7 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
 
   return (
     <>
-      <h3 className={s.h3}>{shop.title}</h3>
+      <h3 className={s.h3}>{shopTitle(shop)}</h3>
       <div className={r.terms}>
         <span>
           <b>{percent(shop.sell)}</b> of cost, what you pay
@@ -320,10 +326,20 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
           </thead>
           <tbody>
             {shop.stock.map((x, index) => (
-              <tr key={x.obj} className={index === chosen ? v.lit : undefined}>
+              // The whole row draws the item's curve; its button is there for the keyboard.
+              <tr key={x.obj} className={`${r.pickRow} ${index === chosen ? v.lit : ""}`} onClick={() => pick(x.obj)}>
                 <td className={r.icon}>{x.id === null ? null : <ItemIcon id={x.id} size={24} />}</td>
                 <td className={r.name}>
-                  <button type="button" className={s.linkBtn} aria-pressed={index === chosen} title="Draw its price curve" onClick={() => pick(x.obj)}>
+                  <button
+                    type="button"
+                    className={r.pick}
+                    aria-pressed={index === chosen}
+                    title="Draw its price curve"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      pick(x.obj);
+                    }}
+                  >
                     {x.name}
                   </button>
                   {x.members ? <span className={s.dim}> (m)</span> : null}

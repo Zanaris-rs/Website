@@ -10,7 +10,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  margin-bottom: 8px;
+  /* Stays in sight while the list under it scrolls: the view is the scroller. */
+  position: sticky;
+  /* The view's own padding: a stuck box starts at the pane's top edge, with
+     nothing showing above it. */
+  top: -9px;
+  z-index: 2;
+  padding-block: 6px;
+  margin-block: -6px 2px;
+  background: var(--stone);
 }
 
 .finderTop {
@@ -37,7 +45,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 6px 10px;
-  max-width: 720px;
 }
 
 .choices[hidden] {
@@ -160,7 +167,6 @@ table.table tbody tr:hover td {
 
 .notes {
   margin-top: 12px;
-  max-width: 720px;
   color: var(--cream);
   line-height: 1.5;
 }
@@ -185,7 +191,14 @@ table.table tbody tr:hover td {
 }
 
 .sections {
+  justify-self: start;
   margin-bottom: 8px;
+}
+
+/* A wrapped line of sections keeps each at its own size rather than one
+   stretched across the pane. */
+nav.sections > :is(a, button) {
+  flex: 0 0 auto;
 }
 
 .terms {
@@ -198,12 +211,11 @@ table.table tbody tr:hover td {
 
 .terms b {
   color: var(--gold);
-  font-size: 15px;
+  font: 400 16px var(--px);
 }
 
 .para {
   margin: 4px 0 6px;
-  max-width: 720px;
   line-height: 1.5;
 }
 
@@ -224,6 +236,7 @@ table.table tbody tr:hover td {
   --panel-border: var(--ed);
   margin-top: 10px;
   max-width: 560px;
+  color: var(--dim);
 }
 
 .chart table {
@@ -246,7 +259,6 @@ table.table tbody tr:hover td {
 }
 
 .prose {
-  max-width: 720px;
   line-height: 1.55;
 }
 
@@ -255,10 +267,13 @@ table.table tbody tr:hover td {
   margin: 6px 0;
 }
 
+/* A sub-heading (h4): the one style every view gives them. */
 .proseHead {
   margin: 14px 0 4px;
-  color: var(--gold);
-  font: 700 13px Arial, sans-serif;
+  color: var(--dim);
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .proseHead:first-child {
@@ -296,10 +311,73 @@ table.table tbody tr:hover td {
 
 .dropHead {
   margin: 0 0 4px;
+  color: var(--dim);
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dropHead > span {
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
+}
+
+/* The shop's stock: the whole row picks the item whose curve is drawn. */
+.pickRow {
+  cursor: pointer;
+}
+
+.pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick:hover {
+  text-decoration: underline;
+}
+
+.pick[aria-pressed="true"] {
   color: var(--gold);
-  font: 700 13px Arial, sans-serif;
+}
+
+.pick:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* A quest's figures across the top, left-aligned like the shops' and drops'
+   (the site centres them, `Quests.module.css`). */
+.guide > div > div:first-child {
+  justify-content: flex-start;
+  gap: 4px 18px;
+  text-align: left;
+}
+
+.guide > div > div:first-child > span > span:first-child {
+  display: inline;
+  margin-right: 4px;
+  font: 400 16px var(--px);
+}
+
+.guide > div > div:first-child > span > span:last-child {
+  color: var(--dim);
+  font-size: 13px;
 }
 
 .dropKind {
   margin-top: 18px;
+}
+
+.guide h4 {
+  margin: 14px 0 4px;
+  color: var(--dim);
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

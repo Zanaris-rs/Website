@@ -22,11 +22,12 @@ import { ViewLinks } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
+// How it works is a note at the foot of every section, as in the other tools;
+// its address (`/market/about`) opens that note.
 const SECTIONS = [
   ["board", "/market", "Offers"],
   ["post", "/market/post", "Post an offer"],
   ["mine", "/market/mine", "Your offers"],
-  ["about", "/market/about", "How it works"],
 ] as const;
 
 const SIDES = [
@@ -69,11 +70,13 @@ export default function MarketView({ ctx }: { ctx: ViewCtx }) {
           )
         ) : pane.section === "mine" ? (
           ctx.account ? <Mine /> : <SignedOut what="see your offers" ctx={ctx} />
-        ) : pane.section === "about" ? (
-          <About />
-        ) : (
+        ) : pane.section === "about" ? null : (
           <p className={v.quiet}>There is no market for that item. Only items the game lets you trade can be listed.</p>
         )}
+        <details key={pane.section === "about" ? "about" : "other"} className={r.notes} open={pane.section === "about"}>
+          <summary>How this works</summary>
+          <About />
+        </details>
       </div>
     </ViewLinks>
   );
@@ -95,15 +98,20 @@ function useClock(): number {
   return now;
 }
 
+/** In the game now or not, as a dot: the words are its title, for a pointer or a screen reader. */
+function Presence({ offer, now }: { offer: Offer; now: number }) {
+  const text = presenceText(offer.presence, now);
+  return <span className={`${m.dot} ${offer.presence.kind === "online" ? m.online : ""}`} role="img" aria-label={text} title={text} />;
+}
+
 function Player({ offer, now }: { offer: Offer; now: number }) {
   return (
-    <>
+    <span className={m.player}>
       <a className={`${v.a} ${v.name}`} href={logHref(offer.username)}>
         {displayName(offer.username)}
       </a>
-      <br />
-      <span className={offer.presence.kind === "online" ? s.good : s.dim}>{presenceText(offer.presence, now)}</span>
-    </>
+      <Presence offer={offer} now={now} />
+    </span>
   );
 }
 
@@ -136,15 +144,17 @@ function BoardList({ board, ctx }: { board: Board; ctx: ViewCtx }) {
         ) : state.data.length === 0 ? (
           <BoardStatus>{board.q || board.side !== "all" ? "No offers match." : "No offers yet. Post the first."}</BoardStatus>
         ) : (
+          // A narrow pane reads each offer in two lines: the item and its price,
+          // then the side, how many and who (`Market.module.css`).
           <table className={`${s.table} ${r.table}`}>
             <thead>
               <tr>
                 <th aria-label="Icon" />
                 <th>Item</th>
-                <th>To</th>
-                <th className={s.r}>Qty</th>
+                <th className={m.wideOnly}>To</th>
+                <th className={`${s.r} ${m.wideOnly}`}>Qty</th>
                 <th className={s.r}>Each</th>
-                <th>Player</th>
+                <th className={m.wideOnly}>Player</th>
               </tr>
             </thead>
             <tbody>
@@ -153,16 +163,20 @@ function BoardList({ board, ctx }: { board: Board; ctx: ViewCtx }) {
                   <td className={r.icon}>
                     <ItemIcon id={offer.item} size={24} />
                   </td>
-                  <td>
+                  <td className={m.item}>
                     <a className={v.a} href={marketHref({ item: offer.item })}>
                       {itemName(offer.item)}
                     </a>
+                    <div className={m.meta}>
+                      <span className={offer.side === "sell" ? m.sell : m.buy}>{offer.side === "sell" ? "Sell" : "Buy"}</span> {offer.quantity.toLocaleString("en-US")} ·{" "}
+                      <Player offer={offer} now={now} />
+                    </div>
                     {offer.note ? <div className={m.note}>“{offer.note}”</div> : null}
                   </td>
-                  <td className={offer.side === "sell" ? m.sell : m.buy}>{offer.side === "sell" ? "Sell" : "Buy"}</td>
-                  <td className={s.r}>{offer.quantity.toLocaleString("en-US")}</td>
-                  <td className={`${s.r} ${r.price}`}>{formatGp(offer.price)}</td>
-                  <td>
+                  <td className={`${offer.side === "sell" ? m.sell : m.buy} ${m.wideOnly}`}>{offer.side === "sell" ? "Sell" : "Buy"}</td>
+                  <td className={`${s.r} ${m.wideOnly}`}>{offer.quantity.toLocaleString("en-US")}</td>
+                  <td className={`${s.r} ${r.price} ${m.price}`}>{formatGp(offer.price)}</td>
+                  <td className={m.wideOnly}>
                     <Player offer={offer} now={now} />
                   </td>
                 </tr>
@@ -212,8 +226,8 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
               {offers.map((offer) => (
                 <tr key={offer.id}>
                   <td className={s.r}>{offer.quantity.toLocaleString("en-US")}</td>
-                  <td className={`${s.r} ${r.price}`}>{formatGp(offer.price)}</td>
-                  <td>
+                  <td className={`${s.r} ${r.price} ${m.price}`}>{formatGp(offer.price)}</td>
+                  <td className={m.item}>
                     <Player offer={offer} now={now} />
                     {offer.note ? <div className={m.note}>“{offer.note}”</div> : null}
                   </td>
@@ -234,7 +248,7 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
         {sells[0] ? <span className={m.sell}>Cheapest seller {formatGp(sells[0].price)}</span> : null}
         {buys[0] ? <span className={m.buy}>Highest buyer {formatGp(buys[0].price)}</span> : null}
       </div>
-      <div className={m.actions}>
+      <div className={`${m.actions} ${m.itemLinks}`}>
         <a className={v.a} href={`/market/post?item=${item}&side=sell`}>
           Sell one
         </a>
@@ -243,6 +257,9 @@ function ItemMarket({ item, canonical, ctx }: { item: number; canonical: string;
         </a>
         <a className={v.a} href={`/shops/items?q=${encodeURIComponent(name)}`}>
           In the shops
+        </a>
+        <a className={v.a} href={`/drops/items?q=${encodeURIComponent(name)}`}>
+          Who drops it
         </a>
         <a className={v.a} href={`/grounditems?q=${encodeURIComponent(name)}`}>
           On the ground
@@ -422,6 +439,8 @@ function Mine() {
   const loaded = useJson("/api/market/mine", parseMineBody);
   const [written, setWritten] = useState<MyOffer[] | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
+  // The offer whose Take down is waiting on a second press, in its own row.
+  const [confirming, setConfirming] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mine = written ?? (loaded.kind === "ok" ? loaded.data : null);
@@ -436,6 +455,7 @@ function Mine() {
     try {
       setWritten(parseMineBody(sent.body));
       setEditing(null);
+      setConfirming(null);
     } catch {
       setError(marketMessage("unavailable"));
     }
@@ -477,45 +497,64 @@ function Mine() {
                     editing === offer.id ? (
                       <EditRow key={offer.id} offer={offer} busy={busy} onCancel={() => setEditing(null)} onSave={(edit) => send(`/api/market/offers/${offer.id}`, "PATCH", edit)} />
                     ) : (
-                      <tr key={offer.id}>
-                        <td className={r.icon}>
-                          <ItemIcon id={offer.item} size={24} />
-                        </td>
-                        <td>
-                          <a className={v.a} href={marketHref({ item: offer.item })}>
-                            {itemName(offer.item)}
-                          </a>
-                          {offer.note ? <div className={m.note}>“{offer.note}”</div> : null}
-                          {offer.state === "removed" ? (
-                            <div className={s.err}>
-                              {offer.staffReason}. You can post it again after {day(freedAt(offer.staffRemovedAt ?? offer.bumpedAt))}.
-                            </div>
-                          ) : null}
-                        </td>
-                        <td className={offer.side === "sell" ? m.sell : m.buy}>{offer.side === "sell" ? "Sell" : "Buy"}</td>
-                        <td className={s.r}>{offer.quantity.toLocaleString("en-US")}</td>
-                        <td className={`${s.r} ${r.price}`}>{formatGp(offer.price)}</td>
-                        <td className={s.dim}>
-                          {offer.state === "live" ? `Until ${day(offer.expiresAt)}` : offer.state === "expired" ? `Gone ${day(deletedAt(offer.bumpedAt))}` : ""}
-                        </td>
-                        <td>
-                          {offer.state === "removed" ? null : (
-                            <div className={m.actions}>
-                              <button type="button" className={s.linkBtn} disabled={busy} onClick={() => send(`/api/market/offers/${offer.id}/bump`, "POST")}>
-                                {offer.state === "live" ? "Bump" : "Renew"}
-                              </button>
-                              <button type="button" className={s.linkBtn} disabled={busy} onClick={() => setEditing(offer.id)}>
-                                Edit
-                              </button>
-                              <button type="button" className={s.linkBtn} disabled={busy} onClick={() => {
-                                  if (window.confirm(`Take down your offer to ${offer.side} ${itemName(offer.item)}?`)) void send(`/api/market/offers/${offer.id}`, "DELETE");
-                                }}>
-                                Take down
-                              </button>
-                            </div>
-                          )}
-                        </td>
-                      </tr>
+                      <Fragment key={offer.id}>
+                        <tr>
+                          <td className={r.icon}>
+                            <ItemIcon id={offer.item} size={24} />
+                          </td>
+                          <td className={m.item}>
+                            <a className={v.a} href={marketHref({ item: offer.item })}>
+                              {itemName(offer.item)}
+                            </a>
+                            {offer.note ? <div className={m.note}>“{offer.note}”</div> : null}
+                            {offer.state === "removed" ? (
+                              <div className={s.err}>
+                                {offer.staffReason}. You can post it again after {day(freedAt(offer.staffRemovedAt ?? offer.bumpedAt))}.
+                              </div>
+                            ) : null}
+                          </td>
+                          <td className={offer.side === "sell" ? m.sell : m.buy}>{offer.side === "sell" ? "Sell" : "Buy"}</td>
+                          <td className={s.r}>{offer.quantity.toLocaleString("en-US")}</td>
+                          <td className={`${s.r} ${r.price} ${m.price}`}>{formatGp(offer.price)}</td>
+                          <td className={`${s.dim} ${r.mid}`}>
+                            {offer.state === "live" ? `Until ${day(offer.expiresAt)}` : offer.state === "expired" ? `Gone ${day(deletedAt(offer.bumpedAt))}` : ""}
+                          </td>
+                          <td>
+                            {offer.state === "removed" ? null : (
+                              <div className={m.actions}>
+                                <button type="button" className={s.linkBtn} disabled={busy} onClick={() => send(`/api/market/offers/${offer.id}/bump`, "POST")}>
+                                  {offer.state === "live" ? "Bump" : "Renew"}
+                                </button>
+                                <button type="button" className={s.linkBtn} disabled={busy} onClick={() => (setEditing(offer.id), setConfirming(null))}>
+                                  Edit
+                                </button>
+                                <button type="button" className={s.linkBtn} disabled={busy} aria-expanded={confirming === offer.id} onClick={() => setConfirming(offer.id)}>
+                                  Take down
+                                </button>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                        {/* Take down asks again, in a row of its own under the offer: the kit's buttons, not the browser's dialog. */}
+                        {confirming === offer.id ? (
+                          <tr className={m.confirmRow}>
+                            <td />
+                            <td colSpan={6}>
+                              <div className={m.confirm} role="group" aria-label="Take it down?">
+                                <span>
+                                  Take down your offer to {offer.side} {itemName(offer.item)}?
+                                </span>
+                                <button type="button" className={`${s.btn} ${s.btnRed}`} disabled={busy} onClick={() => void send(`/api/market/offers/${offer.id}`, "DELETE")}>
+                                  Take it down
+                                </button>
+                                <button type="button" className={s.btn} disabled={busy} autoFocus onClick={() => setConfirming(null)}>
+                                  Keep it
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ) : null}
+                      </Fragment>
                     ),
                   )}
                 </tbody>

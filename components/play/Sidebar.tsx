@@ -16,6 +16,8 @@ type Props = {
   sections: readonly SidebarSection[];
   /** The entries whose pane is open in this tab. */
   lit: ReadonlySet<string>;
+  /** The entry the Look is showing, outlined: open, but not kept. */
+  looking?: string | null;
   /** Folded to a column of icons, their names as tooltips. */
   folded: boolean;
   /** Folded for room rather than by the player: it can't open until there is room. */
@@ -41,7 +43,7 @@ const ICON_OF = (entry: SidebarEntry) => (entry.helper === "game" ? "/play/img/a
  * a pane of its own; ctrl- or ⌘-click in a new tab; right-click for the rest.
  * The fold and Go to sit at the top, where nothing else on the page covers them.
  */
-export default function Sidebar({ sections, lit, folded, foldedForRoom, counts, onPick, onMenu, onHover, onFold, onFind, sheet = false }: Props) {
+export default function Sidebar({ sections, lit, looking = null, folded, foldedForRoom, counts, onPick, onMenu, onHover, onFold, onFind, sheet = false }: Props) {
   const small = folded && !sheet;
   const mod = useModKey();
   return (
@@ -82,7 +84,8 @@ export default function Sidebar({ sections, lit, folded, foldedForRoom, counts, 
                 type="button"
                 className={sb.sideItem}
                 aria-current={on ? "page" : undefined}
-                title={`${entry.label}${count ? ` (${count})` : ""}${on ? ": open, click to show it" : ""} · right-click for more`}
+                data-looking={!on && looking === entry.id ? "" : undefined}
+                title={`${entry.label}${count ? ` (${count})` : ""}${on ? ": kept as a pane, click to show it" : entry.helper ? "" : " · click to look, Shift-click to keep as a pane"} · right-click for more`}
                 onClick={(e) => onPick(entry, e.ctrlKey || e.metaKey ? "tab" : e.shiftKey ? "pane" : "default")}
                 onAuxClick={(e) => {
                   if (e.button !== 1) return;
