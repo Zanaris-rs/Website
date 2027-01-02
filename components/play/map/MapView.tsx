@@ -469,6 +469,8 @@ export default function MapView({ ctx }: { ctx: ViewCtx }) {
       Escape: () => setMenu(null),
     };
     if (e.ctrlKey || e.metaKey || !steps[e.key]) return;
+    // With no menu up, Escape is the window's (it closes the Look this map is in).
+    if (e.key === "Escape" && !menu) return;
     e.preventDefault();
     steps[e.key]();
   }

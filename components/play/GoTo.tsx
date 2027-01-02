@@ -6,6 +6,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 
 import { type Found, type GoItem, goItems, GROUP_TITLES, stillFound } from "@/lib/play/goto";
 import { normal } from "@/lib/play/match";
+import { useEscape } from "@/lib/play/escape";
 import { useModKey } from "@/lib/play/keys";
 import { nameFragment, type Names } from "@/lib/play/names";
 import type { SidebarSection } from "@/lib/play/sidebar";
@@ -97,22 +98,8 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
   const headed = new Set(items.map((i) => i.group)).size > 1;
 
   // Escape closes the box even when the focus has left the field (a click
-  // on the list, a heading): caught before the app's own Escape, so it
-  // closes this and nothing under it.
-  const close = useRef(onClose);
-  useEffect(() => {
-    close.current = onClose;
-  }, [onClose]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopPropagation();
-      close.current();
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, []);
+  // on the list, a heading), and nothing under it (`lib/play/escape.ts`).
+  useEscape(true, onClose);
 
   return (
     <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

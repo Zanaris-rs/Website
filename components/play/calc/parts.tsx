@@ -136,8 +136,14 @@ export function Picker<T>({ label, placeholder, items, text, detail, id, onPick,
             e.preventDefault();
             pick(shown[at]);
           } else if (e.key === "Escape") {
-            if (typed) setTyped("");
-            else onClose?.();
+            // Clearing the field uses the key; so does closing a picker. Otherwise it is the window's.
+            if (typed) {
+              e.preventDefault();
+              setTyped("");
+            } else if (onClose) {
+              e.preventDefault();
+              onClose();
+            }
           }
         }}
       />

@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-
 import DisclaimerText from "@/components/site/DisclaimerText";
 import type { ArrivalStep } from "@/lib/play/arrival";
+import { useEscape } from "@/lib/play/escape";
 import { LOSTCITY_SITE_URL } from "@/lib/site";
 
 import { Close } from "./Glyphs";
@@ -23,16 +22,7 @@ export default function Arrival({ step, again, onDone }: { step: ArrivalStep; ag
   const closable = step !== "disclaimer" || again === true;
 
   // Escape belongs to this window while it is open: nothing behind it (a menu, the Look) reacts.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (closable) onDone();
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [closable, onDone]);
+  useEscape(true, closable ? onDone : null);
 
   const close = closable ? (
     <button type="button" className={s.iconBtn} onClick={onDone} title="Close (Esc)" aria-label="Close">
