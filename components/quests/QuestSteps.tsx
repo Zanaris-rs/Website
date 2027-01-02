@@ -22,7 +22,8 @@ import { useQuestText } from "./useQuestText";
 export default function QuestSteps({ questId, steps, link, noPrep }: { questId: string; steps: readonly Step[]; link: string; noPrep?: string }) {
   const raw = useStoredProgress(questId);
   const done = readProgress(raw, steps.length);
-  const next = nextStep(done, steps.length);
+  // Where you are: the first step not ticked, passing over a step for the other side of the quest.
+  const next = nextStep(new Set([...done, ...steps.flatMap((s, i) => (s.only ? [i] : []))]), steps.length);
 
   const tick = (i: number, ticked: boolean) => saveProgress(questId, writeProgress(done, i, ticked));
 

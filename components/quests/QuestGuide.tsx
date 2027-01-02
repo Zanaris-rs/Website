@@ -85,7 +85,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
               <tr>
                 <th scope="row">Items required</th>
                 <td>
-                  {prepCount ? (
+                  {prepCount && quest.items?.length ? (
                     <p className={q.prepNote}>
                       Fetch {prepCount === 1 ? "it" : "them"} first: {prepCount === 1 ? "step 1" : `steps 1–${prepCount}`} of the walkthrough, before the quest starts.
                     </p>
