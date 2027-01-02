@@ -26,6 +26,8 @@
     "calculators:update": "bun scripts/calculators.ts",
     "places:update": "bun scripts/map-places.ts",
     "quests:update": "bun scripts/quests.ts",
+    "clues:update": "bun scripts/clues.ts",
+    "clues:maps": "bash scripts/update-clue-maps.sh",
     "worldnav:update": "bash scripts/update-worldnav.sh",
     "npcs:update": "bun scripts/update-npcs.mts"
   },

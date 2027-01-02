@@ -72,6 +72,7 @@ export function sidebarSections(account: PlayAccount | null): SidebarSection[] {
         { id: "market", label: "Market", tool: "market", address: "/market" },
         { id: "drops", label: "Drop tables", tool: "drops", address: "/drops" },
         { id: "quests", label: "Quests", tool: "quests", address: "/quests" },
+        { id: "clues", label: "Clue scrolls", tool: "clues", address: "/clues" },
         { id: "xpcalc", label: "XP calculator", tool: "xpcalc", address: "/calculators/xp" },
         { id: "combatcalc", label: "Combat calculator", tool: "combatcalc", address: "/calculators/combat" },
       ],
@@ -113,6 +114,7 @@ export function litEntry(address: string, account: PlayAccount | null): string |
   if (under(path, "/market")) return "market";
   if (under(path, "/drops")) return "drops";
   if (under(path, "/quests")) return "quests";
+  if (under(path, "/clues")) return "clues";
   if (path === "/calculators/xp") return "xpcalc";
   if (path === "/calculators/combat") return "combatcalc";
   return null;

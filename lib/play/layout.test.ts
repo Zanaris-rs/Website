@@ -98,7 +98,7 @@ describe("opening a tool", () => {
   });
 
   it("opens every bar tool somewhere at 1440x820", () => {
-    expect(BAR_TOOLS).toEqual(["community", "hiscores", "records", "logs", "clans", "chat", "news", "worlds", "timers", "map", "grounditems", "shops", "market", "drops", "quests", "xpcalc", "combatcalc"]);
+    expect(BAR_TOOLS).toEqual(["community", "hiscores", "records", "logs", "clans", "chat", "news", "worlds", "timers", "map", "grounditems", "shops", "market", "drops", "quests", "clues", "xpcalc", "combatcalc"]);
     let state = initialState();
     for (const tool of BAR_TOOLS) state = openTool(state, tool, { width: 1440, height: 820 }).state;
     expect(BAR_TOOLS.every((t) => leafOf(state, t))).toBe(true);
