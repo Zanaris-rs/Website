@@ -31,73 +31,486 @@
   "steps": [
     {
       "title": "Talk to Ug",
-      "text": "Talk to Ug in the Troll Stronghold. Choose \"Awww, you poor troll. What seems to be the problem?\", then \"Don't worry now, I'll see what I can do.\".",
+      "text": "Talk to Ug in the Troll Stronghold and pick:",
+      "options": [
+        "Awww, you poor troll. What seems to be the problem?",
+        "Don't worry now, I'll see what I can do."
+      ],
+      "after": "He asks you to talk to Aga.",
+      "dialogue": [
+        {
+          "by": "Ug",
+          "say": "Arrrghhh, die man-thing!"
+        },
+        {
+          "by": "Ug",
+          "say": "Ahhh, it no use, I too sad!"
+        },
+        {
+          "by": "you",
+          "say": "Awww, you poor troll. What seems to be the problem?"
+        },
+        {
+          "by": "Ug",
+          "say": "I love Aga, she so beautiful, she smell so nice, like rotting dead ice wolf!"
+        },
+        {
+          "by": "Ug",
+          "say": "But Arrg that... arrrrrg! He together with Aga and he much stronger than Ug. He rip Ug apart!"
+        },
+        {
+          "by": "you",
+          "say": "Don't worry now, I'll see what I can do."
+        },
+        {
+          "by": "Ug",
+          "say": "You help Ug? You nice, maybe Ug not eat you!"
+        },
+        {
+          "by": "you",
+          "say": "Errrr... thanks... I think?"
+        },
+        {
+          "by": "you",
+          "say": "I will go and talk to Aga."
+        }
+      ],
       "npc": "trollromance_ug",
       "stage": "0"
     },
     {
       "title": "Talk to Aga",
-      "text": "Talk to Aga, elsewhere in the Troll Stronghold. Choose \"So... how's your... um... love life?\". Arrg has promised to prove his love by bringing her the rare flower Trollweiss, which grows somewhere in these mountains.",
+      "text": "Talk to Aga, elsewhere in the Troll Stronghold, and pick:",
+      "options": [
+        "So... how's your... um... love life?",
+        "Errr... I've got to go."
+      ],
+      "after": "Arrg has promised her the rare flower Trollweiss.",
+      "dialogue": [
+        {
+          "by": "Aga",
+          "say": "What you want, man-thing?"
+        },
+        {
+          "by": "you",
+          "say": "(I can't believe I am asking a troll about her love life!!)"
+        },
+        {
+          "by": "you",
+          "say": "So... how's your... um... love life?"
+        },
+        {
+          "by": "Aga",
+          "say": "It ok, I with Arrg, he very strong and mighty but sometimes..."
+        },
+        {
+          "by": "Aga",
+          "say": "I not know if he love Aga, He say he will show he love by bringing me flower Trollweiss."
+        },
+        {
+          "by": "Aga",
+          "say": "It a very rare, beautiful flower, it very special!"
+        },
+        {
+          "by": "Aga",
+          "say": "It grow somewhere in these mountains."
+        },
+        {
+          "by": "you",
+          "say": "(Maybe trolls DO have a romantic streak!)"
+        },
+        {
+          "by": "you",
+          "say": "And Arrg said he would get you the flower?"
+        },
+        {
+          "by": "Aga",
+          "say": "He very strong, if he love Aga he will get Trollweiss."
+        },
+        {
+          "by": "you",
+          "say": "Errr... I've got to go."
+        }
+      ],
       "npc": "trollromance_aga",
       "stage": "5"
     },
     {
       "title": "Ask Tenzing about Trollweiss",
-      "text": "Go to Tenzing the Sherpa in his hut west of Burthorpe. Choose \"Do you know where I can find Trollweiss?\". It still grows on a snowed-over plateau beyond the domain of the ice trolls, and you would need a sled to get down to it. Choose \"What would I need to make such a sled?\" and he sends you to Dunstan.",
+      "text": "Go to Tenzing the Sherpa in his hut west of Burthorpe and pick:",
+      "options": [
+        "Do you know where I can find Trollweiss?",
+        "What would I need to make such a sled?"
+      ],
+      "after": "It grows past the ice trolls. He sends you to Dunstan.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Tenzing!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Hello again traveller. What can I do for you?"
+        },
+        {
+          "by": "you",
+          "say": "Do you know where I can find Trollweiss?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "It has been a long time since someone has asked me about Trollweiss."
+        },
+        {
+          "by": "Tenzing",
+          "say": "In the old days Trollweiss could be found all over the mountains, but recently it has been disappearing!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "There is one place, where I am sure it still grows, but it is impossible to get to."
+        },
+        {
+          "by": "you",
+          "say": "Nothing's impossible, if you put your mind to it!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Ahhh, the youth of today. So sure of their prowess. But who am I to stop you from walking into your doom, if that is what you wish to do!"
+        },
+        {
+          "by": "you",
+          "say": "Spare me with the lectures and tell me where to find this flower!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Well, you will need to enter the domain of the ice trolls! This is an area full of wicked beasts and biting cold. From there you will find a way down a slope to a plateau where the Trollweiss grows."
+        },
+        {
+          "by": "Tenzing",
+          "say": "It used to be easy to get to this plateau, but it is now snowed over and virtually inaccessible. That's global warming for you!"
+        },
+        {
+          "by": "you",
+          "say": "There must be a way to get there."
+        },
+        {
+          "by": "Tenzing",
+          "say": "There is maybe one thing..."
+        },
+        {
+          "by": "you",
+          "say": "Go on."
+        },
+        {
+          "by": "Tenzing",
+          "say": "If you could make some sort of sled, you could probably get down there but I don't know where that would lead you, as you will not be able to go up the mountain again."
+        },
+        {
+          "by": "you",
+          "say": "What would I need to make such a sled?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Well, I'm no expert. Maybe you should speak to someone who knows more about such technical stuff."
+        },
+        {
+          "by": "you",
+          "say": "Like who?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Why don't you ask Dunstan. He's always helped me with my spiked boots."
+        },
+        {
+          "by": "you",
+          "say": "Thank you very much for the information."
+        }
+      ],
       "npc": "death_sherpa",
       "stage": "10"
     },
     {
       "title": "Ask Dunstan for a sled",
-      "text": "Talk to Dunstan the smith in Burthorpe and choose \"I need a sled!!\". Answer either way. He needs some yew or maple logs, an iron bar and some rope.",
+      "text": "Talk to Dunstan the smith in Burthorpe and pick:",
+      "options": [
+        "I need a sled!!",
+        "Yes."
+      ],
+      "after": "Either answer works. He needs yew or maple logs, an iron bar and rope.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Hi! Did you want something?"
+        },
+        {
+          "by": "you",
+          "say": "I need a sled!!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Haha, very funny! Aren't you a bit old for rolling around in the snow?"
+        },
+        {
+          "by": "you",
+          "say": "Yes."
+        },
+        {
+          "by": "Dunstan",
+          "say": "So why do you need a sled then?"
+        },
+        {
+          "by": "you",
+          "say": "I need the sled to get to a certain location in the mountains."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Well, since you've helped my family out a couple of times, I'd be glad to build a sled for you."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Let me think..."
+        },
+        {
+          "by": "Dunstan",
+          "say": "..."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Yeah, that should do it. I will need some yew or maple logs, a bar of iron and some rope."
+        },
+        {
+          "by": "Dunstan",
+          "say": "I should have my designs ready by the time you have brought me all the materials."
+        }
+      ],
       "npc": "death_smithy",
       "stage": "15"
     },
     {
       "title": "Get the sled made",
-      "text": "Talk to Dunstan with the maple or yew logs, the iron bar and the rope. He makes you a Sled and tells you it needs waxing: wax mixed with swamp tar, kept in a cake tin.",
+      "text": "Bring Dunstan the maple or yew logs, iron bar and rope. He makes a Sled. Ask where to find the wax and tar, then pick:",
+      "options": [
+        "Where can I get wax from?",
+        "Where can I get swamp tar from?",
+        "See you!"
+      ],
+      "after": "Wax comes from bees; swamp tar from the swamp south of Lumbridge.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Hi! Did you want something?"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Have you got all the materials for the sled yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have all the materials for the sled."
+        },
+        {
+          "say": "Dunstan takes the materials and some of his tools and starts making a sled. After a while Dunstan hands you a finished sled."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Well, here's the sled but it will need to be waxed. The wax will need to both protect the sled as well as smoothen it."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Maybe if you mix some wax with a bit of swamp tar it will achieve the desired effect. You'll also need something to store the wax in... like a cake tin."
+        },
+        {
+          "by": "you",
+          "say": "Where can I get wax from?"
+        },
+        {
+          "by": "Dunstan",
+          "say": "I don't know. I'm a smith! But maybe you should look for some bees."
+        },
+        {
+          "by": "you",
+          "say": "Where can I get swamp tar from?"
+        },
+        {
+          "by": "Dunstan",
+          "say": "The swamp of course! It's south of Lumbridge."
+        },
+        {
+          "by": "you",
+          "say": "See you!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Thank you, come again."
+        }
+      ],
       "npc": "death_smithy",
       "stage": "20"
     },
     {
       "title": "Make the sled wax",
-      "text": "Go to the beehives south of Camelot. Use insect repellent on a hive so the bees leave, then use an empty bucket on it to get a bucket of wax. Then, with a cake tin in your inventory, use the swamp tar on the bucket of wax to make Wax. Use the Wax on the Sled to wax it; you get the cake tin back.",
+      "text": "At the beehives south of Camelot, use insect repellent, then an empty bucket, on a hive. With a cake tin, use swamp tar on the wax.",
+      "warn": "Use the insect repellent first: taking from the hive without it gets you stung.",
+      "after": "Use the Wax on the Sled. You get the cake tin back.",
+      "dialogue": [
+        {
+          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
+        },
+        {
+          "say": "You try to get some wax from the beehive."
+        },
+        {
+          "say": "You get some wax from the hive."
+        },
+        {
+          "say": "The bees fly back to the hive as the repellent wears off."
+        }
+      ],
       "loc": "merlin_beehive",
       "stage": "22"
     },
     {
       "title": "Reach Trollweiss Mountain",
-      "text": "Go to the Cave entrance north-west of Trollheim. Inside, go through the cave to the Crevasse, which leads out onto the snowy mountain.",
+      "text": "Go in the Cave entrance north-west of Trollheim, then through the cave to the Crevasse, which leads out onto the snowy mountain.",
       "loc": "trollromance_caveentrance",
       "stage": "25"
     },
     {
       "title": "Sled down to the Trollweiss",
-      "text": "On the mountain, use Ride on the waxed Sled to wield it (it only works on this mountain, and not during combat). Go to the top of the first slope and use it to sled down. This needs 28 Agility. At the bottom are the Rare Flowers: pick one to get a Trollweiss (you need a free space).",
+      "text": "Ride the waxed Sled to wield it, then use the top of the first slope to sled down. Pick a Rare Flower at the bottom for a Trollweiss.",
+      "warn": "You need 28 Agility, and a free inventory space for the flower.",
       "loc": "trollromance_rareflowers",
       "stage": "25"
     },
     {
       "title": "Leave the mountain",
-      "text": "You cannot go back up the slopes. Sled down the second slope nearby, then take the tunnel at the bottom, which leads through a cave and out towards Rellekka. The sled is unequipped when you go through the tunnel.",
+      "text": "Sled down the second slope nearby, then take the tunnel at the bottom through a cave towards Rellekka. The tunnel takes the sled off.",
+      "warn": "You cannot climb back up the slopes.",
       "at": [2785, 3771, 0],
       "stage": "30"
     },
     {
       "title": "Give the Trollweiss to Ug",
-      "text": "Talk to Ug with the Trollweiss. He takes it, but is too scared of Arrg to give it to Aga. You agree to deal with Arrg.",
+      "text": "Talk to Ug with the Trollweiss in your inventory.",
+      "after": "He is too scared of Arrg, so you agree to deal with him.",
+      "dialogue": [
+        {
+          "by": "Ug",
+          "say": "Have you got flower yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I've got it right here."
+        },
+        {
+          "by": "Ug",
+          "say": "Thanks man-thing. Ug so happy!"
+        },
+        {
+          "by": "Ug",
+          "say": "But me too scared to give Trollweiss to Aga because Arrg will eat Ug for breakfast."
+        },
+        {
+          "by": "you",
+          "say": "What? So I have to get rid of Arrg as well? After all this trouble I should be the one getting the girl..."
+        },
+        {
+          "by": "you",
+          "say": "Then again maybe not."
+        },
+        {
+          "by": "Ug",
+          "say": "You no touch Aga. Ug kill you."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll tell Arrg you said that. Shall I tell him to meet you here?"
+        },
+        {
+          "by": "Ug",
+          "say": "No, no, no, wait! Ug just joke, oh great man-legend. Ug puny, you strong."
+        },
+        {
+          "by": "you",
+          "say": "I suppose I am a bit of a legend. Ok I'll do it!"
+        }
+      ],
       "npc": "trollromance_ug",
       "stage": "30"
     },
     {
       "title": "Defeat Arrg",
-      "text": "Talk to Arrg in the Troll Stronghold and choose \"I am here to kill you!\" or \"Aga deserves better than you.\". You suggest taking it outside and find yourselves out on the plateau, where Arrg attacks. Kill him.",
+      "text": "Talk to Arrg in the Troll Stronghold and pick:",
+      "options": [
+        "I am here to kill you!"
+      ],
+      "after": "You fight him outside on the plateau. Kill him.",
+      "dialogue": [
+        {
+          "by": "Arrg",
+          "say": "Whaaaaaaaat?"
+        },
+        {
+          "by": "you",
+          "say": "Ehh, Excuse me... Mr. Troll, sir,"
+        },
+        {
+          "by": "you",
+          "say": "I am here to kill you!"
+        },
+        {
+          "by": "Arrg",
+          "say": "Very good, Arrg was getting hungry."
+        },
+        {
+          "by": "you",
+          "say": "But not in front of the lady, let's take it outside."
+        }
+      ],
       "npc": "trollromance_arrg",
       "stage": "35"
     },
     {
       "title": "Tell Ug",
-      "text": "Go back to Ug and tell him Arrg has been defeated. He gives you some gems, and you finally goad him into going to see Aga.",
+      "text": "Go back to Ug and tell him Arrg is beaten.",
+      "after": "He gives you gems and goes to see Aga.",
+      "dialogue": [
+        {
+          "by": "Ug",
+          "say": "You defeat Arrg yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, he has been defeated."
+        },
+        {
+          "by": "Ug",
+          "say": "You very strong and nice. Take pretty rocks as thanks."
+        },
+        {
+          "by": "you",
+          "say": "Thanks, Ug. So, now you can go and speak to Aga!"
+        },
+        {
+          "by": "Ug",
+          "say": "I too scared."
+        },
+        {
+          "by": "you",
+          "say": "Has anyone ever told you that you are a useless troll? My grandmother has more guts than you and she doesn't even have her teeth anymore!"
+        },
+        {
+          "by": "Ug",
+          "say": "Whaaat? Man-thing want to die? Ug no scared of you or your grandmother! Ug show you. Ug go to Aga now."
+        }
+      ],
       "npc": "trollromance_ug",
       "stage": "40"
     }
@@ -113,7 +526,8 @@
     "Give the Trollweiss to Ug before talking to Arrg: until then Arrg just roars at you. If you talk to Ug without the flower in your inventory, he says nothing.",
     "Very rarely (1 in 250) the first sled ride ends in a crash. You still end up at the bottom of the slope, but the sled drops on the ground beside you; pick it up and wield it again before the second slope.",
     "If you lose the sled, Dunstan makes another from the same materials. You would have to wax it again.",
-    "Aga won't take the Trollweiss from you directly."
+    "Aga won't take the Trollweiss from you directly.",
+    "Instead of \"I am here to kill you!\", you can pick \"Aga deserves better than you.\" when you talk to Arrg: it also ends in the fight outside."
   ],
   "sources": [
     "scripts/quests/quest_troll_love/scripts/quest_troll_love.rs2",

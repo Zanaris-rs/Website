@@ -1,33 +1,131 @@
 {
   "id": "scorpcatcher",
   "summary": "Thormac the sorcerer left the cage door open and his three rare lesser Kharid scorpions have escaped all over RuneScape. Track them down with the help of the Seers and bring them home.",
-  "start": { "text": "Talk to Thormac on the top floor of the Sorcerer's Tower, south of Seers' Village.", "npc": "thormac" },
+  "start": {
+    "text": "Talk to Thormac on the top floor of the Sorcerer's Tower, south of Seers' Village.",
+    "npc": "thormac"
+  },
   "requirements": {
     "skills": [
-      { "skill": "prayer", "level": 31, "note": "Base level, to join the monks' order at the Edgeville Monastery so you can climb to the upstairs room where the third scorpion is." }
+      {
+        "skill": "prayer",
+        "level": 31,
+        "note": "Base level, to join the monks' order at the Edgeville Monastery so you can climb to the upstairs room where the third scorpion is."
+      }
     ],
     "quests": [],
-    "other": ["Able to get through Taverley Dungeon to the room with the spiders and two coffins"]
+    "other": [
+      "Able to get through Taverley Dungeon to the room with the spiders and two coffins"
+    ]
   },
   "items": [],
-  "recommended": ["Food and armour for Taverley Dungeon", "Teleports to Camelot and Edgeville"],
+  "recommended": [
+    "Food and armour for Taverley Dungeon",
+    "Teleports to Camelot and Edgeville"
+  ],
   "enemies": [],
   "steps": [
     {
       "title": "Talk to Thormac",
-      "text": "Climb to the top floor of the Sorcerer's Tower and talk to Thormac. Pick \"What do you need assistance with?\", then \"So how would I go about catching them then?\" He gives you a Scorpion cage and tells you to ask the Seers in the village to the north. Pick \"Ok, I will do it then\" to start the quest.",
+      "text": "Climb to the top floor of the Sorcerer's Tower and talk to Thormac. Pick:",
+      "options": [
+        "What do you need assistance with?",
+        "So how would I go about catching them then?",
+        "Ok, I will do it then"
+      ],
+      "after": "He gives you a Scorpion cage and sends you to the Seers.",
+      "dialogue": [
+        {
+          "by": "Thormac",
+          "say": "Hello I am Thormac the sorcerer. I don't suppose you could be of assistance to me?"
+        },
+        {
+          "by": "you",
+          "say": "What do you need assistance with?"
+        },
+        {
+          "by": "Thormac",
+          "say": "I've lost my pet scorpions. They're lesser Kharid scorpions, a very rare breed."
+        },
+        {
+          "by": "Thormac",
+          "say": "I left their cage door open, now I don't know where they've gone."
+        },
+        {
+          "by": "Thormac",
+          "say": "There's three of them, and they're quick little beasties. They're all over RuneScape."
+        },
+        {
+          "by": "you",
+          "say": "So how would I go about catching them then?"
+        },
+        {
+          "by": "Thormac",
+          "say": "Well I have a scorpion cage here which you can use to catch them in."
+        },
+        {
+          "by": "Thormac",
+          "say": "If you go up to the village of Seers, to the North of here, one of them will be able to tell you where the scorpions are now."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will do it then."
+        }
+      ],
       "npc": "thormac",
       "stage": "0"
     },
     {
       "title": "Ask a Seer",
-      "text": "Go to Seers' Village and talk to any of the Seers. Pick \"I need to locate some scorpions.\" (or \"Your friend Thormac sent me to speak to you.\"). The seer looks into his mirror: the first scorpion is near some nasty spiders and two coffins, and has gone through a crack in the wall into a secret room.",
+      "text": "Go north to Seers' Village and talk to any Seer. Pick:",
+      "options": [
+        "I need to locate some scorpions."
+      ],
+      "after": "The first is in a secret room by spiders and two coffins.",
+      "dialogue": [
+        {
+          "by": "Seer",
+          "say": "Many greetings."
+        },
+        {
+          "by": "you",
+          "say": "I need to locate some scorpions."
+        },
+        {
+          "by": "Seer",
+          "say": "Well you have come to the right place. I am a master of animal detection."
+        },
+        {
+          "by": "Seer",
+          "say": "Do you need to locate any particular scorpion? Scorpions are a creature somewhat in abundance."
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for some lesser Kharid scorpions. They belong to Thormac the Sorcerer."
+        },
+        {
+          "by": "Seer",
+          "say": "Let me look into my looking glass."
+        },
+        {
+          "by": "Seer",
+          "say": "I can see a scorpion that you seek. It would appear to be near some nasty spiders. I can see two coffins there as well."
+        },
+        {
+          "by": "Seer",
+          "say": "The scorpion seems to be going through some crack in the wall. It's gone into some sort of secret room."
+        },
+        {
+          "by": "Seer",
+          "say": "Well see if you can find that scorpion then, and I'll try and get you some information on the others."
+        }
+      ],
       "npc": "seer",
       "stage": "1"
     },
     {
       "title": "Catch the first scorpion in Taverley Dungeon",
-      "text": "Go down into Taverley Dungeon and find the spiders and the two coffins. Search the wall there: you find a secret door into a small room. Use the Scorpion cage on the Kharid Scorpion inside to catch it.",
+      "text": "In Taverley Dungeon, search the wall by the spiders and two coffins to find a secret door. Use the cage on the scorpion inside.",
       "list": [
         "The wall is just a wall until a Seer has told you about this scorpion.",
         "Only use the cage on a scorpion. Attacking or picking Talk on it just gets you stung."
@@ -37,13 +135,66 @@
     },
     {
       "title": "Show the Seer the first scorpion",
-      "text": "Go back to any Seer with the caged scorpion and talk to him. He tells you the second scorpion was picked up by a merchant in a little village in the east, full of uncivilised-looking warriors, and that the last scorpion is in an upstairs room with brown clothing lying on a table.",
+      "text": "Take the caged scorpion back to any Seer and talk to him.",
+      "after": "He tells you where the other two are.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi, I've retrieved the scorpion from near the spiders."
+        },
+        {
+          "by": "Seer",
+          "say": "Well, I've checked my looking glass. There seems to be a kharid scorpion in a little village in the east, surrounded by lots of uncivilised-looking warriors. Some kind of merchant there seems to have picked it up."
+        },
+        {
+          "by": "Seer",
+          "say": "That's all I can tell you about that scorpion."
+        },
+        {
+          "by": "you",
+          "say": "Any more scorpions?"
+        },
+        {
+          "by": "Seer",
+          "say": "It's good that you should ask. I have information on the last scorpion for you."
+        },
+        {
+          "by": "Seer",
+          "say": "It seems to be in some sort of upstairs room. There seems to be some sort of brown clothing lying on a table."
+        }
+      ],
       "npc": "seer",
       "stage": "2"
     },
     {
       "title": "Ask Peksa about the second scorpion",
-      "text": "Go to Barbarian Village and talk to Peksa in the helmet shop. Pick \"I've heard you have a small scorpion in your possession.\" He no longer has it: he hid it in his brother Ivor's bed at the barbarian outpost north-west of Camelot.",
+      "text": "Go to Barbarian Village and talk to Peksa in the helmet shop. Pick:",
+      "options": [
+        "I've heard you have a small scorpion in your possession."
+      ],
+      "after": "He hid it in his brother Ivor's bed, north-west of Camelot.",
+      "dialogue": [
+        {
+          "by": "Peksa",
+          "say": "Are you interested in buying or selling a helmet?"
+        },
+        {
+          "by": "you",
+          "say": "I've heard you have a small scorpion in your possession."
+        },
+        {
+          "by": "Peksa",
+          "say": "Now how could you know about that, I wonder? Mind you, I don't have it anymore."
+        },
+        {
+          "by": "Peksa",
+          "say": "I gave it as a present to my brother Ivor when I visited our outpost northwest of Camelot."
+        },
+        {
+          "by": "Peksa",
+          "say": "Well, actually I hid it in his bed so it would nip him. It was a bit of a surprise gift."
+        }
+      ],
       "npc": "peksa",
       "stage": "3"
     },
@@ -55,13 +206,57 @@
     },
     {
       "title": "Catch the third scorpion in the Edgeville Monastery",
-      "text": "Go to the monastery north of Edgeville. If you are not already a member of the order, talk to Abbot Langley, who walks the halls of the monastery. Pick \"How do I get further into the monastery?\", then \"Well can I join your order?\" (you need a base Prayer level of 31). Climb the ladder to the upstairs room with the brown clothing on the table, and use your cage on the Kharid Scorpion there.",
+      "text": "At the monastery north of Edgeville, join the order if you have not yet. Talk to Abbot Langley and pick:",
+      "warn": "You need a base Prayer level of 31 to join.",
+      "options": [
+        "How do I get further into the monastery?",
+        "Well can I join your order?"
+      ],
+      "after": "Climb the ladder and cage the scorpion upstairs.",
+      "dialogue": [
+        {
+          "by": "Abbot Langley",
+          "say": "Greetings traveller."
+        },
+        {
+          "by": "you",
+          "say": "How do I get further into the monastery?"
+        },
+        {
+          "by": "Abbot Langley",
+          "say": "I'm sorry but only members of our order are allowed in the second level of the monastery."
+        },
+        {
+          "by": "you",
+          "say": "Well can I join your order?"
+        },
+        {
+          "by": "Abbot Langley",
+          "say": "Ok, I see you are someone suitable for our order. You may join."
+        }
+      ],
       "npc": "questscorpionc",
       "stage": "3"
     },
     {
       "title": "Return the scorpions to Thormac",
-      "text": "With all three scorpions in the cage, talk to Thormac at the top of the Sorcerer's Tower. He takes the cage and the quest is complete.",
+      "text": "With all three scorpions in the cage, talk to Thormac at the top of the Sorcerer's Tower.",
+      "warn": "Carry the full cage: Thormac will not take it from your bank.",
+      "after": "He takes the cage and the quest is complete.",
+      "dialogue": [
+        {
+          "by": "Thormac",
+          "say": "How goes your quest?"
+        },
+        {
+          "by": "you",
+          "say": "I have retrieved all your scorpions."
+        },
+        {
+          "by": "Thormac",
+          "say": "Aha, my little scorpions home at last!"
+        }
+      ],
       "npc": "thormac",
       "stage": "1-3"
     }

@@ -1,7 +1,7 @@
 {
   "id": "priestperil",
   "summary": "King Roald has not heard from Drezel, the priest of the temple on the River Salve that guards Misthalin's border with Morytania, for some days. He asks you to go and make sure nothing untoward has happened to him.",
-  "start": { "text": "Talk to King Roald in Varrock Palace. When he asks what you want, agree to check on Drezel by choosing \"Sure.\"", "npc": "king_roald" },
+  "start": { "text": "Talk to King Roald in Varrock Palace. Agree to check on Drezel.", "npc": "king_roald" },
   "requirements": {
     "skills": [],
     "quests": [],
@@ -22,84 +22,235 @@
   "steps": [
     {
       "title": "Agree to help King Roald",
-      "text": "Talk to King Roald in Varrock Palace and choose \"Sure.\" He asks you to check on Drezel at the temple east of Varrock, at the source of the River Salve.",
+      "text": "Talk to King Roald in Varrock Palace and pick:",
+      "options": ["Sure."],
+      "after": "He sends you to check on Drezel at the temple on the Salve.",
+      "dialogue": [
+        { "by": "you", "say": "Greetings, your majesty." },
+        { "by": "King Roald", "say": "Well hello there. What do you want?" },
+        { "by": "you", "say": "I'm looking for a quest!" },
+        { "by": "King Roald", "say": "A quest you say? Hmm, what an odd request to make of the king. It's funny you should mention it though, as there is something you can do for me." },
+        { "by": "King Roald", "say": "Are you aware of the temple east of here. It stands on the River Salve and guards the entrance to the lands of Morytania?" },
+        { "by": "you", "say": "No, I don't think I know it..." },
+        { "by": "King Roald", "say": "Hmm, how strange that you don't. Well anyway, it has been some days since last I heard from Drezel, the priest who lives there." },
+        { "by": "King Roald", "say": "Be a sport and go make sure that nothing untoward has happened to the silly old codger for me, would you?" },
+        { "by": "you", "say": "Sure." },
+        { "by": "you", "say": "Sure. I don't have anything better to do right now." },
+        { "by": "King Roald", "say": "Many thanks adventurer! I would have sent one of my squires but they wanted payment for it!" }
+      ],
       "npc": "king_roald",
       "stage": "0"
     },
     {
       "title": "Knock at the temple door",
-      "text": "Walk east to the temple on the River Salve. The large doors are locked from inside, so use Knock-at on them and choose \"Roald sent me to check on Drezel.\" The voice inside, calling himself Drezel after some whispering, asks a favour: choose \"Sure.\" He wants you to kill the horrible dog underneath the mausoleum outside.",
+      "text": "Walk east to the temple on the River Salve. The doors are locked, so Knock-at them and pick:",
+      "options": ["Roald sent me to check on Drezel.", "Sure."],
+      "after": "He wants you to kill the dog under the mausoleum.",
+      "dialogue": [
+        { "say": "You knock at the door...You hear a voice from inside. Who are you and what do you want?" },
+        { "by": "you", "say": "Ummmm....." },
+        { "by": "you", "say": "Roald sent me to check on Drezel." },
+        { "say": "(Psst... Hey... Who's Roald? Who's Drezel?)(Uh... isn't Drezel that dude upstairs? Oh, wait, Roald's the King of Varrock right?)(He is??? Aw man... Hey, you deal with this okay?) He's just coming! Wait a second! Hello, my name is Drevil. (Drezel!) I mean Drezel. How can I help?" },
+        { "by": "you", "say": "Well, as I say, the King sent me to make sure everything's okay with you." },
+        { "say": "And, uh, what would you do if everything wasn't okay with me?" },
+        { "by": "you", "say": "I'm not sure. Ask you what help you need I suppose." },
+        { "say": "Ah, good, well, I don't think... (Psst... hey... the dog!) OH! Yes, of course! Will you do me a favour adventurer?" },
+        { "by": "you", "say": "Sure." },
+        { "by": "you", "say": "Sure. I'm a helpful person!" },
+        { "say": "HAHAHAHA! Really? Thanks buddy! You see that mausoleum out there? There's a horrible big dog underneath it that I'd like you to kill for me!" },
+        { "say": "It's been really bugging me! Barking all the time and stuff! Please kill it for me buddy!" },
+        { "by": "you", "say": "Okey-dokey, one dead dog coming up." }
+      ],
       "loc": "priestperiltempledoorl",
       "stage": "1"
     },
     {
       "title": "Kill the Temple guardian",
-      "text": "Go to the mausoleum just north of the temple, climb down through the trapdoor and kill the Temple guardian (level 30) in the passage below.",
+      "text": "Climb down through the trapdoor in the mausoleum just north of the temple and kill the Temple guardian (level 30).",
       "npc": "priestperilguarddog",
       "stage": "2"
     },
     {
       "title": "Report to King Roald",
-      "text": "You can knock at the temple door again, but the monks only laugh and tell you to go and tell the King. Go back to King Roald and tell him what you did. He is furious: the dog was guarding the route to Morytania, and he orders you back to the temple to put things right.",
+      "text": "Go back to King Roald and tell him what you did. He orders you back to the temple to put things right.",
+      "dialogue": [
+        { "by": "you", "say": "Greetings, your majesty." },
+        { "by": "King Roald", "say": "Well hello there. What do you want?" },
+        { "by": "King Roald", "say": "You have news of Drezel for me?" },
+        { "by": "you", "say": "Yeah, I spoke to the guys at the temple and they said they were being bothered by that dog in the crypt, so I went and killed it for them. No problem." },
+        { "by": "King Roald", "say": "YOU DID WHAT???" },
+        { "by": "King Roald", "say": "Are you mentally deficient??? That guard dog was protecting the route to Morytania! Without it we could be in severe peril of attack!" },
+        { "by": "you", "say": "Did I make a mistake?" },
+        { "by": "King Roald", "say": "YES YOU DID!!!!! You need to get there right now and find out what is happening! Before it is too late for us all!" },
+        { "by": "you", "say": "B-but Drezel TOLD me to...!" },
+        { "by": "King Roald", "say": "No, you absolute cretin! Obviously some fiend has done something to Drezel and tricked your feeble intellect into helping them kill that guard dog!" },
+        { "by": "King Roald", "say": "You get back there and do whatever is necessary to safeguard my kingdom from attack, or I will see you beheaded for high treason!" },
+        { "by": "you", "say": "Y-yes your highness." }
+      ],
       "npc": "king_roald",
       "stage": "3"
     },
     {
       "title": "Find the real Drezel",
-      "text": "The temple doors now open. Fight your way past the Monks of Zamorak and climb to the second floor (spiral stairs to the first floor, then the ladder). Drezel is locked in a cell next to a coffin. Use Talk-through on the cell door. When he says it is a long tale, choose \"Tell me anyway.\" (the other answer ends the conversation without progress), listen to the story of the seven warrior priests, then choose \"Yes.\" He asks you to find the key to his cell and to deal with the vampire in the coffin.",
+      "text": "Enter the temple, fight past the Monks of Zamorak and climb to the second floor. Use Talk-through on Drezel's cell door and pick:",
+      "options": ["Tell me anyway.", "Yes."],
+      "after": "He asks you to find his cell key and deal with the vampire.",
+      "dialogue": [
+        { "by": "you", "say": "Hello." },
+        { "by": "Drezel", "say": "Oh! You do not appear to be one of those Zamorakians who imprisoned me here! Who are you and why are you here?" },
+        { "by": "you", "say": "My name's [your name]. King Roald sent me to find out what was going on at the temple. I take it you are Drezel?" },
+        { "by": "Drezel", "say": "That is right! Oh, praise be to Saradomin! All is not yet lost! I feared that when those Zamorakians attack this place and imprisoned" },
+        { "by": "Drezel", "say": "me up here, Misthalin would be doomed! If they should manage to desecrate the holy river Salve, we would be defenceless against Morytania!" },
+        { "by": "you", "say": "How is a river a good defence then?" },
+        { "by": "Drezel", "say": "Well, it is a long tale, and I am not sure we have time!" },
+        { "by": "you", "say": "Tell me anyway." },
+        { "by": "you", "say": "Tell me anyway. I'd like to know the full facts before acting any further." },
+        { "by": "Drezel", "say": "Ah, Saradomin has granted you wisdom I see. Well, the story of the river Salve and of how it protects Misthalin is the story of this temple," },
+        { "by": "Drezel", "say": "and of the seven warrior priests who died here long ago, from whom I am descended. Once long ago Misthalin did not have the borders that" },
+        { "by": "Drezel", "say": "it currently does. This entire area, as far West as Varrock itself was under the control of an evil god. There was frequent skirmishing" },
+        { "by": "Drezel", "say": "along the borders, as the brave heroes of Varrock fought to keep the evil creatures that now are trapped on the eastern side of the River Salve from over running" },
+        { "by": "Drezel", "say": "the human encampments, who worshipped Saradomin. Then one day, Saradomin himself appeared to one of our mighty heroes, whose name has been forgotten by history," },
+        { "by": "Drezel", "say": "and told him that should we be able to take the pass that this temple now stands in, Saradomin would use his power to bless this river, and make it" },
+        { "by": "Drezel", "say": "impassable to all creatures with evil in their hearts. This unknown hero grouped together all of the mightiest fighters whose hearts were pure" },
+        { "by": "Drezel", "say": "that he could find, and the seven of them rode here to make a final stand. The enemies swarmed across the Salve but they did not yield." },
+        { "by": "Drezel", "say": "For ten days and nights they fought, never sleeping, never eating, fuelled by their desire to make the world a better place for humans to live." },
+        { "by": "Drezel", "say": "On the eleventh day they were to be joined by reinforcements from a neighbouring encampment, but when those reinforcements arrived all they found" },
+        { "by": "Drezel", "say": "were the bodies of these seven brave but unknown heroes, surrounded by the piles of the dead creatures of evil that had tried to defeat them." },
+        { "by": "Drezel", "say": "The men were saddened at the loss of such pure and mighty warriors, yet their sacrifice had not been in vain; for the water of the Salve" },
+        { "by": "Drezel", "say": "had indeed been filled with the power of Saradomin, and the evil creatures of Morytania were trapped beyond the river banks forever, by their own evil." },
+        { "by": "Drezel", "say": "In memory of this brave sacrifice my ancestors built this temple so that the land would always be free of the evil creatures" },
+        { "by": "Drezel", "say": "who wish to destroy it, and laid the bodies of those brave warriors in tombs of honour below this temple with golden gifts on the tombs as marks of respect." },
+        { "by": "Drezel", "say": "They also built a statue on the river mouth so that all who might try and cross into Misthalin from Morytania would know that these lands are protected" },
+        { "by": "Drezel", "say": "by the glory of Saradomin and that good will always defeat evil, no matter how the odds are stacked against them." },
+        { "by": "you", "say": "Ok. I can see how the river protects the border, but I can't see how anything could affect that from this temple." },
+        { "by": "Drezel", "say": "Well, as much as it saddens me to say so adventurer, Lord Saradomin's presence has not been felt on the land for many years now, and even" },
+        { "by": "Drezel", "say": "though all true Saradominists know that he watches over us, his power upon the land is not as strong as it once was." },
+        { "by": "Drezel", "say": "I fear that should those Zamorakians somehow pollute the Salve and desecrate his blessings, his power might not be able to stop" },
+        { "by": "Drezel", "say": "the army of evil that lurks to the east, longing for the opportunity to invade and destroy us all!" },
+        { "by": "Drezel", "say": "So, what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?" },
+        { "by": "you", "say": "Yes." },
+        { "by": "you", "say": "Yes, of course. Any threat to Misthalin must be neutralised immediately. So what can I do to help?" },
+        { "by": "Drezel", "say": "Well, the immediate problem is that I am trapped in this cell. I know that the key to free me is nearby, for none of the Zamorakians" },
+        { "by": "Drezel", "say": "who imprisoned me here were ever gone for long periods of time. Should you find the key however, as you may have noticed," },
+        { "by": "Drezel", "say": "there is a vampire in that coffin over there. I do not know how they managed to find it, but it is one of the ones that somehow" },
+        { "by": "Drezel", "say": "survived the battle here all those years ago, and is by now quite, quite, mad. It has been trapped on this side of the river for centuries," },
+        { "by": "Drezel", "say": "and as those fiendish Zamorakians pointed out to me with delight, as a descendant of one of those who trapped it here, it will recognise" },
+        { "by": "Drezel", "say": "the smell of my blood should I come anywhere near it. It will of course then wake up and kill me, very probably slowly and painfully." },
+        { "by": "you", "say": "Maybe I could kill it somehow then while it is asleep?" },
+        { "by": "Drezel", "say": "No adventurer, I do not think it would be wise for you to wake it at all. As I say, it is little more than a wild animal, and must" },
+        { "by": "Drezel", "say": "be extremely powerful to have survived until today. I suspect your best chance would be to incapacitate it somehow." },
+        { "by": "you", "say": "Okay, find the key to your cell, and do something about the vampire." },
+        { "by": "Drezel", "say": "When you have done both of those I will be able to inspect the damage which those Zamorakians have done to the purity of the Salve." },
+        { "by": "Drezel", "say": "Depending on the severity of the damage, I may require further assistance from you in restoring its purity." },
+        { "by": "you", "say": "Okay, well first thing's first; let's get you out of here." }
+      ],
       "loc": "pip_prisondoor",
       "stage": "4"
     },
     {
       "title": "Get the Golden key",
-      "text": "Kill a level 30 Monk of Zamorak in the temple. One of them drops a Golden key for you. It does not fit the cell door.",
+      "text": "Kill a level 30 Monk of Zamorak in the temple. One drops a Golden key for you. It does not fit the cell door.",
       "npc": "priestperilevilmonk3",
       "stage": "5"
     },
     {
       "title": "Swap it for the Iron key and fill your bucket",
-      "text": "Go back down under the mausoleum. The door past where the guardian was is now open, leading to a chamber with seven monuments around a well. Study each monument: one shows an iron key with the inscription \"Saradomin is the key that unlocks the mysteries of life.\" Which monument this is is chosen at random for each player. Use the Golden key on that monument to swap it for the Iron key. Do not use Take-from: a holy power stops you and hurts you. While you are here, use your empty bucket on the well to fill it with the River Salve's murky water.",
-      "list": [
-        "Study the monuments to find the one with the iron key.",
-        "Use the Golden key on that monument.",
-        "Use a bucket on the well."
-      ],
+      "text": "Under the mausoleum, go through the now open door to the seven monuments. Use the Golden key on the one showing an iron key, then fill a bucket at the well.",
+      "warn": "Do not use Take-from on a monument: a holy power stops you and hurts you.",
+      "list": ["Study the monuments to find the one with the iron key.", "Use the Golden key on that monument.", "Use a bucket on the well."],
       "loc": "priestperil_well",
       "stage": "5"
     },
     {
       "title": "Unlock Drezel's cell",
-      "text": "Return to the second floor of the temple and use the Iron key on the cell door. Drezel thanks you, but he cannot leave while the vampire in the coffin might smell his blood.",
+      "text": "Return to the second floor of the temple and use the Iron key on Drezel's cell door.",
+      "after": "He is free, but fears the vampire in the coffin.",
+      "dialogue": [
+        { "by": "Drezel", "say": "Oh! Thank you! You have found the key!" }
+      ],
       "loc": "pip_prisondoor",
       "stage": "5"
     },
     {
       "title": "Bless the water and trap the vampire",
-      "text": "Talk to Drezel (or use the bucket on him) while you carry the bucket of well water. He blesses it for you. Then use the blessed water on the coffin to trap the vampire inside. Ordinary water, or the unblessed well water, will not work.",
+      "text": "Talk to Drezel with the bucket of well water (or use it on him) and he blesses it. Then use the blessed water on the coffin.",
+      "warn": "Ordinary water, or unblessed well water, will not trap the vampire.",
+      "dialogue": [
+        { "by": "you", "say": "The key fitted the lock! You're free to leave now!" },
+        { "by": "Drezel", "say": "Well excellent work adventurer! Unfortunately, as you know, I cannot risk waking that vampire in the coffin." },
+        { "by": "you", "say": "I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?" },
+        { "by": "Drezel", "say": "Yes, good thinking adventurer! Give it to me, I will bless it!" }
+      ],
       "loc": "priestperil_coffin_noanim",
       "stage": "6"
     },
     {
       "title": "Tell Drezel",
-      "text": "Talk to Drezel again and tell him you poured the blessed water over the coffin. He is free, and says he will meet you down by the monuments.",
+      "text": "Talk to Drezel again.",
+      "after": "He is free and will meet you by the monuments.",
+      "dialogue": [
+        { "by": "you", "say": "I poured the blessed water over the vampires coffin. I think that should trap him in there long enough for you to escape." },
+        { "by": "Drezel", "say": "Excellent work adventurer! I am free at last! Let me ensure that evil vampire is trapped for good. I will meet you down by the monument." },
+        { "by": "Drezel", "say": "Look for me down there. I need to assess what damage has been done to our holy barrier by those evil Zamorakians!" }
+      ],
       "npc": "priestperiltrappedmonk",
       "stage": "7"
     },
     {
       "title": "Meet Drezel underground",
-      "text": "Go down to the monument chamber again and through the door to the east (it is now open), or use the trapdoor on the east side of the temple's ground floor. Talk to Drezel beside the holy barrier. The Zamorakians have poured an evil potion into the well at the source of the Salve, and he thinks around fifty pieces of the mages' new rune essence might soak it up.",
+      "text": "Go down to the monuments and through the east door, or use the trapdoor on the east of the temple's ground floor. Talk to Drezel by the holy barrier.",
+      "after": "He asks for about fifty rune essence.",
+      "dialogue": [
+        { "by": "Drezel", "say": "Ah, [your name]. I see you finally made it down here. Things are worse than I feared. I'm not sure if I will be able to repair the damage." },
+        { "by": "you", "say": "Why, what's happened?" },
+        { "by": "Drezel", "say": "From what I can tell, after you killed the guard dog who protected the entrance to the monuments, those Zamorakians forced the door into the main chamber" },
+        { "by": "Drezel", "say": "and have used some kind of evil potion upon the well which leads to the source of the river Salve. As they have done this at the very mouth of the river" },
+        { "by": "Drezel", "say": "it will spread along the entire river, disrupting the blessing placed upon it and allowing the evil creatures of Morytania to invade at their leisure." },
+        { "by": "you", "say": "What can we do to prevent that?" },
+        { "by": "Drezel", "say": "Well, as you can see, I have placed a holy barrier on the entrance to this room from the South, but it is not very powerful and requires me to remain" },
+        { "by": "Drezel", "say": "here focussing upon it to keep it intact. Should an attack come, they would be able to break this defence very quickly indeed. What we need to do is" },
+        { "by": "Drezel", "say": "find some kind of way of removing or counteracting the evil magic that has been put into the river source at the well, so that the river will flow pure once again." },
+        { "by": "you", "say": "Couldn't you bless the river to purify it? Like you did with the water I took from the well?" },
+        { "by": "Drezel", "say": "No, that would not work, the power I have from Saradomin is not great enough to cleanse an entire river of this foul Zamorakian pollutant." },
+        { "by": "Drezel", "say": "I have only one idea how we could possibly cleanse the river." },
+        { "by": "you", "say": "What's that?" },
+        { "by": "Drezel", "say": "I have heard rumours recently that Mages have found some secret ore that absorbs magic into it and allows them to create runes." },
+        { "by": "Drezel", "say": "Should you be able to collect enough of this ore, it is possible it will soak up the evil potion that has been poured into the river, and purify it." },
+        { "by": "you", "say": "Kind of like a filter? Okay, I guess it's worth a try. How many should I get?" },
+        { "by": "Drezel", "say": "Well I have no knowledge of these ores other than speculation and gossip, but if the things I hear are true around fifty should be sufficient for the task." }
+      ],
       "npc": "priestperiltrappedmonk2",
       "stage": "8"
     },
     {
       "title": "Bring 50 rune essence",
-      "text": "Bring Drezel 50 unnoted rune essence, talking to him or using the essence on him. You can bring them over several trips; ask him and he tells you how many more he needs. When he has all 50 he blesses them for the well and gives you his family's dagger, Wolfbane.",
+      "text": "Bring Drezel 50 rune essence, over as many trips as you like. Talk to him or use the essence on him.",
+      "warn": "Bring unnoted essence. He refuses bank notes.",
+      "after": "He gives you his family's dagger, Wolfbane.",
+      "dialogue": [
+        { "by": "you", "say": "I brought you some Rune Essence." },
+        { "by": "Drezel", "say": "Quickly, give it to me!" },
+        { "by": "Drezel", "say": "Excellent! That should do it! I will bless these stones and place them within the well, and Misthalin should be protected once more!" },
+        { "by": "Drezel", "say": "Please take this dagger; it has been handed down within my family for generations and is filled with the power of Saradomin. You will find that" },
+        { "by": "Drezel", "say": "it has the power to prevent werewolves from adopting their wolf form in combat as long as you have it equipped." }
+      ],
       "npc": "priestperiltrappedmonk2",
       "stage": "10-59"
     },
     {
       "title": "Ask about the holy barrier (optional)",
-      "text": "To go on into Morytania, talk to Drezel again and ask whether you can pass through the barrier. He warns you about the werewolves at the trading post beyond the Salve and tells you to keep Wolfbane equipped when fighting them. After that you can Pass-through the holy barrier.",
+      "text": "To go on into Morytania, talk to Drezel again. Then you can Pass-through the holy barrier.",
+      "after": "Keep Wolfbane equipped when you fight werewolves.",
+      "dialogue": [
+        { "by": "you", "say": "So can I pass through that barrier now?" },
+        { "by": "Drezel", "say": "Ah, [your name]. For all the assistance you have given both myself and Misthalin in your actions, I cannot let you pass without warning you." },
+        { "by": "Drezel", "say": "Morytania is an evil land, filled with creatures and monsters more terrifying than any you have yet encountered. Although I will pray for you," },
+        { "by": "Drezel", "say": "You should take some basic precautions before heading over the Salve into it. The first place you will come across is the Werewolf trading post." },
+        { "by": "Drezel", "say": "In many ways Werewolves are like you and me, except never forget that they are evil vicious beasts at heart. The dagger I have given you is named 'Wolfbane'" },
+        { "by": "Drezel", "say": "and it is a holy relic that prevents the werewolf people from changing form. I suggest if you battle with them that you keep it always equipped, for their" },
+        { "by": "Drezel", "say": "wolf form is incredibly powerful, and would savage you very quickly. Please adventurer, promise me this: I should hate for you to die foolishly." },
+        { "by": "you", "say": "Okay, I will keep it equipped whenever I fight werewolves." }
+      ],
       "npc": "priestperiltrappedmonk2",
       "stage": "60"
     }

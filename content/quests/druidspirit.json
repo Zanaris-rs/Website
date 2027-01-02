@@ -2,7 +2,7 @@
   "id": "druidspirit",
   "summary": "Drezel has not heard from his friend Filliman Tarlock, a druid who lives as a hermit in the Ghast-infested swamp of Mort Myre. Go and find him, and help him with what he needs to do next.",
   "start": {
-    "text": "Talk to Drezel in the temple of Saradomin at Paterdomus, beneath the temple, pick \"Is there anything else interesting to do around here?\" and agree to look for Filliman.",
+    "text": "Talk to Drezel in the temple of Saradomin at Paterdomus, beneath the temple, and agree to look for Filliman.",
     "npc": "priestperiltrappedmonk2"
   },
   "requirements": {
@@ -42,13 +42,74 @@
   "steps": [
     {
       "title": "Agree to look for Filliman",
-      "text": "Talk to Drezel beneath the temple at Paterdomus. Pick \"Is there anything else interesting to do around here?\", then \"Well, what is it, I may be able to help?\", then \"Yes, I'll go and look for him.\" and \"Yes, I'm sure.\" He gives you three meat pies and three apple pies for Filliman and tells you to search the south of the swamp.",
+      "text": "Talk to Drezel beneath the temple at Paterdomus. Pick:",
+      "options": [
+        "Is there anything else interesting to do around here?",
+        "Well, what is it, I may be able to help?",
+        "Yes, I'll go and look for him.",
+        "Yes, I'm sure."
+      ],
+      "after": "He gives you pies for Filliman.",
+      "dialogue": [
+        {
+          "by": "Drezel",
+          "say": "Greetings again adventurer. How go your travels in Moryania? Is it as evil as I have heard?"
+        },
+        {
+          "by": "you",
+          "say": "Is there anything else interesting to do around here?"
+        },
+        {
+          "by": "Drezel",
+          "say": "Well, not a great deal... but there is something you could do for me if you're interested. Though it is quite dangerous."
+        },
+        {
+          "by": "you",
+          "say": "Well, what is it, I may be able to help?"
+        },
+        {
+          "by": "Drezel",
+          "say": "There's a man called Filliman who lives in Mort Myre, I wonder if you could look for him? The swamps of Mort Myre are dangerous though, they're infested with Ghasts!"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll go and look for him."
+        },
+        {
+          "by": "Drezel",
+          "say": "That's great, but it is very dangerous. Are you sure you want to do this?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm sure."
+        },
+        {
+          "by": "Drezel",
+          "say": "That's great! Many thanks! Now then, please be aware of the Ghasts, you cannot attack them, only Filliman knew how to take them on."
+        },
+        {
+          "by": "Drezel",
+          "say": "Just run from them if you can. If you start to get lost, try to make your way back to the temple."
+        },
+        {
+          "say": "The cleric hands you some food."
+        },
+        {
+          "by": "Drezel",
+          "say": "Please take this food to Filliman, he'll probably appreciate a bit of cooked food. Now, he's never revealed where he lives in the swamps but I guess he'd be to the south, search for him won't you?"
+        },
+        {
+          "by": "you",
+          "say": "I'll do my very best, don't worry, if he's in there and he's still alive I'll definitely find him."
+        }
+      ],
       "npc": "priestperiltrappedmonk2",
       "stage": "0"
     },
     {
       "title": "Enter Mort Myre and find Filliman's camp",
-      "text": "Go back up to the gate into Mort Myre, south-east of the temple, and open it (you do not need to ask Ulizius the guard). Head to the south of the swamp to Filliman's camp. Outside the camp the swamp hurts you every so often, and invisible Ghasts attack and rot your food.",
+      "text": "Open the gate into Mort Myre, south-east of the temple, and head to Filliman's camp in the south of the swamp.",
+      "warn": "Outside the camp the swamp hurts you now and then, and invisible Ghasts attack and rot your food.",
       "list": [
         "The gate only opens once Drezel has given you the quest."
       ],
@@ -57,13 +118,105 @@
     },
     {
       "title": "Talk to the spirit",
-      "text": "At the camp, wearing your Amulet of ghostspeak, Enter the Grotto. A shifting apparition appears: the spirit of Filliman Tarlock. Talk to him; he refuses to believe he is dead. Without the amulet you only hear moaning.",
+      "text": "At the camp, Enter the Grotto. Filliman's spirit appears. Talk to him and pick:",
+      "warn": "Wear your Amulet of ghostspeak first, or you only hear moaning.",
+      "options": [
+        "I'm wearing an amulet of ghost speak!"
+      ],
+      "after": "He refuses to believe he is dead.",
+      "dialogue": [
+        {
+          "say": "A shifting apparition appears in front of you."
+        },
+        {
+          "by": "you",
+          "say": "Hello?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Oh, I understand you! At last, someone who doesn't just mumble. I understand what you're saying!"
+        },
+        {
+          "by": "you",
+          "say": "I'm wearing an amulet of ghost speak!"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Why you poor fellow, have you passed away and you want to send a message back to a loved one?"
+        },
+        {
+          "by": "you",
+          "say": "Err.. Not exactly..."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "You have come to haunt my dreams until I pass on your message to a dearly loved one. I understand. Pray, tell me who would you like me to pass a message on to?"
+        },
+        {
+          "by": "you",
+          "say": "Ermm, you don't understand... It's just that.."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Yes!"
+        },
+        {
+          "by": "you",
+          "say": "Well, please don't be upset or anything... But you're the ghost!"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Don't be silly now! That in no way reflects the truth!"
+        }
+      ],
       "loc": "grotto_door_druidicspirit",
       "stage": "10-15"
     },
     {
       "title": "Show him his reflection",
-      "text": "Pick up the Washing bowl in the camp; you find a small Mirror under it. Enter the Grotto to call Filliman (he only stays for a short while each time) and, still wearing the amulet, use the Mirror on him. He sees no reflection and accepts that he is dead, then asks where he put his journal.",
+      "text": "Pick up the Washing bowl in the camp to find a Mirror. Enter the Grotto to call Filliman, then use the Mirror on him.",
+      "warn": "Keep the Amulet of ghostspeak on.",
+      "after": "He accepts he is dead and asks for his journal.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello again!"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Oh, hello there, do you still think I'm dead? It's hard to see how I could be dead when I'm still in the world. I can see everything quite clearly. And nothing of what you say reflects the truth."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I do think you're dead and I'll prove it somehow."
+        },
+        {
+          "say": "You use the mirror on the spirit of the dead Filliman Tarlock."
+        },
+        {
+          "by": "you",
+          "say": "Here take a look at this, perhaps you can see that you're utterly transparent now!"
+        },
+        {
+          "say": "The spirit of Filliman reaches forwards and takes the mirror."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Well, that is the most peculiar thing I've ever experienced. This mirror must somehow be dysfunctional. Strange how well it reflects the stagnant swamp behind me, but there is nothing of my own visage apparent."
+        },
+        {
+          "by": "you",
+          "say": "That's because you're dead! Dead as a door nail.. Deader in fact... You bear a remarkable resemblance to worm bait! Err.. No offence..."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "I think you might be right my friend, though I still feel very much alive. It is strange how I still come to be here and yet I've not turned into a Ghast."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "It must be a sign... Yes a sign... I must try to find out what it means. Now, where did I put my journal?"
+        }
+      ],
       "at": [
         3437,
         3337,
@@ -73,19 +226,133 @@
     },
     {
       "title": "Give him his journal",
-      "text": "Search the Grotto tree (the tree on a large rock) in the camp. Inside a knot you find his Journal. Call Filliman again by entering the Grotto and use the Journal on him. Then pick \"How can I help?\". He wants to become a nature spirit and needs 'something with faith', 'something from nature' and 'something of the spirit-to-become freely given'. He gives you a Druidic spell (the bloom spell) and sends you to be blessed at the temple.",
+      "text": "Search the Grotto tree in the camp for the Journal. Enter the Grotto to call Filliman, use the Journal on him, and pick:",
+      "options": [
+        "How can I help?"
+      ],
+      "after": "He gives you a spell and sends you to be blessed.",
+      "dialogue": [
+        {
+          "say": "You search the strange rock. You find a knot and inside of it you discover a small tome. The words on the front are a bit vague, but you make out the words 'Tarlock' and 'journal'."
+        },
+        {
+          "by": "you",
+          "say": "Hello again.."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Oh, hello... Sorry, you've caught me at a bad time, it's just that I've had a sign you see and I need to find my journal."
+        },
+        {
+          "by": "you",
+          "say": "Where did you put it?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Well, if I knew that, I wouldn't still be looking for it. However, I do remember something about a knot? Perhaps I was meant to tie a knot or something?"
+        },
+        {
+          "say": "You give the journal to Filliman Tarlock."
+        },
+        {
+          "by": "you",
+          "say": "Here, I found this, maybe you can use it?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "My journal! That should help to collect my thoughts."
+        },
+        {
+          "say": "~ The spirit starts leafing through the journal. ~ ~ He seems quite distant as he regards the pages. ~ ~ After some time the druid faces you again. ~"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "It's all coming back to me now. It looks like I came to a violent and bitter end but that's not important now. I just have to figure out what I am going to do now?"
+        },
+        {
+          "by": "you",
+          "say": "How can I help?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Will you help me to become a nature spirit? The directions for becoming one are a bit vague, I need three things but I know how to get one of them. Perhaps you can help collect the rest?"
+        },
+        {
+          "by": "you",
+          "say": "I might be interested, what's involved?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Well, the book says, that I need, and I quote:- 'Something with faith', 'something from nature' and 'something of the 'spirit-to-become' freely given'. Hmm, I know how to get something from nature."
+        },
+        {
+          "by": "you",
+          "say": "Well, that does seem a bit vague."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Hmm, it does and I could understand if you didn't want to help. However, if you could perhaps at least get the item from nature, that would be a start. Perhaps we can figure out the rest as we go along."
+        },
+        {
+          "say": "The druid produces a small sheet of papyrus with some writing on it."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "This spell needs to be cast in the swamp after you have been blessed. I'm afraid you'll need to go to the temple to the North and ask a member of the clergy to bless you."
+        },
+        {
+          "by": "you",
+          "say": "Blessed, what does that do?"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "It is required if you're to cast this druid spell. Once you've cast the spell, you should find something from nature. Bring it back to me and then we'll try to figure out the other things we need."
+        }
+      ],
       "loc": "grotto_druidicspirit",
       "stage": "25-30"
     },
     {
       "title": "Get blessed by Drezel",
-      "text": "Go back to Drezel beneath the temple and talk to him. He blesses you.",
+      "text": "Go back to Drezel beneath the temple and talk to him.",
+      "after": "He blesses you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello again! I'm helping Filliman, he plans to become a nature spirit. I have a spell to cast but first I need to be blessed. Can you bless me?"
+        },
+        {
+          "by": "Drezel",
+          "say": "But you haven't sneezed!"
+        },
+        {
+          "by": "you",
+          "say": "You're so funny!"
+        },
+        {
+          "by": "you",
+          "say": "But can you bless me?"
+        },
+        {
+          "by": "Drezel",
+          "say": "Very well my friend, prepare yourself for the blessings of Saradomin. Here we go!"
+        },
+        {
+          "by": "Drezel",
+          "say": "There you go my friend, you're now blessed. It's funny, now I look at you, there seems to be something of the faith about you. Anyway, good luck with your quest!"
+        },
+        {
+          "by": "you",
+          "say": "Many thanks!"
+        }
+      ],
       "npc": "priestperiltrappedmonk2",
       "stage": "35"
     },
     {
       "title": "Cast the bloom spell and pick a fungus",
-      "text": "Go back into Mort Myre and stand next to a Rotting log (there are many all over the swamp). Cast the Druidic spell. If a log is next to you, Fungi grow on it; if nothing happens, move next to another log and cast again. Pick a Mort myre fungi from the log. The spell turns into A used spell, which you still need.",
+      "text": "In Mort Myre, stand next to a Rotting log and cast the Druidic spell. Pick a Mort myre fungi from the log.",
+      "warn": "Keep A used spell: you need it later.",
       "stage": "40-45",
       "at": [
         3406,
@@ -95,13 +362,63 @@
     },
     {
       "title": "Show Filliman the fungus",
-      "text": "Go back to the camp, Enter the Grotto to call Filliman, and talk to him. He says the fungus is 'something from nature'.",
+      "text": "Go back to the camp, Enter the Grotto to call Filliman, and show him the fungus.",
+      "after": "The fungus is something from nature.",
+      "dialogue": [
+        {
+          "by": "Filliman Tarlock",
+          "say": "Did you manage to get something from nature?"
+        },
+        {
+          "say": "You show the fungus to Filliman."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have a fungus here that I picked."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Wonderful, the mushroom represents 'something from nature'. Now we need to work out what the other components of the spell are!"
+        }
+      ],
       "loc": "grotto_door_druidicspirit",
       "stage": "50"
     },
     {
       "title": "Solve the three stones",
-      "text": "Around the spot where Filliman appears are three Stones. Search them to see their symbols. Use the Mort myre fungi on the stone with the nature symbol (west) and the used spell on the stone with the spirit symbol (east): the spell is 'something of the spirit-to-become freely given'. The faith stone (south) is for you: 'something with faith' is you, since you have been blessed. Stand on the faith stone, talk to Filliman and pick \"I think I've solved the puzzle!\". He casts the spell and asks you to come into the grotto.",
+      "text": "Use the fungus on the west (nature) stone and the used spell on the east (spirit) stone. Then talk to Filliman and pick:",
+      "warn": "Stand on the faith stone when you pick, or the spell fails.",
+      "options": [
+        "I think I've solved the puzzle!"
+      ],
+      "after": "He asks you into the grotto.",
+      "dialogue": [
+        {
+          "say": "You search the stone and find that it has some sort of nature symbol scratched into it."
+        },
+        {
+          "say": "You search the stone and find that it has some sort of spirit symbol scratched into it."
+        },
+        {
+          "say": "You search the stone and find that it has some sort of faith symbol scratched into it."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Hello again! I don't suppose you've found out what the other components of the Nature spell are have you?"
+        },
+        {
+          "by": "you",
+          "say": "I think I've solved the puzzle!"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Oh really.. Have you placed all the items on the stones? Ok, well, lets try! ~ The druid attempts to cast a spell. ~"
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "Aha, everything seems to be in place! You can come through now into the grotto for the final section of my transformation."
+        }
+      ],
       "list": [
         "Nature stone (west): Mort myre fungi, picked after casting the bloom spell",
         "Spirit stone (east): the Druidic spell or A used spell",
@@ -112,19 +429,76 @@
     },
     {
       "title": "Watch the transformation",
-      "text": "Enter the Grotto to go down into the underground grotto. Search the Grotto inside to call Filliman and talk to him. He turns into the Nature Spirit and asks you to bring him a silver sickle to bless.",
+      "text": "Enter the Grotto to go underground. Search the Grotto there to call Filliman.",
+      "after": "He becomes the Nature Spirit and asks for a silver sickle.",
+      "dialogue": [
+        {
+          "by": "Filliman Tarlock",
+          "say": "Well, hello there again, I was just enjoying the grotto. Many thanks for your help, I couldn't have become a Spirit of nature without you."
+        },
+        {
+          "by": "Filliman Tarlock",
+          "say": "I must complete the transformation now. Just stand there and watch the show, apparently it's quite good!"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "Hmmm, good, the transformation is complete. Now, my friend, in return for your assistance, I will help you to kill the Ghasts. First bring to me a silver sickle so that I can bless it for you."
+        },
+        {
+          "by": "you",
+          "say": "A silver sickle? What's that?"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "The sickle is the symbol and weapon of the Druid, you need to construct one of silver so that I can bless it, with its powers you will be able to defeat the Ghasts of Mort Myre."
+        }
+      ],
       "loc": "druidic_spirit_grotto",
       "stage": "60-65"
     },
     {
       "title": "Have the sickle blessed",
-      "text": "Bring a Silver sickle, search the Grotto in the underground grotto and talk to the Nature Spirit. He blesses it into a Silver sickle(b) and gives you an empty Druid pouch. He asks you to kill three Ghasts.",
+      "text": "Bring a Silver sickle, search the Grotto underground and talk to the Nature Spirit.",
+      "after": "He blesses it and asks you to kill three Ghasts.",
+      "dialogue": [
+        {
+          "by": "Nature Spirit",
+          "say": "Have you brought me the silver sickle?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, here it is. What are you going to do with it?"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "My friend, I will bless it for you and you will then be able to accomplish great things. Now then, I must cast the enchantment. You can bless a new sickle by dipping it in the holy waterof the grotto."
+        },
+        {
+          "say": "Your sickle has been blessed! ~ If you lose the blessed sickle, you can bless ~ ~ a new sickle by dipping it in the grotto waters. ~"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "Now you can go forth and make the swamp bloom. Collect natures bounty to fill a druids pouch. So armed will the Ghasts be bound to you until, you flee or they are defeated."
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "Before I can make this grotto into an Altar of Nature, I need to be sure that the Ghasts will be kept at bay. Go forth into Mort Myre and slay three Ghasts. You'll be releasing their souls from Mort Myre."
+        },
+        {
+          "say": "The nature spirit gives you an empty pouch."
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "You'll need this in order to collect together natures bounty. When it contains items, it will bind the Ghast to you until you flee or it is defeated."
+        }
+      ],
       "loc": "druidic_spirit_grotto",
       "stage": "70"
     },
     {
       "title": "Make the swamp bloom and fill the pouch",
-      "text": "In Mort Myre, stand next to rotting logs, rotting branches or small bushes and use Cast Bloom on the Silver sickle(b). It uses a few Prayer points each time. Pick what grows: Mort myre fungi from logs, Mort myre stems from budding branches, Mort myre pears from golden pear bushes. With three of these in your inventory, use Fill on the Druid pouch. Each fungus is worth 1 charge, each stem 2 and each pear 3.",
+      "text": "In Mort Myre, Cast Bloom with the Silver sickle(b) beside logs, branches or bushes. Pick what grows, then Fill the Druid pouch with three.",
+      "warn": "Each cast costs a few Prayer points. Bring some Prayer.",
       "stage": "75-85",
       "at": [
         3406,
@@ -134,7 +508,7 @@
     },
     {
       "title": "Kill three Ghasts",
-      "text": "Walk around Mort Myre with the filled Druid pouch. When an invisible Ghast attacks you, the pouch uses a charge and makes it visible; you can also use the pouch on a Ghast. Attack and kill the visible Ghast. Kill three in total; the game counts them for you.",
+      "text": "Walk around Mort Myre with the filled Druid pouch. It reveals attacking Ghasts. Kill three.",
       "npc": "ghast_vis",
       "stage": "90-100",
       "at": [
@@ -145,7 +519,26 @@
     },
     {
       "title": "Report to the Nature Spirit",
-      "text": "Go back down into the grotto, search the Grotto to call the Nature Spirit and talk to him. Tell him you have killed all three. He turns the grotto into an Altar of Nature and the quest is complete.",
+      "text": "Go back down into the grotto, search the Grotto and talk to the Nature Spirit.",
+      "after": "The grotto becomes an Altar of Nature. Quest complete.",
+      "dialogue": [
+        {
+          "by": "Nature Spirit",
+          "say": "Hello again my friend, have you defeated three Ghasts as I asked you?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I've killed all three and their spirits have been released!"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "Many thanks my friend, you have completed your quest! I can now change this place into a holy sanctuary! And forever will it now be an Altar of Nature!"
+        },
+        {
+          "by": "Nature Spirit",
+          "say": "Welcome to my Altar to Nature! Farewell my friend, and keep those Ghasts at bay!"
+        }
+      ],
       "loc": "druidic_spirit_grotto",
       "stage": "105"
     }

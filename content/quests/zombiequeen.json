@@ -69,37 +69,263 @@
   "steps": [
     {
       "title": "Take Mosol Rei's Wampum belt",
-      "text": "Talk to Mosol Rei outside Shilo Village. Pick \"Why do I need to run?\", \"Rashiliyia? Who is she?\", \"What can we do?\", \"I'll go to see the Shaman.\" and then \"Yes, I'm sure and I'll take the Wampum belt to Trufitus.\" He gives you a Wampum belt.",
+      "text": "Talk to Mosol Rei outside Shilo Village. Ask about the danger and offer to see the Shaman; he gives you a Wampum belt. Pick:",
+      "options": [
+        "Why do I need to run?",
+        "Rashiliyia? Who is she?",
+        "What can we do?",
+        "I'll go to see the Shaman.",
+        "Yes, I'm sure and I'll take the Wampum belt to Trufitus."
+      ],
+      "after": "Mosol gives you the Wampum belt for Trufitus.",
+      "dialogue": [
+        {
+          "say": "Mosol seems to be looking around very cautiously. He jumps a little when you approach and talk to him."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "Run! Run for your life! Save yourself! I'll keep them back as long as I can..."
+        },
+        {
+          "by": "you",
+          "say": "Why do I need to run?"
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "Your very life is in danger. Rashiliyia has returned and we are all doomed."
+        },
+        {
+          "by": "you",
+          "say": "Rashiliyia? Who is she?"
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "Rashiliyia is the Queen of the dead. She has returned and has brought a plague of undead with her. They now occupy our village and we have them  trapped. I warn people like yourself to stay away."
+        },
+        {
+          "by": "you",
+          "say": "What can we do?"
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "We're doing all we can to keep the undead at bay. The village is covered in a deadly green mist. If you go into the village, a terrible sickness will befall you."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "And the undead are even stronger beyond the gates. My guess is that it has something to do with the Legend of Rashiliyia."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "But you would need to talk to the Shaman in Tai Bwo Wannai village to get more details about that. I really have to go now and fight these undead."
+        },
+        {
+          "by": "you",
+          "say": "I'll go to see the Shaman."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "Well, that would be helpful Bwana. If you're sure you want to go, you can take a Wampum belt to him for me. It will give the Shaman, Trufitus the story of our problems down here. Are you sure you want to go?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm sure and I'll take the Wampum belt to Trufitus."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "I would be very grateful if you did. Here take this..."
+        },
+        {
+          "say": "Mosol gives you a Wampum belt."
+        },
+        {
+          "by": "Mosol Rei",
+          "say": "Please can you give it to Trufitus. He may be able to give you extra details on the legend surrounding Rashiliyia. Good luck!"
+        }
+      ],
       "npc": "mosol_rei",
       "stage": "0"
     },
     {
       "title": "Give the belt to Trufitus",
-      "text": "Go to Trufitus in Tai Bwo Wannai and use the Wampum belt on him. Pick \"Mosol Rei said something about a legend?\", then \"Why was it called Ah Za Rhoon?\", then \"I am going to search for Ah Za Rhoon!\" and finally \"Yes, I will seriously look for Ah Za Rhoon and I'd appreciate your help.\" He keeps the belt. Use the belt on him rather than talking: until you have started Tai Bwo Wannai Trio, talking to him does not bring up the belt.",
+      "text": "Use the Wampum belt on Trufitus in Tai Bwo Wannai. Ask about the legend and promise to search for the lost temple of Ah Za Rhoon. Pick:",
+      "warn": "Use the belt on him. Until you start Tai Bwo Wannai Trio, talking to him does not bring it up.",
+      "options": [
+        "Mosol Rei said something about a legend?",
+        "Why was it called Ah Za Rhoon?",
+        "I am going to search for Ah Za Rhoon!",
+        "Yes, I will seriously look for Ah Za Rhoon and I'd appreciate your help."
+      ],
+      "after": "Trufitus keeps the belt and the quest begins.",
+      "dialogue": [
+        {
+          "say": "You show Trufitus the Wampum belt, he studies it for a long time."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Hello Bwana, this message from Mosol Rei bears bad news... Yes, things do look very bad indeed."
+        },
+        {
+          "by": "you",
+          "say": "Mosol Rei said something about a legend?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "Ah, yes, there is a legend, but it is lost in the midst of antiquity..."
+        },
+        {
+          "by": "Trufitus",
+          "say": "The last place to hold any details regarding this mystery was in the temple of Ah Za Rhoon....and that has long since vanished... it crumbled into dust..."
+        },
+        {
+          "by": "you",
+          "say": "Why was it called Ah Za Rhoon?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "It is from an ancient language. The direct translation is... 'Magnificence floating on water'. But my research makes me believe that the temple was built on land."
+        },
+        {
+          "by": "Trufitus",
+          "say": "And most likely between large bodies of water, for example large lakes. However, many people have searched for the temple, and have failed. I would hate to see you waste your time on a pointless search like that."
+        },
+        {
+          "by": "you",
+          "say": "I am going to search for Ah Za Rhoon!"
+        },
+        {
+          "by": "Trufitus",
+          "say": "What?! You must be crazy! That place has passed into myth and legend, it has been buried under rubble for years. It's most likely buried 20 men deep, and that's if you can actually find it."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Are you sure you're going to go and look for it? I may be able to do some research into this if you agree. Only I don't want to waste my time if you're not serious about this!"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I will seriously look for Ah Za Rhoon and I'd appreciate your help."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Ok then Bwana, good luck with your quest, and remember to stock up well with adventuring supplies before setting off. You never know how useful some fairly ordinary things might be when you're adventuring."
+        },
+        {
+          "by": "Trufitus",
+          "say": "I'll hold on to this Wampum belt for you for the time being. I'll give it back to you when we have completed this quest."
+        }
+      ],
       "npc": "trufitus",
       "stage": "0"
     },
     {
       "title": "Find and dig up the mound",
-      "text": "Ah Za Rhoon means 'Magnificence floating on water'. Look for a mound of earth in the jungle between the lakes east of Shilo Village. Search it, then use a spade on it. You hit granite and uncover a small fissure.",
+      "text": "Find the mound of earth in the jungle between the lakes east of Shilo Village. Search it, then use a spade on it to uncover a fissure.",
+      "after": "You hit granite and find a small fissure.",
+      "dialogue": [
+        {
+          "say": "It looks as if something is buried here. You may need some tools to excavate further."
+        }
+      ],
       "loc": "ahzarhoon_entrance",
       "stage": "1-3"
     },
     {
       "title": "Light up the fissure and tie a rope",
-      "text": "Use a lit candle (or lit black candle or lit torch) on the fissure. It shows a large drop with an anchor point nearby; the candle burns out. Then use a rope on the fissure to secure it.",
+      "text": "Use a lit candle, lit black candle or lit torch on the fissure to see inside. Then use a rope on it to tie a safe line.",
+      "after": "The light burns out; the rope is secured.",
+      "dialogue": [
+        {
+          "say": "You drop the lit candle into the fissure and see that there is quite a large drop after you get through the hole. There is a good anchor point nearby onto which you could tie a rope."
+        },
+        {
+          "say": "The lit candle burns out."
+        },
+        {
+          "say": "Some rope might help here."
+        },
+        {
+          "say": "You see where to attach the rope very clearly. You secure the rope well."
+        }
+      ],
       "loc": "ahzarhoon_entrance",
       "stage": "4-5"
     },
     {
       "title": "Climb down into Ah Za Rhoon",
-      "text": "Search the fissure and pick \"Yes, I'll give it a go!\". You need Agility level 32. You lower yourself down the rope into the ruined temple.",
+      "text": "Search the fissure and crawl through. You need Agility level 32. You lower yourself down the rope into the ruined temple. Pick:",
+      "options": [
+        "Yes, I'll give it a go!"
+      ],
+      "after": "You climb down into Ah Za Rhoon.",
+      "dialogue": [
+        {
+          "say": "You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby. Do you want to try to crawl through the fissure?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll give it a go!"
+        }
+      ],
       "loc": "ahzarhoon_entrance",
       "stage": "6"
     },
     {
       "title": "Search the temple",
-      "text": "Explore the ruins and collect what you find. Read both scrolls: the first tells you where Bervirius, Rashiliyia's son, is buried, and the second mentions the ward that protects against her. You cannot go on without reading them.",
+      "text": "Search the ruins for two scrolls and Zadimus' corpse, and read both scrolls. You cannot go on without reading them. Pick:",
+      "warn": "The rocks over the bookcase can fall on you and hurt you; just try again.",
+      "options": [
+        "Yes, I'm quite sure.",
+        "Yes please.",
+        "Yes, I may find something else on the corpse."
+      ],
+      "after": "You carry both scrolls and the corpse of Zadimus.",
+      "dialogue": [
+        {
+          "say": "You can see that there is something hidden behind some rocks. Do you want to have a look? It looks a bit dangerous as the ceiling doesn't look at all safe."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm quite sure."
+        },
+        {
+          "say": "You start to slowly move the rocks to one side."
+        },
+        {
+          "say": "You carefully manage to remove enough rocks to see a book shelf. You gingerly remove a delicate scroll from the shelf and place it in your inventory."
+        },
+        {
+          "say": "This looks like part of a scroll about someone called Bervirius. Would you like to read it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        },
+        {
+          "say": "You find a tattered but very ornate scroll, which you place carefully in your inventory."
+        },
+        {
+          "say": "This looks like a scroll about Rashiliyia. Would you like to read it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        },
+        {
+          "say": "You find a human corpse hanging in the noose. It looks as if the corpse can be removed easily. Would you like to remove the corpse from the noose?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I may find something else on the corpse."
+        },
+        {
+          "say": "You gently support the frame of the skeleton and lift the skull through the noose."
+        },
+        {
+          "say": "You find an old sack and place the skeleton in it. Maybe Trufitus can give you some  tips on what to do with it."
+        },
+        {
+          "say": "You sense that there is a spirit that needs to be put to rest."
+        }
+      ],
       "list": [
         "Tattered scroll: search the rocks hiding a bookcase (they may fall on you; try again). Read it.",
         "Crumpled scroll: search the sacks. Read it.",
@@ -111,49 +337,187 @@
     },
     {
       "title": "Leave Ah Za Rhoon",
-      "text": "There is no way back up the rope. Either search the old table and pick \"A crude raft\" to ride the river out through the waterfall (this can fail, and the table only has wood for one try), or follow the slippery path beside the waterfall (you may fall in and get hurt, but you can try again).",
+      "text": "There is no way back up the rope. Search the rocks by the waterfall and follow the slippery path out into the jungle. Pick:",
+      "warn": "You can slip into the water and take heavy damage. Heal, then try again.",
+      "options": [
+        "Yes, I'll follow the path."
+      ],
+      "after": "Or turn the old table into a crude raft.",
+      "dialogue": [
+        {
+          "say": "You see a huge waterfall blocking your path.  The path leads on through the cascading waterfall, but it looks quite dangerous. Would you like to try and follow the path?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll follow the path."
+        }
+      ],
       "loc": "zqwaterfallrocks",
       "stage": "7"
     },
     {
       "title": "Bury Zadimus in sacred ground",
-      "text": "Go to the centre of Tai Bwo Wannai, the village's sacred ground, and bury Zadimus' corpse there. His spirit appears and tells you 'I am the key, but only kin may approach her.' A Bone shard forces its way out of the ground; take it. Burying him anywhere else does nothing.",
+      "text": "Show Zadimus' corpse to Trufitus, then bury it in the sacred ground at the centre of Tai Bwo Wannai. Pick:",
+      "options": [
+        "Is there any sacred ground around here?"
+      ],
+      "after": "Take the Bone shard that rises from the grave.",
+      "dialogue": [
+        {
+          "say": "You show Trufitus the corpse."
+        },
+        {
+          "by": "you",
+          "say": "What do you make of this?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "! GASP ! That's incredible, where did you find it?"
+        },
+        {
+          "by": "you",
+          "say": "I found the corpse in a decomposing gallows. I get a very strange feeling every time I try to bury the body."
+        },
+        {
+          "by": "Trufitus",
+          "say": "Hmmm, that sounds very strange. I sense a spirit in torment, you should try to bury the remains."
+        },
+        {
+          "by": "you",
+          "say": "Is there any sacred ground around here?"
+        },
+        {
+          "by": "Trufitus",
+          "say": "The ground in the centre of the village is very sacred to us. Maybe you could try there?"
+        },
+        {
+          "say": "You hear an unearthly moaning sound as you see an apparition materialise right in front of you."
+        },
+        {
+          "by": "Zadimus' spirit",
+          "say": "You have released me from my torture, and now I shall aid you. You seek to dispell the one who tortured and killed me. Remember this... 'I am the key, but only kin may approach her.'"
+        },
+        {
+          "say": "The apparition disappears into the ground where you  buried the corpse. You see the ground in front of you  shake as a shard of bone forces its way to the surface. You take the bone shard and place it in your inventory."
+        }
+      ],
       "npc": "trufitus",
       "stage": "8"
     },
     {
       "title": "Crawl into Bervirius' tomb on Cairn Isle",
-      "text": "Cairn Isle lies to the south-west of Tai Bwo Wannai, across a narrow bridge (you may fall into the river) and some climbing rocks (Agility level 15 from one side). Search the uniformly stacked rocks on the island and pick \"Yes Please, I can think of nothing nicer!\" to crawl in (Agility level 32; you can get stuck and have to try again). This only works once you have read the tattered scroll.",
+      "text": "Cross the narrow bridge to Cairn Isle, south-west of Tai Bwo Wannai. Search the stacked rocks and crawl in (Agility 32). Pick:",
+      "warn": "You can fall off the bridge into the river, or get stuck in the hole and get hurt.",
+      "options": [
+        "Yes Please, I can think of nothing nicer!"
+      ],
+      "after": "You drop into Bervirius' tomb.",
+      "dialogue": [
+        {
+          "say": "You investigate the rocks and find a dank, narrow crawl-way. Do you want to crawl into this dank, dark, narrow, possibly dangerous hole?"
+        },
+        {
+          "by": "you",
+          "say": "Yes Please, I can think of nothing nicer!"
+        },
+        {
+          "say": "You contort your body and prepare to squirm worm like into the hole."
+        },
+        {
+          "say": "You struggle through the narrow crevice in the rocks."
+        },
+        {
+          "say": "And drop to your feet into a narrow underground corridor."
+        }
+      ],
       "loc": "zqrocks",
       "stage": "8"
     },
     {
       "title": "Search Bervirius' dolmen",
-      "text": "Search the dolmen in the tomb. You find a rusty sword with an ivory pommel, a Locating Crystal and some notes copied from the dolmen. Leave by climbing the handholds in the rock.",
+      "text": "Search the dolmen in the tomb. You take a sword pommel, a Locating crystal and notes copied from the dolmen. Climb the handholds out.",
+      "dialogue": [
+        {
+          "say": "The dolmen is intricately decorated with the symbol of two crossed palm trees. It might be the family crest? You can see that there are some items on the dolmen."
+        },
+        {
+          "say": "You find a rusty sword with an ivory pommel. You take the Ivory pommel and place it in your inventory."
+        },
+        {
+          "say": "You find a Crystal Sphere. You take the crystal and place it carefully in your inventory."
+        },
+        {
+          "say": "You find some writing on the dolmen, you grab some nearby scraps of delicate paper together and copy the text as best you can and collect them together as a scroll."
+        }
+      ],
       "loc": "zqdolmen",
       "stage": "9"
     },
     {
       "title": "Make the Beads of the Dead",
-      "text": "Use a chisel on the sword pommel to carve Bone beads (Crafting level 15). Then use Bronze wire on the beads to make the Beads of the Dead (Crafting level 16; you must have read the crumpled scroll first). Wear them whenever you are in Rashiliyia's tomb.",
+      "text": "Use a chisel on the pommel for Bone beads (Crafting 15), then Bronze wire on the beads for the Beads of the Dead (Crafting 16).",
+      "warn": "You must have read the crumpled scroll before the wire will fit.",
+      "after": "Wear the beads whenever you are in Rashiliyia's tomb.",
+      "dialogue": [
+        {
+          "say": "You prepare the ivory pommel and the chisel to start crafting..."
+        },
+        {
+          "say": "You successfully craft some of the ivory into beads. They may look good as part of a necklace."
+        },
+        {
+          "say": "You successfully craft the beads and bronze wire into a necklace which you name, 'Beads of the Dead'"
+        }
+      ],
       "stage": "9",
       "anywhere": true
     },
     {
       "title": "Find Rashiliyia's tomb",
-      "text": "The notes say the tomb is north of Ah Za Rhoon. The Locating Crystal (Prayer level 10) glows brighter the closer you get and blazes when you are right there. The doors are hidden behind palm trees on a hillside: search the trees to reveal them, then search the doors. They have a strange lock made of bone.",
+      "text": "Go north of Ah Za Rhoon. The Locating crystal (Prayer 10) glows brighter as you near. Search the palm trees, then the hidden doors. Pick:",
+      "options": [
+        "Yes, just this once."
+      ],
+      "after": "The doors have a strange lock made of bone.",
+      "dialogue": [
+        {
+          "say": "You feel the crystal trying to draw upon your spiritual energy. Do you want to let it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, just this once."
+        },
+        {
+          "say": "The crystal blazes brilliantly."
+        },
+        {
+          "say": "Examining the door, you see that it has a very strange lock. You're shocked to find that it seems to be made out of bone!"
+        }
+      ],
       "loc": "zqquest_hidytree",
       "stage": "9"
     },
     {
       "title": "Carve the bone key and open the doors",
-      "text": "Once you have examined the bone lock, use a chisel on the Bone shard to make a Bone key (Crafting level 20). Use the key on the doors. They creak open.",
+      "text": "Once you have examined the bone lock, use a chisel on the Bone shard to carve a Bone key (Crafting 20). Use the key on the doors.",
+      "after": "The doors creak open.",
+      "dialogue": [
+        {
+          "say": "Remembering Zadimus' words and the strange bone lock, you start to craft the bone. You successfully make a key out of the bone shard."
+        }
+      ],
       "loc": "zqquest_hidytree",
       "stage": "9"
     },
     {
       "title": "Pass the gate with the beads on",
-      "text": "Wear the Beads of the Dead and go into the tomb. Open the ancient gate; the beads start to glow. Without the beads Rashiliyia appears, chokes you and summons her minions, and you cannot climb down the rocks beyond the gate.",
+      "text": "Wear the Beads of the Dead, walk into the tomb and open the ancient gate. The beads start to glow.",
+      "warn": "Without the beads Rashiliyia appears, chokes you and sends her minions, and you cannot climb down past the gate.",
+      "dialogue": [
+        {
+          "say": "The doors close behind you with the sound of crunching bone. Before you stretches a winding tunnel blocked by an ancient gate."
+        }
+      ],
       "stage": "10",
       "at": [
         2928,
@@ -163,7 +527,23 @@
     },
     {
       "title": "Fill the bone door",
-      "text": "Climb down the rocks and make your way to the large carved door. Do not pick up the coins on the floor: they are a trap that raises the undead. Use three Bones on the door, one at a time, to fill its recesses. Two skeletal warriors step out and push the doors open.",
+      "text": "Climb down the rocks to the large carved door. Use three Bones on it, one at a time, to fill its recesses.",
+      "warn": "Do not pick up the coins on the floor: they are a trap that raises the undead.",
+      "after": "Two skeletal warriors push the doors open.",
+      "dialogue": [
+        {
+          "say": "You place the bone into the skeletal door and it fits. There are two recesses left now."
+        },
+        {
+          "say": "You place the bone into the skeletal door and it fits. There is just one recess left now."
+        },
+        {
+          "say": "You place the bone into the last recess on the skeletal door and it fits. All the recesses are filled..."
+        },
+        {
+          "say": "The door seems to change slightly. Two depictions of skeletal warriors turn their heads towards you. They are alive! The Skeletons wrench themselves free of the door. Stepping out of the door, with grinning teeth they push the huge doors open."
+        }
+      ],
       "stage": "11",
       "at": [
         2892,
@@ -173,13 +553,26 @@
     },
     {
       "title": "Defeat Nazastarool",
-      "text": "Search the dolmen in the inner chamber. The ground shakes and Nazastarool appears (level 91). When you kill him he rises again as a giant skeleton (level 68), and then as a ghost (level 93). After the ghost dies, Rashiliyia's remains appear on the dolmen: pick them up, or search the dolmen.",
+      "text": "Search the dolmen in the inner chamber. Kill Nazastarool as a zombie (91), a skeleton (68) and a ghost (93), then search the dolmen again.",
+      "warn": "The three forms come one after another with no rest between. Bring plenty of food.",
+      "after": "You take Rashiliyia's remains.",
+      "dialogue": [
+        {
+          "say": "You touch the dolmen, and the ground starts to shake. You hear an unearthly voice booming and you step away from the dolmen in anticipation."
+        },
+        {
+          "say": "You search the dolmen... And find the mumified remains of a human female."
+        },
+        {
+          "say": "You carefully place the remains in your inventory."
+        }
+      ],
       "loc": "zqrashdolmen",
       "stage": "12"
     },
     {
       "title": "Leave the tomb",
-      "text": "To get out, use the Bone key on the doors at the entrance. While you carry the key, simply opening them does not work; without the key they open normally.",
+      "text": "Use the Bone key on the doors at the entrance to get out. While you carry the key, just opening them does not work.",
       "stage": "14",
       "at": [
         2929,
@@ -189,7 +582,22 @@
     },
     {
       "title": "Lay Rashiliyia to rest",
-      "text": "Take Rashiliyia's remains to Bervirius' tomb on Cairn Isle (crawl in through the rocks again) and use them on the dolmen, so mother and son are together. Her spirit thanks you and departs, and the quest is complete.",
+      "text": "Take the remains to Bervirius' tomb on Cairn Isle, crawl in again, and use them on his dolmen so mother and son rest together.",
+      "warn": "Do not drop the remains: her spirit flies off and you must fight Nazastarool again.",
+      "after": "Rashiliyia departs and the quest is complete.",
+      "dialogue": [
+        {
+          "say": "You carefully place Rashiliyia's remains on the dolmen. You feel a strange vibration in the air."
+        },
+        {
+          "by": "Rashiliyia",
+          "say": "You have my gratitude for releasing my spirit. I have suffered a vengeful and evil existence. I was tricked by Zamorak. He returned my son to me as an undead creature."
+        },
+        {
+          "by": "Rashiliyia",
+          "say": "My hatred and bitterness corrupted me. I tried to destroy all life... now I am released. And am grateful to contemplate eternal rest..."
+        }
+      ],
       "loc": "zqdolmen",
       "stage": "14"
     }

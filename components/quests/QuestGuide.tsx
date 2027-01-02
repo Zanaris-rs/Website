@@ -1,6 +1,6 @@
 import ItemIcon from "@/components/game/ItemIcon";
 import SkillIcon from "@/components/game/SkillIcon";
-import { chainOf, questById, questHref, scriptLink, skillName, skillStat, spotHref, spotText, unlocks, type Quest } from "@/lib/quests/quests";
+import { chainOf, questById, questHref, readingTime, scriptLink, skillName, skillStat, spotHref, spotText, storyHref, unlocks, type Quest } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
 import { ProgressTerm } from "./QuestProgress";
@@ -50,6 +50,16 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
       ) : (
         <>
           <p className={q.summary}>{quest.summary}</p>
+          {quest.story ? (
+            <p className={q.para}>
+              <a href={storyHref(quest)} className={`${link} ${q.storyLink}`}>
+                Read the quest as a story
+              </a>{" "}
+              <span className={q.dim}>
+                {quest.story.chapters} {quest.story.chapters === 1 ? "chapter" : "chapters"}, {readingTime(quest.story.words)}, told from the game’s own dialogue
+              </span>
+            </p>
+          ) : null}
 
           <table className={q.details}>
             <tbody>

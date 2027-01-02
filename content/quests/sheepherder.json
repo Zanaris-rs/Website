@@ -1,7 +1,7 @@
 {
   "id": "sheepherder",
   "summary": "Four sheep have escaped from a farm north of Ardougne and the mourners believe they carry the plague. Councillor Halgrive needs someone to herd them into a safe enclosure, kill them and burn their remains.",
-  "start": { "text": "Talk to Councillor Halgrive near the zoo in East Ardougne, pick \"What's wrong?\" and then \"I can do that for you.\"", "npc": "councillor_halgrive" },
+  "start": { "text": "Talk to Councillor Halgrive near the zoo in East Ardougne.", "npc": "councillor_halgrive" },
   "requirements": {
     "skills": [],
     "quests": [],
@@ -15,25 +15,135 @@
   "steps": [
     {
       "title": "Agree to help Councillor Halgrive",
-      "text": "Talk to Councillor Halgrive near the zoo in East Ardougne. Pick \"What's wrong?\" and then \"I can do that for you.\" He tells you about the enclosure on Farmer Brumty's land north of the city, sends you to Doctor Orbon for protective clothing and gives you some poisoned sheep feed (the Feed).",
+      "text": "Talk to Councillor Halgrive near the zoo in East Ardougne. Pick:",
+      "options": [
+        "What's wrong?",
+        "I can do that for you."
+      ],
+      "after": "He gives you poisoned sheep feed.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello. How are you?"
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "I've been better."
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "You may or may not be aware, but a plague has spread across West Ardougne. Now, so far, our efforts to contain it have been largely successful, for the most part."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "However, four sheep recently escaped from a farm near the city. When they were found, we noticed that they were strangely discoloured, so we asked the mourners to examine them."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "They believe that the sheep have become infected with the plague."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "As the councillor responsible for public health and safety here in East Ardougne, I am looking for someone to herd these sheep into a safe enclosure, kill them quickly and cleanly and then dispose of the remains hygienically in a special incinerator."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Unfortunately nobody wants to risk catching the plague, and I am unable to find someone willing to undertake this mission for me."
+        },
+        {
+          "by": "you",
+          "say": "I can do that for you."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Y-you will??? That is excellent news! Head to the enclosure we have set up on Farmer Brumty's land to the north of the city; the four infected sheep should still be somewhere in that vicinity."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Before you will be allowed to enter the enclosure, however, you must ensure you have some kind of protective clothing to prevent contagion."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find some protective clothing then?"
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Doctor Orbon wears it when conducting mercy missions to the infected parts of the city. You should be able to find him in the chapel just north of here."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Please also take this poisoned sheep feed; we believe poisoning the sheep will minimise the risk of airborne contamination, and is of course also more humane to the sheep."
+        },
+        {
+          "say": "The councillor gives you some poisoned sheep feed."
+        },
+        {
+          "by": "you",
+          "say": "How will I know which sheep are infected?"
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "The poor creatures have developed strangely discoloured wool and flesh. You should have no trouble spotting them."
+        }
+      ],
       "npc": "councillor_halgrive",
       "stage": "0"
     },
     {
       "title": "Buy a protective suit from Doctor Orbon",
-      "text": "Go to the chapel just north of the zoo and talk to Doctor Orbon. He offers to sell you his only suit for 100 coins; pick \"Ok, I'll take it.\" You hand over 100 coins and get a Plague jacket and Plague trousers. Wear both.",
+      "text": "Talk to Doctor Orbon in the chapel just north of the zoo. Pick:",
+      "options": [
+        "Ok, I'll take it."
+      ],
+      "after": "He takes 100 coins for the suit. Wear both parts.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi Doctor."
+        },
+        {
+          "by": "you",
+          "say": "I need to acquire some protective clothing so I can dispose of some diseased sheep."
+        },
+        {
+          "by": "Doctor Orbon",
+          "say": "Protective clothing? I'm afraid I only have the one suit which I made myself to prevent infection from any contaminated patients I treat."
+        },
+        {
+          "by": "Doctor Orbon",
+          "say": "I suppose I could sell you this one and make myself another, but it would cost you at least 100 gold so that I could afford a replacement."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll take it."
+        },
+        {
+          "say": "You give Doctor Orbon 100 coins. He hands over a protective suit."
+        },
+        {
+          "by": "Doctor Orbon",
+          "say": "These should protect you from infection."
+        }
+      ],
       "npc": "doctor_orbon",
       "stage": "1"
     },
     {
       "title": "Fetch the Prod from the barn",
-      "text": "Walk north out of Ardougne to Farmer Brumty's farm. The enclosure has a gate on its west side; you can only go in while wearing both the Plague jacket and the Plague trousers. Inside, pick up the Prod lying in the barn next to Farmer Brumty and wield it. Then leave through the gate again: the sheep are all outside.",
+      "text": "Go north out of Ardougne to Farmer Brumty's farm. Enter the enclosure by its west gate, pick up the Prod in the barn and wield it.",
+      "warn": "Wear both the Plague jacket and the Plague trousers, or the gate will not let you in.",
       "npc": "farmer_brumty",
       "stage": "2"
     },
     {
       "title": "Herd each diseased sheep into the enclosure",
-      "text": "Find the four diseased sheep (Diseased sheep 1, 2, 3 and 4) wandering around the farm. With the suit worn and the Prod wielded, use the Prod option on a sheep to push it one square directly away from you. Keep prodding it until it reaches the squares just outside the enclosure gate; it then jumps over the gate and into the enclosure by itself (\"The sheep obligingly jumps over the gate and into the enclosure.\"). Stand on the far side of the sheep from where you want it to go.",
+      "text": "Find the four diseased sheep around the farm. Prod each one from the far side, one square at a time, up to the enclosure gate.",
+      "warn": "Wear the whole suit and wield the Prod, or you cannot prod a sheep.",
+      "after": "The sheep jumps over the gate into the enclosure.",
       "list": [
         "Diseased sheep 1 roams south-east of the enclosure",
         "Diseased sheep 2 roams to the east",
@@ -45,13 +155,38 @@
     },
     {
       "title": "Poison the sheep and burn the bones",
-      "text": "Go into the enclosure and use the Feed on the sheep you herded. It eats it and drops dead, leaving Bones. Pick the Bones up and use them on the Furnace inside the enclosure (\"The remains burn to dust.\"). Repeat the herding, poisoning and burning for all four sheep. Each sheep leaves its own Bones, and you can carry one set of each at a time.",
+      "text": "Use the Feed on a sheep inside the enclosure. Pick up its Bones and use them on the Furnace there. Do this for all four.",
+      "warn": "Poison each sheep straight away: it leaves the enclosure after about a minute and a half.",
+      "dialogue": [
+        {
+          "say": "You feed the poisoned food to the sheep. It happily eats it all up. You watch as the sheep collapses dead onto the floor."
+        }
+      ],
       "loc": "plaguesheep_furnace",
       "stage": "2"
     },
     {
       "title": "Claim your reward",
-      "text": "Once all four sheep have been killed and their bones burnt, go back to Councillor Halgrive and talk to him. He repays the 100 coins for the suit and gives you 3000 coins more.",
+      "text": "Go back to Councillor Halgrive and talk to him.",
+      "after": "He repays the 100 coins and adds 3000 more.",
+      "dialogue": [
+        {
+          "by": "Councillor Halgrive",
+          "say": "Have you managed to find and dispose of those four sheep yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "Excellent work adventurer! Please let me reimburse you the 100 gold it cost you to purchase your protective clothing."
+        },
+        {
+          "by": "Councillor Halgrive",
+          "say": "And in recognition of your service to the public health of Ardougne please accept this further 3000 coins as a reward."
+        }
+      ],
       "npc": "councillor_halgrive",
       "stage": "2"
     }

@@ -2,7 +2,7 @@
   "id": "murder",
   "summary": "Lord Sinclair has been found dead in his study, the door locked from the inside. The baffled guards at the Sinclair Mansion need help working out who killed him and proving it.",
   "start": {
-    "text": "Talk to a Guard at the Sinclair Mansion, north of Camelot and Seers' Village, and pick \"Sure, I'll help.\"",
+    "text": "Talk to a Guard at the Sinclair Mansion, north of Camelot and Seers' Village.",
     "npc": "murderguard"
   },
   "requirements": {
@@ -24,13 +24,61 @@
   "steps": [
     {
       "title": "Offer to help the guards",
-      "text": "Talk to one of the Guards at the Sinclair Mansion and pick \"Sure, I'll help.\" At this moment the game picks which of Lord Sinclair's six children (Anna, Bob, Carol, David, Elizabeth or Frank) is the murderer. It is different for each player, so the steps below show you how to find out.",
+      "text": "Talk to a Guard at the Sinclair Mansion. The murderer, one of Lord Sinclair's six children, is chosen at random now. Pick:",
+      "options": [
+        "Sure, I'll help."
+      ],
+      "after": "The steps below show how to find out who.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "What's going on here?"
+        },
+        {
+          "by": "Guard",
+          "say": "Oh, it's terrible! Lord Sinclair has been murdered and we don't have any clues as to who or why. We're totally baffled!"
+        },
+        {
+          "by": "Guard",
+          "say": "If you can help us we will be very grateful."
+        },
+        {
+          "by": "you",
+          "say": "Sure, I'll help."
+        },
+        {
+          "by": "Guard",
+          "say": "Thanks a lot!"
+        },
+        {
+          "by": "you",
+          "say": "What should I be doing to help?"
+        },
+        {
+          "by": "Guard",
+          "say": "Look around and investigate who might be responsible. The Sarge said every murder leaves clues to who done it, but frankly we're out of our depth here."
+        }
+      ],
       "npc": "murderguard",
       "stage": "0"
     },
     {
       "title": "Collect the evidence in the study",
-      "text": "Go to the study in the north-east of the mansion's ground floor. Pick up the Criminals' dagger and the Pungent pot lying there. Investigate the Smashed window: some thread is caught on a nail and you take the Criminals' thread. Investigating the Sturdy wooden gate outside tells you the Guard Dog would have barked at any stranger.",
+      "text": "In the study, north-east on the ground floor, take the dagger and the Pungent pot. Investigate the Smashed window, then the gate outside. The thread's colour narrows the suspects.",
+      "dialogue": [
+        {
+          "say": "This knife doesn't seem sturdy enough to have killed Lord Sinclair."
+        },
+        {
+          "say": "It seems like Lord Sinclair was drinking from this before he died."
+        },
+        {
+          "say": "Some thread seems to have been caught on a loose nail on the window."
+        },
+        {
+          "say": "As you approach the gate the Guard Dog starts barking loudly at you. There is no way an intruder could have committed the murder. It must have been someone the dog knew to get past it quietly."
+        }
+      ],
       "list": [
         "Green thread: the murderer is Anna or David",
         "Red thread: the murderer is Bob or Carol",
@@ -41,7 +89,27 @@
     },
     {
       "title": "Collect the family's silver",
-      "text": "Each of the six family members has hidden a silver item at the bottom of their barrel. Search each barrel to take the item. Anna's and Bob's barrels are on the ground floor at the west side of the house; Carol's and David's are above them on the first floor, and Elizabeth's and Frank's are on the first floor at the east side.",
+      "text": "Search each family member's barrel for their silver item. Anna's and Bob's are on the ground floor to the west; the other four are upstairs.",
+      "dialogue": [
+        {
+          "say": "There's something shiny hidden at the bottom. You take Anna's Silver Necklace."
+        },
+        {
+          "say": "There's something shiny hidden at the bottom. You take Bob's silver cup."
+        },
+        {
+          "say": "There's something shiny hidden at the bottom. You take Carol's silver bottle."
+        },
+        {
+          "say": "There's something shiny hidden at the bottom. You take David's silver book."
+        },
+        {
+          "say": "There's something shiny hidden at the bottom. You take Elizabeth's silver needle."
+        },
+        {
+          "say": "There's something shiny hidden at the bottom. You take Frank's silver pot."
+        }
+      ],
       "list": [
         "Annas' barrel: Silver necklace",
         "Bobs' barrel: Silver cup",
@@ -55,13 +123,30 @@
     },
     {
       "title": "Get flour and flypaper",
-      "text": "In the kitchen in the north-west of the ground floor, use Take From on the Barrel of flour with an empty pot in your inventory to get a Pot of flour. Investigate the Sacks next to it and pick \"Yes, it might be useful.\" to take a piece of Flypaper. You can take as much of both as you need.",
+      "text": "In the kitchen, take flour from the Barrel of flour into your empty pot. Investigate the Sacks beside it and pick:",
+      "options": [
+        "Yes, it might be useful."
+      ],
+      "after": "You get Flypaper. Both can be taken again.",
+      "dialogue": [
+        {
+          "say": "There's some flypaper in there. Should I take it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, it might be useful."
+        },
+        {
+          "say": "You take a piece of fly paper. There is still plenty of fly paper left."
+        }
+      ],
       "loc": "flourbarrel",
       "stage": "1"
     },
     {
       "title": "Take the fingerprints",
-      "text": "Use the Pot of flour on the Criminals' dagger to coat it, then use Flypaper on the floury dagger. You get an Unknown print (the murderer's). Do the same with the silver items: flour on the item, then flypaper on it, to get that person's print (Annas' print, Bobs' print and so on). Each use of flour empties the pot, so refill it at the barrel. Then use each family member's print on the Unknown print. A wrong one is destroyed and clears that person; the right one gives \"The finger prints are an exact match\" and the Unknown print becomes the Killers' print. Start with the two suspects your thread points to.",
+      "text": "Flour the dagger, then use Flypaper on it for the Unknown print. Do the same to the silver items, then use each print on the Unknown print until one matches.",
+      "warn": "Each flouring empties the pot, so refill it at the barrel each time. Start with the two suspects your thread points to.",
       "list": [
         "Pot of flour on an item, then Flypaper on the floury item, then the print on the Unknown print"
       ],
@@ -74,7 +159,42 @@
     },
     {
       "title": "Ask the poison salesman",
-      "text": "Go south to Seers' Village and find the Poison Salesman near the tavern. Pick \"Who did you sell Poison to at the house?\" He says every one of the six Sinclairs bought a bottle.",
+      "text": "Go south to Seers' Village and talk to the Poison Salesman near the tavern. Pick:",
+      "warn": "Ask him this only once. Asking again later undoes your poison evidence, and you must ask the murderer and search their spot again.",
+      "options": [
+        "Who did you sell Poison to at the house?"
+      ],
+      "after": "All six Sinclairs bought a bottle.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'm investigating the murder at the Sinclair house."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "There was a murder at the Sinclair House??? That's terrible! And I was only there the other day too! They bought the last of my Patented Multi Purpose Poison!"
+        },
+        {
+          "by": "you",
+          "say": "Who did you sell Poison to at the house?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Well, Peter Potter's Patented Multi Purpose Poison is a product of such obvious quality that I am glad to say I managed to sell a bottle to each of the Sinclairs!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Anna, Bob, Carol, David, Elizabeth and Frank all bought a bottle! In fact they bought the last of my supplies!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Maybe I can take your name and address and I will personally come and visit you when stocks return?"
+        },
+        {
+          "by": "you",
+          "say": "Uh... no, it's ok."
+        }
+      ],
       "at": [
         2695,
         3495,
@@ -84,7 +204,137 @@
     },
     {
       "title": "Ask the murderer about the poison",
-      "text": "Go back to the mansion and talk to the family member your fingerprints point to. Pick \"Why'd you buy poison the other day?\" They tell you what they supposedly used the poison on. Only asking the actual murderer counts.",
+      "text": "Back at the mansion, talk to the family member your fingerprints point to. Only asking the real murderer counts. Pick:",
+      "options": [
+        "Why'd you buy poison the other day?"
+      ],
+      "after": "They name the place they used it on.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "Anna",
+          "say": "Oh really? What do you want to know then?"
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "Anna",
+          "say": "That useless Gardener Stanford has let his compost heap fester. It's an eyesore to the garden! So I bought some poison from a travelling salesman so that I could kill off some of the wildlife living in it."
+        },
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "Bob",
+          "say": "I suppose I had better talk to you then."
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "Bob",
+          "say": "What's it to you anyway?"
+        },
+        {
+          "by": "Bob",
+          "say": "If you absolutely must know, we had a problem with the beehive in the garden, and as all of our servants are so pathetically useless, I decided I would deal with it myself. So I did."
+        },
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "Carol",
+          "say": "Well, ask what you want to know then."
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "Carol",
+          "say": "I don't see what on earth it has to do with you, but the drain outside was"
+        },
+        {
+          "by": "Carol",
+          "say": "blocked, and as nobody else here has the intelligence to even unblock a simple drain I felt I had to do it myself."
+        },
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "David",
+          "say": "And? Make this quick, I have better things to do than be interrogated by halfwits all day."
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "David",
+          "say": "There was a nest of spiders upstairs between the two servants' quarters. Obviously I had to kill them before our pathetic servants whined at my father some more."
+        },
+        {
+          "by": "David",
+          "say": "Honestly, it's like they expect to be treated like royalty! If I had my way I would fire the whole workshy lot of them!"
+        },
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "Elizabeth",
+          "say": "What's so important you need to bother me with then?"
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "Elizabeth",
+          "say": "There was a nest of mosquitos under the fountain in the garden, which I killed with poison the other day. You can see for yourself if you're capable of managing that, which I somehow doubt."
+        },
+        {
+          "by": "you",
+          "say": "I hate mosquitos!"
+        },
+        {
+          "by": "Elizabeth",
+          "say": "Doesn't everyone?"
+        },
+        {
+          "by": "you",
+          "say": "I'm here to help the guards with their investigation."
+        },
+        {
+          "by": "Frank",
+          "say": "Good for you. Now what do you want?"
+        },
+        {
+          "by": "Frank",
+          "say": "...And can you spare me any money? I'm a little short..."
+        },
+        {
+          "by": "you",
+          "say": "Why'd you buy poison the other day?"
+        },
+        {
+          "by": "Frank",
+          "say": "Would you like to buy some? I'm kind of strapped for cash right now, I'll sell it to you cheap, it's hardly been used at all."
+        },
+        {
+          "by": "Frank",
+          "say": "I just used a bit to clean that family crest outside up a bit. Do you think I can get much money For the family crest, actually? It's cleaned up a bit now."
+        }
+      ],
       "list": [
         "Anna: the compost heap",
         "Bob: the beehive",
@@ -102,7 +352,34 @@
     },
     {
       "title": "Show the lie",
-      "text": "Investigate the place the murderer named. For the murderer it is clear no poison was ever used there (for example the compost is teeming with maggots, or the crest is still covered in grime). Everyone else's place smells faintly of poison.",
+      "text": "Investigate the place the murderer named. Theirs shows no poison was ever used; everyone else's smells faintly of it.",
+      "dialogue": [
+        {
+          "say": "The compost is teeming with maggots. Somebody should really do something about it. It's certainly clear nobody's used poison here."
+        },
+        {
+          "say": "The beehive buzzes with activity. These bees definitely don't seem poisoned at all."
+        },
+        {
+          "say": "The drain is totally blocked. It really stinks. No, it REALLY smells bad. It's certainly clear nobody's cleaned it recently."
+        },
+        {
+          "say": "There is a spiders' nest here. You estimate there must be at least a few hundred spiders ready to hatch. It's certainly clear nobody's used poison here."
+        },
+        {
+          "say": "The fountain is swarming with mosquitos. There's a nest of them underneath the fountain."
+        },
+        {
+          "by": "you",
+          "say": "I hate mosquitos, they're so annoying!"
+        },
+        {
+          "say": "It's certainly clear nobody's used poison here."
+        },
+        {
+          "say": "It looks like the Sinclair family crest but it is very dirty. You can barely make it out under all of the grime. It's certainly clear nobody's cleaned it recently."
+        }
+      ],
       "list": [
         "Anna: Sinclair family compost heap",
         "Bob: Sinclair family beehive",
@@ -120,7 +397,81 @@
     },
     {
       "title": "Tell the guard",
-      "text": "Talk to a Guard and pick \"I know who did it!\" The game remembers what you have proved, so you do not need to carry the evidence. If you have all three pieces of proof (the thread from the window, the poison lie and the matching fingerprints) you lay out the whole case, hand over the evidence and are rewarded on behalf of the family. If something is missing, the guard only hears part of the case and asks for more.",
+      "text": "Once you have the thread, the poison lie and the matching prints, talk to a Guard. You need not carry the evidence. Pick:",
+      "options": [
+        "I know who did it!"
+      ],
+      "after": "You lay out the case and are rewarded.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I know who did it!"
+        },
+        {
+          "by": "you",
+          "say": "I have conclusive proof who the killer was."
+        },
+        {
+          "by": "Guard",
+          "say": "You do? That's excellent work. Let's hear it then."
+        },
+        {
+          "by": "you",
+          "say": "I don't think it was an intruder, and I don't think Lord Sinclair was killed by being stabbed."
+        },
+        {
+          "by": "Guard",
+          "say": "Hmmm? Really? Why not?"
+        },
+        {
+          "by": "you",
+          "say": "Nobody heard the guard dog barking, which it would have if it had been an intruder who was responsible."
+        },
+        {
+          "by": "you",
+          "say": "Nobody heard any signs of a struggle either. I think the knife was there to throw suspicion away from the real culprit."
+        },
+        {
+          "by": "Guard",
+          "say": "Yes, that makes sense. But who did do it then?"
+        },
+        {
+          "say": "You prove to the guard the thread matches [the murderer]'s clothes."
+        },
+        {
+          "by": "Guard",
+          "say": "Yes, I'd have to agree with that... but we need more evidence!"
+        },
+        {
+          "say": "You prove to the guard [the murderer] did not use poison on the [their spot]."
+        },
+        {
+          "by": "Guard",
+          "say": "Excellent work - have you considered a career as a detective? But I'm afraid it's still not quite enough..."
+        },
+        {
+          "say": "You match [the murderer]'s finger prints with those on the dagger found in the body of Lord Sinclair."
+        },
+        {
+          "by": "Guard",
+          "say": "Yes. There's no doubt about it. It must have been [the murderer] who killed his/her father. All of the guards must congratulate you on your excellent work in helping us to solve this case."
+        },
+        {
+          "by": "Guard",
+          "say": "We don't have many murders here in RuneScape and I'm afraid we wouldn't have been able to solve it by ourselves. We will hold him/her here under house arrest until such time as we bring him/her to trial."
+        },
+        {
+          "by": "Guard",
+          "say": "You have our gratitude, and I'm sure the rest of the family's as well, in helping to apprehend the murderer. I'll just take the evidence from you now."
+        },
+        {
+          "say": "You hand over all the evidence."
+        },
+        {
+          "by": "Guard",
+          "say": "Please accept this reward from the family!"
+        }
+      ],
       "npc": "murderguard",
       "stage": "1"
     }

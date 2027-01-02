@@ -36,19 +36,116 @@
   "steps": [
     {
       "title": "Talk to Caroline",
-      "text": "Talk to Caroline in Witchaven. She tells you her husband and son have stopped writing from the fishing platform. Choose \"I suppose so, how do I get there?\" and she sends you to her friend Holgart, who has a boat.",
+      "text": "Talk to Caroline in Witchaven and pick:",
+      "options": [
+        "I suppose so, how do I get there?"
+      ],
+      "after": "She sends you to her friend Holgart.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Caroline",
+          "say": "Is there any chance you could help me?"
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Caroline",
+          "say": "It's my husband, he works on a fishing platform. Once a month he takes our son, Kennith, out with him."
+        },
+        {
+          "by": "Caroline",
+          "say": "They usually write to me regularly, but I've heard nothing all week. It's very strange."
+        },
+        {
+          "by": "you",
+          "say": "Maybe the post was lost!"
+        },
+        {
+          "by": "Caroline",
+          "say": "Maybe, but no-one's heard from the other fishermen on the platform. Their families are becoming quite concerned."
+        },
+        {
+          "by": "Caroline",
+          "say": "Is there any chance you could visit the platform and find out what's going on?"
+        },
+        {
+          "by": "you",
+          "say": "I suppose so, how do I get there?"
+        },
+        {
+          "by": "Caroline",
+          "say": "That's very good of you traveller. My friend Holgart will take you there."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll go and see if they're ok."
+        },
+        {
+          "by": "Caroline",
+          "say": "I'll reward you for your time. It'll give me peace of mind to know Kennith and my husband, Kent, are safe."
+        }
+      ],
       "npc": "caroline",
       "stage": "0"
     },
     {
       "title": "Ask Holgart for a ride",
-      "text": "Talk to Holgart by his row boat nearby in Witchaven. His boat is full of holes and he needs swamp paste to fix it: swamp tar mixed with flour and heated over a fire.",
+      "text": "Talk to Holgart by his row boat in Witchaven. His boat is full of holes and he needs swamp paste.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Holgart",
+          "say": "Hello m'hearty."
+        },
+        {
+          "by": "you",
+          "say": "I would like a ride on your boat to the fishing platform."
+        },
+        {
+          "by": "Holgart",
+          "say": "I'm afraid it isn't sea worthy, it's full of holes. To fill the holes I'll need some swamp paste."
+        },
+        {
+          "by": "you",
+          "say": "Swamp paste?"
+        },
+        {
+          "by": "Holgart",
+          "say": "Yes, swamp tar mixed with flour and heated over a fire."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find swamp tar?"
+        },
+        {
+          "by": "Holgart",
+          "say": "Unfortunately the only supply of swamp tar is in the swamps below Lumbridge. It's too far for an old man like me to travel."
+        },
+        {
+          "by": "Holgart",
+          "say": "If you make me some swamp paste I'll give you a ride in my boat."
+        },
+        {
+          "by": "you",
+          "say": "I'll see what I can do."
+        }
+      ],
       "npc": "holgartland",
       "stage": "1"
     },
     {
       "title": "Make swamp paste",
-      "text": "Use the swamp tar on the pot of flour to make raw swamp paste (you get the empty pot back). Then use the raw swamp paste on a fire to warm it; it thickens into swamp paste. It must be a fire: a range will not do.",
+      "text": "Use the swamp tar on a pot of flour to make raw swamp paste. Then use it on a fire to warm it into swamp paste.",
+      "warn": "It must be a fire: a range will not warm it.",
       "stage": "1-2",
       "at": [
         2648,
@@ -58,37 +155,225 @@
     },
     {
       "title": "Give Holgart the paste",
-      "text": "Talk to Holgart again with the swamp paste. He patches his boat with it. Choose \"Okay, lets do it.\" to be rowed out to the fishing platform straight away, or talk to him again later and choose \"Will you take me there?\"",
+      "text": "Talk to Holgart again with the swamp paste. He patches his boat. Pick:",
+      "options": [
+        "Okay, lets do it."
+      ],
+      "after": "He rows you out to the fishing platform.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Holgart."
+        },
+        {
+          "by": "Holgart",
+          "say": "Hello m'hearty. Did you manage to make some swamp paste?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have some here."
+        },
+        {
+          "by": "Holgart",
+          "say": "Superb, this looks great."
+        },
+        {
+          "say": "Holgart smears the paste over the under side of his boat."
+        },
+        {
+          "by": "Holgart",
+          "say": "That's the job done, now we can go. Jump aboard!"
+        },
+        {
+          "by": "you",
+          "say": "Okay, lets do it."
+        },
+        {
+          "say": "You arrive at the fishing platform."
+        }
+      ],
       "npc": "holgartland",
       "stage": "2-3"
     },
     {
       "title": "Find Kennith",
-      "text": "On the platform, climb the ladder to the upper level. Kennith is hiding behind a wall there. Talk to him through the wall: he says the fishermen tried to throw him and his father into the sea, and his father went for help days ago.",
+      "text": "Climb the ladder to the platform's upper level. Kennith is hiding behind a wall; talk to him through it.",
+      "after": "His father went for help days ago.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Are you okay young one?"
+        },
+        {
+          "by": "Kennith",
+          "say": "No, I want my daddy!"
+        },
+        {
+          "by": "you",
+          "say": "Where is your father?"
+        },
+        {
+          "by": "Kennith",
+          "say": "He went to get help days ago."
+        },
+        {
+          "by": "Kennith",
+          "say": "The nasty fishermen tried to throw me and daddy into the sea. So he told me to hide here."
+        },
+        {
+          "by": "you",
+          "say": "That's good advice, you stay here and I'll go try and find your father."
+        }
+      ],
       "npc": "kennith",
       "stage": "3"
     },
     {
       "title": "Look for Kent",
-      "text": "Go back down and talk to Holgart on the platform. Tell him something strange is going on, and he rows you out to look for Kent.",
+      "text": "Go back down and talk to Holgart on the platform. He rows you out to look for Kent.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Holgart, something strange is going on here."
+        },
+        {
+          "by": "Holgart",
+          "say": "You're telling me, none of the sailors seem to remember who I am."
+        },
+        {
+          "by": "you",
+          "say": "Apparently Kennith's father left for help a couple of days ago."
+        },
+        {
+          "by": "Holgart",
+          "say": "That's a worry, no-one's heard from him on shore. Come on, we'd better go look for him."
+        },
+        {
+          "say": "You arrive on a small island."
+        }
+      ],
       "npc": "holgartplatform",
       "stage": "4"
     },
     {
       "title": "Talk to Kent",
-      "text": "You arrive on a small island. Talk to Kent. He explains that sea slugs hauled up with the catch have taken over the fishermen's minds, and asks you to get his boy off the platform. Before you leave he pulls a sea slug off the back of your neck.",
+      "text": "Talk to Kent on the island. He tells you about the sea slugs and asks you to get his boy off the platform.",
+      "after": "He pulls a sea slug off your neck.",
+      "dialogue": [
+        {
+          "by": "Kent",
+          "say": "Oh thank Saradomin! I thought I'd be left out here forever."
+        },
+        {
+          "by": "you",
+          "say": "Your wife sent me out to find you and your boy. Kennith's fine by the way, he's on the platform."
+        },
+        {
+          "by": "Kent",
+          "say": "I knew the row boat wasn't sea worthy. I couldn't risk bringing him along but you must get him off that platform."
+        },
+        {
+          "by": "you",
+          "say": "What's going on here?"
+        },
+        {
+          "by": "Kent",
+          "say": "Five days ago we pulled in a huge catch. As well as fish we caught small slug like creatures, hundreds of them."
+        },
+        {
+          "by": "Kent",
+          "say": "That's when the fishermen began to act strange."
+        },
+        {
+          "by": "Kent",
+          "say": "It was the sea slugs, they attach themselves to your body and somehow take over the mind of the carrier."
+        },
+        {
+          "by": "Kent",
+          "say": "I told Kennith to hide until I returned but I was washed up here."
+        },
+        {
+          "by": "Kent",
+          "say": "Please go back and get my boy, you can send help for me later."
+        },
+        {
+          "by": "Kent",
+          "say": "Traveller wait!"
+        },
+        {
+          "by": "Kent",
+          "say": "A few more minutes and that thing would have full control of your body."
+        },
+        {
+          "by": "you",
+          "say": "Yuck! Thanks Kent."
+        }
+      ],
       "npc": "kent",
       "stage": "5"
     },
     {
       "title": "Back to the platform and see Bailey",
-      "text": "Talk to Holgart on the island to be rowed back to the platform. Talk to Bailey, the cook on the ground floor of the platform. He has found that the slugs are scared of heat and gives you an unlit torch, but all the wood and flint on the platform is damp.",
+      "text": "Talk to Holgart on the island to row back. Then talk to Bailey, the cook on the platform's ground floor. He gives you an unlit torch.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "We'd better get back to the platform so we can see what's going on."
+        },
+        {
+          "by": "Holgart",
+          "say": "You're right. It all sounds pretty creepy."
+        },
+        {
+          "say": "You arrive at the fishing platform."
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Bailey",
+          "say": "Oh, thank the gods it's you. They've all gone mad I tell you, one of the fishermen tried to throw me into the sea!"
+        },
+        {
+          "by": "you",
+          "say": "They're all being controlled by the sea slugs."
+        },
+        {
+          "by": "Bailey",
+          "say": "I figured as much."
+        },
+        {
+          "by": "you",
+          "say": "I need to get Kennith off this platform, but I can't get past the fishermen."
+        },
+        {
+          "by": "Bailey",
+          "say": "The sea slugs are scared of heat, I figured that out when I tried to cook them."
+        },
+        {
+          "by": "Bailey",
+          "say": "Here."
+        },
+        {
+          "say": "Bailey gives you a torch."
+        },
+        {
+          "by": "Bailey",
+          "say": "I doubt the fishermen will come near you if you can get this torch lit."
+        },
+        {
+          "by": "Bailey",
+          "say": "The only problem is all the wood and flint are damp... I can't light a thing!"
+        }
+      ],
       "npc": "bailey",
       "stage": "6"
     },
     {
       "title": "Light the torch",
-      "text": "Pick up the broken glass and the damp sticks on the ground floor of the platform. Use the broken glass on the damp sticks to dry them in the sun. With the unlit torch in your inventory, choose to rub the dry sticks together. It may take a few tries; when they catch alight your torch is lit.",
+      "text": "Pick up the broken glass and damp sticks on the ground floor. Use the glass on the sticks to dry them, then rub the dry sticks together. It may take a few tries.",
+      "warn": "Light it here, after talking to Kent. Any boat trip puts a lit torch out.",
       "list": [
         "Broken glass",
         "Damp sticks",
@@ -116,25 +401,135 @@
     },
     {
       "title": "Talk to Kennith again",
-      "text": "With the lit torch in your inventory, climb the ladder; the fishermen are afraid of the torch and leave you alone. Talk to Kennith. He refuses to walk past the sea slugs to the boat, so you need another way to get him out.",
+      "text": "With the lit torch, climb the ladder; the fishermen keep away. Talk to Kennith. He is too scared to walk past the slugs.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Kennith, are you okay?"
+        },
+        {
+          "by": "Kennith",
+          "say": "No, I want my daddy."
+        },
+        {
+          "by": "you",
+          "say": "You'll be able to see him soon. First we need to get you back to land, come with me to the boat."
+        },
+        {
+          "by": "Kennith",
+          "say": "No!"
+        },
+        {
+          "by": "you",
+          "say": "What, why not?"
+        },
+        {
+          "by": "Kennith",
+          "say": "I'm scared of those nasty sea slugs. I won't go near them."
+        },
+        {
+          "by": "you",
+          "say": "Okay, you wait here and I'll go figure another way to get you out."
+        }
+      ],
       "npc": "kennith",
       "stage": "7"
     },
     {
       "title": "Kick the loose panel",
-      "text": "On the same upper floor, kick the loose panel in the wall. The rotten wood crumbles, leaving an opening big enough for Kennith. Talk to Kennith again and tell him about the opening; he asks how he will get downstairs.",
+      "text": "Kick the loose panel on the same floor to open the wall. Then talk to Kennith again.",
+      "after": "He asks how he will get downstairs.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Kennith, I've made an opening in the wall. You can come out through there."
+        },
+        {
+          "by": "Kennith",
+          "say": "Are there any sea slugs on the other side?"
+        },
+        {
+          "by": "you",
+          "say": "Not one."
+        },
+        {
+          "by": "Kennith",
+          "say": "How will I get downstairs?"
+        },
+        {
+          "by": "you",
+          "say": "I'll figure that out in a moment."
+        },
+        {
+          "by": "Kennith",
+          "say": "Ok, when you have I'll come out."
+        }
+      ],
       "loc": "loosepanel",
       "stage": "8-9"
     },
     {
       "title": "Lower Kennith with the crane",
-      "text": "Stand close to the fishing crane on the upper floor and rotate it. Kennith climbs out through the broken panel onto the net, and you swing him round and lower him to the row boat waiting below.",
+      "text": "Stand close to the fishing crane on the upper floor and rotate it. Kennith climbs onto the net and you lower him to the row boat.",
       "loc": "fishingcrane",
       "stage": "10"
     },
     {
       "title": "Return to Caroline",
-      "text": "Talk to Holgart on the platform; he has taken Kennith home and rows you back to Witchaven. Talk to Caroline for your reward.",
+      "text": "Talk to Holgart on the platform to row back to Witchaven. Then talk to Caroline for your reward.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Did you get the kid back to shore?"
+        },
+        {
+          "by": "Holgart",
+          "say": "Yes, he's safe and sound with his parents. Your turn to return to land now adventurer."
+        },
+        {
+          "by": "you",
+          "say": "Looking forward to it."
+        },
+        {
+          "say": "You arrive back on shore."
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Caroline",
+          "say": "Brave traveller, you've returned!"
+        },
+        {
+          "by": "Caroline",
+          "say": "Kennith told me about the strange goings-on at the platform. I had no idea it was so serious."
+        },
+        {
+          "by": "Caroline",
+          "say": "I could have lost my son and my husband if it wasn't for you."
+        },
+        {
+          "by": "you",
+          "say": "We found Kent stranded on an island."
+        },
+        {
+          "by": "Caroline",
+          "say": "Yes, Holgart told me and sent a rescue party out. Kent's back home now, resting with Kennith. I don't think he'll be doing any fishing for a while."
+        },
+        {
+          "by": "Caroline",
+          "say": "Here, take these Oyster pearls as a reward. They're worth quite a bit and can be used to make lethal crossbow bolts."
+        },
+        {
+          "by": "you",
+          "say": "Thanks!"
+        },
+        {
+          "by": "Caroline",
+          "say": "Thank you. Take care of yourself traveller."
+        }
+      ],
       "npc": "caroline",
       "stage": "11"
     }

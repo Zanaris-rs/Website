@@ -30,25 +30,210 @@
   "steps": [
     {
       "title": "Pry the secret out of the Warrior",
-      "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp. Choose \"What are you camped here for?\", then \"What makes you think it's out here?\", then \"If it's hidden how are you planning to find it?\", then \"Looks like you don't know either.\" He lets slip that they are looking for a leprechaun hiding in a tree nearby.",
+      "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp and pick:",
+      "options": [
+        "What are you camped here for?",
+        "What makes you think it's out here?",
+        "If it's hidden how are you planning to find it?",
+        "Looks like you don't know either."
+      ],
+      "after": "He lets slip that a leprechaun in a tree knows the way.",
+      "dialogue": [
+        {
+          "by": "Warrior",
+          "say": "Hello there traveller."
+        },
+        {
+          "by": "you",
+          "say": "What are you camped here for?"
+        },
+        {
+          "by": "Warrior",
+          "say": "We're looking for Zanaris...GAH! I mean we're not here for any particular reason at all."
+        },
+        {
+          "by": "you",
+          "say": "What makes you think it's out here?"
+        },
+        {
+          "by": "Warrior",
+          "say": "Don't you know of the legends that tell of the magical city, hidden in the swam... Uh, no, you're right, we're wasting our time here."
+        },
+        {
+          "by": "you",
+          "say": "If it's hidden how are you planning to find it?"
+        },
+        {
+          "by": "Warrior",
+          "say": "Well, we don't want to tell anyone else about that, because we don't want anyone else sharing in all that glory and treasure."
+        },
+        {
+          "by": "you",
+          "say": "Looks like you don't know either."
+        },
+        {
+          "by": "you",
+          "say": "Well, it looks to me like YOU don't know EITHER seeing as you're all just sat around here."
+        },
+        {
+          "by": "Warrior",
+          "say": "Of course we know! We just haven't found which tree the stupid leprechaun's hiding in yet!"
+        },
+        {
+          "by": "you",
+          "say": "Leprechaun?"
+        },
+        {
+          "by": "Warrior",
+          "say": "GAH! I didn't mean to tell you that! Look, just forget I said anything okay?"
+        },
+        {
+          "by": "you",
+          "say": "So a leprechaun knows where Zanaris is eh?"
+        },
+        {
+          "by": "Warrior",
+          "say": "Ye.. uh, no. No, not at all. And even if he did - which he doesn't - he DEFINITELY ISN'T hiding in some tree around here. Nope, definitely not. Honestly."
+        },
+        {
+          "by": "you",
+          "say": "Thanks for the help!"
+        },
+        {
+          "by": "Warrior",
+          "say": "Help? What help? I didn't help! Please don't say I did, I'll get in trouble!"
+        }
+      ],
       "npc": "warrioradventurerpg",
       "stage": "0"
     },
     {
       "title": "Catch the leprechaun",
-      "text": "Find the leprechaun's tree a short way north-west of the camp and try to chop it with an axe in your inventory. Shamus the leprechaun appears and runs off; talk to him. Choose \"I want to find Zanaris.\" (the game picks this for you) and either option after. He tells you the doorway of the shed in the middle of the swamp is a portal to Zanaris, but only if you carry a Dramen staff, and that there is a Dramen tree in a cave on Entrana.",
+      "text": "With an axe in your inventory, try to chop the tree a short way north-west of the camp. Shamus the leprechaun runs out. Talk to him and pick:",
+      "options": [
+        "How does it fit in a shed then?"
+      ],
+      "after": "He sends you to Entrana for a Dramen staff.",
+      "dialogue": [
+        {
+          "by": "Shamus",
+          "say": "Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?"
+        },
+        {
+          "by": "you",
+          "say": "I want to find Zanaris."
+        },
+        {
+          "by": "Shamus",
+          "say": "Zanaris is it now? Well well well... Yer'll be needing to be going to that funny little shed out there in the swamp, so you will."
+        },
+        {
+          "by": "you",
+          "say": "...but... I thought... Zanaris was a city...?"
+        },
+        {
+          "by": "Shamus",
+          "say": "Aye that it is!"
+        },
+        {
+          "by": "you",
+          "say": "How does it fit in a shed then?"
+        },
+        {
+          "by": "Shamus",
+          "say": "Ah yer stupid elephant! The city isn't IN the shed! The doorway to the shed is being a portal to Zanaris, so it is."
+        },
+        {
+          "by": "you",
+          "say": "So I just walk into the shed and end up in Zanaris then?"
+        },
+        {
+          "by": "Shamus",
+          "say": "Oh, was I fergetting to say? Yer need to be carrying a Dramenwood staff to be getting there! Otherwise Yer'll just be ending up in the shed."
+        },
+        {
+          "by": "you",
+          "say": "So where would I get a staff?"
+        },
+        {
+          "by": "Shamus",
+          "say": "Dramenwood staffs are crafted from branches of the Dramen tree, so they are. I hear there's a Dramen tree over on the island of Entrana in a cave"
+        },
+        {
+          "by": "Shamus",
+          "say": "or some such. There would probably be a good place for an elephant like yer to be starting looking I reckon."
+        },
+        {
+          "by": "Shamus",
+          "say": "The monks are running a ship from Port Sarim to Entrana, I hear too. Now leave me alone yer elephant!"
+        },
+        {
+          "say": "The leprechaun magically disappears."
+        }
+      ],
       "loc": "leprechauntree",
       "stage": "1"
     },
     {
       "title": "Sail to Entrana",
-      "text": "Bank every weapon, piece of armour, axe and pickaxe you have. Talk to a Monk of Entrana at Port Sarim docks and choose \"Yes, okay, I'm ready to go.\" They search you and refuse if you carry anything forbidden.",
+      "text": "Bring a knife and food. Talk to a Monk of Entrana on the Port Sarim docks and pick:",
+      "warn": "Bank every weapon, piece of armour, axe and pickaxe first, magic staffs, capes and gloves included. The monk searches you and will not take you otherwise.",
+      "options": [
+        "Yes, okay, I'm ready to go."
+      ],
+      "dialogue": [
+        {
+          "by": "Monk of Entrana",
+          "say": "Do you seek passage to holy Entrana? If so, you must leave your weaponry and armour behind. This is Saradomin's will."
+        },
+        {
+          "by": "you",
+          "say": "Yes, okay, I'm ready to go."
+        },
+        {
+          "by": "Monk of Entrana",
+          "say": "Very well. One moment please."
+        },
+        {
+          "say": "The monk quickly searches you."
+        },
+        {
+          "by": "Monk of Entrana",
+          "say": "All is satisfactory. You may board the boat now."
+        },
+        {
+          "say": "The ship arrives at Entrana."
+        }
+      ],
       "npc": "shipmonk",
       "stage": "2"
     },
     {
       "title": "Go down into the Entrana dungeon",
-      "text": "Go to the ladder on Entrana where the Cave monk stands and climb down it. He warns you the ladder only goes one way; choose \"Well that is a risk I will have to take.\" Climbing down drains most of your Prayer points.",
+      "text": "Climb down the ladder on Entrana where the Cave monk stands. He stops you first; pick:",
+      "warn": "The ladder only goes down. The only way out is a door to the deep Wilderness, so carry nothing you cannot afford to lose.",
+      "options": [
+        "Well that is a risk I will have to take."
+      ],
+      "after": "Climbing down drains most of your Prayer points.",
+      "dialogue": [
+        {
+          "by": "Cave monk",
+          "say": "Be careful going in there! You are unarmed, and there is much evilness lurking down there! The evilness seems to block off our contact with our gods,"
+        },
+        {
+          "by": "Cave monk",
+          "say": "so our prayers seem to have less effect down there. Oh, also, you won't be able to come back this way -  This ladder only goes one way!"
+        },
+        {
+          "by": "Cave monk",
+          "say": "The only exit from the caves below is a portal which leads only to the deepest wilderness!"
+        },
+        {
+          "by": "you",
+          "say": "Well that is a risk I will have to take."
+        }
+      ],
       "loc": "entranaladdertop",
       "stage": "2"
     },
@@ -60,25 +245,32 @@
     },
     {
       "title": "Defeat the Tree spirit",
-      "text": "Find the Dramen tree deep in the dungeon and try to chop it. A Tree spirit appears and attacks, saying \"You must defeat me before touching the tree!\" Kill it. When it dies you are told you can now chop the tree.",
+      "text": "Find the Dramen tree deep in the dungeon and try to chop it (Woodcutting 36). A level 101 Tree spirit appears and attacks. Kill it.",
+      "dialogue": [
+        {
+          "say": "With the Tree Spirit defeated you can now chop the tree."
+        }
+      ],
       "loc": "dramentree",
       "stage": "2"
     },
     {
       "title": "Cut a branch and make the staff",
-      "text": "Chop the Dramen tree to cut a Dramen branch. You can cut more than one if you want spares. Use the knife on the branch to carve it into a Dramen staff.",
+      "text": "Chop the Dramen tree for a Dramen branch; cut spares if you like. Use the knife on a branch to carve a Dramen staff (Crafting 31).",
       "loc": "dramentree",
       "stage": "3-4"
     },
     {
       "title": "Leave the dungeon",
-      "text": "The ladder cannot be climbed back up. Use the magic door in the dungeon to leave; it takes you to the deep Wilderness, so walk or teleport back south at once.",
+      "text": "Go through the magic door in the dungeon. It is the only way out.",
+      "warn": "The door leaves you in the deep Wilderness, where other players can attack you. Head south straight away.",
       "loc": "zanarismagicdoor",
       "stage": "5"
     },
     {
       "title": "Enter Zanaris",
-      "text": "Go to the shed in the middle of Lumbridge Swamp. Wield the Dramen staff and go through the shed door. The world shimmers and you arrive in Zanaris; the quest is complete.",
+      "text": "Wield the Dramen staff and go through the door of the shed in the middle of Lumbridge Swamp. You arrive in Zanaris and the quest is complete.",
+      "warn": "The staff must be wielded, not just carried, or you only end up in the shed.",
       "loc": "zanarisdoor",
       "stage": "5"
     }

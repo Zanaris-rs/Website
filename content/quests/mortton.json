@@ -92,29 +92,75 @@
   "steps": [
     {
       "title": "Find and read the diary",
-      "text": "In Herbi Flax's house on the south-west side of Mort'ton, search the shelf to find the Diary of Herbi Flax, and search the table next to it for some herbs (two unidentified tarromin and a rogue's purse). Read the diary right through to the last page; the quest starts when you turn to it. The diary describes serum 207: water, tarromin and ashes (which Herbi calls 'fyrneght').",
+      "text": "In Herbi Flax's house in south-west Mort'ton, search the shelf for his diary and the table for herbs. Read the diary to the last page.",
+      "after": "The quest starts when you turn to the last page.",
+      "dialogue": [
+        {
+          "say": "You find an interesting looking book on the shelf."
+        },
+        {
+          "say": "You find a selection of herbs."
+        },
+        {
+          "say": "~ Diary of Herbi Flax ~ You prepare to read the book."
+        }
+      ],
       "loc": "shades_experimentshelf",
       "stage": "0"
     },
     {
       "title": "Make serum 207",
-      "text": "Identify a tarromin and add it to a vial of water, then add ashes (or add the ashes to the water first and then the tarromin). This makes serum 207 and needs Herblore 15. You cannot make it until you have read the whole diary.",
+      "text": "Identify a tarromin and add it to a vial of water, then add ashes. This makes serum 207 (Herblore 15).",
+      "warn": "Read the whole diary first, or you cannot make it.",
       "stage": "5",
       "anywhere": true
     },
     {
       "title": "Cure Razmire and accept his task",
-      "text": "Razmire Keelgan, in his shop in the middle of town, is afflicted and talks nonsense. Use serum 207 on him and he recovers for about two minutes. Ask him about the shadow creatures, or whether there is anything worth doing, and agree to kill five shades for him. If he relapses, use the serum again.",
-      "list": [
+      "text": "Razmire Keelgan, in his shop in the middle of town, is afflicted. Use serum 207 on him and pick:",
+      "warn": "The serum wears off after about two minutes. Use it again if he relapses.",
+      "options": [
         "What are all these shadow creatures?",
         "Yes, I'll dispatch those dark and evil creatures."
+      ],
+      "after": "He wants five shades killed and their remains.",
+      "dialogue": [
+        {
+          "by": "Razmire Keelgan",
+          "say": "Ah, excellent, you've made your own serum and it seems to work well! Many thanks for using the Serum on me! But beware, I may start to change back soon!"
+        },
+        {
+          "by": "you",
+          "say": "What are all these shadow creatures?"
+        },
+        {
+          "by": "you",
+          "say": "What are all these shadowy creatures?"
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "Those disgusting entities are the filth that have ruined my life. They're the restless spirits of the dead who jealously guard their burial treasure yet feed on the life force of the living."
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "I've heard that they jealously guard their tomb treasure and that it's worth plundering. I need you to kill five shades and bring me their remains so that I can conduct some experiments. Will you do it?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll dispatch those dark and evil creatures."
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "Great, that's what I wanted to hear. When you've done it, bring back all the remains, I want to inspect them."
+        }
       ],
       "npc": "razmire_keelgan_afflicted",
       "stage": "10"
     },
     {
       "title": "Kill five Loar Shades",
-      "text": "Kill five Loar Shades around Mort'ton and pick up the Loar remains each one drops. Keep all five.",
+      "text": "Kill five Loar Shades around Mort'ton and pick up the Loar remains each one drops.",
+      "warn": "Keep all five remains: Razmire takes two, Ulsquire one, and you burn one.",
       "npc": "shade_level1",
       "stage": "15-35",
       "at": [
@@ -125,7 +171,33 @@
     },
     {
       "title": "Bring the remains to Razmire",
-      "text": "Use serum on Razmire if needed and tell him you have killed the shades. He takes two Loar remains and opens his general store and building store to you. He suggests showing the remains to Ulsquire.",
+      "text": "Use serum on Razmire if needed and talk to him with the five remains.",
+      "after": "He takes two and opens his shops to you.",
+      "dialogue": [
+        {
+          "by": "Razmire Keelgan",
+          "say": "Ah, it's you, how's it going?"
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "Hey, have you killed the five shades yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have actually!"
+        },
+        {
+          "say": "Razmire takes two Shade remains."
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "Great, I'll experiment on these! I think that Ulsquire might be keen to see some shade remains, if you take some over to him, he can possibly give you some extra information about them."
+        },
+        {
+          "by": "Razmire Keelgan",
+          "say": "Now that you've slayed some of those nasty shades, I feel motivated to help you out, I can trade with you now if you like."
+        }
+      ],
       "npc": "razmire_keelgan",
       "stage": "40",
       "at": [
@@ -136,16 +208,93 @@
     },
     {
       "title": "Show the remains to Ulsquire",
-      "text": "Ulsquire Shauncy, the town's priest and teacher, lives a short way south-east of Razmire and is afflicted too, so use serum on him. Tell him Razmire sent you; he takes one Loar remains to study.",
+      "text": "Ulsquire Shauncy, the priest, lives a short way south-east of Razmire and is afflicted too. Use serum on him.",
+      "after": "He takes one Loar remains to study.",
+      "dialogue": [
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Ah, excellent, you've made your own serum and it seems to work well! Many thanks for using the Serum on me! But beware, I may start to change back soon!"
+        },
+        {
+          "by": "you",
+          "say": "Razmire said to come and talk to you."
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Oh yes, well, that's very nice."
+        },
+        {
+          "by": "you",
+          "say": "I just slayed 5 shades for Razmire, he said you might be interested in seeing some shade remains?"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Oh yes, that would be interesting!"
+        },
+        {
+          "say": "You show the shade remains to the priest. He wanders off to study the bones."
+        }
+      ],
       "npc": "ulsquire_shauncy_afflicted",
       "stage": "45"
     },
     {
       "title": "Ask Ulsquire about the temple",
-      "text": "Talk to Ulsquire again and ask about the temple. He tells you it is the ruined pagan temple of Flaemtaer, north of the town, and that rebuilding it needs limestone bricks, swamp paste and wooden planks, all sold by Razmire. Asking what he found out about the remains explains the plan: a holy cremation on a funeral pyre, using logs treated with sacred oil.",
-      "list": [
+      "text": "Talk to Ulsquire again and pick:",
+      "options": [
         "What can you tell me about that temple?",
-        "What did you find out about the remains."
+        "What did you find out about the remains?"
+      ],
+      "after": "Rebuild the temple of Flaemtaer with Razmire's materials.",
+      "dialogue": [
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Ah, hello again, what can I do for you now?"
+        },
+        {
+          "by": "you",
+          "say": "What can you tell me about that temple?"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Hmm, interesting question. It is an ancient pagan temple referred to as Flaemtaer. I've studied it quite a lot, one day I hope to be able to rebuild it, who knows what ancient power it could unleash?"
+        },
+        {
+          "by": "you",
+          "say": "How can you rebuild a totally destroyed temple?"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "I couldn't do it alone, I'd need a few expert artisans to help with the construction. I'd also need a good supply of limestone bricks, swamp paste and wooden planks. Thankfully Razmire stocks all these items. (Sigh)"
+        },
+        {
+          "by": "you",
+          "say": "What did you find out about the remains."
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "The shade remains are made of a strange substance which I've not come across before. I believe we should put these tormented spirits to rest."
+        },
+        {
+          "by": "you",
+          "say": "How do we do that? You can't even bury the remains!"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Quite right...I was thinking that a holy cremation would do the trick, but the funeral pyres need specially prepared 'pyre logs' - normal logs that have been treated with 'sacred oil' to give it a nice holy touch."
+        },
+        {
+          "by": "you",
+          "say": "How would I make some sacred oil?"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "You won't! It's a pagan secret lost a long time ago. Normally I would try to bless some commonly found vegetable oil, but I'm so weak from this illness that I know I just won't be able to do it."
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Huh! I used to joke with Herbi Flax that if 'Flaemtaer temple' was still standing, we could practice some ancient pagan rituals and incite the sacred flame! Huh, I'm not surprised that he never took me seriously!"
+        }
       ],
       "npc": "ulsquire_shauncy",
       "stage": "47",
@@ -157,13 +306,15 @@
     },
     {
       "title": "Rebuild the temple",
-      "text": "Buy materials from Razmire's building store and a hammer from his general store. Go to the temple north of the town and repair the walls: each set of one wooden plank, one limestone brick and five swamp paste in your inventory goes into your resource pool, and each repair uses some of it. Keep repairing until every one of the fifteen walls is fully rebuilt; you are then told you may light the holy fire altar. Shades gather at the temple and knock walls down, so kill them as they come; killing shades inside the temple also raises its sanctity.",
+      "text": "Buy planks, limestone bricks, swamp paste and a hammer from Razmire. Repair all fifteen walls of the temple north of town, killing the shades that attack.",
+      "after": "You may then light the holy fire altar.",
       "loc": "templefire_altar_nofire_broken",
       "stage": "50-55"
     },
     {
       "title": "Light the sacred flame",
-      "text": "Use a tinderbox on the fire altar in the middle of the temple. The temple needs at least 10% sanctity, which you build up by repairing walls and killing shades there; it drains away over time. It may take a few tries to light.",
+      "text": "Use a tinderbox on the fire altar in the middle of the temple. It may take a few tries.",
+      "warn": "The temple needs at least 10% sanctity, and it drains over time.",
       "loc": "templefire_altar_nofire",
       "stage": "60",
       "at": [
@@ -174,9 +325,43 @@
     },
     {
       "title": "Make sacred oil",
-      "text": "If you need olive oil, ask Ulsquire what to do when the temple is built and he gives you a free Olive oil(3) the first time; Razmire also sells it. Use the olive oil on the lit altar (at least 10% sanctity) to turn it into sacred oil.",
-      "list": [
+      "text": "Use olive oil on the lit altar to make sacred oil. For a free Olive oil(3), use serum on Ulsquire and pick:",
+      "warn": "The flame needs at least 10% sanctity.",
+      "options": [
         "What should I do when the temple is built?"
+      ],
+      "dialogue": [
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Ah, hello again, what can I do for you now?"
+        },
+        {
+          "by": "you",
+          "say": "Hello there, I've started repairing the temple."
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "That's great, carry on the good work. I'm sure that the temple is the key to unlocking a better life for all of us in Mort'ton."
+        },
+        {
+          "by": "you",
+          "say": "What should I do when the temple is built?"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "I've researched this much, it seems that the temple was dedicated to the worship of elemental flame or fire. The sacred flame was said to be very holy and was used somehow to sanctify oil for use in cremations."
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "The pagans believed that sacred oil sanctified the cremation ceremony and thus helped the deceased pass onto the next life, and it helped the logs to burn! In case there's any truth in the story, have this!"
+        },
+        {
+          "say": "Ulsquire gives you some olive oil."
+        },
+        {
+          "by": "you",
+          "say": "Thanks!"
+        }
       ],
       "loc": "templefire_altar",
       "stage": "60",
@@ -188,19 +373,34 @@
     },
     {
       "title": "Make pyre logs",
-      "text": "Use the sacred oil on ordinary logs. It takes two doses and turns them into pyre logs.",
+      "text": "Use the sacred oil on ordinary logs. Two doses turn them into pyre logs.",
       "stage": "65",
       "anywhere": true
     },
     {
       "title": "Cremate a shade",
-      "text": "Go to one of the funeral pyres around the edges of Mort'ton. Use the pyre logs on the pyre (Firemaking 5), use a Loar remains on the logs, then light the pyre with your tinderbox. The shade's spirit is released and leaves you a reward.",
+      "text": "At a funeral pyre on the edge of Mort'ton, add the pyre logs, then a Loar remains, then light it with a tinderbox.",
+      "after": "The shade's spirit is released and leaves a reward.",
       "loc": "temple_pyre",
       "stage": "70-75"
     },
     {
       "title": "Tell Ulsquire",
-      "text": "Use serum on Ulsquire if needed and tell him you have put a shade's spirit to rest.",
+      "text": "Use serum on Ulsquire if needed and tell him you have laid a shade to rest.",
+      "dialogue": [
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Ah, hello again, what can I do for you now?"
+        },
+        {
+          "by": "you",
+          "say": "I've put the Shade's spirit to rest!"
+        },
+        {
+          "by": "Ulsquire Shauncy",
+          "say": "Great! Well done my friend!"
+        }
+      ],
       "npc": "ulsquire_shauncy",
       "stage": "80",
       "at": [

@@ -87,13 +87,241 @@
   "steps": [
     {
       "title": "Talk to Timfraku",
-      "text": "Talk to Timfraku. Pick any answer to \"Who dares set foot in my hut?\"; the title you choose is what he calls you for the rest of the quest. Then choose \"Trufitus sent me.\" (this only appears if you have finished Jungle Potion) and tell him the news. Pick any of the next options, then choose \"Yes\" to start Tai Bwo Wannai Trio.",
+      "text": "Talk to Timfraku in his hut in Tai Bwo Wannai. Pick any title; he calls you by it from then on. Pick:",
+      "options": [
+        "I am a roving adventurer.",
+        "Trufitus sent me.",
+        "Your gratitude is all I deserve.",
+        "Yes"
+      ],
+      "after": "He asks you to bring his three sons home.",
+      "dialogue": [
+        {
+          "by": "Timfraku",
+          "say": "I am the Chief of Tai Bwo Wannai Village! Who dares set foot in my hut?"
+        },
+        {
+          "by": "you",
+          "say": "I am a roving adventurer."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Well then adventurer, you would do better to rove elsewhere."
+        },
+        {
+          "by": "you",
+          "say": "Trufitus sent me."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Trufitus Shakaya? What news does he send?"
+        },
+        {
+          "by": "you",
+          "say": "Trufitus has communed with the gods. Your village was never cursed and your people are free to return."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Bwana, do you speak the truth?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I helped Trufitus gather ingredients for a commune potion."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Then it must be true."
+        },
+        {
+          "by": "Timfraku",
+          "say": "I cannot thank you enough for what you have done so far."
+        },
+        {
+          "by": "you",
+          "say": "Your gratitude is all I deserve."
+        },
+        {
+          "by": "Timfraku",
+          "say": "No, Bwana, you deserve much more."
+        },
+        {
+          "by": "Timfraku",
+          "say": "I now ask you to do one last thing for our village."
+        },
+        {
+          "by": "you",
+          "say": "And what is that?"
+        },
+        {
+          "by": "Timfraku",
+          "say": "I ask you to deliver the good news to my three sons Tamayu, Tinsay & Tiadeche, and then return them to the village."
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll do it."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Thank you very much. I shall reward you greatly if you succeed."
+        },
+        {
+          "by": "you",
+          "say": "If I succeed? How hard can it be?"
+        },
+        {
+          "by": "Timfraku",
+          "say": "We shall see, Bwana."
+        }
+      ],
       "npc": "tbwt_timfraku",
       "stage": "0-2"
     },
     {
       "title": "Meet the three sons",
-      "text": "Find each son and give him the news: Tamayu hunts in the jungle south-east of the village, Tinsay sits in the far south-west of Karamja, and Tiadeche fishes on the east coast. Tamayu will not return until he has slain the Shaikahan, Tinsay wants materials to \"repair the tribal statue\", starting with banana in Karamjan rum, and Tiadeche will not return until he has caught a Karambwan. The tasks depend on each other, so do them in the order below.",
+      "text": "Give each son the news: Tamayu in the jungle south-east of the village, Tinsay in the far south-west, Tiadeche on the east coast.",
+      "after": "Each sets a task first. Do them in the order below.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Tamayu, first son of Timfraku!"
+        },
+        {
+          "by": "Tamayu",
+          "say": "I am."
+        },
+        {
+          "by": "you",
+          "say": "Tamayu, I bring good news. Trufitus has communed with the gods -  your village is once again safe."
+        },
+        {
+          "by": "you",
+          "say": "Your father requests that you return to the village."
+        },
+        {
+          "by": "Tamayu",
+          "say": "Then know this, stranger."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I vow upon the blood of my fallen kin that I shall not set foot in that godforsaken village till I have slain the Shaikahan."
+        },
+        {
+          "by": "you",
+          "say": "You could slay it after we return to the village."
+        },
+        {
+          "by": "Tamayu",
+          "say": "No! Your pitiful whining tires me. Now let me prepare."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Braaar! Tinsay's the name!"
+        },
+        {
+          "by": "you",
+          "say": "Tinsay, I bring good news. Trufitus has communed with the gods -  your village is once again safe."
+        },
+        {
+          "by": "you",
+          "say": "Your father requests that you return to the village."
+        },
+        {
+          "by": "Tinsay",
+          "say": "I will return only once I have repaired the tribal statue. Bones!!"
+        },
+        {
+          "by": "you",
+          "say": "Where is the tribal statue?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Just near my father's hut."
+        },
+        {
+          "by": "you",
+          "say": "But that's in the village!"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I know."
+        },
+        {
+          "by": "you",
+          "say": "So what are you doing here?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I'm ... er ... collecting materials to repair the statue with."
+        },
+        {
+          "by": "you",
+          "say": "And I suppose you want me to fetch them for you?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Good idea! Yes!"
+        },
+        {
+          "by": "you",
+          "say": "You mean you were just sitting here waiting for people to bring you things you need?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Yes..."
+        },
+        {
+          "by": "you",
+          "say": "And you don't see anything wrong with that?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "No..."
+        },
+        {
+          "by": "you",
+          "say": "Right ... what do you need?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Hmm ... I think I need banana in Karamjan rum."
+        },
+        {
+          "by": "you",
+          "say": "I see. And you're going to use this to repair the statue?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "But of course! Bwahaha!"
+        },
+        {
+          "by": "you",
+          "say": "... I'll be back later."
+        },
+        {
+          "by": "you",
+          "say": "Are you Tiadeche?"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I am."
+        },
+        {
+          "by": "you",
+          "say": "Tiadeche, I bring good news. Trufitus has communed with the gods -  your village is once again safe."
+        },
+        {
+          "by": "you",
+          "say": "Your father requests that you return to the village."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I will return only when I have caught a Karambwan."
+        }
+      ],
       "list": [
         "Tamayu: slay the Shaikahan",
         "Tinsay: banana in Karamjan rum",
@@ -129,19 +357,180 @@
     },
     {
       "title": "Give Tinsay the banana in rum",
-      "text": "Use a knife on a banana to slice it, then use the sliced banana on Karamjan rum. (A whole banana stuffed in the bottle is no good: Tinsay says it is blocking the neck.) Use the sliced banana in Karamjan rum on Tinsay, or answer \"Yes.\" when he asks if you have it. He drinks it and asks for a seaweed in monkey skin sandwich next. Leave that for later; you can't get monkey skin yet.",
+      "text": "Slice a banana with a knife and add it to Karamjan rum. Use the sliced banana in Karamjan rum on Tinsay.",
+      "warn": "Slice the banana first: a whole banana stuffed in the bottle blocks its neck and Tinsay refuses it.",
+      "after": "He wants a seaweed in monkey skin sandwich next. Leave that for later.",
+      "dialogue": [
+        {
+          "say": "You hand Tinsay the sliced bananas in Karamjan rum."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Yes ... that's it! Hits just the spot!"
+        },
+        {
+          "by": "you",
+          "say": "What? I thought you needed that for tribal statue repair!"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I did!"
+        },
+        {
+          "by": "you",
+          "say": "Can we return to the village now?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Not yet. I need one more thing..."
+        },
+        {
+          "by": "you",
+          "say": "What is it?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I'm thinking..."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Seaweed ... Yes - a seaweed sandwich will do the trick."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Aha! A seaweed in monkey skin sandwich!"
+        },
+        {
+          "by": "you",
+          "say": "Is this really necessary?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Yes. Essential."
+        },
+        {
+          "by": "you",
+          "say": "I'll be back later."
+        }
+      ],
       "npc": "tbwt_tinsay",
       "stage": "3"
     },
     {
       "title": "Win over Lubufu",
-      "text": "Talk to Lubufu, the old fisherman on the coast just south of Brimhaven. He tells you to go away; pick any option. Wait a few seconds (if you talk to him straight away he just shoos you off again), then talk to him again and choose \"Talk about him...\", then \"How old are you?\", then \"I could help collect the bait.\", then \"You sound like you could do with the help.\" He reveals that Karambwan feed only on Karambwanji, which shoal in the Holy Lake south of Tai Bwo Wannai, and asks for 20.",
+      "text": "Talk to Lubufu on the coast south of Brimhaven and pick any reply. Wait a few seconds, then talk to him again. Pick:",
+      "options": [
+        "I wasn't going anywhere...",
+        "Talk about him...",
+        "How old are you?",
+        "I could help collect the bait.",
+        "You sound like you could do with the help."
+      ],
+      "after": "He wants 20 Karambwanji from the Holy Lake.",
+      "dialogue": [
+        {
+          "by": "Lubufu",
+          "say": "Watch where you're going, young whippersnapper!"
+        },
+        {
+          "by": "you",
+          "say": "I wasn't going anywhere..."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Well then go away from here!"
+        },
+        {
+          "by": "Lubufu",
+          "say": "You again! I thought I told you to go away!"
+        },
+        {
+          "by": "you",
+          "say": "You did. I came back."
+        },
+        {
+          "by": "Lubufu",
+          "say": "So I see. What would a fool like you want with me?"
+        },
+        {
+          "by": "you",
+          "say": "Talk about him..."
+        },
+        {
+          "by": "you",
+          "say": "How old are you?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "An order of magnitude older than you! What an impudent question! Collecting bait has become hard enough at this age as it is without having to endure the chiding of you young people!"
+        },
+        {
+          "by": "you",
+          "say": "I could help collect the bait."
+        },
+        {
+          "by": "Lubufu",
+          "say": "And why would you help me?"
+        },
+        {
+          "by": "you",
+          "say": "You sound like you could do with the help."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Well perhaps you're right. It's nigh time I could do with some help after all."
+        },
+        {
+          "by": "Lubufu",
+          "say": "I have a fair amount of bait left over since last time I collected some, but I will be needing more shortly."
+        },
+        {
+          "by": "you",
+          "say": "Ok. Where can I find the bait? I don't even know what it is!"
+        },
+        {
+          "by": "Lubufu",
+          "say": "Patience. I have kept the nature of the Karambwan a closely guarded secret. There is nobody alive who knows more about them than I do. Furthermore, there is nobody alive who even knows how they feed."
+        },
+        {
+          "by": "Lubufu",
+          "say": "You must therefore understand that what I am about to tell you is given in complete trust, and that you are to tell nobody else."
+        },
+        {
+          "by": "you",
+          "say": "I understand."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Very well. The Karambwan are a form of octopus native to our island of Karamja. They feed solely on Karambwanji, a brightly coloured fish which also inhabits the coastal waters surrounding the island."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Karambwanji congregate in coastal shoals near the Holy Lake. You will find it easiest to fish for them there."
+        },
+        {
+          "by": "you",
+          "say": "Where is the Holy Lake?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "Just to the south of Tai Bwo Wannai Village. I'm sure you've met the locals already."
+        },
+        {
+          "by": "you",
+          "say": "And what do I use to fish for the bait?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "Any small net will do. Return here as soon as you have caught 20 Karambwanji."
+        }
+      ],
       "npc": "tbwt_lubufu",
       "stage": "3"
     },
     {
       "title": "Net Karambwanji",
-      "text": "Fish with a small fishing net at the Karambwanji shoals in the Holy Lake, south of Tai Bwo Wannai. Catch at least 23: 20 for Lubufu, one to bait a vessel and at least one for paste. Some casts bring up shrimps instead.",
+      "text": "Fish the Karambwanji shoals in the Holy Lake with a small fishing net. Catch at least 23: 20 for Lubufu, the rest for bait and paste.",
       "stage": "3",
       "at": [
         2801,
@@ -151,19 +540,250 @@
     },
     {
       "title": "Become Lubufu's apprentice",
-      "text": "Give Lubufu 20 raw Karambwanji; you can hand them over a few at a time. Then keep talking to him and ask three questions from his list, for example \"What is a Karambwan?\", \"What do you do with your Karambwan?\" and \"What does Karambwan taste like?\" After the third he asks you to be his apprentice. Choose \"Yes!\" He teaches you to fish for Karambwan and gives you a Karambwan vessel.",
+      "text": "Give Lubufu 20 raw Karambwanji. Then ask him three questions, one each time you talk. Pick:",
+      "options": [
+        "What is a Karambwan?",
+        "What do you do with your Karambwan?",
+        "What does Karambwan taste like?",
+        "Yes!"
+      ],
+      "after": "He teaches you Karambwan fishing and gives you a vessel.",
+      "dialogue": [
+        {
+          "by": "Lubufu",
+          "say": "Have you retrieved the Karambwanji yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have some here."
+        },
+        {
+          "say": "You hand Lubufu 20 raw Karambwanji."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Thank you! This should tide me over for the next month."
+        },
+        {
+          "by": "you",
+          "say": "What is a Karambwan?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "A species of octopus native to the island which I and I alone know how to catch."
+        },
+        {
+          "by": "Lubufu",
+          "say": "You should really ought to know that by now."
+        },
+        {
+          "by": "you",
+          "say": "What do you do with your Karambwan?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "I eat what I need and sell the rest to the Shrimp and Parrot restaurant."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Before you ask, the Shrimp and Parrot is just north of here, in Brimhaven."
+        },
+        {
+          "by": "you",
+          "say": "What does Karambwan taste like?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "That depends entirely on how it is cooked..."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "Novicely cooked Karambwan is often poisonous to large mammals such as humans. If you buy some and cook it, be careful."
+        },
+        {
+          "by": "Lubufu",
+          "say": "My, you're keen aren't you?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "How would you feel about becoming my apprentice?"
+        },
+        {
+          "by": "you",
+          "say": "That's a slight change in attitude..."
+        },
+        {
+          "by": "Lubufu",
+          "say": "As much as I need to protect the secret, I should not carry it to the grave."
+        },
+        {
+          "by": "Lubufu",
+          "say": "You seem a trustworthy type of person. Do you want to train as my apprentice?"
+        },
+        {
+          "by": "you",
+          "say": "Yes!"
+        },
+        {
+          "by": "Lubufu",
+          "say": "I'm glad to hear it. I'm sure the secrets of the Karambwan will be safe with you."
+        },
+        {
+          "say": "Lubufu teaches you a new fishing technique."
+        },
+        {
+          "by": "Lubufu",
+          "say": "In our language, Karambwan literally means 'Friend of Karamja.' As a friend of mine I will now show you how to fish for them."
+        },
+        {
+          "by": "Lubufu",
+          "say": "There are two aspects to fishing for Karambwan. Firstly, you must have the correct bait. Secondly, you must have the correct equipment."
+        },
+        {
+          "by": "Lubufu",
+          "say": "You already know of the Karambwanji, which shoal in the Holy Lake to the south. As I have explained, the Karambwan feed only on the Karambwanji, which are therefore the perfect bait."
+        },
+        {
+          "by": "you",
+          "say": "But what kind of equipment do you use?"
+        },
+        {
+          "by": "Lubufu",
+          "say": "It is futile to attempt to catch Karambwan with something as basic as a net. They are too strong and vicious to be caught in such a fashion."
+        },
+        {
+          "by": "Lubufu",
+          "say": "I have spent many years designing a specially shaped vessel, into which Karambwan may pass but from which they may not return."
+        },
+        {
+          "by": "Lubufu",
+          "say": "If this vessel is loaded with Karambwanji, and then repeatedly lowered into a Karambwan shoal, then you should shortly find a Karambwan octopus trapped inside."
+        },
+        {
+          "by": "Lubufu",
+          "say": "I will now give you a Karambwan fishing vessel with which you can practise. Make sure you do not lose it. Under no circumstance may you give or show this to anybody. Do you understand?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I understand."
+        },
+        {
+          "say": "Lubufu hands you a Karambwan vessel."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Feel free to practise on my fishing spot."
+        }
+      ],
       "npc": "tbwt_lubufu",
       "stage": "3"
     },
     {
       "title": "Help Tiadeche catch a Karambwan",
-      "text": "Use a raw Karambwanji on the Karambwan vessel to bait it, then use the baited vessel on Tiadeche. He catches a Karambwan and offers you his first catch; choose \"Yes\". He then asks you to take a Karambwan vessel to his brother Tinsay so that Tinsay can write crafting instructions, but he keeps yours.",
+      "text": "Bait the Karambwan vessel with a raw Karambwanji and use it on Tiadeche. Pick:",
+      "options": [
+        "Yes"
+      ],
+      "after": "He keeps the vessel and sends you to Tinsay.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Tiadeche, instead of using your net, try using this vessel."
+        },
+        {
+          "say": "You hand over the Karambwan vessel to Tiadeche."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "What is it?"
+        },
+        {
+          "by": "you",
+          "say": "It has been specially constructed to catch Karambwan. Once they enter it, they cannot return.."
+        },
+        {
+          "by": "you",
+          "say": "Also, it has been loaded with Karambwanji. The Karambwan will not be able to resist this bait."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "As you say, Bwana."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Bwana! I cannot believe my eyes!"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I, Tiadeche, who would never amount to anything, have managed to trap a Karambwan!"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Let me offer to you my first catch as a sign of gratitude."
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "say": "Tiadeche hands you his first catch!"
+        },
+        {
+          "by": "you",
+          "say": "Your father would be proud."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Hmph ... my father would not care."
+        },
+        {
+          "by": "you",
+          "say": "Speaking of your father, can we make way to the village? He awaits your return."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I cannot return just yet. We witness the change of a turning tide. The secrets of the Karambwan are to be unlocked!"
+        },
+        {
+          "by": "you",
+          "say": "..."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Before I return, I must ask you to do one thing."
+        },
+        {
+          "by": "you",
+          "say": "And that is?"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Take a Karambwan vessel to my brother Tinsay. He is the academic amongst us. Tell him I have asked him to study it so that we may craft more of its type."
+        },
+        {
+          "by": "you",
+          "say": "Can I have the vessel back then?"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I need this to practice with. Why don't you craft another one?"
+        },
+        {
+          "by": "you",
+          "say": "I ... never mind."
+        }
+      ],
       "npc": "tbwt_tiadeche",
       "stage": "3"
     },
     {
       "title": "Make a Karambwan-poisoned spear",
-      "text": "Cook the raw Karambwan on a fire or range. Until the quest is finished you can only cook it poorly, which is what you want. Use a pestle and mortar on the poorly cooked Karambwan to make poisonous Karambwan paste, then use the paste on your iron (or better) spear.",
+      "text": "Cook the raw Karambwan; before the quest ends it only cooks poorly, which is what you want. Grind it into paste and put it on an iron or better spear.",
+      "warn": "You are given only one raw Karambwan. If it burns, you must catch another yourself, which needs 65 Fishing.",
       "stage": "3",
       "at": [
         2789,
@@ -173,25 +793,233 @@
     },
     {
       "title": "Go on a hunt, then prepare Tamayu",
-      "text": "Talk to Tamayu and choose \"When will you succeed?\", then \"Yes\", to follow him on a hunt. He fails, and afterwards tells you what is wrong. Only after you have watched a hunt will he accept spears and potions. Then use the Karambwan-poisoned spear on Tamayu, and use Agility potions on him until he has drunk four doses. He needs all three: a spear better than bronze, Karambwan poison on it, and four doses of Agility potion.",
+      "text": "Watch Tamayu hunt first. Then use your poisoned spear on him and give him four doses of Agility potion. Pick:",
+      "options": [
+        "When will you succeed?",
+        "Yes"
+      ],
+      "after": "He fails the first hunt and says what is wrong.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "When will you succeed?"
+        },
+        {
+          "by": "Tamayu",
+          "say": "When the gods bless me with success. You may join me on my next hunt, but you may not take part."
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Lead the way."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I simply cannot match the Shaikahan's agility!"
+        },
+        {
+          "by": "Tamayu",
+          "say": "I cannot do enough damage with this spear..."
+        },
+        {
+          "by": "Tamayu",
+          "say": "... and  it seems to be healing too quickly!"
+        },
+        {
+          "by": "you",
+          "say": "Tamayu, try using this weapon."
+        },
+        {
+          "say": "You hand the spear to Tamayu."
+        },
+        {
+          "by": "Tamayu",
+          "say": "Thank you Bwana. Now I must prepare for my next hunt."
+        },
+        {
+          "by": "you",
+          "say": "I've noticed you commenting on the Shaikahan's agility. Try drinking this potion."
+        },
+        {
+          "say": "You hand over the agility potion to Tamayu."
+        },
+        {
+          "by": "Tamayu",
+          "say": "Thank you Bwana. Now I must prepare for my next hunt."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I feel agile enough to finally match the Shaikahan!"
+        }
+      ],
       "npc": "tbwt_tamayu",
       "stage": "3"
     },
     {
       "title": "Watch Tamayu slay the Shaikahan",
-      "text": "Talk to Tamayu again and choose \"Take me on your next hunt for the Shaikahan\". With the right spear and enough Agility potion, he kills the Shaikahan this time. Talk to him afterwards; he agrees to return to the village.",
+      "text": "Talk to Tamayu and go on another hunt. This time he kills the Shaikahan. Talk to him afterwards. Pick:",
+      "options": [
+        "Take me on your next hunt for the Shaikahan"
+      ],
+      "after": "He agrees to return to the village.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Take me on your next hunt for the Shaikahan."
+        },
+        {
+          "by": "Tamayu",
+          "say": "Very well, but you must not interfere."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I did it! I, Tamayu, first son of Timfraku, did slay the Shaikahan!"
+        },
+        {
+          "by": "Tamayu",
+          "say": "The deaths of my kin have been avenged. You are my witness."
+        },
+        {
+          "by": "you",
+          "say": "Worry not - I am your witness. Shall we return to the village now?"
+        },
+        {
+          "by": "Tamayu",
+          "say": "Yes. Go on ahead without me. I have further matters to attend to here."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I will meet you in the village once you have helped my brothers and spoken to my father."
+        }
+      ],
       "npc": "tbwt_tamayu",
       "stage": "3"
     },
     {
       "title": "Make the seaweed sandwich",
-      "text": "Kill a monkey with Ranged or Magic to get a monkey corpse. Use the corpse on Tamayu and he skins it for you, now that you have helped him. Use seaweed on the monkey skin to make a seaweed in monkey skin sandwich, and use it on Tinsay. He eats it and then asks for burnt Jogre bones marinated in Karambwanji.",
+      "text": "Kill a monkey with Ranged or Magic and use the corpse on Tamayu to have it skinned. Wrap seaweed in the skin and use it on Tinsay.",
+      "after": "He wants burnt Jogre bones marinated in Karambwanji next.",
+      "dialogue": [
+        {
+          "by": "Tamayu",
+          "say": "Let me guess - you want me to skin that monkey. Very well: I shall, since you have assisted me."
+        },
+        {
+          "say": "You hand over the monkey corpse to Tamayu."
+        },
+        {
+          "say": "Tamayu hands you some monkey skin and bones."
+        },
+        {
+          "say": "You hand Tinsay the seaweed in monkey skin sandwich."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Yes ... perfect! You really do not understand how necessary that was."
+        },
+        {
+          "by": "you",
+          "say": "Can we go now?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Erm..."
+        },
+        {
+          "by": "you",
+          "say": "..."
+        },
+        {
+          "by": "Tinsay",
+          "say": "..."
+        },
+        {
+          "by": "you",
+          "say": "..."
+        },
+        {
+          "by": "Tinsay",
+          "say": "..."
+        },
+        {
+          "by": "you",
+          "say": "Say something!"
+        },
+        {
+          "by": "Tinsay",
+          "say": "No!"
+        },
+        {
+          "by": "you",
+          "say": "Does that mean you're not coming or not saying anything?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I'm not coming."
+        },
+        {
+          "by": "you",
+          "say": "Why?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "I need one more thing... I need ... Jogre bones ..."
+        },
+        {
+          "by": "you",
+          "say": "Jogre bones? Why do you keep-"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Yes ... burnt Jogre bones."
+        },
+        {
+          "by": "you",
+          "say": "... burnt Jogre bones?? How am I-"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Indeed. Burnt Jogre bones marinated in... Marinated in..."
+        },
+        {
+          "by": "you",
+          "say": "Marinated???"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Marinated in Karambwanji!"
+        },
+        {
+          "by": "you",
+          "say": "..."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Mmm ... Yes ... That will be good ..."
+        },
+        {
+          "by": "you",
+          "say": "You're just going to eat it, aren't you?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "No! Burnt Jogre bones marinated in Karambwanji are in fact essential in the trade of tribal statue repair!"
+        },
+        {
+          "by": "you",
+          "say": "I'll be back ... eventually."
+        }
+      ],
       "npc": "tbwt_tinsay",
       "stage": "3"
     },
     {
       "title": "Make the marinated Jogre bones",
-      "text": "Kill a Jogre for Jogre bones. Burn them: use a tinderbox on them (Firemaking 30; you light them on the ground and pick up the burnt bones after the fire goes out), use them on a furnace, or cast Superheat Item on them. Grind a raw Karambwanji with a pestle and mortar to make raw Karambwanji paste and use it on the burnt Jogre bones. Then cook them on a fire or range (Cooking 30). Use raw paste: cooked Karambwanji paste explodes in the fire.",
+      "text": "Kill a Jogre for its bones and burn them. Cover them in raw Karambwanji paste, then cook them (Cooking 30).",
+      "warn": "Use raw paste, not cooked: cooked Karambwanji paste explodes in the fire.",
       "list": [
         "Burn the Jogre bones",
         "Grind a raw Karambwanji into paste",
@@ -220,31 +1048,328 @@
     },
     {
       "title": "Give Tinsay the bones",
-      "text": "Use the burnt Jogre bones marinated in Karambwanji on Tinsay, or answer \"Yes.\" when he asks for them. His craving satisfied, he agrees to return to the village.",
+      "text": "Use the burnt Jogre bones marinated in Karambwanji on Tinsay.",
+      "after": "He agrees to return to the village.",
+      "dialogue": [
+        {
+          "say": "You hand Tinsay the burnt Jogre bones marinated in Karambwanji."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Finally! A near lifetime of craving satisfied!"
+        },
+        {
+          "by": "you",
+          "say": "I assume you're now able to repair the statue..."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Perfectly able, my friend, thanks to your ministrations!"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Probably best you don't go cooking any more Karambwanji from now on, they can be a bit volatile!"
+        },
+        {
+          "by": "you",
+          "say": "Will you return to the village now?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Must I ... ?"
+        },
+        {
+          "by": "you",
+          "say": "I insist - and so does your father."
+        },
+        {
+          "by": "Tinsay",
+          "say": "He will not be pleased with me..."
+        },
+        {
+          "by": "you",
+          "say": "Why?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "It's complicated - we don't really talk about it."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Very well. I will meet you in the village once you have helped my brothers and spoken to my father."
+        }
+      ],
       "npc": "tbwt_tinsay",
       "stage": "3"
     },
     {
       "title": "Get the crafting manual",
-      "text": "Tiadeche kept your vessel, so talk to Lubufu and choose \"Actually, I've lost my Karambwan vessel.\" (this option only appears if you have no vessel). Lubufu gives you another. Use it on Tinsay and he sketches a Karambwan vessel crafting manual, keeping the vessel.",
+      "text": "Ask Lubufu for a new vessel, then use it on Tinsay. He sketches a crafting manual. Pick:",
+      "warn": "Lubufu only offers a new vessel while you carry none.",
+      "options": [
+        "Actually, I've lost my Karambwan vessel.",
+        "... a shark ate it!"
+      ],
+      "dialogue": [
+        {
+          "by": "Lubufu",
+          "say": "How fares my apprentice?"
+        },
+        {
+          "by": "you",
+          "say": "Actually, I've lost my Karambwan vessel."
+        },
+        {
+          "by": "Lubufu",
+          "say": "You did what!? I hope nobody else has seen it..."
+        },
+        {
+          "by": "you",
+          "say": "Don't worry - nobody will find it..."
+        },
+        {
+          "by": "you",
+          "say": "... a shark ate it!"
+        },
+        {
+          "by": "Lubufu",
+          "say": "Well you'd better hope for your sake that this shark is never caught!"
+        },
+        {
+          "by": "Lubufu",
+          "say": "In the meantime, you can practise with this."
+        },
+        {
+          "say": "Lubufu hands you a Karambwan vessel."
+        },
+        {
+          "by": "you",
+          "say": "Thank you so much."
+        },
+        {
+          "by": "Lubufu",
+          "say": "Don't mention it. I mean that."
+        },
+        {
+          "by": "you",
+          "say": "Your brother Tiadeche has sent me. He asks you to study this vessel and produce crafting instructions."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Very well - hand it over."
+        },
+        {
+          "say": "You hand over the Karambwan vessel to Tinsay."
+        },
+        {
+          "say": "Tinsay hands you a Karambwan vessel crafting manual."
+        },
+        {
+          "by": "Tinsay",
+          "say": "I hope that's what he wanted."
+        }
+      ],
       "npc": "tbwt_tinsay",
       "stage": "3"
     },
     {
       "title": "Give Tiadeche the manual",
-      "text": "Give the crafting manual to Tiadeche. He agrees to return to the village once you have helped his brothers.",
+      "text": "Talk to Tiadeche and hand over the crafting manual.",
+      "after": "He agrees to return to the village.",
+      "dialogue": [
+        {
+          "by": "Tiadeche",
+          "say": "Have you taken the Karambwan vessel to Tinsay?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Did you ask for crafting instructions as I said?"
+        },
+        {
+          "by": "you",
+          "say": "Yes. He gave me this."
+        },
+        {
+          "say": "You hand over the crafting manual to Tiadeche."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Thank you so much. You cannot understand what all of this means to me and our people."
+        },
+        {
+          "by": "you",
+          "say": "Will you return to the village now?"
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Yes. I will do as I promised."
+        },
+        {
+          "by": "you",
+          "say": "I am glad to hear this. Let us go."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Not yet. I will stay here a while to catch more Karambwan."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I will meet you in the village once you have helped my brothers and spoken to my father."
+        }
+      ],
       "npc": "tbwt_tiadeche",
       "stage": "3"
     },
     {
       "title": "Return to Timfraku",
-      "text": "With all three sons helped, talk to Timfraku. Pick any answer; he gives you 2000 coins and the quest is complete.",
+      "text": "Talk to Timfraku. Any reply will do: he gives you 2000 coins and the quest is complete. Pick:",
+      "options": [
+        "Eternal gratitude accepted."
+      ],
+      "dialogue": [
+        {
+          "by": "Timfraku",
+          "say": "My sons have returned to the village!"
+        },
+        {
+          "by": "Timfraku",
+          "say": "Roving adventurer, please accept my eternal gratitude!"
+        },
+        {
+          "by": "you",
+          "say": "Eternal gratitude accepted."
+        },
+        {
+          "by": "Timfraku",
+          "say": "Very good. The spirits of my family will watch over you. And now, I would that you also accept a small token of my appreciation."
+        },
+        {
+          "say": "Timfraku hands you a big stack of gold coins."
+        },
+        {
+          "by": "Timfraku",
+          "say": "You should go and see my sons in the village. I think they have something for you."
+        }
+      ],
       "npc": "tbwt_timfraku",
       "stage": "4-5"
     },
     {
       "title": "Collect the sons' rewards",
-      "text": "After the quest, talk to Tamayu, Tinsay and Tiadeche, who are now back in Tai Bwo Wannai. Each trains you and gives you a reward.",
+      "text": "Talk to Tamayu, Tinsay and Tiadeche, now back in Tai Bwo Wannai. Each trains you and gives a reward.",
+      "dialogue": [
+        {
+          "by": "Tamayu",
+          "say": "Welcome back to Tai Bwo Wannai, stranger."
+        },
+        {
+          "by": "you",
+          "say": "I no longer feel a stranger here."
+        },
+        {
+          "by": "Tamayu",
+          "say": "And neither do we, thanks to you. My father has requested I give you something of value."
+        },
+        {
+          "by": "Tamayu",
+          "say": "I have not much of worth to give, apart from my fighting technique."
+        },
+        {
+          "say": "Tamayu trains you in fighting technique."
+        },
+        {
+          "by": "you",
+          "say": "Thanks."
+        },
+        {
+          "by": "Tamayu",
+          "say": "This is the one thing I can give. My family have honoured me with this spear. But the honour is truly yours."
+        },
+        {
+          "say": "Tamayu hands you some kind of spear."
+        },
+        {
+          "by": "Tamayu",
+          "say": "Take care, Bwana."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Braaar! Your meals are truly excellent, Bwana..."
+        },
+        {
+          "by": "you",
+          "say": "I'm glad to hear it."
+        },
+        {
+          "by": "Tinsay",
+          "say": "... but there are some areas which could use some ... improvement."
+        },
+        {
+          "by": "you",
+          "say": "Such as?"
+        },
+        {
+          "by": "Tinsay",
+          "say": "Let me show you."
+        },
+        {
+          "say": "Tinsay trains you in cooking technique."
+        },
+        {
+          "by": "you",
+          "say": "Thanks."
+        },
+        {
+          "by": "Tinsay",
+          "say": "Oh, and before you go: I finally got around to repairing that statue. You might want to take a look. ... Jogre bones!"
+        },
+        {
+          "by": "you",
+          "say": "Ok..."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Hello, Bwana! We three have finally returned to the village!"
+        },
+        {
+          "by": "you",
+          "say": "So I see."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I wish to reward you in return for helping me."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "I have been attempting to cook the Karambwan. As we all know, they are poisonous if not cooked properly."
+        },
+        {
+          "by": "you",
+          "say": "Yes. It's how I, or rather Tamayu, killed the Shaikahan."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Indeed. I have determined precisely how long to cook them for so that they are edible."
+        },
+        {
+          "say": "Tiadeche trains you in fishing technique."
+        },
+        {
+          "say": "You gain knowledge of how to properly cook Karambwan."
+        },
+        {
+          "by": "Tiadeche",
+          "say": "Thanks to you, Lubufu's Karambwan monopoly is over. If you ever need some, then come to me and not the store in Brimhaven."
+        },
+        {
+          "by": "you",
+          "say": "Thanks."
+        }
+      ],
       "stage": "6",
       "places": [
         {

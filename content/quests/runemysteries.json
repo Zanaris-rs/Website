@@ -13,37 +13,324 @@
   "steps": [
     {
       "title": "Ask the Duke for a quest",
-      "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle and pick \"Have you any quests for me?\" He shows you a strange talisman. Pick \"Sure, no problem.\" and he hands you an Air talisman to take to the head wizard at the Wizards' Tower, south-west of Lumbridge.",
+      "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle and pick:",
+      "options": [
+        "Have you any quests for me?",
+        "Sure, no problem."
+      ],
+      "after": "He hands you an Air talisman for the head wizard.",
+      "dialogue": [
+        {
+          "by": "Duke Horacio",
+          "say": "Greetings. Welcome to my castle."
+        },
+        {
+          "by": "you",
+          "say": "Have you any quests for me?"
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "Well, it's not really a quest but I recently discovered this strange talisman."
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "It seems to be mystical and I have never seen anything like it before. Would you take it to the head wizard at"
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "the Wizards' Tower for me? It's just south-west of here and should not take you very long at all. I would be awfully grateful."
+        },
+        {
+          "by": "you",
+          "say": "Sure, no problem."
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "Thank you very much, stranger. I am sure the head wizard will reward you for such an interesting find."
+        },
+        {
+          "say": "The Duke hands you an air talisman."
+        }
+      ],
       "npc": "duke_of_lumbridge",
       "stage": "0"
     },
     {
       "title": "Give the talisman to Sedridor",
-      "text": "Go to the Wizards' Tower and climb down to the cellar, where Sedridor is searching the ruins of the old tower. Talk to him and pick \"I'm looking for the head wizard.\", then \"Ok, here you are.\" (If you pick \"No, I'll only give it to the head wizard.\" he proves who he is and you hand it over anyway.) You must have the Air talisman with you.",
+      "text": "Go south-west to the Wizards' Tower and climb down to the cellar. Talk to Sedridor and pick:",
+      "warn": "Bring the Air talisman. Without it he sends you away to find it.",
+      "options": [
+        "I'm looking for the head wizard.",
+        "Ok, here you are."
+      ],
+      "after": "You hand over the talisman.",
+      "dialogue": [
+        {
+          "by": "Sedridor",
+          "say": "Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for the head wizard."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Oh you are, are you? And just why would you be doing that?"
+        },
+        {
+          "by": "you",
+          "say": "The Duke of Lumbridge sent me to find him. I have this weird talisman he found. He said the head wizard would be very interested in it."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Did he now? HmmmMMMMMmmmmm. Well that IS interesting. Hand it over then adventurer, let me see what all the hubbub about it is. Just some amulet I'll wager."
+        },
+        {
+          "by": "you",
+          "say": "Ok, here you are."
+        },
+        {
+          "say": "You hand the Talisman to the wizard."
+        }
+      ],
       "npc": "head_wizard",
       "stage": "1"
     },
     {
       "title": "Agree to carry the research package",
-      "text": "Sedridor is amazed by the talisman and asks you to take his research to the owner of the rune shop in Varrock. Pick \"Yes, certainly.\" and he gives you a Research package. If you pick \"No, I'm busy.\" just talk to him again later to get the same offer.",
+      "text": "Sedridor goes straight on to ask you to take his research to Aubury's rune shop in Varrock. Pick:",
+      "options": [
+        "Yes, certainly."
+      ],
+      "after": "He gives you a Research package.",
+      "dialogue": [
+        {
+          "by": "Sedridor",
+          "say": "Wow! This is... incredible!"
+        },
+        {
+          "by": "Sedridor",
+          "say": "Th-this talisman you brought me...! It is the last piece of the puzzle, I think! Finally! The legacy of our ancestors... it will return to us once more!"
+        },
+        {
+          "by": "Sedridor",
+          "say": "I need time to study this, [your name]. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which"
+        },
+        {
+          "by": "Sedridor",
+          "say": "is located North East of here, there is a certain shop that sells magical runes. I have in this package all of the research I have done relating to the Rune Stones, and"
+        },
+        {
+          "by": "Sedridor",
+          "say": "require somebody to take them to the shopkeeper so that he may share my research and offer me his insights. Do this thing for me, and bring back what he gives you,"
+        },
+        {
+          "by": "Sedridor",
+          "say": "and if my suspicions are correct. I will let you into the knowledge of one of the greatest secrets this world has ever known! A secret so powerful that it destroyed the"
+        },
+        {
+          "by": "Sedridor",
+          "say": "original Wizards' Tower all of those centuries ago! My research, combined with this mysterious talisman... I cannot believe the answer to the mysteries is so close now!"
+        },
+        {
+          "by": "Sedridor",
+          "say": "Do this thing for me [your name]. Be rewarded in a way you can never imagine."
+        },
+        {
+          "by": "you",
+          "say": "Yes, certainly."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Take this package, and head directly North from here, through Draynor village, until you reach the Barbarian Village. Then head East from there until you reach Varrock."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Once in Varrock, take this package to the owner of the rune shop. His name is Aubury. You may find it helpful to ask one of Varrock's citizens for directions,"
+        },
+        {
+          "by": "Sedridor",
+          "say": "as Varrock can be a confusing place for the first time visitor. He will give you a special item - bring it back to me, and I shall show you the mystery of the runes..."
+        },
+        {
+          "say": "The head wizard gives you a package."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Best of luck with your quest, [your name]."
+        }
+      ],
       "npc": "head_wizard",
       "stage": "2"
     },
     {
       "title": "Deliver the package to Aubury",
-      "text": "Take the Research package to Aubury in his rune shop in south-east Varrock. Talk to him and pick \"I have been sent here with a package for you.\" (or use the package on him). He hands it over, looks at it, and asks you to talk to him again in a moment.",
+      "text": "Go to Aubury's rune shop in south-east Varrock and use the Research package on him.",
+      "after": "He asks you to talk to him again in a moment.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have been sent here with a package for you. It's from the head wizard at the Wizards' Tower."
+        },
+        {
+          "by": "Aubury",
+          "say": "Really? But... surely he can't have..? Please, let me have it, it must be extremely important for him to have sent a stranger."
+        },
+        {
+          "say": "You hand Aubury the research package."
+        },
+        {
+          "by": "Aubury",
+          "say": "This... is incredible. Please, give me a few moments to quickly look over this, and then talk to me again."
+        }
+      ],
       "npc": "aubury",
       "stage": "3"
     },
     {
       "title": "Collect Aubury's notes",
-      "text": "Talk to Aubury again. He gives you his Research notes to take back to the head wizard.",
+      "text": "Talk to Aubury again. He gives you his Research notes for the head wizard.",
+      "dialogue": [
+        {
+          "by": "Aubury",
+          "say": "My gratitude to you adventurer for bringing me these research notes. I notice that you brought the head wizard a special talisman that was the key to our finally unlocking the puzzle."
+        },
+        {
+          "by": "Aubury",
+          "say": "Combined with the information I had already already collated regarding the Rune Essence, I think we have finally unlocked the power to"
+        },
+        {
+          "by": "Aubury",
+          "say": "...no. I am getting ahead of myself. Please take this summary of my research back to the head wizard at the Wizards' Tower. I trust his judgement on whether to let you in on our little secret or not."
+        },
+        {
+          "say": "Aubury gives you his research notes."
+        }
+      ],
       "npc": "aubury",
       "stage": "4"
     },
     {
       "title": "Return the notes to Sedridor",
-      "text": "Go back down to Sedridor in the cellar of the Wizards' Tower and talk to him (or use the notes on him) with the Research notes in your inventory. He explains the secret of the Rune Essence and the elemental altars, takes the notes and gives you back the Air talisman. The quest is complete.",
+      "text": "Go back down to Sedridor in the Wizards' Tower cellar and talk to him. He tells you the secret of the Rune Essence and returns the Air talisman.",
+      "warn": "Carry the notes in your inventory. If they are in the bank, he sends you to fetch them.",
+      "dialogue": [
+        {
+          "by": "Sedridor",
+          "say": "Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?"
+        },
+        {
+          "by": "Sedridor",
+          "say": "Ah, [your name]. How goes your quest? Have you delivered the research notes to my friend Aubury yet?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have. He gave me some research notes to pass on to you."
+        },
+        {
+          "by": "Sedridor",
+          "say": "May I have his notes then?"
+        },
+        {
+          "by": "you",
+          "say": "Sure. I have them here."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Well, before you hand them over to me, as you have been nothing but truthful with me to this point, and I admire that in an adventurer, I will let you into the secret of our research."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Now as you may or may not know, many centuries ago, the wizards at this Tower learnt the secret of creating Rune Stones, which allowed us to cast Magic very easily."
+        },
+        {
+          "by": "Sedridor",
+          "say": "When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from old days,"
+        },
+        {
+          "by": "Sedridor",
+          "say": "I came upon a scroll, almost destroyed, that detailed a magical rock deep in the icefields of the North, closed off from access by anything other than magical means."
+        },
+        {
+          "by": "Sedridor",
+          "say": "This rock was called the 'Rune Essence' by the magicians who studied its powers. Apparently, by simply breaking a chunk from it, a Rune Stone could be fashioned very quickly and easily at certain"
+        },
+        {
+          "by": "Sedridor",
+          "say": "elemental altars that were scattered across the land back then. Now, this is an interesting little piece of history, but not much use to us as modern wizards without access to the Rune Essence,"
+        },
+        {
+          "by": "Sedridor",
+          "say": "or these elemental altars. This is where you and Aubury come into this story. A few weeks back, Aubury discovered in a standard delivery of runes to his store, a parchment detailing a"
+        },
+        {
+          "by": "Sedridor",
+          "say": "teleportation spell that he had never come across before. To his shock, when cast it took him to a strange rock he had never encountered before... yet that felt strangely familiar..."
+        },
+        {
+          "by": "Sedridor",
+          "say": "As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell I saw the importance of his find,"
+        },
+        {
+          "by": "Sedridor",
+          "say": "for if we could but find the elemental altars spoken of in the ancient texts, we would once more be able to create runes as our ancestors had done! It would be the saviour of the wizards' art!"
+        },
+        {
+          "by": "you",
+          "say": "I'm still not sure how I fit into this little story of yours..."
+        },
+        {
+          "by": "Sedridor",
+          "say": "You haven't guessed? This talisman you brought me... it is the key to the elemental altar of air! When you hold it next, it will direct you towards"
+        },
+        {
+          "by": "Sedridor",
+          "say": "the entrance to the long forgotten Air Altar! By bringing pieces of the Rune Essence to the Air Temple, you will be able to fashion your own Air Runes!"
+        },
+        {
+          "by": "Sedridor",
+          "say": "And this is not all! By finding other talismans similar to this one, you will eventually be able to craft every rune that is available on this world! Just"
+        },
+        {
+          "by": "Sedridor",
+          "say": "as our ancestors did! I cannot stress enough what a find this is! Now, due to the risks involved of letting this mighty power fall into the wrong hands"
+        },
+        {
+          "by": "Sedridor",
+          "say": "I will keep the teleport skill to the Rune Essence a closely guarded secret, shared only by myself and those Magic users around the world whom I trust enough to keep it."
+        },
+        {
+          "by": "Sedridor",
+          "say": "This means that if any evil power should discover the talismans required to enter the elemental temples, we will be able to prevent their access to the Rune Essence and prevent"
+        },
+        {
+          "by": "Sedridor",
+          "say": "tragedy befalling this world. I know not where the temples are located, nor do I know where the talismans have been scattered to in this land, but I now"
+        },
+        {
+          "by": "Sedridor",
+          "say": "return your Air Talisman to you. Find the Air Temple, and you will be able to charge your Rune Essences to become Air Runes at will. Any time"
+        },
+        {
+          "by": "Sedridor",
+          "say": "you wish to visit the Rune Essence, speak to me or Aubury and we will open a portal to that mystical place for you to visit."
+        },
+        {
+          "by": "you",
+          "say": "So only you and Aubury know the teleport spell to the Rune Essence?"
+        },
+        {
+          "by": "Sedridor",
+          "say": "No... there are others... whom I will tell of your authorisation to visit that place. When you speak to them, they will know you, and grant you access to that place when asked."
+        },
+        {
+          "by": "Sedridor",
+          "say": "Use the Air Talisman to locate the air temple, and use any further talismans you find to locate the other missing elemental temples. Now... my research notes please?"
+        },
+        {
+          "say": "You hand the head wizard the research notes. He hands you back the Air Talisman."
+        }
+      ],
       "npc": "head_wizard",
       "stage": "5"
     }

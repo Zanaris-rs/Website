@@ -297,6 +297,8 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/quests$/, kind: "quests", keep: ["q", "show"], canon: plain("/quests") },
   // A quest's id is the quest tab's component: `cook`, `troll_love`.
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}`, key: m[1] }) },
+  // A quest told as a story: the key is `<id>/story`.
+  { test: /^\/quests\/([a-z][a-z0-9_]{0,40})\/story$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}/story`, key: `${m[1]}/story` }) },
   { test: /^\/hiscores\/records$/, kind: "records", keep: ["duration", "category"], canon: plain("/hiscores/records") },
   { test: /^\/hiscores$/, kind: "hiscores", keep: ["profile", "category", "name", "username", "rank"], canon: plain("/hiscores") },
   // The news. A post's slug is its file's (`lib/news/parse.ts`), and `page`

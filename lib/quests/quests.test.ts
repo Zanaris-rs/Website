@@ -1,9 +1,9 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { CONTENT_SHA, QUESTS, TOTAL_POINTS, chainOf, needsText, parseQuestFilter, questById, questsHref, scriptLink, searchQuests, spotText, unlocks } from "./quests";
+import { CONTENT_SHA, QUESTS, TOTAL_POINTS, chainOf, needsText, parseQuestFilter, questById, questsHref, scriptLink, searchQuests, spotText, unlocks, type QuestText } from "./quests";
 
 const GUIDES = path.join(__dirname, "../../content/quests");
 
@@ -87,5 +87,42 @@ describe("script links", () => {
   it("links a file at the checked commit, and a line when given", () => {
     expect(scriptLink("scripts/quests/quest_cook/scripts/cook.rs2")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/quests/quest_cook/scripts/cook.rs2`);
     expect(scriptLink("scripts/a b.rs2:40")).toBe(`https://github.com/Zanaris-rs/Content/blob/${CONTENT_SHA}/scripts/a%20b.rs2#L40`);
+  });
+});
+
+describe("the steps' words", () => {
+  const text = (id: string) => JSON.parse(readFileSync(path.join(__dirname, "../../public/quest-text", `${id}.json`), "utf8")) as QuestText;
+
+  it("keeps each step short, with its picks listed rather than quoted", () => {
+    const long = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s, i) => (s.text.split(/\s+/).length > 45 ? [`${q.id}#${i + 1}`] : [])));
+    expect(long).toEqual([]);
+    const quoted = QUESTS.flatMap((q) => (q.steps ?? []).flatMap((s, i) => (/\bpick\b[^.]*["“]/i.test(s.text) ? [`${q.id}#${i + 1}`] : [])));
+    expect(quoted).toEqual([]);
+  });
+
+  it("has the full dialogue of every step that says it has, with each pick in it", () => {
+    for (const q of QUESTS) {
+      const steps = q.steps ?? [];
+      if (!steps.some((s) => s.talk)) continue;
+      const said = text(q.id).steps;
+      expect(said, q.id).toHaveLength(steps.length);
+      steps.forEach((s, i) => {
+        expect(said[i]?.length ?? 0, `${q.id}#${i + 1}`).toBe(s.talk ?? 0);
+        const loose = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        const mine = new Set((said[i] ?? []).filter((l) => l.by === "you").map((l) => loose(l.say)));
+        for (const o of s.options ?? []) if (s.talk) expect(mine.has(loose(o)), `${q.id}#${i + 1} "${o}"`).toBe(true);
+      });
+    }
+  });
+
+  it("tells every quest as a story, built into its text file", () => {
+    const untold = QUESTS.filter((q) => q.steps?.length && !q.story).map((q) => q.id);
+    expect(untold).toEqual([]);
+    for (const q of QUESTS.filter((q) => q.story)) {
+      const story = text(q.id).story!;
+      expect(story.chapters.length, q.id).toBe(q.story!.chapters);
+      expect(story.words, q.id).toBeGreaterThanOrEqual(1000);
+      for (const c of story.chapters) expect(c.html, `${q.id} ${c.title}`).toMatch(/^<p>/);
+    }
   });
 });

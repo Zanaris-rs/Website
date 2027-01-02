@@ -25,56 +25,107 @@
   "steps": [
     {
       "title": "Talk to Kangai Mau",
-      "text": "Talk to Kangai Mau in the Shrimp and Parrot in Brimhaven. Pick \"I'm in search of adventure!\" and he tells you about the totem in Lord Handelmort's house in Ardougne. Pick \"Ok, I will get it back.\" to start the quest.",
+      "text": "Talk to Kangai Mau in the Shrimp and Parrot in Brimhaven and pick:",
+      "options": ["I'm in search of adventure!", "Ok, I will get it back."],
+      "after": "He wants the totem back from Lord Handelmort's house.",
+      "dialogue": [
+        { "by": "Kangai Mau", "say": "Hello. I Kangai Mau of the Rantuki tribe." },
+        { "by": "you", "say": "I'm in search of adventure!" },
+        { "by": "Kangai Mau", "say": "Adventure is something I may be able to give." },
+        { "by": "Kangai Mau", "say": "I need someone to go on a mission to the city of Ardougne. There you will find the house of Lord Handelmort. In his house he has our tribal totem." },
+        { "by": "Kangai Mau", "say": "We need it back." },
+        { "by": "you", "say": "Ok, I will get it back." },
+        { "by": "Kangai Mau", "say": "Best of luck with that adventurer." }
+      ],
       "npc": "kangai_mau",
       "stage": "0"
     },
     {
       "title": "Take the address label",
-      "text": "Go to the R.P.D.T. depot in East Ardougne. There are two crates there. Investigate the crate that is addressed to Lord Handelmort and you peel off its label, getting an Address label.",
+      "text": "Go to the R.P.D.T. depot in East Ardougne. Investigate the crate addressed to Lord Handelmort to peel off its Address label.",
+      "dialogue": [
+        { "say": "There is a label on this crate. It says; To Lord Handelmort, Handelmort Mansion, Ardougne.You carefully peel it off and take it." }
+      ],
       "loc": "horncrate",
       "stage": "1"
     },
     {
       "title": "Relabel the teleport block",
-      "text": "Use the Address label on the other crate in the depot. This one holds Wizard Cromperty's experimental teleport block and was bound for the Wizards' Tower. Covering its label means it will now go to Handelmort Mansion.",
+      "text": "Use the Address label on the other crate, Wizard Cromperty's teleport block. It will now go to Handelmort Mansion.",
+      "dialogue": [
+        { "say": "You carefully place the delivery label over the existing label, covering it completely." },
+        { "by": "you", "say": "Now I just need someone to deliver it for me." }
+      ],
       "at": [2650, 3271, 0],
       "stage": "1"
     },
     {
       "title": "Get the crate delivered",
-      "text": "Talk to the RPDT employee in the depot and pick \"So, when are you going to deliver this crate?\". He agrees to deliver it now.",
+      "text": "Talk to the RPDT employee in the depot and pick:",
+      "options": ["So, when are you going to deliver this crate?"],
+      "after": "He sends the crate off now.",
+      "dialogue": [
+        { "by": "RPDT employee", "say": "Welcome to RPDT!" },
+        { "by": "you", "say": "So, when are you going to deliver this crate?" },
+        { "by": "RPDT employee", "say": "Well... I guess we could do it now..." }
+      ],
       "npc": "rpdt_employee",
       "stage": "2"
     },
     {
       "title": "Teleport into the mansion",
-      "text": "Talk to Wizard Cromperty in his house in East Ardougne. Pick \"So what have you invented?\", then \"Can I be teleported please?\", then \"Yes, that sounds good. Teleport me!\". He teleports you to his block, which is now inside Handelmort Mansion.",
+      "text": "Talk to Wizard Cromperty in his house in East Ardougne and pick:",
+      "options": ["So what have you invented?", "Can I be teleported please?", "Yes, that sounds good. Teleport me!"],
+      "after": "He teleports you to the block, inside the mansion.",
+      "dialogue": [
+        { "by": "Wizard Cromperty", "say": "Hello there. My name is Cromperty. I am a Wizard, and an inventor." },
+        { "by": "you", "say": "So what have you invented?" },
+        { "by": "Wizard Cromperty", "say": "Ah! My latest invention is my patent pending teleportation block! It emits a low level magical signal, that will allow me to locate it anywhere in the world, and teleport anything" },
+        { "by": "Wizard Cromperty", "say": "directly to it! I hope to revolutionise the entire teleportation system! Don't you think I'm great? Uh, I mean it's great?" },
+        { "by": "you", "say": "Can I be teleported please?" },
+        { "by": "Wizard Cromperty", "say": "By all means! I'm afraid I can't give you any specifics as to where you will come out however. Presumably wherever the other block is located." },
+        { "by": "you", "say": "Yes, that sounds good. Teleport me!" },
+        { "by": "Wizard Cromperty", "say": "Okey dokey! Ready?" }
+      ],
       "npc": "ardounge_wizard",
       "stage": "3"
     },
     {
       "title": "Open the combination door",
-      "text": "Inside the mansion, open the locked door to get the combination lock. It has four letter wheels, each with a button to go back a letter and one to go forward. The combination is Lord Handelmort's middle name. Set the wheels to K, U, R, T and confirm. If it is right you are told \"The combination seems correct!\" and the door opens from then on.",
+      "text": "Open the locked door for its combination lock. Set the four wheels to Lord Handelmort's middle name, K, U, R, T, and confirm.",
       "list": ["K", "U", "R", "T"],
       "loc": "combodoor",
       "stage": "4"
     },
     {
       "title": "Find the trap on the stairs",
-      "text": "Before you climb the stairs, pick Investigate on them. With Thieving 21 or more you spot a trap in the stairs and make a note of it. After that, Climb-up takes you safely to the first floor. If you climb without doing this, you fall through the trap into the room below and lose about a fifth of your hitpoints.",
+      "text": "Investigate the stairs. With Thieving 21 you spot and note the trap, then Climb-up safely.",
+      "warn": "Do not climb the stairs before you investigate them. You fall through a trap into the room below and lose about a fifth of your hitpoints.",
+      "dialogue": [
+        { "say": "Your trained senses as a thief enable you to see that there is a trap in these stairs. You make a note of its location for future reference when using these stairs." }
+      ],
       "loc": "totemtrapstairs",
       "stage": "4"
     },
     {
       "title": "Take the totem",
-      "text": "On the first floor, open the chest and search it. Inside is the tribal totem.",
+      "text": "On the first floor, open the chest and search it for the tribal totem.",
+      "dialogue": [
+        { "say": "Inside the chest you find the tribal totem." }
+      ],
       "loc": "totemshutchest",
       "stage": "4"
     },
     {
       "title": "Return the totem",
-      "text": "Take the Totem back to Kangai Mau in Brimhaven and talk to him. Tell him you have it and he takes it and rewards you.",
+      "text": "Take the Totem back to Kangai Mau in Brimhaven and talk to him.",
+      "after": "He takes it and gives you five swordfish.",
+      "dialogue": [
+        { "by": "Kangai Mau", "say": "Have you got our totem back?" },
+        { "by": "you", "say": "Yes I have." },
+        { "by": "Kangai Mau", "say": "You have??? Many thanks brave adventurer! Here, have some freshly cooked Karamjan fish, caught specially by my tribe." },
+        { "say": "You hand over the Tribal Totem." }
+      ],
       "npc": "kangai_mau",
       "stage": "4"
     }

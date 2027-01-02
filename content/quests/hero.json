@@ -2,7 +2,7 @@
   "id": "hero",
   "summary": "Only the greatest heroes may join the Heroes' Guild in Burthorpe. To prove yourself you must bring Achietties an Entranan Firebird's feather, a Master Thieves' armband and a cooked Lava Eel.",
   "start": {
-    "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe and pick \"I'm a hero, may I apply to join?\".",
+    "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe.",
     "npc": "achietties"
   },
   "requirements": {
@@ -94,91 +94,447 @@
   "steps": [
     {
       "title": "Apply to join the Heroes' Guild",
-      "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe. Pick \"I'm a hero, may I apply to join?\". If you have 55 quest points and the four required quests she tells you the three items she wants. Ask her for hints if you like.",
+      "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe. You need 55 quest points and the four required quests. Pick:",
+      "options": [
+        "I'm a hero, may I apply to join?",
+        "I'll start looking for all those things then."
+      ],
+      "after": "She names the three items she wants.",
+      "dialogue": [
+        {
+          "by": "Achietties",
+          "say": "Greetings. Welcome to the Heroes' Guild."
+        },
+        {
+          "by": "Achietties",
+          "say": "Only the greatest heroes of this land may gain entrance to this guild."
+        },
+        {
+          "by": "you",
+          "say": "I'm a hero, may I apply to join?"
+        },
+        {
+          "by": "Achietties",
+          "say": "Well, you have a lot of quest points, and you have done all the required quests, so you may now begin the tasks to meet the entry requirements for membership in the Hero's Guild. The three items required"
+        },
+        {
+          "by": "Achietties",
+          "say": "for entrance are: An Entranan Firebird feather, a Master Thieves' armband, and a cooked Lava Eel."
+        },
+        {
+          "by": "you",
+          "say": "I'll start looking for all those things then."
+        },
+        {
+          "by": "Achietties",
+          "say": "Good luck with that."
+        }
+      ],
       "npc": "achietties",
       "stage": "0"
     },
     {
       "title": "Get the Blamish snail slime from Gerrant",
-      "text": "Go to Gerrant's fishing shop in Port Sarim and pick \"I want to find out how to catch a lava eel.\" He gives you some Blamish snail slime. Make sure you have a free inventory space.",
+      "text": "Go to Gerrant's fishing shop in Port Sarim and pick:",
+      "warn": "Have a free inventory space, or he cannot give you the slime.",
+      "options": [
+        "I want to find out how to catch a lava eel."
+      ],
+      "after": "He gives you some Blamish snail slime.",
+      "dialogue": [
+        {
+          "by": "Gerrant",
+          "say": "Welcome! You can buy fishing equipment at my store. We'll also buy anything you catch off you."
+        },
+        {
+          "by": "you",
+          "say": "I want to find out how to catch a lava eel."
+        },
+        {
+          "by": "Gerrant",
+          "say": "Lava eels eh? That's a tricky one that is, you'll need a lava-proof fishing line. The method for making this would be to take an ordinary fishing rod, and then cover it with the fire-proof Blamish Oil."
+        },
+        {
+          "by": "Gerrant",
+          "say": "You know... thinking about it... I may have a jar of Blamish Slime around here somewhere... Now where did I put it?"
+        },
+        {
+          "say": "Gerrant searches around a bit."
+        },
+        {
+          "by": "Gerrant",
+          "say": "Aha! Here it is! Take this slime, mix it with some Harralander and water and you'll have the Blamish Oil you need for treating your fishing rod."
+        }
+      ],
       "npc": "gerrant",
       "stage": "1-13"
     },
     {
       "title": "Make an oily fishing rod",
-      "text": "Use the Blamish snail slime on an unfinished harralander potion to make Blamish oil (Herblore level 25). Use the Blamish oil on a fishing rod to make an Oily fishing rod.",
+      "text": "Use the slime on an unfinished harralander potion to make Blamish oil (Herblore 25). Use the oil on a fishing rod.",
       "stage": "1-13",
       "anywhere": true
     },
     {
       "title": "Catch and cook a lava eel",
-      "text": "Take the oily fishing rod and fishing bait to the lava eel fishing spot in the lava of Taverley Dungeon and fish (Fishing level 53). An ordinary rod burns up in the lava. Cook the Raw lava eel on a fire or range (Cooking level 53); lava eels never burn.",
+      "text": "Fish the lava in Taverley Dungeon with the oily rod and bait (Fishing 53). Cook the eel on a fire or range (Cooking 53); it never burns.",
+      "warn": "Use the oily rod. An ordinary rod burns up in the lava.",
       "npc": "0_45_152_lavafish",
       "stage": "1-13"
     },
     {
       "title": "Get the ice gloves from the Ice Queen",
-      "text": "Go into the ice caves under White Wolf Mountain and kill the Ice Queen (level 111). She drops the Ice gloves. The High Priest on Entrana will hint at this if you ask him about the firebird.",
+      "text": "Go into the ice caves under White Wolf Mountain and kill the Ice Queen (level 111). She drops the Ice gloves.",
       "npc": "ice_queen",
       "stage": "1-13"
     },
     {
       "title": "Take a feather from an Entranan Firebird",
-      "text": "Go to Entrana (no weapons or armour allowed on the boat; the ice gloves are fine) and kill an Entrana Fire Bird. Wear the ice gloves before picking up the Fire feather it drops: bare-handed it burns you and you cannot take it. The feather only stays on the ground briefly.",
+      "text": "Take the boat to Entrana and kill an Entrana Fire Bird. Pick up the Fire feather it drops before it vanishes.",
+      "warn": "No weapons or armour on the boat; the ice gloves are fine. Wear the ice gloves before taking the feather, or it burns you.",
       "npc": "fire_bird",
       "stage": "1-13"
     },
     {
       "title": "Phoenix Gang: ask Straven about the armband",
-      "text": "In the Phoenix Gang hideout in Varrock, talk to Straven. Your first chat after starting the quest is about the Master thief armband: he sends you to Alfonse, the waiter in the Shrimp and Parrot in Brimhaven, with the secret word 'gherkin'.",
+      "text": "In the Phoenix Gang hideout in Varrock, talk to Straven. He sends you to Alfonse in Brimhaven with the secret word 'gherkin'.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "How would I go about getting a master thief armband?"
+        },
+        {
+          "by": "Straven",
+          "say": "Ooh... tricky stuff. Took me YEARS to get that rank."
+        },
+        {
+          "by": "Straven",
+          "say": "Well, what some of the more aspiring thieves in our gang are working on right now is to steal some very valuable rare candlesticks From Scarface Pete - the pirate leader on Karamja."
+        },
+        {
+          "by": "Straven",
+          "say": "His security is excellent, and the target very valuable so that might be enough to get you the rank."
+        },
+        {
+          "by": "Straven",
+          "say": "Go talk to our man Alfonse, the waiter in the Shrimp and Parrot."
+        },
+        {
+          "by": "Straven",
+          "say": "Use the secret word 'gherkin' to show you're one of us."
+        }
+      ],
       "npc": "straven",
       "stage": "1"
     },
     {
       "title": "Phoenix Gang: ask Alfonse for gherkins",
-      "text": "Talk to Alfonse the waiter in the Shrimp and Parrot in Brimhaven and pick \"Do you sell Gherkins?\". He winks and sends you round the back to Charlie the cook. The kitchen door is now unlocked for you.",
+      "text": "Talk to Alfonse the waiter in the Shrimp and Parrot in Brimhaven and pick:",
+      "options": [
+        "Do you sell Gherkins?"
+      ],
+      "after": "The kitchen door is now unlocked for you.",
+      "dialogue": [
+        {
+          "by": "Alfonse the waiter",
+          "say": "Welcome to the Shrimp and Parrot. Would you like to order, sir?"
+        },
+        {
+          "by": "you",
+          "say": "Do you sell Gherkins?"
+        },
+        {
+          "by": "Alfonse the waiter",
+          "say": "Hmmmm Gherkins eh? Ask Charlie the cook, round the back. He may have some 'gherkins' for you!"
+        },
+        {
+          "say": "Alfonse winks at you."
+        }
+      ],
       "npc": "alfonse_the_waiter",
       "stage": "2"
     },
     {
       "title": "Phoenix Gang: talk to Charlie the cook",
-      "text": "Go through the kitchen door and talk to Charlie the cook. Pick \"I'm looking for a gherkin...\" (or \"I'm a fellow member of the Phoenix gang.\") and then \"I want to steal Scarface Pete's candlesticks.\" He tells you about the secret door in the kitchen wall, which leads through Mr Olbors' garden to a blocked-off side entrance of Scarface Pete's mansion.",
+      "text": "Go through the kitchen door and talk to Charlie the cook. Pick:",
+      "options": [
+        "I'm looking for a gherkin...",
+        "I want to steal Scarface Pete's candlesticks."
+      ],
+      "after": "He tells you about the secret door in the kitchen wall.",
+      "dialogue": [
+        {
+          "by": "Charlie the cook",
+          "say": "Hey! What are you doing back here?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for a gherkin..."
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "Aaaaaah... a fellow Phoenix! So, tell me compadre... what brings you to sunny Brimhaven?"
+        },
+        {
+          "by": "you",
+          "say": "I want to steal Scarface Pete's candlesticks."
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "Ah yes, of course. The candlesticks. Well, I have to be honest with you compadre, we haven't made much progress in that task ourselves so far. We can however offer"
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "a little assistance. The setting up of this restaurant was the start of things; we have a secret door out the back of here that leads through the back of Mr Olbors' garden."
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "Now, at the other side of Mr Olbors' garden, is an old side entrance to Scarface Pete's mansion. It seems to have been blocked off from the rest of the mansion some years ago"
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "and we can't seem to find a way through. We're positive this is the key to entering the house undetected however, and I promise to let you know if we find anything there."
+        },
+        {
+          "by": "you",
+          "say": "Mind if I check it out for myself?"
+        },
+        {
+          "by": "Charlie the cook",
+          "say": "Not at all! The more minds we have working on the problem, the quicker we get that loot!"
+        }
+      ],
       "npc": "charlie_the_cook",
       "stage": "3"
     },
     {
       "title": "Black Arm Gang: ask Katrine about the armband",
-      "text": "In the Black Arm Gang hideout in Varrock, talk to Katrine and pick \"Is there any way I can get the rank of master thief?\". She sends you to the gang's Brimhaven hideout in the alleyway on Palm Street, with the password 'four leafed clover'.",
+      "text": "In the Black Arm Gang hideout in Varrock, talk to Katrine and pick:",
+      "options": [
+        "Is there any way I can get the rank of master thief?"
+      ],
+      "after": "The Brimhaven password is 'four leafed clover'.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey."
+        },
+        {
+          "by": "Katrine",
+          "say": "Hey."
+        },
+        {
+          "by": "you",
+          "say": "Is there any way I can get the rank of master thief?"
+        },
+        {
+          "by": "Katrine",
+          "say": "Master thief? Ain't we the ambitious one!"
+        },
+        {
+          "by": "Katrine",
+          "say": "Well, you're gonna have to do something pretty amazing."
+        },
+        {
+          "by": "you",
+          "say": "Anything you can suggest?"
+        },
+        {
+          "by": "Katrine",
+          "say": "Well some of the MOST coveted prizes in thiefdom right now are in the pirate town of Brimhaven on Karamja."
+        },
+        {
+          "by": "Katrine",
+          "say": "The pirate leader Scarface Pete has a pair of extremely valuable candlesticks."
+        },
+        {
+          "by": "Katrine",
+          "say": "His security is VERY good."
+        },
+        {
+          "by": "Katrine",
+          "say": "We, of course, have gang members in a town like Brimhaven who may be able to help you."
+        },
+        {
+          "by": "Katrine",
+          "say": "Visit our hideout in the alleyway on palm street."
+        },
+        {
+          "by": "Katrine",
+          "say": "To get in you will need to tell them the secret password 'four leafed clover'."
+        }
+      ],
       "npc": "katrine",
       "stage": "1"
     },
     {
       "title": "Black Arm Gang: give Grubor the password",
-      "text": "Go to the Black Arm hideout in Brimhaven and try the door. Grubor answers through it. Pick \"Four leaved clover.\" (the other answers get you sent away). You hear the door being unbarred and can now go in.",
+      "text": "Try the door of the Black Arm hideout in Brimhaven. Grubor answers through it. Pick:",
+      "options": [
+        "Four leaved clover."
+      ],
+      "after": "He unbars the door for you.",
+      "dialogue": [
+        {
+          "by": "Grubor",
+          "say": "Yes? What do you want?"
+        },
+        {
+          "by": "you",
+          "say": "Four leaved clover."
+        },
+        {
+          "by": "Grubor",
+          "say": "Oh you're one of the gang are you? Ok, hold up a second, I'll just let you in through here."
+        },
+        {
+          "say": "You hear the door being unbarred from inside."
+        }
+      ],
       "npc": "grubor",
       "stage": "7"
     },
     {
       "title": "Black Arm Gang: volunteer to Trobert",
-      "text": "Inside, talk to Trobert. Pick \"So can you help me get Scarface Pete's candlesticks?\" and then \"I volunteer to undertake that mission!\" He gives you Hartigen's Id papers: you are to pose as Hartigen, a Black Knight who was coming to be Grip's new deputy.",
+      "text": "Inside, talk to Trobert. Pick:",
+      "options": [
+        "So can you help me get Scarface Pete's candlesticks?",
+        "I volunteer to undertake that mission!"
+      ],
+      "after": "He gives you Hartigen's Id papers.",
+      "dialogue": [
+        {
+          "by": "Trobert",
+          "say": "Hi. Welcome to our Brimhaven headquarters. I'm Trobert and I'm in charge here."
+        },
+        {
+          "by": "you",
+          "say": "So can you help me get Scarface Pete's candlesticks?"
+        },
+        {
+          "by": "Trobert",
+          "say": "Well, we have made some progress there. We know that one of the only keys to Pete's treasure room is carried by Grip, the head guard, so we thought it might be good to get close to him somehow."
+        },
+        {
+          "by": "Trobert",
+          "say": "Grip was taking on a new deputy called Hartigen, an Asgarnian Black Knight who was desserting the Black Knight Foretress and seeking new employment here on Brimhaven."
+        },
+        {
+          "by": "Trobert",
+          "say": "We managed to waylay him on the journey here, and steal his I.D. papers. Now all we need is to find somebody willing to impersonate him and take the deputy role to get that key for us."
+        },
+        {
+          "by": "you",
+          "say": "I volunteer to undertake that mission!"
+        },
+        {
+          "by": "Trobert",
+          "say": "Good good. Well, Here's the I.D. papers, take them and introduce yourself to the guards at Scarface Pete's mansion, we'll have that treasure in no time."
+        }
+      ],
       "npc": "trobert",
       "stage": "8"
     },
     {
       "title": "Black Arm Gang: get past Garv",
-      "text": "Wear a black full helm, black platebody and black platelegs, carry the Id papers, and talk to Garv at the door of Scarface Pete's mansion (or try the door while he is near). You introduce yourself as Hartigen and he lets you in. Without the full black armour he does not believe you.",
+      "text": "Carry the Id papers and talk to Garv at the door of Scarface Pete's mansion. He lets you in.",
+      "warn": "Wear a black full helm, black platebody and black platelegs first, or he does not believe you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi. I'm Hertigen. I've come to work here."
+        },
+        {
+          "by": "Garv",
+          "say": "I assume you have your I.D. papers then?"
+        },
+        {
+          "by": "Garv",
+          "say": "You'd better come in then. Grip will want to talk to you."
+        }
+      ],
       "npc": "garv",
       "stage": "9"
     },
     {
       "title": "Black Arm Gang: report to Grip",
-      "text": "Talk to Grip inside the mansion. You hand over the Id papers. Then pick \"So what do my duties involve?\" (he mentions the treasure room keys are in his jacket) and then \"Anything I can do now?\". He gives you a Miscellaneous key.",
+      "text": "Talk to Grip inside the mansion and hand over the papers. Pick:",
+      "options": [
+        "So what do my duties involve?",
+        "Anything I can do now?"
+      ],
+      "after": "He gives you a Miscellaneous key.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi there. I am Hertigen. reporting for duty as your new deputy sir!"
+        },
+        {
+          "by": "Grip",
+          "say": "Ah good, at last. You took your time getting here! Now let me see..."
+        },
+        {
+          "by": "Grip",
+          "say": "I'll get your hours and duty roster sorted out in a while. Oh, and do you have your I.D. papers with you? Internal security is almost as important as external security for a guard."
+        },
+        {
+          "by": "you",
+          "say": "Right here sir!"
+        },
+        {
+          "say": "You hand the ID papers over to Grip."
+        },
+        {
+          "by": "you",
+          "say": "So what do my duties involve?"
+        },
+        {
+          "by": "Grip",
+          "say": "You'll have various guard related duties on various shifts. I'll assign specific duties as they are required as and when they become necessary. Just so you know, if anything happens to me"
+        },
+        {
+          "by": "Grip",
+          "say": "you'll need to take over as head guard here. You'll find important keys to the treasure room and Pete's quarters inside my jacket - although I doubt anything bad's going to happen to"
+        },
+        {
+          "by": "Grip",
+          "say": "me anytime soon!"
+        },
+        {
+          "say": "Grip laughs to himself at the thought."
+        },
+        {
+          "by": "you",
+          "say": "Anything I can do now?"
+        },
+        {
+          "by": "Grip",
+          "say": "Hmm. Well, you could find out what this key opens for me. Apparently it's for something in this building, but for the life of me I can't find what."
+        },
+        {
+          "say": "Grip hands you a key."
+        }
+      ],
       "npc": "grip",
       "stage": "10-11"
     },
     {
       "title": "Both: let the Phoenix player in and kill Grip",
-      "text": "The Phoenix Gang player goes through the secret wall in Charlie's kitchen and across Mr Olbors' garden to the locked side door of the mansion. The Black Arm player uses the Miscellaneous key on that door to open it. Then the Black Arm player opens Grip's drinks cabinet next to a pirate guard and picks \"He won't notice me having a quick look.\": Grip storms over towards the side door, where the Phoenix player can attack and kill him. Grip drops Grips' keyring.",
+      "text": "The Black Arm player unlocks the mansion's side door with the Miscellaneous key for the Phoenix player. Then the Black Arm player opens Grip's drinks cabinet and picks:",
+      "options": [
+        "He won't notice me having a quick look."
+      ],
+      "after": "Grip storms over; the Phoenix player kills him.",
+      "dialogue": [
+        {
+          "by": "Pirate Guard",
+          "say": "I don't think Mr Grip will like you opening that. That's his private drinking cabinet."
+        },
+        {
+          "by": "you",
+          "say": "He won't notice me having a quick look."
+        }
+      ],
       "list": [
         "Only the Phoenix player can attack Grip, and only after talking to Charlie.",
         "The Black Arm player must pick up Grips' keyring."
@@ -188,13 +544,84 @@
     },
     {
       "title": "Black Arm Gang: loot the treasure room",
-      "text": "Use Grips' keyring on the treasure room door (the door locks behind you). Open the chest and search it to find two of Pete's candlesticks: one for you and one for the Phoenix player who killed Grip. Give one to your partner.",
+      "text": "Use Grips' keyring on the treasure room door. Open and search the chest for two candlesticks, and give one to your partner.",
+      "dialogue": [
+        {
+          "say": "You find two candlesticks in the chest. So that will be one for you, and one for the person who killed Grip for you."
+        }
+      ],
       "loc": "shutcandlechest",
       "stage": "11"
     },
     {
       "title": "Hand the candlesticks in for armbands",
-      "text": "The Black Arm player gives a candlestick to Katrine by picking \"I have a candlestick now!\". The Phoenix player talks to Straven, who takes the candlestick. Each is given a Thieves' armband. A candlestick only counts for the player who did their part: Katrine refuses one the Black Arm player did not loot, and Straven refuses one if the Phoenix player did not kill Grip.",
+      "text": "The Black Arm player talks to Katrine and picks the line below. The Phoenix player talks to Straven. Each gets an armband.",
+      "options": [
+        "I have a candlestick now!"
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey."
+        },
+        {
+          "by": "Katrine",
+          "say": "Hey."
+        },
+        {
+          "by": "you",
+          "say": "I have a candlestick now!"
+        },
+        {
+          "by": "Katrine",
+          "say": "Wow.... is... it REALLY it?"
+        },
+        {
+          "by": "Katrine",
+          "say": "This really is a FINE bit of thievery."
+        },
+        {
+          "by": "Katrine",
+          "say": "Us thieves have been trying to get ahold of this one for a while!"
+        },
+        {
+          "by": "Katrine",
+          "say": "You wanted to be ranked as a master thief didn't you? Well, I guess this just about ranks as good enough!"
+        },
+        {
+          "say": "Katrine gives you a master thief armband."
+        },
+        {
+          "by": "you",
+          "say": "I have retrieved a candlestick!"
+        },
+        {
+          "by": "Straven",
+          "say": "Hmmm. Not bad, not bad. Let's see it, make sure it's genuine."
+        },
+        {
+          "say": "You hand Straven the candlestick."
+        },
+        {
+          "by": "you",
+          "say": "So is this enough to get me a master thief armband?"
+        },
+        {
+          "by": "Straven",
+          "say": "Hmm..."
+        },
+        {
+          "by": "Straven",
+          "say": "I dunno..."
+        },
+        {
+          "by": "Straven",
+          "say": "Aww, go on then. I suppose I'm in a generous mood today."
+        },
+        {
+          "say": "Straven hands you a master thief armband."
+        }
+      ],
       "list": [
         "Black Arm Gang: Katrine",
         "Phoenix Gang: Straven"
@@ -213,7 +640,38 @@
     },
     {
       "title": "Return to Achietties",
-      "text": "Bring the Fire feather, the Thieves' armband and the cooked Lava eel to Achietties and talk to her. She takes all three and the Heroes' Guild doors open for you.",
+      "text": "Bring the Fire feather, the Thieves' armband and the cooked Lava eel to Achietties and talk to her.",
+      "after": "The Heroes' Guild doors open for you.",
+      "dialogue": [
+        {
+          "by": "Achietties",
+          "say": "Greetings. Welcome to the Heroes' Guild."
+        },
+        {
+          "by": "Achietties",
+          "say": "How goes thy quest adventurer?"
+        },
+        {
+          "by": "you",
+          "say": "I have all the required items."
+        },
+        {
+          "by": "Achietties",
+          "say": "I see that you have. Well done; Now, to complete the quest, and gain entry to the Hero's Guild in your final task all that you have to do is..."
+        },
+        {
+          "by": "you",
+          "say": "W-what? What do you mean? There's MORE???"
+        },
+        {
+          "by": "Achietties",
+          "say": "I'm sorry, I was just having a little fun with you. Just a little Hero's Guild humour there. What I really meant was"
+        },
+        {
+          "by": "Achietties",
+          "say": "Congratulations! You have completed the Hero's Guild entry requirements! You will find the door now open for you! Enter, Hero! And take this reward!"
+        }
+      ],
       "npc": "achietties",
       "stage": "6, 13"
     }

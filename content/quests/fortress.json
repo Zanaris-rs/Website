@@ -25,37 +25,168 @@
   "steps": [
     {
       "title": "Talk to Sir Amik Varze",
-      "text": "Talk to Sir Amik Varze in the White Knights' Castle in Falador. Choose \"I seek a quest!\", then \"I laugh in the face of danger!\" (or \"I go and cower in a corner at the first sign of danger!\" followed by \"Oh, I suppose I'll give it a go then.\"). He asks you to get inside the Black Knights' Fortress, find out what their secret weapon is and sabotage it.",
+      "text": "Talk to Sir Amik Varze in the White Knights' Castle in Falador. Pick:",
+      "options": [
+        "I seek a quest!",
+        "I laugh in the face of danger!"
+      ],
+      "after": "He sends you to spy on the Black Knights.",
+      "dialogue": [
+        {
+          "by": "Sir Amik Varze",
+          "say": "I am the leader of the White Knights of Falador. Why do you seek my audience?"
+        },
+        {
+          "by": "you",
+          "say": "I seek a quest!"
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Well, I need some spy work doing. It's quite dangerous. You will need to go into the Black Knight's fortress."
+        },
+        {
+          "by": "you",
+          "say": "I laugh in the face of danger!"
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Well that's good. Don't get too overconfident though."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "You've come along just right actually. All of my knights are already known to the Black Knights."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Subtlety isn't exactly our strong point."
+        },
+        {
+          "by": "you",
+          "say": "So what needs doing?"
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Well the Black Knights have started making strange threats to us. Demanding large amounts of money and land, and threatening to invade Falador if we don't pay."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Now normally this wouldn't be a problem."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "But they claim to have a powerful new secret weapon."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "What I want you to do is get inside their fortress. Find out what their secret weapon is. And then sabotage it. You will be well paid."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll give it a try."
+        }
+      ],
       "npc": "sir_amik_varze",
       "stage": "0"
     },
     {
       "title": "Get into the fortress in disguise",
-      "text": "Wear a bronze medium helmet and an iron chainbody, the Fortress Guard's uniform, and go to the Black Knights' Fortress on Ice Mountain. Open the guards' entrance door. Without the uniform the Fortress Guard stops you and the door stays shut. Don't go through the door the guard inside warns you about: the Black Knights holding a meeting in that room will attack you.",
+      "text": "Go to the Black Knights' Fortress on Ice Mountain and open the guards' entrance door.",
+      "warn": "Wear a bronze medium helmet and an iron chainbody first, or the Fortress Guard stops you. Inside, do not open the door the guard warns you about: the knights there attack.",
       "loc": "bkfortressdoor1",
       "stage": "1"
     },
     {
       "title": "Reach the grate",
-      "text": "Inside the entrance hall, push the wall on the north side to find a secret passage, then climb the ladders up to the second floor. Cross the second floor and climb down to the first floor, go through the door into the room where Black Knights guard a ladder (they attack you as you come through), and climb down that ladder to the ground floor. You come out next to a grate in the floor.",
-      "at": [3016, 3517, 0],
+      "text": "Push the north wall of the entrance hall to find a secret passage. Climb up to the second floor, then down through the knights' room to the grate.",
+      "warn": "The Black Knights guarding that ladder attack you as you come through.",
+      "at": [
+        3016,
+        3517,
+        0
+      ],
       "stage": "1"
     },
     {
       "title": "Listen at the grate",
-      "text": "Listen at the grate. You overhear a Black Knight and a Witch talking: the secret weapon is an invincibility potion that is almost ready, and its last ingredient is a specially grown cabbage from Draynor Manor. The Witch warns Greldo the goblin that any other cabbage would ruin the potion.",
+      "text": "Listen at the grate.",
+      "after": "The weapon is a potion, and any other cabbage ruins it.",
+      "dialogue": [
+        {
+          "by": "Black Knight",
+          "say": "So, how's the secret weapon coming along?"
+        },
+        {
+          "by": "Witch",
+          "say": "The invincibility potion is almost ready..."
+        },
+        {
+          "by": "Witch",
+          "say": "It's taken me five years but it's almost ready."
+        },
+        {
+          "by": "Witch",
+          "say": "Greldo the Goblin here is just going to fetch the last ingredient for me."
+        },
+        {
+          "by": "Witch",
+          "say": "It's a specially grown cabbage. Grown by my cousin Helda who lives in Draynor Manor."
+        },
+        {
+          "by": "Witch",
+          "say": "The soil there is slightly magical. And it gives the cabbages slight magic properties."
+        },
+        {
+          "by": "Witch",
+          "say": "Not to mention the trees!"
+        },
+        {
+          "by": "Witch",
+          "say": "Now remember Greldo, only a Draynor Manor cabbage will do! Don't get lazy and bring any old cabbage, THAT would ENTIRELY wreck the potion!"
+        },
+        {
+          "by": "Greldo",
+          "say": "Yes mithreth."
+        }
+      ],
       "loc": "witchgrill",
       "stage": "1"
     },
     {
       "title": "Drop a cabbage into the cauldron",
-      "text": "Climb back up the ladder to the first floor. Push the wall on the east side of that room to find another secret passage, which leads to a hole in the floor above the Witch's cauldron. Use an ordinary cabbage on the hole. It lands in the cauldron, the mixture froths and bubbles and the potion is ruined.",
+      "text": "Climb back up the ladder. Push the east wall of that room and use a cabbage on the hole above the Witch's cauldron.",
+      "warn": "Use an ordinary cabbage. A Draynor Manor cabbage only helps the witch.",
+      "after": "The potion froths and is ruined.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Right I think that's successfully sabotaged the secret weapon."
+        }
+      ],
       "loc": "blackknighthole",
       "stage": "2"
     },
     {
       "title": "Claim your reward",
-      "text": "Return to Sir Amik Varze in the White Knights' Castle and tell him you have ruined the potion. He has just had word that the Black Knights have withdrawn their demands, and pays you.",
+      "text": "Go back to Sir Amik Varze and talk to him.",
+      "after": "He pays you 2500 coins.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have ruined the Black Knight's invincibility potion. That should put a stop to your problem."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Yes we have just received a message from the Black Knights saying they withdraw their demands. Which confirms your story."
+        },
+        {
+          "by": "you",
+          "say": "You said you were going to pay me."
+        },
+        {
+          "by": "Sir Amik Varze",
+          "say": "Yes, that's right."
+        }
+      ],
       "npc": "sir_amik_varze",
       "stage": "3"
     }

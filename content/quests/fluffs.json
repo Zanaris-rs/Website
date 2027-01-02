@@ -18,50 +18,114 @@
   "steps": [
     {
       "title": "Talk to Gertrude",
-      "text": "Talk to Gertrude and agree to look for Fluffs. If you ask what is in it for you she asks again, so you can still accept. She tells you her sons, Shilop and Wilough, saw the cat last and are in the market place.",
-      "list": ["Well, I suppose I could."],
+      "text": "Talk to Gertrude in her house west of Varrock and agree to look for her cat, Fluffs. Pick:",
+      "options": ["Well, I suppose I could."],
+      "after": "Her sons Shilop and Wilough saw the cat last.",
+      "dialogue": [
+        { "by": "you", "say": "Hello, are you okay?" },
+        { "by": "Gertrude", "say": "Do I look ok? Those kids drive me crazy." },
+        { "by": "Gertrude", "say": "I'm sorry. It's just that I've lost her." },
+        { "by": "you", "say": "Lost who?" },
+        { "by": "Gertrude", "say": "Fluffs, poor Fluffs. She never hurt anyone." },
+        { "by": "you", "say": "Who's Fluffs?" },
+        {
+          "by": "Gertrude",
+          "say": "My beloved feline friend Fluffs. She's been purring by my side for almost a decade. Please, could you go search for her while I look over the kids?"
+        },
+        { "by": "you", "say": "Well, I suppose I could." },
+        { "by": "Gertrude", "say": "Really? Thank you so much! I really have no idea where she could be!" },
+        { "by": "Gertrude", "say": "I think my sons, Shilop and Wilough, saw the cat last. They'll be out in the market place." },
+        { "by": "you", "say": "Alright then, I'll see what I can do." }
+      ],
       "npc": "gertrude",
       "stage": "0"
     },
     {
       "title": "Bribe Shilop and Wilough",
-      "text": "Go to the market place in the middle of Varrock and talk to Shilop or Wilough while his brother is standing right next to him. Ask what will make them tell you, then agree to pay 100 coins. They tell you they play in an abandoned lumber mill north-east of Varrock, past the Jolly Boar Inn, and that you get in through a broken fence.",
-      "list": ["What will make you tell me?", "Okay then, I'll pay."],
+      "text": "Find Shilop in the Varrock market place and talk to him, with 100 coins on you. Pick:",
+      "warn": "Wait until Wilough is standing right next to him. Alone, Shilop stops before the bargaining.",
+      "options": ["What will make you tell me?", "Okay then, I'll pay."],
+      "after": "They play in an old lumber mill north-east of Varrock.",
+      "dialogue": [
+        { "by": "you", "say": "Hello there, I've been looking for you." },
+        { "by": "Shilop", "say": "I didn't mean to take it! I just forgot to pay." },
+        { "by": "you", "say": "What? I'm trying to help your mum find Fluffs." },
+        { "by": "Wilough", "say": "I might be able to help. Fluffs followed me to our secret play area and I haven't seen her since." },
+        { "by": "you", "say": "Where is this play area?" },
+        { "by": "Wilough", "say": "If I told you that, it wouldn't be a secret." },
+        { "by": "you", "say": "What will make you tell me?" },
+        { "by": "Wilough", "say": "Well...now you ask, I am a bit short on cash." },
+        { "by": "you", "say": "How much?" },
+        { "by": "Wilough", "say": "10 coins." },
+        { "by": "Shilop", "say": "10 coins?!" },
+        { "by": "Shilop", "say": "I'll handle this." },
+        { "by": "Shilop", "say": "100 coins should cover it." },
+        { "by": "you", "say": "100 coins! Why should I pay you?" },
+        { "by": "Shilop", "say": "You shouldn't, but we won't help otherwise. We never liked that cat anyway, so what do you say?" },
+        { "by": "you", "say": "Okay then, I'll pay." },
+        { "say": "You give the lad 100 coins." },
+        { "by": "you", "say": "There you go, now where did you see Fluffs ?" },
+        {
+          "by": "Wilough",
+          "say": "We play at an abandoned lumber mill to the north east. Just beyond the Jolly Boar Inn. I saw Fluffs running around in there."
+        },
+        { "by": "you", "say": "Anything else?" },
+        { "by": "Shilop", "say": "Well, you'll have to find the broken fence to get in. I'm sure you can manage that." }
+      ],
       "npc": "shilop",
       "stage": "1"
     },
     {
       "title": "Season a sardine",
-      "text": "While you are near Gertrude's house, pick some Doogle leaves from the patch just south of it and use them on a raw sardine to make a Seasoned sardine. Gertrude will tell you about this herself once you have found Fluffs, but it saves a trip to do it now.",
+      "text": "Pick Doogle leaves from the patch just south of Gertrude's house and use them on a raw sardine. Fluffs will want it later.",
+      "dialogue": [{ "say": "You rub the doogle leaves over the sardine." }],
       "at": [3154, 3400, 0]
     },
     {
       "title": "Find Fluffs and give her milk",
-      "text": "Go north-east of Varrock, past the Jolly Boar Inn, to the lumber yard. Climb the broken fence on its south side to get in, then go up to the first floor of the lumber mill, where Fluffs (shown as Gertrudes cat) is hiding. Use the bucket of milk on her.",
+      "text": "Climb the broken fence into the lumber yard north-east of Varrock. Go up to the first floor and use a bucket of milk on Fluffs.",
       "npc": "gertrudescat",
       "stage": "2"
     },
     {
       "title": "Feed Fluffs the sardine",
-      "text": "Use the Seasoned sardine on Fluffs. She will only take a raw sardine seasoned with Doogle leaves; she hisses at any other fish. Fluffs still will not leave, and if you try to pick her up you hear kittens mewing in the distance.",
+      "text": "Use the Seasoned sardine on Fluffs. She eats it but still will not leave: she has lost a kitten.",
+      "warn": "She only takes a raw sardine rubbed with Doogle leaves. Any other fish is refused.",
       "npc": "gertrudescat",
       "stage": "3"
     },
     {
       "title": "Find the lost kitten",
-      "text": "Go back down to the ground floor of the lumber yard and search the crates. One of them, chosen at random when you fed Fluffs, holds her kitten. The ordinary crates and barrels just tell you that you can hear kittens mewing close by; keep searching until you find the kitten.",
+      "text": "Go back down to the ground floor and search the crates until you find the kitten.",
+      "warn": "Do not drop the kitten: it runs back to its crate.",
+      "dialogue": [{ "say": "You find a kitten!" }],
       "at": [3305, 3505, 0],
       "stage": "4"
     },
     {
       "title": "Return the kitten to Fluffs",
-      "text": "Climb back up to Fluffs and use Fluffs' kitten on her. The two of them run off home together.",
+      "text": "Climb back up and use Fluffs' kitten on Fluffs.",
+      "after": "The two of them run off home.",
+      "dialogue": [{ "say": "Fluffs has run off home with her offspring." }],
       "npc": "gertrudescat",
       "stage": "4"
     },
     {
       "title": "Tell Gertrude",
-      "text": "Go back to Gertrude and talk to her. She thanks you and gives you a kitten of your own, along with some food.",
+      "text": "Go back to Gertrude and talk to her.",
+      "after": "She gives you a kitten, a chocolate cake and a stew.",
+      "dialogue": [
+        { "by": "you", "say": "Hello Gertrude. Fluffs ran off with her kitten." },
+        { "by": "Gertrude", "say": "You're back! Thank you! Thank you! Fluffs just came back! I think she was just upset as she couldn't find her kitten." },
+        { "say": "Gertrude gives you a hug." },
+        { "by": "Gertrude", "say": "If you hadn't found her kitten it would have died out there!" },
+        { "by": "you", "say": "That's okay, I like to do my bit." },
+        { "by": "Gertrude", "say": "I don't know how to thank you. I have no real material possessions. I do have kittens! I can only really look after one." },
+        { "by": "you", "say": "Well, if it needs a home." },
+        { "by": "Gertrude", "say": "I would sell it to my cousin in West Ardougne. I hear there's a rat epidemic there. But it's too far." },
+        { "by": "Gertrude", "say": "Here you go, look after her and thank you again!" },
+        { "say": "Gertrude gives you a kitten." }
+      ],
       "npc": "gertrude",
       "stage": "5"
     }

@@ -49,49 +49,327 @@
   "steps": [
     {
       "title": "Talk to Denulth",
-      "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe. Choose \"Do you have any quests for me?\", then \"No but perhaps I could try and find one?\". He explains that the trolls guard the main path, and that the guard on duty last night lost the combination to the equipment room in the castle. The equipment room opens when stone balls are placed in the right order on the stone mechanism outside it. The quest now has two halves, the combination and the secret way, and you can do them in either order.",
+      "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe and pick:",
+      "options": [
+        "Do you have any quests for me?",
+        "No but perhaps I could try and find one?"
+      ],
+      "after": "Find a secret way up and the lost combination, in either order.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Hello citizen, how can I help?"
+        },
+        {
+          "by": "you",
+          "say": "Do you have any quests for me?"
+        },
+        {
+          "by": "Denulth",
+          "say": "I don't know if you can help us!"
+        },
+        {
+          "by": "Denulth",
+          "say": "The trolls have taken up camp on Death Plateau! They are using it to launch raids at night on the village. We have tried to attack the camp but the main path is heavily guarded!"
+        },
+        {
+          "by": "you",
+          "say": "Perhaps there is a way you can sneak up at night?"
+        },
+        {
+          "by": "Denulth",
+          "say": "If there is another way I do not know of it."
+        },
+        {
+          "by": "Denulth",
+          "say": "Do you know of such a path?"
+        },
+        {
+          "by": "you",
+          "say": "No but perhaps I could try and find one?"
+        },
+        {
+          "by": "Denulth",
+          "say": "Citizen you would be well rewarded!"
+        },
+        {
+          "by": "Denulth",
+          "say": "If you go up to Death Plateau be very careful as the trolls will attack you on sight!"
+        },
+        {
+          "by": "you",
+          "say": "I'll be careful."
+        },
+        {
+          "by": "Denulth",
+          "say": "One other thing."
+        },
+        {
+          "by": "you",
+          "say": "What's that?"
+        },
+        {
+          "by": "Denulth",
+          "say": "All of our equipment is kept in the castle on the hill."
+        },
+        {
+          "by": "Denulth",
+          "say": "The stupid guard that was on duty last night lost the combination to the lock! I told the Prince that the Imperial Guard should've been in charge of security!"
+        },
+        {
+          "by": "you",
+          "say": "No problem, what does the combination look like?"
+        },
+        {
+          "by": "Denulth",
+          "say": "The equipment room is unlocked when the stone balls are placed in the correct order on the stone mechanism outside it. The right order is written on a piece of paper the guard had."
+        },
+        {
+          "by": "you",
+          "say": "A stone what...?!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Well citizen, the Prince is fond of puzzles. Why we couldn't just have a key is beyond me!"
+        },
+        {
+          "by": "you",
+          "say": "I'll get on it right away!"
+        }
+      ],
       "npc": "death_ig_commander",
       "stage": "0"
     },
     {
       "title": "Ask Eohric about the guard",
-      "text": "Go to Burthorpe Castle and up to the first floor. Talk to Eohric and choose \"I'm looking for the guard that was on last night.\". He tells you it was Harold, who is staying at the Toad and Chicken.",
+      "text": "Go up to the first floor of Burthorpe Castle and talk to Eohric. Pick:",
+      "options": [
+        "I'm looking for the guard that was on last night."
+      ],
+      "after": "Harold is staying at the Toad and Chicken.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hi, can I help?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for the guard that was on last night."
+        },
+        {
+          "by": "Eohric",
+          "say": "There was only one guard on last night. Harold. He's a nice lad, if a little dim."
+        },
+        {
+          "by": "you",
+          "say": "Do you know where he is staying?"
+        },
+        {
+          "by": "Eohric",
+          "say": "Harold is staying at the Toad and Chicken."
+        },
+        {
+          "by": "you",
+          "say": "Thanks!"
+        }
+      ],
       "npc": "death_headservant",
       "stage": "10"
     },
     {
       "title": "Find Harold",
-      "text": "Go up to the first floor of the Toad and Chicken inn and knock on the door of Harold's room; he calls you in. Talk to him and choose \"You're the guard that was on duty last night?\". He refuses to talk about it.",
+      "text": "Knock on Harold's door on the first floor of the Toad and Chicken inn. Talk to him and pick:",
+      "options": [
+        "You're the guard that was on duty last night?"
+      ],
+      "after": "He will not talk about it.",
+      "dialogue": [
+        {
+          "say": "You knock on the door."
+        },
+        {
+          "by": "Harold",
+          "say": "Come in!"
+        },
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "Hi."
+        },
+        {
+          "by": "you",
+          "say": "You're the guard that was on duty last night?"
+        },
+        {
+          "by": "Harold",
+          "say": "Yeah."
+        },
+        {
+          "by": "you",
+          "say": "Denulth said that you lost the combination to the equipment room?"
+        },
+        {
+          "by": "Harold",
+          "say": "I don't want to talk about it!"
+        }
+      ],
       "npc": "death_guard_equiproom",
       "stage": "20"
     },
     {
       "title": "Ask Eohric for advice",
-      "text": "Go back to Eohric. He says Harold has been in trouble over his drinking and gambling, and might open up after a drink.",
+      "text": "Go back and talk to Eohric.",
+      "after": "Harold might open up after a drink.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hi, can I help?"
+        },
+        {
+          "by": "you",
+          "say": "I found Harold but he won't talk to me!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hmm. Harold has got in trouble a few times over his drinking and gambling. Perhaps he'd open up after a drink?"
+        },
+        {
+          "by": "you",
+          "say": "Thanks, I'll try that!"
+        }
+      ],
       "npc": "death_headservant",
       "stage": "30"
     },
     {
       "title": "Buy Harold a drink",
-      "text": "Bring an Asgarnian Ale to Harold. Talk to him (or use the ale on him); he asks for an Asgarnian Ale and drinks it.",
+      "text": "Bring an Asgarnian Ale and talk to Harold, or use the ale on him.",
+      "after": "He drinks it.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "What?"
+        },
+        {
+          "by": "you",
+          "say": "Can I buy you a drink?"
+        },
+        {
+          "by": "Harold",
+          "say": "Now you're talking! An Asgarnian Ale please!"
+        },
+        {
+          "say": "You give Harold an Asgarnian Ale."
+        },
+        {
+          "by": "Harold",
+          "say": "Arrh. That hit the spot!"
+        }
+      ],
       "npc": "death_guard_equiproom",
       "stage": "40"
     },
     {
       "title": "Gamble Harold out of his money",
-      "text": "Talk to Harold and choose \"Would you like to gamble?\". Enter a bet of up to 1,000 coins. Harold rolls two dice, then you press the button to roll yours; the higher total wins the stake. Harold only has 100 coins, so win a bet bigger than what he has left (101 coins or more at the start) and he runs out. He hands over what he has and writes you an IOU for the rest. You must have at least your bet on you. To make sure of winning, after the first ale choose \"Can I buy you a drink?\" again: he asks for a Blurberry Special. Give him one and he is so drunk that you win every roll.",
+      "text": "Talk to Harold and bet 101 to 1,000 coins; win once and he runs out. Give him a Blurberry Special first and you win every roll. Pick:",
+      "warn": "Carry your whole bet in coins: a lost roll costs you the stake.",
+      "options": [
+        "Would you like to gamble?"
+      ],
+      "after": "He writes you an IOU for the rest.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "Hi."
+        },
+        {
+          "by": "you",
+          "say": "Would you like to gamble?"
+        },
+        {
+          "by": "Harold",
+          "say": "Good. Good. I have some dice. How much do you want to offer?"
+        },
+        {
+          "by": "Harold",
+          "say": "OK. I'll roll first!"
+        },
+        {
+          "by": "Harold",
+          "say": "Don't forget that once I start my roll you can't back out of the bet! If you do you lose your stake!"
+        },
+        {
+          "by": "Harold",
+          "say": "Oh dear, I seem to have run out of money!"
+        },
+        {
+          "by": "Harold",
+          "say": "Here's what I have."
+        },
+        {
+          "say": "Harold has given you some of your winnings!"
+        },
+        {
+          "by": "Harold",
+          "say": "I'll write you out an IOU for the rest."
+        },
+        {
+          "say": "Harold has given you an IOU scribbled on some paper."
+        }
+      ],
       "npc": "death_guard_equiproom",
       "stage": "50"
     },
     {
       "title": "Read the IOU",
-      "text": "Read the Iou. It is written on the back of the combination. It turns into the Combination, which reads: Red is North of Blue. Yellow is South of Purple. Green is North of Purple. Blue is West of Yellow. Purple is East of Red.",
+      "text": "Read the Iou. It is written on the back of the combination, and becomes the Combination.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "The IOU says that Harold owes me some money."
+        },
+        {
+          "by": "you",
+          "say": "Wait just a minute!"
+        },
+        {
+          "by": "you",
+          "say": "The IOU is written on the back of the combination! The stupid guard had it in his back pocket all the time!"
+        },
+        {
+          "say": "You have found the combination!"
+        }
+      ],
       "stage": "55",
       "anywhere": true
     },
     {
       "title": "Unlock the equipment room",
-      "text": "Go to the Stone Mechanism outside the Large door of the equipment room, at the castle on the hill. Five Stone balls lie on the ground beside it; pick them up and use each one on a square of the mechanism. The mechanism is two squares wide and three squares tall. Place them like this, and the message \"The equipment room door has unlocked.\" appears:",
+      "text": "At the castle on the hill, pick up the five Stone balls and use each on its square of the Stone Mechanism outside the Large door:",
+      "warn": "Read the IOU first. Balls placed before that do not count: pick one up and put it back.",
       "list": [
         "Top row: leave the west square empty; Green in the east square.",
         "Middle row: Red in the west square, Purple in the east square.",
@@ -106,42 +384,424 @@
     },
     {
       "title": "Ask Saba about another way up",
-      "text": "Go into the Cave Entrance north-west of Burthorpe and talk to Saba the hermit. Choose \"Do you know of another way up Death Plateau?\". He tells you a Sherpa used to live nearby and might know one.",
+      "text": "Go into the Cave Entrance north-west of Burthorpe and talk to Saba the hermit. Pick:",
+      "options": [
+        "Do you know of another way up Death Plateau?"
+      ],
+      "after": "A Sherpa used to live nearby.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Saba",
+          "say": "What?!"
+        },
+        {
+          "by": "you",
+          "say": "Do you know of another way up Death Plateau?"
+        },
+        {
+          "by": "Saba",
+          "say": "Why would I want to go up there? I just want to be left in peace!"
+        },
+        {
+          "by": "Saba",
+          "say": "It used to be just humans trampling past my cave and making a racket. Now there's those blasted trolls too! Not only do they stink and argue with each other loudly but they are always fighting the humans."
+        },
+        {
+          "by": "Saba",
+          "say": "I just want to be left in peace!"
+        },
+        {
+          "by": "you",
+          "say": "Ah... I might be able to help you."
+        },
+        {
+          "by": "Saba",
+          "say": "How?!"
+        },
+        {
+          "by": "you",
+          "say": "I'm trying to help the...er...humans to reclaim back Death Plateau. If you help me then at least you'd be rid of the trolls."
+        },
+        {
+          "by": "Saba",
+          "say": "Hmph."
+        },
+        {
+          "by": "Saba",
+          "say": "Let me see..."
+        },
+        {
+          "by": "Saba",
+          "say": "I've only been up Death Plateau once to complain about the noise but those pesky trolls started throwing rocks at me!"
+        },
+        {
+          "by": "Saba",
+          "say": "Before the trolls came there used to be a nettlesome Sherpa that took humans exploring or something equally stupid. Perhaps he'd know another way."
+        },
+        {
+          "by": "you",
+          "say": "Where does this Sherpa live?"
+        },
+        {
+          "by": "Saba",
+          "say": "I don't know but it can't be far as he used to be around all the time!"
+        }
+      ],
       "npc": "death_hermit"
     },
     {
       "title": "Talk to Tenzing the Sherpa",
-      "text": "Tenzing lives in a hut west of Burthorpe. Knock on the door; when he says \"No milk today!\" you explain you need his help and he lets you in. Talk to him and choose \"OK, I'll get those for you.\". He wants ten loaves of bread, ten cooked trout and his Climbing boots fitted with new spikes by Dunstan. He gives you the Climbing boots.",
+      "text": "Knock on the door of Tenzing's hut west of Burthorpe. Once inside, talk to him and pick:",
+      "options": [
+        "OK, I'll get those for you."
+      ],
+      "after": "He gives you his Climbing boots.",
+      "dialogue": [
+        {
+          "say": "You knock on the door."
+        },
+        {
+          "by": "Tenzing",
+          "say": "No milk today! Thank you!"
+        },
+        {
+          "by": "you",
+          "say": "I'm not the milkman, I need your help!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Oh...OK. You'd better come in then."
+        },
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Hello. How can I help?"
+        },
+        {
+          "by": "you",
+          "say": "I'm helping the Imperial Guard. They need to find a way to sneak up Death Plateau to destroy the troll camp! Saba seemed to think you'd be able to help."
+        },
+        {
+          "by": "Tenzing",
+          "say": "Ah...Saba is still alive and kicking?"
+        },
+        {
+          "by": "you",
+          "say": "Yeh, he seemed very bitter."
+        },
+        {
+          "by": "Tenzing",
+          "say": "That's Saba alright!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "I do know of a secret way up to Death Plateau, the Imperial Guard would be able to use it at night and not be seen until it was too late!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "I'd be happy to show you it if you do something for me first."
+        },
+        {
+          "by": "you",
+          "say": "Name it."
+        },
+        {
+          "by": "Tenzing",
+          "say": "I don't get into town much and I'm getting low on supplies. I need ten loaves of bread and ten cooked trout, that should see me through the winter."
+        },
+        {
+          "by": "you",
+          "say": "Anything else?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Yes. My climbing boots need to have new spikes, so can you take them to Dunstan in Burthorpe? He always puts my spikes on for me."
+        },
+        {
+          "by": "you",
+          "say": "OK, I'll get those for you."
+        },
+        {
+          "by": "Tenzing",
+          "say": "Thank you traveller!"
+        },
+        {
+          "say": "Tenzing has given you his climbing boots."
+        }
+      ],
       "npc": "death_sherpa"
     },
     {
       "title": "Talk to Dunstan",
-      "text": "Take the Climbing boots to Dunstan the smith in Burthorpe. He will only fit the spikes if you can get his son into the Imperial Guard, and he needs an iron bar for the spikes.",
+      "text": "Take the Climbing boots to Dunstan the smith in Burthorpe and talk to him.",
+      "after": "He wants his son in the Guard, and an iron bar.",
+      "dialogue": [
+        {
+          "by": "Dunstan",
+          "say": "Hi! How can I help?"
+        },
+        {
+          "by": "you",
+          "say": "Tenzing has asked me to bring you his climbing boots, he needs to have spikes put on them."
+        },
+        {
+          "by": "Dunstan",
+          "say": "He does, does he? Well I won't do it till he pays for the last set I made for him!"
+        },
+        {
+          "by": "you",
+          "say": "This is really important!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "How so?"
+        },
+        {
+          "by": "you",
+          "say": "Well, I need the Sherpa to show me a secret way up Death Plateau so that the Imperial Guard can destroy the troll camp! He won't help me till I've got the spikes!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Hmm. That's different!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Tell you what, I'll make them for you on one condition."
+        },
+        {
+          "by": "you",
+          "say": "*sigh* What's the condition?"
+        },
+        {
+          "by": "Dunstan",
+          "say": "My son has just turned 16 and I'd very much like him to join the Imperial Guard. The Prince's elite forces are invite only so it's very unlikely he'll get in. If you can arrange that you have a deal!"
+        },
+        {
+          "by": "you",
+          "say": "That won't be a problem as I'm helping out the Imperial Guard!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Excellent! You'll need to bring an Iron bar for the spikes!"
+        }
+      ],
       "npc": "death_smithy"
     },
     {
       "title": "Get the certificate from Denulth",
-      "text": "Talk to Denulth. He agrees to take Dunstan's son and gives you a Certificate. If you lose it, he has a duplicate.",
+      "text": "Talk to Denulth.",
+      "after": "He gives you a Certificate for Dunstan's son.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Hello citizen, have you found another way up Death Plateau?"
+        },
+        {
+          "by": "you",
+          "say": "Yes there is another way up Death Plateau!"
+        },
+        {
+          "by": "Denulth",
+          "say": "We are saved!"
+        },
+        {
+          "by": "you",
+          "say": "There's one thing..."
+        },
+        {
+          "by": "Denulth",
+          "say": "And what is that citizen?"
+        },
+        {
+          "by": "you",
+          "say": "There is a Sherpa who will only show me the secret way if I first get some spikes for his climbing boots. The smith will only do this for me if you sign up his son for the Imperial Guard!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Hmm...this is very irregular."
+        },
+        {
+          "by": "you",
+          "say": "Will you not do this?"
+        },
+        {
+          "by": "Denulth",
+          "say": "I have heard of Dunstan's son, he is a very promising young man. For the sake of your mission we can make an exception!"
+        },
+        {
+          "say": "Denulth has given you a certificate."
+        },
+        {
+          "by": "Denulth",
+          "say": "This certificate proves that we have accepted Dunstan's son for training in the Imperial Guard!"
+        },
+        {
+          "by": "you",
+          "say": "Thank you Denulth, I shall be back shortly!"
+        }
+      ],
       "npc": "death_ig_commander"
     },
     {
       "title": "Get the Spiked boots",
-      "text": "Talk to Dunstan with the Certificate, the Climbing boots and an iron bar. He takes the certificate, then the bar and the boots, and gives you the Spiked boots.",
+      "text": "Talk to Dunstan with the Certificate, the Climbing boots and an iron bar.",
+      "after": "He gives you the Spiked boots.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Have you managed to get my son signed up for the Imperial Guard?"
+        },
+        {
+          "say": "You give Dunstan the certificate."
+        },
+        {
+          "by": "Dunstan",
+          "say": "Thank you!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "Now to keep my end of the bargain. Give me the boots and an iron bar and I'll put on the spikes."
+        },
+        {
+          "say": "You give Dunstan an Iron bar and the climbing boots."
+        },
+        {
+          "say": "Dunstan has given you the Spiked boots."
+        },
+        {
+          "by": "you",
+          "say": "Thank you!"
+        },
+        {
+          "by": "Dunstan",
+          "say": "No problem."
+        }
+      ],
       "npc": "death_smithy"
     },
     {
       "title": "Give Tenzing his supplies",
-      "text": "Talk to Tenzing with the Spiked boots, ten loaves of bread and ten cooked trout in your inventory. He takes them and gives you the Secret way map.",
+      "text": "Talk to Tenzing with the Spiked boots, ten loaves of bread and ten cooked trout in your inventory.",
+      "after": "He gives you the Secret way map.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Have you brought me the items I asked for?"
+        },
+        {
+          "say": "You give Tenzing the Spiked boots."
+        },
+        {
+          "say": "You give Tenzing the loaves of bread and the cooked trout."
+        },
+        {
+          "by": "Tenzing",
+          "say": "Thank you very much traveller. I'm now ready for the winter!"
+        },
+        {
+          "by": "you",
+          "say": "You said you would show me the secret way to Death Plateau?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Yes, of course! I drew up a map in case I ever needed to use it again."
+        },
+        {
+          "say": "Tenzing has given you a map of the secret way!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "I don't think the Trolls have found the secret way yet, if they had I would've been attacked by now."
+        },
+        {
+          "by": "you",
+          "say": "OK thanks but I think I'd better check the path. I don't want to send the Imperial Guards to their death!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "You are wise for one so young."
+        }
+      ],
       "npc": "death_sherpa"
     },
     {
       "title": "Check the secret way",
-      "text": "Go out of the back door of Tenzing's hut, cross the Stile and follow the path north and then east round the back of Death Plateau. When you are far enough along to see the plateau, your character says the trolls haven't found the path.",
+      "text": "Leave by the back door of Tenzing's hut, cross the Stile, and follow the path north then east behind Death Plateau until you can see it.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I think this is far enough, I can see Death Plateau and it looks like the trolls haven't found the path. I'd better go and tell Denulth."
+        }
+      ],
       "loc": "death_fullstyle"
     },
     {
       "title": "Report to Denulth",
-      "text": "Once the equipment room is unlocked and the path is checked, talk to Denulth with the Secret way map and the Combination. He takes both and rewards you. You can hand them over on separate visits if you only have one with you.",
+      "text": "With the door unlocked and the path checked, talk to Denulth with the Secret way map and the Combination.",
+      "after": "He takes both and rewards you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Denulth",
+          "say": "Hello citizen, have you found another way up Death Plateau?"
+        },
+        {
+          "by": "you",
+          "say": "Yes! There is a path that runs from a Sherpa's hut around the back of Death Plateau. The trolls haven't found it yet. The Sherpa made a map I can give you."
+        },
+        {
+          "say": "You give Denulth the map of the secret way."
+        },
+        {
+          "by": "Denulth",
+          "say": "Excellent, this looks perfect. They will never see us coming."
+        },
+        {
+          "by": "Denulth",
+          "say": "Have you managed to open the equipment room?"
+        },
+        {
+          "by": "you",
+          "say": "Yes! The door is open and here is the combination."
+        },
+        {
+          "say": "You give Denulth the combination to the equipment room."
+        },
+        {
+          "by": "Denulth",
+          "say": "Well done citizen! We will reward you by training you in attack!"
+        },
+        {
+          "by": "Denulth",
+          "say": "I shall present you with some steel fighting claws. In addition I shall show you the knowledge of creating the fighting claws for yourself."
+        },
+        {
+          "by": "Denulth",
+          "say": "You are now an honorary member of the Imperial Guard!"
+        }
+      ],
       "npc": "death_ig_commander",
       "stage": "70"
     }

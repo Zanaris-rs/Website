@@ -37,19 +37,54 @@
   "steps": [
     {
       "title": "Agree to get the ball",
-      "text": "Talk to the boy north of Taverley. Pick \"What's the matter?\" and then \"Ok, I'll see what I can do.\"",
+      "text": "Talk to the boy by the long garden north of Taverley. Pick:",
+      "options": [
+        "What's the matter?",
+        "Ok, I'll see what I can do."
+      ],
+      "after": "He asks you to fetch his ball.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello young man."
+        },
+        {
+          "say": "The boy sobs."
+        },
+        {
+          "by": "you",
+          "say": "What's the matter?"
+        },
+        {
+          "by": "Boy",
+          "say": "I've kicked my ball over that hedge, into that garden! The old lady who lives there is scary... She's locked the ball in her wooden shed! Can you get my ball back for me please?"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll see what I can do."
+        },
+        {
+          "by": "Boy",
+          "say": "Thanks mister/lady!"
+        }
+      ],
       "npc": "ballboy",
       "stage": "0"
     },
     {
       "title": "Find the door key and get into the house",
-      "text": "Search the potted plant by the front door of the house behind the boy to find a Door key hidden under it. Use the key to open the front door. You cannot get in before the boy has asked for your help.",
+      "text": "Search the potted plant by the house's front door for a Door key, then use the key on the door.",
+      "dialogue": [
+        {
+          "say": "You find a key hidden under the flower pot."
+        }
+      ],
       "loc": "witchpot",
       "stage": "1"
     },
     {
       "title": "Read the diary",
-      "text": "Go up the stairs to the first floor and pick up the Diary lying there. Read it: it explains the mouse-and-magnet lock on the back door and says the shed key is hidden in a secret compartment in the garden fountain. Keep it: reading it again after you unlock the back door protects your progress.",
+      "text": "Go upstairs and pick up the Diary. Read it: the shed key is hidden in the garden fountain. Keep the diary.",
       "at": [
         2900,
         3473,
@@ -59,37 +94,72 @@
     },
     {
       "title": "Get the magnet from the basement",
-      "text": "Climb down the ladder into the basement. Wear your leather gloves and open the gate; without gloves it shocks you. Open the cupboard beyond it and search it to find a Magnet.",
+      "text": "Climb down to the basement, open the gate, then open and search the cupboard for a Magnet.",
+      "warn": "Wear your leather gloves before you touch the gate. Bare hands get a shock.",
+      "dialogue": [
+        {
+          "say": "You find a magnet in the cupboard."
+        }
+      ],
       "loc": "magnetcbshut",
       "stage": "1"
     },
     {
       "title": "Fit the magnet to the mouse",
-      "text": "Back on the ground floor, use the Cheese on the mouse hole by the back door (dropping the cheese right next to the hole works too). A mouse runs out. Use the Magnet on the mouse. It runs back into its hole and you hear a whirring above the back door, which is now unlocked.",
+      "text": "Use the Cheese on the mouse hole by the back door, then use the Magnet on the mouse. The back door unlocks.",
+      "dialogue": [
+        {
+          "say": "A mouse runs out of the hole."
+        },
+        {
+          "say": "You attach the magnet to the mouse's harness. The mouse finishes the cheese and runs back into its hole. You hear some odd noises from inside the walls. There is a strange whirring noise from above the door frame."
+        }
+      ],
       "loc": "witchmousehole",
       "stage": "2"
     },
     {
       "title": "Read the diary again",
-      "text": "Read the Diary once more now that the back door is unlocked. This quietly saves your progress: if the witch catches you in the garden after this, you will not have to do the magnet and mouse again.",
+      "text": "Read the Diary once more. This saves your progress, so being caught later will not undo the mouse.",
       "stage": "3",
       "anywhere": true
     },
     {
       "title": "Get the shed key from the fountain",
-      "text": "Go out of the back door into the garden. Nora T. Hagg patrols it: if she sees you she shouts \"Stop! Thief!\", curses you and throws you out of the garden, taking the shed key and the ball if you have them. Keep the hedges between you and her. Search the fountain in the garden to find the shed Key in its secret compartment.",
+      "text": "Go out of the back door into the garden and search the fountain for the shed Key.",
+      "warn": "Keep the hedges between you and Nora T. Hagg. If she sees you she throws you out and takes the shed key and the ball.",
+      "dialogue": [
+        {
+          "say": "You search for the secret compartment mentioned in the diary. Inside it you find a small key. You take the key."
+        }
+      ],
       "loc": "witchfountain",
       "stage": "3,5"
     },
     {
       "title": "Defeat the Witches experiment",
-      "text": "Use the Key on the door of the wooden shed and go in. The Witches experiment appears (level 19). Kill it, then keep fighting as it turns into a spider (level 30), a bear (level 42) and finally a wolf (level 53). When the wolf dies you kill the shapeshifter once and for all. Trying to pick up the ball before this makes the shapeshifter glare at you, lowering your Attack and Defence and hurting you.",
+      "text": "Use the Key on the shed door and go in. Kill the Witches experiment in all four forms: itself, a spider, a bear and a wolf.",
+      "warn": "Do not pick up the ball before the wolf is dead. The shapeshifter glares at you, lowering your Attack and Defence and hurting you.",
       "loc": "witchsheddoor",
       "stage": "3,5"
     },
     {
       "title": "Return the ball",
-      "text": "Pick up the Ball in the shed and open the shed door to leave. Get back past the witch without her seeing you (she takes the ball if she catches you, but you can come back for it) and give the ball to the boy by talking to him.",
+      "text": "Pick up the Ball, leave the shed and give the ball to the boy.",
+      "warn": "Keep out of the witch's sight on the way back. She takes the ball if she catches you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi, I have got your ball back. It was MUCH harder than I thought it would be."
+        },
+        {
+          "say": "You give the ball back."
+        },
+        {
+          "by": "Boy",
+          "say": "Thank you so much!"
+        }
+      ],
       "npc": "ballboy",
       "stage": "6"
     }

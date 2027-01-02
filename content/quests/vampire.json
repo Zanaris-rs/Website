@@ -42,30 +42,170 @@
   "steps": [
     {
       "title": "Talk to Morgan",
-      "text": "Talk to Morgan in Draynor Village. Pick \"Ok, I'm up for an adventure.\" (or \"Have you got any tips on killing the vampire?\"). He tells you to see his friend Dr Harlow, a retired vampire hunter who drinks in the Jolly Boar Inn in Varrock.",
+      "text": "Talk to Morgan in Draynor Village. Pick:",
+      "options": [
+        "Ok, I'm up for an adventure."
+      ],
+      "after": "He sends you to Dr Harlow in the Jolly Boar Inn.",
+      "dialogue": [
+        {
+          "by": "Morgan",
+          "say": "Please please help us, bold adventurer!"
+        },
+        {
+          "by": "you",
+          "say": "What's the problem?"
+        },
+        {
+          "by": "Morgan",
+          "say": "Our little village has been dreadfully ravaged by an evil vampire! He lives in the basement of the manor to the north, we need someone to get rid of him once and for all!"
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'm up for an adventure."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'm up for an adventure."
+        },
+        {
+          "by": "Morgan",
+          "say": "I think first you should seek help. I have a friend who is a retired vampire hunter, his name is Dr. Harlow. He may be able to give you some tips. He can normally be found in the Jolly Boar Inn in Varrock, he's a bit of"
+        },
+        {
+          "by": "Morgan",
+          "say": "an old soak these days. Mention his old friend Morgan, I'm sure he wouldn't want me killed by a vampire."
+        },
+        {
+          "by": "you",
+          "say": "I'll look him up then."
+        }
+      ],
       "npc": "morgan",
       "stage": "0"
     },
     {
       "title": "Get the garlic",
-      "text": "While you are in Morgan's house, go upstairs and search the cupboard for a clove of garlic.",
+      "text": "Go upstairs in Morgan's house and search the cupboard for a clove of garlic.",
       "loc": "garliccupboardshut"
     },
     {
       "title": "Find Dr Harlow",
-      "text": "Go to the Jolly Boar Inn, north-east of Varrock, and talk to Dr Harlow. Pick \"Morgan needs your help\". He wants a beer before he will say anything.",
+      "text": "Go to the Jolly Boar Inn, north-east of Varrock, and talk to Dr Harlow. Pick:",
+      "options": [
+        "Morgan needs your help"
+      ],
+      "after": "He wants a beer before he says more.",
+      "dialogue": [
+        {
+          "by": "Dr Harlow",
+          "say": "Buy me a drrink pleassh..."
+        },
+        {
+          "by": "you",
+          "say": "Morgan needs your help"
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Morgan you shhay..?"
+        },
+        {
+          "by": "you",
+          "say": "His village is being terrorised by a vampire! He told me to ask you about how I can stop it."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Buy me a beer... then I'll teash you what you need to know..."
+        },
+        {
+          "by": "you",
+          "say": "But this is your friend Morgan we're talking about!"
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Buy ush a drink anyway..."
+        }
+      ],
       "npc": "dr_harlow",
       "stage": "1"
     },
     {
       "title": "Buy Dr Harlow a beer",
-      "text": "Buy a beer from the Bartender in the inn (pick \"I'll have a beer please.\"; it costs 2 coins) and talk to Dr Harlow again. He takes the beer, sobers up slightly and hands you a stake. He tells you to bring a hammer to drive it in, and some garlic to weaken the vampire.",
+      "text": "Buy a beer from the Bartender for 2 coins, then talk to Dr Harlow again. Talk to the Bartender and pick:",
+      "options": [
+        "I'll have a beer please."
+      ],
+      "after": "Dr Harlow takes the beer and gives you a stake.",
+      "dialogue": [
+        {
+          "by": "Bartender",
+          "say": "Can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "I'll have a beer please."
+        },
+        {
+          "by": "you",
+          "say": "I'll have a pint of beer please."
+        },
+        {
+          "by": "Bartender",
+          "say": "Ok, that'll be two coins please."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Buy me a drrink pleassh..."
+        },
+        {
+          "by": "you",
+          "say": "Here you go."
+        },
+        {
+          "say": "You give a beer to Dr Harlow."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Cheersh matey..."
+        },
+        {
+          "by": "you",
+          "say": "So tell me how to kill vampires then."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Yesh Yesh vampires, I was very good at killing em once..."
+        },
+        {
+          "say": "Dr Harlow appears to sober up slightly."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "Well you're gonna to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me."
+        },
+        {
+          "say": "Dr Harlow hands you a stake."
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "You'll need a hammer as well, to drive it in properly, your everyday general store hammer will do. One last thing... It's wise to carry garlic with you, vampires are somewhat weakened if they can smell garlic. Morgan"
+        },
+        {
+          "by": "Dr Harlow",
+          "say": "always liked garlic, you should try his house. But remember, a vampire is still a dangerous foe!"
+        },
+        {
+          "by": "you",
+          "say": "Thank you very much!"
+        }
+      ],
       "npc": "dr_harlow",
       "stage": "2"
     },
     {
       "title": "Kill Count Draynor",
-      "text": "Go to Draynor Manor, north of Draynor Village, and down to the basement. With the stake and a hammer in your inventory, open the coffin. After a moment Count Draynor appears and attacks you. Fight him. If you have garlic in your inventory while he is at full health, the vampire seems to weaken (he loses some attack, strength, defence and hitpoints). When his hitpoints reach 0 you hammer the stake into his chest and the quest is complete.",
+      "text": "Go down to the basement of Draynor Manor and open the coffin. Count Draynor rises; kill him. Garlic in your inventory weakens him.",
+      "warn": "Carry the stake and a hammer, or he heals to full when beaten.",
       "list": [
         "Without the stake, or without the hammer, he regenerates to full health and keeps fighting.",
         "If you walk more than 10 squares away or leave the basement, he disappears. Open the coffin again to bring him back.",

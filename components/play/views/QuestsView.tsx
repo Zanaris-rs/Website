@@ -1,9 +1,11 @@
 "use client";
 
 import QuestGuide from "@/components/quests/QuestGuide";
+import QuestStory from "@/components/quests/QuestStory";
 import QuestTable from "@/components/quests/QuestTable";
+import { useQuestText } from "@/components/quests/useQuestText";
 import { viewOf } from "@/lib/play/views";
-import { QUESTS, TOTAL_POINTS, parseQuestFilter, questById, questsHref, searchQuests, type QuestFilter } from "@/lib/quests/quests";
+import { QUESTS, TOTAL_POINTS, parseQuestFilter, questById, questHref, questsHref, searchQuests, type Quest, type QuestFilter } from "@/lib/quests/quests";
 
 import s from "../Play.module.css";
 import { Finder, Heading } from "./Finder";
@@ -22,7 +24,8 @@ import v from "./Views.module.css";
 export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
   const params = Object.fromEntries(new URL(ctx.address, "http://x").searchParams);
   const key = viewOf(ctx.address)?.key ?? null;
-  const quest = key === null ? null : questById(key);
+  const reading = key?.endsWith("/story") ?? false;
+  const quest = key === null ? null : questById(reading ? key.slice(0, -"/story".length) : key);
   const filter = parseQuestFilter(params);
   const set = (patch: Partial<QuestFilter>) => ctx.replace(questsHref({ ...filter, ...patch }));
 
@@ -31,6 +34,8 @@ export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
       <div className={r.shops}>
         {key === null ? (
           <QuestList filter={filter} set={set} />
+        ) : quest && reading ? (
+          <StoryPane quest={quest} />
         ) : quest ? (
           <>
             <nav className={`${s.seg} ${r.sections}`} aria-label="Quests">
@@ -44,6 +49,29 @@ export default function QuestsView({ ctx }: { ctx: ViewCtx }) {
         )}
       </div>
     </ViewLinks>
+  );
+}
+
+/** The story in the pane: fetched, since the stories are too big to ship with the guides. */
+function StoryPane({ quest }: { quest: Quest }) {
+  const text = useQuestText(quest.id, Boolean(quest.story));
+  return (
+    <>
+      <nav className={`${s.seg} ${r.sections}`} aria-label="Quests">
+        <a href="/quests">Every quest</a>
+        <a href={questHref(quest)}>The guide</a>
+      </nav>
+      <h3 className={s.h3}>{text?.story?.title ?? quest.name}</h3>
+      {!quest.story ? (
+        <p className={v.quiet}>This quest has no story yet.</p>
+      ) : text === undefined ? (
+        <p className={v.quiet}>Loading the story…</p>
+      ) : !text?.story ? (
+        <p className={v.quiet}>The story could not be loaded.</p>
+      ) : (
+        <QuestStory quest={quest} story={text.story} link={v.a} heading="h4" />
+      )}
+    </>
   );
 }
 

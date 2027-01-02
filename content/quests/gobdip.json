@@ -2,7 +2,7 @@
   "id": "gobdip",
   "summary": "The goblins in the Goblin Village are arguing about what colour their armour should be, and it could easily turn into a full blown war. Help Generals Wartface and Bentnoze settle on a colour.",
   "start": {
-    "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim and pick \"Not very busy in here today, is it?\".",
+    "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim.",
     "npc": "rustyanchor_bartender"
   },
   "requirements": {
@@ -34,13 +34,35 @@
   "steps": [
     {
       "title": "Hear the rumour",
-      "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim. Pick \"Not very busy in here today, is it?\". He tells you the goblins up by the mountain are arguing about the colour of their armour.",
+      "text": "Talk to the Bartender in the Rusty Anchor in Port Sarim. Pick:",
+      "options": [
+        "Not very busy in here today, is it?"
+      ],
+      "after": "He tells you the goblins are arguing over armour.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Not very busy in here today, is it?"
+        },
+        {
+          "by": "Bartender",
+          "say": "No, it was earlier. There was a guy in here saying the goblins up by the mountain are arguing again. Of all things, about the colour of their armour."
+        },
+        {
+          "by": "Bartender",
+          "say": "Knowing the goblins, it could easily turn into a full blown war. Which wouldn't be good. Goblin wars make such a mess of the countryside."
+        },
+        {
+          "by": "you",
+          "say": "Well, if I have time, I'll see if I can go and knock some sense into them."
+        }
+      ],
       "npc": "rustyanchor_bartender",
       "stage": "0"
     },
     {
       "title": "Dye two goblin mails",
-      "text": "Use the orange dye on one goblin mail to get Orange goblin mail, and the blue dye on another to get Blue goblin mail. Keep the third one as it is (brown).",
+      "text": "Use orange dye on one goblin mail and blue dye on another. Keep the third brown. You can do this at any time.",
       "list": [
         "Orange dye: use red dye on yellow dye.",
         "Dyeing can be done at any time, before or after talking to the generals."
@@ -49,25 +71,177 @@
     },
     {
       "title": "Offer to pick a colour",
-      "text": "Go to the Goblin Village north of Falador and talk to General Wartface or General Bentnoze. After they squabble, pick \"Do you want me to pick an armour colour for you?\". They ask you to bring them orange armour.",
+      "text": "Go to the Goblin Village north of Falador and talk to General Wartface or General Bentnoze. Pick:",
+      "options": [
+        "Do you want me to pick an armour colour for you?"
+      ],
+      "after": "They ask for orange armour.",
+      "dialogue": [
+        {
+          "by": "General Wartface",
+          "say": "Green armour best."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "No, no, red every time."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Go away, human, we busy."
+        },
+        {
+          "by": "you",
+          "say": "Do you want me to pick an armour colour for you?"
+        },
+        {
+          "by": "you",
+          "say": "Different to either green or red?"
+        },
+        {
+          "by": "General Wartface",
+          "say": "Hmm, me dunno what that'd look like. You'd have to bring me some, so us could decide."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "Yep, bring us orange armour."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Yep orange might be good."
+        }
+      ],
       "npc": "general_wartface",
       "stage": "1"
     },
     {
       "title": "Give them orange armour",
-      "text": "Talk to either general with the Orange goblin mail in your inventory. They don't like it and ask for blue.",
+      "text": "Talk to either general with the Orange goblin mail.",
+      "after": "They don't like it and ask for blue.",
+      "dialogue": [
+        {
+          "by": "General Wartface",
+          "say": "Green armour best."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "No, no, red every time."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Go away, human, we busy."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Oh it you."
+        },
+        {
+          "by": "you",
+          "say": "I have some orange armour."
+        },
+        {
+          "say": "You give some goblin armour to the goblins."
+        },
+        {
+          "by": "General Wartface",
+          "say": "No. I don't like that much."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "It clashes with my skin colour."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Try bringing us blue armour."
+        }
+      ],
       "npc": "general_wartface",
       "stage": "2"
     },
     {
       "title": "Give them blue armour",
-      "text": "Talk to either general with the Blue goblin mail. It doesn't seem quite right either, and they ask you to try brown.",
+      "text": "Talk to either general with the Blue goblin mail.",
+      "after": "Not quite right: they ask for brown.",
+      "dialogue": [
+        {
+          "by": "General Wartface",
+          "say": "Green armour best."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "No, no, red every time."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Go away, human, we busy."
+        },
+        {
+          "by": "you",
+          "say": "I have some blue armour."
+        },
+        {
+          "say": "You give some goblin armour to the goblins."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Doesn't seem quite right."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "Maybe if it was a bit lighter."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Yeah try brown."
+        },
+        {
+          "by": "you",
+          "say": "I thought that was the armour you were changing from? But never mind, anything is worth a try."
+        }
+      ],
       "npc": "general_wartface",
       "stage": "3"
     },
     {
       "title": "Give them brown armour",
-      "text": "Talk to either general with an undyed Goblin mail. They decide brown armour it is, thank you for sorting out their argument, and the quest is complete.",
+      "text": "Talk to either general with an undyed Goblin mail.",
+      "after": "Brown it is. The quest is complete.",
+      "dialogue": [
+        {
+          "by": "General Wartface",
+          "say": "Green armour best."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "No, no, red every time."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Go away, human, we busy."
+        },
+        {
+          "by": "you",
+          "say": "Ok I've got brown armour."
+        },
+        {
+          "say": "You give some goblin armour to the goblins."
+        },
+        {
+          "by": "General Wartface",
+          "say": "This is rather nice."
+        },
+        {
+          "by": "General Bentnoze",
+          "say": "Yes I could see myself wearing somethin' like that."
+        },
+        {
+          "by": "General Wartface",
+          "say": "It's a deal then brown armour it is."
+        },
+        {
+          "by": "General Wartface",
+          "say": "Thank you for sorting our argument."
+        }
+      ],
       "npc": "general_wartface",
       "stage": "4-5"
     }

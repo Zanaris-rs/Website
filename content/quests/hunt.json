@@ -2,7 +2,7 @@
   "id": "hunt",
   "summary": "Redbeard Frank, an old pirate in Port Sarim, knows where his late captain One-Eyed Hector hid his treasure. He will tell you, for a bottle of Karamjan rum, but the customs officers on Karamja confiscate any rum they find.",
   "start": {
-    "text": "Talk to Redbeard Frank on the dock outside the Rusty Anchor in Port Sarim and choose \"I'm in search of treasure.\"",
+    "text": "Talk to Redbeard Frank on the dock outside the Rusty Anchor in Port Sarim.",
     "npc": "redbeard_frank"
   },
   "requirements": {
@@ -43,67 +43,268 @@
   "steps": [
     {
       "title": "Ask Redbeard Frank about treasure",
-      "text": "Talk to Redbeard Frank on the dock in Port Sarim and choose \"I'm in search of treasure.\" He asks for a bottle of rum made on Karamja in exchange for the location of some treasure.",
+      "text": "Talk to Redbeard Frank on the dock in Port Sarim and pick:",
+      "options": [
+        "I'm in search of treasure."
+      ],
+      "after": "He wants a bottle of Karamja rum for his secret.",
+      "dialogue": [
+        {
+          "by": "Redbeard Frank",
+          "say": "Arrrh Matey!"
+        },
+        {
+          "by": "you",
+          "say": "I'm in search of treasure."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Arr, treasure you be after eh? Well I might be able to tell you where to find some... For a price..."
+        },
+        {
+          "by": "you",
+          "say": "What sort of price?"
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Well for example if you can get me a bottle of rum... Not just any rum mind..."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "I'd like some rum made on Karamja Island. There's no rum like Karamja Rum!"
+        }
+      ],
       "npc": "redbeard_frank",
       "stage": "0"
     },
     {
       "title": "Buy Karamjan rum",
-      "text": "Take a boat from Port Sarim to Karamja and buy a bottle of Karamjan rum from Zambo's shop near the docks. Do not try to carry it back on the boat: if the customs officer searches you, the rum is confiscated.",
+      "text": "Sail from Port Sarim to Karamja with Captain Tobias or a seaman on the dock, then buy Karamjan rum from Zambo. Pick:",
+      "warn": "Do not carry the rum back onto the boat: the customs officer searches you and takes it.",
+      "options": [
+        "Yes please.",
+        "Yes please."
+      ],
+      "dialogue": [
+        {
+          "by": "Captain Tobias",
+          "say": "Do you want to go on a trip to Karamja?"
+        },
+        {
+          "by": "Captain Tobias",
+          "say": "The trip will cost you 30 coins."
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        },
+        {
+          "by": "Zambo",
+          "say": "Hey, are you wanting to try some of my fine wines and spirits? All brewed locally on Karamja island."
+        },
+        {
+          "by": "you",
+          "say": "Yes please."
+        }
+      ],
       "npc": "zambo",
       "stage": "1"
     },
     {
       "title": "Get a job on the banana plantation",
-      "text": "Walk north to the banana plantation and talk to Luthas. Choose \"Could you offer me employment on your plantation?\" He asks you to fill the crate waiting to go onto the ship with bananas, for 30 coins.",
+      "text": "Walk north to the banana plantation and talk to Luthas. Pick:",
+      "options": [
+        "Could you offer me employment on your plantation?"
+      ],
+      "after": "He will pay 30 coins for a crate of bananas.",
+      "dialogue": [
+        {
+          "by": "Luthas",
+          "say": "Hello I'm Luthas, I run the banana plantation here."
+        },
+        {
+          "by": "you",
+          "say": "Could you offer me employment on your plantation?"
+        },
+        {
+          "by": "Luthas",
+          "say": "Yes, I can sort something out. There's a crate ready to be loaded onto the ship."
+        },
+        {
+          "by": "Luthas",
+          "say": "If you could fill it up with bananas, I'll pay you 30 gold."
+        }
+      ],
       "npc": "luthas",
       "stage": "1"
     },
     {
       "title": "Hide the rum and fill the crate",
-      "text": "Use the Karamjan rum on the banana crate to stash it, then pick bananas from the trees on the plantation and use them on the crate until it holds 10. You can put the bananas in before or after the rum. Only one bottle can be hidden at a time, and not while an earlier bottle is still waiting at Wydin's store.",
+      "text": "Use the rum on the banana crate to hide it. Pick bananas from the trees and put 10 in the crate.",
+      "dialogue": [
+        {
+          "say": "You stash the rum in the crate."
+        },
+        {
+          "say": "You pack a banana into the crate."
+        }
+      ],
       "loc": "bananacrate",
       "stage": "1"
     },
     {
       "title": "Get paid by Luthas",
-      "text": "Talk to Luthas again. He pays you 30 coins and the crate, with your rum hidden inside, is shipped to Wydin's food store in Port Sarim. Then take the boat back to Port Sarim; you will need to pay the customs officer 30 coins to board.",
+      "text": "Talk to Luthas for your 30 coins; the crate ships to Wydin in Port Sarim. Then talk to the Customs officer to sail back. Pick:",
+      "options": [
+        "Can I journey on this ship?",
+        "Search away, I have nothing to hide.",
+        "Ok."
+      ],
+      "after": "You pay 30 coins and sail to Port Sarim.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I've filled a crate with bananas."
+        },
+        {
+          "by": "Luthas",
+          "say": "Well done, here's your payment."
+        },
+        {
+          "by": "Customs officer",
+          "say": "Can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "Can I journey on this ship?"
+        },
+        {
+          "by": "Customs officer",
+          "say": "You need to be searched before you can board."
+        },
+        {
+          "by": "you",
+          "say": "Search away, I have nothing to hide."
+        },
+        {
+          "by": "Customs officer",
+          "say": "Well you've got some odd stuff, but it's all legal. Now you need to pay a boarding charge of 30 coins."
+        },
+        {
+          "by": "you",
+          "say": "Ok."
+        }
+      ],
       "npc": "luthas",
       "stage": "1"
     },
     {
       "title": "Get a job at Wydin's food store",
-      "text": "Talk to Wydin in his food store in Port Sarim and choose \"Can I get a job here?\" You must have a white apron with you (in your pack or worn), or he will not take you on.",
+      "text": "Talk to Wydin in his food store in Port Sarim. Pick:",
+      "warn": "Bring a white apron, in your pack or worn, or he will not hire you.",
+      "options": [
+        "Can I get a job here?"
+      ],
+      "after": "He sends you to tidy the back room.",
+      "dialogue": [
+        {
+          "by": "Wydin",
+          "say": "Welcome to my food store! Would you like to buy anything?"
+        },
+        {
+          "by": "you",
+          "say": "Can I get a job here?"
+        },
+        {
+          "by": "Wydin",
+          "say": "Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I have one right here."
+        },
+        {
+          "by": "Wydin",
+          "say": "Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please."
+        }
+      ],
       "npc": "wydin",
       "stage": "1"
     },
     {
       "title": "Fetch the rum from the back room",
-      "text": "Wear the white apron and go through the door to the back room of Wydin's store; Wydin stops you if you are not wearing it. Search the crate in the back room to find your bottle of rum among the bananas.",
+      "text": "Wear the white apron and go through the door to Wydin's back room. Search the crate there to find your rum.",
+      "warn": "Wear the apron, or Wydin stops you at the door.",
       "loc": "grocerycrate",
       "stage": "1"
     },
     {
       "title": "Give the rum to Redbeard Frank",
-      "text": "Take the Karamjan rum back to Redbeard Frank. He takes it and gives you a Chest key, telling you it opens One-Eyed Hector's chest in his old room in the Blue Moon Inn in Varrock.",
+      "text": "Take the rum back to Redbeard Frank and talk to him. Pick:",
+      "options": [
+        "Ok thanks, I'll go and get it."
+      ],
+      "after": "He gives you Hector's Chest key for the Blue Moon Inn.",
+      "dialogue": [
+        {
+          "by": "Redbeard Frank",
+          "say": "Arrrh Matey!"
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Have ye brought some rum for yer ol' mate Frank?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I've got some."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Now a deal's a deal, I'll tell ye about the treasure. I used to serve under a pirate captain called One-Eyed Hector."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Hector were very successful and became very rich. But about a year ago we were boarded by the Customs and Excise Agents."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "Hector were killed along with many of the crew, I were one of the few to escape and I escaped with this."
+        },
+        {
+          "say": "Frank happily takes the rum... ... and hands you a key."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "This be Hector's key. I believe it opens his chest in his old room in the Blue Moon Inn in Varrock."
+        },
+        {
+          "by": "Redbeard Frank",
+          "say": "With any luck his treasure will be in there."
+        },
+        {
+          "by": "you",
+          "say": "Ok thanks, I'll go and get it."
+        }
+      ],
       "npc": "redbeard_frank",
       "stage": "1"
     },
     {
       "title": "Open Hector's chest",
-      "text": "Go to the Blue Moon Inn in Varrock and climb to the first floor. Use the Chest key on the chest there. All that is inside is a Pirate message, which you take; the key is used up.",
+      "text": "Climb to the first floor of the Blue Moon Inn in Varrock and use the Chest key on the chest. Take the Pirate message inside.",
       "loc": "piratechest",
       "stage": "2"
     },
     {
       "title": "Read the message",
-      "text": "Read the Pirate message. It says: \"Visit the city of the White Knights. In the park, Saradomin points to the X which marks the spot.\" You must read it before digging will work.",
+      "text": "Read the Pirate message. It points to the statue of Saradomin in Falador park. Digging there only works once you have read it.",
       "stage": "2",
       "anywhere": true
     },
     {
       "title": "Dig in Falador park",
-      "text": "Go to the park in Falador and stand on the flower bed beside the statue of Saradomin (within one square of it). Make sure the Gardener is not nearby: if he is within ten squares he shouts \"Hey, leave off my flowers!\" and attacks you instead of letting you dig, so kill him or wait until he has wandered off. Then use your spade to dig up the treasure.",
+      "text": "Stand on the flower bed next to the statue of Saradomin in Falador park and dig with your spade.",
+      "warn": "Make sure the Gardener is not within ten squares. If he is, he attacks you instead of letting you dig.",
       "at": [
         2999,
         3383,

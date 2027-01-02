@@ -2,7 +2,7 @@
   "id": "cog",
   "summary": "The Clock Tower south of Ardougne has broken down and nobody can tell the time. Brother Kojo needs someone strong enough to carry the four coloured cogs up from the cellar and fit each one on its spindle.",
   "start": {
-    "text": "Talk to Brother Kojo at the Clock Tower south of East Ardougne and choose \"OK old monk, what can I do?\"",
+    "text": "Talk to Brother Kojo at the Clock Tower south of East Ardougne.",
     "npc": "brother_kojo"
   },
   "requirements": {
@@ -25,13 +25,59 @@
   "steps": [
     {
       "title": "Talk to Brother Kojo",
-      "text": "Talk to Brother Kojo at the Clock Tower and choose \"OK old monk, what can I do?\" He tells you the four cogs are in the cellars below, that they are too heavy to carry more than one at a time, and that one goes on each level of the tower.",
+      "text": "Talk to Brother Kojo at the Clock Tower south of Ardougne and pick:",
+      "options": [
+        "OK old monk, what can I do?"
+      ],
+      "after": "The four cogs are in the cellars below.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello monk."
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "Hello adventurer. My name is Brother Kojo. Do you happen to know the time?"
+        },
+        {
+          "by": "you",
+          "say": "No, sorry, I don't"
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "Exactly! This clock tower has recently broken down, and without it nobody can tell the correct time. I must fix it before the town people become too angry!"
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "I don't suppose you could assist me in the repairs? I'll pay you for your help."
+        },
+        {
+          "by": "you",
+          "say": "OK old monk, what can I do?"
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "Oh, thank you kind sir/madam! In the cellar below, you'll find four cogs. They're too heavy for me, but you should be able to carry them one at a time."
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "I know one goes on each floor... but I can't exactly remember which goes where specifically. Oh well, I'm sure you can figure it out fairly easily."
+        },
+        {
+          "by": "you",
+          "say": "Well, I'll do my best."
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "Thank you again! And remember to be careful, the cellar is full of strange beasts!"
+        }
+      ],
       "npc": "brother_kojo",
       "stage": "0"
     },
     {
       "title": "Fit the blue cog on the first floor",
-      "text": "Go down into the cellars through the ladders south of the tower and pick up the blue cog. Take it up to the first floor of the Clock Tower and use it on the clock spindle there. Each cog only fits its own spindle; the wrong one \"doesn't seem to fit\".",
+      "text": "Go down the ladders south of the tower and pick up the blue cog. Use it on the clock spindle on the tower's first floor.",
       "at": [
         2574,
         9633,
@@ -41,7 +87,7 @@
     },
     {
       "title": "Fit the red cog on the ground floor",
-      "text": "Find the red cog in the cellars (it lies in the part with the ogres, near a fire) and use it on the clock spindle on the ground floor of the Clock Tower.",
+      "text": "Find the red cog by a fire in the ogres' part of the cellars. Use it on the clock spindle on the ground floor.",
       "at": [
         2583,
         9613,
@@ -51,7 +97,12 @@
     },
     {
       "title": "Cool the black cog and fit it in the tower cellar",
-      "text": "The black cog lies in the cellars to the east and is red hot: you cannot pick it up as it is. Either use a bucket of water on it (\"You pour water over the cog\") or wear ice gloves when you pick it up. Then take it to the cellar directly under the Clock Tower (down the ladder inside the tower) and use it on the clock spindle there.",
+      "text": "The black cog in the east cellars is red hot. Pour a bucket of water on it, or wear ice gloves. Use it on the spindle in the cellar under the tower.",
+      "dialogue": [
+        {
+          "say": "You pour water over the cog. It quickly cools down enough to take."
+        }
+      ],
       "at": [
         2613,
         9639,
@@ -61,7 +112,12 @@
     },
     {
       "title": "Poison the rats and get the white cog",
-      "text": "The white cog is in a small room past a pen full of dungeon rats. Pick up the rat poison that lies in the cellars, pull the lever beside the rat pen to open its gate (the other lever next to it does nothing), and use the rat poison on the food trough. The rats eat it, smash against the gates in panic and die, which shakes the far gate loose: go through it and pick up the white cog.",
+      "text": "Pick up the rat poison, pull the lever by the rat pen to open its gate, and use the poison on the food trough. Then go through the far gate for the white cog.",
+      "dialogue": [
+        {
+          "say": "The death throes of the rats seem to have shaken the door loose of its hinges. You pick it up and go through."
+        }
+      ],
       "list": [
         "Rat poison lies on the floor in the cellars, north-west of the rat pen.",
         "Use the rat poison on the food trough.",
@@ -72,13 +128,27 @@
     },
     {
       "title": "Fit the white cog on the second floor",
-      "text": "Take the white cog to the second floor of the Clock Tower, the top of the stairs, and use it on the clock spindle there.",
+      "text": "Take the white cog up to the second floor of the Clock Tower and use it on the clock spindle there.",
       "loc": "brokeclockpole_white",
       "stage": "1-4"
     },
     {
       "title": "Tell Brother Kojo",
-      "text": "Once all four cogs are in place, talk to Brother Kojo and tell him you have replaced all the cogs. He hears the clock working again and pays you.",
+      "text": "With all four cogs in place, talk to Brother Kojo. He hears the clock working and pays you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I have replaced all the cogs!"
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "Really..? Wait, listen! Well done, well done! Yes yes yes, you've done it! You ARE clever!"
+        },
+        {
+          "by": "Brother Kojo",
+          "say": "The townsfolk will all be able to know the correct time now! Thank you so much for all of your help! And as promised, here is your reward!"
+        }
+      ],
       "npc": "brother_kojo",
       "stage": "5"
     }

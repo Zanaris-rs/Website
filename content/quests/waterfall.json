@@ -40,7 +40,37 @@
   "steps": [
     {
       "title": "Talk to Almera",
-      "text": "Talk to Almera and offer to help. She tells you her son Hudon is looking for treasure in the river and says you may use the small raft out the back.",
+      "text": "Talk to Almera in her house next to the Baxtorian Falls and pick:",
+      "options": [
+        "How can I help?"
+      ],
+      "after": "You may use the small raft out the back.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Almera",
+          "say": "Ah, hello there. Nice to see an outsider for a change. Are you busy? I have a problem."
+        },
+        {
+          "by": "you",
+          "say": "How can I help?"
+        },
+        {
+          "by": "Almera",
+          "say": "It's my son Hudon, he's always getting into trouble. The boy's convinced there's hidden treasure in the river and I'm a bit worried about his safety, the poor lad can't even swim."
+        },
+        {
+          "by": "you",
+          "say": "I could go and take a look for you if you like?"
+        },
+        {
+          "by": "Almera",
+          "say": "Would you? You are kind. You can use the small raft out back if you wish, do be careful, the current down stream is very strong."
+        }
+      ],
       "list": [
         "How can I help?"
       ],
@@ -49,37 +79,110 @@
     },
     {
       "title": "Find Hudon",
-      "text": "Board the log raft behind Almera's house. It is carried downstream and crashes into a small island, where Hudon is. He refuses to go home and will not tell you where the treasure is. If the conversation does not start by itself, talk to him while standing on the island.",
+      "text": "Board the log raft behind Almera's house. It crashes on a small island where Hudon is. If he does not speak, talk to him there.",
+      "after": "He refuses to go home.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello son, are you okay? You need help?"
+        },
+        {
+          "by": "Hudon",
+          "say": "It looks like you need the help."
+        },
+        {
+          "by": "you",
+          "say": "Your mum sent me to find you."
+        },
+        {
+          "by": "Hudon",
+          "say": "Don't play nice with me, I know you're looking for the treasure."
+        },
+        {
+          "by": "you",
+          "say": "Where is this treasure you talk of?"
+        },
+        {
+          "by": "Hudon",
+          "say": "Just because I'm small doesn't mean I'm dumb! If I told you, you would take it all for yourself."
+        },
+        {
+          "by": "you",
+          "say": "Maybe I could help."
+        },
+        {
+          "by": "Hudon",
+          "say": "I'm fine alone."
+        }
+      ],
       "loc": "lograft_waterfall_quest",
       "stage": "1"
     },
     {
       "title": "Find the Book on Baxtorian",
-      "text": "Get back to shore (see the notes) and go south to the tourist centre. Climb to the first floor and search the bookcase to find the Book on Baxtorian. Read it. It tells you that Glarial's pebble, the key to her tomb, was taken by a gnome family and that their descendant Golrie still has it in the caves under the Tree Gnome Village. Hadley, the tourist guide downstairs, can tell you more but you do not need to talk to him.",
+      "text": "Get back to shore (see the notes) and go south to the tourist centre. Search the bookcase upstairs for the Book on Baxtorian, and read it.",
       "loc": "bookcase_waterfall_quest",
       "stage": "2"
     },
     {
       "title": "Get Golrie's key",
-      "text": "Go to the Tree Gnome Village and climb down the ladder into the caves below. Hobgoblins live down here. Search the crates until you find a large key; it is only there once you have read the book.",
+      "text": "Climb down the ladder into the caves under the Tree Gnome Village, where hobgoblins live. Search the crates until you find a large key.",
+      "warn": "Read the Book on Baxtorian first, or the key is not there.",
       "loc": "golrie_crate_waterfall_quest",
       "stage": "3"
     },
     {
       "title": "Get Glarial's pebble from Golrie",
-      "text": "Use the key on the locked gate where Golrie has shut himself in, then talk to him. Ask to look at his junk and you find Glarial's pebble, which he lets you keep. He takes his key back.",
+      "text": "Use the key on the locked gate where Golrie has shut himself in, then talk to him.",
+      "after": "You find Glarial's pebble. He takes his key back.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, is your name Golrie?"
+        },
+        {
+          "by": "Golrie",
+          "say": "That's me. I've been stuck in here for weeks, those goblins are trying to steal my family's heirlooms. My Grandad gave me all sorts of old junk."
+        },
+        {
+          "by": "you",
+          "say": "Do you mind if I have a look?"
+        },
+        {
+          "by": "Golrie",
+          "say": "No, of course not."
+        },
+        {
+          "by": "you",
+          "say": "Could I take this old pebble?"
+        },
+        {
+          "by": "Golrie",
+          "say": "Oh that, yes have it, it's just some old elven junk I believe."
+        },
+        {
+          "by": "Golrie",
+          "say": "Thanks a lot for the key traveller. I think I'll wait in here until those goblins get bored and leave."
+        },
+        {
+          "by": "you",
+          "say": "OK... Take care Golrie."
+        }
+      ],
       "npc": "golrie_waterfall_quest",
       "stage": "3"
     },
     {
       "title": "Enter Glarial's tomb",
-      "text": "Bank everything the tomb forbids (see the notes): all weapons and armour, runes and arrows. Then go to Glarial's monument on the hill north-east of the tourist centre and use Glarial's pebble on the gravestone. If you are carrying anything forbidden, nothing happens. Otherwise a ladder opens and you climb down.",
+      "text": "Go to Glarial's monument on the hill north-east of the tourist centre and use Glarial's pebble on the gravestone. A ladder opens; climb down.",
+      "warn": "Bank all weapons, armour, runes and arrows first (full list in the notes), or nothing happens.",
       "loc": "glarials_tombstone_waterfall_quest",
       "stage": "3"
     },
     {
       "title": "Take the urn and the amulet",
-      "text": "Inside the tomb, search Glarial's coffin to take an urn full of ashes, and open and search the chest to find Glarial's amulet. Moss giants, skeletons and zombies live in the tomb, and you have no weapon, so be quick.",
+      "text": "Search Glarial's coffin for her urn of ashes, then open and search the chest for her amulet.",
+      "warn": "Moss giants, skeletons and zombies live here and you have no weapon. Be quick.",
       "list": [
         "Glarial's urn (from the coffin)",
         "Glarial's amulet (from the chest)"
@@ -89,13 +192,15 @@
     },
     {
       "title": "Cross the river to the waterfall",
-      "text": "Bank, pick up your rope, runes, armour and food, and take the raft from behind Almera's house to the island again. From the island, use the rope on the rock in the river to pull yourself across. Then use the rope on the dead tree to lower yourself onto the ledge. Trying to swim to the rock or climbing the tree without the rope sweeps you over the falls.",
+      "text": "Bring a rope, the runes and food, and take the raft to the island again. Use the rope on the rock in the river, then on the dead tree.",
+      "warn": "Do not swim for the rock or climb the tree without the rope: you are swept over the falls.",
       "loc": "crossing_rock_waterfall_quest",
       "stage": "4"
     },
     {
       "title": "Enter the waterfall",
-      "text": "With Glarial's amulet worn or in your inventory, open the door on the ledge and walk in. Without the amulet the corridor floods and you are washed over the falls for 8 damage.",
+      "text": "Open the door on the ledge and walk in.",
+      "warn": "Wear or carry Glarial's amulet, or the corridor floods and washes you over the falls for 8 damage.",
       "stage": "4",
       "at": [
         2511,
@@ -105,25 +210,29 @@
     },
     {
       "title": "Find Baxtorian's key",
-      "text": "Search the crates in the caves behind the waterfall until you find a large key. Use it on the locked door that leads into the room with the six pillars and the two statues.",
+      "text": "Search the crates in the caves behind the waterfall for a large key. Use it on the locked door to the room with six pillars and two statues.",
       "loc": "baxtorian_crate_waterfall_quest",
       "stage": "5"
     },
     {
       "title": "Place runes on the pillars",
-      "text": "There are six small pillars in the room, three on each side. Use one Air rune, one Earth rune and one Water rune on each of the six pillars, eighteen runes in all. The order does not matter; if you try to place the same type twice, you are told you have already done so.",
+      "text": "Use one Air, one Earth and one Water rune on each of the six small pillars: eighteen runes in all, in any order.",
       "loc": "stonepillar_small_waterfall_quest",
       "stage": "6"
     },
     {
       "title": "Place the amulet on the statue",
-      "text": "Use Glarial's amulet on the statue of Glarial (the queen). If every pillar has all three runes, the floor rises up and lifts you to the chalice, and the amulet stays on the statue. If any rune is missing, a boulder falls on you for 20 damage instead.",
+      "text": "Use Glarial's amulet on the statue of Glarial, the queen.",
+      "warn": "Put all three runes on every pillar first, or a boulder falls on you for 20 damage.",
+      "after": "The floor lifts you up to the chalice.",
       "loc": "statue_queen_waterfall_quest",
       "stage": "6"
     },
     {
       "title": "Take the treasure",
-      "text": "Make sure you have at least five free inventory spaces, then use Glarial's urn on the chalice. You pour in her ashes and take the Treasure of Baxtorian. Do not just touch the chalice: that floods the cavern and washes you downstream.",
+      "text": "Use Glarial's urn on the chalice.",
+      "warn": "Have five free inventory spaces. Do not just touch the chalice: the cavern floods and washes you downstream.",
+      "after": "You take the Treasure of Baxtorian.",
       "loc": "baxtorian_chalice_waterfall_quest",
       "stage": "8"
     }

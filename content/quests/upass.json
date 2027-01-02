@@ -83,37 +83,201 @@
   "steps": [
     {
       "title": "Talk to King Lathas",
-      "text": "Talk to King Lathas in East Ardougne castle. He tells you about Iban and sends you to his tracker Koftik, who waits by a cave entrance at the far west side of West Ardougne.",
+      "text": "Talk to King Lathas in East Ardougne castle. He sends you to his tracker Koftik in the far west of West Ardougne.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello King Lathas."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Adventurer, thank Saradomin for your arrival!"
+        },
+        {
+          "by": "you",
+          "say": "Have your scouts found a way through the mountains?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "Not quite, we found a path to where we expected to find the Well of Voyage, an ancient portal to the west RuneScape."
+        },
+        {
+          "by": "King Lathas",
+          "say": "However during recent times a cluster of cultists have settled there, run by a madman named Iban."
+        },
+        {
+          "by": "you",
+          "say": "Iban?"
+        },
+        {
+          "by": "King Lathas",
+          "say": "A crazy loon who claims to be the son of Zamorak."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Go meet my main tracker, Koftik. He will help you. He waits for you at the west side of West Ardougne."
+        },
+        {
+          "by": "King Lathas",
+          "say": "We must find a way through these caverns if we are to stop my brother Tyras."
+        },
+        {
+          "by": "you",
+          "say": "I'll do my best Lathas."
+        },
+        {
+          "by": "King Lathas",
+          "say": "A warning traveller, the underground pass is lethal. We lost many men exploring those caverns. Go prepared with food and armour or you won't last long."
+        }
+      ],
       "npc": "kinglathas",
       "stage": "0"
     },
     {
       "title": "Meet Koftik",
-      "text": "Talk to Koftik outside the cave entrance in the far west of West Ardougne (trying to enter the cave also starts the conversation). He warns you the caves are filled with the spirit of Zamorak and says he'll catch up with you by the bridge.",
+      "text": "Talk to Koftik by the cave entrance in the far west of West Ardougne. Pick:",
+      "options": [
+        "I'll take my chances."
+      ],
+      "after": "He'll meet you by the bridge.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there, are you the King's scout?"
+        },
+        {
+          "by": "Koftik",
+          "say": "That I am, brave adventurer. King Lathas informed me that you need to cross these mountains."
+        },
+        {
+          "by": "Koftik",
+          "say": "I'm afraid you'll have to go through the ancient underground pass..."
+        },
+        {
+          "by": "you",
+          "say": "That's OK, I've travelled through many a cave in my time."
+        },
+        {
+          "by": "Koftik",
+          "say": "These caves are different... They're filled with the spirit of Zamorak!"
+        },
+        {
+          "by": "Koftik",
+          "say": "You can feel it as you wind your way round the stalagmites.. an icy chill that penetrates the very fabric of your being..."
+        },
+        {
+          "by": "Koftik",
+          "say": "Not so many travellers come down here these days, ...but there are some who are still foolhardy enough."
+        },
+        {
+          "by": "you",
+          "say": "I'll take my chances."
+        },
+        {
+          "by": "Koftik",
+          "say": "Okay traveller, I'll catch up with you by the bridge."
+        }
+      ],
       "npc": "caveguide1",
       "stage": "0"
     },
     {
       "title": "Get a damp cloth from Koftik",
-      "text": "Enter the cave and head west to an underground river crossed by a raised drawbridge. Talk to Koftik there. He gives you a damp cloth he found among some charred arrows, and can show you the remains of Randas's diary.",
+      "text": "Enter the cave and go west to the river with the raised drawbridge. Talk to Koftik there and pick:",
+      "options": [
+        "What does it say?"
+      ],
+      "after": "He gives you a damp cloth and reads Randas's diary.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Koftik, how can we cross the bridge?"
+        },
+        {
+          "by": "Koftik",
+          "say": "I'm not sure, seems as if others were here before us though..."
+        },
+        {
+          "by": "Koftik",
+          "say": "I found this cloth amongst the charred remains of some arrows."
+        },
+        {
+          "by": "you",
+          "say": "Charred arrows? They must have been trying to burn something. Or someone!"
+        },
+        {
+          "by": "you",
+          "say": "Interesting... we better keep our eyes open."
+        },
+        {
+          "by": "Koftik",
+          "say": "I have also found the remains of a book..."
+        },
+        {
+          "by": "you",
+          "say": "What does it say?"
+        },
+        {
+          "by": "Koftik",
+          "say": "It seems to be written by the adventurer Randas. It reads..."
+        }
+      ],
       "npc": "caveguide2",
       "stage": "1"
     },
     {
       "title": "Shoot the bridge rope",
-      "text": "Use the damp cloth on an arrow to wrap it, then use a tinderbox on the arrow to light it. Wield a bow and the lit arrow, then fire at the guide rope holding up the bridge from this east bank. If you are told you can't get a clear shot, move a little further north. If the arrow hits, the bridge falls and you rush across. If it misses you lose the arrow: get another cloth from Koftik and try again.",
+      "text": "Wrap an arrow in the damp cloth and light it. Wield a bow and the arrow, and shoot the bridge's guide rope.",
+      "after": "The bridge falls. If you miss, get another cloth from Koftik.",
       "loc": "oldbridge_guiderope",
       "stage": "1"
     },
     {
       "title": "Meet the Paladins",
-      "text": "Across the bridge (a lever on this side lowers it again whenever you need to cross back) are three Paladins: Sir Jerro, Sir Carl and Sir Harry. Talk to Sir Jerro for some food and potions. You will need each Paladin's badge later, so kill all three at some point. Each drops his own badge if you don't already have it. Once you have passed through Iban's door, they attack you on sight.",
+      "text": "Across the bridge, talk to Sir Jerro for food and potions.",
+      "after": "Kill all three Paladins sometime: you need their badges.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Paladin."
+        },
+        {
+          "by": "Sir Jerro",
+          "say": "Traveller, what are you doing in this most unholy place?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for safe route through the caverns, under order of King Lathas."
+        },
+        {
+          "by": "Sir Jerro",
+          "say": "You've done well to get this far traveller, here eat..."
+        },
+        {
+          "by": "you",
+          "say": "Great, thanks a lot."
+        }
+      ],
       "npc": "upass_paladin1",
       "stage": "2"
     },
     {
       "title": "Collect the four orbs of light",
-      "text": "Randas left Spheres of Light in the tunnels, and their holy energy blocks the well that leads deeper. You need all four Orbs of light. Three lie on the ground in the tunnels west of the bridge. The fourth sits on a flat rock that is a log trap: search it and choose to disarm it, and if you succeed (a Thieving roll) you take the orb. Koftik, further on, stands where the cavern splits into several routes, with a rope swing (use a rope on the rock), a grid of trapped stepping squares beyond a portcullis lever, spear traps you can try to disarm, and a swamp that drops you into a crevasse. Some flat rocks are spring traps with no way to disarm them: use a wooden plank on the flat rock to walk over it safely. A plank lies on the ground near the Paladins.",
+      "text": "Collect the four Orbs of light: three on the ground in the western tunnels, one on a flat rock trap. Search that rock and pick:",
+      "warn": "Some flat rocks are spring traps you cannot disarm. Use a wooden plank on them to cross safely.",
+      "options": [
+        "Yes, I'll give it a go."
+      ],
+      "after": "If you disarm it (a Thieving roll), you take the orb.",
+      "dialogue": [
+        {
+          "say": "The rock appears to move slightly as you touch it... It's a trap!"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll give it a go."
+        }
+      ],
       "list": [
         "Orb of light on the log-trap flat rock (disarm it)",
         "Three Orbs of light on the ground in the western tunnels"
@@ -156,19 +320,20 @@
     },
     {
       "title": "Destroy the orbs in the furnace",
-      "text": "Use each Orb of light on the furnace in the first cavern. Each one dims and dies. You can only carry one of each orb, but you can destroy them one at a time.",
+      "text": "Use each Orb of light on the furnace in the first cavern.",
       "loc": "furnace_upass",
       "stage": "2"
     },
     {
       "title": "Climb into the well",
-      "text": "With all four orbs destroyed, climb into the well near the stone tablet. Icy hands drag you down into a lower cavern. (If any orb is left, a force blasts you back out and hurts you.) An old journal by the well tells the story of the orbs.",
+      "text": "Climb into the well near the stone tablet. Icy hands drag you down to a lower cavern.",
+      "warn": "Destroy all four orbs first, or a force blasts you out and hurts you.",
       "loc": "cave_well",
       "stage": "2"
     },
     {
       "title": "Reach the caged unicorn",
-      "text": "You land in a lower cavern; search the crate nearby for food, and the rock pile next to it climbs back up to the first cavern. Work your way south past the locked cages (use Pick-lock; a Thieving roll), or dig through the pile of mud with a spade, then over the narrow ledge and rock bridges. In the south a unicorn is locked in a cage beneath a boulder.",
+      "text": "Work south through the lower cavern, past the locked cages or the pile of mud, to the unicorn caged beneath a boulder.",
       "stage": "3",
       "at": [
         2397,
@@ -178,7 +343,17 @@
     },
     {
       "title": "Drop the boulder on the unicorn",
-      "text": "Search the cage by the unicorn to find a loose piece of railing. Use the piece of railing on the boulder to lever it off; you hear something breaking as it crushes the cage. Search the smashed cage to take the damaged unicorn horn.",
+      "text": "Search the cage for a piece of railing and use it on the boulder. Then search the smashed cage for the unicorn horn.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "I heard something breaking."
+        },
+        {
+          "by": "you",
+          "say": "All that remains is a damaged horn."
+        }
+      ],
       "list": [
         "Search the cage: Piece of railing",
         "Use the railing on the boulder",
@@ -189,7 +364,8 @@
     },
     {
       "title": "Feed the well and open Iban's door",
-      "text": "Go through the door near the smashed cage, which leads back up into the first cavern, and find the old well beside a large skull-topped door at the far west of the first cavern. Its inscription asks for three crests and a creature's remains. Use the unicorn horn and each of the three Paladin's badges on the well; a howl sounds each time. When all four are in, you hear a click from the skull above the door. Go through the door into Iban's great cavern.",
+      "text": "Go back up to the old well by the skull-topped door in the far west. Use the horn and all three Paladin's badges on it.",
+      "after": "Then go through the door.",
       "list": [
         "Unicorn horn",
         "Paladin's badge (Sir Jerro)",
@@ -201,55 +377,188 @@
     },
     {
       "title": "Find the dwarves",
-      "text": "The great cavern is a maze of platforms joined by crumbling bridges; failing to jump a collapsed bridge drops you to the level below, where you may meet Koftik, now half-mad. The last free dwarves live in the south of the lower level, reached by a tunnel at the south end of the upper platforms. Talk to Nilhoof. He tells you Iban has turned the Well of Voyage into a pit of the damned and that only Iban's witch, Kardia, who lives on the platforms above, knows how to destroy him. He gives you food. Klank the blacksmith, nearby, gives you a tinderbox if you need one.",
+      "text": "Cross the platforms and take the south tunnel down. Find the dwarves in the south and talk to Nilhoof.",
+      "after": "Seek the witch Kardia on the platforms above.",
+      "dialogue": [
+        {
+          "by": "Koftik",
+          "say": "Traveller is that you?.. my friend on a mission!"
+        },
+        {
+          "by": "you",
+          "say": "Koftik, you're still here, you should leave."
+        },
+        {
+          "by": "Koftik",
+          "say": "Leave?...leave?..this is my home now. Home with my lord, he talks to me, he's my friend."
+        },
+        {
+          "say": "Koftik seems to be in a weak state of mind."
+        },
+        {
+          "by": "you",
+          "say": "Koftik you really should leave these caverns."
+        },
+        {
+          "by": "Koftik",
+          "say": "Not now, we're all the same down here. There's just you and those Dwarfs left to be converted."
+        },
+        {
+          "by": "you",
+          "say": "Dwarfs?"
+        },
+        {
+          "by": "Koftik",
+          "say": "Foolish Dwarfs, still believing that they can resist. No one resists Iban, go traveller"
+        },
+        {
+          "by": "Koftik",
+          "say": "The Dwarfs to the south, they're not safe in the south."
+        },
+        {
+          "by": "Koftik",
+          "say": "We'll show them, go slay them m'lord. He'll be so proud, that's all I want."
+        },
+        {
+          "by": "you",
+          "say": "I'll pray for you."
+        },
+        {
+          "by": "Nilhoof",
+          "say": "Back away! Back away! ....Wait. ...You're human!"
+        },
+        {
+          "by": "you",
+          "say": "That's right, I'm on a quest for King Lathas. We need to find a way through these caverns."
+        },
+        {
+          "by": "Nilhoof",
+          "say": "Ha ha, listen up. We came here as miners decades ago, completely unaware of the evil that lurked here. There's no way through, not while Iban still rules. He controls the gateway, the only way to the other side."
+        },
+        {
+          "by": "you",
+          "say": "What gateway?"
+        },
+        {
+          "by": "Nilhoof",
+          "say": "It once stood as the 'Well of Voyage'. A gateway to the West. Now Iban's moulded it into a pit of the damned, a portal to Zamorak's darkest realms."
+        },
+        {
+          "by": "Nilhoof",
+          "say": "He sends his followers there, never to return. Only once Iban is destroyed can the well be restored."
+        },
+        {
+          "by": "you",
+          "say": "But how?"
+        },
+        {
+          "by": "Nilhoof",
+          "say": "If I knew, I would have slain him already. Seek out the Witch, his guide, his only confidante. Only she knows how to rid us of Iban."
+        },
+        {
+          "by": "Nilhoof",
+          "say": "She lives on the platforms above, we dare not go there. Here, take some food to aid your journey."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Nilhoof, take care."
+        }
+      ],
       "npc": "upassdwarf1",
       "stage": "5"
     },
     {
       "title": "Distract the witch with her cat",
-      "text": "Go back up to the platforms. Don't open Kardia's door: she blasts you for a quarter of your hitpoints. Instead find her cat wandering on the platforms and pick it up. Use the cat on the witch's door (or knock on the door while carrying it). You leave the cat and hide, and the witch takes it inside.",
+      "text": "Back on the platforms, pick up the witch's cat and use it on Kardia's door.",
+      "warn": "Don't open her door before then: she blasts away a quarter of your hitpoints.",
+      "after": "You hide, and the witch takes the cat inside.",
       "npc": "cavewitchcat",
       "stage": "6"
     },
     {
       "title": "Search the witch's chest",
-      "text": "Now open the door; the witch is too busy with her cat to notice. Search the chest inside. You find the Doll of Iban, a book called History of Iban, and two potions. The book and Nilhoof both explain that the doll needs Iban's four elements: his blood, his shadow, his conscience and his flesh.",
+      "text": "Open the door while the witch is busy with her cat, and search the chest inside.",
+      "after": "You find the Doll of Iban, a book and two potions.",
+      "dialogue": [
+        {
+          "say": "You search the chest..."
+        },
+        {
+          "say": "Inside you find a book, a wooden doll and two potions."
+        }
+      ],
       "loc": "cavewitchchest",
       "stage": "6"
     },
     {
       "title": "Get Klank's gauntlets",
-      "text": "Talk to Klank the dwarf again. Now that you have the doll he gives you a pair of gauntlets that protect you from the Soulless's bite.",
+      "text": "Talk to Klank the dwarf again.",
+      "after": "He gives you gauntlets against the Soulless's bite.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi Klank."
+        },
+        {
+          "by": "Klank",
+          "say": "Traveller, I hear you plan to destroy Iban?"
+        },
+        {
+          "by": "you",
+          "say": "That's right."
+        },
+        {
+          "by": "Klank",
+          "say": "I have a gift for you, they may help. I crafted these long ago to protect myself from the teeth of the Soulless, their bite is vicious."
+        },
+        {
+          "by": "Klank",
+          "say": "I haven't seen another pair which can withstand their jaws..."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Klank."
+        },
+        {
+          "by": "Klank",
+          "say": "Good luck traveller, give Iban a slap for me!"
+        }
+      ],
       "npc": "upassdwarf2",
       "stage": "7"
     },
     {
       "title": "Iban's blood: kill Kalrag",
-      "text": "Kalrag, a huge spider, lives on the lower level in the north, reached by the tunnel from the north-west of the upper platforms. Kill it with the doll in your inventory. As it dies you smear the doll in its poisoned blood. The blessed spiders around it then attack you.",
+      "text": "Take the north-west tunnel down and kill Kalrag, the huge spider, with the doll in your inventory.",
+      "after": "You smear the doll in its blood. Its spiders attack.",
       "npc": "kalrag",
       "stage": "7"
     },
     {
       "title": "Iban's shadow: the three demons",
-      "text": "Kill the demons Othainian, Doomion and Holthion on the platforms near the witch's house. With the doll found, each drops its amulet. With all three amulets in your inventory, open the sealed chest nearby; the amulets open it and you find Iban's shadow, a strange dark liquid. Use it on the doll.",
+      "text": "Kill Othainian, Doomion and Holthion near the witch's house for their amulets. Open the sealed chest nearby and use the dark liquid on the doll.",
       "loc": "upassshutchest1",
       "stage": "7"
     },
     {
       "title": "Iban's conscience: the dove",
-      "text": "Wear Klank's gauntlets and find the Soulless man's cage on the north-west platforms. Search it to find Iban's dove among the bones. The Soulless bites you as you search, for 10 damage unless you wear the gauntlets. Use the dove on the doll to crumble it in.",
+      "text": "Search the Soulless man's cage on the north-west platforms for Iban's dove. Use it on the doll.",
+      "warn": "Wear Klank's gauntlets first, or the Soulless bites you for 10.",
       "loc": "upass_cage_dummy",
       "stage": "7"
     },
     {
       "title": "Iban's flesh: burn his tomb",
-      "text": "Use an empty bucket on the barrel of dwarf brew in the dwarves' camp (a bucket lies on the ground nearby). Use the bucket of dwarf brew on Iban's tomb, east of the dwarves, then use a tinderbox on the tomb. It bursts into flames and you find Iban's ashes in the remains. Use the ashes on the doll.",
+      "text": "Fill a bucket at the dwarf brew barrel. Pour it on Iban's tomb east of the dwarves, light it, and put the ashes on the doll.",
+      "warn": "Don't try to open the tomb: a claw strikes you for 10.",
       "loc": "ibantomb_left",
       "stage": "7"
     },
     {
       "title": "Dress as a disciple and enter the temple",
-      "text": "Kill an Iban disciple near Iban's temple for a Zamorak robe top and bottom, or bring your own. Take off everything you are wearing and wear only the robe top and bottom: the temple door refuses to open if you wear anything else. With the completed doll in your inventory, open the temple door. Iban senses the witch's magic and starts raining magic bolts down on you.",
+      "text": "Get a Zamorak robe top and bottom, from an Iban disciple or your own. With the finished doll, open the temple door.",
+      "warn": "Wear only the robe top and bottom. Anything else worn and the door won't open.",
+      "after": "Iban rains magic bolts on you.",
       "loc": "upass_templedoor_closed_right",
       "stage": "7",
       "at": [
@@ -260,19 +569,70 @@
     },
     {
       "title": "Throw the doll into the well",
-      "text": "Run to the Well in the temple (the pit of the damned) and use the Doll of Iban on it. Iban collapses and dies. Among his remains you find his staff, 15 death runes and 30 fire runes. The temple then collapses and you are thrown from the platform.",
+      "text": "Run to the Well in the temple and use the Doll of Iban on it.",
+      "after": "Iban dies. Take his staff and runes as the temple falls.",
       "loc": "cave_temple_altar",
       "stage": "8"
     },
     {
       "title": "Leave with Koftik",
-      "text": "Find Koftik by the cave nearby. He has come to his senses and leads you back out to the cave entrance.",
+      "text": "Find Koftik by the cave nearby and talk to him.",
+      "after": "He leads you back out.",
+      "dialogue": [
+        {
+          "by": "Koftik",
+          "say": "Traveller, where am I? I can't remember a thing!"
+        },
+        {
+          "by": "you",
+          "say": "We were losing you to Iban's influence..."
+        },
+        {
+          "by": "Koftik",
+          "say": "What?..of course, the voices. ...But they've stopped. What happened?"
+        },
+        {
+          "by": "you",
+          "say": "Iban's dead, I destroyed him."
+        },
+        {
+          "by": "Koftik",
+          "say": "You've done well, now we must inform the King. He'll have to send in some high mages to resurrect the Well of Voyage. Follow me, I'll lead you out."
+        },
+        {
+          "by": "you",
+          "say": "At last! I've had enough of caves."
+        }
+      ],
       "npc": "caveguide5",
       "stage": "9"
     },
     {
       "title": "Report to King Lathas",
-      "text": "Go back to King Lathas in East Ardougne and tell him Iban is dead to complete the quest.",
+      "text": "Go back to King Lathas in East Ardougne and talk to him.",
+      "after": "The quest is complete.",
+      "dialogue": [
+        {
+          "by": "King Lathas",
+          "say": "The traveller returns, any news?"
+        },
+        {
+          "by": "you",
+          "say": "Indeed, the quest is complete, Lathas. I have defeated Iban and his undead minions."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Once our mages have re-summoned the well, I will send a band of troops led by yourself to head into west RuneScape and stop Tyras."
+        },
+        {
+          "by": "you",
+          "say": "I will be ready and waiting."
+        },
+        {
+          "by": "King Lathas",
+          "say": "Your loyalty is appreciated, traveller."
+        }
+      ],
       "npc": "kinglathas",
       "stage": "9"
     }

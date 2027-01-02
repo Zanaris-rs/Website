@@ -32,13 +32,44 @@
   "steps": [
     {
       "title": "Talk to the Cook",
-      "text": "Talk to the Cook in Lumbridge Castle's kitchen. Choose \"What's wrong?\", then \"Yes, I'll help you.\" He asks for milk, an egg and flour.",
+      "text": "Talk to the Cook in Lumbridge Castle's kitchen and pick:",
+      "options": [
+        "What's wrong?",
+        "Yes, I'll help you."
+      ],
+      "after": "He needs milk, an egg and flour.",
+      "dialogue": [
+        {
+          "by": "Cook",
+          "say": "What am I to do?"
+        },
+        {
+          "by": "you",
+          "say": "What's wrong?"
+        },
+        {
+          "by": "Cook",
+          "say": "Ooh dear I'm in a terrible mess. It's the Duke's birthday today, and I'm meant to be making him a big cake for this evening."
+        },
+        {
+          "by": "Cook",
+          "say": "Unfortunately, I've forgotten to buy some of the ingredients. I'll never get them in time now. I don't suppose you could help me?"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'll help you."
+        },
+        {
+          "by": "Cook",
+          "say": "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them to me."
+        }
+      ],
       "npc": "cook",
       "stage": "0"
     },
     {
       "title": "Gather the ingredients",
-      "text": "Get a bucket of milk, an egg and a pot of flour. You can carry them one or two at a time, but the Cook only takes them when you have all three with you at once. For milk, use an empty bucket on a cow. For flour, pick some wheat to get grain, climb to the top floor of the windmill, use the grain on the hopper, operate the hopper controls, then go down to the ground floor and use an empty pot on the flour bin.",
+      "text": "Milk a cow with an empty bucket, take an egg from the farm's chicken pen and grind flour at the windmill. Carry all three together.",
       "list": [
         "A bucket of milk",
         "An egg",
@@ -82,7 +113,29 @@
     },
     {
       "title": "Bring them to the Cook",
-      "text": "Talk to the Cook with all three ingredients in your inventory. He takes them, bakes the cake and the quest is complete.",
+      "text": "Talk to the Cook with the milk, egg and flour in your inventory.",
+      "after": "He takes them and bakes the cake.",
+      "dialogue": [
+        {
+          "by": "Cook",
+          "say": "How are you getting on with finding the ingredients?"
+        },
+        {
+          "by": "you",
+          "say": "I now have everything you need for your cake!"
+        },
+        {
+          "by": "you",
+          "say": "Milk, flour, and an egg!"
+        },
+        {
+          "by": "Cook",
+          "say": "I am saved thank you!"
+        },
+        {
+          "say": "You give some milk, an egg and some flour to the cook."
+        }
+      ],
       "npc": "cook",
       "stage": "1"
     }

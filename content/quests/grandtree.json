@@ -48,31 +48,261 @@
   "steps": [
     {
       "title": "Talk to King Narnode",
-      "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree. Choose \"You seem worried, what's up?\" and he leads you down a trapdoor into the roots. Choose \"I'd be happy to help!\". He gives you a Bark sample and a Translation book (you need 2 free spaces), tells you to take the sample to the mage Hazelmere, and shows you back up.",
+      "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree. He takes you down into the roots. Pick:",
+      "warn": "Have two free inventory spaces first.",
+      "options": [
+        "You seem worried, what's up?",
+        "I'd be happy to help!"
+      ],
+      "after": "He gives you a Bark sample and a Translation book for Hazelmere.",
+      "dialogue": [
+        {
+          "by": "King Narnode Shareen",
+          "say": "Welcome Traveller. I am King Narnode. It's nice to see an outsider."
+        },
+        {
+          "by": "you",
+          "say": "Hi! It seems to be a busy settlement."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "For now."
+        },
+        {
+          "by": "you",
+          "say": "You seem worried, what's up?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Traveller, Can I speak to you in strictest confidence?"
+        },
+        {
+          "by": "you",
+          "say": "Of course sire."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Not here, follow me."
+        },
+        {
+          "by": "you",
+          "say": "So what is this place?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "These, my friend, are the foundations of the stronghold."
+        },
+        {
+          "by": "you",
+          "say": "They look like roots to me."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Not just any roots Traveller! These were created by gnome mages eons ago, since then they have grown to become a mighty stronghold!"
+        },
+        {
+          "by": "you",
+          "say": "Impressive. What exactly is the problem?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "In the last two months our tree guardians have reported continuing deterioration of the Grand Tree's health. I've never seen this before! It could be the end for us all!"
+        },
+        {
+          "by": "you",
+          "say": "You mean the tree is ill?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "In effect yes. Would you be willing to help us discover what is happening to the tree?"
+        },
+        {
+          "by": "you",
+          "say": "I'd be happy to help!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Thank Guthix for your arrival!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "The first task is to find out what's killing the tree."
+        },
+        {
+          "by": "you",
+          "say": "Do you have an idea?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "My top tree guardian, Glough, believes it's human sabotage. I'm not so sure! The only way to know for sure is to talk to Hazelmere."
+        },
+        {
+          "by": "you",
+          "say": "Who's Hazelmere?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Hazelmere is one of the mages that created the Grand Tree! He is the only one that has survived from that time. Take this bark sample to him, he will be able to help!"
+        },
+        {
+          "say": "The king has given you a sample of bark."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "The mage only talks in the old tongue, you'll need this."
+        },
+        {
+          "say": "The king has given you a translation book."
+        },
+        {
+          "by": "you",
+          "say": "What is it?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "It's a translation book, you'll need it to translate what Hazelmere says. Do that carefully! His words are our only hope! You'll find his dwellings high upon a towering hill, on an island east of Yanille."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I'll show you the way back up."
+        }
+      ],
       "npc": "grandtree_narnode",
       "stage": "0"
     },
     {
       "title": "Visit Hazelmere",
-      "text": "Hazelmere lives on an island east of Yanille, on the first floor of his house. Talk to him with the Bark sample. He examines it and writes his answer on a Scroll, in the old gnome tongue.",
+      "text": "Hazelmere lives upstairs in his house on an island east of Yanille. Talk to him with the Bark sample.",
+      "after": "He writes his answer on a scroll.",
+      "dialogue": [
+        {
+          "say": "The mage starts to speak but all you hear is:"
+        },
+        {
+          "by": "Hazelmere",
+          "say": "Blah. Blah, blah, blah, blah...blah!"
+        },
+        {
+          "say": "You give the bark sample to Hazelmere."
+        },
+        {
+          "say": "The mage carefully examines the sample."
+        },
+        {
+          "by": "Hazelmere",
+          "say": "Blah, blah...Daconia...blah, blah."
+        },
+        {
+          "by": "you",
+          "say": "Can you write this down and I'll try and translate it?"
+        },
+        {
+          "by": "Hazelmere",
+          "say": "Blah, blah?"
+        },
+        {
+          "say": "You make a writing motion. The mage scribbles something down on a scroll."
+        },
+        {
+          "say": "Hazelmere has given you the scroll."
+        }
+      ],
       "npc": "grandtree_hazelmere",
       "stage": "10"
     },
     {
       "title": "Translate the scroll",
-      "text": "Read the Scroll and translate it with the Translation book. It reads \"Es lemanto meso pro eis prit ta Cinqo mond. Mi lovos ta lemanto Daconia arpos et Daconia arpos eto meriz ta priw!\", which means: A man came to me with the King's seal. I gave the man Daconia rocks, and Daconia rocks will kill the tree!",
+      "text": "Read Hazelmere's scroll and translate it word by word with the Translation book.",
+      "after": "A man with the King's seal took Daconia rocks, which kill the tree.",
       "stage": "20",
       "anywhere": true
     },
     {
       "title": "Tell the King what Hazelmere said",
-      "text": "Talk to King Narnode and choose \"I think so!\". Then pick these options in order. Any mistake means starting the answers again.",
-      "list": [
+      "text": "Talk to King Narnode and tell him Hazelmere's message, one part at a time. Pick:",
+      "warn": "One wrong pick and you have to start the answers again.",
+      "options": [
+        "I think so!",
         "None of the above.",
         "None of the above.",
         "A man came to me with the King's seal.",
         "I gave the man Daconia rocks.",
         "And Daconia rocks will kill the tree!"
+      ],
+      "after": "He sends you to warn Glough.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello again, your highness."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Hello Traveller, did you speak to Hazelmere?"
+        },
+        {
+          "by": "you",
+          "say": "Yes! I managed to find him."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Do you understand what he said?"
+        },
+        {
+          "by": "you",
+          "say": "I think so!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "So what did he say?"
+        },
+        {
+          "by": "you",
+          "say": "None of the above."
+        },
+        {
+          "by": "you",
+          "say": "A man came to me with the King's seal."
+        },
+        {
+          "by": "you",
+          "say": "I gave the man Daconia rocks."
+        },
+        {
+          "by": "you",
+          "say": "And Daconia rocks will kill the tree!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Of course! I should've known! Someone must've forged my royal seal. Hazelmere thought I sent him for the Daconia stones!"
+        },
+        {
+          "by": "you",
+          "say": "What are Daconia stones?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Hazelmere created the Daconia stones. They are a safety measure, in case the tree grew out of control. They're the only thing that can kill the tree."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "This is terrible! The stones must be recovered!"
+        },
+        {
+          "by": "you",
+          "say": "Can I help?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "First I must warn the tree guardians. Please, could you tell the chief tree guardian Glough. He lives in a tree house just in front of the Grand Tree."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "If he's not there he will be at his girlfriend Anita's place. Meet me back here once you've told him."
+        },
+        {
+          "by": "you",
+          "say": "OK! I'll be back soon."
+        }
       ],
       "npc": "grandtree_narnode",
       "stage": "20",
@@ -84,19 +314,138 @@
     },
     {
       "title": "Warn Glough",
-      "text": "Glough lives in the tree house south-east of the Grand Tree; he is on its first floor. Talk to him and tell him the Daconia rocks have been taken. He blames humans.",
+      "text": "Glough lives upstairs in the tree house south-east of the Grand Tree. Tell him the Daconia rocks have been taken.",
+      "after": "He blames humans.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "say": "The gnome is munching on a worm hole."
+        },
+        {
+          "by": "Glough",
+          "say": "Can I help human? Can't you see I'm eating?!"
+        },
+        {
+          "say": "The gnome continues to eat."
+        },
+        {
+          "by": "you",
+          "say": "The King asked me to inform you that the Daconia rocks have been taken!"
+        },
+        {
+          "by": "Glough",
+          "say": "Surely not!"
+        },
+        {
+          "by": "you",
+          "say": "Apparently a human took them from Hazelmere. Hazelmere believed him; he had the King's seal!"
+        },
+        {
+          "by": "Glough",
+          "say": "I should've known! The humans are going to invade!"
+        },
+        {
+          "by": "you",
+          "say": "Never!"
+        },
+        {
+          "by": "Glough",
+          "say": "Your type can't be trusted! I'll take care of this! Go back to the King."
+        }
+      ],
       "npc": "grandtree_glough",
       "stage": "30"
     },
     {
       "title": "Report back to the King",
-      "text": "Talk to King Narnode. Glough has already caught a human with three Daconia rocks. Ask to see the prisoner: he is kept on the top floor of the Grand Tree.",
+      "text": "Talk to King Narnode and ask to see the prisoner.",
+      "after": "The prisoner is on the top floor of the Grand Tree.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, your highness. Have you any news on the Daconia stones?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "It's OK Traveller, thanks to Glough! He found a human sneaking around! He had three Daconia rocks on him!"
+        },
+        {
+          "by": "you",
+          "say": "Wow! That was quick!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Yes Glough really knows what he's doing. The human has been detained until we know who else is involved."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Maybe Glough was right, maybe humans are invading!"
+        },
+        {
+          "by": "you",
+          "say": "I doubt it, can I speak to the prisoner?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Certainly. He's on the top level of the tree. Be careful, it's a long way down!"
+        }
+      ],
       "npc": "grandtree_narnode",
       "stage": "40"
     },
     {
       "title": "Talk to the prisoner",
-      "text": "Climb to the top floor of the Grand Tree and talk to Charlie in the cage. He says Glough paid him to take a seal to a gnome on a hill and bring back the rocks, and then locked him up. He suggests searching Glough's home. If Charlie isn't in the cage, see the notes.",
+      "text": "Climb to the top floor of the Grand Tree and talk to Charlie in the cage. If he isn't there, see the notes.",
+      "after": "Glough paid him for the rocks. Search Glough's home.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Tell me. Why would you want to kill the Grand Tree?"
+        },
+        {
+          "by": "Charlie",
+          "say": "What do you mean?!"
+        },
+        {
+          "by": "you",
+          "say": "Don't tell me, you just happened to be caught carrying Daconia rocks!"
+        },
+        {
+          "by": "Charlie",
+          "say": "All I know is that I did what I was asked."
+        },
+        {
+          "by": "you",
+          "say": "I don't understand."
+        },
+        {
+          "by": "Charlie",
+          "say": "Glough paid me to go to this gnome on a hill. I gave the gnome a seal and he gave me some rocks to give to Glough."
+        },
+        {
+          "by": "Charlie",
+          "say": "I've been doing it for weeks, this time though Glough locked me up here! I just don't understand it."
+        },
+        {
+          "by": "you",
+          "say": "Sounds like Glough is hiding something!"
+        },
+        {
+          "by": "Charlie",
+          "say": "I don't know what he's up to. If you want to find out you'd better search his home."
+        },
+        {
+          "by": "you",
+          "say": "OK. Thanks Charlie."
+        },
+        {
+          "by": "Charlie",
+          "say": "Good luck!"
+        }
+      ],
       "at": [
         2464,
         3495,
@@ -106,7 +455,12 @@
     },
     {
       "title": "Search Glough's cupboard",
-      "text": "Go back to Glough's house. On the first floor, open the cupboard and search it to find Glough's Journal.",
+      "text": "On the first floor of Glough's house, open the cupboard and search it for Glough's Journal.",
+      "dialogue": [
+        {
+          "say": "You've found Glough's Journal!"
+        }
+      ],
       "at": [
         2476,
         3465,
@@ -116,13 +470,162 @@
     },
     {
       "title": "Confront Glough",
-      "text": "Talk to Glough. He calls the guards and you are thrown into the cage at the top of the Grand Tree, next to Charlie. Charlie tells you to see the foreman at the Karamja Shipyard, east of Shilo Village, and gives you the password Ka-Lu-Min. King Narnode then arrives, apologises and lets you out. Glough has guards on the gate, so the King offers his glider.",
+      "text": "Talk to Glough and accuse him.",
+      "after": "You are caged with Charlie, then freed by the King.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Glough! I don't know what you're up to but I know you paid Charlie to get those rocks!"
+        },
+        {
+          "by": "Glough",
+          "say": "You're a fool human! You have no idea what's going on."
+        },
+        {
+          "by": "you",
+          "say": "I know the Grand Tree's dying! And I think you're part of the reason."
+        },
+        {
+          "by": "Glough",
+          "say": "How dare you accuse me! I'm the head tree guardian!"
+        },
+        {
+          "by": "Glough",
+          "say": "Guards! Guards!"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "Come with me!"
+        },
+        {
+          "by": "Charlie",
+          "say": "So they got you as well?"
+        },
+        {
+          "by": "you",
+          "say": "It's Glough! He's trying to cover something up."
+        },
+        {
+          "by": "Charlie",
+          "say": "I shouldn't tell you this adventurer."
+        },
+        {
+          "by": "Charlie",
+          "say": "But if you want to get to the bottom of this you should go and talk to the Karamja Shipyard foreman."
+        },
+        {
+          "by": "you",
+          "say": "Why?"
+        },
+        {
+          "by": "Charlie",
+          "say": "Glough sent me to Karamja to meet him. I delivered a large amount of gold. For what? I don't know. He may be able to tell you what Glough's up to. That's if you can get out of here. You'll find him in the"
+        },
+        {
+          "by": "Charlie",
+          "say": "Karamja Shipyard, east of Shilo village. Be careful! If he discovers you're not working for Glough there'll be trouble! The sea men use the password Ka-Lu-Min."
+        },
+        {
+          "by": "you",
+          "say": "Thanks Charlie!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Traveller please accept my apologies! Glough had no right to arrest you! I just think he's scared of humans. Let me get you out of there."
+        },
+        {
+          "by": "you",
+          "say": "I don't think you can trust Glough, your highness. He seems to have an unnatural hatred for humans."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I know he can be a bit extreme at times. But he's the best tree guardian I have, he has made the gnomes paranoid about humans though."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I'm afraid Glough has placed guards on the front gate to stop you escaping! Let my glider pilot fly you away until things calm down around here."
+        },
+        {
+          "by": "you",
+          "say": "Well, OK."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I'm sorry again Traveller!"
+        }
+      ],
       "npc": "grandtree_glough",
       "stage": "70"
     },
     {
       "title": "Fly to Karamja",
-      "text": "Talk to the gnome glider pilot on the top floor of the Grand Tree and choose \"Take me to Karamja please!\". The glider crash-lands in Karamja; the shipyard is to the east.",
+      "text": "Talk to the Gnome pilot on the top floor of the Grand Tree. Pick:",
+      "options": [
+        "Take me to Karamja please!"
+      ],
+      "after": "The glider crash-lands. The shipyard is to the east.",
+      "dialogue": [
+        {
+          "by": "Gnome pilot",
+          "say": "Hi, the King said that you need to leave?"
+        },
+        {
+          "by": "you",
+          "say": "Apparently humans are invading!"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "I find that hard to believe! I have lots of human friends."
+        },
+        {
+          "by": "you",
+          "say": "I don't understand it either!"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "So where to?"
+        },
+        {
+          "by": "you",
+          "say": "Take me to Karamja please!"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "OK! You're the boss! Hold on tight, it'll be a rough ride!"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "Sorry about that."
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "That turbulence over the Karamja Volcano was a bit unexpected, and the area round here isn't well suited for emergency landing. Still! we're still alive that's the main thing. Are you OK?"
+        },
+        {
+          "by": "you",
+          "say": "I'm fine, I can't say the same for your glider!"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "I don't think I can fix this. Looks like we'll be heading back by foot."
+        },
+        {
+          "by": "you",
+          "say": "Where's the shipyard from here?"
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "I think I saw some buildings on the coast east of here while we were crashing. I'd have a look there."
+        },
+        {
+          "by": "Gnome pilot",
+          "say": "Take care adventurer!"
+        },
+        {
+          "by": "you",
+          "say": "Take care little man."
+        }
+      ],
       "stage": "80",
       "at": [
         2464,
@@ -132,7 +635,61 @@
     },
     {
       "title": "Get into the shipyard",
-      "text": "Try to open the shipyard gate. A worker stops you. Choose \"Glough sent me.\", then give the password one part at a time: \"Ka.\", \"Lu.\", \"Min.\". Any other answer and he attacks you.",
+      "text": "Try to open the shipyard gate. A worker stops you. Pick:",
+      "warn": "Give the password exactly, or he attacks you.",
+      "options": [
+        "Glough sent me.",
+        "Ka.",
+        "Lu.",
+        "Min."
+      ],
+      "after": "He lets you in.",
+      "dialogue": [
+        {
+          "by": "Shipyard worker",
+          "say": "Hey you! What are you up to?"
+        },
+        {
+          "by": "you",
+          "say": "I'm trying to open the gate!"
+        },
+        {
+          "by": "Shipyard worker",
+          "say": "I can see that! Why?"
+        },
+        {
+          "by": "you",
+          "say": "Glough sent me."
+        },
+        {
+          "by": "Shipyard worker",
+          "say": "Hmm...really? What for?"
+        },
+        {
+          "by": "you",
+          "say": "You're wasting my time! Take me to your superior!"
+        },
+        {
+          "by": "Shipyard worker",
+          "say": "OK. Password."
+        },
+        {
+          "by": "you",
+          "say": "Ka."
+        },
+        {
+          "by": "you",
+          "say": "Lu."
+        },
+        {
+          "by": "you",
+          "say": "Min."
+        },
+        {
+          "by": "Shipyard worker",
+          "say": "Sorry to have kept you."
+        }
+      ],
       "stage": "80",
       "at": [
         2944,
@@ -142,19 +699,242 @@
     },
     {
       "title": "Fool the foreman",
-      "text": "Talk to the Foreman and he takes you to his office to test you. Answer \"Sadly his wife is no longer with us!\", then \"He loves worm holes.\", then \"Anita.\". He gives you the Lumber order for 30 battleships. If you get an answer wrong he attacks you; kill him and he drops the order instead.",
+      "text": "Talk to the Foreman. He takes you to his office to test you. Pick:",
+      "warn": "A wrong answer and he attacks you. Kill him and he drops the order.",
+      "options": [
+        "Sadly his wife is no longer with us!",
+        "He loves worm holes.",
+        "Anita."
+      ],
+      "after": "He gives you the Lumber order for 30 battleships.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello, are you in charge?"
+        },
+        {
+          "by": "Foreman",
+          "say": "That's right, and you are...?"
+        },
+        {
+          "by": "you",
+          "say": "Glough sent me to check on how you are doing."
+        },
+        {
+          "by": "Foreman",
+          "say": "Right. Glough sent a human?"
+        },
+        {
+          "by": "you",
+          "say": "His gnomes are busy."
+        },
+        {
+          "by": "Foreman",
+          "say": "Hmm...in that case we'd better go to my office."
+        },
+        {
+          "by": "Foreman",
+          "say": "Follow me."
+        },
+        {
+          "by": "Foreman",
+          "say": "Tell me again why you're here."
+        },
+        {
+          "by": "you",
+          "say": "Er...Glough sent me?"
+        },
+        {
+          "by": "Foreman",
+          "say": "By the way how is Glough? Still with his wife?"
+        },
+        {
+          "by": "you",
+          "say": "Sadly his wife is no longer with us!"
+        },
+        {
+          "by": "Foreman",
+          "say": "Right answer. I have to watch for imposters."
+        },
+        {
+          "by": "Foreman",
+          "say": "What's Glough's favourite dish?"
+        },
+        {
+          "by": "you",
+          "say": "He loves worm holes."
+        },
+        {
+          "by": "Foreman",
+          "say": "OK. Just one more. What's the name of his new girlfriend?"
+        },
+        {
+          "by": "you",
+          "say": "Anita."
+        },
+        {
+          "by": "Foreman",
+          "say": "Well, well, you do know Glough. Sorry for the interrogation but I'm sure you understand."
+        },
+        {
+          "by": "you",
+          "say": "Of course, security is paramount."
+        },
+        {
+          "by": "Foreman",
+          "say": "As you can see things are going well."
+        },
+        {
+          "by": "you",
+          "say": "Indeed."
+        },
+        {
+          "by": "Foreman",
+          "say": "When I was asked to build a fleet large enough to invade Port Sarim and carry 300 gnome troops I said: 'If anyone can, I can.'"
+        },
+        {
+          "by": "you",
+          "say": "That's a lot of troops!"
+        },
+        {
+          "by": "Foreman",
+          "say": "True but if the gnomes are really going to take over RuneScape they'll need at least that."
+        },
+        {
+          "by": "you",
+          "say": "Take over?"
+        },
+        {
+          "by": "Foreman",
+          "say": "Of course, why else would Glough want 30 battleships? Between you and me I don't think he stands a chance."
+        },
+        {
+          "by": "you",
+          "say": "No?"
+        },
+        {
+          "by": "Foreman",
+          "say": "I mean, for the kind of battleships Glough's ordered I'll need tons and tons of lumber! Still, if he says he can supply the wood I'm sure he can! Anyway, here's the order for the lumber."
+        },
+        {
+          "say": "The foreman has given you the lumber order."
+        },
+        {
+          "by": "you",
+          "say": "OK. I'll head off and give this order to Glough."
+        }
+      ],
       "npc": "grandtree_foreman",
       "stage": "80"
     },
     {
       "title": "Sneak back into the Stronghold",
-      "text": "Go back to the Tree Gnome Stronghold. The guards at the gate won't let you in. Talk to Femi beside the gate and ask her to sneak you in. If you helped her lift her boxes when you first came through the gate, or you never met her there, she helps for free; if you refused, she wants 1,000 coins. You ride in the back of her cart.",
+      "text": "Go back to the Tree Gnome Stronghold. The guards turn you away, so talk to Femi beside the gate.",
+      "warn": "If you refused to help Femi with her boxes on your first visit, she wants 1,000 coins.",
+      "after": "You ride in through the gate in the back of her cart.",
+      "dialogue": [
+        {
+          "by": "Gnome guard",
+          "say": "I'm afraid that we have orders not to let you in."
+        },
+        {
+          "by": "you",
+          "say": "Orders from who?"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "The head tree guardian, he say's you're a spy!"
+        },
+        {
+          "by": "you",
+          "say": "Glough!"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "I'm sorry but you'll have to leave."
+        },
+        {
+          "by": "you",
+          "say": "I can't believe they won't let me in!"
+        },
+        {
+          "by": "Femi",
+          "say": "I don't believe all this rubbish about an invasion. If mankind wanted to, they could have invaded before now."
+        },
+        {
+          "by": "you",
+          "say": "I really need to see King Narnode. Could you help sneak me in?"
+        },
+        {
+          "by": "Femi",
+          "say": "Well, as you helped me I suppose I could. We'll have to be careful. If I get caught I'll be in the cage!"
+        },
+        {
+          "by": "you",
+          "say": "OK, what should I do?"
+        },
+        {
+          "by": "Femi",
+          "say": "Jump in the back of the cart. It's a food delivery, we should be fine"
+        },
+        {
+          "by": "Femi",
+          "say": "OK, traveller, you'd better get going."
+        },
+        {
+          "by": "you",
+          "say": "Thanks again!"
+        },
+        {
+          "by": "Femi",
+          "say": "That's OK, all the best."
+        }
+      ],
       "npc": "grandtree_femi",
       "stage": "90"
     },
     {
       "title": "Talk to Charlie again",
-      "text": "Go back to Charlie in the cage at the top of the Grand Tree and tell him about Glough's plan. He heard Glough left his chest keys at his girlfriend's, just west of the toad swamp. See the notes if Charlie is not there.",
+      "text": "Climb back to Charlie in the cage at the top of the Grand Tree and tell him about Glough's plan. See the notes if he is gone.",
+      "after": "Glough left his chest keys with his girlfriend.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "How are you doing Charlie?"
+        },
+        {
+          "by": "Charlie",
+          "say": "I've been better."
+        },
+        {
+          "by": "you",
+          "say": "Glough has some plan to rule RuneScape!"
+        },
+        {
+          "by": "Charlie",
+          "say": "I wouldn't put it past him, the Gnome's crazy!"
+        },
+        {
+          "by": "you",
+          "say": "I need some proof to convince the King."
+        },
+        {
+          "by": "Charlie",
+          "say": "Hmm...you could be in luck! Before Glough had me locked up I heard him mention that he'd left his chest keys at his girlfriend's."
+        },
+        {
+          "by": "you",
+          "say": "Where does she live?"
+        },
+        {
+          "by": "Charlie",
+          "say": "Just west of the toad swamp."
+        },
+        {
+          "by": "you",
+          "say": "OK, I'll see what I can find."
+        }
+      ],
       "at": [
         2464,
         3495,
@@ -164,13 +944,64 @@
     },
     {
       "title": "Get Glough's key from Anita",
-      "text": "Go to Anita's house west of the swamp and talk to her on its first floor. She asks you to take a key back to Glough, and gives you Glough's key.",
+      "text": "Go to Anita's house west of the toad swamp and talk to her upstairs.",
+      "after": "She gives you Glough's key.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Anita",
+          "say": "Oh hello, I've seen you with the King."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I'm helping him with a problem."
+        },
+        {
+          "by": "Anita",
+          "say": "You must know my boyfriend Glough then?"
+        },
+        {
+          "by": "you",
+          "say": "Indeed!"
+        },
+        {
+          "by": "Anita",
+          "say": "Could you do me a favour?"
+        },
+        {
+          "by": "you",
+          "say": "I suppose so."
+        },
+        {
+          "by": "Anita",
+          "say": "Please give this key to Glough, he left it here last night."
+        },
+        {
+          "say": "Anita gives you a key."
+        },
+        {
+          "by": "Anita",
+          "say": "Thanks a lot."
+        },
+        {
+          "by": "you",
+          "say": "No...thank you!"
+        }
+      ],
       "npc": "grandtree_anita",
       "stage": "100"
     },
     {
       "title": "Open Glough's chest",
       "text": "Use Glough's key on the chest on the first floor of Glough's house. Inside are the Invasion plans.",
+      "dialogue": [
+        {
+          "say": "You have found a scroll!"
+        }
+      ],
       "at": [
         2482,
         3462,
@@ -180,13 +1011,56 @@
     },
     {
       "title": "Show the King the invasion plans",
-      "text": "Talk to King Narnode with the Invasion plans and at least 4 free spaces. He still isn't convinced, but hands you four bundles of Twigs his guards found at Glough's house. Each one is bound in the shape of a letter: T, U, Z and O.",
+      "text": "Show King Narnode the Invasion plans.",
+      "warn": "Have four free inventory spaces first.",
+      "after": "He is not convinced, but gives you four bundles of Twigs.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi, your highness, did you think about what I said?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Look, if you're right about Glough I would have him arrested but there's no reason for me to think he's lying."
+        },
+        {
+          "by": "you",
+          "say": "Look, I found this at Glough's home!"
+        },
+        {
+          "say": "You give the King the invasion plans."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "If these are to be believed then this is terrible!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "But it's not proof, any one could have made these. Traveller, I understand your concern, I had guards search Glough's house but they found nothing suspicious, just these odd twigs."
+        },
+        {
+          "say": "The King has given you some twigs lashed together."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "On the other hand, if Glough's right about the humans we will need an army of gnomes to protect ourselves. So I've decided to allow Glough to raise a mighty gnome army."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "The Grand Tree's still slowly dying, if it is human sabotage we must respond!"
+        }
+      ],
       "npc": "grandtree_narnode",
       "stage": "110"
     },
     {
       "title": "Solve the pillars",
-      "text": "Go to Glough's house and climb the tree on the first floor (this needs 25 Agility). On the floor above are four pillars in a row. Use the twigs on them so that, from west to east, they spell TUZO (gnome for open): T on the westernmost pillar, then U, then Z, then O on the easternmost. You hear the grinding of an ancient pulley system.",
+      "text": "Climb the tree upstairs in Glough's house (Agility 25). Put the twigs on the four pillars to spell TUZO, west to east.",
+      "dialogue": [
+        {
+          "say": "You hear the grinding of an ancient pulley system."
+        }
+      ],
       "list": [
         "West pillar: T",
         "Second pillar: U",
@@ -202,13 +1076,106 @@
     },
     {
       "title": "Go down the trapdoor and kill the Black Demon",
-      "text": "Open the trapdoor beside the pillars and you drop into a tunnel. Glough arrives, boasts about his plans and sets a Black Demon on you. Kill it.",
+      "text": "Open the trapdoor beside the pillars and drop into the tunnel. Kill the Black Demon that Glough sets on you.",
+      "dialogue": [
+        {
+          "by": "Glough",
+          "say": "You really are becoming a headache! Well, at least now you can die knowing you were right, it will save me having to hunt you down like all the other human filth of RuneScape!"
+        },
+        {
+          "by": "you",
+          "say": "You're crazy Glough!"
+        },
+        {
+          "by": "Glough",
+          "say": "Bah! Well, soon you'll see, the gnomes are ready to fight, in three weeks this tree will be dead wood, in ten weeks it will be 30 battleships! Finally we will rid the world of the disease called humanity!"
+        },
+        {
+          "by": "you",
+          "say": "What makes you think I'll let you get away with it?"
+        },
+        {
+          "by": "Glough",
+          "say": "Fool...meet my little friend!"
+        }
+      ],
       "loc": "grandtree_trapdoorclosed",
       "stage": "130"
     },
     {
       "title": "Tell the King about Glough",
-      "text": "Follow the tunnel through the roots to King Narnode, who is down in the roots under the Grand Tree. Tell him about Glough. He sends a guard, who finds Glough hiding under a hoard of Daconia rocks. The King apologises, but there must be more Daconia hidden in the roots.",
+      "text": "Follow the tunnel through the roots to King Narnode and tell him about Glough.",
+      "after": "Glough is caught, but more Daconia is hidden in the roots.",
+      "dialogue": [
+        {
+          "by": "King Narnode Shareen",
+          "say": "Traveller you're wounded! What happened?"
+        },
+        {
+          "by": "you",
+          "say": "It's Glough! He set a demon on me!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "What?! Glough?! With a demon?!"
+        },
+        {
+          "by": "you",
+          "say": "Glough has a store of Daconia rocks further up the passage! He's been accessing the roots from a secret passage at his home."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Never! Not Glough! He's a good gnome at heart!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Guard!"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "Sire!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Go and check out that passage!"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "We found Glough hiding under a horde of Daconia rocks!"
+        },
+        {
+          "by": "you",
+          "say": "That's what I've been trying to tell you! Glough's been fooling you!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I..I don't know what to say! How could I have been so blind?!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Guard! Call off the military training!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "The humans are not attacking!"
+        },
+        {
+          "by": "Gnome guard",
+          "say": "Yes sir!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "You have my full apologies Traveller!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "And my gratitude!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "A reward will have to wait though, the tree is still dying! The guards are clearing Glough's rock supply now but there must be more Daconia hidden somewhere in the roots! Help us search, we have little time!"
+        }
+      ],
       "at": [
         2464,
         9897,
@@ -218,7 +1185,84 @@
     },
     {
       "title": "Find the last Daconia rock",
-      "text": "Search the roots around the underground area until you find a Daconia rock. It is hidden under one of fifteen roots, chosen at random for each player, so you may need to search many of them. Give it to King Narnode to finish the quest.",
+      "text": "Search the roots around the King until you find a Daconia rock, then give it to him. It may take many roots.",
+      "after": "The tree begins to heal.",
+      "dialogue": [
+        {
+          "say": "You've found a Daconia Rock!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Traveller, have you managed to find the Daconia?"
+        },
+        {
+          "by": "you",
+          "say": "Is this it?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Yes! Excellent, well done!"
+        },
+        {
+          "say": "You give the King the Daconia rock."
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "It's incredible, the tree's health is improving already! I don't know what to say, we owe you so much!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "To think Glough had me fooled all along!"
+        },
+        {
+          "by": "you",
+          "say": "All that matters now is that humans and gnomes can live together in peace!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "I'll drink to that!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "From now on I vow to make this stronghold a welcoming place for all! I'll grant you access to all our facilities."
+        },
+        {
+          "by": "you",
+          "say": "Thanks!"
+        },
+        {
+          "by": "you",
+          "say": "I think!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "It should make your stay here easier. You can use the spirit tree to transport yourself, as well as the gnome glider. I also give you access to our mine."
+        },
+        {
+          "by": "you",
+          "say": "Mine?"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "Very few know of the secret mine under the Grand Tree. If you push on the roots just to my north they will seperate and let you pass."
+        },
+        {
+          "by": "you",
+          "say": "Strange!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "That's magic trees for you!"
+        },
+        {
+          "by": "King Narnode Shareen",
+          "say": "All the best Traveller and thanks again!"
+        },
+        {
+          "by": "you",
+          "say": "You too, your highness!"
+        }
+      ],
       "at": [
         2464,
         9897,

@@ -34,13 +34,45 @@
   "steps": [
     {
       "title": "Talk to Doric",
-      "text": "Talk to Doric and choose \"I wanted to use your anvils.\", then \"Yes, I will get you materials.\" He asks for 6 clay, 4 copper ore and 2 iron ore. (Trying to use one of his anvils first leads to the same offer: choose \"Sorry, would it be OK if I used your anvils?\", then \"Yes, I will get you materials.\")",
+      "text": "Talk to Doric at his house north of Falador and pick:",
+      "options": [
+        "I wanted to use your anvils.",
+        "Yes, I will get you materials."
+      ],
+      "after": "He asks for 6 clay, 4 copper ore and 2 iron ore.",
+      "dialogue": [
+        {
+          "by": "Doric",
+          "say": "Hello traveller, what brings you to my humble smithy?"
+        },
+        {
+          "by": "you",
+          "say": "I wanted to use your anvils."
+        },
+        {
+          "by": "Doric",
+          "say": "My anvils get enough work with my own use. I make amulets, it takes a lot of work. If you could get me some more materials, I could let you use them."
+        },
+        {
+          "by": "you",
+          "say": "Yes, I will get you materials."
+        },
+        {
+          "by": "Doric",
+          "say": "Well, clay is what I use more than anything. I make casts. Could you get me 6 clay, and 4 copper ore and 2 iron ore please? I could pay a little, and let you use my anvils."
+        },
+        {
+          "by": "you",
+          "say": "Certainly, I will get them for you. Goodbye."
+        }
+      ],
       "npc": "doric",
       "stage": "0"
     },
     {
       "title": "Mine the materials",
-      "text": "Collect 6 clay, 4 copper ore and 2 iron ore. You must carry all twelve at once when you go back.",
+      "text": "Mine 6 clay, 4 copper ore and 2 iron ore. Carry all twelve at once when you go back.",
+      "warn": "Bring unworked clay. Soft clay will not do.",
       "list": [
         "6 clay",
         "4 copper ore",
@@ -68,7 +100,30 @@
     },
     {
       "title": "Hand them to Doric",
-      "text": "Talk to Doric with everything in your inventory. He takes the clay and ore, completes the quest and hands you 180 coins. Read the dialogue through to the end so you don't miss the coins.",
+      "text": "Talk to Doric with everything in your inventory. He takes it, finishes the quest and pays you 180 coins.",
+      "warn": "Read the dialogue to the end. Closing it early loses the coins for good.",
+      "dialogue": [
+        {
+          "by": "Doric",
+          "say": "Have you got my materials yet, traveller?"
+        },
+        {
+          "by": "you",
+          "say": "I have everything you need!"
+        },
+        {
+          "by": "Doric",
+          "say": "Many thanks, pass them here please."
+        },
+        {
+          "by": "Doric",
+          "say": "I can spare you some coins for your trouble."
+        },
+        {
+          "by": "Doric",
+          "say": "Please use my anvils any time you want."
+        }
+      ],
       "npc": "doric",
       "stage": "10"
     }

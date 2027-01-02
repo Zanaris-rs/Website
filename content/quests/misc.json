@@ -27,100 +27,264 @@
   "steps": [
     {
       "title": "Offer to rule Miscellania",
-      "text": "Talk to King Vargas and put yourself forward. He wants you to make peace with Etceteria, and says you must also marry his daughter, Princess Astrid, if you are male, or his son, Prince Brand, if you are female.",
+      "text": "Talk to King Vargas and put yourself forward. Pick:",
+      "options": ["If I may be so bold..."],
+      "after": "Make peace with Etceteria, and marry Astrid (male) or Brand (female).",
+      "dialogue": [
+        { "by": "King Vargas", "say": "Who are you? Who seeks audience with the King of this fair land of Miscellania?" },
+        { "by": "you", "say": "I am known in these lands as [your Fremennik name], Your Majesty. I come in search of a quest." },
+        { "by": "King Vargas", "say": "Ah, it pleases me to see such enthusiasm!" },
+        { "by": "King Vargas", "say": "I was once an adventurer such as yourself; even while fulfilling my duties as King of Miscellania, I would roam the lands in search of adventure, and strike down mighty foes with a single blow!" },
+        { "by": "King Vargas", "say": "Unfortunately, I was a little too daring, and attempted to brave the icelands, where I finally met my match." },
+        { "by": "King Vargas", "say": "I survived, barely, but I was cursed for the rest of my life to stay in this form. Which leaves me incapable of performing my duties as ruler." },
+        { "by": "King Vargas", "say": "This is why I am looking for an exceptional soul to be regent of this fair kingdom of Miscellania." },
+        { "by": "you", "say": "If I may be so bold..." },
+        { "by": "you", "say": "If I may be so bold, Your Majesty, I think Miscellania would rest in capable hands with me." },
+        { "by": "King Vargas", "say": "Hahaha! You are bold, [your Fremennik name], but then I have yet to see a good ruler who was not." },
+        { "by": "King Vargas", "say": "You will first have to demonstrate your worth. You are a good warrior, that I do not doubt; however ruling also requires a good grasp of diplomacy." },
+        { "by": "King Vargas", "say": "We have been at war with neighbouring Etceteria for hundreds of years; however, I think both of us have rather lost our appetite for hostilities." },
+        { "by": "King Vargas", "say": "Now may be an opportune time to make amends. If you manage to negotiate peace with them, then you will truly have shown your skill as a diplomat." },
+        { "by": "you", "say": "Then do not stray far, Your Majesty, for I shall soon return." },
+        { "by": "King Vargas", "say": "Wait! There is one more matter to discuss... a mere formality, of course." },
+        { "by": "King Vargas", "say": "By Miscellanious tradition, one may not become ruler of the kingdom if one is not part of the royal family." },
+        { "by": "King Vargas", "say": "You will have to convince my daughter, Princess Astrid, to marry you." },
+        { "by": "King Vargas", "say": "You will have to convince my son, Prince Brand, to marry you." },
+        { "by": "you", "say": "And you say this is a mere formality, Your Majesty?" },
+        { "by": "King Vargas", "say": "I am sure she/he won't be able to resist your heroic charms. You can ask Ghrim for advice; that's what he's here for, after all." }
+      ],
       "list": ["If I may be so bold..."],
       "npc": "misc_king_vargas",
       "stage": "0"
     },
     {
       "title": "Talk to Queen Sigrid",
-      "text": "Go to the neighbouring island of Etceteria and talk to Queen Sigrid on the first floor of her castle. She will make peace if King Vargas recognises Etceteria as a sovereign nation.",
+      "text": "Sail to Etceteria and talk to Queen Sigrid on the first floor of her castle.",
+      "after": "She wants Vargas to recognise Etceteria as a sovereign nation.",
+      "dialogue": [
+        { "by": "Queen Sigrid", "say": "Hello." },
+        { "by": "you", "say": "Er...Hello, Your Majesty." },
+        { "by": "Queen Sigrid", "say": "Have you come for a particular reason? I am a busy Queen, you know. I had to attend the opening of a new orphanage this morning." },
+        { "by": "you", "say": "Yes, I..." },
+        { "by": "Queen Sigrid", "say": "And this afternoon I shall be receiving the Embassador of Karamja and accompanying him on his week-long tour of Etceteria." },
+        { "by": "you", "say": "Er, I..." },
+        { "by": "Queen Sigrid", "say": "Then this evening we shall be putting on a grand ball! All of the kingdom's nobility will be present!" },
+        { "by": "you", "say": "If I m..." },
+        { "by": "Queen Sigrid", "say": "Oh, who am I kidding...nothing ever happens here. I always wanted to be a princess when I was a girl. If I'd been told it would be like this, I wouldn't have bothered." },
+        { "by": "you", "say": "Your Majesty!" },
+        { "by": "Queen Sigrid", "say": "Yes? Did you want something?" },
+        { "by": "you", "say": "I have been sent by King Vargas to negotiate a treaty of peace between your two great nations." },
+        { "by": "Queen Sigrid", "say": "Great nations? Don't make me laugh. Still, peace sounds like a nice idea. He will, of course, have to recognise Etceteria officially as a sovereign nation." },
+        { "by": "you", "say": "This isn't already the case?" },
+        { "by": "Queen Sigrid", "say": "I'm afraid not. Last time we met I called him a pompous old fool for thinking he was still worth anything as an adventurer." },
+        { "by": "Queen Sigrid", "say": "He promptly declared war, claiming the land of Etceteria belonged to Miscellania." },
+        { "by": "Queen Sigrid", "say": "When he realised neither of us had an army, he was ever so angry!" },
+        { "by": "you", "say": "What happened then?" },
+        { "by": "Queen Sigrid", "say": "He set off for the icelands to prove me wrong and, well, I expect you saw what happened to him." },
+        { "by": "you", "say": "I shall go ask him to officially recognise Etceteria." }
+      ],
       "npc": "misc_queen_sigrid",
       "stage": "10"
     },
     {
       "title": "Report back to the King",
-      "text": "Talk to King Vargas. He will only recognise Etceteria once it changes its insulting national anthem.",
+      "text": "Talk to King Vargas.",
+      "after": "First Etceteria must change its insulting anthem.",
+      "dialogue": [
+        { "by": "you", "say": "Your Majesty." },
+        { "by": "King Vargas", "say": "How are you getting on, [your Fremennik name]? Have you talked to Queen Sigrid of Etceteria?" },
+        { "by": "you", "say": "I have, Your Majesty. She says she will agree to peace as long as Miscellania recognises Etceteria as a sovereign nation." },
+        { "by": "King Vargas", "say": "Hmph! You can tell her I'll officially recognise her country as soon as she changes the Etceterian national anthem." },
+        { "by": "you", "say": "Why is that, Your Majesty?" },
+        { "by": "King Vargas", "say": "It's insulting! The title alone, \"You're Stupid, We're the Best\", should be enough to give you an idea!" },
+        { "by": "you", "say": "I'm sure I can convince her there are better anthems." }
+      ],
       "npc": "misc_king_vargas",
       "stage": "20"
     },
     {
       "title": "Tell the Queen about the anthem",
-      "text": "Talk to Queen Sigrid again. She agrees, but you will have to find a bard to write a new anthem.",
+      "text": "Talk to Queen Sigrid again.",
+      "after": "She agrees, if you can find a bard to write one.",
+      "dialogue": [
+        { "by": "Queen Sigrid", "say": "Hello. Have you talked to Vargas yet?" },
+        { "by": "you", "say": "I have, Your Majesty. He says he will recognise the country when you change your anthem." },
+        { "by": "Queen Sigrid", "say": "What? But it's a great anthem, I composed it myself! Listen!" },
+        { "by": "Queen Sigrid", "say": "\"You're stupid, we're the best, Etceteria beats the rest! and Queen Sigrid is very pretty, King Vargas is a fool, hey, nonny-nonny!\"" },
+        { "by": "you", "say": "I'm afraid he insisted, Your Majesty." },
+        { "by": "Queen Sigrid", "say": "Well, it can't be helped I suppose..." },
+        { "by": "Queen Sigrid", "say": "You'll have to find a bard to write a new one though. And there isn't a bard to be had for love nor money in Etceteria." },
+        { "by": "you", "say": "I'll see what I can do, Your Majesty." }
+      ],
       "npc": "misc_queen_sigrid",
       "stage": "30"
     },
     {
       "title": "Get Prince Brand to compose an anthem",
-      "text": "Talk to Prince Brand, in his room on the first floor of the Miscellania castle. He writes an anthem on the spot and gives you a copy: an Awful anthem. If you lose it, he has many more.",
+      "text": "Talk to Prince Brand in his room on the first floor of the Miscellania castle. He gives you an Awful anthem, and more if you lose it.",
+      "dialogue": [
+        { "by": "you", "say": "I need someone to compose a new anthem for Etceteria." },
+        { "by": "Prince Brand", "say": "You've come to the right bard! I'll write one for you immediately!" },
+        { "by": "you", "say": "You can take your time, really..." },
+        { "by": "Prince Brand", "say": "No problem, I'm already done! Here, listen!" },
+        { "by": "Prince Brand", "say": "'Etceteria, Etceteria, Oh what a great country it is, Etceteria, Etceteria, So I wrote a song about it.'" },
+        { "by": "Prince Brand", "say": "'It's somewhere in the sea, And it looks very nice, If it weren't for your ancestors, It wouldn't be there at all,'" },
+        { "by": "Prince Brand", "say": "'And when things aren't going too well, We sing this lovely song, And then we'll all feel so much better, It won't take very long.'" },
+        { "by": "Prince Brand", "say": "Here's a copy, you can keep it!" },
+        { "by": "you", "say": "...that's lovely, thanks." },
+        { "by": "Prince Brand", "say": "Don't mention it, Sir/Madam." }
+      ],
       "npc": "misc_prince_brand",
       "stage": "40"
     },
     {
       "title": "Have Advisor Ghrim correct it",
-      "text": "Talk to Advisor Ghrim, beside the King, with the Awful anthem. He rewrites it into a Good anthem. If you lose the good one, bring him another awful copy.",
+      "text": "Talk to Advisor Ghrim, beside the King, with the Awful anthem. He turns it into a Good anthem, and will correct another copy if you lose it.",
+      "dialogue": [
+        { "by": "Advisor Ghrim", "say": "Greetings, Sir/Madam." },
+        { "by": "you", "say": "I got Prince Brand to compose a new Etceterian anthem for me, but it's awful!" },
+        { "by": "Advisor Ghrim", "say": "Oh dear. Well, that is only to be expected. May I see it, please?" },
+        { "by": "you", "say": "Here you go." },
+        { "by": "Advisor Ghrim", "say": "Hmm, yes...allow me to make a few adjustments." },
+        { "by": "Advisor Ghrim", "say": "There you go, Sir/Madam. Are there any other matters in which I may be of assistance?" }
+      ],
       "npc": "misc_advisor_ghrim",
       "stage": "50"
     },
     {
       "title": "Show the Queen the new anthem",
-      "text": "Talk to Queen Sigrid with the Good anthem. She likes it and gives you a Treaty she has already signed. If you lose it, she makes you another.",
+      "text": "Talk to Queen Sigrid with the Good anthem.",
+      "after": "She gives you a signed Treaty, and another if you lose it.",
+      "dialogue": [
+        { "by": "Queen Sigrid", "say": "Hello. Have you found a new anthem yet?" },
+        { "by": "you", "say": "Yes, Your Majesty." },
+        { "by": "Queen Sigrid", "say": "Let's see now..." },
+        { "by": "Queen Sigrid", "say": "'Etceteria, Etceteria, Of our country we are proud! Etceteria, Etceteria, Let all sing its name out loud!'" },
+        { "by": "Queen Sigrid", "say": "'Rising high above the water, The jewel of the North! Our mothers and our fathers, To build this land came forth!'" },
+        { "by": "Queen Sigrid", "say": "'And in the times of darkness, Sing praises of our land! And in our hearts we can be sure, Our victory is at hand!'" },
+        { "by": "Queen Sigrid", "say": "Why, this is quite good! I'm surprised!" },
+        { "by": "Queen Sigrid", "say": "Here is a treaty declaring what we've mutually agreed to. I've already signed, so all it needs is King Vargas' signature and it'll be official." }
+      ],
       "npc": "misc_queen_sigrid",
       "stage": "60"
     },
     {
       "title": "Give the King the treaty",
-      "text": "Talk to King Vargas with the Treaty. He takes it, but in his cursed form he needs a pen large enough to hold.",
+      "text": "Talk to King Vargas with the Treaty.",
+      "after": "He needs a pen large enough for him to hold.",
+      "dialogue": [
+        { "by": "you", "say": "Your Majesty." },
+        { "by": "King Vargas", "say": "How are you getting on, [your Fremennik name]? Have you convinced Sigrid yet?" },
+        { "by": "you", "say": "I have here a treaty awaiting your signature." },
+        { "by": "King Vargas", "say": "I doubt I will be able to hold an ordinary pen well enough to sign the treaty. You will have to find a pen large enough for me to hold." }
+      ],
       "npc": "misc_king_vargas",
       "stage": "70"
     },
     {
       "title": "Make a giant pen",
-      "text": "Take an iron bar to Derrik, the smith in the north of Miscellania, and choose \"I have a slightly strange request...\". He turns the bar into a Giant nib. Use the nib on some logs to make a Giant pen, then talk to King Vargas with it. He signs the treaty and peace is made.",
+      "text": "Take an iron bar to Derrik, the smith in the north. Use the Giant nib he makes on logs, and take the pen to the King. Talk to Derrik and pick:",
+      "options": ["I have a slightly strange request..."],
+      "after": "The King signs the treaty.",
+      "dialogue": [
+        { "by": "Derrik", "say": "Good day, Sir. Can I help you with anything?" },
+        { "by": "you", "say": "I have a slightly strange request..." },
+        { "by": "you", "say": "The King needs to sign a treaty, but is unable to because he lacks a pen large enough for him to hold. Could you make me a nib of the right size?" },
+        { "by": "Derrik", "say": "Hm...I may be able to manage that. What sort of size?" },
+        { "by": "you", "say": "About the size of a helm should do it." },
+        { "by": "Derrik", "say": "All right, but I'll need an iron bar to make it from." },
+        { "by": "you", "say": "I have one here." },
+        { "by": "Derrik", "say": "Good. Just a minute..." },
+        { "by": "Derrik", "say": "Here you go! One giant pen nib!" },
+        { "by": "you", "say": "Your Majesty." },
+        { "by": "King Vargas", "say": "How are you getting on, [your Fremennik name]? Have you found me a pen yet?" },
+        { "by": "you", "say": "Here it is, Your Majesty." },
+        { "by": "King Vargas", "say": "Excellent! And now, with a flourish, I sign the end of the rivalry between our two proud kingdoms!" },
+        { "by": "King Vargas", "say": "Now, has my daughter/son agreed to marry you?" }
+      ],
       "list": ["I have a slightly strange request..."],
       "npc": "misc_smithy",
       "stage": "80"
     },
     {
       "title": "Court Princess Astrid (male characters)",
-      "text": "You can do this any time after agreeing to rule. Talk to Princess Astrid, in her room on the first floor of the castle. In each round, every conversation brings up one topic; the right answer is listed below (the answers are shuffled and a fourth, nonsense option is always there). A wrong answer just means you try that topic again next time. When everything in a round is done, talk to her once more to move to the next round. Emotes only count while you stand in her room.",
-      "list": [
-        "Round one: \"Archery is a noble art!\", \"Hahahaha!\" and \"He's been very helpful.\"; use flowers on her; do the Dance emote",
-        "Round two: \"I'm quite fond of it myself.\", \"That sounds like a good idea.\" and \"What happened next?\"; use a strung bow on her",
-        "Round three: \"And what a great bard he makes!\", \"I suppose you don't have much opportunity to.\" and \"It's a lovely little country.\"; do the Blow Kiss emote",
-        "Finally use a ring on her and choose Yes to propose"
+      "text": "Any time after agreeing to rule, court Princess Astrid in her room on the first floor. Each talk brings up one topic; give the answers listed below.",
+      "warn": "Emotes only count while you stand in her room.",
+      "after": "A wrong answer just means that topic comes up again.",
+      "dialogue": [
+        { "by": "Princess Astrid", "say": "Good day, Sir." },
+        { "by": "you", "say": "Good day, Your Royal Highness." },
+        { "by": "you", "say": "As I'm sure you are aware, your father the King is seeking someone to rule the Kingdom in his stead. I have put myself forward, but in order for me to become ruler..." },
+        { "by": "Princess Astrid", "say": "...you have to marry somebody in the royal family, namely me?" },
+        { "by": "you", "say": "Yes, Your Royal Highness." },
+        { "by": "Princess Astrid", "say": "You realise, I hope, that I have many suitors." },
+        { "by": "you", "say": "I take it you are not especially fond of any of them?" },
+        { "by": "Princess Astrid", "say": "That is true. However, I am willing to give you a chance; if you impress me enough, I will consider accepting to marry you." },
+        { "by": "Princess Astrid", "say": "Is this for me? Really?" },
+        { "by": "you", "say": "Princess Astrid, will you marry me?" },
+        { "by": "Princess Astrid", "say": "Oh, my dear, I thought you'd never ask! Of course I'll marry you!" },
+        { "by": "Princess Astrid", "say": "We'll have to put off the actual ceremony until we can find a priest, but you can tell my father I have agreed to marry you." }
       ],
+      "list": ["Round one: \"Archery is a noble art!\", \"Hahahaha!\" and \"He's been very helpful.\"; use flowers on her; do the Dance emote", "Round two: \"I'm quite fond of it myself.\", \"That sounds like a good idea.\" and \"What happened next?\"; use a strung bow on her", "Round three: \"And what a great bard he makes!\", \"I suppose you don't have much opportunity to.\" and \"It's a lovely little country.\"; do the Blow Kiss emote", "Finally use a ring on her and choose Yes to propose"],
       "npc": "misc_princess_astrid",
       "stage": "10-90"
     },
     {
       "title": "Court Prince Brand (female characters)",
-      "text": "You can do this any time after agreeing to rule. Talk to Prince Brand, in his room on the first floor of the castle. In each round, every conversation brings up one topic; the right answer is listed below (the answers are shuffled and a fourth, nonsense option is always there). A wrong answer just means you try that topic again next time. When everything in a round is done, talk to him once more to move to the next round. Emotes only count while you stand in his room.",
-      "list": [
-        "Round one: \"Be still, my heart.\", \"They don't understand your poetry as I do.\" and \"You will be the greatest bard!\"; use flowers on him; do the Cheer or Clap emote",
-        "Round two: \"A much nobler pursuit, to be sure.\", \"How inspiring!\" and \"How poetic.\"; use a cake or slice of cake on him",
-        "Round three: \"That was lovely. I'm touched!\", \"I wouldn't presume to have the skill...\" and \"I'm glad to hear it.\"; do the Blow Kiss emote",
-        "Finally use a ring on him and choose Yes to propose"
+      "text": "Any time after agreeing to rule, court Prince Brand in his room on the first floor. Each talk brings up one topic; give the answers listed below.",
+      "warn": "Emotes only count while you stand in his room.",
+      "after": "A wrong answer just means that topic comes up again.",
+      "dialogue": [
+        { "by": "Prince Brand", "say": "Good day, Madam." },
+        { "by": "you", "say": "Good day, Your Royal Highness." },
+        { "by": "you", "say": "As I'm sure you are aware, your father the King is seeking someone to rule the Kingdom in his stead. I have put myself forward, but in order for me to become ruler..." },
+        { "by": "Prince Brand", "say": "...you have to marry somebody in the royal family, namely myself?" },
+        { "by": "you", "say": "Yes, Your Royal Highness." },
+        { "by": "Prince Brand", "say": "Ahahahaha!" },
+        { "by": "Prince Brand", "say": "Come now, what interest would I have in a crass adventurer like yourself? What would you know of the poetry that flows through my veins like an avalanche through a peaceful mountain village?" },
+        { "by": "you", "say": "I think you may find I know good poetry when I see it, Your Royal Highness..." },
+        { "by": "Prince Brand", "say": "This may be the case. I am willing to give you a chance; if you impress me enough, I will consider accepting to marry you." },
+        { "by": "Prince Brand", "say": "Is this for me? Really?" },
+        { "by": "you", "say": "Prince Brand, will you marry me?" },
+        { "by": "Prince Brand", "say": "My heart is an open book to you, my darling, and all the pages say yes... \"Yes\"!" },
+        { "by": "Prince Brand", "say": "We'll have to put off the actual ceremony until we can find a priest, but you can tell my father I have agreed to marry you." }
       ],
+      "list": ["Round one: \"Be still, my heart.\", \"They don't understand your poetry as I do.\" and \"You will be the greatest bard!\"; use flowers on him; do the Cheer or Clap emote", "Round two: \"A much nobler pursuit, to be sure.\", \"How inspiring!\" and \"How poetic.\"; use a cake or slice of cake on him", "Round three: \"That was lovely. I'm touched!\", \"I wouldn't presume to have the skill...\" and \"I'm glad to hear it.\"; do the Blow Kiss emote", "Finally use a ring on him and choose Yes to propose"],
       "npc": "misc_prince_brand",
       "stage": "10-90"
     },
     {
       "title": "Win the support of the people",
-      "text": "Your support starts at 25% and you need 75%. Help the islanders with their work: whatever you gather is handed straight to them, for a tiny amount of experience, and each one raises your support. Advisor Ghrim tells you your current percentage when you ask how to gain the support of the population. Killing the people of Miscellania or stealing from its stalls lowers it. Support does not fall over time until the quest is complete.",
-      "list": [
-        "Weed the herbs in the castle garden for Gardener Gunnhild: 35 Herblore and a sickle worn",
-        "Mine the coal rocks in the north for Miner Magnus; gems you find count double",
-        "Fish at the port for Fisherman Frodi with a lobster pot or harpoon",
-        "Cut the maple trees in the east for Lumberjack Leif, once the treaty is signed",
-        "Buy flowers from the Flower Girl: each purchase has an even chance of raising your support"
+      "text": "Raise the people's support from 25% to 75% by helping the islanders at their work. Ask Advisor Ghrim how to gain support to see your percentage.",
+      "warn": "Killing the people of Miscellania or stealing from its stalls lowers your support.",
+      "dialogue": [
+        { "by": "you", "say": "How do I gain the support of the population?" },
+        { "by": "Advisor Ghrim", "say": "King Vargas would often go and help out his subjects in their daily tasks, when he was still able to do so, and they loved him dearly for it." },
+        { "by": "Advisor Ghrim", "say": "Currently, 25% of the population supports you." },
+        { "by": "Advisor Ghrim", "say": "You will need 75 % of the population in your support in order to become Regent." }
       ],
+      "list": ["Weed the herbs in the castle garden for Gardener Gunnhild: 35 Herblore and a sickle worn", "Mine the coal rocks in the north for Miner Magnus; gems you find count double", "Fish at the port for Fisherman Frodi with a lobster pot or harpoon", "Cut the maple trees in the east for Lumberjack Leif, once the treaty is signed", "Buy flowers from the Flower Girl: each purchase has an even chance of raising your support"],
       "npc": "misc_advisor_ghrim",
       "stage": "10-90"
     },
     {
       "title": "Become Regent",
-      "text": "Once the treaty is signed, your proposal has been accepted and at least 75% of the people support you, talk to King Vargas. He has Advisor Ghrim crown you Regent of Miscellania.",
+      "text": "With the treaty signed, your proposal accepted and 75% support, talk to King Vargas.",
+      "warn": "Check that Ghrim shows at least 75% first: at 74% he says it is enough, but the King disagrees.",
+      "after": "Advisor Ghrim crowns you Regent of Miscellania.",
+      "dialogue": [
+        { "by": "you", "say": "Your Majesty." },
+        { "by": "King Vargas", "say": "How are you getting on, [your Fremennik name]? Has my daughter/son agreed to marry you?" },
+        { "by": "you", "say": "She/He has, your Majesty." },
+        { "by": "King Vargas", "say": "Excellent, excellent." },
+        { "by": "King Vargas", "say": "Ghrim tells me that the population would be glad to have you as a ruler." },
+        { "by": "King Vargas", "say": "I see no reason to delay your regency any further. Ghrim, please proceed with the ceremony." },
+        { "by": "Advisor Ghrim", "say": "Yes, sir." },
+        { "by": "Advisor Ghrim", "say": "We are gathered here today to witness the rise of a new hero to the regency of the Kingdom of Miscellania, to continue the work of our great King Vargas who is unfortunately now no longer able to rule." },
+        { "by": "Advisor Ghrim", "say": "By the powers invested in me by the Miscellaneous Constitution, I declare thee, [your Fremennik name], to be the new Regent of this fair kingdom." },
+        { "by": "Advisor Ghrim", "say": "May you bring success and prosperity to Miscellania and to all of its people." },
+        { "by": "you", "say": "...is that all?" },
+        { "by": "King Vargas", "say": "That is all. I wish you luck as Regent. Speak to Ghrim if you require assistance." }
+      ],
       "npc": "misc_king_vargas",
       "stage": "90"
     }

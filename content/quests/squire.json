@@ -1,75 +1,379 @@
 {
   "id": "squire",
   "summary": "Sir Vyvin's squire in Falador has lost the knight's family sword, made long ago by the Imcando dwarves. Track down a surviving Imcando smith and get an identical one made before Sir Vyvin finds out.",
-  "start": { "text": "Talk to the Squire in the courtyard of Falador Castle.", "npc": "squire" },
+  "start": {
+    "text": "Talk to the Squire in the courtyard of Falador Castle.",
+    "npc": "squire"
+  },
   "requirements": {
-    "skills": [{ "skill": "mining", "level": 10, "note": "Needed to mine the blurite rock" }],
+    "skills": [
+      {
+        "skill": "mining",
+        "level": 10,
+        "note": "Needed to mine the blurite rock"
+      }
+    ],
     "quests": [],
-    "other": ["Be able to get past the ice giants and ice warriors in the dungeon under the cliffs near Thurgo"]
+    "other": [
+      "Be able to get past the ice giants and ice warriors in the dungeon under the cliffs near Thurgo"
+    ]
   },
   "items": [
-    { "obj": "redberry_pie", "count": 1, "note": "No shop sells it in these scripts; cook one yourself (Cooking level 10 to bake redberry pies) or get one from another player." },
-    { "obj": "iron_bar", "count": 2, "note": "Smelt iron ore or buy them." }
+    {
+      "obj": "redberry_pie",
+      "count": 1,
+      "note": "No shop sells it in these scripts; cook one yourself (Cooking level 10 to bake redberry pies) or get one from another player."
+    },
+    {
+      "obj": "iron_bar",
+      "count": 2,
+      "note": "Smelt iron ore or buy them."
+    }
   ],
-  "recommended": ["A pickaxe for the blurite", "Food and armour for the ice dungeon; the journal suggests a combat level of around 20", "Teleport runes to Falador"],
+  "recommended": [
+    "A pickaxe for the blurite",
+    "Food and armour for the ice dungeon; the journal suggests a combat level of around 20",
+    "Teleport runes to Falador"
+  ],
   "enemies": [],
   "steps": [
     {
       "title": "Agree to help the Squire",
-      "text": "Talk to the Squire in Falador Castle's courtyard. Pick \"And how is life as a squire?\", then any of the follow-ups until he explains the sword was made by the Imcando dwarves (for example \"I can make a new sword if you like...\"). Pick \"So would these dwarves make another one?\" and then \"Ok, I'll give it a go.\"",
+      "text": "Talk to the Squire in Falador Castle's courtyard. Pick:",
+      "options": [
+        "And how is life as a squire?",
+        "I can make a new sword if you like...",
+        "So would these dwarves make another one?",
+        "Ok, I'll give it a go."
+      ],
+      "after": "He sends you to Reldo in Varrock.",
+      "dialogue": [
+        {
+          "by": "Squire",
+          "say": "Hello. I am the squire to Sir Vyvin."
+        },
+        {
+          "by": "you",
+          "say": "And how is life as a squire?"
+        },
+        {
+          "by": "Squire",
+          "say": "Well, Sir Vyvin is a good guy to work for, however, I'm in a spot of trouble today. I've gone and lost Sir Vyvin's sword!"
+        },
+        {
+          "by": "you",
+          "say": "I can make a new sword if you like..."
+        },
+        {
+          "by": "Squire",
+          "say": "Thanks for the offer. I'd be surprised if you could though."
+        },
+        {
+          "by": "Squire",
+          "say": "The thing is, this sword is a family heirloom. It has been passed down through Vyvin's family for five generations! It was originally made by the Imcando dwarves, who were"
+        },
+        {
+          "by": "Squire",
+          "say": "a particularly skilled tribe of dwarven smiths. I doubt anyone could make it in the style they do."
+        },
+        {
+          "by": "you",
+          "say": "So would these dwarves make another one?"
+        },
+        {
+          "by": "Squire",
+          "say": "I'm not a hundred percent sure the Imcando tribe exists anymore. I should think Reldo, the palace librarian in Varrock, will know; he has done a lot of research on the races of RuneScape."
+        },
+        {
+          "by": "Squire",
+          "say": "I don't suppose you could try and track down the Imcando dwarves for me? I've got so much work to do..."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll give it a go."
+        },
+        {
+          "by": "Squire",
+          "say": "Thank you very much! As I say, the best place to start should be with Reldo..."
+        }
+      ],
       "npc": "squire",
       "stage": "0"
     },
     {
       "title": "Ask Reldo about the Imcando dwarves",
-      "text": "Go to the library in Varrock Palace and talk to Reldo. Pick \"What do you know about the Imcando dwarves?\" He tells you a couple of them live near the cliffs on the Asgarnian southern peninsula, and that they love redberry pie. This option only appears while you are at this point of the quest.",
+      "text": "Talk to Reldo in the library of Varrock Palace. Pick:",
+      "options": [
+        "What do you know about the Imcando dwarves?"
+      ],
+      "after": "Some live by the cliffs south of Falador. Bring redberry pie.",
+      "dialogue": [
+        {
+          "by": "Reldo",
+          "say": "Hello stranger."
+        },
+        {
+          "by": "you",
+          "say": "What do you know about the Imcando dwarves?"
+        },
+        {
+          "by": "Reldo",
+          "say": "The Imcando dwarves, you say?"
+        },
+        {
+          "by": "Reldo",
+          "say": "Ah yes... for many hundreds of years they were the world's most skilled smiths. They used secret smithing knowledge passed down from generation to generation."
+        },
+        {
+          "by": "Reldo",
+          "say": "Unfortunately, about a century ago, the once thriving race was wiped out during the barbarian invasions of that time."
+        },
+        {
+          "by": "you",
+          "say": "So are there any Imcando left at all?"
+        },
+        {
+          "by": "Reldo",
+          "say": "I believe a few of them survived, but with the bulk of their population destroyed their numbers have dwindled even further."
+        },
+        {
+          "by": "Reldo",
+          "say": "I believe I remember a couple living in Asgarnia near the cliffs on the Asgarnian southern peninsula, but they DO tend to keep to themselves."
+        },
+        {
+          "by": "Reldo",
+          "say": "They tend not to tell people that they're the descendants of the Imcando, which is why people think that the tribe has died out totally, but you may well have more luck talking to them if you bring them some"
+        },
+        {
+          "by": "Reldo",
+          "say": "redberry pie. They REALLY like redberry pie."
+        }
+      ],
       "npc": "reldo",
       "stage": "1"
     },
     {
       "title": "Give Thurgo a redberry pie",
-      "text": "Bring a Redberry pie to Thurgo, who lives in a hut by the cliffs south of Falador near Port Sarim. Talk to him and pick \"Would you like a redberry pie?\" (or \"Hello. Are you an Imcando dwarf?\" and then \"Would you like some redberry pie?\"). He eats it.",
+      "text": "Take a Redberry pie to Thurgo's hut by the cliffs south of Falador, near Port Sarim. Talk to him and pick:",
+      "options": [
+        "Would you like a redberry pie?"
+      ],
+      "after": "He eats it.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Would you like a redberry pie?"
+        },
+        {
+          "say": "You see Thurgo's eyes light up."
+        },
+        {
+          "by": "Thurgo",
+          "say": "I'd never say no to a redberry pie! They're GREAT stuff!"
+        },
+        {
+          "say": "You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach."
+        },
+        {
+          "by": "Thurgo",
+          "say": "By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!"
+        }
+      ],
       "npc": "thurgo",
       "stage": "2"
     },
     {
       "title": "Ask Thurgo to make the sword",
-      "text": "Talk to Thurgo again and ask him to make the special sword. He needs a picture of the sword to copy.",
+      "text": "Talk to Thurgo again and ask for the sword.",
+      "after": "He needs a picture of it to copy.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Can you make me a special sword?"
+        },
+        {
+          "by": "Thurgo",
+          "say": "Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?"
+        },
+        {
+          "by": "you",
+          "say": "I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it."
+        },
+        {
+          "by": "Thurgo",
+          "say": "A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one."
+        },
+        {
+          "by": "Thurgo",
+          "say": "All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?"
+        },
+        {
+          "by": "you",
+          "say": "I'll go and ask his squire and see if I can find one."
+        }
+      ],
       "npc": "thurgo",
       "stage": "3"
     },
     {
       "title": "Ask the Squire about a picture",
-      "text": "Go back to the Squire in Falador Castle. He tells you the only picture is a small portrait of Sir Vyvin's father, kept in a cupboard in Sir Vyvin's room.",
+      "text": "Go back to the Squire in Falador Castle and talk to him.",
+      "after": "A portrait in Sir Vyvin's cupboard shows the sword.",
+      "dialogue": [
+        {
+          "by": "Squire",
+          "say": "So how are you doing getting a sword?"
+        },
+        {
+          "by": "you",
+          "say": "I have found an Imcando dwarf but he needs a picture of the sword before he can make it."
+        },
+        {
+          "by": "Squire",
+          "say": "A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I'll try to get that then."
+        },
+        {
+          "by": "Squire",
+          "say": "Please don't let him catch you! He MUSTN'T know what happened!"
+        }
+      ],
       "npc": "squire",
       "stage": "4"
     },
     {
       "title": "Take the portrait from Sir Vyvin's cupboard",
-      "text": "Climb to the second floor of Falador Castle to Sir Vyvin's room. Open the cupboard and search it while Sir Vyvin is not standing right next to you; if he is, he shouts at you and you get nothing. Wait for him to wander away from the cupboard and try again. You take a small portrait.",
-      "at": [2984, 3336, 2],
+      "text": "Climb to Sir Vyvin's room on the castle's second floor. Open the cupboard and search it.",
+      "warn": "Wait until Sir Vyvin wanders away from the cupboard. If he is next to you, he shouts and you get nothing.",
+      "dialogue": [
+        {
+          "say": "You find a small portrait in here which you take."
+        }
+      ],
+      "at": [
+        2984,
+        3336,
+        2
+      ],
       "stage": "5"
     },
     {
       "title": "Give Thurgo the portrait",
-      "text": "Take the portrait to Thurgo and pick \"About that sword...\". He keeps the portrait and asks for two iron bars and some blurite ore, found under the cliff by his hut where an ice giant stands guard.",
+      "text": "Take the portrait to Thurgo. Pick:",
+      "options": [
+        "About that sword..."
+      ],
+      "after": "He asks for two iron bars and some blurite ore.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "About that sword..."
+        },
+        {
+          "by": "you",
+          "say": "I have found a picture of the sword I would like you to make."
+        },
+        {
+          "say": "You give the portrait to Thurgo. Thurgo studies the portrait."
+        },
+        {
+          "by": "Thurgo",
+          "say": "Ok. You'll need to get me some stuff in order for me to make this."
+        },
+        {
+          "by": "Thurgo",
+          "say": "I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with, but I'll need some as decoration for the hilt."
+        },
+        {
+          "by": "Thurgo",
+          "say": "It is fairly rare sort of ore... The only place I know where to get it is under this cliff here..."
+        },
+        {
+          "by": "Thurgo",
+          "say": "But it is guarded by a very powerful ice giant."
+        },
+        {
+          "by": "Thurgo",
+          "say": "Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there."
+        },
+        {
+          "by": "Thurgo",
+          "say": "You'll need a little bit of mining experience to be able to find it."
+        },
+        {
+          "by": "you",
+          "say": "Ok. I'll go and find them then."
+        }
+      ],
       "npc": "thurgo",
       "stage": "5"
     },
     {
       "title": "Mine blurite and have the sword made",
-      "text": "Go down into the dungeon under the cliff near Thurgo's hut and mine a blurite rock (Mining level 10) for Blurite ore. Return to Thurgo with the blurite ore and two iron bars and pick \"About that sword...\". He makes you the sword.",
+      "text": "Go down under the cliff by Thurgo's hut and mine a blurite rock (Mining 10). Bring the ore and two iron bars to Thurgo. Pick:",
+      "options": [
+        "About that sword..."
+      ],
+      "after": "He makes you the sword.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "About that sword..."
+        },
+        {
+          "by": "Thurgo",
+          "say": "How are you doing finding those sword materials?"
+        },
+        {
+          "by": "you",
+          "say": "I have them right here."
+        },
+        {
+          "say": "You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword."
+        },
+        {
+          "by": "you",
+          "say": "Thank you very much!"
+        },
+        {
+          "by": "Thurgo",
+          "say": "Just remember to call in with more pie some time!"
+        }
+      ],
       "loc": "bluriterock",
       "stage": "6"
     },
     {
       "title": "Give the sword to the Squire",
-      "text": "Take the sword to the Squire in Falador Castle and talk to him. It must be in your inventory: if you are wielding it he asks you to take it off first, and if it is in your bank he sends you to fetch it.",
+      "text": "Take the sword to the Squire in Falador Castle and talk to him.",
+      "warn": "Carry the sword in your inventory. Wielded, he asks you to take it off; banked, he sends you to fetch it.",
+      "dialogue": [
+        {
+          "by": "Squire",
+          "say": "So how are you doing getting a sword?"
+        },
+        {
+          "by": "you",
+          "say": "I have retrieved your sword for you."
+        },
+        {
+          "by": "Squire",
+          "say": "Thank you, thank you, thank you! I was seriously worried I would have to own up to Sir Vyvin!"
+        },
+        {
+          "say": "You give the sword to the squire."
+        }
+      ],
       "npc": "squire",
       "stage": "6"
     }
   ],
-  "rewards": ["12,725 Smithing experience"],
+  "rewards": [
+    "12,725 Smithing experience"
+  ],
   "notes": [
     "Thurgo will not talk to you at all until you have spoken to Reldo about the Imcando dwarves.",
     "If you lose the portrait before giving it to Thurgo, search Sir Vyvin's cupboard again; you only get a new one if there is none in your inventory or bank.",

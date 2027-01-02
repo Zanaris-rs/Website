@@ -413,3 +413,167 @@
   color: var(--dim, #9db8c3);
   font-style: italic;
 }
+
+/* Read by screen readers, not drawn. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What must not be done, or must be done first: in the game's red, before the step's text. */
+.warn {
+  margin: 0 0 4px;
+  color: #ff5a48;
+  font-weight: bold;
+}
+
+.warnMark {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #c8281a;
+  color: #fff;
+  font: 700 11px/14px Arial, sans-serif;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+/* The picks: the options to choose, in order, as the game lists them. */
+.picks {
+  margin: 0 0 6px;
+  padding-left: 22px;
+  color: var(--gold, #ffe139);
+}
+
+.picks li {
+  margin: 1px 0;
+  padding-left: 2px;
+}
+
+.picks li::marker {
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+/* The full conversation, folded. */
+.talk {
+  margin: 4px 0 6px;
+}
+
+.talk > summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--dim, #9db8c3);
+  font-size: 11px;
+}
+
+.talk > summary:hover {
+  color: var(--gold, #ffe139);
+}
+
+.talkLines {
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  border: 1px solid #382418;
+  background: rgb(0 0 0 / 0.25);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.line {
+  margin: 0 0 5px;
+}
+
+.line:last-child {
+  margin-bottom: 0;
+}
+
+.lineBy {
+  color: var(--gold, #ffe139);
+  font-weight: bold;
+}
+
+.lineYou .lineBy {
+  color: #7fc8ff;
+}
+
+.lineBox {
+  color: var(--dim, #9db8c3);
+  font-style: italic;
+}
+
+.linePick {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold, #ffe139);
+  text-underline-offset: 2px;
+}
+
+/* The story: a book to read, in a comfortable measure. */
+.story {
+  max-width: 64ch;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.storyMeta {
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.storyToc {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.storyChapter {
+  margin: 26px 0 10px;
+  color: var(--gold, #ffe139);
+  font: 700 16px Georgia, serif;
+}
+
+.storyBody p {
+  margin: 0 0 12px;
+  text-indent: 1.5em;
+}
+
+.storyBody p:first-child {
+  text-indent: 0;
+}
+
+.storyBody p:first-child::first-letter {
+  float: left;
+  margin: 3px 6px 0 0;
+  color: var(--gold, #ffe139);
+  font: 700 38px/0.9 Georgia, serif;
+}
+
+.storyEnd {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.storyLink {
+  display: inline-block;
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+
+/* A menu pick shown before the words the player says for it. */
+.lineChoice {
+  font-size: 11px;
+}
+
+.lineChoice .lineBy {
+  color: var(--dim, #9db8c3);
+  font-weight: normal;
+}
