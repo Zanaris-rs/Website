@@ -1,7 +1,7 @@
 /**
  * What Go to finds beyond places and names: monsters (their drop tables),
- * items, quest guides and shops, from the same data the Drop tables, Shops,
- * Market, Ground items and Quests views read.
+ * items, quest guides, clue scrolls and shops, from the same data the Drop
+ * tables, Shops, Market, Ground items, Quests and Clue scrolls views read.
  *
  * Those tables weigh a megabyte between them, so this module is for the
  * server only (`app/api/play/find`): the browser gets a few rows per search.
@@ -10,6 +10,7 @@
 
 import "server-only";
 
+import { clueHref, clueLabel, searchClues, TIER_NAMES } from "@/lib/clues/clues";
 import { dropIcon, dropName, MONSTERS, monsterHref, monsterLabel, placeNear } from "@/lib/drops/drops";
 import { ITEMS as GROUND_ITEMS, SPAWNS } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";
@@ -28,6 +29,13 @@ export const FIND_MAX = 5;
 
 /** Fewer letters than this find nothing: two letters is every other name. */
 export const FIND_MIN = 2;
+
+/**
+ * Clues are found by any words on them, so they ask more: three letters, and
+ * three clues at most, under the things named for what was typed.
+ */
+export const CLUE_MIN = 3;
+export const CLUE_MAX = 3;
 
 /**
  * One thing to find: the names it answers to, best first (a shop's title,
@@ -188,10 +196,22 @@ function best(entries: readonly Entry[], q: string, max: number): FoundRow[] {
     .map(({ tier, entry }) => ({ ...entry.row, tier }));
 }
 
-/** The monsters, items, quests and shops that answer what was typed, `max` of each at most. */
+/** The clue scrolls whose words answer what was typed, each with its answer for a hint. */
+function clues(typed: string, max: number): FoundRow[] {
+  if (normal(typed).length < CLUE_MIN) return [];
+  return searchClues(typed, Math.min(max, CLUE_MAX)).map((c) => ({
+    key: `${c.tier}/${c.id}`,
+    label: clueLabel(c, 56),
+    hint: `${TIER_NAMES[c.tier].toLowerCase()} clue · ${c.answer}`,
+    address: clueHref(c),
+    tier: 3,
+  }));
+}
+
+/** The monsters, items, quests, clues and shops that answer what was typed, `max` of each at most. */
 export function findThings(typed: string, max = FIND_MAX): Found {
   const q = normal(typed);
-  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], shops: [] };
+  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], clues: [], shops: [] };
   const at = index();
-  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), shops: best(at.shops, q, max) };
+  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), clues: clues(typed, max), shops: best(at.shops, q, max) };
 }
