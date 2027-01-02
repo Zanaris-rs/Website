@@ -1,7 +1,10 @@
 {
   "id": "fortress",
   "summary": "The Black Knights are threatening to invade Falador and boast of a powerful new secret weapon. Sir Amik Varze, leader of the White Knights, needs someone the Black Knights don't know to sneak into their fortress, find out what the weapon is and sabotage it.",
-  "start": { "text": "Talk to Sir Amik Varze on the second floor of the White Knights' Castle in Falador.", "npc": "sir_amik_varze" },
+  "start": {
+    "text": "Talk to Sir Amik Varze on the second floor of the White Knights' Castle in Falador.",
+    "npc": "sir_amik_varze"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
@@ -11,18 +14,64 @@
     ]
   },
   "items": [
-    { "obj": "bronze_med_helm", "count": 1, "note": "Part of the guard uniform. It must be worn to get past the Fortress Guard at the entrance." },
-    { "obj": "iron_chainbody", "count": 1, "note": "The other part of the guard uniform. It must be worn as well." },
-    { "obj": "cabbage", "count": 1, "note": "An ordinary cabbage, picked from any cabbage field. A cabbage from Draynor Manor will not work: the game tells you it is the wrong sort." }
+    {
+      "obj": "bronze_med_helm",
+      "count": 1,
+      "note": "Part of the guard uniform. Buy it before you start from Peksa's helmet shop in Barbarian Village. It must be worn to get past the Fortress Guard at the entrance."
+    },
+    {
+      "obj": "iron_chainbody",
+      "count": 1,
+      "note": "The other part of the guard uniform. Buy it before you start from Wayne's chainmail shop in Falador. It must be worn as well."
+    },
+    {
+      "obj": "cabbage",
+      "count": 1,
+      "note": "Pick it before you start from any cabbage field, such as the one south-east of Falador. A cabbage from Draynor Manor will not work: the game tells you it is the wrong sort."
+    }
   ],
   "recommended": [
     "Food, as Black Knights inside the fortress attack you on sight in some rooms.",
     "A Falador teleport or a short walk back, since the fortress is on the Ice Mountain plateau north of Falador."
   ],
   "enemies": [
-    { "npc": "aggressive_black_knight", "note": "Level 33. The knights guarding the ladder down to the grate, and the ones in the meeting room, attack you. You do not have to kill any." }
+    {
+      "npc": "aggressive_black_knight",
+      "note": "Level 33. The knights guarding the ladder down to the grate, and the ones in the meeting room, attack you. You do not have to kill any."
+    }
   ],
   "steps": [
+    {
+      "title": "Get the guard uniform and a cabbage first",
+      "text": "Buy a bronze med helm from Peksa in Barbarian Village. Pick a cabbage in the field south-east of Falador, then buy an iron chainbody from Wayne in Falador. Wear the helm and the chainbody.",
+      "warn": "Pick an ordinary cabbage. A Draynor Manor cabbage only helps the witch.",
+      "list": [
+        "A bronze med helm, worn",
+        "An iron chainbody, worn",
+        "A cabbage"
+      ],
+      "prep": true,
+      "saves": "You walk into the fortress disguised and drop the cabbage on the same visit, instead of being turned away at the door and fetching them from Falador.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Bronze med helm",
+          "npc": "peksa"
+        },
+        {
+          "label": "Cabbages",
+          "at": [
+            3048,
+            3287,
+            0
+          ]
+        },
+        {
+          "label": "Iron chainbody",
+          "npc": "wayne"
+        }
+      ]
+    },
     {
       "title": "Talk to Sir Amik Varze",
       "text": "Talk to Sir Amik Varze in the White Knights' Castle in Falador. Pick:",
@@ -91,7 +140,7 @@
     {
       "title": "Get into the fortress in disguise",
       "text": "Go to the Black Knights' Fortress on Ice Mountain and open the guards' entrance door.",
-      "warn": "Wear a bronze medium helmet and an iron chainbody first, or the Fortress Guard stops you. Inside, do not open the door the guard warns you about: the knights there attack.",
+      "warn": "Wear the helm and chainbody you brought, or the Fortress Guard stops you. Inside, do not open the door the guard warns you about: the knights there attack.",
       "loc": "bkfortressdoor1",
       "stage": "1"
     },
@@ -153,8 +202,8 @@
     },
     {
       "title": "Drop a cabbage into the cauldron",
-      "text": "Climb back up the ladder. Push the east wall of that room and use a cabbage on the hole above the Witch's cauldron.",
-      "warn": "Use an ordinary cabbage. A Draynor Manor cabbage only helps the witch.",
+      "text": "Climb back up the ladder. Push the east wall of that room and use the cabbage you brought on the hole above the Witch's cauldron.",
+      "warn": "Use the ordinary cabbage. A Draynor Manor cabbage only helps the witch.",
       "after": "The potion froths and is ruined.",
       "dialogue": [
         {
@@ -198,7 +247,8 @@
     "The guard uniform is only checked when you open the entrance door from outside. Both pieces must be worn, not just carried.",
     "Listening at the grate only works after Sir Amik has given you the task; before that you hear nothing.",
     "Using the cabbage on the hole does nothing until you have listened at the grate. Using a Draynor Manor cabbage (also called Cabbage) gives a message that it is the wrong sort and is not used up.",
-    "No experience is given for this quest, only the coins."
+    "No experience is given for this quest, only the coins.",
+    "The cabbage can only be dropped after you have listened at the grate, but nothing stops you carrying it from the start, so the fortress needs only one visit."
   ],
   "sources": [
     "scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2",
@@ -207,6 +257,9 @@
     "scripts/quests/quest_blackknight/configs/quest_blackknight.npc",
     "scripts/areas/area_falador/scripts/sir_amik_varze.rs2",
     "scripts/general/configs/quest.constant",
-    "maps/m47_54.jm2"
+    "maps/m47_54.jm2",
+    "scripts/areas/area_falador/configs/falador.inv",
+    "scripts/areas/area_barbarian_village/configs/barbarian_village.inv",
+    "scripts/general_use/scripts/pickables.rs2"
   ]
 }

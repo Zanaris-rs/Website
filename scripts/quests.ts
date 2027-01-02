@@ -126,7 +126,11 @@ type ChatBox = { by?: string; say: string };
  * `warn` is what must not be done, or must be done first, or the step goes wrong: the site shows it
  * in red, before the step's text.
  */
-type GuideStep = Place & { title: string; text: string; warn?: string; options?: string[]; after?: string; dialogue?: ChatBox[]; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
+/**
+ * `prep` marks a step done before the quest asks for it: fetching what a later step needs, so the
+ * walk there is never made twice. Prep steps lead the walkthrough, and each says what it `saves`.
+ */
+type GuideStep = Place & { title: string; text: string; prep?: boolean; saves?: string; only?: string; warn?: string; options?: string[]; after?: string; dialogue?: ChatBox[]; list?: string[]; stage?: string; shot?: string; shotAlt?: string; places?: (Place & { label: string })[]; anywhere?: boolean };
 type Guide = {
   id: string;
   summary: string;
@@ -136,6 +140,8 @@ type Guide = {
   recommended?: string[];
   enemies?: { npc: string; note?: string }[];
   steps: GuideStep[];
+  /** Why nothing can be fetched ahead, for a guide with no `prep` step. */
+  noPrep?: string;
   rewards: string[];
   notes?: string[];
   sources?: string[];
@@ -307,6 +313,19 @@ const quests = lines
     for (const s of req.skills ?? []) if (!SKILLS.includes(s.skill) || !Number.isInteger(s.level) || s.level < 1 || s.level > 99) problems.push(`${q}: bad skill ${JSON.stringify(s)}`);
     for (const other of req.quests ?? []) if (!questIds.has(other)) problems.push(`${q}: needs unknown quest ${other}`);
     if (!Array.isArray(g.steps) || g.steps.length === 0) problems.push(`${q}: no steps`);
+    {
+      // The walkthrough is the fast route: everything worth fetching ahead comes first.
+      const steps = g.steps ?? [];
+      const firstQuestStep = steps.findIndex((s) => !s.prep);
+      steps.forEach((s, i) => {
+        if (s.prep && firstQuestStep !== -1 && i > firstQuestStep) problems.push(`${q}: step ${i + 1} is prep but comes after a quest step; prep steps lead`);
+        if (s.prep && !s.saves) problems.push(`${q}: prep step ${i + 1} does not say what it saves`);
+        if (!s.prep && s.saves) problems.push(`${q}: step ${i + 1} says what it saves but is not prep`);
+      });
+      if (firstQuestStep === 0 && !g.noPrep) problems.push(`${q}: no prep step and no "noPrep" saying why nothing is fetched ahead`);
+      if (firstQuestStep === -1) problems.push(`${q}: every step is prep`);
+      if (g.noPrep && firstQuestStep !== 0) problems.push(`${q}: has prep steps and "noPrep" both`);
+    }
     // The start's picture is found by name: `public/img/quests/<id>.webp`.
     const start = { text: text(q, "start.text", g.start?.text), at: spotOf(q, g.start ?? {}), ...(existsSync(`public/img/quests/${q}.webp`) ? { shot: `${q}.webp` } : {}) };
     return {
@@ -331,6 +350,9 @@ const quests = lines
       steps: (g.steps ?? []).map((step, i) => ({
         title: text(q, `step ${i + 1} title`, step.title),
         text: text(q, `step ${i + 1} text`, step.text),
+        ...(step.prep ? { prep: true } : {}),
+        ...(step.saves !== undefined ? { saves: text(q, `step ${i + 1} saves`, step.saves) } : {}),
+        ...(step.only !== undefined ? { only: text(q, `step ${i + 1} only`, step.only) } : {}),
         ...(step.warn !== undefined ? { warn: text(q, `step ${i + 1} warn`, step.warn) } : {}),
         ...(() => {
           const { options, after, lines } = talk(q, i, step);
@@ -372,6 +394,7 @@ const quests = lines
         stories.set(q, story);
         return { story: { chapters: story.chapters.length, words: story.words } };
       })(),
+      ...(g.noPrep !== undefined ? { noPrep: text(q, "noPrep", g.noPrep) } : {}),
       rewards: texts(q, "rewards", g.rewards),
       notes: texts(q, "notes", g.notes),
       sources: (g.sources ?? []).filter((src) => {
@@ -381,6 +404,15 @@ const quests = lines
       }),
     };
   });
+
+// A placed step shows its place from the game; say which have no picture yet (the test refuses them).
+for (const q of quests) {
+  ("steps" in q ? q.steps : []).forEach((step, i) => {
+    const s = step as BuiltStep;
+    const at = s.at ?? s.places?.[0]?.at;
+    if (at && !s.shot) warnings.push(`${q.id}: step ${i + 1} "${s.title}" has no picture at ${at.join("_")}`);
+  });
+}
 
 for (const file of existsSync(STORIES) ? readdirSync(STORIES) : []) {
   if (!file.endsWith(".md") || !guides.has(file.replace(/\.md$/, ""))) problems.push(`stories/${file}: no guide called that`);

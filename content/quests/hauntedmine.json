@@ -1,18 +1,31 @@
 {
   "id": "hauntedmine",
   "summary": "A Saradominist zealot outside the sealed Mort Ridge mines wants to recreate the salve amulet from the crystals deep inside, but the mines are haunted by the soul of Zamorak's mage, Treus Dayth. Find another way in, reach the lowest levels and cut a shard of crystal yourself.",
-  "start": { "text": "Talk to the Zealot just south of Mort'ton, outside the mines of Morytania.", "npc": "saradominist_zealot" },
+  "start": {
+    "text": "Talk to the Zealot just south of Mort'ton, outside the mines of Morytania.",
+    "npc": "saradominist_zealot"
+  },
   "requirements": {
     "skills": [],
-    "quests": ["priestperil"],
+    "quests": [
+      "priestperil"
+    ],
     "other": [
       "Access to Morytania: the Holy Barrier only lets you through once Priest in Peril is done.",
       "Must be able to defeat Treus Dayth, a level 95 ghost with 100 hitpoints."
     ]
   },
   "items": [
-    { "obj": "chisel", "count": 1, "note": "To cut the crystal. If you forget it, there are crates of chisels near the lift inside the mines." },
-    { "obj": "ball_of_wool", "count": 1, "note": "Optional: to string the salve shard into a salve amulet afterwards." }
+    {
+      "obj": "chisel",
+      "count": 1,
+      "note": "Bring it from the start to cut the crystal. If you forget it, there are crates of chisels near the lift inside the mines, far above the crystals."
+    },
+    {
+      "obj": "ball_of_wool",
+      "count": 1,
+      "note": "Optional: bring one from the start to string the salve shard into a salve amulet straight away."
+    }
   ],
   "recommended": [
     "Good food: every attack in Treus Dayth's room can hit, and the flying pickaxes hit up to 15.",
@@ -21,20 +34,38 @@
     "Level 15 Agility and level 35 Crafting are listed in the quest journal, but the scripts never check either."
   ],
   "enemies": [
-    { "npc": "hauntedmine_boss_ghost", "note": "Treus Dayth (level 95). Only the player who disturbed the key can attack him. He does not hit you himself: the mine carts, loading cranes and flying pickaxes in his room do. Each time you hit him there is an even chance he fades and reappears in another part of the room." },
-    { "npc": "possessed_pickaxe", "note": "Possessed Pickaxes (level 50) come to life when you walk near a bronze pickaxe lying in the mines." },
-    { "npc": "skeletal_miner", "note": "Skeletal miners (level 42) rise from the corpses in the mines." }
+    {
+      "npc": "hauntedmine_boss_ghost",
+      "note": "Treus Dayth (level 95). Only the player who disturbed the key can attack him. He does not hit you himself: the mine carts, loading cranes and flying pickaxes in his room do. Each time you hit him there is an even chance he fades and reappears in another part of the room."
+    },
+    {
+      "npc": "possessed_pickaxe",
+      "note": "Possessed Pickaxes (level 50) come to life when you walk near a bronze pickaxe lying in the mines."
+    },
+    {
+      "npc": "skeletal_miner",
+      "note": "Skeletal miners (level 42) rise from the corpses in the mines."
+    }
   ],
   "steps": [
     {
-      "title": "Talk to the Zealot",
-      "text": "Talk to the Zealot south of Mort'ton and hear the history of the mines. Pick:",
+      "title": "Bring a chisel",
+      "text": "Before you talk to the Zealot, put a chisel in your pack, and a ball of wool if you want to string the salve shard at once.",
+      "prep": true,
+      "saves": "You can cut the salve shard the moment you reach the crystals, instead of climbing back up to the crates by the lift for a chisel.",
+      "stage": "0",
+      "npc": "saradominist_zealot"
+    },
+    {
+      "title": "Talk to the Zealot and steal his key",
+      "text": "Talk to the Zealot south of Mort'ton and hear the history of the mines. When his story ends, ask about another way in. Then right-click the Zealot and choose Pickpocket. Pick:",
       "options": [
         "I follow the path of Saradomin.",
         "I come seeking challenges and quests.",
-        "What quest is that then?"
+        "What quest is that then?",
+        "Is there any other way into the mines?"
       ],
-      "after": "The quest starts when his story ends.",
+      "after": "He mentions a key but will not lend it, so you pick his pocket for it. No Thieving level needed.",
       "dialogue": [
         {
           "by": "you",
@@ -111,19 +142,7 @@
         {
           "by": "Zealot",
           "say": "Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed."
-        }
-      ],
-      "npc": "saradominist_zealot",
-      "stage": "0"
-    },
-    {
-      "title": "Learn about the key and steal it",
-      "text": "Ask him about the mines; he will not lend his key. Once he has mentioned it, right-click the Zealot and choose Pickpocket. Pick:",
-      "options": [
-        "Is there any other way into the mines?"
-      ],
-      "after": "You take the Zealot's key. No Thieving level needed.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Is there any other way into the mines?"
@@ -138,7 +157,7 @@
         }
       ],
       "npc": "saradominist_zealot",
-      "stage": "1"
+      "stage": "0"
     },
     {
       "title": "Find the second entrance",
@@ -186,7 +205,11 @@
           "say": "Take it."
         }
       ],
-      "at": [2774, 4537, 0],
+      "at": [
+        2774,
+        4537,
+        0
+      ],
       "stage": "4-5"
     },
     {
@@ -220,7 +243,11 @@
     {
       "title": "Open the crystal chamber",
       "text": "Go west and open the Large door with the Crystal-mine key.",
-      "at": [2773, 4450, 0],
+      "at": [
+        2773,
+        4450,
+        0
+      ],
       "stage": "9"
     },
     {
@@ -243,7 +270,8 @@
     "The Zealot's key is never taken back by the scripts. After the quest he asks for it; choose \"Ok, I've finished with it now anyway.\" to return it.",
     "The Stairs at the sealed main entrance have no lock in the scripts.",
     "The quest journal promises entry to Tarn's Lair, but there is no Tarn's Lair in these scripts, and the reward scroll only shows the Strength experience.",
-    "The in-game journal lists 15 Agility and 35 Crafting. Neither level is checked anywhere."
+    "The in-game journal lists 15 Agility and 35 Crafting. Neither level is checked anywhere.",
+    "His story ends on a menu that already offers \"Is there any other way into the mines?\", so the key is yours in the same talk that starts the quest. He only lets you pick his pocket once he has mentioned it."
   ],
   "sources": [
     "scripts/quests/quest_hauntedmine/scripts/zealot.rs2",

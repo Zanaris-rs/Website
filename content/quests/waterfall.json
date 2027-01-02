@@ -14,30 +14,38 @@
     {
       "obj": "rope",
       "count": 1,
-      "note": "To cross the river and let yourself down to the ledge. It is not used up."
+      "note": "Bring it from the start: Glarial's tomb lets it in. It crosses the river and lets you down to the ledge, and it is not used up."
     },
     {
       "obj": "airrune",
       "count": 6,
-      "note": "One for each of the six pillars in the puzzle room."
+      "note": "One for each of the six pillars in the puzzle room. Leave them in the bank until Glarial's tomb is done: it turns away anyone carrying runes."
     },
     {
       "obj": "earthrune",
       "count": 6,
-      "note": "One for each of the six pillars."
+      "note": "One for each of the six pillars. Fetch them after the tomb, with the Air runes."
     },
     {
       "obj": "waterrune",
       "count": 6,
-      "note": "One for each of the six pillars."
+      "note": "One for each of the six pillars. Fetch them after the tomb, with the Air runes."
     }
   ],
   "recommended": [
-    "Food, and armour for the trip behind the waterfall, where there are fire giants (level 86), skeletons and shadow spiders",
-    "A bank trip between the tomb and the waterfall: you cannot take weapons, armour or runes into Glarial's tomb, but you need runes for the waterfall"
+    "Food, and armour for the trip behind the waterfall, where there are fire giants (level 86), skeletons and shadow spiders: fetch the armour with the runes, after the tomb",
+    "One bank trip, between the tomb and the waterfall, for the runes: you cannot take weapons, armour or runes into Glarial's tomb"
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring a rope and food, and leave your gear",
+      "text": "Before you talk to Almera, bank every weapon, piece of armour and rune, and anything else on the tomb's list in the notes. Bring a rope and food. Leave the 18 runes in the bank for now.",
+      "prep": true,
+      "saves": "Glarial's tomb lets you straight in and the rope is already in your pack at the river, so the only bank trip is one for runes after the tomb.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Talk to Almera",
       "text": "Talk to Almera in her house next to the Baxtorian Falls and pick:",
@@ -120,7 +128,7 @@
     },
     {
       "title": "Find the Book on Baxtorian",
-      "text": "Get back to shore (see the notes) and go south to the tourist centre. Search the bookcase upstairs for the Book on Baxtorian, and read it.",
+      "text": "Get back to shore: click the rock in the river to swim for it, and the current washes you up downstream. Go south to the tourist centre, search the bookcase upstairs for the Book on Baxtorian, and read it.",
       "loc": "bookcase_waterfall_quest",
       "stage": "2"
     },
@@ -175,7 +183,7 @@
     {
       "title": "Enter Glarial's tomb",
       "text": "Go to Glarial's monument on the hill north-east of the tourist centre and use Glarial's pebble on the gravestone. A ladder opens; climb down.",
-      "warn": "Bank all weapons, armour, runes and arrows first (full list in the notes), or nothing happens.",
+      "warn": "If you carry or wear anything on the tomb's list in the notes, nothing happens.",
       "loc": "glarials_tombstone_waterfall_quest",
       "stage": "3"
     },
@@ -191,8 +199,8 @@
       "stage": "4"
     },
     {
-      "title": "Cross the river to the waterfall",
-      "text": "Bring a rope, the runes and food, and take the raft to the island again. Use the rope on the rock in the river, then on the dead tree.",
+      "title": "Fetch the runes and cross the river",
+      "text": "Now take six Air, six Earth and six Water runes from a bank. Take the raft to the island again. Use the rope you brought on the rock in the river, then on the dead tree.",
       "warn": "Do not swim for the rock or climb the tree without the rope: you are swept over the falls.",
       "loc": "crossing_rock_waterfall_quest",
       "stage": "4"
@@ -249,7 +257,9 @@
     "The raft only goes one way. To get back from the island you can swim for the rock or try the tree without a rope, which washes you up downstream on the river bank, or use any other way out you like.",
     "Glarial's amulet is used up when you place it on the statue. You can get another from the chest in Glarial's tomb if you need it later.",
     "The bookcase only gives you the book once you have spoken to Hudon, and Golrie's key only turns up in the crates once you have read the book.",
-    "If you already have Glarial's pebble, Golrie keeps his gate locked."
+    "If you already have Glarial's pebble, Golrie keeps his gate locked.",
+    "Glarial's tomb checks only what you carry when you use the pebble, not how far the quest has gone, and it lets a rope, food and jewellery in. Starting with just those saves a bank trip before the tomb; the runes are the one thing to fetch after it.",
+    "Swimming for the rock from the island costs no hitpoints, while trying the tree without a rope costs 8, so swim to get back to shore after meeting Hudon."
   ],
   "sources": [
     "scripts/quests/quest_waterfall/scripts/quest_waterfall.rs2",

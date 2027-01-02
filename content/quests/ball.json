@@ -16,12 +16,12 @@
     {
       "obj": "cheese",
       "count": 1,
-      "note": "To lure the mouse out. Bring a spare in case the witch catches you and you have to do the mouse again."
+      "note": "Bring it before you start, to lure the mouse out. Bring a spare in case the witch catches you and you have to do the mouse again. Wydin's food store in Port Sarim sells it."
     },
     {
       "obj": "leather_gloves",
       "count": 1,
-      "note": "Worn, to open the electrified gate in the basement. Bare hands get a shock."
+      "note": "Bring them before you start and wear them to open the electrified gate in the basement. Bare hands get a shock. The clothes shops in Varrock sell them."
     }
   ],
   "recommended": [
@@ -35,6 +35,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring cheese and leather gloves",
+      "text": "Before you talk to the boy, put two pieces of Cheese and a pair of Leather gloves in your pack. Wydin's food store in Port Sarim sells cheese; the clothes shops in Varrock sell leather gloves.",
+      "prep": true,
+      "saves": "The basement gate and the mouse both need them inside the witch's house, so you never have to leave for a shop halfway through.",
+      "stage": "0",
+      "npc": "ballboy"
+    },
     {
       "title": "Agree to get the ball",
       "text": "Talk to the boy by the long garden north of Taverley. Pick:",
@@ -83,8 +91,8 @@
       "stage": "1"
     },
     {
-      "title": "Read the diary",
-      "text": "Go upstairs and pick up the Diary. Read it: the shed key is hidden in the garden fountain. Keep the diary.",
+      "title": "Pick up the diary",
+      "text": "Go upstairs and pick up the Diary. You need not read it yet: the fountain gives up its key without it. Keep it for later.",
       "at": [
         2900,
         3473,
@@ -95,7 +103,7 @@
     {
       "title": "Get the magnet from the basement",
       "text": "Climb down to the basement, open the gate, then open and search the cupboard for a Magnet.",
-      "warn": "Wear your leather gloves before you touch the gate. Bare hands get a shock.",
+      "warn": "Wear the leather gloves you brought before you touch the gate. Bare hands get a shock.",
       "dialogue": [
         {
           "say": "You find a magnet in the cupboard."
@@ -106,7 +114,7 @@
     },
     {
       "title": "Fit the magnet to the mouse",
-      "text": "Use the Cheese on the mouse hole by the back door, then use the Magnet on the mouse. The back door unlocks.",
+      "text": "Use the Cheese you brought on the mouse hole by the back door, then use the Magnet on the mouse. The back door unlocks.",
       "dialogue": [
         {
           "say": "A mouse runs out of the hole."
@@ -120,7 +128,7 @@
     },
     {
       "title": "Read the diary again",
-      "text": "Read the Diary once more. This saves your progress, so being caught later will not undo the mouse.",
+      "text": "Read the Diary now, before you go outside. This saves your progress, so being caught later will not undo the mouse.",
       "stage": "3",
       "anywhere": true
     },
@@ -171,7 +179,8 @@
     "If the witch catches you after the back door is unlocked but before you have read the diary again, your progress goes back to the start: you need another magnet (search the basement cupboard again), another piece of cheese and the mouse again. Reading the diary after unlocking the door prevents this.",
     "Being caught always costs you the shed key and the ball. Search the fountain again for another key; the ball stays in the shed.",
     "If someone else is already inside the shed you cannot go in until they leave.",
-    "Once the shapeshifter is dead the shed door opens without the key."
+    "Once the shapeshifter is dead the shed door opens without the key.",
+    "The diary need not be read on the way in: the fountain gives the shed key to anyone who searches it. The only read that matters is the one after the back door unlocks."
   ],
   "sources": [
     "scripts/quests/quest_ball/scripts/quest_ball.rs2",

@@ -37,49 +37,52 @@
     {
       "obj": "swordfish",
       "count": 1,
-      "note": "Cooked."
+      "note": "Cooked. Bring it before you start: Caleb takes all five on your second word with him."
     },
     {
       "obj": "bass",
       "count": 1,
-      "note": "Cooked."
+      "note": "Cooked. Bring it before you start: Caleb takes all five on your second word with him."
     },
     {
       "obj": "tuna",
       "count": 1,
-      "note": "Cooked."
+      "note": "Cooked. Bring it before you start: Caleb takes all five on your second word with him."
     },
     {
       "obj": "salmon",
       "count": 1,
-      "note": "Cooked."
+      "note": "Cooked. Bring it before you start: Caleb takes all five on your second word with him."
     },
     {
       "obj": "shrimp",
       "count": 1,
-      "note": "Cooked."
+      "note": "Cooked. Bring it before you start: Caleb takes all five on your second word with him."
     },
     {
       "obj": "bronze_pickaxe",
       "count": 1,
-      "note": "Any pickaxe will do."
+      "note": "Any pickaxe will do. Bring it before you start, to mine the perfect gold ahead."
     },
     {
       "obj": "ruby",
-      "count": 2
+      "count": 2,
+      "note": "Bring them before you start: the ring and necklace are made before you meet Avan."
     },
     {
       "obj": "ring_mould",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start, for the perfect jewellery."
     },
     {
       "obj": "necklace_mould",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start, for the perfect jewellery."
     },
     {
       "obj": "4doseantipoison",
       "count": 1,
-      "note": "Any antipoison potion, one to four doses."
+      "note": "Any antipoison potion, one to four doses. Bring it before you start: Johnathon takes it on your first visit."
     },
     {
       "obj": "deathrune",
@@ -118,6 +121,89 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring the fish, rubies and the rest",
+      "text": "Before you go down the ladder east of Ardougne, have a pickaxe, two rubies, a ring mould and a necklace mould. Also bring cooked swordfish, bass, tuna, salmon and shrimp, an antipoison, and runes for all four blast spells.",
+      "prep": true,
+      "saves": "Caleb takes the fish, Johnathon the antipoison and Chronozon the runes the moment you reach them, so no trip back to a bank breaks the quest.",
+      "at": [
+        2696,
+        3282,
+        0
+      ],
+      "stage": "0"
+    },
+    {
+      "title": "Enter the gold mine dungeon",
+      "text": "Climb down the ladder among the marble pillars east of Ardougne, west of Witchaven. Three levers work the doors in the cave:",
+      "prep": true,
+      "saves": "The gold mine, its levers and doors work before the quest starts, so the perfect gold is dug now instead of in the middle of the quest.",
+      "list": [
+        "The two doors into the south room: the west one opens when the north and south levers are both up; the east one opens when the north lever is up and the south lever is down.",
+        "The door into the north room opens when the north lever is down and the south lever is up.",
+        "The door east into the gold mine opens when the north lever is up, the south lever is down and the north room lever is up."
+      ],
+      "at": [
+        2696,
+        3282,
+        0
+      ],
+      "stage": "0"
+    },
+    {
+      "title": "Work the levers",
+      "text": "Pull the levers in this order. The chat says whether each lever is now up or down.",
+      "prep": true,
+      "saves": "The levers answer anyone, quest or not, so setting them now is what opens the gold mine early.",
+      "list": [
+        "Pull the north lever up.",
+        "Go south through the east door into the south room and pull the south lever up. Leave through the west door.",
+        "Go back north and pull the north lever down. Go through the door into the north room and pull the north room lever up, then come back out.",
+        "Pull the north lever up again.",
+        "Go south through the west door into the south room and pull the south lever down. Leave through the east door.",
+        "Go to the door on the east side of the cave and go through it into the gold mine."
+      ],
+      "loc": "leverg",
+      "stage": "0"
+    },
+    {
+      "title": "Mine and smelt perfect gold",
+      "text": "Mine two gold rocks in the mine room; all give 'perfect' gold ore. Smelt them into two 'perfect' gold bars at the furnace in East Ardougne.",
+      "prep": true,
+      "saves": "Perfect gold comes from these rocks whether or not Avan has asked for it, so this trip is made once, before you start.",
+      "places": [
+        {
+          "label": "Gold rocks",
+          "at": [
+            2738,
+            9687,
+            0
+          ]
+        },
+        {
+          "label": "Furnace",
+          "at": [
+            2602,
+            3309,
+            0
+          ]
+        }
+      ],
+      "stage": "0"
+    },
+    {
+      "title": "Make the ring and necklace",
+      "text": "At the same furnace, make a ruby ring and a ruby necklace from the perfect bars with the rubies and moulds you brought. They come out 'perfect'. Keep them for Avan.",
+      "prep": true,
+      "saves": "Avan takes the jewellery the moment Boot has pointed you to the gold, so you go straight from Boot back to Avan instead of to Ardougne and back.",
+      "warn": "Make nothing else in gold while you carry perfect bars: any other gold item uses up a perfect bar first.",
+      "at": [
+        2602,
+        3309,
+        0
+      ],
+      "stage": "0"
+    },
     {
       "title": "Talk to Dimintheis",
       "text": "Talk to Dimintheis in his house in east Varrock and pick:",
@@ -169,14 +255,16 @@
       "stage": "0"
     },
     {
-      "title": "Find Caleb",
-      "text": "Go to Catherby and talk to Caleb, the chef. Pick:",
+      "title": "Talk to Caleb, then again",
+      "text": "Go to Catherby and talk to Caleb, the chef. He asks for five cooked fish: talk to him again straight away and hand over the ones you brought. Pick in order:",
+      "warn": "Do not talk to Dimintheis before you have Caleb's piece: he offers the quest again and sends you back to the start.",
       "options": [
         "Are you Caleb Fitzharmon?",
         "So can I have your bit?",
-        "Ok, I will get those."
+        "Ok, I will get those.",
+        "Uh... what happened to the rest of it?"
       ],
-      "after": "He wants five cooked fish for his salad.",
+      "after": "He swaps the fish for his Crest part and says his brother Avan went treasure hunting in the desert.",
       "dialogue": [
         {
           "by": "Caleb",
@@ -233,20 +321,7 @@
         {
           "by": "Caleb",
           "say": "You will? It would help me a lot!"
-        }
-      ],
-      "npc": "caleb_fitzharmon",
-      "stage": "1"
-    },
-    {
-      "title": "Bring Caleb five cooked fish",
-      "text": "Bring Caleb one each of cooked swordfish, bass, tuna, salmon and shrimp. He swaps them for his Crest part. Then pick:",
-      "warn": "Do not talk to Dimintheis before you have Caleb's piece: he offers the quest again and sends you back to the start.",
-      "options": [
-        "Uh... what happened to the rest of it?"
-      ],
-      "after": "He says his brother Avan went treasure hunting in the desert.",
-      "dialogue": [
+        },
         {
           "by": "Caleb",
           "say": "How is the fish collecting going?"
@@ -291,15 +366,8 @@
           "say": "Avan always did have expensive tastes however. You may find he is not prepared to hand over his crest piece to you as easily as I have."
         }
       ],
-      "list": [
-        "Swordfish",
-        "Bass",
-        "Tuna",
-        "Salmon",
-        "Shrimp"
-      ],
       "npc": "caleb_fitzharmon",
-      "stage": "2-3"
+      "stage": "1-3"
     },
     {
       "title": "Ask the Gem trader about Avan",
@@ -450,71 +518,8 @@
       "stage": "6"
     },
     {
-      "title": "Enter the gold mine dungeon",
-      "text": "Climb down the ladder among the marble pillars east of Ardougne, west of Witchaven. Three levers work the doors in the cave:",
-      "list": [
-        "The two doors into the south room: the west one opens when the north and south levers are both up; the east one opens when the north lever is up and the south lever is down.",
-        "The door into the north room opens when the north lever is down and the south lever is up.",
-        "The door east into the gold mine opens when the north lever is up, the south lever is down and the north room lever is up."
-      ],
-      "at": [
-        2696,
-        3282,
-        0
-      ],
-      "stage": "7"
-    },
-    {
-      "title": "Work the levers",
-      "text": "Pull the levers in this order. The chat says whether each lever is now up or down.",
-      "list": [
-        "Pull the north lever up.",
-        "Go south through the east door into the south room and pull the south lever up. Leave through the west door.",
-        "Go back north and pull the north lever down. Go through the door into the north room and pull the north room lever up, then come back out.",
-        "Pull the north lever up again.",
-        "Go south through the west door into the south room and pull the south lever down. Leave through the east door.",
-        "Go to the door on the east side of the cave and go through it into the gold mine."
-      ],
-      "loc": "leverg",
-      "stage": "7"
-    },
-    {
-      "title": "Mine and smelt perfect gold",
-      "text": "Mine two gold rocks in the mine room; all give 'perfect' gold ore. Smelt them into two 'perfect' gold bars at a furnace.",
-      "stage": "7",
-      "places": [
-        {
-          "label": "Gold rocks",
-          "at": [
-            2738,
-            9687,
-            0
-          ]
-        },
-        {
-          "label": "Furnace",
-          "at": [
-            2602,
-            3309,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Make the ring and necklace",
-      "text": "At a furnace, make a ruby ring and a ruby necklace from the perfect bars. They come out 'perfect'.",
-      "warn": "Make nothing else in gold while you carry perfect bars: any other gold item uses up a perfect bar first.",
-      "stage": "7",
-      "at": [
-        2602,
-        3309,
-        0
-      ]
-    },
-    {
       "title": "Give Avan the jewellery",
-      "text": "Take the 'perfect' ring and necklace to Avan and talk to him.",
+      "text": "Go straight from Boot back to Avan by the scorpion pit and talk to him. Hand over the perfect ring and necklace you made before you started.",
       "after": "He gives you his Crest part and sends you to Johnathon.",
       "dialogue": [
         {
@@ -561,9 +566,15 @@
       "stage": "7"
     },
     {
-      "title": "Find Johnathon",
-      "text": "Go upstairs in the Jolly Boar Inn, north-east of Varrock, and talk to Johnathon.",
-      "after": "He has been badly poisoned.",
+      "title": "Talk to Johnathon, then cure him",
+      "text": "Go upstairs in the Jolly Boar Inn, north-east of Varrock, and talk to Johnathon. He is badly poisoned: use the antipoison you brought on him straight away. Once he is cured, pick:",
+      "options": [
+        "So is this Chronozon hard to defeat?",
+        "Where can I find Chronozon?",
+        "So how did you end up getting poisoned?",
+        "I will be on my way now."
+      ],
+      "after": "Chronozon has his piece, under the Obelisk of Air.",
       "dialogue": [
         {
           "by": "you",
@@ -583,22 +594,7 @@
         },
         {
           "say": "Sweat is pouring down Johnathons' face."
-        }
-      ],
-      "npc": "johnathon_fitzharmon",
-      "stage": "8"
-    },
-    {
-      "title": "Cure Johnathon",
-      "text": "Use an antipoison potion on Johnathon. Once he is cured, pick:",
-      "options": [
-        "So is this Chronozon hard to defeat?",
-        "Where can I find Chronozon?",
-        "So how did you end up getting poisoned?",
-        "I will be on my way now."
-      ],
-      "after": "Chronozon has his piece, under the Obelisk of Air.",
-      "dialogue": [
+        },
         {
           "by": "Johnathon",
           "say": "Ooooh... thank you... Wow! That's completely cured me!"
@@ -657,7 +653,7 @@
         }
       ],
       "npc": "johnathon_fitzharmon",
-      "stage": "9"
+      "stage": "8-9"
     },
     {
       "title": "Defeat Chronozon",
@@ -732,7 +728,9 @@
     "Dimintheis takes every Family crest from both your inventory and your bank when you hand it in.",
     "The choice of gauntlets is permanent in these scripts: once one son has changed them, none of the others will.",
     "After the quest, the door into the gold mine always opens, whatever the levers say.",
-    "Dropping the gauntlets destroys them. If you have none, Dimintheis gives you your pair back, with whatever skill a son gave them."
+    "Dropping the gauntlets destroys them. If you have none, Dimintheis gives you your pair back, with whatever skill a son gave them.",
+    "Nothing about the perfect gold waits for the quest: the levers, the mine doors, the rocks, the furnace and the jewellery all work before you have met Dimintheis. Avan only takes the jewellery after you have spoken to Boot, so Boot cannot be skipped, but the ring and necklace can be in your pack already.",
+    "Johnathon takes the antipoison only after your first words with him, so talk to him and then use the potion on him at once."
   ],
   "sources": [
     "scripts/quests/quest_crest/scripts/quest_crest.rs2",

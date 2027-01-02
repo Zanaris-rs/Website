@@ -24,7 +24,7 @@
     {
       "obj": "death_climbingboots",
       "count": 1,
-      "note": "Left over from Death Plateau, or buy a pair from Tenzing for 12 coins. They must be worn to climb the rocks up from Death Plateau."
+      "note": "Get them before you start: left over from Death Plateau, or buy a pair from Tenzing for 12 coins. They must be worn to climb the rocks up from Death Plateau. Spiked boots do not count."
     }
   ],
   "recommended": [
@@ -46,6 +46,44 @@
     }
   ],
   "steps": [
+    {
+      "title": "Get climbing boots first",
+      "text": "Bring the Climbing boots from Death Plateau. Lost them? Before you go to Denulth, talk to Tenzing in his hut west of Burthorpe and pick:",
+      "prep": true,
+      "saves": "You climb straight up from Death Plateau after Denulth, instead of finding the rocks shut to you and walking back to Tenzing.",
+      "options": [
+        "Can I buy some Climbing boots?",
+        "OK, sounds good."
+      ],
+      "after": "A pair costs 12 coins. Spiked boots do not count: only plain Climbing boots get you up the rocks.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello Tenzing!"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Hello again traveller. What can I do for you?"
+        },
+        {
+          "by": "you",
+          "say": "Can I buy some Climbing boots?"
+        },
+        {
+          "by": "Tenzing",
+          "say": "Sure, I'll sell you some in your size for 12 gold."
+        },
+        {
+          "by": "you",
+          "say": "OK, sounds good."
+        },
+        {
+          "say": "Tenzing has given you some Climbing boots."
+        }
+      ],
+      "npc": "death_sherpa",
+      "stage": "0"
+    },
     {
       "title": "Talk to Denulth",
       "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe and pick:",
@@ -100,44 +138,8 @@
       "stage": "0"
     },
     {
-      "title": "Get some climbing boots",
-      "text": "Lost the Climbing boots from Death Plateau? Talk to Tenzing in his hut west of Burthorpe and pick:",
-      "options": [
-        "Can I buy some Climbing boots?",
-        "OK, sounds good."
-      ],
-      "after": "A pair costs 12 coins. Wear them.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello Tenzing!"
-        },
-        {
-          "by": "Tenzing",
-          "say": "Hello again traveller. What can I do for you?"
-        },
-        {
-          "by": "you",
-          "say": "Can I buy some Climbing boots?"
-        },
-        {
-          "by": "Tenzing",
-          "say": "Sure, I'll sell you some in your size for 12 gold."
-        },
-        {
-          "by": "you",
-          "say": "OK, sounds good."
-        },
-        {
-          "say": "Tenzing has given you some Climbing boots."
-        }
-      ],
-      "npc": "death_sherpa",
-      "stage": "10"
-    },
-    {
       "title": "Climb to the troll arena",
-      "text": "From Death Plateau, climb the rocks on its north side in your climbing boots (15 Agility), then follow the path east to the troll arena.",
+      "text": "From Death Plateau, climb the rocks on its north side wearing the Climbing boots you brought (15 Agility), then follow the path east to the troll arena.",
       "at": [
         2856,
         3611,
@@ -257,14 +259,15 @@
     "Use of the secret door into the Troll Stronghold, once you have left by the back exit."
   ],
   "notes": [
-    "The climbing boots only need to be worn for the rocks climbed up from Death Plateau; the other rocks just need 15 Agility.",
+    "The climbing boots only need to be worn for the rocks climbed up from Death Plateau; the other rocks just need 15 Agility. Only plain Climbing boots count there, not the Spiked boots Dunstan makes.",
     "If you leave the arena or log out while fighting Dad, he heals to full.",
     "If you kill Dad rather than letting him give up, the troll spectators around the arena turn hostile.",
     "The Prison key is only dropped until you have opened the prison door, and never while you have one already.",
     "Freeing Mad Eadgar is optional for this quest. Once freed, he is found at home in his cave on the mountain.",
     "If you lose the Law talisman, Dunstan gives you another when you choose \"Can I have another law talisman?\".",
     "There is no experience reward in these scripts; the only item reward is the Law talisman.",
-    "Dunstan can also put spikes on your climbing boots for an iron bar, but the Spiked boots are not needed for this quest."
+    "Dunstan can also put spikes on your climbing boots for an iron bar, but the Spiked boots are not needed for this quest.",
+    "Tenzing sells Climbing boots to anyone who has finished Death Plateau, whether or not Troll Stronghold has started, so buy them on the way in."
   ],
   "sources": [
     "scripts/quests/quest_troll/scripts/quest_troll.rs2",

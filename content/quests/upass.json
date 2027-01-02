@@ -26,23 +26,27 @@
     {
       "obj": "shortbow",
       "count": 1,
-      "note": "Any bow, to shoot a burning arrow at the bridge rope near the start."
+      "note": "Any bow, to shoot a burning arrow at the bridge rope near the start. Bring it from the start."
     },
     {
       "obj": "bronze_arrow",
       "count": 5,
-      "note": "Any bronze to rune arrows. Only one is used per shot, but you may miss."
+      "note": "Any bronze to rune arrows. Only one is used per shot, but you may miss. Bring them from the start."
     },
     {
       "obj": "tinderbox",
       "count": 1,
-      "note": "To light the arrow. Klank the dwarf gives you one much later, but you need one at the start."
+      "note": "To light the arrow, and later Iban's tomb. Klank the dwarf gives you one much later, but you need one at the start."
+    },
+    {
+      "obj": "spade",
+      "count": 1,
+      "note": "Bring it from the start, to dig through the pile of mud on the way to the unicorn instead of picking cage locks."
     }
   ],
   "recommended": [
     "Lots of food, and armour for the fights. The caverns are full of traps and obstacles that hurt when you fail them.",
     "A rope, if you want to take the rope swing across the chasm in the first cavern.",
-    "A spade, to dig through a mud pile in the lower cavern.",
     "Good Agility and Thieving levels: rock slides, ledges, rope swings and collapsed bridges roll against Agility, and traps and cage locks roll against Thieving. Failing usually costs hitpoints or drops you somewhere lower down.",
     "A Zamorak robe top and bottom, or kill an Iban disciple in the caverns for a set."
   ],
@@ -81,6 +85,20 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring a bow, arrows, a tinderbox and a spade",
+      "text": "Before you start, take these from the bank. There is no way out for supplies once you are deep in the caverns.",
+      "prep": true,
+      "saves": "You shoot the bridge rope the moment Koftik hands you the cloth, and dig straight through the mud to the unicorn, instead of walking back out or picking cage locks.",
+      "list": [
+        "Any bow and a few bronze to rune arrows",
+        "A tinderbox",
+        "A spade",
+        "A Zamorak robe top and bottom, if you own them: then no Iban disciple needs killing"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Talk to King Lathas",
       "text": "Talk to King Lathas in East Ardougne castle. He sends you to his tracker Koftik in the far west of West Ardougne.",
@@ -233,9 +251,9 @@
       "stage": "1"
     },
     {
-      "title": "Meet the Paladins",
-      "text": "Across the bridge, talk to Sir Jerro for food and potions.",
-      "after": "Later you must kill all three Paladins for their badges.",
+      "title": "Meet the Paladins, then kill them for their badges",
+      "text": "Across the bridge, talk to Sir Jerro for food and potions. Then kill Sir Jerro, Sir Carl and Sir Harry straight away and pick up the Paladin's badge each drops. Keep the badges.",
+      "after": "A Paladin only drops his badge if you do not already have it.",
       "dialogue": [
         {
           "by": "you",
@@ -259,7 +277,8 @@
         }
       ],
       "npc": "upass_paladin1",
-      "stage": "2"
+      "stage": "2",
+      "warn": "Each Paladin is level 62. Bring food."
     },
     {
       "title": "Collect the four orbs of light",
@@ -333,7 +352,7 @@
     },
     {
       "title": "Reach the caged unicorn",
-      "text": "Head south to the unicorn caged under a boulder. Pick the locks of the cages on the way, or use a spade on the pile of mud.",
+      "text": "Head south to the unicorn caged under a boulder. Use your spade on the pile of mud to dig through, or pick the locks of the cages on the way.",
       "stage": "3",
       "at": [
         2397,
@@ -363,16 +382,8 @@
       "stage": "3-4"
     },
     {
-      "title": "Kill the three Paladins for their badges",
-      "text": "Go back to the Paladins' camp by the river. Kill Sir Jerro, Sir Carl and Sir Harry, and pick up the Paladin's badge each drops.",
-      "warn": "Each Paladin is level 62. Bring food.",
-      "after": "A Paladin only drops his badge if you do not already have it.",
-      "npc": "upass_paladin1",
-      "stage": "4"
-    },
-    {
       "title": "Feed the well and open Iban's door",
-      "text": "Take the Tunnel by the unicorn back up. Use the horn and all three Paladin's badges on the old well by the skull-topped door.",
+      "text": "Take the Tunnel by the unicorn back up. Use the horn and the three Paladin's badges you already carry on the old well by the skull-topped door.",
       "after": "Then go through the door.",
       "list": [
         "Unicorn horn",
@@ -557,14 +568,14 @@
     },
     {
       "title": "Iban's flesh: burn his tomb",
-      "text": "Fill a bucket at the dwarf brew barrel. Pour it on Iban's tomb east of the dwarves, light it, and put the ashes on the doll.",
+      "text": "Pick up the Bucket lying by the dwarves and fill it at the dwarf brew barrel. Pour it on Iban's tomb east of the dwarves, light it with your tinderbox, and put the ashes on the doll.",
       "warn": "Don't try to open the tomb: a claw strikes you for 10.",
       "loc": "ibantomb_left",
       "stage": "7"
     },
     {
       "title": "Dress as a disciple and enter the temple",
-      "text": "Get a Zamorak robe top and bottom, from an Iban disciple or your own. With the finished doll, open the temple door.",
+      "text": "Wear your Zamorak robe top and bottom, or kill an Iban disciple for a set. With the finished doll, open the temple door.",
       "warn": "Wear only the robe top and bottom. Anything else worn and the door won't open.",
       "after": "Iban rains magic bolts on you.",
       "loc": "upass_templedoor_closed_right",
@@ -661,7 +672,9 @@
     "King Lathas's Ranged 25 check is marked in the scripts as possibly not being in the original game.",
     "Iban's bolts hit for 5 to 10 damage each and can knock you back, so bring plenty of food in your inventory.",
     "The Paladin's badges are called coats of arms in the messages when you throw them into the well.",
-    "If you lose Klank's gauntlets, Klank gives you another pair while you are collecting the doll's elements. From the time you enter the temple onwards, he sells them for 5000 coins."
+    "If you lose Klank's gauntlets, Klank gives you another pair while you are collecting the doll's elements. From the time you enter the temple onwards, he sells them for 5000 coins.",
+    "The Paladins can be killed and their badges taken as soon as you cross the bridge: nothing in the scripts checks the quest stage, and the well takes the badges at any time, so there is no walk back to their camp after the unicorn.",
+    "A bucket for the dwarf brew lies on the ground by the dwarves, a wooden plank for the spring traps lies near the bridge, and a rope for the rope swing lies in the first cavern."
   ],
   "sources": [
     "scripts/quests/quest_upass/scripts/quest_upass.rs2",

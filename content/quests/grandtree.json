@@ -49,7 +49,7 @@
     {
       "title": "Talk to King Narnode",
       "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree. He takes you down into the roots. Pick:",
-      "warn": "Have two free inventory spaces first.",
+      "warn": "Have two free inventory spaces first. If Femi asks at the Stronghold gate for help with her boxes, pick OK then.",
       "options": [
         "You seem worried, what's up?",
         "I'd be happy to help!"
@@ -173,7 +173,7 @@
     {
       "title": "Visit Hazelmere",
       "text": "Hazelmere lives upstairs in his house on an island east of Yanille. Talk to him with the Bark sample.",
-      "after": "He writes his answer on a scroll.",
+      "after": "He writes his answer on a scroll. You need not translate it: the next step gives his message.",
       "dialogue": [
         {
           "say": "The mage starts to speak but all you hear is:"
@@ -211,15 +211,8 @@
       "stage": "10"
     },
     {
-      "title": "Translate the scroll",
-      "text": "Read Hazelmere's scroll and translate it word by word with the Translation book.",
-      "after": "A man with the King's seal took Daconia rocks, which kill the tree.",
-      "stage": "20",
-      "anywhere": true
-    },
-    {
       "title": "Tell the King what Hazelmere said",
-      "text": "Talk to King Narnode and tell him Hazelmere's message, one part at a time. Pick:",
+      "text": "Go straight back to King Narnode and tell him Hazelmere's message, one part at a time. Pick:",
       "warn": "One wrong pick and you have to start the answers again.",
       "options": [
         "I think so!",
@@ -1271,6 +1264,7 @@
       "stage": "150"
     }
   ],
+  "noPrep": "Every item the quest uses is handed to you by the people in it, one stage at a time, so there is nothing to fetch ahead.",
   "rewards": [
     "7,900 Agility experience",
     "18,400 Attack experience",
@@ -1288,7 +1282,8 @@
     "When you first pass through the Stronghold gate, Femi may ask you to help lift her boxes. Saying yes now saves 1,000 coins later.",
     "While the King is sending you away, the guards stop you leaving by the Stronghold gate. Use the King's glider.",
     "King Narnode first tells you Hazelmere lives on an island east of Yanille, but later says it is south of the Khazard Fight Arena. Both describe the same island.",
-    "Anita gives you Glough's key again, the Foreman hands out another Lumber order, and the cupboard and chest give the journal and the Invasion plans again if you lose them."
+    "Anita gives you Glough's key again, the Foreman hands out another Lumber order, and the cupboard and chest give the journal and the Invasion plans again if you lose them.",
+    "Reading Hazelmere's scroll with the Translation book only tells you his message; the King checks your picks, not whether you translated it, so the picks in the guide are enough."
   ],
   "sources": [
     "scripts/quests/quest_grandtree/scripts/quest_grandtree.rs2",

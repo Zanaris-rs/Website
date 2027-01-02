@@ -39,37 +39,37 @@
     {
       "obj": "ice_gloves",
       "count": 1,
-      "note": "Dropped by the Ice Queen in the ice caves under White Wolf Mountain. Worn to pick up the fire feather."
+      "note": "Kill the Ice Queen for them before you start: she is in the ice caves under White Wolf Mountain, by Burthorpe. Worn to pick up the fire feather."
     },
     {
       "obj": "fishing_rod",
       "count": 1,
-      "note": "To make the oily fishing rod."
+      "note": "To make the oily fishing rod. Gerrant sells them in the shop where he gives you the slime."
     },
     {
       "obj": "fishing_bait",
       "count": 1,
-      "note": "For lava eel fishing; bring several."
+      "note": "For lava eel fishing; bring several. Gerrant sells it too."
     },
     {
       "obj": "harralandervial",
       "count": 1,
-      "note": "An unfinished harralander potion (a clean harralander in a vial of water), mixed with the Blamish snail slime."
+      "note": "Make it before you start: an identified harralander in a vial of water. Gerrant's slime turns it into Blamish oil."
     },
     {
       "obj": "black_full_helm",
       "count": 1,
-      "note": "Black Arm Gang player only: worn when reporting to Garv."
+      "note": "Black Arm Gang player only: bring it from the start and wear it when reporting to Garv."
     },
     {
       "obj": "black_platebody",
       "count": 1,
-      "note": "Black Arm Gang player only."
+      "note": "Black Arm Gang player only: bring it from the start."
     },
     {
       "obj": "black_platelegs",
       "count": 1,
-      "note": "Black Arm Gang player only."
+      "note": "Black Arm Gang player only: bring it from the start."
     }
   ],
   "recommended": [
@@ -92,6 +92,31 @@
     }
   ],
   "steps": [
+    {
+      "title": "Make an unfinished harralander potion",
+      "text": "Before you start, identify a harralander and put it in a vial of water to make an unfinished potion, or bring one from the bank. Adding the slime later needs Herblore 25.",
+      "prep": true,
+      "saves": "Gerrant's slime becomes Blamish oil and an oily rod the moment he hands it over, instead of sending you off for a harralander and a vial.",
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Bring black armour",
+      "text": "The Black Arm Gang player brings a black full helm, black platebody and black platelegs. Keep them until you are inside Scarface Pete's mansion.",
+      "prep": true,
+      "saves": "Garv lets you in on your first visit, instead of sending you away from Brimhaven to fetch black armour.",
+      "only": "for Black Arm Gang players",
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Get the ice gloves from the Ice Queen",
+      "text": "Go into the ice caves under White Wolf Mountain, near Burthorpe, and kill the Ice Queen (level 111). She drops the Ice gloves whether or not you have started.",
+      "prep": true,
+      "saves": "The ice caves are near Burthorpe, so the gloves are in your pack before you start instead of costing a trip back north in the middle of the quest.",
+      "stage": "0",
+      "npc": "ice_queen"
+    },
     {
       "title": "Apply to join the Heroes' Guild",
       "text": "Talk to Achietties outside the Heroes' Guild in Burthorpe. You need 55 quest points and the four required quests. Pick:",
@@ -134,68 +159,6 @@
       "stage": "0"
     },
     {
-      "title": "Get the Blamish snail slime from Gerrant",
-      "text": "Go to Gerrant's fishing shop in Port Sarim and pick:",
-      "warn": "Have a free inventory space, or he cannot give you the slime.",
-      "options": [
-        "I want to find out how to catch a lava eel."
-      ],
-      "after": "He gives you some Blamish snail slime.",
-      "dialogue": [
-        {
-          "by": "Gerrant",
-          "say": "Welcome! You can buy fishing equipment at my store. We'll also buy anything you catch off you."
-        },
-        {
-          "by": "you",
-          "say": "I want to find out how to catch a lava eel."
-        },
-        {
-          "by": "Gerrant",
-          "say": "Lava eels eh? That's a tricky one that is, you'll need a lava-proof fishing line. The method for making this would be to take an ordinary fishing rod, and then cover it with the fire-proof Blamish Oil."
-        },
-        {
-          "by": "Gerrant",
-          "say": "You know... thinking about it... I may have a jar of Blamish Slime around here somewhere... Now where did I put it?"
-        },
-        {
-          "say": "Gerrant searches around a bit."
-        },
-        {
-          "by": "Gerrant",
-          "say": "Aha! Here it is! Take this slime, mix it with some Harralander and water and you'll have the Blamish Oil you need for treating your fishing rod."
-        }
-      ],
-      "npc": "gerrant",
-      "stage": "1-13"
-    },
-    {
-      "title": "Make an oily fishing rod",
-      "text": "Use the slime on an unfinished harralander potion to make Blamish oil (Herblore 25). Use the oil on a fishing rod.",
-      "stage": "1-13",
-      "anywhere": true
-    },
-    {
-      "title": "Catch and cook a lava eel",
-      "text": "Fish the lava in Taverley Dungeon with the oily rod and bait (Fishing 53). Cook the eel on a fire or range (Cooking 53); it never burns.",
-      "warn": "Use the oily rod. An ordinary rod burns up in the lava.",
-      "npc": "0_45_152_lavafish",
-      "stage": "1-13"
-    },
-    {
-      "title": "Get the ice gloves from the Ice Queen",
-      "text": "Go into the ice caves under White Wolf Mountain and kill the Ice Queen (level 111). She drops the Ice gloves.",
-      "npc": "ice_queen",
-      "stage": "1-13"
-    },
-    {
-      "title": "Take a feather from an Entranan Firebird",
-      "text": "Take the boat to Entrana and kill an Entrana Fire Bird. Pick up the Fire feather it drops before it vanishes.",
-      "warn": "No weapons or armour on the boat; the ice gloves are fine. Wear the ice gloves before taking the feather, or it burns you.",
-      "npc": "fire_bird",
-      "stage": "1-13"
-    },
-    {
       "title": "Phoenix Gang: ask Straven about the armband",
       "text": "In the Phoenix Gang hideout in Varrock, talk to Straven. He sends you to Alfonse in Brimhaven with the secret word 'gherkin'.",
       "dialogue": [
@@ -226,6 +189,102 @@
       ],
       "npc": "straven",
       "stage": "1"
+    },
+    {
+      "title": "Black Arm Gang: ask Katrine about the armband",
+      "text": "In the Black Arm Gang hideout in Varrock, talk to Katrine and pick:",
+      "options": [
+        "Is there any way I can get the rank of master thief?"
+      ],
+      "after": "The Brimhaven password is 'four leafed clover'.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey."
+        },
+        {
+          "by": "Katrine",
+          "say": "Hey."
+        },
+        {
+          "by": "you",
+          "say": "Is there any way I can get the rank of master thief?"
+        },
+        {
+          "by": "Katrine",
+          "say": "Master thief? Ain't we the ambitious one!"
+        },
+        {
+          "by": "Katrine",
+          "say": "Well, you're gonna have to do something pretty amazing."
+        },
+        {
+          "by": "you",
+          "say": "Anything you can suggest?"
+        },
+        {
+          "by": "Katrine",
+          "say": "Well some of the MOST coveted prizes in thiefdom right now are in the pirate town of Brimhaven on Karamja."
+        },
+        {
+          "by": "Katrine",
+          "say": "The pirate leader Scarface Pete has a pair of extremely valuable candlesticks."
+        },
+        {
+          "by": "Katrine",
+          "say": "His security is VERY good."
+        },
+        {
+          "by": "Katrine",
+          "say": "We, of course, have gang members in a town like Brimhaven who may be able to help you."
+        },
+        {
+          "by": "Katrine",
+          "say": "Visit our hideout in the alleyway on palm street."
+        },
+        {
+          "by": "Katrine",
+          "say": "To get in you will need to tell them the secret password 'four leafed clover'."
+        }
+      ],
+      "npc": "katrine",
+      "stage": "1"
+    },
+    {
+      "title": "Get the slime from Gerrant and oil your rod",
+      "text": "Go to Gerrant's fishing shop in Port Sarim, on your way to the Karamja boat, and pick the line below. Use the slime on the unfinished harralander potion you brought, then the Blamish oil on a fishing rod.",
+      "warn": "Have a free inventory space, or he cannot give you the slime.",
+      "options": [
+        "I want to find out how to catch a lava eel."
+      ],
+      "after": "You have an oily fishing rod. Buy a fishing rod and bait in his shop first if you have none.",
+      "dialogue": [
+        {
+          "by": "Gerrant",
+          "say": "Welcome! You can buy fishing equipment at my store. We'll also buy anything you catch off you."
+        },
+        {
+          "by": "you",
+          "say": "I want to find out how to catch a lava eel."
+        },
+        {
+          "by": "Gerrant",
+          "say": "Lava eels eh? That's a tricky one that is, you'll need a lava-proof fishing line. The method for making this would be to take an ordinary fishing rod, and then cover it with the fire-proof Blamish Oil."
+        },
+        {
+          "by": "Gerrant",
+          "say": "You know... thinking about it... I may have a jar of Blamish Slime around here somewhere... Now where did I put it?"
+        },
+        {
+          "say": "Gerrant searches around a bit."
+        },
+        {
+          "by": "Gerrant",
+          "say": "Aha! Here it is! Take this slime, mix it with some Harralander and water and you'll have the Blamish Oil you need for treating your fishing rod."
+        }
+      ],
+      "npc": "gerrant",
+      "stage": "1-13"
     },
     {
       "title": "Phoenix Gang: ask Alfonse for gherkins",
@@ -306,66 +365,6 @@
       ],
       "npc": "charlie_the_cook",
       "stage": "3"
-    },
-    {
-      "title": "Black Arm Gang: ask Katrine about the armband",
-      "text": "In the Black Arm Gang hideout in Varrock, talk to Katrine and pick:",
-      "options": [
-        "Is there any way I can get the rank of master thief?"
-      ],
-      "after": "The Brimhaven password is 'four leafed clover'.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hey."
-        },
-        {
-          "by": "Katrine",
-          "say": "Hey."
-        },
-        {
-          "by": "you",
-          "say": "Is there any way I can get the rank of master thief?"
-        },
-        {
-          "by": "Katrine",
-          "say": "Master thief? Ain't we the ambitious one!"
-        },
-        {
-          "by": "Katrine",
-          "say": "Well, you're gonna have to do something pretty amazing."
-        },
-        {
-          "by": "you",
-          "say": "Anything you can suggest?"
-        },
-        {
-          "by": "Katrine",
-          "say": "Well some of the MOST coveted prizes in thiefdom right now are in the pirate town of Brimhaven on Karamja."
-        },
-        {
-          "by": "Katrine",
-          "say": "The pirate leader Scarface Pete has a pair of extremely valuable candlesticks."
-        },
-        {
-          "by": "Katrine",
-          "say": "His security is VERY good."
-        },
-        {
-          "by": "Katrine",
-          "say": "We, of course, have gang members in a town like Brimhaven who may be able to help you."
-        },
-        {
-          "by": "Katrine",
-          "say": "Visit our hideout in the alleyway on palm street."
-        },
-        {
-          "by": "Katrine",
-          "say": "To get in you will need to tell them the secret password 'four leafed clover'."
-        }
-      ],
-      "npc": "katrine",
-      "stage": "1"
     },
     {
       "title": "Black Arm Gang: give Grubor the password",
@@ -639,6 +638,20 @@
       ]
     },
     {
+      "title": "Take a feather from an Entranan Firebird",
+      "text": "With both armbands got, bank your weapons and armour, then take the boat from Port Sarim to Entrana and kill an Entrana Fire Bird. Pick up the Fire feather it drops before it vanishes.",
+      "warn": "No weapons or armour on the boat, not even in your pack; the ice gloves are fine. Wear the ice gloves before taking the feather, or it burns you.",
+      "npc": "fire_bird",
+      "stage": "1-13"
+    },
+    {
+      "title": "Catch and cook a lava eel",
+      "text": "Take your gear back from a bank on the way, then fish the lava in Taverley Dungeon with the oily rod and bait (Fishing 53). Cook the eel on a fire or range (Cooking 53); it never burns.",
+      "warn": "Use the oily rod. An ordinary rod burns up in the lava.",
+      "npc": "0_45_152_lavafish",
+      "stage": "1-13"
+    },
+    {
       "title": "Return to Achietties",
       "text": "Bring the Fire feather, the Thieves' armband and the cooked Lava eel to Achietties and talk to her.",
       "after": "The Heroes' Guild doors open for you.",
@@ -697,7 +710,10 @@
     "Lost items can be replaced: Straven and Katrine each have a spare armband, Trobert has spare Id papers, Gerrant tells you how to make the oil again (he only hands out slime if you have no slime, oil or oily rod), and Grip gives another Miscellaneous key if you have none.",
     "The chest only gives candlesticks if you have none in your inventory or bank.",
     "Fire feathers stop dropping once you have finished the quest.",
-    "The Heroes' Guild entry check in these scripts has no skill requirements of its own; the skill levels above come from fishing and cooking the lava eel and making the Blamish oil."
+    "The Heroes' Guild entry check in these scripts has no skill requirements of its own; the skill levels above come from fishing and cooking the lava eel and making the Blamish oil.",
+    "The fire feather cannot be picked up before Achietties starts the quest, and Gerrant only hands out the slime once it has started, so only the ice gloves, the unfinished potion and the black armour can be got ahead.",
+    "The route runs Varrock, Port Sarim, Brimhaven, Varrock, Entrana, Taverley Dungeon, Burthorpe. Entrana comes after the armbands because the monks refuse weapons and armour, and Brimhaven needs the Black Arm player's armour and the Phoenix player's weapon.",
+    "Gerrant, the gang leaders and the Entrana feather can be done in any order once the quest has started."
   ],
   "sources": [
     "scripts/quests/quest_hero/scripts/quest_hero.rs2",

@@ -27,37 +27,37 @@
     {
       "obj": "shantay_pass",
       "count": 1,
-      "note": "To get through the Shantay Pass into the desert. Sold by Shantay. Coming back north is free."
+      "note": "Buy it before you start, in Shantay's shop: it gets you through the Shantay Pass into the desert. Coming back north is free."
     },
     {
       "obj": "desert_shirt",
       "count": 1,
-      "note": "Sold in Shantay's shop. You trade it to a slave."
+      "note": "Buy it in Shantay's shop before you start. You trade it to a slave."
     },
     {
       "obj": "desert_robe",
       "count": 1,
-      "note": "Sold in Shantay's shop. You trade it to a slave."
+      "note": "Buy it in Shantay's shop before you start. You trade it to a slave."
     },
     {
       "obj": "desert_boots",
       "count": 1,
-      "note": "Sold in Shantay's shop. You trade it to a slave."
+      "note": "Buy them in Shantay's shop before you start. You trade them to a slave."
     },
     {
       "obj": "bronze_bar",
       "count": 1,
-      "note": "For the prototype dart. Sold in Shantay's shop. Forging can fail and waste the bar, so a spare helps."
+      "note": "For the prototype dart. Buy it in Shantay's shop before you start. Forging can fail and waste the bar, so buy a spare."
     },
     {
       "obj": "feather",
       "count": 10,
-      "note": "For the prototype dart. Sold in Shantay's shop. A failed attempt wastes all 10, so bring extra."
+      "note": "For the prototype dart. Buy them in Shantay's shop before you start. A failed attempt wastes all 10, so buy extra."
     },
     {
       "obj": "hammer",
       "count": 1,
-      "note": "For the experimental anvil. Sold in Shantay's shop."
+      "note": "For the experimental anvil. Buy it in Shantay's shop before you start."
     }
   ],
   "recommended": [
@@ -73,6 +73,26 @@
     }
   ],
   "steps": [
+    {
+      "title": "Buy everything from Shantay first",
+      "text": "Before you talk to Irena, buy all of these in Shantay's shop, a few steps north of her at the Shantay Pass.",
+      "prep": true,
+      "saves": "The slave swaps clothes and Al Shabim lets you forge the dart the first time, instead of sending you back across the desert to Shantay's shop.",
+      "list": [
+        "A Shantay pass",
+        "A desert shirt, desert robe and desert boots",
+        "Two bronze bars: forging can waste one",
+        "At least 20 feathers: a failed dart wastes 10",
+        "A hammer",
+        "Full waterskins"
+      ],
+      "stage": "0",
+      "at": [
+        3303,
+        3113,
+        0
+      ]
+    },
     {
       "title": "Talk to Irena",
       "text": "Talk to Irena, just south of the Shantay Pass, and pick:",
@@ -329,7 +349,7 @@
     },
     {
       "title": "Pick the slave's locks",
-      "text": "Try his lock. It is a Thieving roll, so it may take a few goes. Then trade, with the desert shirt, robe and boots on you. Pick:",
+      "text": "Try his lock. It is a Thieving roll, so it may take a few goes. Then trade him the desert shirt, robe and boots you brought. Pick:",
       "warn": "From the third failed try on, a guard close by may spot you and throw you in a cell.",
       "options": [
         "Yeah, okay, let's give it a go.",
@@ -625,7 +645,7 @@
     },
     {
       "title": "Show Al Shabim the plans",
-      "text": "Take the plans to Al Shabim, with a bronze bar, 10 feathers and a hammer in your pack. Talk to him and pick:",
+      "text": "Take the plans to Al Shabim, with the bronze bar, feathers and hammer you brought. Talk to him and pick:",
       "options": [
         "Yes, I'm very interested.",
         "Yes, I'm kind of curious."
@@ -701,7 +721,7 @@
     },
     {
       "title": "Finish the prototype dart",
-      "text": "Use feathers on the Prototype dart tip. You need Fletching 10 and at least 10 feathers.",
+      "text": "Use your feathers on the Prototype dart tip. You need Fletching 10 and at least 10 feathers.",
       "warn": "A failed try wastes all 10 feathers, so bring spares.",
       "dialogue": [
         {
@@ -1230,7 +1250,8 @@
     "If the guards find Ana in her barrel, or you drop the barrel in the camp, she is taken back to her place in the deep mine. Catch her again with an empty barrel and repeat the route. Ana in a barrel cannot go through the camp gate, out of the cell window or into a mine cart with you.",
     "Wearing the slave clothes when you try to leave by the camp gate gets you arrested as an escaping slave if a guard is close by.",
     "Captain Siad's threats to call the guards do nothing until after the quest; the check in his script looks reversed. Saying \"I could get you some books!\" does get you searched and jailed.",
-    "The bronze bar can be wasted at the anvil here, as in early guides; this is not the later version where the bar is never lost."
+    "The bronze bar can be wasted at the anvil here, as in early guides; this is not the later version where the bar is never lost.",
+    "Al Shabim checks for a bronze bar and 10 feathers the moment you show him the plans, and Shantay's shop is the nearest place that sells them, so buying everything at the start saves a crossing of the desert."
   ],
   "sources": [
     "scripts/quests/quest_desertrescue/scripts/quest_desertrescue.rs2",

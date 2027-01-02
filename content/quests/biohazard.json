@@ -18,12 +18,12 @@
     {
       "obj": "priest_gown",
       "count": 1,
-      "note": "The Priest gown top. Sold by Thessalia's clothes shop and the Fancy dress shop in Varrock."
+      "note": "The Priest gown top. Buy it before you start, from Thessalia's clothes shop or the Fancy dress shop in Varrock."
     },
     {
       "obj": "priest_robe",
       "count": 1,
-      "note": "The Priest gown bottom, also called \"Priest gown\" in game. Sold in the same two shops in Varrock."
+      "note": "The Priest gown bottom, also called \"Priest gown\" in game. Buy it before you start, in the same two shops in Varrock."
     }
   ],
   "recommended": [
@@ -37,6 +37,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Buy a priest's outfit first",
+      "text": "Before you go to Elena, buy both parts of a priest's outfit, the Priest gown top and bottom, from Thessalia's clothes shop in Varrock, and keep them in your pack.",
+      "prep": true,
+      "saves": "Guidor's wife only lets a priest in, so having the outfit already spares a walk across Varrock to the clothes shop and back in the middle of the quest.",
+      "stage": "0",
+      "npc": "thessalia"
+    },
     {
       "title": "Talk to Elena",
       "text": "Talk to Elena in her house in East Ardougne. Pick:",
@@ -587,7 +595,7 @@
     },
     {
       "title": "Get in to see Guidor",
-      "text": "Buy both parts of a priest's outfit (Priest gown) in Varrock and wear them. Go through the bedroom door in Guidor's house near the Dancing Donkey Inn.",
+      "text": "Put on both parts of the priest's outfit you brought. Go through the bedroom door in Guidor's house near the Dancing Donkey Inn.",
       "warn": "Wear both parts, or Guidor's wife will not let you in.",
       "loc": "guidordoor",
       "stage": "12"
@@ -865,7 +873,8 @@
     "The mourners' headquarters door only lets you in, in the Doctors' gown, between poisoning the stew and finding the distillator.",
     "The sick mourner drops his key whenever he is killed, but the gate and crate are only useful while you still need the distillator.",
     "Omart, on the East Ardougne side, will only send you over the wall again until you have found the distillator. Kilron, on the West Ardougne side, will always help you back over to East Ardougne.",
-    "The errand boys only take vials after the Chemist has given you the Touch paper."
+    "The errand boys only take vials after the Chemist has given you the Touch paper.",
+    "Everything else the quest needs is handed over or unlocked by the quest itself: Jerico's birdfeed, the Doctors' gown and the distillator only appear at their stage, so only the priest's outfit can be fetched ahead."
   ],
   "sources": [
     "scripts/quests/quest_biohazard/scripts/quest_biohazard.rs2",

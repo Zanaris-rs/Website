@@ -24,22 +24,22 @@
     {
       "obj": "gold_bar",
       "count": 1,
-      "note": "For the monkey speech amulet."
+      "note": "Bring it from the start, for the monkey speech amulet."
     },
     {
       "obj": "ball_of_wool",
       "count": 1,
-      "note": "To string the amulet."
+      "note": "Bring it from the start, to string the amulet."
     },
     {
       "obj": "mm_normal_monkey_bones",
       "count": 1,
-      "note": "Monkey bones from a Monkey on Karamja. These make you look like a Karamjan monkey, which the quest needs. The monkeys on Ape Atoll drop other kinds of monkey bones, which turn you into the wrong sort of monkey."
+      "note": "Kill a Monkey by Glough's shipyard on Karamja for them while you are there early in the quest. These make you look like a Karamjan monkey, which the quest needs. The monkeys on Ape Atoll drop other kinds of monkey bones, which turn you into the wrong sort of monkey."
     },
     {
       "obj": "banana",
       "count": 5,
-      "note": "For the Monkey Child. Crates full of bananas stand in the cavern under Ape Atoll, where you land after dropping through the hole; you can also bring your own."
+      "note": "Bring five from the start, for the Monkey Child. Crates full of bananas also stand in the cavern under Ape Atoll, where you land after dropping through the hole."
     }
   ],
   "recommended": [
@@ -55,6 +55,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring a gold bar, a ball of wool and bananas",
+      "text": "Bring a gold bar, a ball of wool and five bananas from the bank or the shops.",
+      "prep": true,
+      "saves": "Zooknock makes the amulet, you string it and the Monkey Child lends its toy on your first time through, instead of you leaving Ape Atoll to fetch them.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Talk to King Narnode",
       "text": "Talk to King Narnode Shareen on the ground floor of the Grand Tree. When he asks you to start the quest, pick:",
@@ -216,37 +224,9 @@
     },
     {
       "title": "Question Caranock",
-      "text": "Ask the Foreman about the squad, then talk to G.L.O. Caranock in his office in the shipyard.",
+      "text": "Talk to G.L.O. Caranock in his office in the shipyard. You need not ask the Foreman first.",
       "after": "He blames strong winds and sends you back to the King.",
       "dialogue": [
-        {
-          "by": "Foreman",
-          "say": "Hello. Do I know you? You seem remarkably familiar..."
-        },
-        {
-          "by": "you",
-          "say": "Erm, no you don't know me."
-        },
-        {
-          "by": "Foreman",
-          "say": "If you say so. Anyway, what do you want?"
-        },
-        {
-          "by": "you",
-          "say": "Have you seen any of King Narnode's Royal Guard recently? They were meant to be doing ... some work in the area."
-        },
-        {
-          "by": "Foreman",
-          "say": "I wouldn't know anything about that. You should see Caranock."
-        },
-        {
-          "by": "you",
-          "say": "Who is Caranock?"
-        },
-        {
-          "by": "Foreman",
-          "say": "Our Gnome Liaison Officer."
-        },
         {
           "by": "you",
           "say": "Hello!"
@@ -298,6 +278,17 @@
       ],
       "npc": "mm_caranock",
       "stage": "2"
+    },
+    {
+      "title": "Kill a Karamja monkey for its bones",
+      "text": "On your way back from the shipyard, kill one of the Monkeys roaming the jungle just west and south of the gate, and pick up its Monkey bones.",
+      "warn": "Only a Karamja monkey's bones will do. The monkeys on Ape Atoll drop other kinds, which make you the wrong sort of monkey.",
+      "stage": "2",
+      "at": [
+        2944,
+        3041,
+        0
+      ]
     },
     {
       "title": "Report to King Narnode",
@@ -1187,14 +1178,22 @@
       "stage": "3"
     },
     {
-      "title": "Drop into the caves",
-      "text": "In the warehouse west of Garkor, search the crate that hides a hole in the floor and pick:",
-      "warn": "Keep clear of the Sleeping Monkey in the warehouse. If a human comes near him, he wakes and calls the guards.",
+      "title": "Take dentures, then drop into the caves",
+      "text": "In the warehouse west of Garkor, search the crate of dentures and take one. Then search the crate that hides a hole in the floor. Pick:",
+      "warn": "Keep clear of the Sleeping Monkey in the warehouse: reach the dentures crate from its east side. If a human comes near him, he wakes and calls the guards.",
       "options": [
+        "Yes",
         "Yes, I'm sure."
       ],
       "after": "You drop into a cavern; a bad landing costs Hitpoints.",
       "dialogue": [
+        {
+          "say": "This crate is full of ... magical monkey talking dentures!"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
         {
           "say": "You find a hole in the floor under the crate! All you can see is the faint glimmer of light from extremely far below."
         },
@@ -1213,16 +1212,22 @@
       "stage": "3"
     },
     {
-      "title": "Talk to Zooknock",
-      "text": "Go south through the caves to Zooknock and the two sappers, and talk to him. Pick:",
+      "title": "Talk to Zooknock and hand over the amulet things",
+      "text": "In the cavern, take a mould from the crate among the banana crates west of where you land. Go south and talk to Zooknock. Pick the options below, then use the gold bar, mould, dentures and Monkey bones on him.",
       "warn": "Talk to Garkor first, or Zooknock will not agree to help you.",
       "options": [
         "What do we need for the monkey amulet?",
-        "Where do I find a monkey amulet mould?",
         "I'll be back later."
       ],
-      "after": "He needs items for an amulet and a talisman.",
+      "after": "He enchants the gold bar and keeps the bones for the talisman.",
       "dialogue": [
+        {
+          "say": "This crate is full of ... monkey amulet moulds!"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
         {
           "by": "you",
           "say": "Hello?"
@@ -1453,42 +1458,7 @@
         },
         {
           "by": "you",
-          "say": "Where do I find a monkey amulet mould?"
-        },
-        {
-          "by": "Zooknock",
-          "say": "They ought to be for sale in the village, but be careful: you probably will not be able to walk straight in and buy one."
-        },
-        {
-          "by": "you",
           "say": "I'll be back later."
-        }
-      ],
-      "npc": "mm_zooknock",
-      "stage": "3"
-    },
-    {
-      "title": "Collect the amulet materials",
-      "text": "Search a crate in the cavern for a mould, and the crate in the warehouse for dentures. At each, pick:",
-      "warn": "Reach the dentures crate from its east side: any nearer the Sleeping Monkey and he wakes and calls the guards. The rope where you land in the cavern climbs up right beside him.",
-      "options": [
-        "Yes"
-      ],
-      "after": "Use the mould, the dentures and a gold bar on Zooknock.",
-      "dialogue": [
-        {
-          "say": "This crate is full of ... monkey amulet moulds!"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "say": "This crate is full of ... magical monkey talking dentures!"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
         },
         {
           "say": "You hand Zooknock the gold bar."
@@ -1529,12 +1499,18 @@
         },
         {
           "say": "Zooknock hands you back the gold bar and the monkey amulet mould."
+        },
+        {
+          "say": "You hand Zooknock the monkey remains."
+        },
+        {
+          "by": "Zooknock",
+          "say": "Good work."
+        },
+        {
+          "by": "Zooknock",
+          "say": "We still need an authentic magical monkey talisman."
         }
-      ],
-      "list": [
-        "Gold bar",
-        "M'amulet mould (crate in the cavern)",
-        "Monkey dentures (crate in the village warehouse)"
       ],
       "npc": "mm_zooknock",
       "stage": "3"
@@ -1549,13 +1525,13 @@
     },
     {
       "title": "Borrow the Monkey Child's toy",
-      "text": "Wearing the amulet, talk to the Monkey Child in the banana grove west of the village, again and again. Pick:",
+      "text": "Wearing the amulet, talk to the Monkey Child in the banana grove west of the village, again and again, and hand over the bananas you brought. Pick:",
       "warn": "Keep away from the Monkey's Aunt. If she sees a human near her farmhouse, she calls the guards.",
       "options": [
         "Well I'll be a monkey's uncle!",
         "How many bananas did Aunty want?"
       ],
-      "after": "Give it 5 or more bananas, wait a minute, then borrow its toy.",
+      "after": "Once it has 5 or more bananas, wait a minute, then borrow its toy.",
       "dialogue": [
         {
           "by": "you",
@@ -1701,8 +1677,7 @@
     },
     {
       "title": "Have Zooknock make the greegree",
-      "text": "Go back to Zooknock and use the Monkey talisman and your monkey bones on him.",
-      "warn": "Use Monkey bones from a Karamja monkey. Any other monkey bones make you the wrong sort of monkey.",
+      "text": "Go back to Zooknock and use the Monkey talisman on him. He already has your monkey bones.",
       "after": "He makes a Monkey greegree. Chapter 3 begins.",
       "dialogue": [
         {
@@ -1711,17 +1686,6 @@
         {
           "by": "Zooknock",
           "say": "Well done, human."
-        },
-        {
-          "by": "Zooknock",
-          "say": "We still need some kind of monkey remains."
-        },
-        {
-          "say": "You hand Zooknock the monkey remains."
-        },
-        {
-          "by": "Zooknock",
-          "say": "Good work."
         },
         {
           "by": "Zooknock",
@@ -2717,7 +2681,9 @@
     "If you lose items, Narnode replaces the seal and the orders, Zooknock makes another amulet if you bring the materials again, the Monkey Child lends the toy again after it stops crying, and Waymottin gives you another sigil.",
     "Smithing the amulet gives 200 Crafting experience and stringing it gives 4. Each successful lock-pick in the jail gives 1.5 Thieving experience.",
     "Taking off the sigil within a few seconds of putting it on cancels the teleport. Once the demon is dead the sigil no longer does anything.",
-    "The journal text for the Monkey Child is commented out in the scripts, so the quest journal says nothing about the talisman step."
+    "The journal text for the Monkey Child is commented out in the scripts, so the quest journal says nothing about the talisman step.",
+    "The dentures crate and the mould crate give their items at any time, and Zooknock takes the gold bar, mould, dentures and monkey bones as soon as he has told you what he needs, so carrying them all lets him make the amulet on your first visit and the greegree on your second.",
+    "Talking to the Foreman at the shipyard only adds a line to the quest journal; Caranock and the King do not need it."
   ],
   "sources": [
     "scripts/quests/quest_mm/scripts/quest_mm.rs2",

@@ -25,47 +25,52 @@
     {
       "obj": "steel_longsword",
       "count": 1,
-      "note": "Must be in your inventory, not wielded, whenever someone checks the weapons."
+      "note": "Bring it before you start. Must be in your inventory, not wielded, whenever someone checks the weapons."
     },
     {
       "obj": "steel_sword",
-      "count": 2
+      "count": 2,
+      "note": "Bring before you start: Varrock's sword shop sells them."
     },
     {
       "obj": "steel_dagger",
-      "count": 1
+      "count": 1,
+      "note": "Bring before you start: Varrock's sword shop sells them."
     },
     {
       "obj": "steel_mace",
-      "count": 1
+      "count": 1,
+      "note": "Bring before you start: Falador's mace shop sells them."
     },
     {
       "obj": "steel_warhammer",
-      "count": 1
+      "count": 1,
+      "note": "Bring before you start: smith one, or buy one in Rellekka once you are a Fremennik."
     },
     {
       "obj": "woodplank",
       "count": 6,
-      "note": "You must have all six when you hand them over. The boatman takes three; the other three mend the rope bridge."
+      "note": "Bring all six before you start: you must have all six when you hand them over. The boatman takes three; the other three mend the rope bridge."
     },
     {
       "obj": "nails",
       "count": 30,
-      "note": "Ten for each of the three broken parts of the rope bridge."
+      "note": "Bring them before you start. Ten for each of the three broken parts of the rope bridge."
     },
     {
       "obj": "hammer",
-      "count": 1
+      "count": 1,
+      "note": "Bring one before you start. The Canifis general store sells them."
     },
     {
       "obj": "druid_pouch",
       "count": 5,
-      "note": "A druid pouch with at least 5 charges. Fill it with Mort Myre fungus, stems or pears as taught in Nature Spirit."
+      "note": "Fill it before you start: a druid pouch with at least 5 charges. Fill it with Mort Myre fungus, stems or pears as taught in Nature Spirit."
     },
     {
       "obj": "coins",
       "count": 10,
-      "note": "The fee each time you borrow the boat from Mort'ton."
+      "note": "Bring them before you start: the fee each time you borrow the boat from Mort'ton."
     }
   ],
   "recommended": [
@@ -79,6 +84,23 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring everything from the bank",
+      "text": "Before you go to Canifis, take all of these from the bank or buy them. Carry the weapons in your pack, not wielded: every check looks only in your inventory.",
+      "prep": true,
+      "saves": "Cyreg, Curpile and Veliaf find everything they check for in your pack, so nothing sends you back from Mort'ton or the Hollows to a bank or shop.",
+      "list": [
+        "A steel longsword, two steel swords and a steel dagger: Varrock's sword shop sells them",
+        "A steel mace: Falador's mace shop sells them",
+        "A steel warhammer: smith one, or buy one in Rellekka once you are a Fremennik",
+        "Six planks (some lie at the barbarian outpost north-west of Camelot) and 30 nails",
+        "A hammer: the Canifis general store sells them",
+        "A druid pouch holding at least 5 charges",
+        "At least 10 coins for the boat, more in case Curpile knocks you out and you sail again"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Offer to help Vanstrom Klause",
       "text": "Talk to Vanstrom Klause in the Hair of the Dog inn in Canifis. Pick:",
@@ -708,7 +730,8 @@
     "Borrowing the boat from Mort'ton costs 10 coins every trip. The ride back from the Hollows is free.",
     "Curpile's three questions are chosen at random from six each time you try, and a wrong answer on any of them sends you back to Mort'ton.",
     "The journal text at the end says Sani and Harold were killed; those two no longer appear in the hideout afterwards.",
-    "The scripts note that the Ring of Charos option on the boat is not yet added."
+    "The scripts note that the Ring of Charos option on the boat is not yet added.",
+    "Cyreg asks for the weapons, the druid pouch and the planks in one conversation that runs straight on from his first word to lending you the boat, so carrying everything means one talk with him."
   ],
   "sources": [
     "scripts/quests/quest_routequest/scripts/quest_routequest.rs2",

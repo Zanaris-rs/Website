@@ -1,41 +1,83 @@
 {
   "id": "grail",
   "summary": "The Holy Grail has passed into the world again, and King Arthur is sending his knights to find it. As a new Knight of the Round Table, you are asked to try your luck where his other knights failed.",
-  "start": { "text": "Talk to King Arthur on the ground floor of Camelot Castle, north-west of Catherby.", "npc": "king_arthur" },
+  "start": {
+    "text": "Talk to King Arthur on the ground floor of Camelot Castle, north-west of Catherby.",
+    "npc": "king_arthur"
+  },
   "requirements": {
     "skills": [],
-    "quests": ["arthur"],
+    "quests": [
+      "arthur"
+    ],
     "other": [
       "Members only: the magic whistles only appear on members' worlds.",
       "Must be able to defeat the level 120 Black Knight Titan while wielding Excalibur."
     ]
   },
   "items": [
-    { "obj": "excalibur", "count": 1, "note": "From Merlin's Crystal. You must be wielding it when the Black Knight Titan dies." }
+    {
+      "obj": "excalibur",
+      "count": 1,
+      "note": "From Merlin's Crystal. Leave it in the bank for Entrana, then take it out (Draynor Village bank is beside the Manor) before you blow the whistle. You must be wielding it when the Black Knight Titan dies."
+    }
   ],
   "recommended": [
     "Food and armour for the Black Knight Titan (142 hitpoints).",
     "A way to get to Karamja and to Entrana, and to Draynor Manor."
   ],
   "enemies": [
-    { "npc": "black_knight_titan", "note": "Level 120. If he dies while you are not wielding Excalibur, he heals fully and you have to start the fight again." }
+    {
+      "npc": "black_knight_titan",
+      "note": "Level 120. If he dies while you are not wielding Excalibur, he heals fully and you have to start the fight again."
+    }
   ],
   "steps": [
     {
       "title": "Talk to King Arthur",
       "text": "Talk to King Arthur in Camelot Castle. Pick:",
-      "options": ["Tell me of this quest.", "I'd enjoy trying that."],
+      "options": [
+        "Tell me of this quest.",
+        "I'd enjoy trying that."
+      ],
       "after": "He sends you to Merlin.",
       "dialogue": [
-        { "by": "you", "say": "Now I am a knight of the round table, do you have any more quests for me?" },
-        { "by": "King Arthur", "say": "Aha! I'm glad you are here! I am sending out various knights on an important quest. I was wondering if you too would like to take up this quest?" },
-        { "by": "you", "say": "Tell me of this quest." },
-        { "by": "King Arthur", "say": "Well, we recently found out that the Holy Grail has passed into RuneScape world." },
-        { "by": "King Arthur", "say": "This is most fortuitous!" },
-        { "by": "King Arthur", "say": "None of my knights ever did return with it last time. Now we have the opportunity to give it another go, maybe this time we will have more luck!" },
-        { "by": "you", "say": "I'd enjoy trying that." },
-        { "by": "King Arthur", "say": "Go speak to Merlin. He may be able to give a better clue as to where it is now you have freed him from that crystal." },
-        { "by": "King Arthur", "say": "He has set up his workshop in the room next to the library." }
+        {
+          "by": "you",
+          "say": "Now I am a knight of the round table, do you have any more quests for me?"
+        },
+        {
+          "by": "King Arthur",
+          "say": "Aha! I'm glad you are here! I am sending out various knights on an important quest. I was wondering if you too would like to take up this quest?"
+        },
+        {
+          "by": "you",
+          "say": "Tell me of this quest."
+        },
+        {
+          "by": "King Arthur",
+          "say": "Well, we recently found out that the Holy Grail has passed into RuneScape world."
+        },
+        {
+          "by": "King Arthur",
+          "say": "This is most fortuitous!"
+        },
+        {
+          "by": "King Arthur",
+          "say": "None of my knights ever did return with it last time. Now we have the opportunity to give it another go, maybe this time we will have more luck!"
+        },
+        {
+          "by": "you",
+          "say": "I'd enjoy trying that."
+        },
+        {
+          "by": "King Arthur",
+          "say": "Go speak to Merlin. He may be able to give a better clue as to where it is now you have freed him from that crystal."
+        },
+        {
+          "by": "King Arthur",
+          "say": "He has set up his workshop in the room next to the library."
+        }
       ],
       "npc": "king_arthur",
       "stage": "0"
@@ -43,44 +85,129 @@
     {
       "title": "Talk to Merlin",
       "text": "Open Merlin's workshop door, by the library on Camelot Castle's first floor. Talk to Merlin inside and pick:",
-      "options": ["Where can I find Sir Galahad?"],
+      "options": [
+        "Where can I find Sir Galahad?"
+      ],
       "after": "He suggests a holy island, and Galahad.",
       "dialogue": [
-        { "by": "you", "say": "Hello. King Arthur has sent me on a quest for the Holy Grail. He thought you could offer some assistance." },
-        { "by": "Merlin", "say": "Ah yes... the Holy Grail..." },
-        { "by": "Merlin", "say": "That is a powerful artefact indeed. Returning it here would help Camelot a lot." },
-        { "by": "Merlin", "say": "Due to its nature the Holy Grail is likely to reside in a holy place." },
-        { "by": "you", "say": "Any suggestions?" },
-        { "by": "Merlin", "say": "I believe there is a holy island somewhere not far away... I'm not entirely sure... I spent too long inside that crystal! Anyway, go and talk to someone over there." },
-        { "by": "Merlin", "say": "I suppose you could also try speaking to Sir Galahad?" },
-        { "by": "Merlin", "say": "He returned from the quest many years after everyone else. He seems to know something about it, but he can only speak about those experiences cryptically." },
-        { "by": "you", "say": "Where can I find Sir Galahad?" },
-        { "by": "Merlin", "say": "Galahad now lives a life of religious contemplation. He lives somewhere west of McGrubor's Wood I think." }
+        {
+          "by": "you",
+          "say": "Hello. King Arthur has sent me on a quest for the Holy Grail. He thought you could offer some assistance."
+        },
+        {
+          "by": "Merlin",
+          "say": "Ah yes... the Holy Grail..."
+        },
+        {
+          "by": "Merlin",
+          "say": "That is a powerful artefact indeed. Returning it here would help Camelot a lot."
+        },
+        {
+          "by": "Merlin",
+          "say": "Due to its nature the Holy Grail is likely to reside in a holy place."
+        },
+        {
+          "by": "you",
+          "say": "Any suggestions?"
+        },
+        {
+          "by": "Merlin",
+          "say": "I believe there is a holy island somewhere not far away... I'm not entirely sure... I spent too long inside that crystal! Anyway, go and talk to someone over there."
+        },
+        {
+          "by": "Merlin",
+          "say": "I suppose you could also try speaking to Sir Galahad?"
+        },
+        {
+          "by": "Merlin",
+          "say": "He returned from the quest many years after everyone else. He seems to know something about it, but he can only speak about those experiences cryptically."
+        },
+        {
+          "by": "you",
+          "say": "Where can I find Sir Galahad?"
+        },
+        {
+          "by": "Merlin",
+          "say": "Galahad now lives a life of religious contemplation. He lives somewhere west of McGrubor's Wood I think."
+        }
       ],
-      "at": [2767, 3500, 1],
+      "at": [
+        2767,
+        3500,
+        1
+      ],
       "stage": "2"
     },
     {
       "title": "Visit the High Priest of Entrana",
       "text": "Take the boat to Entrana and talk to the High Priest. A crone appears. Pick:",
-      "options": ["What are the six heads?", "What do you mean by the whistle?", "Ok, I will go searching."],
+      "options": [
+        "What are the six heads?",
+        "What do you mean by the whistle?",
+        "Ok, I will go searching."
+      ],
       "after": "Find where the six stone heads face and blow a whistle there.",
       "dialogue": [
-        { "by": "High Priest", "say": "Many greetings. Welcome to our fair island." },
-        { "by": "you", "say": "Hello, I am in search of the Holy Grail." },
-        { "by": "High Priest", "say": "The object of which you speak did once pass through holy Entrana. I know not where it is now however." },
-        { "by": "High Priest", "say": "Nor do I really care." },
-        { "by": "Crone", "say": "Did you say the Grail? You are a Grail knight, yes? Well you'd better hurry. A Fisher King is in pain." },
-        { "by": "you", "say": "Well I would, but I don't know where I am going!" },
-        { "by": "Crone", "say": "Go to where the six heads face, blow the whistle and away you go!" },
-        { "by": "you", "say": "What are the six heads?" },
-        { "by": "Crone", "say": "The six stone heads have appeared just recently in the world. They all face the point of realm crossing. Find where two of the heads face," },
-        { "by": "Crone", "say": "and you should be able to pinpoint where it is." },
-        { "by": "you", "say": "What do you mean by the whistle?" },
-        { "by": "Crone", "say": "You don't know about the whistles yet? The whistles are easy." },
-        { "by": "Crone", "say": "You will need one to get to and from the Fisher King's realm. They reside in a haunted manor house in Misthalin, though you may not perceive them unless you carry something from the realm of the Fisher King..." },
-        { "by": "you", "say": "Ok, I will go searching." },
-        { "by": "Crone", "say": "Good luck with that." }
+        {
+          "by": "High Priest",
+          "say": "Many greetings. Welcome to our fair island."
+        },
+        {
+          "by": "you",
+          "say": "Hello, I am in search of the Holy Grail."
+        },
+        {
+          "by": "High Priest",
+          "say": "The object of which you speak did once pass through holy Entrana. I know not where it is now however."
+        },
+        {
+          "by": "High Priest",
+          "say": "Nor do I really care."
+        },
+        {
+          "by": "Crone",
+          "say": "Did you say the Grail? You are a Grail knight, yes? Well you'd better hurry. A Fisher King is in pain."
+        },
+        {
+          "by": "you",
+          "say": "Well I would, but I don't know where I am going!"
+        },
+        {
+          "by": "Crone",
+          "say": "Go to where the six heads face, blow the whistle and away you go!"
+        },
+        {
+          "by": "you",
+          "say": "What are the six heads?"
+        },
+        {
+          "by": "Crone",
+          "say": "The six stone heads have appeared just recently in the world. They all face the point of realm crossing. Find where two of the heads face,"
+        },
+        {
+          "by": "Crone",
+          "say": "and you should be able to pinpoint where it is."
+        },
+        {
+          "by": "you",
+          "say": "What do you mean by the whistle?"
+        },
+        {
+          "by": "Crone",
+          "say": "You don't know about the whistles yet? The whistles are easy."
+        },
+        {
+          "by": "Crone",
+          "say": "You will need one to get to and from the Fisher King's realm. They reside in a haunted manor house in Misthalin, though you may not perceive them unless you carry something from the realm of the Fisher King..."
+        },
+        {
+          "by": "you",
+          "say": "Ok, I will go searching."
+        },
+        {
+          "by": "Crone",
+          "say": "Good luck with that."
+        }
       ],
       "npc": "high_priest_of_entrana",
       "stage": "3"
@@ -89,15 +216,33 @@
       "title": "Get the napkin from Galahad",
       "text": "Go to Galahad's house west of McGrubor's Wood, well west of Seers' Village. Talk to him and pick:",
       "warn": "This pick only appears once you have spoken to the crone.",
-      "options": ["I seek an item from the realm of the Fisher King."],
+      "options": [
+        "I seek an item from the realm of the Fisher King."
+      ],
       "after": "He lends you a Holy table napkin.",
       "dialogue": [
-        { "by": "Galahad", "say": "Welcome to my home. It's rare for me to have guests! Would you like a cup of tea? I'll just put the kettle on." },
-        { "say": "Brother Galahad hangs a kettle over the fire." },
-        { "by": "you", "say": "I seek an item from the realm of the Fisher King." },
-        { "by": "Galahad", "say": "Funny you should mention that, but when I left there I took this small cloth from the table as a keepsake." },
-        { "by": "you", "say": "I don't suppose I could borrow that? It could come in useful on my quest." },
-        { "say": "Galahad reluctantly passes you a small cloth." }
+        {
+          "by": "Galahad",
+          "say": "Welcome to my home. It's rare for me to have guests! Would you like a cup of tea? I'll just put the kettle on."
+        },
+        {
+          "say": "Brother Galahad hangs a kettle over the fire."
+        },
+        {
+          "by": "you",
+          "say": "I seek an item from the realm of the Fisher King."
+        },
+        {
+          "by": "Galahad",
+          "say": "Funny you should mention that, but when I left there I took this small cloth from the table as a keepsake."
+        },
+        {
+          "by": "you",
+          "say": "I don't suppose I could borrow that? It could come in useful on my quest."
+        },
+        {
+          "say": "Galahad reluctantly passes you a small cloth."
+        }
       ],
       "npc": "brother_galahad",
       "stage": "4"
@@ -106,25 +251,42 @@
       "title": "Collect the magic whistles",
       "text": "At Draynor Manor, climb to the top floor. Open the door of the small room: two Magic whistles appear. Pick up both.",
       "warn": "Carry the Holy table napkin, or the whistles do not appear. You need two: one to give away.",
-      "at": [3107, 3359, 2],
+      "at": [
+        3107,
+        3359,
+        2
+      ],
       "stage": "4"
     },
     {
       "title": "Blow the whistle in Karamja",
       "text": "Stand on the spot in Karamja where the six stone heads all face, and blow the Magic whistle.",
       "after": "You are taken to the realm of the Fisher King.",
-      "at": [2742, 3236, 0],
-      "stage": "4"
+      "at": [
+        2742,
+        3236,
+        0
+      ],
+      "stage": "4",
+      "warn": "Bring Excalibur, armour and food from the bank first: the Black Knight Titan waits in the realm, and Entrana made you leave them behind."
     },
     {
       "title": "Defeat the Black Knight Titan",
       "text": "The Black Knight Titan blocks the path to the castle. Talk to him and pick:",
       "warn": "Wield Excalibur. If he dies while you are not wielding it, he heals fully.",
-      "options": ["Ok, have at ye oh evil knight!"],
+      "options": [
+        "Ok, have at ye oh evil knight!"
+      ],
       "after": "Kill him. Galahad helps if you fail.",
       "dialogue": [
-        { "by": "Black Knight Titan", "say": "I am the Black Knight Titan! You must pass through me before you can continue in this realm!" },
-        { "by": "you", "say": "Ok, have at ye oh evil knight!" }
+        {
+          "by": "Black Knight Titan",
+          "say": "I am the Black Knight Titan! You must pass through me before you can continue in this realm!"
+        },
+        {
+          "by": "you",
+          "say": "Ok, have at ye oh evil knight!"
+        }
       ],
       "npc": "black_knight_titan",
       "stage": "4-7"
@@ -132,15 +294,35 @@
     {
       "title": "Get into the castle",
       "text": "Talk to the fisherman by the river and pick:",
-      "options": ["Any idea how to get into the castle?"],
+      "options": [
+        "Any idea how to get into the castle?"
+      ],
       "after": "A Grail bell appears just outside the castle.",
       "dialogue": [
-        { "by": "Fisherman", "say": "Hi! I don't get many visitors here!" },
-        { "by": "you", "say": "Any idea how to get into the castle?" },
-        { "by": "Fisherman", "say": "Why, that's easy!" },
-        { "by": "Fisherman", "say": "Just ring one of the bells outside." },
-        { "by": "you", "say": "...I didn't see any bells." },
-        { "by": "Fisherman", "say": "You must be blind then. There's ALWAYS bells there when I go to the castle." }
+        {
+          "by": "Fisherman",
+          "say": "Hi! I don't get many visitors here!"
+        },
+        {
+          "by": "you",
+          "say": "Any idea how to get into the castle?"
+        },
+        {
+          "by": "Fisherman",
+          "say": "Why, that's easy!"
+        },
+        {
+          "by": "Fisherman",
+          "say": "Just ring one of the bells outside."
+        },
+        {
+          "by": "you",
+          "say": "...I didn't see any bells."
+        },
+        {
+          "by": "Fisherman",
+          "say": "You must be blind then. There's ALWAYS bells there when I go to the castle."
+        }
       ],
       "npc": "grail_fisherman",
       "stage": "4-7"
@@ -150,65 +332,118 @@
       "text": "Pick up the Grail bell just outside the castle gate, then ring it near a Grail Maiden.",
       "after": "She takes you inside.",
       "dialogue": [
-        { "say": "Ting-a-ling-a-ling!" },
-        { "by": "Grail Maiden", "say": "Welcome to the Grail castle. You should come inside, it's cold out here." },
-        { "say": "Somehow you are now inside the castle." }
+        {
+          "say": "Ting-a-ling-a-ling!"
+        },
+        {
+          "by": "Grail Maiden",
+          "say": "Welcome to the Grail castle. You should come inside, it's cold out here."
+        },
+        {
+          "say": "Somehow you are now inside the castle."
+        }
       ],
-      "at": [2762, 4694, 0],
+      "at": [
+        2762,
+        4694,
+        0
+      ],
       "stage": "4-7"
     },
     {
       "title": "Talk to the Fisher King",
       "text": "Go up to the first floor of the castle and talk to the Fisher King. Pick:",
-      "options": ["You don't look too well."],
-      "after": "Find his son Percival. Blow the whistle to leave.",
+      "options": [
+        "You don't look too well."
+      ],
+      "after": "Find his son Percival, in the Goblin Village north of Falador. Blow the whistle to leave.",
       "dialogue": [
-        { "by": "The Fisher King", "say": "Ah! You got inside at last! You spent all that time fumbling around outside, I thought you'd never make it here." },
-        { "by": "you", "say": "You don't look too well." },
-        { "by": "The Fisher King", "say": "Nope, I don't feel so good either." },
-        { "by": "The Fisher King", "say": "I fear my life is running short... Alas, my son and heir is not here. I am waiting for my son to return to this castle." },
-        { "by": "The Fisher King", "say": "If you could find my son, that would be a great weight off my shoulders." },
-        { "by": "you", "say": "Who is your son?" },
-        { "by": "The Fisher King", "say": "He is known as Percival." },
-        { "by": "The Fisher King", "say": "I believe he is a knight of the round table." },
-        { "by": "you", "say": "I shall go and see if I can find him." }
+        {
+          "by": "The Fisher King",
+          "say": "Ah! You got inside at last! You spent all that time fumbling around outside, I thought you'd never make it here."
+        },
+        {
+          "by": "you",
+          "say": "You don't look too well."
+        },
+        {
+          "by": "The Fisher King",
+          "say": "Nope, I don't feel so good either."
+        },
+        {
+          "by": "The Fisher King",
+          "say": "I fear my life is running short... Alas, my son and heir is not here. I am waiting for my son to return to this castle."
+        },
+        {
+          "by": "The Fisher King",
+          "say": "If you could find my son, that would be a great weight off my shoulders."
+        },
+        {
+          "by": "you",
+          "say": "Who is your son?"
+        },
+        {
+          "by": "The Fisher King",
+          "say": "He is known as Percival."
+        },
+        {
+          "by": "The Fisher King",
+          "say": "I believe he is a knight of the round table."
+        },
+        {
+          "by": "you",
+          "say": "I shall go and see if I can find him."
+        }
       ],
       "npc": "fisher_king",
       "stage": "4-7"
     },
     {
-      "title": "Get a feather from King Arthur",
-      "text": "Talk to King Arthur. He gives you a Magic gold feather that points the way. Percival is in the Goblin Village, north of Falador.",
-      "warn": "Have a free inventory space, or he gives you no feather.",
-      "dialogue": [
-        { "by": "you", "say": "Hello, do you have a knight named Sir Percival?" },
-        { "by": "King Arthur", "say": "Ah yes. I remember young Percival. He rode off on a quest a couple of months ago. We are getting a bit worried, he's not back yet..." },
-        { "by": "King Arthur", "say": "He was going to try and recover the golden boots of Arkaneeses." },
-        { "by": "you", "say": "Any idea which way that would be?" },
-        { "by": "King Arthur", "say": "Not exactly. We discovered some magic golden feathers that are said to point the way to the boots..." },
-        { "by": "King Arthur", "say": "They certainly point somewhere." },
-        { "by": "King Arthur", "say": "Just blowing gently on them will supposedly show the way to go." },
-        { "say": "King Arthur gives you a feather." }
-      ],
-      "npc": "king_arthur",
-      "stage": "8"
-    },
-    {
       "title": "Free Sir Percival",
-      "text": "Find the lumpy Sacks in the Goblin Village. Right-click the Sacks and choose Open. Sir Percival climbs out. Pick:",
-      "options": ["Your father wishes to speak to you."],
+      "text": "Go straight to the Goblin Village, north of Falador, and find the lumpy Sacks. Right-click the Sacks and choose Open. Sir Percival climbs out. Pick:",
+      "options": [
+        "Your father wishes to speak to you."
+      ],
       "after": "You give him a whistle and he goes on ahead.",
       "dialogue": [
-        { "say": "You hear muffled noises from the sack. You open the sack." },
-        { "by": "Sir Percival", "say": "Wow, thank you! I could hardly breathe in there!" },
-        { "by": "you", "say": "Your father wishes to speak to you." },
-        { "by": "Sir Percival", "say": "My father? You have spoken to him recently?" },
-        { "by": "you", "say": "He is dying and wishes you to be his heir." },
-        { "by": "Sir Percival", "say": "I have been told that before." },
-        { "by": "Sir Percival", "say": "I have not been able to find that castle again though..." },
-        { "by": "you", "say": "Well, I do have the means to get us there - a magic whistle!" },
-        { "say": "You give a whistle to Sir Percival. You tell sir Percival what to do with the whistle." },
-        { "by": "Sir Percival", "say": "Ok, I will see you there then!" }
+        {
+          "say": "You hear muffled noises from the sack. You open the sack."
+        },
+        {
+          "by": "Sir Percival",
+          "say": "Wow, thank you! I could hardly breathe in there!"
+        },
+        {
+          "by": "you",
+          "say": "Your father wishes to speak to you."
+        },
+        {
+          "by": "Sir Percival",
+          "say": "My father? You have spoken to him recently?"
+        },
+        {
+          "by": "you",
+          "say": "He is dying and wishes you to be his heir."
+        },
+        {
+          "by": "Sir Percival",
+          "say": "I have been told that before."
+        },
+        {
+          "by": "Sir Percival",
+          "say": "I have not been able to find that castle again though..."
+        },
+        {
+          "by": "you",
+          "say": "Well, I do have the means to get us there - a magic whistle!"
+        },
+        {
+          "say": "You give a whistle to Sir Percival. You tell sir Percival what to do with the whistle."
+        },
+        {
+          "by": "Sir Percival",
+          "say": "Ok, I will see you there then!"
+        }
       ],
       "loc": "percy_sacks",
       "stage": "8"
@@ -216,21 +451,35 @@
     {
       "title": "Take the Holy Grail",
       "text": "Blow the whistle on the Karamja spot again. The realm is restored, with Percival as king. Take the Holy grail on the castle's second floor.",
-      "at": [2649, 4684, 2],
+      "at": [
+        2649,
+        4684,
+        2
+      ],
       "stage": "9"
     },
     {
       "title": "Return the Grail to King Arthur",
       "text": "Blow the whistle to leave, then talk to King Arthur with the Holy grail.",
       "dialogue": [
-        { "by": "King Arthur", "say": "How goes thy quest?" },
-        { "by": "you", "say": "I have retrieved the Grail!" },
-        { "by": "King Arthur", "say": "Wow! Incredible! You truly are a splendid knight!" }
+        {
+          "by": "King Arthur",
+          "say": "How goes thy quest?"
+        },
+        {
+          "by": "you",
+          "say": "I have retrieved the Grail!"
+        },
+        {
+          "by": "King Arthur",
+          "say": "Wow! Incredible! You truly are a splendid knight!"
+        }
       ],
       "npc": "king_arthur",
       "stage": "9"
     }
   ],
+  "noPrep": "The napkin, the whistles and the bell only appear once the step before them is done, and Excalibur cannot come to Entrana, so there is nothing to carry from the start.",
   "rewards": [
     "11,000 Prayer experience",
     "15,300 Defence experience"
@@ -241,7 +490,9 @@
     "The whistle only works on the spot in Karamja (to go) and anywhere in the Fisher King's realm (to come back).",
     "Defeating the Titan does not change the quest stage. He respawns like any other monster, so if you come back to the realm before freeing Percival you may have to fight him again, wielding Excalibur.",
     "Sir Percival only comes out of the sack after the Fisher King has asked you to find him.",
-    "You can only take one Holy grail, and only after giving Percival a whistle."
+    "You can only take one Holy grail, and only after giving Percival a whistle.",
+    "King Arthur offers a Magic golden feather that points to Percival, but the sack opens for anyone once the Fisher King has asked you to find his son. Go straight to the Goblin Village instead of back to Camelot.",
+    "The monks at Port Sarim only take you to Entrana without weapons or armour, so Excalibur has to wait in the bank until after you have met the crone."
   ],
   "sources": [
     "scripts/quests/quest_grail/scripts/quest_grail.rs2",

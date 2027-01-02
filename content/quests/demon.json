@@ -1,22 +1,71 @@
 {
   "id": "demon",
   "summary": "Gypsy Aris in Varrock sees a terrible future in her crystal ball: the demon Delrith is about to be summoned again in the stone circle south of the city. Only the magic sword Silverlight can stop him.",
-  "start": { "text": "Talk to Gypsy Aris in her tent in Varrock's main square and cross her palm with a coin.", "npc": "aris" },
+  "start": {
+    "text": "Talk to Gypsy Aris in her tent in Varrock's main square and cross her palm with a coin.",
+    "npc": "aris"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Be able to bring a level 27 demon to 0 hitpoints while wielding Silverlight, with dark wizards (levels 7 and 20) casting spells at you nearby"]
+    "other": [
+      "Be able to bring a level 27 demon to 0 hitpoints while wielding Silverlight, with dark wizards (levels 7 and 20) casting spells at you nearby"
+    ]
   },
   "items": [
-    { "obj": "coins", "count": 1, "note": "To pay Gypsy Aris for your fortune." },
-    { "obj": "bones", "count": 25, "note": "For Wizard Traiborn. Any monster that leaves normal bones will do; you can hand them in over several trips." },
-    { "obj": "bucket_water", "count": 1, "note": "To wash Sir Prysin's key down the drain. Fill an empty bucket at any sink, well or fountain." }
+    {
+      "obj": "coins",
+      "count": 1,
+      "note": "To pay Gypsy Aris for your fortune."
+    },
+    {
+      "obj": "bones",
+      "count": 25,
+      "note": "Collect them before you start: giant rats and zombies in the Varrock sewer, where Sir Prysin's key lands, leave them. Any monster that leaves normal bones will do, and Traiborn takes them over several trips if you are short."
+    },
+    {
+      "obj": "bucket_water",
+      "count": 1,
+      "note": "To wash Sir Prysin's key down the drain before you start. Empty buckets lie on the first floor of Varrock Palace; fill one at the palace kitchen sink."
+    }
   ],
-  "recommended": ["Food for the fight with Delrith", "Armour: the dark wizards around the stone circle attack while you fight"],
+  "recommended": [
+    "Food for the fight with Delrith",
+    "Armour: the dark wizards around the stone circle attack while you fight"
+  ],
   "enemies": [
-    { "npc": "delrith", "note": "Level 27. You can only attack him while wielding Silverlight (magic works too, as long as Silverlight is wielded). When his hitpoints reach 0 he is weakened and you must say the right incantation." }
+    {
+      "npc": "delrith",
+      "note": "Level 27. You can only attack him while wielding Silverlight (magic works too, as long as Silverlight is wielded). When his hitpoints reach 0 he is weakened and you must say the right incantation."
+    }
   ],
   "steps": [
+    {
+      "title": "Wash Sir Prysin's key into the sewer first",
+      "text": "Before the quest, fill an empty bucket at the sink in Varrock Palace's kitchen, then use the bucket of water on the drain just outside the kitchen. The key is washed down into the sewer.",
+      "list": [
+        "Empty buckets lie on the first floor of Varrock Palace.",
+        "You do not need to search the drain first, and the quest need not be started.",
+        "Pouring water does nothing if you already have this key in your inventory or bank."
+      ],
+      "prep": true,
+      "saves": "Sir Prysin's key is already in your pack when he tells you about it, so you never come back to the drain and the sewer.",
+      "loc": "questdrain",
+      "stage": "0"
+    },
+    {
+      "title": "Pick up the key and 25 bones in the sewer",
+      "text": "Climb down the manhole south-east of the palace and pick the key up off the floor beneath the drain. Then kill giant rats and zombies down here until you have 25 bones.",
+      "warn": "Pick up the key straight away: it only lies there a few minutes and anyone can take it. Drop the empty bucket to make room for the bones.",
+      "prep": true,
+      "saves": "Wizard Traiborn takes the bones the moment he asks for them, instead of sending you away to collect 25 and walk back to his tower.",
+      "at": [
+        3225,
+        9897,
+        0
+      ],
+      "stage": "0"
+    },
     {
       "title": "Have your fortune told",
       "text": "Talk to Gypsy Aris in her tent in Varrock's main square and pick:",
@@ -171,12 +220,10 @@
         "I need to find Silverlight.",
         "He's back and unfortunately I've got to deal with him.",
         "And why is this a problem?",
-        "Can you give me your key?",
-        "Where can I find Captain Rovin?",
         "Where does the wizard live?",
         "Well I'd better go key hunting."
       ],
-      "after": "Three keys open Silverlight's box.",
+      "after": "Three keys open Silverlight's box. You already have his own.",
       "dialogue": [
         {
           "by": "Sir Prysin",
@@ -244,30 +291,6 @@
         },
         {
           "by": "you",
-          "say": "Can you give me your key?"
-        },
-        {
-          "by": "Sir Prysin",
-          "say": "Um.... ah...."
-        },
-        {
-          "by": "Sir Prysin",
-          "say": "Well there's a problem there as well."
-        },
-        {
-          "by": "Sir Prysin",
-          "say": "I managed to drop the key in the drain just outside the palace kitchen. It is just inside and I can't reach it."
-        },
-        {
-          "by": "you",
-          "say": "Where can I find Captain Rovin?"
-        },
-        {
-          "by": "Sir Prysin",
-          "say": "Captain Rovin lives at the top of the guards' quarters in the north-west wing of this palace."
-        },
-        {
-          "by": "you",
           "say": "Where does the wizard live?"
         },
         {
@@ -288,7 +311,6 @@
         }
       ],
       "list": [
-        "Sir Prysin's own key fell down the drain just outside the palace kitchen.",
         "Captain Rovin, captain of the palace guard, lives at the top of the guards' quarters in the north-west wing of the palace.",
         "Wizard Traiborn lives on the first floor of the Wizards' Tower, on the island off the south coast."
       ],
@@ -296,8 +318,107 @@
       "stage": "1"
     },
     {
+      "title": "Talk to Wizard Traiborn, then again",
+      "text": "Climb to the first floor of the Wizards' Tower, south of Draynor Village, and talk to Wizard Traiborn. Pick:",
+      "options": [
+        "I need to get a key given to you by Sir Prysin.",
+        "Well, have you got any keys knocking around?",
+        "I'll get the bones for you."
+      ],
+      "after": "He needs 25 sets of bones: talk to him again straight away and he takes the ones you brought, then gives you his key.",
+      "dialogue": [
+        {
+          "by": "Traiborn",
+          "say": "Ello young thingummywut."
+        },
+        {
+          "by": "you",
+          "say": "I need to get a key given to you by Sir Prysin."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Sir Prysin? Who's that? What would I want his key for?"
+        },
+        {
+          "by": "you",
+          "say": "Well, have you got any keys knocking around?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "Now you come to mention it, yes I do have a key. It's in my special closet of valuable stuff. Now how do I get into that?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again."
+        },
+        {
+          "by": "you",
+          "say": "So do you know what ritual to use?"
+        },
+        {
+          "by": "Traiborn",
+          "say": "Let me think a second."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Yes a simple drazier style ritual should suffice. Hmm, main problem with that is I'll need 25 sets of bones. Now where am I going to get hold of something like that?"
+        },
+        {
+          "by": "you",
+          "say": "I'll get the bones for you."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Ooh that would be very good of you."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'll speak to you when I've got some bones."
+        },
+        {
+          "by": "Traiborn",
+          "say": "How are you doing finding bones?"
+        },
+        {
+          "by": "you",
+          "say": "I have some bones."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Give 'em here then."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Hurrah! That's all 25 sets of bones."
+        },
+        {
+          "say": "Traiborn places the bones in a circle on the floor."
+        },
+        {
+          "say": "Traiborn waves his arms about."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me."
+        },
+        {
+          "say": "The wizard waves his arms some more."
+        },
+        {
+          "by": "you",
+          "say": "Thank you very much."
+        },
+        {
+          "by": "Traiborn",
+          "say": "Not a problem for a friend of Sir What's-his-face."
+        }
+      ],
+      "npc": "traiborn",
+      "stage": "2"
+    },
+    {
       "title": "Get Captain Rovin's key",
-      "text": "Climb to the top of the guards' quarters in the palace's north-west wing and talk to Captain Rovin. Pick:",
+      "text": "Back in Varrock Palace, climb to the top of the guards' quarters in the north-west wing and talk to Captain Rovin. Pick:",
       "options": [
         "Yes I know, but this is important.",
         "There's a demon who wants to invade this city."
@@ -350,149 +471,11 @@
         }
       ],
       "npc": "captain_rovin",
-      "stage": "2-29"
-    },
-    {
-      "title": "Wash Sir Prysin's key into the sewer",
-      "text": "Search the drain just outside the palace kitchen, then use a bucket of water on it to wash the key down into the sewer.",
-      "dialogue": [
-        {
-          "say": "This is the drainpipe running from the kitchen sink to the sewer."
-        },
-        {
-          "say": "I can see a key just inside the drain. That must be the key Sir Prysin dropped."
-        },
-        {
-          "say": "I don't seem to be able to quite reach it. It's stuck part way down."
-        },
-        {
-          "say": "I wonder if I can dislodge it somehow and knock it down into the sewer."
-        }
-      ],
-      "list": [
-        "The key only lies there for a limited time, and anyone can pick it up. If it has gone, pour another bucket of water down the drain.",
-        "Pouring water does nothing if you already have this key in your inventory or bank."
-      ],
-      "loc": "questdrain",
-      "stage": "2-29"
-    },
-    {
-      "title": "Pick up the key from the sewer",
-      "text": "Climb down into the Varrock sewers and pick the key up off the floor beneath the drain.",
-      "at": [3225, 9897, 0],
-      "stage": "2-29"
-    },
-    {
-      "title": "Agree to collect bones for Wizard Traiborn",
-      "text": "Climb to the first floor of the Wizards' Tower, south of Draynor Village, and talk to Wizard Traiborn. Pick:",
-      "options": [
-        "I need to get a key given to you by Sir Prysin.",
-        "Well, have you got any keys knocking around?",
-        "I'll get the bones for you."
-      ],
-      "after": "He needs 25 sets of bones.",
-      "dialogue": [
-        {
-          "by": "Traiborn",
-          "say": "Ello young thingummywut."
-        },
-        {
-          "by": "you",
-          "say": "I need to get a key given to you by Sir Prysin."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Sir Prysin? Who's that? What would I want his key for?"
-        },
-        {
-          "by": "you",
-          "say": "Well, have you got any keys knocking around?"
-        },
-        {
-          "by": "Traiborn",
-          "say": "Now you come to mention it, yes I do have a key. It's in my special closet of valuable stuff. Now how do I get into that?"
-        },
-        {
-          "by": "Traiborn",
-          "say": "I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again."
-        },
-        {
-          "by": "you",
-          "say": "So do you know what ritual to use?"
-        },
-        {
-          "by": "Traiborn",
-          "say": "Let me think a second."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Yes a simple drazier style ritual should suffice. Hmm, main problem with that is I'll need 25 sets of bones. Now where am I going to get hold of something like that?"
-        },
-        {
-          "by": "you",
-          "say": "I'll get the bones for you."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Ooh that would be very good of you."
-        },
-        {
-          "by": "you",
-          "say": "Okay, I'll speak to you when I've got some bones."
-        }
-      ],
-      "npc": "traiborn",
-      "stage": "2"
-    },
-    {
-      "title": "Give Traiborn 25 bones",
-      "text": "Bring bones to Traiborn and talk to him. He takes every set you carry; you can bring them over several trips.",
-      "after": "At 25 he performs a ritual and gives you his key.",
-      "dialogue": [
-        {
-          "by": "Traiborn",
-          "say": "How are you doing finding bones?"
-        },
-        {
-          "by": "you",
-          "say": "I have some bones."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Give 'em here then."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Hurrah! That's all 25 sets of bones."
-        },
-        {
-          "say": "Traiborn places the bones in a circle on the floor."
-        },
-        {
-          "say": "Traiborn waves his arms about."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me."
-        },
-        {
-          "say": "The wizard waves his arms some more."
-        },
-        {
-          "by": "you",
-          "say": "Thank you very much."
-        },
-        {
-          "by": "Traiborn",
-          "say": "Not a problem for a friend of Sir What's-his-face."
-        }
-      ],
-      "npc": "traiborn",
-      "stage": "3-27"
+      "stage": "28"
     },
     {
       "title": "Collect Silverlight",
-      "text": "With all three keys in your inventory, talk to Sir Prysin in Varrock Palace.",
+      "text": "With all three keys in your inventory, go down to Sir Prysin in the same palace and talk to him.",
       "after": "He takes the keys and hands you Silverlight.",
       "dialogue": [
         {
@@ -539,9 +522,12 @@
       "stage": "29"
     }
   ],
-  "rewards": ["Silverlight, which you keep"],
+  "rewards": [
+    "Silverlight, which you keep"
+  ],
   "notes": [
-    "The three keys can be collected in any order, but Captain Rovin and Wizard Traiborn only offer the key options after Sir Prysin has told you who holds them.",
+    "Sir Prysin's key can be washed into the sewer and picked up before the quest starts: the drain and the key take no notice of the quest. Captain Rovin and Wizard Traiborn only offer their key options after Sir Prysin has told you who holds them.",
+    "Traiborn does not take bones on the talk where you agree to collect them, but takes every set you carry as soon as you talk to him again, so bringing all 25 makes it one visit.",
     "If you lose Traiborn's key after he has given it to you (not in your inventory or bank), he will only give it back for another 25 sets of bones.",
     "Lost Silverlight before killing Delrith? Sir Prysin gives it back for free. After the quest he sells it back for 500 coins.",
     "Dark wizards (levels 7 and 20) stand around the stone circle and cast spells at you. They hold off while you are busy choosing the incantation.",
@@ -556,6 +542,11 @@
     "scripts/areas/area_varrock/scripts/captain_rovin.rs2",
     "scripts/areas/area_draynor/scripts/traiborn.rs2",
     "scripts/skill_combat/scripts/npc/npc_combat.rs2",
-    "scripts/npc/scripts/dark_wizard.rs2"
+    "scripts/npc/scripts/dark_wizard.rs2",
+    "scripts/general_use/configs/water_sources.loc",
+    "scripts/drop tables/scripts/giant_rat.rs2",
+    "scripts/drop tables/scripts/zombie.rs2",
+    "scripts/skill_combat/configs/npc_combat.param",
+    "maps/m50_154.jm2"
   ]
 }

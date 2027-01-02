@@ -1,7 +1,10 @@
 {
   "id": "blackarmgang",
   "summary": "Long ago the Phoenix Gang stole the Shield of Arrav from the Varrock museum, and the King's reward for its return still stands. The shield has since been broken in half, one half with the Phoenix Gang and one with their rivals the Black Arm Gang, so you will need a partner who joins the other gang.",
-  "start": { "text": "There are two ways in. For the Phoenix Gang, talk to Reldo in the library of Varrock Palace. For the Black Arm Gang, talk to the Tramp at the alley west of Varrock's south entrance and ask about the alleyway.", "npc": "reldo" },
+  "start": {
+    "text": "There are two ways in. For the Phoenix Gang, talk to Reldo in the library of Varrock Palace. For the Black Arm Gang, talk to the Tramp at the alley west of Varrock's south entrance and ask about the alleyway.",
+    "npc": "reldo"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
@@ -12,14 +15,55 @@
     ]
   },
   "items": [
-    { "obj": "coins", "count": 20, "note": "Phoenix Gang route only: a bribe for Baraek." }
+    {
+      "obj": "coins",
+      "count": 20,
+      "note": "Phoenix Gang route only: a bribe for Baraek. Bring it from the start."
+    },
+    {
+      "obj": "phoenix_crossbow",
+      "count": 2,
+      "note": "Black Arm Gang route only: take them from the Phoenix weapons store before you meet Katrine, with the Key your Phoenix partner gets on joining."
+    },
+    {
+      "obj": "intelligence_report",
+      "count": 1,
+      "note": "Phoenix Gang route only: Jonny the beard drops it every time he is killed, quest or not, so kill him before you meet Straven."
+    }
   ],
-  "recommended": ["A weapon and some food for the Weaponsmaster on the Black Arm Gang route."],
+  "recommended": [
+    "A weapon and some food for the Weaponsmaster on the Black Arm Gang route."
+  ],
   "enemies": [
-    { "npc": "jonny_the_beard", "note": "Phoenix Gang route: kill him in the Blue Moon Inn for his intelligence report." },
-    { "npc": "weaponsmaster", "note": "Black Arm Gang route: he will not let anyone take a crossbow while he is within ten squares." }
+    {
+      "npc": "jonny_the_beard",
+      "note": "Phoenix Gang route: kill him in the Blue Moon Inn for his intelligence report."
+    },
+    {
+      "npc": "weaponsmaster",
+      "note": "Black Arm Gang route: he will not let anyone take a crossbow while he is within ten squares."
+    }
   ],
   "steps": [
+    {
+      "title": "Kill Jonny the beard first",
+      "text": "Before you talk to Reldo, put 20 coins in your pack for Baraek, then go to the Blue Moon Inn by Varrock's south entrance, kill Jonny the beard and pick up the Scroll he drops.",
+      "prep": true,
+      "saves": "Straven takes the report on your second word with him, so you never walk from his door to the Blue Moon Inn and back.",
+      "only": "for Phoenix Gang players",
+      "stage": "0",
+      "npc": "jonny_the_beard"
+    },
+    {
+      "title": "Take two crossbows first",
+      "text": "Before you talk to the Tramp, borrow the weapons store Key from your Phoenix Gang partner once they have joined. Go east from the south entrance, use the Key on the store's door, climb up and take two Phoenix crossbows.",
+      "prep": true,
+      "saves": "Katrine takes the crossbows on your second word with her, so you never walk from her to the weapons store and back.",
+      "only": "for Black Arm Gang players",
+      "warn": "Kill the Weaponsmaster upstairs first: while he is near, he stops you taking them. Get the Key from your Phoenix Gang partner.",
+      "stage": "0",
+      "loc": "phoenixdoor2"
+    },
     {
       "title": "Phoenix Gang: ask Reldo for a quest",
       "text": "Talk to Reldo in the library of Varrock Palace. Pick:",
@@ -151,13 +195,13 @@
       "stage": "3"
     },
     {
-      "title": "Phoenix Gang: talk to Straven",
-      "text": "Climb down the ladder in that alley and talk to Straven at the door. Pick:",
+      "title": "Phoenix Gang: talk to Straven, then again",
+      "text": "Climb down the ladder in that alley and talk to Straven at the door. Pick these. He asks for Jonny the beard's report: talk to him again straight away and hand over the Scroll you brought.",
       "options": [
         "I know who you are!",
         "I'd like to offer you my services."
       ],
-      "after": "He wants Jonny the Beard's intelligence report.",
+      "after": "You join the Phoenix Gang and get the weapons store Key.",
       "dialogue": [
         {
           "by": "you",
@@ -222,22 +266,7 @@
         {
           "by": "you",
           "say": "Ok, I'll get right on it."
-        }
-      ],
-      "npc": "straven",
-      "stage": "4"
-    },
-    {
-      "title": "Phoenix Gang: kill Jonny the beard",
-      "text": "Go to the Blue Moon Inn by Varrock's south entrance, kill Jonny the beard and pick up the Scroll he drops.",
-      "npc": "jonny_the_beard",
-      "stage": "8"
-    },
-    {
-      "title": "Phoenix Gang: join the gang",
-      "text": "Take the report back to Straven and talk to him.",
-      "after": "You join the Phoenix Gang and get the weapons store Key.",
-      "dialogue": [
+        },
         {
           "by": "Straven",
           "say": "How's your little mission going?"
@@ -278,12 +307,12 @@
         }
       ],
       "npc": "straven",
-      "stage": "8"
+      "stage": "4"
     },
     {
       "title": "Phoenix Gang: take your half of the shield",
       "text": "Go through the door into the hideout, then open and search the chest.",
-      "warn": "Keep the weapons store Key: your Black Arm partner needs it.",
+      "warn": "Keep the weapons store Key, or lend it to your Black Arm partner: they need it for the crossbows.",
       "after": "You take half of the Shield of Arrav.",
       "dialogue": [
         {
@@ -335,8 +364,8 @@
       "stage": "0"
     },
     {
-      "title": "Black Arm Gang: talk to Katrine",
-      "text": "Go down the alley into the building and talk to Katrine. Pick:",
+      "title": "Black Arm Gang: talk to Katrine, then again",
+      "text": "Go down the alley into the building and talk to Katrine. Pick these. She asks for two crossbows: talk to her again straight away and hand over the two you brought.",
       "options": [
         "I've heard you're the Black Arm Gang.",
         "I'd rather not reveal my sources.",
@@ -344,7 +373,7 @@
         "Well, you can give me a try can't you?",
         "Ok, no problem."
       ],
-      "after": "She wants two crossbows from the Phoenix weapons stash.",
+      "after": "You join the Black Arm Gang.",
       "dialogue": [
         {
           "by": "you",
@@ -417,23 +446,7 @@
         {
           "by": "Katrine",
           "say": "Great! You'll find the Phoenix gang's weapon stash just next to a temple, due east of here."
-        }
-      ],
-      "npc": "katrine",
-      "stage": "1"
-    },
-    {
-      "title": "Black Arm Gang: steal two Phoenix crossbows",
-      "text": "Go east from the south entrance to the weapons store on the south side of the road. Use the Phoenix Gang's Key on its door, climb up and take two Phoenix crossbows.",
-      "warn": "Kill the Weaponsmaster upstairs first: while he is near, he stops you taking them. Get the Key from your Phoenix Gang partner.",
-      "loc": "phoenixdoor2",
-      "stage": "2"
-    },
-    {
-      "title": "Black Arm Gang: join the gang",
-      "text": "Take both Phoenix crossbows back to Katrine and talk to her.",
-      "after": "You join the Black Arm Gang.",
-      "dialogue": [
+        },
         {
           "by": "Katrine",
           "say": "Have you got those crossbows for me yet?"
@@ -451,7 +464,7 @@
         }
       ],
       "npc": "katrine",
-      "stage": "2"
+      "stage": "1"
     },
     {
       "title": "Black Arm Gang: take your half of the shield",
@@ -555,7 +568,9 @@
       "stage": "3 (Black Arm) or 9 (Phoenix)"
     }
   ],
-  "rewards": ["600 coins"],
+  "rewards": [
+    "600 coins"
+  ],
   "notes": [
     "This quest keeps two progress values: one for the Phoenix Gang route (0 not started, 1 told about the book, 2 read the book, 3 sent to Baraek, 4 paid Baraek, 8 sent after Jonny the beard, 9 joined, 10 complete) and one for the Black Arm Gang route (0 not started, 1 sent to Katrine, 2 asked for crossbows, 3 joined, 4 complete). The stages above refer to the route named in each step.",
     "Once you join one gang the other will never take you: Straven calls Black Arm members \"Black Arm dog\", Katrine spits at Phoenix members, and the Tramp will not send a Phoenix member to Katrine.",
@@ -563,7 +578,10 @@
     "The chest and the cupboard give out a new half whenever you have none in your pack or bank and have not finished the quest, so one gang member can supply halves to several partners.",
     "Showing King Roald both halves before visiting the Curator only gets you sent to the museum.",
     "Picking up a crossbow while the Weaponsmaster is near fails even for Phoenix Gang members (\"Hey! That's Stravens'!\").",
-    "There is no experience reward."
+    "There is no experience reward.",
+    "Jonny the beard drops his report whether or not Straven has sent you, and Straven takes it the very next time you talk to him after he asks for it.",
+    "The crossbows are not tied to the quest either: anyone holding the Key can take them once the Weaponsmaster is away, and Katrine takes them on your next talk after she asks. Your Phoenix partner can also take them and hand them to you.",
+    "Neither the book nor the shield halves can be fetched ahead: the bookcase only gives the book after Reldo has told you about it, and the chest and cupboard only open to gang members."
   ],
   "sources": [
     "scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2",

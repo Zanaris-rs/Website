@@ -16,22 +16,22 @@
     {
       "obj": "red_bead",
       "count": 1,
-      "note": "Dropped by imps."
+      "note": "Dropped by imps. Get it before you start."
     },
     {
       "obj": "yellow_bead",
       "count": 1,
-      "note": "Dropped by imps."
+      "note": "Dropped by imps. Get it before you start."
     },
     {
       "obj": "black_bead",
       "count": 1,
-      "note": "Dropped by imps."
+      "note": "Dropped by imps. Get it before you start."
     },
     {
       "obj": "white_bead",
       "count": 1,
-      "note": "Dropped by imps."
+      "note": "Dropped by imps. Get it before you start."
     }
   ],
   "recommended": [
@@ -46,13 +46,53 @@
   ],
   "steps": [
     {
-      "title": "Ask Wizard Mizgog for a quest",
+      "title": "Kill imps for the beads first",
+      "text": "Before you talk to Mizgog, kill imps anywhere in the kingdom until you carry one bead of each colour.",
+      "list": [
+        "1 Red bead",
+        "1 Yellow bead",
+        "1 Black bead",
+        "1 White bead"
+      ],
+      "prep": true,
+      "saves": "Mizgog takes the beads on your second word with him, instead of sending you out after imps and back up his tower.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "South of Falador",
+          "at": [
+            3011,
+            3314,
+            0
+          ]
+        },
+        {
+          "label": "Near Edgeville",
+          "at": [
+            3078,
+            3499,
+            0
+          ]
+        },
+        {
+          "label": "North of Varrock",
+          "at": [
+            3234,
+            3506,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Talk to Wizard Mizgog, then again",
       "text": "Climb to the top floor of the Wizards' Tower and talk to Wizard Mizgog. Pick:",
+      "warn": "Carry all four beads at once, in your inventory. He takes none until you have them all.",
       "options": [
         "Give me a quest!",
         "Give me a quest please."
       ],
-      "after": "He asks you to find his four beads.",
+      "after": "He asks for his four beads: talk to him again straight away and he takes the ones you brought and gives you an Amulet of accuracy.",
       "dialogue": [
         {
           "by": "Wizard Mizgog",
@@ -93,54 +133,7 @@
         {
           "by": "you",
           "say": "I'll try."
-        }
-      ],
-      "npc": "wizard_mizgog",
-      "stage": "0"
-    },
-    {
-      "title": "Kill imps for the beads",
-      "text": "Kill imps anywhere in the kingdom until you carry one bead of each colour. The quest journal strikes out the beads you have.",
-      "list": [
-        "1 Red bead",
-        "1 Yellow bead",
-        "1 Black bead",
-        "1 White bead"
-      ],
-      "stage": "1",
-      "places": [
-        {
-          "label": "South of Falador",
-          "at": [
-            3011,
-            3314,
-            0
-          ]
         },
-        {
-          "label": "Near Edgeville",
-          "at": [
-            3078,
-            3499,
-            0
-          ]
-        },
-        {
-          "label": "North of Varrock",
-          "at": [
-            3234,
-            3506,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Return the beads",
-      "text": "Take all four beads back to Wizard Mizgog and talk to him.",
-      "warn": "Carry all four beads at once, in your inventory. He takes none until you have them all.",
-      "after": "He gives you an Amulet of accuracy.",
-      "dialogue": [
         {
           "by": "Wizard Mizgog",
           "say": "So how are you doing finding my beads?"
@@ -162,7 +155,7 @@
         }
       ],
       "npc": "wizard_mizgog",
-      "stage": "1"
+      "stage": "0"
     }
   ],
   "rewards": [
@@ -170,7 +163,7 @@
     "Amulet of accuracy"
   ],
   "notes": [
-    "Imps drop beads whether or not you have started the quest, so beads you collect early still count.",
+    "Imps drop beads whether or not you have started the quest, so beads you collect before meeting Mizgog count. His first talk only starts the quest; he takes the beads as soon as you talk to him again.",
     "The beads must be in your inventory, not your bank, when you talk to Mizgog."
   ],
   "sources": [
