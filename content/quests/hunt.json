@@ -14,21 +14,22 @@
     {
       "obj": "karamja_rum",
       "count": 1,
-      "note": "Buy it from Zambo's drinks shop on Karamja (30 coins). It cannot be carried past the customs officers, so it has to be smuggled in a banana crate."
+      "note": "Buy it from Zambo's drinks shop on Karamja (30 coins) once Frank has asked for it. It cannot be carried past the customs officers, so it has to be smuggled in a banana crate, and the crate only takes it after Frank has asked."
     },
     {
       "obj": "white_apron",
       "count": 1,
-      "note": "Sold by Thessalia's clothes shop in Varrock. You need one in your pack or worn to get a job with Wydin, and must be wearing it to enter his back room."
+      "note": "Buy it before you start, from Thessalia's clothes shop in Varrock. You need one in your pack or worn to get a job with Wydin, and must be wearing it to enter his back room."
     },
     {
       "obj": "spade",
-      "count": 1
+      "count": 1,
+      "note": "Bring it from the start, for the dig in Falador park."
     },
     {
       "obj": "coins",
       "count": 60,
-      "note": "30 coins each way for the boats between Port Sarim and Karamja, plus 30 for the rum."
+      "note": "Bring them from the start: 30 coins for the boat to Karamja and 30 for the rum. Luthas pays you 30 for the crate, which covers the boat back."
     }
   ],
   "recommended": [
@@ -41,6 +42,22 @@
     }
   ],
   "steps": [
+    {
+      "title": "Buy a white apron in Varrock and wear it",
+      "text": "Before you start, buy a white apron from Thessalia's clothes shop in Varrock and wear it.",
+      "prep": true,
+      "saves": "Wydin only hires someone who already has an apron, so without one you would walk from Port Sarim to Varrock and back in the middle of the quest.",
+      "stage": "0",
+      "npc": "thessalia"
+    },
+    {
+      "title": "Bring a spade and 60 coins",
+      "text": "Before you talk to Redbeard Frank, put a spade and at least 60 coins in your pack: 30 for the boat to Karamja and 30 for the rum. Luthas pays for the boat back.",
+      "prep": true,
+      "saves": "With the spade already in your pack you go straight from the Blue Moon Inn to Falador park, and no bank trip breaks the Karamja run.",
+      "stage": "0",
+      "npc": "redbeard_frank"
+    },
     {
       "title": "Ask Redbeard Frank about treasure",
       "text": "Talk to Redbeard Frank on the dock in Port Sarim and pick:",
@@ -200,8 +217,8 @@
     },
     {
       "title": "Get a job at Wydin's food store",
-      "text": "Talk to Wydin in his food store in Port Sarim. Pick:",
-      "warn": "Bring a white apron, in your pack or worn, or he will not hire you.",
+      "text": "Talk to Wydin in his food store in Port Sarim, wearing the white apron you brought. Pick:",
+      "warn": "Have the white apron in your pack or worn, or he will not hire you.",
       "options": [
         "Can I get a job here?"
       ],
@@ -233,7 +250,7 @@
     },
     {
       "title": "Fetch the rum from the back room",
-      "text": "Wear the white apron and go through the door to Wydin's back room. Search the crate there to find your rum.",
+      "text": "Still wearing the apron, go through the door to Wydin's back room. Search the crate there to find your rum.",
       "warn": "Wear the apron, or Wydin stops you at the door.",
       "loc": "grocerycrate",
       "stage": "1"
@@ -303,7 +320,7 @@
     },
     {
       "title": "Dig in Falador park",
-      "text": "Stand on the flower bed next to the statue of Saradomin in Falador park and dig with your spade.",
+      "text": "Stand on the flower bed next to the statue of Saradomin in Falador park and dig with the spade you brought.",
       "warn": "Make sure the Gardener is not within ten squares. If he is, he attacks you instead of letting you dig.",
       "at": [
         2999,
@@ -324,7 +341,9 @@
     "If you lose the rum after fetching it from Wydin's back room, you have to smuggle another bottle the same way.",
     "Luthas only lets you load the crate while you have a job with him. After he pays you, ask \"Will you pay me for another crate full?\" to be taken on again.",
     "A white apron also appears on the floor of Wydin's back room, but you need one already to get in, so buy one from Thessalia in Varrock first.",
-    "There is no experience reward."
+    "There is no experience reward.",
+    "The rum cannot be fetched ahead: the customs officer takes any you carry back from Karamja, and the banana crate only takes rum once Frank has asked for it. Wydin also only offers the job after Frank has asked.",
+    "Luthas pays 30 coins for the full crate, which is exactly the fare back to Port Sarim, so 60 coins at the start cover the whole trip."
   ],
   "sources": [
     "scripts/quests/quest_hunt/scripts/redbeard_frank.rs2",

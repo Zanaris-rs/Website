@@ -58,13 +58,110 @@
       "stage": "0"
     },
     {
-      "title": "Find Ernest",
-      "text": "Enter the manor by the front doors and climb to the top floor. Talk to Professor Oddenstein and pick:",
+      "title": "Collect the fish food and poison",
+      "text": "Enter the manor by the front doors. Pick up the Fish food upstairs and the Poison downstairs, then use one on the other. Take the Spade too if you need one.",
+      "list": [
+        "Fish food: first floor",
+        "Poison: ground floor",
+        "Spade: ground floor"
+      ],
+      "places": [
+        {
+          "label": "Fish food",
+          "at": [
+            3108,
+            3356,
+            1
+          ]
+        },
+        {
+          "label": "Poison",
+          "at": [
+            3097,
+            3366,
+            0
+          ]
+        },
+        {
+          "label": "Spade",
+          "at": [
+            3120,
+            3359,
+            0
+          ]
+        }
+      ],
+      "stage": "1"
+    },
+    {
+      "title": "Get the pressure gauge from the fountain",
+      "text": "Use the Poisoned fish food on the fountain in the grounds, then search the fountain for the Pressure gauge.",
+      "warn": "The front doors only open from outside. Leave the house by the back door on its east side. Poison the fish first, or they bite you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "There seems to be a pressure gauge in here..."
+        },
+        {
+          "by": "you",
+          "say": "... and a lot of dead fish."
+        }
+      ],
+      "list": [
+        "Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."
+      ],
+      "loc": "hauntedfountain",
+      "stage": "1"
+    },
+    {
+      "title": "Dig up the key and get the rubber tube",
+      "text": "Use the spade on the compost heap for a Key. Unlock the locked door on the ground floor and take the Rubber tube.",
+      "list": [
+        "Compost heap: in the grounds, to the west of the house.",
+        "The Rubber tube lies just inside the locked door."
+      ],
+      "loc": "hauntedcompostheap",
+      "stage": "1"
+    },
+    {
+      "title": "Find the way into the basement",
+      "text": "Search the bookcases on the ground floor's west wall from the east side. Go through the secret door and climb down the ladder.",
+      "loc": "hauntedbookcasel",
+      "stage": "1"
+    },
+    {
+      "title": "Solve the lever puzzle for the oil can",
+      "text": "Work the basement levers A to F, as listed, to reach the Oil can. Right-click a Lever and choose Inspect to see which way it is.",
+      "list": [
+        "Pull lever A down and lever B down.",
+        "Go through the door north into the large room and pull lever D down.",
+        "Go through the door west (into the middle room), then the door south, back into the room you arrived in.",
+        "Pull lever A up and lever B up.",
+        "Go back through the door north into the middle room, then the door west, then the door north into the north-west room.",
+        "Pull lever E down and lever F down.",
+        "Go through the door east (north middle room), then the door east again into the large room.",
+        "Pull lever C down.",
+        "Go back through the door west, then the door west again into the north-west room.",
+        "Pull lever E up.",
+        "Go through the door east, then the door south into the middle room, then the door south into the room you arrived in.",
+        "Go through the door west into the small room and pick up the Oil can.",
+        "Go back through the same door east and climb the ladder up, then climb the stairs to the top floor."
+      ],
+      "at": [
+        3092,
+        9755,
+        0
+      ],
+      "stage": "1"
+    },
+    {
+      "title": "Talk to Professor Oddenstein, then again",
+      "text": "With the Pressure gauge, Rubber tube and Oil can in your pack, climb to the top floor and talk to Professor Oddenstein. Pick:",
       "options": [
         "I'm looking for a guy called Ernest.",
         "I'm glad Veronica didn't actually get engaged to a chicken."
       ],
-      "after": "Ernest is the chicken. Either last pick works.",
+      "after": "Ernest is the chicken. Either last pick works. Once he has named the missing parts, talk to him again straight away: he takes the three you brought, Ernest is himself again and pays you 300 coins.",
       "dialogue": [
         {
           "by": "you",
@@ -133,108 +230,7 @@
         {
           "by": "Professor Oddenstein",
           "say": "I'm missing the pressure gauge and a rubber tube. They've also taken my oil can, which I'm going to need to get this thing started again."
-        }
-      ],
-      "npc": "professor_oddenstein",
-      "stage": "1"
-    },
-    {
-      "title": "Collect the fish food and poison",
-      "text": "Pick up the Fish food upstairs and the Poison downstairs, then use one on the other. Take the Spade too if you need one.",
-      "list": [
-        "Fish food: first floor",
-        "Poison: ground floor",
-        "Spade: ground floor"
-      ],
-      "places": [
-        {
-          "label": "Fish food",
-          "at": [
-            3108,
-            3356,
-            1
-          ]
         },
-        {
-          "label": "Poison",
-          "at": [
-            3097,
-            3366,
-            0
-          ]
-        },
-        {
-          "label": "Spade",
-          "at": [
-            3120,
-            3359,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Get the pressure gauge from the fountain",
-      "text": "Use the Poisoned fish food on the fountain in the grounds, then search the fountain for the Pressure gauge.",
-      "warn": "The front doors only open from outside. Leave the house by the back door on its east side. Poison the fish first, or they bite you.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "There seems to be a pressure gauge in here..."
-        },
-        {
-          "by": "you",
-          "say": "... and a lot of dead fish."
-        }
-      ],
-      "list": [
-        "Searching the fountain before poisoning the piranhas only gets you bitten (1 damage)."
-      ],
-      "loc": "hauntedfountain"
-    },
-    {
-      "title": "Dig up the key and get the rubber tube",
-      "text": "Use the spade on the compost heap for a Key. Unlock the locked door on the ground floor and take the Rubber tube.",
-      "list": [
-        "Compost heap: in the grounds, to the west of the house.",
-        "The Rubber tube lies just inside the locked door."
-      ],
-      "loc": "hauntedcompostheap"
-    },
-    {
-      "title": "Find the way into the basement",
-      "text": "Search the bookcases on the ground floor's west wall from the east side. Go through the secret door and climb down the ladder.",
-      "loc": "hauntedbookcasel"
-    },
-    {
-      "title": "Solve the lever puzzle for the oil can",
-      "text": "Work the basement levers A to F, as listed, to reach the Oil can. Right-click a Lever and choose Inspect to see which way it is.",
-      "list": [
-        "Pull lever A down and lever B down.",
-        "Go through the door north into the large room and pull lever D down.",
-        "Go through the door west (into the middle room), then the door south, back into the room you arrived in.",
-        "Pull lever A up and lever B up.",
-        "Go back through the door north into the middle room, then the door west, then the door north into the north-west room.",
-        "Pull lever E down and lever F down.",
-        "Go through the door east (north middle room), then the door east again into the large room.",
-        "Pull lever C down.",
-        "Go back through the door west, then the door west again into the north-west room.",
-        "Pull lever E up.",
-        "Go through the door east, then the door south into the middle room, then the door south into the room you arrived in.",
-        "Go through the door west into the small room and pick up the Oil can.",
-        "Go back through the same door east and climb the ladder up."
-      ],
-      "at": [
-        3092,
-        9755,
-        0
-      ]
-    },
-    {
-      "title": "Fix the machine",
-      "text": "Take the Pressure gauge, Rubber tube and Oil can to Professor Oddenstein and talk to him.",
-      "after": "Ernest is himself again and pays you 300 coins.",
-      "dialogue": [
         {
           "by": "Professor Oddenstein",
           "say": "Have you found anything yet?"
@@ -264,15 +260,16 @@
         }
       ],
       "npc": "professor_oddenstein",
-      "stage": "2"
+      "stage": "1"
     }
   ],
+  "noPrep": "Everything Professor Oddenstein needs lies in the manor and its grounds just past Veronica, so the steps collect it after you talk to her and before you climb to him.",
   "rewards": [
     "300 coins"
   ],
   "notes": [
     "The manor's front doors slam shut behind you and will not open from inside. Leave by the back door on the east side of the house.",
-    "All the parts can be collected before you talk to Professor Oddenstein, but he only takes them once he has told you what is missing. He needs all three at once.",
+    "All the parts can be collected before you talk to Professor Oddenstein: nothing in the manor checks the quest. He only takes them once he has told you what is missing, but he does so on the very next talk, so collect everything first and climb to him once.",
     "The basement levers reset to up whenever you climb the ladder out of the basement, so a mistake can be undone by leaving and starting again.",
     "The move list above is the shortest route through the doors as the scripts check them. Every door checks the same levers from both sides.",
     "Once the piranhas are dead they stay dead, so the fountain only needs poisoning once.",

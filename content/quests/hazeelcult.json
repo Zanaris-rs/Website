@@ -1,18 +1,42 @@
 {
   "id": "hazeelcult",
   "summary": "Sir Ceril Carnillean's family armour has been stolen by a strange cult that hides in the forest south of his mansion. Help him get it back, or listen to the cult's side of the story and help them bring back their master, Hazeel.",
-  "start": { "text": "Talk to Sir Ceril Carnillean in his mansion, due west of Ardougne Zoo.", "npc": "sir_ceril_carnillean" },
+  "start": {
+    "text": "Talk to Sir Ceril Carnillean in his mansion, due west of Ardougne Zoo.",
+    "npc": "sir_ceril_carnillean"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["If you side with the Carnilleans you must fight through the cult's hideout and defeat Alomone (level 13)."]
+    "other": [
+      "If you side with the Carnilleans you must fight through the cult's hideout and defeat Alomone (level 13)."
+    ]
   },
   "items": [],
-  "recommended": ["A weapon and some armour if you side with the Carnilleans: the cultists (level 13) attack you in their hideout"],
+  "recommended": [
+    "A weapon and some armour if you side with the Carnilleans: the cultists (level 13) attack you in their hideout"
+  ],
   "enemies": [
-    { "npc": "alomone_hazeel_cultist", "note": "Carnillean side only. Level 13. He drops Ceril's armour." }
+    {
+      "npc": "alomone_hazeel_cultist",
+      "note": "Carnillean side only. Level 13. He drops Ceril's armour."
+    }
   ],
   "steps": [
+    {
+      "title": "Take the rusty key from the kitchen crate",
+      "text": "Before you talk to Sir Ceril, go down to the kitchen in his mansion's basement and search the crate for an old rusty key. Only the cult side uses it, but nothing stops you carrying it.",
+      "prep": true,
+      "saves": "If you join the cult, the chest holding the Scroll of Hazeel opens as soon as Alomone sends you for it, instead of costing another trip down to the kitchen.",
+      "only": "if you will join the cult",
+      "stage": "0",
+      "dialogue": [
+        {
+          "say": "You search the crate. Under various food package you find an old rusty key."
+        }
+      ],
+      "loc": "carnilleancrate"
+    },
     {
       "title": "Talk to Sir Ceril",
       "text": "Talk to Sir Ceril Carnillean in his mansion west of Ardougne Zoo. Pick:",
@@ -93,6 +117,37 @@
       ],
       "npc": "sir_ceril_carnillean",
       "stage": "0"
+    },
+    {
+      "title": "Set the sewer valves",
+      "text": "On your way to the cave, set the five sewer valves in the forest south of the mansion, west to east. Right-click the Sewer valve and choose Turn-right for all but the third. Both sides need this.",
+      "after": "The raft will now carry you all the way to the hideout. If any valve is wrong, it stops at an island.",
+      "dialogue": [
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the left. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        },
+        {
+          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
+        }
+      ],
+      "list": [
+        "Valve 1 (westernmost): Turn-right",
+        "Valve 2: Turn-right",
+        "Valve 3: Turn-left",
+        "Valve 4: Turn-right",
+        "Valve 5 (easternmost): Turn-right"
+      ],
+      "loc": "sewervalve1",
+      "stage": "2"
     },
     {
       "title": "Find Clivet",
@@ -205,31 +260,6 @@
       ],
       "npc": "clivet_hazeel_cultist",
       "stage": "3"
-    },
-    {
-      "title": "Carnillean side: set the sewer valves",
-      "text": "Set the five sewer valves in the forest south of the mansion, west to east. Right-click the Sewer valve and choose Turn-right for all but the third.",
-      "after": "If any valve is wrong, the raft stops at an island.",
-      "dialogue": [
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the left. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        }
-      ],
-      "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
-      "loc": "sewervalve1",
-      "stage": "4"
     },
     {
       "title": "Carnillean side: defeat Alomone",
@@ -523,7 +553,7 @@
     },
     {
       "title": "Cult side: report to Clivet",
-      "text": "Talk to Clivet in the cave for the Mark of Hazeel. Then set the valves: Right-click the Sewer valve and choose Turn-right for all but the third.",
+      "text": "Talk to Clivet in the cave for the Mark of Hazeel. The valves are already set, so the raft is ready.",
       "dialogue": [
         {
           "by": "you",
@@ -564,24 +594,8 @@
         {
           "by": "Clivet",
           "say": "When you solve the sequence you may enter our hideout where our leader, Alomone, awaits you."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the left. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
-        },
-        {
-          "say": "You turn the large metal valve to the right. Beneath your feet you can hear the sudden sound of rushing water from the sewer."
         }
       ],
-      "list": ["Valve 1 (westernmost): Turn-right", "Valve 2: Turn-right", "Valve 3: Turn-left", "Valve 4: Turn-right", "Valve 5 (easternmost): Turn-right"],
       "npc": "clivet_hazeel_cultist",
       "stage": "5"
     },
@@ -626,19 +640,8 @@
       "stage": "5"
     },
     {
-      "title": "Cult side: find the rusty key",
-      "text": "Go back to the basement kitchen of the mansion and search the crate for an old rusty key.",
-      "dialogue": [
-        {
-          "say": "You search the crate. Under various food package you find an old rusty key."
-        }
-      ],
-      "loc": "carnilleancrate",
-      "stage": "6"
-    },
-    {
       "title": "Cult side: find the Scroll of Hazeel",
-      "text": "On the first floor, knock at the wall beside the bookcase in the cupboard room. Climb the ladder behind it, use the key on the chest, then search it.",
+      "text": "On the first floor, knock at the wall beside the bookcase in the cupboard room. Climb the ladder behind it, use the rusty key you brought on the chest, then search it.",
       "dialogue": [
         {
           "say": "Inside the chest you find the Scroll of Hazeel."
@@ -770,7 +773,9 @@
     "The cupboard only gives the evidence once you have returned the armour, and the ending only plays out if Sir Ceril and Jones are both standing close to you when you search it.",
     "On the cult side, if you lose the poison, Clivet gives you more. The secret wall only opens for cult members who have spoken to Alomone.",
     "Lost something? On the Carnillean side Alomone drops the armour again if you kill him. On the cult side the crate gives another key and the chest another scroll.",
-    "Once the quest is over, the family and their guard are rude to you if you sided with the cult, and the cultists attack you if you sided with the family."
+    "Once the quest is over, the family and their guard are rude to you if you sided with the cult, and the cultists attack you if you sided with the family.",
+    "The kitchen crate and the sewer valves have no quest checks: the key can be taken before the quest starts, and the valves stay as you leave them, so setting them on your first walk to the cave means the raft is ready whichever side you choose.",
+    "The secret wall is the one thing that waits: it only opens for cult members who have spoken to Alomone."
   ],
   "sources": [
     "scripts/quests/quest_hazeelcult/scripts/quest_hazeelcult.rs2",

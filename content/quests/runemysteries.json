@@ -1,14 +1,19 @@
 {
   "id": "runemysteries",
   "summary": "The Duke of Lumbridge has found a strange, mystical talisman and wants it taken to the head wizard at the Wizards' Tower. It turns out to be the key to a secret lost when the old tower burned.",
-  "start": { "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle.", "npc": "duke_of_lumbridge" },
+  "start": {
+    "text": "Talk to Duke Horacio on the first floor of Lumbridge Castle.",
+    "npc": "duke_of_lumbridge"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [],
-  "recommended": ["An empty inventory slot for each item you are handed (talisman, package, notes)"],
+  "recommended": [
+    "An empty inventory slot for each item you are handed (talisman, package, notes)"
+  ],
   "enemies": [],
   "steps": [
     {
@@ -57,13 +62,14 @@
     },
     {
       "title": "Give the talisman to Sedridor",
-      "text": "Go south-west to the Wizards' Tower and climb down to the cellar. Talk to Sedridor and pick:",
+      "text": "Go south-west to the Wizards' Tower and climb down to the cellar. Talk to Sedridor and pick these. He takes the talisman and goes straight on to ask you to carry his research to Aubury in Varrock.",
       "warn": "Bring the Air talisman. Without it he sends you away to find it.",
       "options": [
         "I'm looking for the head wizard.",
-        "Ok, here you are."
+        "Ok, here you are.",
+        "Yes, certainly."
       ],
-      "after": "You hand over the talisman.",
+      "after": "He gives you a Research package.",
       "dialogue": [
         {
           "by": "Sedridor",
@@ -91,19 +97,7 @@
         },
         {
           "say": "You hand the Talisman to the wizard."
-        }
-      ],
-      "npc": "head_wizard",
-      "stage": "1"
-    },
-    {
-      "title": "Agree to carry the research package",
-      "text": "Sedridor goes straight on to ask you to take his research to Aubury's rune shop in Varrock. Pick:",
-      "options": [
-        "Yes, certainly."
-      ],
-      "after": "He gives you a Research package.",
-      "dialogue": [
+        },
         {
           "by": "Sedridor",
           "say": "Wow! This is... incredible!"
@@ -161,12 +155,11 @@
         }
       ],
       "npc": "head_wizard",
-      "stage": "2"
+      "stage": "1"
     },
     {
-      "title": "Deliver the package to Aubury",
-      "text": "Go to Aubury's rune shop in south-east Varrock and use the Research package on him.",
-      "after": "He asks you to talk to him again in a moment.",
+      "title": "Hand Aubury the package, then talk again",
+      "text": "Go to Aubury's rune shop in south-east Varrock and use the Research package on him. He asks for a moment: talk to him again straight away and he gives you his Research notes.",
       "dialogue": [
         {
           "by": "you",
@@ -182,15 +175,7 @@
         {
           "by": "Aubury",
           "say": "This... is incredible. Please, give me a few moments to quickly look over this, and then talk to me again."
-        }
-      ],
-      "npc": "aubury",
-      "stage": "3"
-    },
-    {
-      "title": "Collect Aubury's notes",
-      "text": "Talk to Aubury again. He gives you his Research notes for the head wizard.",
-      "dialogue": [
+        },
         {
           "by": "Aubury",
           "say": "My gratitude to you adventurer for bringing me these research notes. I notice that you brought the head wizard a special talisman that was the key to our finally unlocking the puzzle."
@@ -208,7 +193,7 @@
         }
       ],
       "npc": "aubury",
-      "stage": "4"
+      "stage": "3"
     },
     {
       "title": "Return the notes to Sedridor",
@@ -335,6 +320,7 @@
       "stage": "5"
     }
   ],
+  "noPrep": "Everything the quest needs is handed to you by the people in it: the talisman, the package and the notes.",
   "rewards": [
     "Air talisman",
     "Sedridor and Aubury will teleport you to the Rune Essence mine (ask them, or use Teleport on them); Wizard Distentor at the Magicians' Guild, Wizard Cromperty in East Ardougne and Brimstail in the Tree Gnome Stronghold will too",
@@ -343,7 +329,8 @@
   "notes": [
     "The quest gives no experience.",
     "If you lose the Air talisman before handing it over, Duke Horacio gives you another. If you lose the Research package, Sedridor teleports it back to you. If you lose the Research notes, Aubury has duplicates.",
-    "Sedridor asks for the notes from your inventory; if they are only in your bank he sends you to fetch them."
+    "Sedridor asks for the notes from your inventory; if they are only in your bank he sends you to fetch them.",
+    "Aubury asks for a moment to read the package but gives you the notes the very next time you talk to him, so there is no need to wait or walk away."
   ],
   "sources": [
     "scripts/quests/quest_runemysteries/scripts/quest_runemysteries.rs2",

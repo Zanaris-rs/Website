@@ -1,27 +1,116 @@
 {
   "id": "arthur",
   "summary": "Merlin has been trapped inside a giant magical crystal. King Arthur will make you a Knight of the Round Table if you can set him free.",
-  "start": { "text": "Talk to King Arthur in Camelot Castle, north-west of Catherby.", "npc": "king_arthur" },
+  "start": {
+    "text": "Talk to King Arthur in Camelot Castle, north-west of Catherby.",
+    "npc": "king_arthur"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Must be able to defeat Sir Mordred (level 39)."]
+    "other": [
+      "Must be able to defeat Sir Mordred (level 39)."
+    ]
   },
   "items": [
-    { "obj": "bread", "count": 1, "note": "For a test set by the Lady of the Lake." },
-    { "obj": "insect_repellent", "count": 1, "note": "One lies in a house in Catherby. Needed to get wax from a beehive." },
-    { "obj": "bucket_empty", "count": 1, "note": "To carry the wax. Must be empty." },
-    { "obj": "tinderbox", "count": 1, "note": "To light the black candle." },
-    { "obj": "bat_bones", "count": 1, "note": "Dropped by Giant bats." }
+    {
+      "obj": "bread",
+      "count": 1,
+      "note": "Bring it before you start, for a test set by the Lady of the Lake."
+    },
+    {
+      "obj": "insect_repellent",
+      "count": 1,
+      "note": "Pick it up before you start: it lies in the house just north of the candle shop in Catherby. Needed to get wax from a beehive."
+    },
+    {
+      "obj": "bucket_empty",
+      "count": 1,
+      "note": "To carry the wax. Must be empty. Arhein in Catherby sells them, and one lies on the ground just east of the beehives."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "To light the black candle. Bring it before you start; Arhein in Catherby sells them."
+    },
+    {
+      "obj": "bat_bones",
+      "count": 1,
+      "note": "Dropped by Giant bats. Get them before you start: some fly just south of the beehives, by Keep Le Faye."
+    }
   ],
   "recommended": [
     "Armour and food for the fight with Sir Mordred and the renegade knights in his fortress",
     "The magic words are on an altar in the Wilderness, so take nothing you cannot afford to lose"
   ],
   "enemies": [
-    { "npc": "sir_mordred", "note": "Level 39. When you beat him, Morgan Le Faye appears and begs you to spare him." }
+    {
+      "npc": "sir_mordred",
+      "note": "Level 39. When you beat him, Morgan Le Faye appears and begs you to spare him."
+    }
   ],
   "steps": [
+    {
+      "title": "Bring bread, a tinderbox and a bucket",
+      "text": "Before you start, take a loaf of bread from the bank. Buy a tinderbox and an empty bucket from Arhein's store on the Catherby docks if you have none; an empty bucket also lies on the ground just east of the beehives.",
+      "prep": true,
+      "saves": "The beggar gets his bread on the spot and the candle is lit at the stones, with no trip to a bank or shop in the middle of the quest.",
+      "stage": "0",
+      "at": [
+        2800,
+        3439,
+        0
+      ]
+    },
+    {
+      "title": "Fill a bucket with wax",
+      "text": "Pick up the Insect repellent in the house just north of the candle shop. Go to the beehives west of Catherby, use the repellent on a hive, then your empty bucket.",
+      "prep": true,
+      "saves": "The Candle maker trades you a black candle on your second word with him, instead of a trip to the bees and back after the fortress.",
+      "warn": "Use the repellent first, or the bees sting you.",
+      "after": "You get a Bucket of wax.",
+      "dialogue": [
+        {
+          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
+        },
+        {
+          "say": "You try to get some wax from the beehive."
+        },
+        {
+          "say": "You get some wax from the hive."
+        },
+        {
+          "say": "The bees fly back to the hive as the repellent wears off."
+        }
+      ],
+      "stage": "0",
+      "places": [
+        {
+          "label": "Beehives",
+          "loc": "merlin_beehive"
+        },
+        {
+          "label": "Insect repellent",
+          "at": [
+            2807,
+            3450,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Get bat bones",
+      "text": "Kill a Giant bat just south of the beehives, by Keep Le Faye, and pick up its Bat bones. Then go north to Camelot.",
+      "prep": true,
+      "saves": "Thrantax can be summoned as soon as you have the candle, the words and Excalibur, with no bat hunt after the fortress.",
+      "stage": "0",
+      "at": [
+        2759,
+        3401,
+        0
+      ]
+    },
     {
       "title": "Talk to King Arthur",
       "text": "Talk to King Arthur in Camelot Castle. Pick:",
@@ -350,12 +439,12 @@
       "stage": "3"
     },
     {
-      "title": "Ask for a black candle",
-      "text": "Talk to the Candle maker in Catherby and pick:",
+      "title": "Ask the Candle maker for a black candle, then again",
+      "text": "Hide in the empty crate in the fortress to be shipped back to the candle shop. Talk to the Candle maker and pick the option below. He wants a bucket full of wax: talk to him again straight away and hand over yours.",
       "options": [
         "Have you got any black candles?"
       ],
-      "after": "He wants a bucket full of wax.",
+      "after": "He gives you a Black candle.",
       "dialogue": [
         {
           "by": "Candle maker",
@@ -392,54 +481,7 @@
         {
           "by": "Candle maker",
           "say": "IF you can bring me a bucket FULL of wax."
-        }
-      ],
-      "list": [
-        "Have you got any black candles?"
-      ],
-      "npc": "candle_maker",
-      "stage": "4"
-    },
-    {
-      "title": "Fill a bucket with wax",
-      "text": "Pick up the Insect repellent in the house north of the candle shop. Go to the beehives west of Catherby, use the repellent on a hive, then your empty bucket.",
-      "warn": "Use the repellent first, or the bees sting you.",
-      "after": "You get a Bucket of wax.",
-      "dialogue": [
-        {
-          "say": "You pour insect repellent on the beehive. You see bees leaving the hive."
         },
-        {
-          "say": "You try to get some wax from the beehive."
-        },
-        {
-          "say": "You get some wax from the hive."
-        },
-        {
-          "say": "The bees fly back to the hive as the repellent wears off."
-        }
-      ],
-      "stage": "4",
-      "places": [
-        {
-          "label": "Beehives",
-          "loc": "merlin_beehive"
-        },
-        {
-          "label": "Insect repellent",
-          "at": [
-            2807,
-            3450,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Trade the wax for a candle",
-      "text": "Take the Bucket of wax back to the Candle maker and talk to him.",
-      "after": "He gives you a Black candle.",
-      "dialogue": [
         {
           "by": "Candle maker",
           "say": "Have you got any wax yet?"
@@ -452,31 +494,15 @@
           "say": "You exchange the wax with the candle maker for a black candle."
         }
       ],
+      "list": [
+        "Have you got any black candles?"
+      ],
       "npc": "candle_maker",
       "stage": "4"
     },
     {
-      "title": "Get bat bones",
-      "text": "Kill a Giant bat and pick up its Bat bones. Some fly by Keep Le Faye, south-west of Catherby.",
-      "npc": "bat",
-      "stage": "4"
-    },
-    {
-      "title": "Read the magic words",
-      "text": "Go to the chaos altar in the Wilderness north of Varrock. Right-click the Chaos altar and choose Check.",
-      "after": "You learn the words of binding.",
-      "warn": "The altar is in the Wilderness, where other players can attack you. Take nothing you cannot afford to lose.",
-      "dialogue": [
-        {
-          "say": "You find a small inscription at the bottom of the altar. It reads: 'Snarthon Candtrick Termanto'."
-        }
-      ],
-      "loc": "thrantaxaltar",
-      "stage": "4"
-    },
-    {
       "title": "Ask for Excalibur",
-      "text": "Talk to the Lady of the Lake at Taverley and pick:",
+      "text": "Go to Taverley and talk to the Lady of the Lake. Pick:",
       "options": [
         "I seek the sword Excalibur."
       ],
@@ -528,7 +554,7 @@
     {
       "title": "Feed the beggar",
       "text": "Go to the jeweller's shop in Port Sarim and open its door. A Beggar appears. Pick:",
-      "warn": "Have a loaf of bread with you before you open the door.",
+      "warn": "Have the loaf of bread you brought with you before you open the door.",
       "options": [
         "Yes certainly."
       ],
@@ -569,6 +595,19 @@
         "Yes certainly."
       ],
       "loc": "jewellersdoor",
+      "stage": "4"
+    },
+    {
+      "title": "Read the magic words",
+      "text": "From Port Sarim, go to the chaos altar in the Wilderness north of Varrock. Right-click the Chaos altar and choose Check. Then head back to Camelot.",
+      "after": "You learn the words of binding.",
+      "warn": "The altar is in the Wilderness, where other players can attack you. Take nothing you cannot afford to lose.",
+      "dialogue": [
+        {
+          "say": "You find a small inscription at the bottom of the altar. It reads: 'Snarthon Candtrick Termanto'."
+        }
+      ],
+      "loc": "thrantaxaltar",
       "stage": "4"
     },
     {
@@ -684,7 +723,9 @@
     "To leave the fortress, hide in the empty crate inside it to be shipped back to Catherby.",
     "If you had no bread for the beggar, or said no, he stays outside the jeweller's shop when you open its door again. Talk to him with bread and pick \"Yes, here you go.\"",
     "Dropping the bat bones on the star does nothing until you have read the words on the chaos altar.",
-    "If you lose Excalibur after the quest, the Lady of the Lake will give you another for 500 coins."
+    "If you lose Excalibur after the quest, the Lady of the Lake will give you another for 500 coins.",
+    "The beehives and the Giant bats do not care about the quest, so the Bucket of wax and the Bat bones can be got before you talk to King Arthur. The Candle maker takes wax you already carry the next time you talk to him after asking for a black candle.",
+    "Once Morgan Le Faye has told you what you need, the Lady of the Lake, the beggar and the chaos altar can be done in any order. From Catherby, Taverley then Port Sarim then the altar north of Varrock is the shortest walk."
   ],
   "sources": [
     "scripts/quests/quest_arthur/scripts/quest_arthur.rs2",

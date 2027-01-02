@@ -1,16 +1,28 @@
 {
   "id": "junglepotion",
   "summary": "The people of Tai Bwo Wannai have fled into the jungle in fear. Trufitus Shakaya needs five rare jungle herbs to brew a potion that will let him commune with the gods and learn his people's fate.",
-  "start": { "text": "Talk to Trufitus Shakaya in the main hut of Tai Bwo Wannai village on Karamja.", "npc": "trufitus" },
+  "start": {
+    "text": "Talk to Trufitus Shakaya in the main hut of Tai Bwo Wannai village on Karamja.",
+    "npc": "trufitus"
+  },
   "requirements": {
     "skills": [
-      { "skill": "herblore", "level": 3, "note": "To clean (identify) each herb before handing it over. Boosts count." }
+      {
+        "skill": "herblore",
+        "level": 3,
+        "note": "To clean (identify) each herb before handing it over. Boosts count."
+      }
     ],
-    "quests": ["druid"],
+    "quests": [
+      "druid"
+    ],
     "other": []
   },
   "items": [],
-  "recommended": ["Food and some armour for the caves under the northern cliffs", "A free inventory space for each herb"],
+  "recommended": [
+    "Food and some armour for the caves under the northern cliffs",
+    "A free inventory space for each herb"
+  ],
   "enemies": [],
   "steps": [
     {
@@ -295,7 +307,10 @@
       "stage": "9-10"
     }
   ],
-  "rewards": ["775 Herblore experience"],
+  "noPrep": "Each herb spot gives nothing until Trufitus has asked for that herb, so the herbs can only be picked one at a time as he sends you.",
+  "rewards": [
+    "775 Herblore experience"
+  ],
   "notes": [
     "The herbs have to be collected one at a time, in the order above. Each search spot gives nothing until Trufitus has asked you for that herb.",
     "Trufitus will not take a herb you did not pick yourself while he was waiting for it (\"did you pick it yourself?\"), and will not take one that has not been cleaned.",

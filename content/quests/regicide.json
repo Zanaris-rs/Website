@@ -41,27 +41,27 @@
     {
       "obj": "limestone",
       "count": 1,
-      "note": "Mined from limestone rocks (level 10 Mining)."
+      "note": "Mined from limestone rocks (level 10 Mining). Bring it before you start."
     },
     {
       "obj": "pestle_and_mortar",
       "count": 1,
-      "note": "To grind the quicklime and the sulphur."
+      "note": "To grind the quicklime and the sulphur. Bring it before you start."
     },
     {
       "obj": "pot_empty",
       "count": 1,
-      "note": "To hold the quicklime dust. Without one you burn yourself and lose the quicklime. The Quartermaster in Tyras's camp sells them."
+      "note": "To hold the quicklime dust. Without one you burn yourself and lose the quicklime. Bring one; the Quartermaster in Tyras's camp also sells them."
     },
     {
       "obj": "coal",
       "count": 20,
-      "note": "Fuel for the still. The chemist only says \"plenty of coal\"; bring a good stack, because the heat falls quickly and a failed run costs the coal you put in."
+      "note": "Fuel for the still. Take it from a bank on your way to Rimmington rather than carrying it through Isafdar. The chemist only says \"plenty of coal\"; bring a good stack, because the heat falls quickly and a failed run costs the coal you put in."
     },
     {
       "obj": "ball_of_wool",
       "count": 4,
-      "note": "Woven into cloth for the fuse."
+      "note": "Woven into cloth for the fuse. Bring four before you start and weave them on your first visit to Lord Iorwerth's camp."
     },
     {
       "obj": "leather_gloves",
@@ -71,7 +71,12 @@
     {
       "obj": "tinderbox",
       "count": 1,
-      "note": "With logs, to cook the rabbit for the catapult guard. The Quartermaster sells tinderboxes."
+      "note": "With logs, to cook a rabbit for the catapult guard. Bring both before you start; the Quartermaster also sells tinderboxes."
+    },
+    {
+      "obj": "logs",
+      "count": 1,
+      "note": "To make a fire for cooking the rabbit. Bring them before you start."
     }
   ],
   "recommended": [
@@ -94,6 +99,19 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring the fire bomb kit",
+      "text": "Before you go to King Lathas, pack a limestone, a pestle and mortar, an empty pot, four balls of wool, leather gloves, a tinderbox and some logs. Leave the coal in the bank: you pass one on the way to the still.",
+      "prep": true,
+      "saves": "The Arandar pass will not let you back into Isafdar from the north until Tyras is dead, so anything forgotten would cost another crossing of the Underground Pass.",
+      "stage": "0",
+      "npc": "kinglathas",
+      "at": [
+        2578,
+        3293,
+        1
+      ]
+    },
     {
       "title": "Receive the King's summons",
       "text": "Finish Underground Pass, then log in and wait. A King's messenger finds you within about 12 minutes and hands you the King's summons.",
@@ -256,6 +274,18 @@
       "stage": "3"
     },
     {
+      "title": "Take a barrel, weave the cloth and cook a rabbit",
+      "text": "While you are in Lord Iorwerth's camp, pick up one of the empty barrels lying there and use your four balls of wool on the loom for a strip of cloth. Kill a rabbit in the woods nearby and cook it.",
+      "after": "The cloth is the fuse and the rabbit is for the catapult guard, both needed much later.",
+      "loc": "regicide_loom",
+      "at": [
+        2198,
+        3249,
+        0
+      ],
+      "stage": "4"
+    },
+    {
       "title": "Prove yourself to the tracker",
       "text": "Talk to the Elf Tracker at Tyras's old camp, over the river to the south-east. He wants proof, so fetch Lord Iorwerth's pendant and show him.",
       "after": "He sends you to search the west end of the camp.",
@@ -360,6 +390,17 @@
       "stage": "4"
     },
     {
+      "title": "Fill the barrel with tar and take sulphur",
+      "text": "In the swamp just south of the old camp, use your empty barrel on the Tar. Take some Sulphur nearby and grind it with your pestle and mortar.",
+      "loc": "regicide_tar_collection",
+      "at": [
+        2263,
+        3127,
+        0
+      ],
+      "stage": "6"
+    },
+    {
       "title": "Find the tracks",
       "text": "Click the Tracks at the west end of the old camp to follow them. They vanish into thick woods, so go back and tell the tracker.",
       "after": "He tells you what signs to look for.",
@@ -398,7 +439,7 @@
     },
     {
       "title": "Enter Tyras's camp",
-      "text": "Squeeze through the dense forest on the north side of Tyras's camp. The King's tent is guarded. Pick up one of the empty barrels lying about.",
+      "text": "Squeeze through the dense forest on the north side of Tyras's camp. The King's tent is guarded.",
       "dialogue": [
         {
           "by": "Tyras guard",
@@ -481,20 +522,9 @@
       "stage": "10"
     },
     {
-      "title": "Collect coal tar and sulphur",
-      "text": "In the swamp south-east of Tyras's camp, use an empty barrel on the Tar. Take some Sulphur nearby and grind it with your pestle and mortar.",
-      "loc": "regicide_tar_collection",
-      "at": [
-        2263,
-        3127,
-        0
-      ],
-      "stage": "11"
-    },
-    {
       "title": "Make quicklime",
-      "text": "Use limestone on a furnace, such as the one in Tyras's camp, then grind the quicklime with your pestle and mortar.",
-      "warn": "Wear gloves, or the hot quicklime burns you. Carry an empty pot when you grind it, or you burn yourself and lose the quicklime.",
+      "text": "Use the limestone on a furnace, such as the one in Tyras's camp or any on your way to Rimmington, then grind the quicklime with your pestle and mortar.",
+      "warn": "The furnace will not take the limestone until Lord Iorwerth has given you the book. Wear gloves, or the hot quicklime burns you. Carry the empty pot when you grind it, or you lose the quicklime.",
       "loc": "regicide_furnace",
       "at": [
         2193,
@@ -504,95 +534,15 @@
       "stage": "11"
     },
     {
-      "title": "Ask the chemist about the formula",
-      "text": "Take the book to the chemist in Rimmington. He lends you his old still and explains the recipe. Pick any of:",
-      "options": [
-        "What is and how do I make naphtha?",
-        "What's quicklime?",
-        "What's brimstone?"
-      ],
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Good day. I was hoping you could help me with a formula I found in a book."
-        },
-        {
-          "by": "Chemist",
-          "say": "A formula, you say? Let me see that!"
-        },
-        {
-          "say": "The chemist takes the book and starts leafing through the pages."
-        },
-        {
-          "by": "Chemist",
-          "say": "Yes... yessss... Well, I guess you'll be wanting to use the old still."
-        },
-        {
-          "by": "you",
-          "say": "Huh?"
-        },
-        {
-          "by": "Chemist",
-          "say": "Well, you're going to need Naphtha, quicklime and brimstone."
-        },
-        {
-          "by": "you",
-          "say": "What is and how do I make naphtha?"
-        },
-        {
-          "by": "Chemist",
-          "say": "Well, to make naphtha you're going to need to distil tar of some kind. You can use my still outside, but it's not been used in a long time."
-        },
-        {
-          "by": "you",
-          "say": "How do I use it?"
-        },
-        {
-          "by": "Chemist",
-          "say": "It's quite simple really. You have to get the still heat up very high to make this fuel. But if it gets too hot it will burn out and you will have to start over."
-        },
-        {
-          "by": "Chemist",
-          "say": "You must also watch the pressure, if it gets too high you will also have to start over. There are valves to control pressure and tar flow. These will also affect the heat of the still."
-        },
-        {
-          "by": "you",
-          "say": "Is that all?"
-        },
-        {
-          "by": "Chemist",
-          "say": "You'll also need plenty of coal to keep the still hot."
-        },
-        {
-          "by": "you",
-          "say": "What's quicklime?"
-        },
-        {
-          "by": "Chemist",
-          "say": "Quicklime is usually made by the thermal decomposition of limestone. When it gets really hot it glows like the sun. It's also extremely caustic."
-        },
-        {
-          "by": "you",
-          "say": "What's brimstone?"
-        },
-        {
-          "by": "Chemist",
-          "say": "I've never seen it in the quantities this formula talks of but it's a yellow powdery formation. Much more than that I don't know."
-        }
-      ],
-      "npc": "chemist",
-      "at": [
-        2934,
-        3210,
-        0
-      ],
-      "stage": "11"
-    },
-    {
       "title": "Distil the naphtha",
-      "text": "Use the coal tar on the still outside. Open the tar flow fully, set the pressure valve to middle, and feed coal to hold the heat in the green.",
+      "text": "Leave by the Arandar pass in the far north-east, taking about 20 coal from a bank on the way. Use the coal tar on the still outside the chemist's house in Rimmington.",
       "warn": "If the pressure or the heat goes off the top of its gauge, the still resets and you need fresh tar.",
       "after": "Close the window when done: the barrel fills with naphtha.",
+      "list": [
+        "Open the tar flow fully.",
+        "Set the pressure valve to middle.",
+        "Feed coal to hold the heat in the green."
+      ],
       "loc": "regicide_fractionalizing_still",
       "at": [
         2927,
@@ -602,25 +552,14 @@
       "stage": "11"
     },
     {
-      "title": "Mix the explosive",
-      "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. It seals once both are in.",
+      "title": "Mix the explosive and add the fuse",
+      "text": "Use the quicklime dust and the sulphur dust on the barrel of naphtha, in either order. It seals once both are in: then use the cloth you wove on it as a fuse.",
       "stage": "11",
       "anywhere": true
     },
     {
-      "title": "Make a fuse",
-      "text": "Use four balls of wool on the loom in Lord Iorwerth's camp to weave cloth, then use the cloth on the barrel as a fuse.",
-      "loc": "regicide_loom",
-      "at": [
-        2198,
-        3249,
-        0
-      ],
-      "stage": "11"
-    },
-    {
       "title": "Distract the catapult guard",
-      "text": "Kill a rabbit in the woods and cook it. Use it on the Tyras guard by the catapult just north of Tyras's camp.",
+      "text": "Go back through the Underground Pass to Isafdar. Use the cooked rabbit on the Tyras guard by the catapult just north of Tyras's camp.",
       "warn": "Do this last. Squeezing through the narrow dense forest nearby afterwards undoes it, and he needs another rabbit.",
       "after": "He sits down to eat and leaves the catapult to you.",
       "dialogue": [
@@ -827,7 +766,10 @@
     "The Arandar pass gates always open when you leave Tirannwn northwards; coming in from the north needs the quest to have reached Lord Iorwerth's letter.",
     "The still's exact behaviour is in the scripts rather than any dialogue: on each update, a fully open tar flow with the heat needle in the green band adds to the batch, and 13 such updates finish it. Progress is kept if you close the window early, but the tar you added is spent. The amount of coal listed is an estimate worked out from the scripts, not a figure from the game.",
     "Once you have shown the letter to the elf it can be read; before that its seal cannot be broken.",
-    "If you lose Lord Iorwerth's crystal pendant before showing it, the Big Book o' Bangs, or his letter for King Lathas, talk to Lord Iorwerth again for another."
+    "If you lose Lord Iorwerth's crystal pendant before showing it, the Big Book o' Bangs, or his letter for King Lathas, talk to Lord Iorwerth again for another.",
+    "Empty barrels lie in Lord Iorwerth's camp, and neither the loom, the tar nor the sulphur checks the quest stage, so the barrel, cloth, tar and sulphur are all picked up on visits you make anyway. Only the quicklime waits for Lord Iorwerth's book.",
+    "You never need to talk to the chemist: his still works for anyone with a barrel of coal tar.",
+    "Leaving Isafdar northwards through the Arandar pass always works, but coming back in that way does not until Tyras is dead, so after the still you return through the Underground Pass."
   ],
   "sources": [
     "scripts/quests/quest_regicide/scripts/quest_regicide.rs2",

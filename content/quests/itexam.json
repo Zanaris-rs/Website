@@ -30,12 +30,12 @@
     {
       "obj": "cup_of_tea",
       "count": 1,
-      "note": "For the Panning guide, so that he lets you pan. Sold by the Tea seller in Varrock."
+      "note": "Bring it from the start, for the Panning guide, so that he lets you pan. Sold by the Tea seller in Varrock."
     },
     {
       "obj": "opal",
       "count": 1,
-      "note": "A cut opal, for one of the students before the third exam. Level 1 dig sites sometimes turn one up, and panning gives uncut opals you can cut with a chisel."
+      "note": "Bring a cut opal from the start, for one of the students before the third exam. Level 1 dig sites sometimes turn one up, and panning gives uncut opals you can cut with a chisel."
     },
     {
       "obj": "leather_gloves",
@@ -50,37 +50,37 @@
     {
       "obj": "specimen_jar",
       "count": 1,
-      "note": "Needed to dig at a level 3 site. Found in a cupboard in the Exam Centre, or under some sacks around the dig site."
+      "note": "Take it before you start from the cupboard by the Archaeological expert in the Exam Centre. Needed to dig at a level 3 site."
     },
     {
       "obj": "specimen_brush",
       "count": 1,
-      "note": "Needed to dig at a level 3 site. Pick a Digsite workman's pocket for one."
+      "note": "Needed to dig at a level 3 site. Keep one when you pick the workmen's pockets for the first student's rock sample."
     },
     {
       "obj": "rope",
       "count": 2,
-      "note": "One for each winch. Workmen sometimes carry rope, or buy some."
+      "note": "One for each winch. Bring both from the start; workmen sometimes carry rope too."
     },
     {
       "obj": "vial_empty",
       "count": 1,
-      "note": "To collect the liquid from the barrel."
+      "note": "Bring it from the start, to collect the liquid from the barrel."
     },
     {
       "obj": "charcoal",
       "count": 1,
-      "note": "Sometimes found in the training pit and the specimen trays, or bring your own."
+      "note": "Bring it from the start and grind it with the pestle and mortar. Sometimes found in the training pit and the specimen trays."
     },
     {
       "obj": "pestle_and_mortar",
       "count": 1,
-      "note": "To grind the charcoal."
+      "note": "To grind the charcoal; you can do it before you start."
     },
     {
       "obj": "tinderbox",
       "count": 1,
-      "note": "To set off the explosive."
+      "note": "Bring it from the start, to set off the explosive."
     }
   ],
   "recommended": [
@@ -94,6 +94,59 @@
     }
   ],
   "steps": [
+    {
+      "title": "Pack the tools and the opal",
+      "text": "Before you go to the Exam Centre, pack everything the quest asks for later. Grind the charcoal with the pestle and mortar now.",
+      "prep": true,
+      "saves": "The Panning guide, the purple-shirted student, both winches and the explosive each take what they need on the spot, instead of sending you back to Varrock or a bank.",
+      "list": [
+        "A Cup of tea, from the Tea seller in Varrock",
+        "A cut opal",
+        "2 ropes",
+        "An empty vial",
+        "Ground charcoal",
+        "A tinderbox",
+        "Food and armour for the skeletons"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Search the bush for a rock sample",
+      "text": "Before you talk to the Examiner, search the bush by the edge of the dig site, south of the students. It gives you Rock sample 3 whether or not you have started.",
+      "prep": true,
+      "saves": "The purple-shirted student gets her sample the moment she asks, instead of sending you off to hunt for it.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hey, something has been dropped here..."
+        },
+        {
+          "say": "You find a rock sample!"
+        }
+      ],
+      "stage": "0",
+      "npc": "student2"
+    },
+    {
+      "title": "Take a specimen jar from the cupboard",
+      "text": "In the Exam Centre, open and search the cupboard by the Archaeological expert for a Specimen jar.",
+      "prep": true,
+      "saves": "You can dig at a level 3 site as soon as you pass the last exam, with no trip back to the cupboard.",
+      "dialogue": [
+        {
+          "say": "You find a specimen jar."
+        }
+      ],
+      "stage": "0",
+      "at": [
+        3354,
+        3332,
+        0
+      ],
+      "shot": "at/3355_3333_0.webp",
+      "shotAlt": "The Archaeological expert's room in the Exam Centre, where the cupboard stands, seen in the game"
+    },
     {
       "title": "Ask for an exam",
       "text": "Talk to the Examiner in the Exam Centre and pick:",
@@ -257,7 +310,7 @@
     },
     {
       "title": "Find the green-topped student's rock sample",
-      "text": "Talk to the Student in green. Right-click the Digsite workman and choose Steal-from. Repeat (Thieving 25) until you get Rock sample 1; give it to him.",
+      "text": "Talk to the Student in green. Right-click the Digsite workman and choose Steal-from (Thieving 25) until you have Rock sample 1 and a Specimen brush, then give him the sample.",
       "dialogue": [
         {
           "by": "you",
@@ -324,11 +377,12 @@
         }
       ],
       "npc": "student1",
-      "stage": "2"
+      "stage": "2",
+      "after": "Keep the brush: the level 3 dig site needs it."
     },
     {
       "title": "Find the purple-shirted student's rock sample",
-      "text": "Talk to the Student in the purple shirt. Search the bush by the edge of the dig site for Rock sample 3 and give it to her.",
+      "text": "Talk to the Student in the purple shirt, then talk to her again straight away: she takes the Rock sample 3 you brought.",
       "dialogue": [
         {
           "by": "you",
@@ -372,13 +426,6 @@
         },
         {
           "by": "you",
-          "say": "Hey, something has been dropped here..."
-        },
-        {
-          "say": "You find a rock sample!"
-        },
-        {
-          "by": "you",
           "say": "Guess what I found."
         },
         {
@@ -398,46 +445,10 @@
       "stage": "2"
     },
     {
-      "title": "Give the Panning guide some tea",
-      "text": "Talk to the Student in the orange top; his sample may be in the stream. Then talk to the Panning guide by the river with a Cup of tea.",
+      "title": "Give the Panning guide your tea",
+      "text": "Talk to the Panning guide by the river. He takes the Cup of tea you brought.",
       "after": "He lets you pan as much as you like.",
       "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello there."
-        },
-        {
-          "by": "you",
-          "say": "Can you help me with the Earth Sciences exams at all?"
-        },
-        {
-          "by": "Student",
-          "say": "I can't do anything unless I find my rock sample."
-        },
-        {
-          "by": "you",
-          "say": "Hey this rings a bell."
-        },
-        {
-          "by": "you",
-          "say": "So if I find it you'll help me?"
-        },
-        {
-          "by": "Student",
-          "say": "I sure will!"
-        },
-        {
-          "by": "you",
-          "say": "Any ideas where it may be?"
-        },
-        {
-          "by": "Student",
-          "say": "All I remember is that I was working near the tents when I lost it."
-        },
-        {
-          "by": "you",
-          "say": "Okay, I'll see what I can do."
-        },
         {
           "by": "you",
           "say": "Hello, who are you?"
@@ -476,13 +487,49 @@
     },
     {
       "title": "Pan for the orange-topped student's sample",
-      "text": "Take the Panning tray by the river. Click a Panning point, then click the muddy tray. Repeat until you find Rock sample 2; give it to the orange-topped student.",
+      "text": "Take the Panning tray by the river. Click a Panning point, then click the muddy tray until you find Rock sample 2. Talk to the Student in the orange top, then again to give it to him.",
       "dialogue": [
         {
           "say": "You lift the full tray from the water."
         },
         {
           "say": "You find a rock sample covered in mud."
+        },
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "you",
+          "say": "Can you help me with the Earth Sciences exams at all?"
+        },
+        {
+          "by": "Student",
+          "say": "I can't do anything unless I find my rock sample."
+        },
+        {
+          "by": "you",
+          "say": "Hey this rings a bell."
+        },
+        {
+          "by": "you",
+          "say": "So if I find it you'll help me?"
+        },
+        {
+          "by": "Student",
+          "say": "I sure will!"
+        },
+        {
+          "by": "you",
+          "say": "Any ideas where it may be?"
+        },
+        {
+          "by": "Student",
+          "say": "All I remember is that I was working near the tents when I lost it."
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'll see what I can do."
         },
         {
           "by": "you",
@@ -595,6 +642,39 @@
       ],
       "npc": "examiner",
       "stage": "2"
+    },
+    {
+      "title": "Collect the liquid from a barrel",
+      "text": "With the Trowel the Examiner just gave you, lever the lid off a barrel near the river, then use your empty vial on it. On your way back for the next exam, use the liquid on the Archaeological expert.",
+      "warn": "Do not drop the liquid: it explodes.",
+      "after": "He tells you it is Nitroglycerin.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Great! It's opened it."
+        },
+        {
+          "say": "You fill the vial with the liquid."
+        },
+        {
+          "by": "you",
+          "say": "Do you know what this is?"
+        },
+        {
+          "by": "Archaeological expert",
+          "say": "Where did you get this?"
+        },
+        {
+          "by": "you",
+          "say": "From one of the barrels at the digsite."
+        },
+        {
+          "by": "Archaeological expert",
+          "say": "This is a VERY dangerous liquid called nitroglycerin. Be careful how you handle it. Don't drop it or it will explode!"
+        }
+      ],
+      "loc": "digbarrelclosed",
+      "stage": "3"
     },
     {
       "title": "Pass the second exam",
@@ -750,7 +830,7 @@
     },
     {
       "title": "Pass the third exam",
-      "text": "Talk to each student again. The purple-shirted student wants a cut Opal first. Then talk to the Examiner and pick:",
+      "text": "Talk to each student again; talk to the purple-shirted student a second time straight away to hand over the cut Opal you brought. Then talk to the Examiner and pick:",
       "options": [
         "I am ready for the last exam...",
         "Samples cleaned, and carried only in specimen jars.",
@@ -953,26 +1033,8 @@
       "stage": "4"
     },
     {
-      "title": "Get a specimen jar and brush",
-      "text": "Open and search the cupboard by the Archaeological expert for a Specimen jar. Right-click the Digsite workman and choose Steal-from until you get a Specimen brush.",
-      "after": "Sacks around the dig site can also hide a jar.",
-      "dialogue": [
-        {
-          "say": "You find a specimen jar."
-        }
-      ],
-      "at": [
-        3354,
-        3332,
-        0
-      ],
-      "stage": "5",
-      "shot": "at/3355_3333_0.webp",
-      "shotAlt": "The Archaeological expert's room in the Exam Centre, where the cupboard stands, seen in the game"
-    },
-    {
       "title": "Dig up the Talisman of Zaros",
-      "text": "Carry a Specimen jar and a Specimen brush and use your Trowel on the soil of a level 3 dig site. Keep digging until you find a Talisman of zaros.",
+      "text": "Carry the Specimen jar and Specimen brush you already have and use your Trowel on the soil of a level 3 dig site. Keep digging until you find a Talisman of zaros.",
       "after": "It is roughly a one in twenty chance each dig.",
       "dialogue": [
         {
@@ -1057,41 +1119,8 @@
       ]
     },
     {
-      "title": "Collect the nitroglycerin",
-      "text": "Use your Trowel on a barrel near the river to lever the lid off, then use an empty vial on it. Use the liquid on the Archaeological expert.",
-      "warn": "Do not drop the liquid: it explodes.",
-      "after": "He tells you it is Nitroglycerin.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Great! It's opened it."
-        },
-        {
-          "say": "You fill the vial with the liquid."
-        },
-        {
-          "by": "you",
-          "say": "Do you know what this is?"
-        },
-        {
-          "by": "Archaeological expert",
-          "say": "Where did you get this?"
-        },
-        {
-          "by": "you",
-          "say": "From one of the barrels at the digsite."
-        },
-        {
-          "by": "Archaeological expert",
-          "say": "This is a VERY dangerous liquid called nitroglycerin. Be careful how you handle it. Don't drop it or it will explode!"
-        }
-      ],
-      "loc": "digbarrelclosed",
-      "stage": "6"
-    },
-    {
       "title": "Get the chest key from the workman below",
-      "text": "Use a rope on the winch at the private dig in the north-east, then operate it to climb down (Agility 10). Talk to the Digsite workman below and pick:",
+      "text": "Use a rope you brought on the winch at the private dig in the north-east, then operate it to climb down (Agility 10). Talk to the Digsite workman below and pick:",
       "options": [
         "I have been invited to research here.",
         "Do you know where to find a chest key?",
@@ -1177,7 +1206,12 @@
         }
       ],
       "npc": "digworkman2",
-      "stage": "6"
+      "stage": "6",
+      "at": [
+        3352,
+        9757,
+        0
+      ]
     },
     {
       "title": "Pick up an Arcenia root",
@@ -1325,7 +1359,9 @@
     "Give your certificates to the Curator as you earn them; for the Level 3 certificate he offers a chocolate cake or a fruit blast.",
     "The Exam Centre has a Book on chemicals on one of its bookcases which gives the first three ingredients of the compound; the Rock pick is in a cupboard there too, though this quest never needs it.",
     "Using a second rope on the north-east winch after tying the first sends you down the west shaft instead. Operating the winch itself goes to the right place.",
-    "The quest journal talks of finding someone in the shafts to help move the rocks, but nobody does: you make the explosive yourself."
+    "The quest journal talks of finding someone in the shafts to help move the rocks, but nobody does: you make the explosive yourself.",
+    "The bush gives Rock sample 3 before the quest starts, and the specimen jar cupboard, the Panning guide's tea, the barrel and the expert's help with the liquid have no quest checks either, so none of them needs a trip of its own.",
+    "The barrel only needs the Trowel from the first exam, so the nitroglycerin can be collected straight after it and named by the expert on the way back for the second exam."
   ],
   "sources": [
     "scripts/quests/quest_itexam/scripts/quest_itexam.rs2",

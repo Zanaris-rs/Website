@@ -124,7 +124,13 @@
       "stage": "1"
     },
     {
-      "title": "Catch the first scorpion in Taverley Dungeon",
+      "title": "Catch a scorpion at the barbarian outpost",
+      "text": "Go west from Seers' Village to the barbarian outpost north-west of Camelot, find the Kharid Scorpion and use your cage on it. It is there already: no Seer or Peksa needs to tell you first.",
+      "npc": "questscorpionb",
+      "stage": "2"
+    },
+    {
+      "title": "Catch a scorpion in Taverley Dungeon",
       "text": "In Taverley Dungeon, search the wall by the spiders and two coffins to find a secret door. Use the cage on the scorpion inside.",
       "list": [
         "The wall is just a wall until a Seer has told you about this scorpion.",
@@ -134,78 +140,7 @@
       "stage": "2"
     },
     {
-      "title": "Show the Seer the first scorpion",
-      "text": "Take the caged scorpion back to any Seer and talk to him.",
-      "after": "He tells you where the other two are.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hi, I've retrieved the scorpion from near the spiders."
-        },
-        {
-          "by": "Seer",
-          "say": "Well, I've checked my looking glass. There seems to be a kharid scorpion in a little village in the east, surrounded by lots of uncivilised-looking warriors. Some kind of merchant there seems to have picked it up."
-        },
-        {
-          "by": "Seer",
-          "say": "That's all I can tell you about that scorpion."
-        },
-        {
-          "by": "you",
-          "say": "Any more scorpions?"
-        },
-        {
-          "by": "Seer",
-          "say": "It's good that you should ask. I have information on the last scorpion for you."
-        },
-        {
-          "by": "Seer",
-          "say": "It seems to be in some sort of upstairs room. There seems to be some sort of brown clothing lying on a table."
-        }
-      ],
-      "npc": "seer",
-      "stage": "2"
-    },
-    {
-      "title": "Ask Peksa about the second scorpion",
-      "text": "Go to Barbarian Village and talk to Peksa in the helmet shop. Pick:",
-      "options": [
-        "I've heard you have a small scorpion in your possession."
-      ],
-      "after": "He hid it in his brother Ivor's bed, north-west of Camelot.",
-      "dialogue": [
-        {
-          "by": "Peksa",
-          "say": "Are you interested in buying or selling a helmet?"
-        },
-        {
-          "by": "you",
-          "say": "I've heard you have a small scorpion in your possession."
-        },
-        {
-          "by": "Peksa",
-          "say": "Now how could you know about that, I wonder? Mind you, I don't have it anymore."
-        },
-        {
-          "by": "Peksa",
-          "say": "I gave it as a present to my brother Ivor when I visited our outpost northwest of Camelot."
-        },
-        {
-          "by": "Peksa",
-          "say": "Well, actually I hid it in his bed so it would nip him. It was a bit of a surprise gift."
-        }
-      ],
-      "npc": "peksa",
-      "stage": "3"
-    },
-    {
-      "title": "Catch the second scorpion at the barbarian outpost",
-      "text": "Go to the barbarian outpost north-west of Camelot, find the Kharid Scorpion and use your cage on it.",
-      "npc": "questscorpionb",
-      "stage": "3"
-    },
-    {
-      "title": "Catch the third scorpion in the Edgeville Monastery",
+      "title": "Catch the last scorpion in the Edgeville Monastery",
       "text": "At the monastery north of Edgeville, join the order if you have not yet. Talk to Abbot Langley and pick:",
       "warn": "You need a base Prayer level of 31 to join.",
       "options": [
@@ -236,7 +171,7 @@
         }
       ],
       "npc": "questscorpionc",
-      "stage": "3"
+      "stage": "2"
     },
     {
       "title": "Return the scorpions to Thormac",
@@ -261,12 +196,14 @@
       "stage": "1-3"
     }
   ],
+  "noPrep": "The cage comes from Thormac when he gives you the job and every scorpion goes into it, so there is nothing to bring; the time is saved by skipping the second Seer and Peksa.",
   "rewards": [
     "6,625 Strength experience",
     "Thormac will enchant battlestaffs into mystic staffs for 40,000 coins each (talk to him after the quest and pick \"You said you'd enchant my battlestaff for me.\")"
   ],
   "notes": [
     "All three scorpions go in the same cage, and you can catch them in any order; only the Taverley Dungeon secret door and Peksa's hint depend on quest progress. If you already know where a scorpion is, you can catch it straight away.",
+    "Only the first Seer talk matters: it opens the secret door in Taverley Dungeon. The outpost and monastery scorpions are there from the start, so this guide skips going back to the Seer and visiting Peksa in Barbarian Village, which only tell you where they are.",
     "If you lose the cage (not in your inventory or bank), Thormac gives you another when you pick \"I've lost my cage.\" Any scorpions caught in the old cage are gone with it.",
     "The full cage must be in your inventory when you talk to Thormac, not in the bank.",
     "The Prayer requirement is not checked by Thormac; it is only needed to get up the monastery ladder, and only if you are not already a member of the order."

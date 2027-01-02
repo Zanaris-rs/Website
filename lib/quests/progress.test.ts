@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { nextStep, progressKey, readCarried, readProgress, writeCarried, writeProgress } from "./progress";
+import { nextStep, progressKey, readCarried, readProgress, writeCarried, writeProgress, writeProgressAll } from "./progress";
 
 describe("quest step ticks", () => {
   it("keeps each quest's ticks apart", () => {
@@ -19,6 +19,11 @@ describe("quest step ticks", () => {
     expect(writeProgress(new Set([2]), 0, true)).toBe("[1,3]");
     expect(writeProgress(new Set([0, 2]), 2, false)).toBe("[1]");
     expect(writeProgress(new Set([0]), 0, false)).toBeNull();
+  });
+
+  it("ticks several steps at once, as \"I already have all of these\" does", () => {
+    expect(writeProgressAll(new Set([4]), [0, 1, 2], true)).toBe("[1,2,3,5]");
+    expect(writeProgressAll(new Set([0, 1]), [0, 1], false)).toBeNull();
   });
 
   it("knows where you are: the first step not ticked", () => {

@@ -7,7 +7,11 @@
   },
   "requirements": {
     "skills": [
-      { "skill": "agility", "level": 35, "note": "Needed to squeeze through the pipe into the Barbarian Outpost agility course, where Gunnjorn stands. The quest scripts themselves never check it." }
+      {
+        "skill": "agility",
+        "level": 35,
+        "note": "Needed to squeeze through the pipe into the Barbarian Outpost agility course, where Gunnjorn stands. The quest scripts themselves never check it."
+      }
     ],
     "quests": [],
     "other": [
@@ -15,18 +19,66 @@
     ]
   },
   "items": [
-    { "obj": "woodplank", "count": 2, "note": "Some lie on the ground just north-east of the Barbarian Outpost." },
-    { "obj": "nails", "count": 8, "note": "Four for each plank." },
-    { "obj": "hammer", "count": 1 },
-    { "obj": "swamp_tar", "count": 1, "note": "Lies on the ground in Lumbridge Swamp." },
-    { "obj": "tinderbox", "count": 1 },
-    { "obj": "molten_glass", "count": 1 },
-    { "obj": "firerune", "count": 1, "note": "Placed in the Strange wall and lost." },
-    { "obj": "waterrune", "count": 1, "note": "Placed in the Strange wall and lost." },
-    { "obj": "earthrune", "count": 1, "note": "Placed in the Strange wall and lost." },
-    { "obj": "airrune", "count": 1, "note": "Placed in the Strange wall and lost." },
-    { "obj": "bronze_dagger", "count": 1, "note": "Any stabbing or slashing weapon will do (dagger, sword, longsword, scimitar). It is placed in the Strange wall and lost." },
-    { "obj": "bronze_arrow", "count": 1, "note": "Any arrow will do. It is placed in the Strange wall and lost." }
+    {
+      "obj": "woodplank",
+      "count": 2,
+      "note": "Pick them up before you start: some lie on the ground just north-east of the Barbarian Outpost."
+    },
+    {
+      "obj": "nails",
+      "count": 8,
+      "note": "Four for each plank. Bring them from the start."
+    },
+    {
+      "obj": "hammer",
+      "count": 1,
+      "note": "Bring it from the start, for the bridge."
+    },
+    {
+      "obj": "swamp_tar",
+      "count": 1,
+      "note": "Bring it from the start: it lies on the ground in Lumbridge Swamp."
+    },
+    {
+      "obj": "tinderbox",
+      "count": 1,
+      "note": "Bring it from the start, for the light."
+    },
+    {
+      "obj": "molten_glass",
+      "count": 1,
+      "note": "Bring it from the start, for the light."
+    },
+    {
+      "obj": "firerune",
+      "count": 1,
+      "note": "Placed in the Strange wall and lost."
+    },
+    {
+      "obj": "waterrune",
+      "count": 1,
+      "note": "Placed in the Strange wall and lost."
+    },
+    {
+      "obj": "earthrune",
+      "count": 1,
+      "note": "Placed in the Strange wall and lost."
+    },
+    {
+      "obj": "airrune",
+      "count": 1,
+      "note": "Placed in the Strange wall and lost."
+    },
+    {
+      "obj": "bronze_dagger",
+      "count": 1,
+      "note": "Any stabbing or slashing weapon will do (dagger, sword, longsword, scimitar). It is placed in the Strange wall and lost."
+    },
+    {
+      "obj": "bronze_arrow",
+      "count": 1,
+      "note": "Any arrow will do. It is placed in the Strange wall and lost."
+    }
   ],
   "recommended": [
     "Runes for Wind, Water, Earth and Fire spells (Strike, Bolt, Blast or Wave). Fire Strike needs level 13 Magic.",
@@ -35,33 +87,118 @@
     "A free inventory slot for the key."
   ],
   "enemies": [
-    { "npc": "horror_dagannoth_jr4", "note": "Level 100 Dagannoth. Attacks only at range with spines." },
-    { "npc": "horror_dagganoth_air", "note": "Level 100 Dagannoth mother. Changes colour every 18 seconds and can only be hurt by the matching attack type." }
+    {
+      "npc": "horror_dagannoth_jr4",
+      "note": "Level 100 Dagannoth. Attacks only at range with spines."
+    },
+    {
+      "npc": "horror_dagganoth_air",
+      "note": "Level 100 Dagannoth mother. Changes colour every 18 seconds and can only be hurt by the matching attack type."
+    }
   ],
   "steps": [
     {
+      "title": "Pack the tools and the wall items",
+      "text": "Before you head north, pack everything the lighthouse asks for. Swamp tar lies on the ground in Lumbridge Swamp; the rest comes from the bank or any shop.",
+      "prep": true,
+      "saves": "Once you are across the Basalt rocks the bridge, the light and the Strange wall each take your items on the spot, instead of sending you back south for whatever you lacked.",
+      "list": [
+        "8 nails and a hammer, for the bridge",
+        "Swamp tar, a tinderbox and molten glass, for the light",
+        "A fire, water, earth and air rune, a cheap stabbing or slashing weapon and an arrow, for the Strange wall",
+        "Your combat gear, runes for all four elements and a ranged weapon with ammunition"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Pick up two planks",
+      "text": "Pick up two planks from the ground just north-east of the Barbarian Outpost, on your way to the Basalt rocks.",
+      "prep": true,
+      "saves": "You can mend the bridge as soon as Larrissa asks, instead of hunting for planks after the quest has started.",
+      "stage": "0",
+      "at": [
+        2552,
+        3570,
+        0
+      ]
+    },
+    {
       "title": "Talk to Larrissa",
       "text": "Talk to Larrissa outside the lighthouse. Pick:",
-      "options": ["With what?", "But how can I help?", "Okay, I'll help!"],
+      "options": [
+        "With what?",
+        "But how can I help?",
+        "Okay, I'll help!"
+      ],
       "after": "She needs her spare key and the bridge mended.",
       "dialogue": [
-        { "by": "you", "say": "Hello there." },
-        { "by": "Larrissa", "say": "Oh, thank Armadyl! I am in such a worry... please help me!" },
-        { "by": "you", "say": "With what?" },
-        { "by": "Larrissa", "say": "Oh... it is terrible... horrible... My boyfriend lives here in this lighthouse, but I haven't seen him the last few days! I think something terrible has happened!" },
-        { "by": "Larrissa", "say": "Look, you can see for yourself that the light has gone out, and the front door is locked up tight! He would NEVER do that!" },
-        { "by": "Larrissa", "say": "With the light off this coastline is terribly dangerous to ships! And to lock the front door so that nobody can turn the light back on?" },
-        { "by": "you", "say": "Maybe he just went on holiday or something? Must be pretty boring living in a lighthouse." },
-        { "by": "Larrissa", "say": "That is terribly irresponsible! He is far too thoughtful for that! He would never leave it unattended! He would also never leave without telling me!" },
-        { "by": "Larrissa", "say": "Please, I know something terrible has happened to him... I can sense it! Please... please help me adventurer!" },
-        { "by": "you", "say": "But how can I help?" },
-        { "by": "Larrissa", "say": "Well, we have to do something to get the lighthouse working again! Also, as you may have noticed, the storm that knocked the bridge out" },
-        { "by": "Larrissa", "say": "has trapped me on this causeway! You seem to have got here okay somehow, so if you could go and visit my cousin and get the spare key I left him," },
-        { "by": "Larrissa", "say": "as well as fix the bridge enough so that I can go and speak to my family in Rellekka and tell them whats happened, I will be eternally grateful!" },
-        { "by": "you", "say": "Okay, I'll help!" },
-        { "by": "Larrissa", "say": "OH! THANK YOU SO MUCH! I know my darling would never have left with the lighthouse lights off and without even telling me where he's gone!" }
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Larrissa",
+          "say": "Oh, thank Armadyl! I am in such a worry... please help me!"
+        },
+        {
+          "by": "you",
+          "say": "With what?"
+        },
+        {
+          "by": "Larrissa",
+          "say": "Oh... it is terrible... horrible... My boyfriend lives here in this lighthouse, but I haven't seen him the last few days! I think something terrible has happened!"
+        },
+        {
+          "by": "Larrissa",
+          "say": "Look, you can see for yourself that the light has gone out, and the front door is locked up tight! He would NEVER do that!"
+        },
+        {
+          "by": "Larrissa",
+          "say": "With the light off this coastline is terribly dangerous to ships! And to lock the front door so that nobody can turn the light back on?"
+        },
+        {
+          "by": "you",
+          "say": "Maybe he just went on holiday or something? Must be pretty boring living in a lighthouse."
+        },
+        {
+          "by": "Larrissa",
+          "say": "That is terribly irresponsible! He is far too thoughtful for that! He would never leave it unattended! He would also never leave without telling me!"
+        },
+        {
+          "by": "Larrissa",
+          "say": "Please, I know something terrible has happened to him... I can sense it! Please... please help me adventurer!"
+        },
+        {
+          "by": "you",
+          "say": "But how can I help?"
+        },
+        {
+          "by": "Larrissa",
+          "say": "Well, we have to do something to get the lighthouse working again! Also, as you may have noticed, the storm that knocked the bridge out"
+        },
+        {
+          "by": "Larrissa",
+          "say": "has trapped me on this causeway! You seem to have got here okay somehow, so if you could go and visit my cousin and get the spare key I left him,"
+        },
+        {
+          "by": "Larrissa",
+          "say": "as well as fix the bridge enough so that I can go and speak to my family in Rellekka and tell them whats happened, I will be eternally grateful!"
+        },
+        {
+          "by": "you",
+          "say": "Okay, I'll help!"
+        },
+        {
+          "by": "Larrissa",
+          "say": "OH! THANK YOU SO MUCH! I know my darling would never have left with the lighthouse lights off and without even telling me where he's gone!"
+        }
       ],
-      "list": ["With what?", "But how can I help?", "Okay, I'll help!"],
+      "list": [
+        "With what?",
+        "But how can I help?",
+        "Okay, I'll help!"
+      ],
       "npc": "horror_girlfriend_prequest",
       "stage": "0"
     },
@@ -71,23 +208,48 @@
       "warn": "Have a free inventory slot, or he cannot give you the key.",
       "after": "He gives you the key, and another if you lose it.",
       "dialogue": [
-        { "by": "Gunnjorn", "say": "Haha welcome to my obstacle course. Have fun, but remember this isn't a child's playground. People have died here." },
-        { "by": "you", "say": "Hi, are you called Gunnjorn?" },
-        { "by": "Gunnjorn", "say": "Why, indeed I am. I own this agility course, it can be very dangerous!" },
-        { "by": "you", "say": "Yeah, that's great. Anyway, I understand you have a cousin named Larrissa who gave you a key...?" },
-        { "by": "Gunnjorn", "say": "Yes, she did! How do you know of this? She said she probably wouldn't need it, but gave it to me for safe keeping just in case." },
-        { "by": "you", "say": "Well, something has happened at the lighthouse, and she has been locked out. I need you to give me her key." },
-        { "by": "Gunnjorn", "say": "Sure. Here you go." }
+        {
+          "by": "Gunnjorn",
+          "say": "Haha welcome to my obstacle course. Have fun, but remember this isn't a child's playground. People have died here."
+        },
+        {
+          "by": "you",
+          "say": "Hi, are you called Gunnjorn?"
+        },
+        {
+          "by": "Gunnjorn",
+          "say": "Why, indeed I am. I own this agility course, it can be very dangerous!"
+        },
+        {
+          "by": "you",
+          "say": "Yeah, that's great. Anyway, I understand you have a cousin named Larrissa who gave you a key...?"
+        },
+        {
+          "by": "Gunnjorn",
+          "say": "Yes, she did! How do you know of this? She said she probably wouldn't need it, but gave it to me for safe keeping just in case."
+        },
+        {
+          "by": "you",
+          "say": "Well, something has happened at the lighthouse, and she has been locked out. I need you to give me her key."
+        },
+        {
+          "by": "Gunnjorn",
+          "say": "Sure. Here you go."
+        }
       ],
       "npc": "gunnjorn",
       "stage": "1"
     },
     {
       "title": "Mend the bridge",
-      "text": "At the broken bridge between the lighthouse and Rellekka, use a plank on each side. Each needs a hammer and four nails.",
+      "text": "At the broken bridge between the lighthouse and Rellekka, use a plank you brought on each side. Each needs a hammer and four nails.",
       "dialogue": [
-        { "say": "You create half a makeshift walkway out of the plank." },
-        { "say": "You have now made a makeshift walkway over the bridge." }
+        {
+          "say": "You create half a makeshift walkway out of the plank."
+        },
+        {
+          "say": "You have now made a makeshift walkway over the bridge."
+        }
       ],
       "loc": "horror_broken_bridge_left_spot",
       "stage": "1"
@@ -100,23 +262,42 @@
     },
     {
       "title": "Repair the light",
-      "text": "Climb to the top. Use Swamp tar on the Lighting mechanism, light it with the Tinderbox, and mend the lens with Molten glass.",
+      "text": "Climb to the top. Use the Swamp tar you brought on the Lighting mechanism, light it with the Tinderbox, and mend the lens with Molten glass.",
       "after": "Tar first: the tinderbox does nothing until then.",
-      "list": ["Swamp tar", "Tinderbox", "Molten glass"],
+      "list": [
+        "Swamp tar",
+        "Tinderbox",
+        "Molten glass"
+      ],
       "loc": "horror_lighthouse_cog_broken",
       "stage": "2"
     },
     {
       "title": "Open the Strange wall",
-      "text": "Climb down the Iron ladder to the basement. Use each item on a middle section of the Strange wall and pick:",
+      "text": "Climb down the Iron ladder to the basement. Use each item you brought on a middle section of the Strange wall and pick:",
       "warn": "Everything you put in the wall is lost. Use a cheap weapon.",
-      "options": ["Yes"],
+      "options": [
+        "Yes"
+      ],
       "after": "When all six are in, open the wall's eastern section.",
       "dialogue": [
-        { "by": "you", "say": "I don't think I'll get that back if I put it in there." },
-        { "by": "you", "say": "Yes" }
+        {
+          "by": "you",
+          "say": "I don't think I'll get that back if I put it in there."
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        }
       ],
-      "list": ["Fire rune", "Water rune", "Earth rune", "Air rune", "A stabbing or slashing weapon", "An arrow"],
+      "list": [
+        "Fire rune",
+        "Water rune",
+        "Earth rune",
+        "Air rune",
+        "A stabbing or slashing weapon",
+        "An arrow"
+      ],
       "loc": "horror_far_right_door",
       "stage": "4"
     },
@@ -124,15 +305,42 @@
       "title": "Find Jossik and kill the Dagannoth",
       "text": "Climb down the Iron ladder beyond the wall and talk to Jossik. A Dagannoth attacks: kill it.",
       "dialogue": [
-        { "by": "Jossik", "say": "*cough* Please... please help me... I think my leg is broken, and those creatures will be back any minute now!" },
-        { "by": "you", "say": "I guess you're Jossik then... What creatures are you talking about?" },
-        { "by": "Jossik", "say": "I... I do not know. I have never seen their like before!" },
-        { "by": "Jossik", "say": "I was searching for information about my uncle Silas, who vanished mysteriously from this lighthouse many months ago. I found the secret of that strange wall, and discovered that I could use it as a door, but when I" },
-        { "by": "Jossik", "say": "came down here I was attacked by..." },
-        { "by": "Jossik", "say": "Well, I do not know what they are, but they are very strong! They hurt me badly enough to trap me here, and I have been fearing for my life ever since!" },
-        { "by": "you", "say": "Don't worry, I'm here now. Larrissa was worried about you and asked for my help." },
-        { "by": "you", "say": "I'll go back upstairs and let her know that I've found you and that you're still alive, and then we can work out some way of getting you out of here, okay?" },
-        { "by": "Jossik", "say": "NO! No, you can't leave me now! Look! They're coming again! Do something!" }
+        {
+          "by": "Jossik",
+          "say": "*cough* Please... please help me... I think my leg is broken, and those creatures will be back any minute now!"
+        },
+        {
+          "by": "you",
+          "say": "I guess you're Jossik then... What creatures are you talking about?"
+        },
+        {
+          "by": "Jossik",
+          "say": "I... I do not know. I have never seen their like before!"
+        },
+        {
+          "by": "Jossik",
+          "say": "I was searching for information about my uncle Silas, who vanished mysteriously from this lighthouse many months ago. I found the secret of that strange wall, and discovered that I could use it as a door, but when I"
+        },
+        {
+          "by": "Jossik",
+          "say": "came down here I was attacked by..."
+        },
+        {
+          "by": "Jossik",
+          "say": "Well, I do not know what they are, but they are very strong! They hurt me badly enough to trap me here, and I have been fearing for my life ever since!"
+        },
+        {
+          "by": "you",
+          "say": "Don't worry, I'm here now. Larrissa was worried about you and asked for my help."
+        },
+        {
+          "by": "you",
+          "say": "I'll go back upstairs and let her know that I've found you and that you're still alive, and then we can work out some way of getting you out of here, okay?"
+        },
+        {
+          "by": "Jossik",
+          "say": "NO! No, you can't leave me now! Look! They're coming again! Do something!"
+        }
       ],
       "npc": "horror_lighthousekeeeper_injured",
       "stage": "4"
@@ -143,14 +351,38 @@
       "warn": "Stay close: if you move too far away she disappears.",
       "after": "You are taken up to the lighthouse with a Rusty casket.",
       "dialogue": [
-        { "by": "you", "say": "Okay, now that the creature's dead we can get you out of here." },
-        { "by": "Jossik", "say": "No... you do not understand..." },
-        { "by": "Jossik", "say": "That was not the creature that attacked me..." },
-        { "by": "Jossik", "say": "That was one of its babies..." },
-        { "by": "you", "say": "Okay, it's dead! Let's get out of here!" },
-        { "by": "Jossik", "say": "Yes, quickly, the mother might be dead, but it's children are not!" },
-        { "by": "Jossik", "say": "Follow me upstairs, I might be able to help you with that casket you found." },
-        { "by": "Jossik", "say": "Bring it to my library, it looks familiar somehow..." }
+        {
+          "by": "you",
+          "say": "Okay, now that the creature's dead we can get you out of here."
+        },
+        {
+          "by": "Jossik",
+          "say": "No... you do not understand..."
+        },
+        {
+          "by": "Jossik",
+          "say": "That was not the creature that attacked me..."
+        },
+        {
+          "by": "Jossik",
+          "say": "That was one of its babies..."
+        },
+        {
+          "by": "you",
+          "say": "Okay, it's dead! Let's get out of here!"
+        },
+        {
+          "by": "Jossik",
+          "say": "Yes, quickly, the mother might be dead, but it's children are not!"
+        },
+        {
+          "by": "Jossik",
+          "say": "Follow me upstairs, I might be able to help you with that casket you found."
+        },
+        {
+          "by": "Jossik",
+          "say": "Bring it to my library, it looks familiar somehow..."
+        }
       ],
       "list": [
         "White: wind spells",
@@ -166,24 +398,70 @@
     {
       "title": "Open the casket with Jossik (optional)",
       "text": "Talk to Jossik on the first floor with the Rusty casket. Pick the god whose book you want, twice:",
-      "options": ["Saradomin", "Saradomin"],
+      "options": [
+        "Saradomin",
+        "Saradomin"
+      ],
       "after": "He opens the casket and gives you that god's damaged book.",
       "dialogue": [
-        { "by": "you", "say": "I see you managed to escape from those monsters intact!" },
-        { "by": "Jossik", "say": "It seems I was not as injured as I thought I was after all! I must thank you again for all of your help! Now, about that casket you found on that monster's corpse..." },
-        { "by": "you", "say": "I have it here. You said you might be able to tell me something about it..." },
-        { "by": "Jossik", "say": "I can indeed! Here, let me have a closer look..." },
-        { "by": "Jossik", "say": "Yes! There is something written on it!" },
-        { "by": "Jossik", "say": "It is very faint however... Can you read it?" },
-        { "by": "you", "say": "Saradomin" },
-        { "by": "you", "say": "I think it says... Saradomin..." },
-        { "by": "Jossik", "say": "Are you sure? I mean, are you REALLY sure? Maybe you'd better look again..." },
-        { "by": "you", "say": "Saradomin" },
-        { "by": "you", "say": "Nope, it definitely says Saradomin." },
-        { "by": "Jossik", "say": "I think you're right! Hand it here, and let's see what's inside!" },
-        { "by": "Jossik", "say": "Wow! It's a Holy Book of Saradomin! I thought these things had all vanished! Well, it's all yours, I hope you appreciate it." }
+        {
+          "by": "you",
+          "say": "I see you managed to escape from those monsters intact!"
+        },
+        {
+          "by": "Jossik",
+          "say": "It seems I was not as injured as I thought I was after all! I must thank you again for all of your help! Now, about that casket you found on that monster's corpse..."
+        },
+        {
+          "by": "you",
+          "say": "I have it here. You said you might be able to tell me something about it..."
+        },
+        {
+          "by": "Jossik",
+          "say": "I can indeed! Here, let me have a closer look..."
+        },
+        {
+          "by": "Jossik",
+          "say": "Yes! There is something written on it!"
+        },
+        {
+          "by": "Jossik",
+          "say": "It is very faint however... Can you read it?"
+        },
+        {
+          "by": "you",
+          "say": "Saradomin"
+        },
+        {
+          "by": "you",
+          "say": "I think it says... Saradomin..."
+        },
+        {
+          "by": "Jossik",
+          "say": "Are you sure? I mean, are you REALLY sure? Maybe you'd better look again..."
+        },
+        {
+          "by": "you",
+          "say": "Saradomin"
+        },
+        {
+          "by": "you",
+          "say": "Nope, it definitely says Saradomin."
+        },
+        {
+          "by": "Jossik",
+          "say": "I think you're right! Hand it here, and let's see what's inside!"
+        },
+        {
+          "by": "Jossik",
+          "say": "Wow! It's a Holy Book of Saradomin! I thought these things had all vanished! Well, it's all yours, I hope you appreciate it."
+        }
       ],
-      "list": ["Saradomin", "Zamorak", "Guthix"],
+      "list": [
+        "Saradomin",
+        "Zamorak",
+        "Guthix"
+      ],
       "npc": "horror_lighthousekeeeper_well",
       "stage": "10"
     }
@@ -202,7 +480,8 @@
     "Talking to Larrissa with the key in your inventory after mending the bridge also lets you into the lighthouse.",
     "Before the light is fixed, the basement ladder will not let you down.",
     "You must be in the cavern when the Dagannoth mother dies for the quest to complete, and you must have made the kill yourself.",
-    "If you lose the Rusty casket, Jossik says you dropped it and gives it back to you."
+    "If you lose the Rusty casket, Jossik says you dropped it and gives it back to you.",
+    "Gunnjorn will not hand over the key, and the bridge cannot be mended, until Larrissa has started the quest, so those stay in order. Everything else the quest uses can be in your pack from the first step."
   ],
   "sources": [
     "scripts/quests/quest_horror/scripts/quest_horror.rs2",

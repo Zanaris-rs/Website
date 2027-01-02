@@ -28,22 +28,22 @@
     {
       "obj": "yew_shortbow",
       "count": 1,
-      "note": "Or a yew longbow or magic bow. Weaker bows are not powerful enough for ice arrows."
+      "note": "Bring it from the start. Or a yew longbow or magic bow: weaker bows are not powerful enough for ice arrows."
     },
     {
       "obj": "limpwurt_root",
       "count": 20,
-      "note": "For Winelda."
+      "note": "For Winelda. Bring all 20 from the start: she takes them the second time you talk to her."
     },
     {
       "obj": "lit_candle",
       "count": 1,
-      "note": "Any lit light source will do; without one you cannot explore below the dark stairs where the boots of lightness are."
+      "note": "Bring it from the start. Any lit light source will do; without one you cannot explore below the dark stairs where the boots of lightness are."
     }
   ],
   "recommended": [
     "Food: the dungeon has giant skeletons, scorpions, ice spiders and lesser demons, and the Fire Warrior casts fire blast.",
-    "Bank anything heavy before crossing the lava bridge: you must weigh less than nothing."
+    "Leave armour and anything heavy in the bank: you must weigh less than nothing to cross the lava bridge. The boots take off 10 lb, so a bow (3 lb), the roots and a light still fit."
   ],
   "enemies": [
     {
@@ -60,6 +60,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Pack a yew bow, limpwurt roots and a light",
+      "text": "Before you talk to Lucien, pack a yew bow, 20 limpwurt roots and a lit candle or other light. Leave heavy armour in the bank.",
+      "prep": true,
+      "saves": "The dark stairs, the Fire Warrior and Winelda each let you straight on, instead of sending you out of the dungeon for a light, a bow or roots.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Accept Lucien's mission",
       "text": "Talk to Lucien in the Flying Horse Inn in East Ardougne and pick:",
@@ -134,7 +142,7 @@
     {
       "title": "Cross the lava bridge for the lever",
       "text": "Cross the bridge over the lava, pick up the Lever on the far side and cross back.",
-      "warn": "Wear the boots of lightness and bank everything heavy first. Unless you weigh less than nothing, the bridge drops you in the lava for 20 damage.",
+      "warn": "Wear the boots of lightness and carry nothing heavy. The bow, roots and light you brought are light enough, but heavy armour is not: unless you weigh less than nothing, the bridge drops you in the lava for 20 damage.",
       "at": [
         2637,
         9819,
@@ -197,12 +205,12 @@
       ]
     },
     {
-      "title": "Help Winelda",
-      "text": "Go through the Fire Warrior's door and talk to the witch Winelda by the lava. Pick:",
+      "title": "Help Winelda, then talk again",
+      "text": "Go through the Fire Warrior's door and talk to the witch Winelda by the lava. Pick the line below, then talk to her again straight away: she takes the 20 limpwurt roots you brought.",
       "options": [
         "Yes I do!"
       ],
-      "after": "Bring her 20 limpwurt roots and she teleports you over.",
+      "after": "She teleports you over the lava.",
       "dialogue": [
         {
           "by": "Winelda",
@@ -457,7 +465,8 @@
     "The boots of lightness weigh -10 lb when worn, so everything else you carry must weigh under that. If you die, worn boots of lightness return to their normal form.",
     "The Fire Warrior despawns if you leave it for about ten minutes; trying its door again brings it back.",
     "Lucien's house door only opens once you have started the quest.",
-    "To leave the far side of the lava, climb the ladder in the small cave north-east of where Winelda leaves you. It comes up in a locked house by McGrubor's Wood, and the Shiny key in your inventory opens its door. Winelda cannot be reached from that side."
+    "To leave the far side of the lava, climb the ladder in the small cave north-east of where Winelda leaves you. It comes up in a locked house by McGrubor's Wood, and the Shiny key in your inventory opens its door. Winelda cannot be reached from that side.",
+    "Winelda's first talk only sets her task; talk to her a second time with the 20 roots and she takes them and teleports you at once, so the roots never cost a trip if you brought them."
   ],
   "sources": [
     "scripts/quests/quest_ikov/scripts/quest_ikov.rs2",

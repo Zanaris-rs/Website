@@ -16,7 +16,7 @@
     {
       "obj": "coins",
       "count": 5,
-      "note": "For a Khali brew from the Khazard barman."
+      "note": "Bring them before you start, for a Khali brew from the Khazard barman."
     }
   ],
   "recommended": [
@@ -43,6 +43,14 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring coins, food and your armour",
+      "text": "Before you talk to Lady Servil, bring at least 5 coins, plenty of food and your own armour and weapon. You wear Khazard's uniform to get in, then swap back into your own before you free Jeremy.",
+      "prep": true,
+      "saves": "The barman wants 5 coins for the Khali brew, and once you free Jeremy you are kept in the arena for three fights, with no way out to a bank.",
+      "stage": "0",
+      "npc": "lady_servil"
+    },
     {
       "title": "Offer to help Lady Servil",
       "text": "Talk to Lady Servil by her broken cart north-west of Khazard Port and pick:",
@@ -146,7 +154,7 @@
     },
     {
       "title": "Buy a Khali brew",
-      "text": "Talk to the Khazard barman in the bar west of the prison and pick:",
+      "text": "Talk to the Khazard barman in the bar west of the prison, with the coins you brought, and pick:",
       "options": [
         "I'd like a Khali brew please."
       ],
@@ -242,6 +250,7 @@
     {
       "title": "Free Jeremy Servil",
       "text": "Go to the cells on the east side of the arena and use the Khazard cell keys on Jeremy Servil's cell gate.",
+      "warn": "Swap back into the armour and weapon you brought before you use the keys: the ogre fight starts straight away.",
       "after": "You are both taken into the arena.",
       "dialogue": [
         {
@@ -433,7 +442,8 @@
     "If you lose the Khazard cell keys before freeing Jeremy, talk to the drunk guard again in uniform and he gives you his spare set.",
     "General Khazard cannot be attacked until Bouncer is dead. Killing him is not needed to finish the quest; he only counts as killed if he dies while you are inside the arena.",
     "Once you are locked up, guards stop you leaving the arena until you have beaten both the scorpion and Bouncer. If you get out some other way, trying one of the guarded doors puts you straight back into the arena for the next fight.",
-    "After the quest, Khazard Guards recognise you as the one who killed Bouncer and attack you if you speak to them."
+    "After the quest, Khazard Guards recognise you as the one who killed Bouncer and attack you if you speak to them.",
+    "The Khali brew cannot be bought ahead: the barman only offers it once the bored guard has asked you for a drink. The uniform chest is empty too until Lady Servil has asked for your help."
   ],
   "sources": [
     "scripts/quests/quest_arena/scripts/quest_arena.rs2",

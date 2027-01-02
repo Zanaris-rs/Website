@@ -17,6 +17,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
   const H = heading;
   const steps = quest.steps ?? [];
   const chain = chainOf(quest.id);
+  const prepCount = steps.filter((s) => s.prep).length;
   const opens = unlocks(quest.id);
   const a = (href: string, text: string) => (
     <a href={href} className={link}>
@@ -77,6 +78,11 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
               <tr>
                 <th scope="row">Items required</th>
                 <td>
+                  {prepCount && quest.items?.length ? (
+                    <p className={q.prepNote}>
+                      Fetch {prepCount === 1 ? "it" : "them"} first: {prepCount === 1 ? "step 1" : `steps 1–${prepCount}`} of the walkthrough, before the quest starts.
+                    </p>
+                  ) : null}
                   {quest.items?.length ? (
                     <QuestItems questId={quest.id} items={quest.items} link={link} />
                   ) : (
@@ -167,7 +173,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
           </table>
 
           <H className={q.head}>Walkthrough</H>
-          <QuestSteps questId={quest.id} steps={steps} link={link} />
+          <QuestSteps questId={quest.id} steps={steps} link={link} noPrep={quest.noPrep} />
 
           <H className={q.head}>Rewards</H>
           <div className={q.rewards}>

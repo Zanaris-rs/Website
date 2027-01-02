@@ -14,7 +14,7 @@
     {
       "obj": "pot_empty",
       "count": 1,
-      "note": "To carry flour from the Barrel of flour in the mansion's kitchen. You can refill it as often as you like."
+      "note": "Bring three before you start. The Barrel of flour in the mansion's kitchen fills pots you bring, and each flouring empties one."
     }
   ],
   "recommended": [
@@ -22,6 +22,14 @@
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring three empty pots",
+      "text": "Before you talk to the guards, put three empty pots in your pack. Arhein's store in Catherby sells them, as do most general stores.",
+      "prep": true,
+      "saves": "The kitchen's flour barrel only fills pots you bring and none lie near the mansion, and with three you can flour the dagger and both suspects' silver without going back to the barrel between them.",
+      "stage": "0",
+      "npc": "murderguard"
+    },
     {
       "title": "Offer to help the guards",
       "text": "Talk to a Guard at the Sinclair Mansion. The murderer, one of Lord Sinclair's six children, is chosen at random now. Pick:",
@@ -88,8 +96,8 @@
       "stage": "1"
     },
     {
-      "title": "Collect the family's silver",
-      "text": "Search each family member's barrel for their silver item. Anna's and Bob's are on the ground floor to the west; the other four are upstairs.",
+      "title": "Collect the two suspects' silver",
+      "text": "Search the barrels of the two suspects your thread points to for their silver item. Anna's and Bob's are on the ground floor to the west; the other four are upstairs.",
       "dialogue": [
         {
           "say": "There's something shiny hidden at the bottom. You take Anna's Silver Necklace."
@@ -123,11 +131,11 @@
     },
     {
       "title": "Get flour and flypaper",
-      "text": "In the kitchen, take flour from the Barrel of flour into your empty pot. Investigate the Sacks beside it and pick:",
+      "text": "In the kitchen, use the Barrel of flour to fill all three pots you brought. Investigate the Sacks beside it three times, picking each time:",
       "options": [
         "Yes, it might be useful."
       ],
-      "after": "You get Flypaper. Both can be taken again.",
+      "after": "You get a piece of Flypaper each time, one for each print.",
       "dialogue": [
         {
           "say": "There's some flypaper in there. Should I take it?"
@@ -145,8 +153,8 @@
     },
     {
       "title": "Take the fingerprints",
-      "text": "Flour the dagger, then use Flypaper on it for the Unknown print. Do the same to the silver items, then use each print on the Unknown print until one matches.",
-      "warn": "Each flouring empties the pot, so refill it at the barrel each time. Start with the two suspects your thread points to.",
+      "text": "Flour the dagger, then use Flypaper on it for the Unknown print. Do the same to the two silver items, then use each print on the Unknown print until one matches.",
+      "warn": "Each flouring empties a pot. If one runs short, refill it at the barrel.",
       "list": [
         "Pot of flour on an item, then Flypaper on the floury item, then the print on the Unknown print"
       ],
@@ -486,7 +494,8 @@
     "Asking the Poison Salesman \"Who did you sell Poison to at the house?\" again later puts your poison evidence back to the start, so you would have to ask the murderer and investigate their spot again. Ask him only once.",
     "If you lose the thread, investigate the window again for more. A silver item can be taken from its barrel again only if you no longer have it.",
     "The Pungent pot is only for flavour: you can show it to the Poison Salesman, but it is not needed as proof and cannot be used to carry flour.",
-    "All the evidence (silver items, prints, thread, dagger, pot, flypaper) is taken from your inventory and bank when you hand in the case."
+    "All the evidence (silver items, prints, thread, dagger, pot, flypaper) is taken from your inventory and bank when you hand in the case.",
+    "Only the two suspects the thread points to need their silver fingerprinted: the guard wants the print that matches, not the others. Once one suspect's print fails to match, the other is the murderer."
   ],
   "sources": [
     "scripts/quests/quest_murder/scripts/quest_murder.rs2",

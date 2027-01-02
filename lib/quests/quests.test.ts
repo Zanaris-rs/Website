@@ -47,6 +47,20 @@ describe("a guide", () => {
     for (const shot of new Set(shots)) expect(existsSync(path.join(__dirname, "../../public/img/quests", shot)), shot).toBe(true);
   });
 
+  it("is the fast route: what can be fetched ahead comes first, or it says why nothing can", () => {
+    for (const q of QUESTS) {
+      const steps = q.steps ?? [];
+      const firstQuestStep = steps.findIndex((s) => !s.prep);
+      expect(firstQuestStep, `${q.id} has quest steps`).toBeGreaterThanOrEqual(0);
+      expect(steps.slice(firstQuestStep).some((s) => s.prep), `${q.id} prep steps lead`).toBe(false);
+      for (const s of steps) expect(Boolean(s.prep), `${q.id} "${s.title}" says what it saves only if prep`).toBe(Boolean(s.saves));
+      expect(firstQuestStep > 0 || Boolean(q.noPrep), `${q.id} has prep steps or says why not`).toBe(true);
+    }
+    const rj = questById("romeojuliet")!;
+    expect(rj.steps![0].prep).toBe(true);
+    expect(rj.steps!.filter((s) => /cadava berries/i.test(s.title))).toHaveLength(1);
+  });
+
   it("only ever needs quests that exist, and never itself", () => {
     for (const q of QUESTS) {
       for (const need of q.quests ?? []) expect(questById(need), `${q.id} needs ${need}`).not.toBeNull();

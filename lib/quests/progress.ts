@@ -23,9 +23,16 @@ export function readProgress(raw: string | null, stepCount: number): Set<number>
 
 /** What to store after ticking or unticking one step; null when nothing is left ticked. */
 export function writeProgress(done: ReadonlySet<number>, index: number, ticked: boolean): string | null {
+  return writeProgressAll(done, [index], ticked);
+}
+
+/** What to store after ticking (or unticking) several steps at once, such as every prep step. */
+export function writeProgressAll(done: ReadonlySet<number>, indices: readonly number[], ticked: boolean): string | null {
   const next = new Set(done);
-  if (ticked) next.add(index);
-  else next.delete(index);
+  for (const index of indices) {
+    if (ticked) next.add(index);
+    else next.delete(index);
+  }
   return next.size ? JSON.stringify([...next].sort((x, y) => x - y).map((i) => i + 1)) : null;
 }
 

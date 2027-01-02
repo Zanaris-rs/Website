@@ -22,6 +22,15 @@ export type Spot = readonly [number, number, number];
 export type Step = {
   readonly title: string;
   readonly text: string;
+  /**
+   * Done before the quest asks for it: fetching what a later step needs, so no walk is made twice.
+   * Prep steps lead the walkthrough.
+   */
+  readonly prep?: boolean;
+  /** What doing a prep step first saves: "a walk back to the mine". */
+  readonly saves?: string;
+  /** Who the step is for, in a quest with sides: "Black Arm Gang players". */
+  readonly only?: string;
   /** What must not be done (or must be done first) or the step goes wrong: shown in red. */
   readonly warn?: string;
   /** What to pick in the conversation, in order. */
@@ -83,6 +92,8 @@ export type Quest = {
   readonly recommended?: readonly string[];
   readonly enemies?: readonly { readonly name: string; readonly level: number; readonly calc?: string; readonly note?: string }[];
   readonly steps?: readonly Step[];
+  /** Why nothing is worth fetching ahead, when no step is prep. */
+  readonly noPrep?: string;
   /** The quest told as a story, in `public/quest-text/<id>.json`. */
   readonly story?: { readonly chapters: number; readonly words: number };
   readonly rewards?: readonly string[];

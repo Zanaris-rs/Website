@@ -40,32 +40,32 @@
     {
       "obj": "vial_water",
       "count": 1,
-      "note": "For the serum. Razmire sells them once his store is open; Mort'ton also has a sink."
+      "note": "For the serum. Bring two before you start: Razmire's shop stays shut until you have killed five shades. Mort'ton also has a sink."
     },
     {
       "obj": "ashes",
       "count": 1,
-      "note": "For the serum."
+      "note": "For the serum. Bring two before you start: nobody in Mort'ton sells them."
     },
     {
       "obj": "logs",
       "count": 1,
-      "note": "Ordinary logs, to make pyre logs."
+      "note": "Ordinary logs, to make pyre logs. Bring them before you start: Razmire does not sell logs."
     },
     {
       "obj": "tinderbox",
       "count": 1,
-      "note": "To light the temple's fire altar and the funeral pyre."
+      "note": "To light the temple's fire altar and the funeral pyre. Bring one, or buy one from Razmire once his shop opens."
     },
     {
       "obj": "hammer",
       "count": 1,
-      "note": "To repair the temple."
+      "note": "To repair the temple. Bring one, or buy one from Razmire once his shop opens."
     },
     {
       "obj": "woodplank",
       "count": 3,
-      "note": "Temple materials. Each set is one wooden plank, one limestone brick and five swamp paste. Razmire's building store sells all three once it opens; bring several sets."
+      "note": "Temple materials. Each set is one wooden plank, one limestone brick and five swamp paste. Buy them from Razmire's building store the moment he opens it, while he is still lucid."
     },
     {
       "obj": "limestonebrick",
@@ -91,6 +91,19 @@
   ],
   "steps": [
     {
+      "title": "Bring vials of water, ashes, logs and a tinderbox",
+      "text": "Before you go to Mort'ton, put two vials of water, two ashes, some ordinary logs, a tinderbox and a hammer in your pack. Burning a log with the tinderbox leaves ashes.",
+      "prep": true,
+      "saves": "Razmire's shops stay shut until five shades are dead and never sell ashes or logs, so you mix the serum the moment you read the diary and make pyre logs without leaving Mort'ton.",
+      "stage": "0",
+      "loc": "shades_experimentshelf",
+      "at": [
+        3481,
+        3279,
+        0
+      ]
+    },
+    {
       "title": "Find and read the diary",
       "text": "In Herbi Flax's house in south-west Mort'ton, search the shelf for his diary and the table for herbs. Read the diary to the last page.",
       "after": "The quest starts when you turn to the last page.",
@@ -110,7 +123,7 @@
     },
     {
       "title": "Make serum 207",
-      "text": "Identify a tarromin and add it to a vial of water, then add ashes. This makes serum 207 (Herblore 15).",
+      "text": "Identify a tarromin from the table and add it to one of the vials of water you brought, then add ashes. Make both: each serum 207 has three doses (Herblore 15).",
       "warn": "Read the whole diary first, or you cannot make it.",
       "stage": "5",
       "anywhere": true
@@ -170,9 +183,12 @@
       ]
     },
     {
-      "title": "Bring the remains to Razmire",
-      "text": "Use serum on Razmire if needed and talk to him with the five remains.",
-      "after": "He takes two and opens his shops to you.",
+      "title": "Bring the remains to Razmire and stock up",
+      "text": "Use serum on Razmire if needed and talk to him with the five remains. He takes two and opens his shops. Pick the building store and buy as many sets of temple materials as you have room for.",
+      "options": [
+        "Can I see the building store please?"
+      ],
+      "after": "Each set is one wooden plank, one limestone brick and five swamp paste.",
       "dialogue": [
         {
           "by": "Razmire Keelgan",
@@ -196,6 +212,10 @@
         {
           "by": "Razmire Keelgan",
           "say": "Now that you've slayed some of those nasty shades, I feel motivated to help you out, I can trade with you now if you like."
+        },
+        {
+          "by": "you",
+          "say": "Can I see the building store please?"
         }
       ],
       "npc": "razmire_keelgan",
@@ -207,9 +227,24 @@
       ]
     },
     {
-      "title": "Show the remains to Ulsquire",
-      "text": "Ulsquire Shauncy, the priest, lives a short way south-east of Razmire and is afflicted too. Use serum on him.",
-      "after": "He takes one Loar remains to study.",
+      "title": "Buy olive oil from Razmire",
+      "text": "Right-click Razmire Keelgan and choose Trade-General-Store. Buy an Olive oil for the sacred flame, and a hammer or tinderbox if you have not brought one.",
+      "warn": "He only trades while the serum lasts. Use it on him again if he has relapsed.",
+      "npc": "razmire_keelgan",
+      "stage": "45",
+      "at": [
+        3489,
+        3296,
+        0
+      ]
+    },
+    {
+      "title": "Show the remains to Ulsquire, then ask about the temple",
+      "text": "Ulsquire Shauncy, the priest, lives a short way south-east of Razmire and is afflicted too. Use serum on him and he takes one Loar remains. Talk to him again straight away and pick:",
+      "options": [
+        "What can you tell me about that temple?"
+      ],
+      "after": "You may now rebuild the temple of Flaemtaer.",
       "dialogue": [
         {
           "by": "Ulsquire Shauncy",
@@ -233,20 +268,7 @@
         },
         {
           "say": "You show the shade remains to the priest. He wanders off to study the bones."
-        }
-      ],
-      "npc": "ulsquire_shauncy_afflicted",
-      "stage": "45"
-    },
-    {
-      "title": "Ask Ulsquire about the temple",
-      "text": "Talk to Ulsquire again and pick:",
-      "options": [
-        "What can you tell me about that temple?",
-        "What did you find out about the remains?"
-      ],
-      "after": "Rebuild the temple of Flaemtaer with Razmire's materials.",
-      "dialogue": [
+        },
         {
           "by": "Ulsquire Shauncy",
           "say": "Ah, hello again, what can I do for you now?"
@@ -266,55 +288,22 @@
         {
           "by": "Ulsquire Shauncy",
           "say": "I couldn't do it alone, I'd need a few expert artisans to help with the construction. I'd also need a good supply of limestone bricks, swamp paste and wooden planks. Thankfully Razmire stocks all these items. (Sigh)"
-        },
-        {
-          "by": "you",
-          "say": "What did you find out about the remains."
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "The shade remains are made of a strange substance which I've not come across before. I believe we should put these tormented spirits to rest."
-        },
-        {
-          "by": "you",
-          "say": "How do we do that? You can't even bury the remains!"
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "Quite right...I was thinking that a holy cremation would do the trick, but the funeral pyres need specially prepared 'pyre logs' - normal logs that have been treated with 'sacred oil' to give it a nice holy touch."
-        },
-        {
-          "by": "you",
-          "say": "How would I make some sacred oil?"
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "You won't! It's a pagan secret lost a long time ago. Normally I would try to bless some commonly found vegetable oil, but I'm so weak from this illness that I know I just won't be able to do it."
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "Huh! I used to joke with Herbi Flax that if 'Flaemtaer temple' was still standing, we could practice some ancient pagan rituals and incite the sacred flame! Huh, I'm not surprised that he never took me seriously!"
         }
       ],
-      "npc": "ulsquire_shauncy",
-      "stage": "47",
-      "at": [
-        3496,
-        3289,
-        0
-      ]
+      "npc": "ulsquire_shauncy_afflicted",
+      "stage": "45"
     },
     {
       "title": "Rebuild the temple",
-      "text": "Right-click Razmire Keelgan and choose Trade-Builders-Store for planks, limestone bricks and swamp paste. Then repair all fifteen walls of the temple north of town.",
-      "warn": "Use serum on Razmire first, or he will not trade. Each set is one plank, one brick and five swamp paste. Bring a hammer.",
+      "text": "Repair all fifteen walls of the temple north of town with the materials you bought. If you run out, use serum on Razmire, then right-click Razmire Keelgan and choose Trade-Builders-Store.",
+      "warn": "Keep the hammer in your pack. Each set is one plank, one brick and five swamp paste.",
       "after": "You may then light the holy fire altar.",
       "loc": "templefire_altar_nofire_broken",
       "stage": "50-55"
     },
     {
       "title": "Light the sacred flame",
-      "text": "Use a tinderbox on the fire altar in the middle of the temple. It may take a few tries.",
+      "text": "Use the tinderbox you brought on the fire altar in the middle of the temple. It may take a few tries.",
       "warn": "The temple needs at least 10% sanctity, and it drains over time.",
       "loc": "templefire_altar_nofire",
       "stage": "60",
@@ -326,44 +315,8 @@
     },
     {
       "title": "Make sacred oil",
-      "text": "Use olive oil on the lit altar to make sacred oil. For a free Olive oil(3), use serum on Ulsquire and pick:",
+      "text": "Use the Olive oil you bought from Razmire on the lit altar to make sacred oil.",
       "warn": "The flame needs at least 10% sanctity.",
-      "options": [
-        "What should I do when the temple is built?"
-      ],
-      "dialogue": [
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "Ah, hello again, what can I do for you now?"
-        },
-        {
-          "by": "you",
-          "say": "Hello there, I've started repairing the temple."
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "That's great, carry on the good work. I'm sure that the temple is the key to unlocking a better life for all of us in Mort'ton."
-        },
-        {
-          "by": "you",
-          "say": "What should I do when the temple is built?"
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "I've researched this much, it seems that the temple was dedicated to the worship of elemental flame or fire. The sacred flame was said to be very holy and was used somehow to sanctify oil for use in cremations."
-        },
-        {
-          "by": "Ulsquire Shauncy",
-          "say": "The pagans believed that sacred oil sanctified the cremation ceremony and thus helped the deceased pass onto the next life, and it helped the logs to burn! In case there's any truth in the story, have this!"
-        },
-        {
-          "say": "Ulsquire gives you some olive oil."
-        },
-        {
-          "by": "you",
-          "say": "Thanks!"
-        }
-      ],
       "loc": "templefire_altar",
       "stage": "60",
       "at": [
@@ -374,7 +327,7 @@
     },
     {
       "title": "Make pyre logs",
-      "text": "Use the sacred oil on ordinary logs. Two doses turn them into pyre logs.",
+      "text": "Use the sacred oil on the logs you brought. Two doses turn them into pyre logs.",
       "stage": "65",
       "anywhere": true
     },
@@ -425,7 +378,10 @@
     "Each set of materials adds to a resource pool rather than being used at once. How many sets you need depends on your Crafting level and how many walls the shades knock down; the scripts do not give a fixed number.",
     "Optional: once you have made the serum, use the diary on the Apothecary in Varrock and trade it to him for 335 Herblore experience.",
     "Optional: with 20% sanctity you can use serum 207 on the sacred flame to make a permanent serum. Using it on Razmire or Ulsquire earns you around 200 coins from each.",
-    "If you lose the diary, the shelf gives you another, but the table gives its herbs only once."
+    "If you lose the diary, the shelf gives you another, but the table gives its herbs only once.",
+    "Razmire offers his shops in the same breath as taking the remains, so buy the temple materials and the olive oil there and then: he has to be lucid to trade, and coming back later costs another dose of serum.",
+    "Ulsquire takes a Loar remains without any menu, then talks normally if you speak to him again before the serum wears off, so the remains and the temple question are one visit.",
+    "Ulsquire gives one free Olive oil(3) if you pick \"What should I do when the temple is built?\" once you have started repairing, but buying one from Razmire when you stock up saves walking back to him."
   ],
   "sources": [
     "scripts/quests/quest_mortton/scripts/quest_mortton.rs2",

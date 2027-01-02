@@ -20,20 +20,34 @@
     {
       "obj": "swamp_tar",
       "count": 1,
-      "note": "Swamp tar lies on the ground in the Lumbridge Swamp south of Lumbridge."
+      "note": "Pick it up before you start: it lies on the ground in the swamp south of Lumbridge."
     },
     {
       "obj": "pot_flour",
       "count": 1,
-      "note": "Mixed with the swamp tar to make raw swamp paste."
+      "note": "Bring it before you start, to mix with the swamp tar. Wydin's food store in Port Sarim and the Port Khazard general store sell them."
     }
   ],
   "recommended": [
-    "A tinderbox and logs, to make a fire for warming the swamp paste (it cannot be heated on a range).",
+    "A tinderbox and logs, to light a fire in Lumbridge Swamp for warming the swamp paste before you start (it cannot be heated on a range).",
     "A little food: the fishermen hit you if you climb the platform ladder without a lit torch, and picking up a sea slug bites you."
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Make swamp paste first",
+      "text": "Bring a pot of flour, a tinderbox and logs to the swamp south of Lumbridge. Pick up a Swamp tar and use it on the flour. Light a fire and use the raw swamp paste on it to warm it.",
+      "prep": true,
+      "saves": "Holgart patches his boat on your second word with him, instead of sending you from Witchaven to Lumbridge Swamp and back.",
+      "warn": "It must be a fire: a range will not warm it.",
+      "after": "You get Swamp paste.",
+      "stage": "0",
+      "at": [
+        3202,
+        3169,
+        0
+      ]
+    },
     {
       "title": "Talk to Caroline",
       "text": "Talk to Caroline in Witchaven and pick:",
@@ -95,8 +109,12 @@
       "stage": "0"
     },
     {
-      "title": "Ask Holgart for a ride",
-      "text": "Talk to Holgart by his row boat in Witchaven. His boat is full of holes and he needs swamp paste.",
+      "title": "Talk to Holgart, then again",
+      "text": "Talk to Holgart by his row boat in Witchaven. He asks for swamp paste: talk to him again straight away and hand over the paste you brought. He patches his boat. Pick:",
+      "options": [
+        "Okay, lets do it."
+      ],
+      "after": "He rows you out to the fishing platform.",
       "dialogue": [
         {
           "by": "you",
@@ -137,30 +155,7 @@
         {
           "by": "you",
           "say": "I'll see what I can do."
-        }
-      ],
-      "npc": "holgartland",
-      "stage": "1"
-    },
-    {
-      "title": "Make swamp paste",
-      "text": "Use the swamp tar on a pot of flour to make raw swamp paste. Then use it on a fire to warm it into swamp paste.",
-      "warn": "It must be a fire: a range will not warm it.",
-      "stage": "1-2",
-      "at": [
-        2648,
-        3355,
-        0
-      ]
-    },
-    {
-      "title": "Give Holgart the paste",
-      "text": "Talk to Holgart again with the swamp paste. He patches his boat. Pick:",
-      "options": [
-        "Okay, lets do it."
-      ],
-      "after": "He rows you out to the fishing platform.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Hello Holgart."
@@ -193,7 +188,7 @@
         }
       ],
       "npc": "holgartland",
-      "stage": "2-3"
+      "stage": "1"
     },
     {
       "title": "Find Kennith",
@@ -539,12 +534,13 @@
     "Oyster pearls"
   ],
   "notes": [
-    "Holgart only asks for the paste the first time you talk to him; even if you already have swamp paste, you have to talk to him a second time to hand it over.",
+    "Holgart only asks for the paste the first time you talk to him; even if you already have swamp paste, you have to talk to him a second time to hand it over. So make the paste before you start and talk to him twice in a row.",
     "Every boat trip to the platform puts out any lit torches you are carrying, including the trip back from Kent's island. Light the torch on the platform after you have spoken to Kent.",
     "Lighting the sticks only moves the quest on if you do it after talking to Kent. Lighting the sticks needs Firemaking 30 and can fail; the dry sticks are not used up, so you can relight a torch with them later.",
     "If you lose the torch, Bailey gives you another.",
     "Without a lit torch, the fishermen hit you with a fishing rod when you climb the ladder, from the time you have spoken to Kent until the quest is finished.",
-    "Picking up a sea slug always bites you for 3 damage and you drop it."
+    "Picking up a sea slug always bites you for 3 damage and you drop it.",
+    "Mixing and warming the swamp paste does not depend on the quest, so it can all be done in Lumbridge Swamp before you meet Caroline."
   ],
   "sources": [
     "scripts/quests/quest_seaslug/scripts/quest_seaslug.rs2",

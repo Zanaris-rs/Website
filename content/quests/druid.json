@@ -1,21 +1,57 @@
 {
   "id": "druid",
   "summary": "Long ago dark wizards cursed the druids' stone circle south of Varrock. The druids of Taverley need help preparing a ritual to purify it, and in return they will teach you Herblore.",
-  "start": { "text": "Talk to Kaqemeex at the druids' stone circle just north of Taverley.", "npc": "kaqemeex" },
+  "start": {
+    "text": "Talk to Kaqemeex at the druids' stone circle just north of Taverley.",
+    "npc": "kaqemeex"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
-    "other": ["Able to fight a level 19 suit of armour in Taverley Dungeon, or slip past it"]
+    "other": [
+      "Able to fight a level 19 suit of armour in Taverley Dungeon, or slip past it"
+    ]
   },
   "items": [
-    { "obj": "raw_beef", "count": 1, "note": "From cows." },
-    { "obj": "raw_rat_meat", "count": 1, "note": "From giant rats." },
-    { "obj": "raw_bear_meat", "count": 1, "note": "From bears." },
-    { "obj": "raw_chicken", "count": 1, "note": "From chickens." }
+    {
+      "obj": "raw_beef",
+      "count": 1,
+      "note": "Bring it from the start: from cows."
+    },
+    {
+      "obj": "raw_rat_meat",
+      "count": 1,
+      "note": "Bring it from the start: from giant rats."
+    },
+    {
+      "obj": "raw_bear_meat",
+      "count": 1,
+      "note": "Bring it from the start: from bears."
+    },
+    {
+      "obj": "raw_chicken",
+      "count": 1,
+      "note": "Bring it from the start: from chickens."
+    }
   ],
-  "recommended": ["Some food and armour for Taverley Dungeon", "Bring the four raw meats with you when you go down, so one trip to the cauldron is enough"],
-  "enemies": [{ "npc": "suit_of_armour", "note": "Two suits of armour stand beside the iron doors to the cauldron room. Opening the doors from outside brings one to life each time while any are left standing." }],
+  "recommended": [
+    "Some food and armour for Taverley Dungeon"
+  ],
+  "enemies": [
+    {
+      "npc": "suit_of_armour",
+      "note": "Two suits of armour stand beside the iron doors to the cauldron room. Opening the doors from outside brings one to life each time while any are left standing."
+    }
+  ],
   "steps": [
+    {
+      "title": "Bring the four raw meats",
+      "text": "Before you talk to Kaqemeex, put one each of raw beef, raw rat meat, raw bear meat and raw chicken in your pack. Cows, giant rats, bears and chickens drop them, or bring them from your bank.",
+      "prep": true,
+      "saves": "Sanfew sends you to the cauldron the moment you meet him, so you go straight down to Taverley Dungeon instead of hunting four animals mid-quest.",
+      "stage": "0",
+      "npc": "kaqemeex"
+    },
     {
       "title": "Offer to help Kaqemeex",
       "text": "Talk to Kaqemeex at the stone circle north of Taverley and pick:",
@@ -76,7 +112,7 @@
         "I've been sent to help purify the Varrock stone circle.",
         "Where can I find this cauldron?"
       ],
-      "after": "He needs four raw meats dipped in the Cauldron of Thunder.",
+      "after": "He needs four raw meats dipped in the Cauldron of Thunder: you have them already.",
       "dialogue": [
         {
           "by": "Sanfew",
@@ -112,7 +148,7 @@
     },
     {
       "title": "Dip the meats in the Cauldron of Thunder",
-      "text": "In Taverley Dungeon, go through the iron doors to the Cauldron of Thunder. Use each raw meat on the cauldron.",
+      "text": "Go south to Taverley Dungeon and through the iron doors to the Cauldron of Thunder. Use each raw meat you brought on the cauldron.",
       "warn": "Talk to Sanfew first: the cauldron does nothing until you have. Opening the doors from outside wakes a suit of armour, which attacks.",
       "list": [
         "Raw beef becomes Enchanted beef",
@@ -241,7 +277,8 @@
   ],
   "notes": [
     "The Herblore skill itself is not switched on by the quest in these scripts: identifying herbs and making potions only check your Herblore level. The quest's experience is what lifts you to level 3, where Guam leaves can be identified.",
-    "Completing this quest is required to start Jungle Potion with Trufitus, and it is one of the first steps towards Eadgar's Ruse with Sanfew."
+    "Completing this quest is required to start Jungle Potion with Trufitus, and it is one of the first steps towards Eadgar's Ruse with Sanfew.",
+    "The meats cannot be enchanted ahead: the Cauldron of Thunder does nothing until Sanfew has asked for them. Raw meats are not tied to the quest, though, so bringing all four from the start makes the dungeon a single trip."
   ],
   "sources": [
     "scripts/quests/quest_druid/scripts/quest_druid.rs2",
