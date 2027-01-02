@@ -83,6 +83,7 @@ const SQUARE_NAMES: Record<string, { name: string; why: string }> = {
   "43_73": { name: "Realm of the Fisher King (unhealed)", why: "Holy Grail: the whistle brings you here before grail_given_whistle; the Fisher King" },
   "43_60": { name: "Trollweiss Mountain", why: "Troll Romance: \"Crevasse out to Trollweiss Mountain\" leads here" },
   "37_73": { name: "Legends Quest lower dungeon", why: "Legends Quest sets legends_enter_lower_dungeon on the way in" },
+  "44_50": { name: "Crandor", why: "maps/labels.txt names Crandor at 2839,3271 as a size-2 label, which this reads past; Dragon Slayer's ship lands here" },
   "41_46": { name: "Feldip Hills (Rantz)", why: "Big Chompy Bird Hunting: Rantz's area; the nearest region label is Feldip Hills" },
   "0_54_148": { name: "Kalphite Queen's chamber", why: "kalphite_chamber_entrance_coord; the Kalphite Queen" },
   "2_54_148": { name: "Kalphite burrow", why: "kalphite_burrow_entrance_coord, which exits to the desert" },
