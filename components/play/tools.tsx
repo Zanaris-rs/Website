@@ -682,7 +682,7 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
             </li>
             <li>
-              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Click a place to look at it: it opens in <b>the look</b>, a window over the panes, and the game beside it keeps running untouched. A lit one is kept as a pane: clicking it shows it. The game and its helpers (chat, worlds, timers) open as panes. Fold the list to icons with the arrow at its top.
+              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Click a place to look at it: it opens in <b>the look</b>, a window over the panes, and the game beside it keeps running untouched. A lit one is kept as a pane: clicking it shows it. Chat opens as a pane. The worlds and the timers pop up from the game pane’s bar, where running timers show as small clocks; Settings is a window you can move. Each has <b>Keep</b> to make it a pane. Fold the list to icons with the arrow at its top.
             </li>
             <li>
               <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, and you (or <span className={s.kbd}>Log in</span>). <span className={s.kbd}>{mod} K</span> goes to anything: a place, a player, a clan. <span className={s.kbd}>?</span> lists every shortcut.

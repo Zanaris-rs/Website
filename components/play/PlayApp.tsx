@@ -76,6 +76,7 @@ import {
   matchKind,
 } from "@/lib/play/layout";
 import { type Look as LookTrail, linkGoes, lookAt, lookBox, lookOpen, lookReplace, lookStep } from "@/lib/play/look";
+import FloatWindow from "./FloatWindow";
 import Look from "./Look";
 import lk from "./Look.module.css";
 import type { GoItem } from "@/lib/play/goto";
@@ -111,9 +112,10 @@ import {
   type Settings,
 } from "./tools";
 import { Swatch } from "./Appearance";
+import { useEscape } from "@/lib/play/escape";
 import { useAppearance } from "./useAppearance";
 import { type ChatMode, useChat } from "./useChat";
-import { type Timer, useTimers } from "./useTimers";
+import { formatClock, secondsLeft, type Timer, useTimers } from "./useTimers";
 import { useWriteWhenChanged } from "./useWriteWhenChanged";
 import s from "./Play.module.css";
 
@@ -175,6 +177,7 @@ type Menu =
   | { kind: "keep"; x: number; y: number }
   /** The worlds, over the game pane from its globe: a look, not a pane. */
   | { kind: "worlds"; x: number; y: number }
+  | { kind: "timers"; x: number; y: number }
   /** A phone's list of everything, from the bar. */
   | { kind: "places" }
   /** The bar's Theme menu. */
@@ -249,6 +252,31 @@ function subscribeShrink(onChange: () => void) {
  * game's helpers (chat, worlds, timers), the Welcome pane and Settings are
  * things you keep, and open as panes.
  */
+/**
+ * What pops over instead of opening a pane: Settings is a window of its own,
+ * the worlds and the timers pop up from the game pane's bar. Each has "Keep"
+ * to make it a pane.
+ */
+const POP_TOOLS: ReadonlySet<ToolId> = new Set<ToolId>(["settings", "timers", "worlds"]);
+/** The popovers' width. */
+const POP_W = 360;
+/** The Settings window's width. */
+const SETTINGS_W = 400;
+
+/** Where a popover opens: under its button in the game pane's bar, or high in the middle if that isn't shown. */
+function popAt(kind: "timers" | "worlds"): { x: number; y: number } {
+  const anchor = document.querySelector<HTMLElement>(`[data-pop="${kind}"]`);
+  const r = anchor?.getBoundingClientRect();
+  if (r && r.width > 0) return { x: r.right - POP_W, y: r.bottom };
+  return { x: Math.round(window.innerWidth / 2 - POP_W / 2), y: 56 };
+}
+
+/** Where the Settings window opens: top right, clear of the bar. */
+function settingsHome(): { x: number; y: number } {
+  const w = Math.min(SETTINGS_W, window.innerWidth - 16);
+  return { x: Math.max(8, window.innerWidth - w - 16), y: 48 };
+}
+
 function lookable(tool: ToolId): boolean {
   return tool !== "you" && tool !== "settings" && tool !== "chat" && tool !== "worlds" && tool !== "timers" && (addressOfTool(tool) !== null || pathFor(tool) !== null);
 }
@@ -299,6 +327,8 @@ export default function PlayApp(props: Props) {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
   const [sheet, setSheet] = useState<"help" | "rules" | "keys" | null>(null);
+  /** The Settings window, where it is; null while it is shut. */
+  const [settingsWin, setSettingsWin] = useState<{ x: number; y: number } | null>(null);
   /** Go to anything (Ctrl+K) is open. */
   const [finding, setFinding] = useState(false);
   /**
@@ -661,15 +691,6 @@ export default function PlayApp(props: Props) {
         }
         return;
       }
-      if (e.key !== "Escape") return;
-      if (dialog) setDialog(null);
-      else if (menu) {
-        setMenu(null);
-        menuOpener.current?.focus();
-        menuOpener.current = null;
-      } else if (sheet) setSheet(null);
-      else if (renaming) setRenaming(null);
-      else if (lookRef.current) closeLookRef.current();
     };
     const onDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -686,7 +707,21 @@ export default function PlayApp(props: Props) {
       document.removeEventListener("mousedown", onDown);
       window.removeEventListener("blur", onBlur);
     };
-  }, [dialog, menu, sheet, renaming]);
+  }, [menu]);
+
+  // Escape closes the window on top, and only that (`lib/play/escape.ts`).
+  useEscape(dialog !== null, () => setDialog(null));
+  useEscape(sheet !== null, () => setSheet(null));
+  useEscape(
+    menu !== null,
+    () => {
+      setMenu(null);
+      menuOpener.current?.focus();
+      menuOpener.current = null;
+    },
+    { returnFocus: false },
+  );
+  useEscape(lookTrail !== null, () => closeLookRef.current(), { returnFocus: false });
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -1256,6 +1291,18 @@ export default function PlayApp(props: Props) {
         setSheet("rules");
         return;
       }
+      // Settings, the worlds and the timers pop over rather than taking a pane,
+      // unless one is kept here already or a pane is asked for.
+      if (POP_TOOLS.has(tool) && !opts.how && !opts.into && !opts.near && !opts.side) {
+        const kept = leafHolding(activeTab(stateRef.current).root, tool);
+        if (kept) flashOn(kept.id, "Already open");
+        else if (tool === "settings") setSettingsWin((w) => w ?? settingsHome());
+        else {
+          const kind = tool === "timers" ? "timers" : "worlds";
+          setMenu({ kind, ...popAt(kind) });
+        }
+        return;
+      }
       const address = addressOfTool(tool);
       if (opts.how === "tab") {
         openInNewTab(tool, false);
@@ -1285,6 +1332,7 @@ export default function PlayApp(props: Props) {
       }
       stateRef.current = r.state;
       setState(r.state);
+      if (tool === "settings") setSettingsWin(null);
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (address !== null && opts.history !== false) showAddress(address, "push");
     },
@@ -2108,6 +2156,8 @@ export default function PlayApp(props: Props) {
   const chatUnread = chatHere ? 0 : Object.values(chat.unread).reduce((a, b) => a + b, 0);
 
   function previewOf(tool: ToolId) {
+    // What pops over opens no pane, so there is nowhere to show.
+    if (POP_TOOLS.has(tool)) return undefined;
     return (on: boolean) => setHoverTool((t) => (on ? tool : t === tool ? null : t));
   }
 
@@ -2393,16 +2443,28 @@ export default function PlayApp(props: Props) {
                 Full screen
               </button>
             ) : null}
+            {timerChips()}
             <button
               type="button"
               className={s.iconBtn}
               data-menu-trigger
+              data-pop="timers"
+              aria-haspopup="dialog"
+              aria-expanded={menu?.kind === "timers"}
+              onClick={() => setMenu((m) => (m?.kind === "timers" ? null : { kind: "timers", ...popAt("timers") }))}
+              title="Timers: start one, see them all"
+              aria-label="Timers"
+            >
+              <img src={iconFor("timers")} alt="" />
+            </button>
+            <button
+              type="button"
+              className={s.iconBtn}
+              data-menu-trigger
+              data-pop="worlds"
               aria-haspopup="dialog"
               aria-expanded={menu?.kind === "worlds"}
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                setMenu((m) => (m?.kind === "worlds" ? null : { kind: "worlds", x: r.right - 360, y: r.bottom }));
-              }}
+              onClick={() => setMenu((m) => (m?.kind === "worlds" ? null : { kind: "worlds", ...popAt("worlds") }))}
               title="Worlds: see them and switch"
               aria-label="Worlds"
             >
@@ -2628,6 +2690,40 @@ export default function PlayApp(props: Props) {
           }}
         />
       </div>
+    );
+  }
+
+  /** The timers, as small clocks in the game pane's bar: finished ones first, then the soonest. A click shows them all. */
+  function timerChips() {
+    if (timers.timers.length === 0) return null;
+    const shown = [...timers.timers].sort((a, b) => Number(b.done) - Number(a.done) || secondsLeft(a, timers.now) - secondsLeft(b, timers.now));
+    const room = phone ? 1 : 3;
+    const more = shown.length - room;
+    const openPop = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      setMenu((m) => (m?.kind === "timers" ? null : { kind: "timers", ...popAt("timers") }));
+    };
+    return (
+      <span className={lk.chips}>
+        {shown.slice(0, room).map((timer) => (
+          <button
+            key={timer.id}
+            type="button"
+            data-menu-trigger
+            className={`${lk.chip} ${timer.done ? lk.chipDone : timer.endsAt === null ? lk.chipPaused : ""}`}
+            title={timer.done ? `${timer.name} finished` : timer.endsAt === null ? `${timer.name}, paused` : `${timer.name}: ${formatClock(secondsLeft(timer, timers.now))} left`}
+            onClick={openPop}
+          >
+            {phone ? null : <span className={lk.chipName}>{timer.name}</span>}
+            <b>{timer.done ? "done" : formatClock(secondsLeft(timer, timers.now))}</b>
+          </button>
+        ))}
+        {more > 0 && !phone ? (
+          <button type="button" data-menu-trigger className={lk.chip} title={`${more} more timer${more === 1 ? "" : "s"}`} onClick={openPop}>
+            +{more}
+          </button>
+        ) : null}
+      </span>
     );
   }
 
@@ -3209,7 +3305,7 @@ export default function PlayApp(props: Props) {
 
       {/* ---------------- the tab’s panes ---------------- */}
       <div className={s.body} ref={bodyRef}>
-        {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry?.helper ? entryTool(entry) : null)} />}
+        {phone ? null : <Sidebar {...sidebarProps} folded={sideFolded || narrow} foldedForRoom={narrow} onFold={setSideFolded} onHover={(entry) => setHoverTool(entry?.helper && entry.helper !== "game" && !POP_TOOLS.has(entry.helper) ? entryTool(entry) : null)} />}
         {/* Filling the tab keeps every pane mounted: a page keeps its place, a form its words. */}
         <div className={s.root} ref={rootRef} data-max={maximised ? true : undefined}>
           {renderNode(tab.root)}
@@ -3246,7 +3342,7 @@ export default function PlayApp(props: Props) {
       {menu?.kind === "trail" ? trailMenu(menu) : null}
       {menu?.kind === "seam" ? seamMenu(menu) : null}
       {menu?.kind === "worlds" ? (
-        <div className={`${s.menu} ${lk.worldsPop}`} data-menu role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, 360), top: menu.y + 4, width: 360 }}>
+        <div className={`${s.menu} ${lk.worldsPop}`} data-menu role="dialog" aria-label="Worlds" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
           <div className={s.menuH}>Worlds</div>
           <div className={lk.worldsPopBody}>
             <WorldsPane ctx={ctx} />
@@ -3255,6 +3351,32 @@ export default function PlayApp(props: Props) {
             Keep the worlds as a pane
           </button>
         </div>
+      ) : null}
+      {menu?.kind === "timers" ? (
+        <div className={`${s.menu} ${lk.timersPop}`} data-menu role="dialog" aria-label="Timers" style={{ position: "fixed", left: clampX(menu.x, POP_W), top: menu.y + 4, width: POP_W }}>
+          <div className={s.menuH}>Timers</div>
+          <div className={lk.worldsPopBody}>
+            <TimersPane ctx={ctx} />
+          </div>
+          <button type="button" className={s.linkBtn} onClick={() => open("timers", { how: "pane" })}>
+            Keep the timers as a pane
+          </button>
+        </div>
+      ) : null}
+      {settingsWin ? (
+        <FloatWindow
+          name="Settings"
+          icon={iconFor("settings")}
+          at={settingsWin}
+          width={Math.min(SETTINGS_W, window.innerWidth - 16)}
+          onMove={setSettingsWin}
+          onKeep={() => open("settings", { how: "pane" })}
+          onClose={() => setSettingsWin(null)}
+        >
+          <div className={s.pb}>
+            <SettingsPane ctx={ctx} />
+          </div>
+        </FloatWindow>
       ) : null}
       {menu?.kind === "keep" ? (
         <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
@@ -3494,7 +3616,7 @@ function KeysSheet({ onClose }: { onClose: () => void }) {
     ["Tabs", []],
     ["Double-click · F2", ["Rename"]],
     ["Right-click a tab", ["Duplicate, close others, close to the right, reopen a closed tab"]],
-    ["Escape", ["Closes a menu, a box or this sheet"]],
+    ["Escape", ["Closes the window on top (a menu, a box, the look, Settings, this sheet), and only that"]],
   ];
   return (
     <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -3695,7 +3817,10 @@ function TabButton({
           onBlur={(e) => onRename(e.currentTarget.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") onRename(e.currentTarget.value);
-            if (e.key === "Escape") onRename(tab.name);
+            if (e.key === "Escape") {
+              e.preventDefault();
+              onRename(tab.name);
+            }
           }}
         />
       ) : (
