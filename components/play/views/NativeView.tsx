@@ -16,6 +16,17 @@ import v from "./Views.module.css";
  * What a native view may ask of the window, bound to the pane it is in.
  * Nothing in a view navigates the window: the game runs in it.
  */
+/**
+ * A view whose data ships with the app says what it shows, for its page's
+ * tab ("Dragon Slayer"); null for a list, which keeps its pane's name.
+ */
+export function useViewTitle(ctx: ViewCtx, title: string | null): void {
+  const say = useEffectEvent((t: string | null) => ctx.setTitle?.(t));
+  useEffect(() => {
+    say(title);
+  }, [title]);
+}
+
 export type ViewCtx = {
   /** The address this pane shows. */
   readonly address: string;
@@ -31,8 +42,18 @@ export type ViewCtx = {
    * it, such a click is the browser's own.
    */
   openNew?(address: string): void;
-  /** Shift- or middle-click on a link to a place: it opens in a new pane beside this one. */
+  /** Shift-click on a link to a place: it opens in a new pane beside this one. */
   openPane?(address: string): void;
+  /** Middle-click on a link to a place: it opens as a page behind this one, as a browser opens a tab behind. */
+  openBehind?(address: string): void;
+  /**
+   * What this view is showing, in a few words ("Dragon Slayer", "Goblin"):
+   * the name on its page's tab. Views that fetch say it by themselves (the
+   * answer's title); views whose data ships with the app say it when they know.
+   */
+  setTitle?(title: string | null): void;
+  /** Shows the chat pane, opening it if it isn't open. */
+  openChat?(): void;
   /** The app's own menu for a link to a view, at a point on the screen. */
   linkMenu(address: string, x: number, y: number): void;
   /** A link to the game: the window shows the game it has. True when it was one. */
@@ -115,6 +136,12 @@ export default function NativeView({ ctx, render }: { ctx: ViewCtx; render: (res
       active = false;
     };
   }, [ctx.address, who, tries, ctx.stamp]);
+
+  const title = current?.kind === "ok" ? current.response.title : null;
+  const sayTitle = useEffectEvent((t: string) => ctx.setTitle?.(t));
+  useEffect(() => {
+    if (title) sayTitle(title);
+  }, [title]);
 
   if (current === null) return <div className={v.state}>Loading…</div>;
   if (current.kind === "failed") {
@@ -233,10 +260,10 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
     }
   }
 
-  /** A click asking for a new tab or a new pane, on a link to a place: true when it opened one. */
-  function elsewhere(e: React.MouseEvent<HTMLDivElement>, how: "tab" | "pane"): boolean {
+  /** A click asking for a new tab, a new pane or a page behind, on a link to a place: true when it opened one. */
+  function elsewhere(e: React.MouseEvent<HTMLDivElement>, how: "tab" | "pane" | "behind"): boolean {
     const a = (e.target as Element).closest?.("a[href]");
-    const open = how === "tab" ? ctx.openNew : ctx.openPane;
+    const open = how === "tab" ? ctx.openNew : how === "behind" ? (ctx.openBehind ?? ctx.openPane) : ctx.openPane;
     if (!open || !a || !e.currentTarget.contains(a)) return false;
     const target = linkTarget(a.getAttribute("href") ?? "", ctx.address, window.location.origin);
     if (target.kind !== "pane") return false;
@@ -283,7 +310,7 @@ export function ViewLinks({ ctx, children, className }: { ctx: ViewCtx; children
         go(a.getAttribute("href") ?? "", e.currentTarget);
       }}
       onAuxClick={(e) => {
-        if (!e.defaultPrevented && e.button === 1) elsewhere(e, "pane");
+        if (!e.defaultPrevented && e.button === 1) elsewhere(e, "behind");
       }}
       onContextMenu={(e) => {
         const a = (e.target as Element).closest?.("a[href]");

@@ -129,9 +129,10 @@ export function questMapHref(id: string, step: number | null, at: readonly [numb
   return mapHref({ ...(at ? { at: { x: at[0], z: at[1], zoom } } : {}), quest: id, step });
 }
 
-/** The map, at a ground spawn, with only items of that name on it. */
-export function spawnHref(spawn: { x: number; z: number }, name: string): string {
-  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: name });
+/** The map, at a ground spawn, with only items of that name on it; pinned, when its floor is known. */
+export function spawnHref(spawn: { x: number; z: number; level?: number }, name: string): string {
+  const pin = spawn.level === undefined ? null : { x: spawn.x, z: spawn.z, level: spawn.level };
+  return mapHref({ at: { x: spawn.x, z: spawn.z, zoom: 8 }, items: name, pin });
 }
 
 export type Camera = { x: number; z: number; zoom: number };

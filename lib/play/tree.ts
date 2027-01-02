@@ -26,7 +26,14 @@ export type Content = "game" | "empty" | ToolId;
 
 export type Axis = "x" | "y";
 
-export type Leaf = { readonly kind: "leaf"; readonly id: string; readonly content: Content };
+/**
+ * A pane. `content` is what it shows. A pane that holds more than one page
+ * (a quest and the item it needs, side by side as tabs in its header) lists
+ * them all in `pages`, in their order, `content` among them; a pane with one
+ * page has no `pages`. The game, chat, the timers and an empty pane are
+ * never paged. The rules for pages are in `pages.ts`.
+ */
+export type Leaf = { readonly kind: "leaf"; readonly id: string; readonly content: Content; readonly pages?: readonly ToolId[] };
 export type Split = {
   readonly kind: "split";
   readonly id: string;
@@ -64,8 +71,14 @@ export const SEAM = 4;
 /** How far in from an edge, as a share of the pane, a drop still lands on that edge. */
 export const DROP_EDGE_BAND = 0.25;
 
-export function leaf(id: string, content: Content): Leaf {
-  return { kind: "leaf", id, content };
+export function leaf(id: string, content: Content, pages?: readonly ToolId[]): Leaf {
+  if (!pages || pages.length < 2 || content === "game" || content === "empty" || !pages.includes(content)) return { kind: "leaf", id, content };
+  return { kind: "leaf", id, content, pages };
+}
+
+/** Every page a pane holds, the one it shows among them: one for a pane with no `pages`. */
+export function pagesOf(l: Leaf): readonly Content[] {
+  return l.pages ?? [l.content];
 }
 
 export function split(id: string, axis: Axis, children: Node[], fractions: number[]): Split {
@@ -82,8 +95,9 @@ export function findLeaf(node: Node, id: string): Leaf | null {
   return leaves(node).find((l) => l.id === id) ?? null;
 }
 
+/** The pane that holds `content`, shown or as one of its pages. */
 export function leafHolding(node: Node, content: Content): Leaf | null {
-  return leaves(node).find((l) => l.content === content) ?? null;
+  return leaves(node).find((l) => l.content === content || (l.pages?.includes(content as ToolId) ?? false)) ?? null;
 }
 
 export function nodeIds(node: Node): string[] {
@@ -251,10 +265,32 @@ export function swapPanes(node: Node, a: string, b: string): Node {
   return traded(node);
 }
 
-/** Puts something else in a leaf, keeping its place and id. */
+/**
+ * Puts something else in a leaf, keeping its place and id. In a pane of
+ * pages it is the page shown that changes: to one of its other pages, which
+ * is then shown, or in place to something new. Emptying a pane of pages takes
+ * away the page shown, and its neighbour is shown; the game takes a pane whole.
+ */
 export function setContent(node: Node, id: string, content: Content): Node {
-  if (node.kind === "leaf") return node.id === id ? leaf(id, content) : node;
+  if (node.kind === "leaf") {
+    if (node.id !== id) return node;
+    const pages = node.pages;
+    if (!pages || content === "game") return leaf(id, content);
+    if (content === "empty") {
+      const at = pages.indexOf(node.content as ToolId);
+      const rest = pages.filter((p) => p !== node.content);
+      return leaf(id, rest[Math.min(at, rest.length - 1)] ?? "empty", rest);
+    }
+    if (pages.includes(content)) return leaf(id, content, pages);
+    return leaf(id, content, pages.map((p) => (p === node.content ? content : p)));
+  }
   return { ...node, children: node.children.map((c) => setContent(c, id, content)) };
+}
+
+/** A leaf as it is, with other pages: `leaf`'s rules keep it well formed. */
+export function setPages(node: Node, id: string, content: Content, pages: readonly ToolId[]): Node {
+  if (node.kind === "leaf") return node.id === id ? leaf(id, content, pages) : node;
+  return { ...node, children: node.children.map((c) => setPages(c, id, content, pages)) };
 }
 
 /**
@@ -391,7 +427,14 @@ export function readNode(value: unknown, content: (raw: unknown) => Content, see
   const v = value as Record<string, unknown>;
   if (typeof v.id !== "string" || !/^[ps]\d{1,6}$/.test(v.id) || seen.has(v.id)) return null;
   seen.add(v.id);
-  if (v.kind === "leaf") return v.id.startsWith("p") ? leaf(v.id, content(v.content)) : null;
+  if (v.kind === "leaf") {
+    if (!v.id.startsWith("p")) return null;
+    const shown = content(v.content);
+    if (!Array.isArray(v.pages) || shown === "empty" || shown === "game") return leaf(v.id, shown);
+    // Pages that no longer read, or twice, are dropped; the one shown stays.
+    const pages = [...new Set(v.pages.slice(0, 16).map(content))].filter((p): p is ToolId => p !== "empty" && p !== "game");
+    return leaf(v.id, shown, pages.includes(shown) ? pages : [...pages, shown]);
+  }
   if (v.kind !== "split" || !v.id.startsWith("s") || (v.axis !== "x" && v.axis !== "y")) return null;
   if (!Array.isArray(v.children) || !Array.isArray(v.fractions) || v.children.length < 2 || v.children.length > 10) return null;
   if (v.fractions.length !== v.children.length) return null;

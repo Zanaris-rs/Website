@@ -23,10 +23,11 @@ export default function ClansView({ data }: { data: Extract<ViewData, { kind: "c
         )}
       </Section>
       <p className={v.quiet}>
-        Clans are invite-only.{" "}
+        Clans are invite-only: a member asks you in, or you start your own from{" "}
         <a className={v.a} href={CLAN_TAB_HREF}>
-          Your clan
+          your clan tab
         </a>
+        .
       </p>
     </div>
   );

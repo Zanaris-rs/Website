@@ -13,12 +13,12 @@ import "server-only";
 import { CLUES, clueHref, kindName, TIER_NAMES } from "@/lib/clues/clues";
 import { dropIcon, dropName, MONSTERS, monsterHref, monsterLabel, placeNear } from "@/lib/drops/drops";
 import { ITEMS as GROUND_ITEMS, SPAWNS } from "@/lib/ground-items/spawns";
+import { isNamed, itemHref } from "@/lib/items/href";
 import { itemIconSrc } from "@/lib/items/icons";
 import { itemName } from "@/lib/items/names";
 import { baseIdOf } from "@/lib/items/objects";
 import { LISTABLE_IDS } from "@/lib/market/items";
 import { npcHref } from "@/lib/map/areas";
-import { itemSlug } from "@/lib/market/rules";
 import { levelsText, NPC_NAMES } from "@/lib/npcs/npcs";
 import { QUESTS, questHref } from "@/lib/quests/quests";
 import { keepers, shopArea, shopHref, shopName, SHOPS } from "@/lib/shops/shops";
@@ -73,9 +73,9 @@ type Gathered = { id: number; name: string; listable: boolean; shops: Set<string
 /**
  * Every item that is somewhere to be had: on the market's list, in a shop,
  * in a drop table, on the ground. Items of one name are one row (a note is
- * its item), opening the best page the site has for it: its market page,
- * which links the shops and the ground; else the shops that sell it; else
- * who drops it; else where it lies.
+ * its item), opening its place (`/items/<slug>`), which has every way to get
+ * it; a row with no item of its own opens the shops that sell it, else who
+ * drops it, else where it lies.
  */
 function items(): Entry[] {
   const byName = new Map<string, Gathered>();
@@ -116,8 +116,10 @@ function items(): Entry[] {
     .filter((g) => !/^item \d+$/i.test(g.name))
     .map((g) => {
       const q = encodeURIComponent(g.name);
-      const address = g.listable
-        ? `/market/${itemSlug(g.id)}`
+      // An item the game names is its own place; a row with no item of its
+      // own (every clue scroll of a tier) opens the list that has it.
+      const address = g.id >= 0 && isNamed(g.id) && normal(itemName(g.id)) === normal(g.name)
+        ? itemHref(g.id)
         : g.shops.size
           ? `/shops/items?q=${q}`
           : g.droppers.size

@@ -36,14 +36,15 @@ describe("go to's finds", () => {
     expect(found.items.map((r) => r.label)).toContain("Goblin mail");
   });
 
-  it("opens an item on its market page, pictured, saying where it is had", () => {
+  it("opens an item on its own place, pictured, saying where it is had", () => {
     const [lobster] = findThings("lobster").items;
-    expect(lobster).toMatchObject({ label: "Lobster", tier: 0, address: "/market/lobster-379" });
+    expect(lobster).toMatchObject({ label: "Lobster", tier: 0, address: "/items/lobster-379" });
     expect(lobster.hint).toMatch(/^in \d+ shops · dropped by \d+ monsters$/);
     expect(lobster.sprite).toMatch(/^\/img\/game\/items\/379\.png\?v=/);
   });
 
-  it("opens an item the market won't take on who drops it", () => {
+  it("opens an item the market won't take on its place too, and a clue tier on who drops it", () => {
+    expect(findThings("unfired bowl").items[0]).toMatchObject({ label: "Unfired bowl", address: "/items/unfired-bowl-1791" });
     const clue = findThings("clue scroll").items.find((r) => r.label === "Clue scroll (easy)");
     expect(clue?.address).toBe("/drops/items?q=Clue%20scroll%20(easy)");
   });

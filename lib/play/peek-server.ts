@@ -6,17 +6,18 @@ import { combatRange, overallOf } from "@/lib/adventurer-log/skills";
 import { loadClanOf } from "@/lib/clans/page-data";
 import { RANK_NAMES } from "@/lib/clans/ranks";
 import { isConfigured, query } from "@/lib/db";
-import { dropIcon, dropName, MONSTERS, monsterById, placeNear, rateText, type Drop } from "@/lib/drops/drops";
+import { dropIcon, dropName, monsterById, placeNear, rateText, type Drop } from "@/lib/drops/drops";
 import { toPlayerResponse } from "@/lib/hiscores/api";
 import { displayName } from "@/lib/hiscores/format";
 import { DEFAULT_PROFILE } from "@/lib/hiscores/params";
 import { playerQuery, type PlayerRow } from "@/lib/hiscores/queries";
+import { itemOfSlug } from "@/lib/items/href";
 import { itemIconSrc } from "@/lib/items/icons";
 import { itemName } from "@/lib/items/names";
-import { baseIdOf, itemCost } from "@/lib/items/objects";
+import { itemCost } from "@/lib/items/objects";
+import { waysCount } from "@/lib/items/ways";
+import { listableId } from "@/lib/market/items";
 import { readOffers } from "@/lib/market/route";
-import { itemFromSlug } from "@/lib/market/rules";
-import { SHOPS } from "@/lib/shops/shops";
 
 import {
   combatText,
@@ -84,37 +85,21 @@ async function playerPeek(name: string): Promise<PlayerPeek | null> {
   };
 }
 
-/** Where each item is had, by base id: the shops that stock it, the monsters (by name) that drop it. Built once. */
-let had: Map<number, { shops: Set<string>; droppers: Set<string> }> | null = null;
-
-function whereHad(id: number): { shops: number; droppers: number } {
-  if (had === null) {
-    const map = new Map<number, { shops: Set<string>; droppers: Set<string> }>();
-    const get = (key: number) => {
-      let entry = map.get(key);
-      if (!entry) map.set(key, (entry = { shops: new Set(), droppers: new Set() }));
-      return entry;
-    };
-    for (const shop of SHOPS) for (const line of shop.stock) if (line.id !== null) get(baseIdOf(line.id)).shops.add(shop.slug);
-    for (const m of MONSTERS) for (const kind of m.kinds) for (const drop of kind.drops) if (typeof drop.item === "number") get(baseIdOf(drop.item)).droppers.add(m.name);
-    had = map;
-  }
-  const entry = had.get(id);
-  return { shops: entry?.shops.size ?? 0, droppers: entry?.droppers.size ?? 0 };
-}
-
 async function itemPeek(slug: string): Promise<ItemPeek | null> {
-  const item = itemFromSlug(slug);
+  // Any item the game names has a card; only those the market takes have a market.
+  const item = itemOfSlug(slug);
   if (item === null) return null;
   let market: ItemPeek["market"] = null;
-  if (isConfigured()) {
+  const listed = listableId(item.id);
+  if (listed !== null && isConfigured()) {
     try {
-      market = marketSides(await readOffers({ item: item.id }));
+      market = marketSides(await readOffers({ item: listed }));
     } catch (error) {
       console.error("[peek] market read failed", error);
     }
   }
-  return { kind: "item", name: itemName(item.id), icon: itemIconSrc(item.id), market, ...whereHad(item.id) };
+  const { shops, droppers } = waysCount(item.id);
+  return { kind: "item", name: itemName(item.id), icon: itemIconSrc(item.id), market, shops, droppers };
 }
 
 function monsterPeek(id: string): MonsterPeek | null {

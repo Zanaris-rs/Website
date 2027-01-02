@@ -30,6 +30,8 @@ import type { Look } from "@/lib/chathead/look";
 import type { LoadedClan, PhotoSitter } from "@/lib/clans/page-data";
 import type { ClanListing } from "@/lib/clans/queries";
 import type { Hub } from "@/lib/community/hub";
+import type { Now } from "@/lib/community/now";
+import type { ItemHit, ItemReading } from "@/lib/items/sources";
 import { slugFrom } from "@/lib/clans/names";
 import { COMBAT_KEYS, XP_KEYS } from "@/lib/calc/keys";
 import { MAP_KEYS } from "@/lib/map/areas";
@@ -72,7 +74,13 @@ export type ViewKind =
   /** Max hits, accuracy and time to kill. */
   | "combatcalc"
   /** The news: the list (all, or one category) and a post (`key` is its slug). */
-  | "news";
+  | "news"
+  /**
+   * One item, and every way to get it: shops, the market, drops, the ground,
+   * and the quests that need it. `/items` searches; `key` is the market's
+   * item slug (`lib/market/rules.ts` `itemSlug`: words, then its id).
+   */
+  | "item";
 
 /**
  * `address` is normalised; `key` is the name or slug of a log or clan, the
@@ -86,7 +94,13 @@ export type View = { kind: ViewKind; address: string; key: string | null };
  * field is plain JSON.
  */
 export type ViewData =
-  | { kind: "community"; hub: Hub; you: { username: string; look: Look | null } | null }
+  | {
+      kind: "community";
+      hub: Hub;
+      /** What is going on now, for a player sitting beside the game (`lib/community/now.ts`). */
+      now: Now;
+      you: { username: string; look: Look | null } | null;
+    }
   | {
       kind: "logs";
       page: DirectoryPage;
@@ -111,6 +125,7 @@ export type ViewData =
   | OwnerView
   | MessagesView
   | NewsView
+  | ItemPlace
   /** A place of your own, asked for signed out: what it is, and the app's Log in. */
   | { kind: "signin"; what: string }
   /** Nothing to show: why, and where to look instead, so a pane is never a dead end. */
@@ -151,6 +166,17 @@ export type NewsView =
       /** Its neighbours across all the news, newest first: `newer` is above it. */
       newer: NewsEntry | null;
       older: NewsEntry | null;
+    };
+
+/** An item and every way to get it, or the search for one: read on the server, where the tables are. */
+export type ItemPlace =
+  | { kind: "item"; page: "item"; item: ItemReading }
+  | {
+      kind: "item";
+      page: "search";
+      /** What was typed, as typed; "" for nothing yet. */
+      q: string;
+      hits: ItemHit[];
     };
 
 /** Your account's pages, as the website's pages read them. */
@@ -303,6 +329,8 @@ const PATTERNS: readonly Pattern[] = [
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}`, key: m[1] }) },
   // A quest told as a story: the key is `<id>/story`.
   { test: /^\/quests\/([a-z][a-z0-9_]{0,40})\/story$/, kind: "quests", keep: [], canon: (m) => ({ path: `/quests/${m[1]}/story`, key: `${m[1]}/story` }) },
+  { test: /^\/items$/, kind: "item", keep: ["q"], canon: plain("/items") },
+  { test: /^\/items\/((?:[a-z0-9]+-){0,12}\d{1,5})$/, kind: "item", keep: [], canon: (m) => ({ path: `/items/${m[1]}`, key: m[1] }) },
   { test: /^\/clues$/, kind: "clues", keep: ["q"], canon: plain("/clues") },
   { test: /^\/clues\/(easy|medium|hard)$/, kind: "clues", keep: ["kind"], canon: (m) => ({ path: `/clues/${m[1]}`, key: m[1] }) },
   // A clue's id is its object's name without `trail_clue_`: `easy-map001`.
@@ -383,6 +411,7 @@ const BAR_ADDRESSES: Readonly<Record<string, string>> = {
   market: "/market",
   drops: "/drops",
   quests: "/quests",
+  items: "/items",
   clues: "/clues",
   xpcalc: "/calculators/xp",
   combatcalc: "/calculators/combat",
@@ -471,6 +500,8 @@ export function nameOfView(address: string): string {
       return "Drop tables";
     case "quests":
       return "Quests";
+    case "item":
+      return "Items";
     case "clues":
       return "Clue scrolls";
     case "map":

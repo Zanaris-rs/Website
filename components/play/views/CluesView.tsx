@@ -10,7 +10,7 @@ import { viewOf } from "@/lib/play/views";
 import s from "../Play.module.css";
 import { Finder, Heading } from "./Finder";
 import type { ViewCtx } from "./NativeView";
-import { ViewLinks } from "./NativeView";
+import { ViewLinks, useViewTitle } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
@@ -28,6 +28,8 @@ export default function CluesView({ ctx }: { ctx: ViewCtx }) {
   const tier: TierId | null = key && isTier(tierKey) ? tierKey : null;
   const clue = clueKey ? clueById(clueKey) : null;
   const filter = parseClueFilter(params);
+  // The page's tab: who or what the clue sends you to, else its tier.
+  useViewTitle(ctx, clue ? (clue.who ?? clue.thing ?? `${TIER_NAMES[clue.tier]} clue`) : tier ? `${TIER_NAMES[tier]} clues` : null);
   const set = (patch: Partial<ClueFilter>) => ctx.replace(cluesHref(tier, { ...filter, ...patch }));
 
   return (

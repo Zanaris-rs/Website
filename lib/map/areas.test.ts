@@ -56,6 +56,12 @@ describe("the map's address", () => {
   it("has a place on a sheet for every ground item", () => {
     for (const spawn of SPAWNS) expect(read(spawnHref(spawn, "Bones")).at, `${spawn.x},${spawn.z}`).not.toBeNull();
   });
+
+  it("pins one spot, and a ground spawn on its floor", () => {
+    expect(read(pinHref(3208, 3220, 2))).toMatchObject({ at: { x: 3208, z: 3220, zoom: 8 }, pin: { x: 3208, z: 3220, level: 2 } });
+    expect(read(spawnHref({ x: 3208, z: 3220, level: 1 }, "Bones")).pin).toEqual({ x: 3208, z: 3220, level: 1 });
+    expect(read("/worldmap?pin=3208.3220.4").pin).toBeNull();
+  });
 });
 
 describe("the camera", () => {

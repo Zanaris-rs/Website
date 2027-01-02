@@ -19,6 +19,7 @@ import {
   LAYOUTS,
   STORAGE_KEY,
   type DragSource,
+  gameFitsAfter,
   type Placement,
   type SavedLayout,
   type Size,
@@ -72,18 +73,15 @@ import {
   switchTab,
   tabById,
   toolInNewTab,
-  keptOfKind,
-  matchKind,
 } from "@/lib/play/layout";
-import { type Look as LookTrail, linkGoes, lookAt, lookBox, lookOpen, lookReplace, lookStep } from "@/lib/play/look";
+import { closeOtherPages, closePage, movePage, nudgePage, openPage, pageKey, pageKind, pageToPane, showPage, withRoot } from "@/lib/play/pages";
 import FloatWindow from "./FloatWindow";
-import Look from "./Look";
-import lk from "./Look.module.css";
+import lk from "./Pop.module.css";
 import type { GoItem } from "@/lib/play/goto";
 import { type SidebarEntry, litEntry, modeSwitch, sidebarSections } from "@/lib/play/sidebar";
 import { BAR_TOOLS, pageTool, toolName, type ToolId } from "@/lib/play/tools";
 import { addressOfTool, historyUrl, linkTarget, nameOfView, normaliseAddress, pushTrail, toolForAddress, trailAt, viewOf, type Trail as ViewTrail } from "@/lib/play/views";
-import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, zoneAt } from "@/lib/play/tree";
+import { GAME_CLIENT, SEAM, type Content, type Leaf, type Node, type Split, type Zone, findLeaf, leafHolding, leaves, parentOf, rectsOf, setPages, zoneAt } from "@/lib/play/tree";
 import { KIT_RELEASES_URL } from "@/lib/site";
 import { clientUrl, type WorldEntry } from "@/lib/worlds";
 import { HOME_WORLD, HOME_WORLD_ID, homeWorldAction, homeWorldNote, kitBridge } from "@/lib/play/kit";
@@ -174,9 +172,9 @@ type Menu =
   /** A pane's back or forward: every step it has been. */
   | { kind: "trail"; leafId: string; x: number; y: number }
   | { kind: "seam"; splitId: string; x: number; y: number }
-  /** The Look's Keep, right-clicked: where to keep it. */
-  | { kind: "keep"; x: number; y: number }
-  /** The worlds, over the game pane from its globe: a look, not a pane. */
+  /** A page's tab in a pane's header, right-clicked. */
+  | { kind: "page"; leafId: string; tool: ToolId; x: number; y: number }
+  /** The worlds, over the game pane from its globe: a popover, not a pane. */
   | { kind: "worlds"; x: number; y: number }
   | { kind: "timers"; x: number; y: number }
   /** A phone's list of everything, from the bar. */
@@ -196,6 +194,8 @@ type Note = { id: number; text: React.ReactNode; tone: "ok" | "bad"; undo?: () =
 type Box = { left: number; top: number; width: number; height: number };
 /** A dashed box over the panes: where something would open, or land. */
 type Ghost = { box: Box; label: string; tone: "open" | "here" | "no" };
+/** A page's tab being dragged out of its pane. */
+type PageDrag = { readonly leafId: string; readonly tool: ToolId };
 /** `quiet`: a soft glow and no tag, for a pane a link changed beside the one clicked. */
 type Flash = { leafId: string; label: string; seq: number; quiet?: boolean };
 /** A pane beside another, found from where they are drawn: what "Swap with" offers, for those not dragging. */
@@ -204,10 +204,6 @@ type Neighbour = { side: "left" | "right" | "above" | "below"; leafId: string };
 const SETTINGS_KEY = "zanaris.play.settings.v1";
 /** Whether the sidebar is folded to icons, by the player's choice. */
 const SIDEBAR_KEY = "zanaris.play.sidebar.v1";
-/** The Look's width, when the reader dragged it; empty for its own width beside the game. */
-const LOOK_KEY = "zanaris.play.look.v1";
-/** The Look's key where panes use their leaf id: its framed page's trail. */
-const LOOK_LEAF = "look";
 /** An invite from the address, kept for this browser tab until it is used, so a reload keeps it. */
 const INVITE_KEY = "zanaris.play.invite";
 const INVITE_FORMAT = /^[A-Za-z0-9_-]{6,64}$/;
@@ -218,6 +214,10 @@ let noteId = 0;
 
 /** The places whose panes hold forms: typing in one leaves something to save. */
 const EDITING_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages"]);
+/** Your own places, named by their pane whatever page they are on. */
+const PERSONAL_KINDS: ReadonlySet<string> = new Set(["owner", "account", "messages", "news"]);
+/** Keys that name a list, not a thing: their page is called by its pane's name. */
+const LIST_KEYS: ReadonlySet<string> = new Set(["items", "about", "post", "mine"]);
 
 /** Which part of Edit your log a page is, for the pane's title. */
 const OWNER_PAGE_NAMES: Record<string, string> = {
@@ -245,10 +245,27 @@ function subscribeShrink(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 /**
- * What pops over instead of opening a pane: Settings is a window of its own,
- * the worlds and the timers pop up from the game pane's bar. Each has "Keep"
- * to make it a pane.
+ * What pops over instead of opening a page: Settings is a window of its own,
+ * the worlds and the timers pop up from the game pane's bar. Each can be put
+ * in a pane from there.
  */
+/** Pages with a form typed in and not saved, as `pane|page`: whether one is. */
+const isDirtyIn = (dirty: ReadonlySet<string>, leafId: string, page: Content | undefined) => page !== undefined && dirty.has(`${leafId}|${page}`);
+/** Forgets one page's unsaved changes, or all of a pane's. */
+function clearDirtyIn(dirty: Set<string>, leafId: string, page?: Content) {
+  if (page !== undefined) dirty.delete(`${leafId}|${page}`);
+  else for (const k of [...dirty]) if (k.startsWith(`${leafId}|`)) dirty.delete(k);
+}
+/** The pages of a pane with unsaved changes, among `pages`. */
+const dirtyPagesIn = (dirty: ReadonlySet<string>, leafId: string, pages: readonly Content[]) =>
+  pages.filter((p) => dirty.has(`${leafId}|${p}`));
+
+/** A trail written under `to`, and gone from `from` when a page's kind changed in place. */
+function rekey<T>(ts: Readonly<Record<string, T>>, from: string, to: string, value: T): Record<string, T> {
+  const next = { ...ts, [to]: value };
+  if (from !== to) delete next[from];
+  return next;
+}
 const POP_TOOLS: ReadonlySet<ToolId> = new Set<ToolId>(["settings", "timers", "worlds"]);
 /** The popovers' width. */
 const POP_W = 360;
@@ -269,12 +286,13 @@ function settingsHome(): { x: number; y: number } {
   return { x: Math.max(8, window.innerWidth - w - 16), y: 48 };
 }
 
+
 /**
- * What opens in the Look when opened plainly: a place, native or framed. The
- * Welcome pane and chat are things you keep, and open as panes; Settings, the
- * worlds and the timers pop over (`POP_TOOLS`).
+ * What opens as a page when opened plainly: a place, native or framed. The
+ * Welcome pane and chat are things you keep beside the game, and open as
+ * panes; Settings, the worlds and the timers pop over (`POP_TOOLS`).
  */
-function lookable(tool: ToolId): boolean {
+function pageable(tool: ToolId): boolean {
   return tool !== "you" && tool !== "settings" && tool !== "chat" && tool !== "worlds" && tool !== "timers" && (addressOfTool(tool) !== null || pathFor(tool) !== null);
 }
 
@@ -325,32 +343,10 @@ export default function PlayApp(props: Props) {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** A sheet over the window, for reading: how it works, or the rules. */
   const [sheet, setSheet] = useState<"help" | "rules" | "keys" | null>(null);
-  /** Of the Look and the Settings window, the one used last, drawn over the other. */
-  const [front, setFront] = useState<"look" | "settings">("settings");
   /** The Settings window, where it is; null while it is shut. */
   const [settingsWin, setSettingsWin] = useState<{ x: number; y: number } | null>(null);
   /** Go to anything (Ctrl+K) is open. */
   const [finding, setFinding] = useState(false);
-  /**
-   * The Look: the window a glance opens in, over the panes (`lib/play/look.ts`).
-   * Not kept: a reload shows the layout. One for the window, whichever tab.
-   */
-  const [lookTrail, setLookState] = useState<LookTrail | null>(null);
-  const lookRef = useRef<LookTrail | null>(null);
-  const setLook = useCallback((next: LookTrail | null) => {
-    lookRef.current = next;
-    setLookState(next);
-  }, []);
-  /** The width the reader dragged the Look to, kept; null for its own width beside the game. */
-  const [lookWidth, setLookWidth] = useState<number | null>(null);
-  /** The address bar's place before the Look opened, which closing it puts back. */
-  const lookBase = useRef<string | null>(null);
-  /** A form in the Look has been typed in and not sent. */
-  const lookDirty = useRef(false);
-  /** Closes the Look when a pane is asked for (set once `closeLook` exists). */
-  const giveWayRef = useRef<(opts: OpenOpts) => void>(() => {});
-  /** `closeLook`, for the Escape handler set up before it. */
-  const closeLookRef = useRef<() => void>(() => {});
   /** The pane shown alone over the tab, until restored. Not kept: a reload shows the layout. */
   /**
    * The pane filling its tab, with the tab and the panes it had then. Any
@@ -375,6 +371,8 @@ export default function PlayApp(props: Props) {
   const [renaming, setRenaming] = useState<string | null>(null);
   /** Each native pane's own back and forward, by pane. */
   const [viewTrails, setViewTrails] = useState<Record<string, ViewTrail>>({});
+  /** What each place shows, in a few words, as its view said (`ViewCtx.setTitle`): the names on page tabs. */
+  const [titles, setTitles] = useState<Readonly<Record<string, string>>>({});
   /** What a drag is doing, for the shield over the page and its pointer. */
   const [dragging, setDragging] = useState<null | { kind: "move"; label: string; icon: string | null } | { kind: "x" | "y" }>(null);
   const [size, setSize] = useState<Size>({ width: 1200, height: 700 });
@@ -445,7 +443,8 @@ export default function PlayApp(props: Props) {
    * showed then: a link asks before replacing one. An entry whose pane has
    * since shown something else counts for nothing.
    */
-  const dirty = useRef(new Map<string, string>());
+  /** Pages with a form typed in and not saved: `pane|page`, so each page of a pane keeps its own. */
+  const dirty = useRef(new Set<string>());
   const flashOn = useCallback((leafId: string | null | undefined, label: string, quiet?: boolean) => {
     if (!leafId) return;
     used.current[leafId] = ++useSeq.current;
@@ -502,8 +501,6 @@ export default function PlayApp(props: Props) {
       /* first visit, or something unreadable: keep the defaults */
     }
     setSideFolded(localStorage.getItem(SIDEBAR_KEY) === "folded");
-    const width = Number(localStorage.getItem(LOOK_KEY));
-    if (Number.isFinite(width) && width > 0) setLookWidth(width);
     setReady(true);
   }, [props.worlds, props.invite]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -520,7 +517,6 @@ export default function PlayApp(props: Props) {
 
   useWriteWhenChanged(ready, SETTINGS_KEY, JSON.stringify(settings));
   useWriteWhenChanged(ready, SIDEBAR_KEY, sideFolded ? "folded" : "open");
-  useWriteWhenChanged(ready, LOOK_KEY, lookWidth === null ? "" : String(Math.round(lookWidth)));
 
   const setSettings = useCallback((next: Partial<Settings>) => setSettingsState((cur) => ({ ...cur, ...next })), []);
 
@@ -732,8 +728,6 @@ export default function PlayApp(props: Props) {
     },
     { returnFocus: false },
   );
-  // Not while the disclaimer or welcome is up: the Look isn't drawn under them, so it can't take the key.
-  useEscape(lookTrail !== null && !arriving, () => closeLookRef.current(), { raise: front === "look" });
 
   // ---- chat and timers live here so a pane closing never drops them
 
@@ -849,25 +843,6 @@ export default function PlayApp(props: Props) {
 
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [rect, setRect] = useState<Box | null>(null);
-  /** The pane area, in the app's own coordinates: what the Look sits over. */
-  const [rootBox, setRootBox] = useState<Box | null>(null);
-  const looking = lookTrail !== null;
-  useLayoutEffect(() => {
-    const el = rootRef.current;
-    const app = appRef.current;
-    if (!looking || !el || !app) return;
-    const update = () => {
-      const a = app.getBoundingClientRect();
-      const r = el.getBoundingClientRect();
-      const next = { left: r.left - a.left, top: r.top - a.top, width: r.width, height: r.height };
-      setRootBox((cur) => (cur && cur.left === next.left && cur.top === next.top && cur.width === next.width && cur.height === next.height ? cur : next));
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    observer.observe(app);
-    return () => observer.disconnect();
-  }, [looking, ready]);
   /** The app's own size, which the game has when it covers it. */
   const [appSize, setAppSize] = useState<Size>({ width: 0, height: 0 });
 
@@ -909,6 +884,35 @@ export default function PlayApp(props: Props) {
     },
     [account],
   );
+
+  /**
+   * A page's name on its tab: what its view said it shows ("Dragon Slayer"),
+   * else what its address names (a player, an item's words), else its pane's
+   * name ("Quests").
+   */
+  const pageTitle = useCallback(
+    (content: Content): string => {
+      if (content === "game" || content === "empty") return nameOf(content);
+      const address = addressOfTool(content);
+      if (address === null) return nameOf(content);
+      const view = viewOf(address);
+      // A view's own title names one thing ("Dragon Slayer"); a list or a
+      // home place keeps its pane's name, so the tab matches the sidebar.
+      const said = titles[address];
+      if (said && view?.key) return said;
+      if (view?.kind === "log" && view.key) return displayName(view.key);
+      if (view?.key && !PERSONAL_KINDS.has(view.kind) && !LIST_KEYS.has(view.key)) {
+        const words = view.key.split("/").pop()!.replace(/-\d+(\.\d+)?$/, "").replace(/[-_]+/g, " ").trim();
+        if (words) return words[0].toUpperCase() + words.slice(1);
+      }
+      return nameOf(content);
+    },
+    [titles, nameOf],
+  );
+  const pageTitleRef = useRef(pageTitle);
+  useEffect(() => {
+    pageTitleRef.current = pageTitle;
+  });
 
   /** Where a tool would open, in a few words, for menus and tooltips. */
   const placementWords = useCallback(
@@ -967,9 +971,18 @@ export default function PlayApp(props: Props) {
   /** The dashed box for a tool in the bar: the spot a click would open it at, drawn before the click. */
   const ghostFor = useCallback(
     (tool: ToolId, st: State): Ghost | null => {
-      const p = openListed(st, tool, sizeNow(), account !== null).placement;
       const name = nameOf(tool);
       const root = rootRef.current?.getBoundingClientRect();
+      if (pageable(tool)) {
+        // A place opens as a page: the pane it lands in is the spot.
+        const r = openPage(st, tool, sizeNow(), { used: { ...used.current }, you: account?.username ?? null });
+        if (r.how === "full") return root ? { box: boxOf(root), label: `No room for another pane here: ${name} opens in a new tab`, tone: "no" } : null;
+        const at = r.leafId && root ? rectsOf(activeTab(r.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get(r.leafId) : undefined;
+        if (!at) return null;
+        const label = r.how === "shown" ? `${name} is open here: click to show it` : r.how === "pane" ? `${name} opens here` : `${name} opens as a page here`;
+        return { box: boxOf(new DOMRect(at.x, at.y, at.width, at.height)), label, tone: r.how === "shown" ? "here" : "open" };
+      }
+      const p = openListed(st, tool, sizeNow(), account !== null).placement;
       switch (p.kind) {
         case "already": {
           const r = leafRect(p.leafId);
@@ -1032,6 +1045,26 @@ export default function PlayApp(props: Props) {
    */
   const lastPlace = useRef<string | null>(null);
 
+  /** Where a pane's page keeps its back and forward: its pane and kind (`pageKey`), or the pane for the game and its helpers. */
+  const you = account?.username ?? null;
+  /**
+   * A pane's pages as React children: keyed by kind (so a page moving on
+   * stays mounted), and in a fixed order, so reordering the tabs never moves
+   * a framed page in the document, which would reload it.
+   */
+  const pageBodies = (pages: readonly ToolId[]) => {
+    const seen = new Map<string, number>();
+    return pages
+      .map((p) => {
+        const kind = pageKind(p, you);
+        const n = seen.get(kind) ?? 0;
+        seen.set(kind, n + 1);
+        return { p, key: n ? `${kind}#${n}` : kind };
+      })
+      .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  };
+  const keyOf = useCallback((leafId: string, content: Content) => (content === "game" || content === "empty" ? leafId : pageKey(leafId, content, you)), [you]);
+
   /** Opens `tool` in a tab of its own: asked for, or when this tab has no room for another pane. */
   const openInNewTab = useCallback(
     (tool: ToolId, noRoom: boolean) => {
@@ -1057,7 +1090,6 @@ export default function PlayApp(props: Props) {
   const openAt = useCallback(
     (address: string, opts: OpenOpts = {}) => {
       setMenu(null);
-      giveWayRef.current(opts);
       const before = stateRef.current;
       const match = opts.linkFrom ? { from: opts.linkFrom, used: { ...used.current }, you: account?.username ?? null } : undefined;
       const tool = toolForAddress(address);
@@ -1065,7 +1097,7 @@ export default function PlayApp(props: Props) {
       // A pane with a form typed in and not saved is never replaced unasked.
       const replacing = r.placement.kind === "fill" ? r.leafId : null;
       const held = replacing ? findLeaf(activeTab(before).root, replacing)?.content : undefined;
-      if (replacing && held !== undefined && dirty.current.get(replacing) === held) {
+      if (replacing && held !== undefined && isDirtyIn(dirty.current, replacing, held)) {
         const heldName = held !== "game" && held !== "empty" ? nameOf(held) : "that pane";
         const toName = nameOf(toolForAddress(address));
         ask({
@@ -1082,7 +1114,7 @@ export default function PlayApp(props: Props) {
               label: "Discard and open",
               tone: "red",
               run: () => {
-                dirty.current.delete(replacing);
+                clearDirtyIn(dirty.current, replacing, held);
                 openAgain.current(address, opts);
               },
             },
@@ -1096,15 +1128,28 @@ export default function PlayApp(props: Props) {
         return;
       }
       const leafId = r.leafId;
+      let after = r.state;
       if (r.placement.kind === "fill" && leafId) {
-        const was = findLeaf(activeTab(before).root, leafId)?.content;
+        const l = findLeaf(activeTab(before).root, leafId);
+        const was = l?.content;
+        const newTool = toolForAddress(address);
         const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
-        const to = addressOfTool(toolForAddress(address));
-        if (from && to && from !== to) setViewTrails((t) => ({ ...t, [leafId]: pushTrail(t[leafId], from, to) }));
+        const to = addressOfTool(newTool);
+        const fromKey = was ? keyOf(leafId, was) : leafId;
+        const toKey = keyOf(leafId, newTool);
+        // One page of a kind in a pane: another of the new page's kind gives way to it.
+        const you = accountRef.current?.username ?? null;
+        const twin = l?.pages?.find((p) => p !== was && p !== newTool && pageKind(p, you) === pageKind(newTool, you));
+        if (twin) {
+          const root = activeTab(after).root;
+          const held = findLeaf(root, leafId);
+          if (held?.pages) after = withRoot(after, setPages(root, leafId, newTool, held.pages.filter((p) => p !== twin)));
+        }
+        if (from && to && from !== to) setViewTrails((t) => rekey(t, fromKey, toKey, pushTrail(t[fromKey], from, to)));
+        clearDirtyIn(dirty.current, leafId, was);
       }
-      if (leafId && r.placement.kind === "fill") dirty.current.delete(leafId);
-      stateRef.current = r.state;
-      setState(r.state);
+      stateRef.current = after;
+      setState(after);
       // A link that moved its own pane on needs no flash: the pane changing is
       // the sign, where you are looking. One that changed another pane of its
       // kind glows softly there.
@@ -1115,146 +1160,102 @@ export default function PlayApp(props: Props) {
       if (leafId) lastPlace.current = leafId;
       if (opts.history !== false) showAddress(addressOfTool(toolForAddress(address)) ?? address, "push");
     },
-    [setState, flashOn, sizeNow, showAddress, openInNewTab, ask, nameOf, account],
+    [setState, flashOn, sizeNow, showAddress, openInNewTab, ask, nameOf, account, keyOf],
   );
   useEffect(() => {
     openAgain.current = openAt;
   });
 
+  /** `openPageAt` itself, for an answer to its own question to call again. */
+  const openPageAgain = useRef<(tool: ToolId, opts?: { from?: string; behind?: boolean; history?: boolean }) => void>(() => {});
   /**
-   * Shows `address` in the Look (`lib/play/look.ts`): opens it, or moves it on.
-   * A place already kept as a pane in this tab is shown there instead. The
-   * first look is a step in the browser's history, so Back closes it; moving
-   * it on replaces that step, as a pane's own trail does.
+   * Opens a place as a page (`lib/play/pages.ts`): shown where it is already,
+   * a page of its kind moved on to it (which keeps where it was on its own
+   * trail), else a new page in the reading pane: `from`, the pane a link was
+   * clicked in, else the place pane used last. `behind` leaves the page shown
+   * in front. A page with typing not saved is never moved on unasked.
    */
-  const openLook = useCallback(
-    (address: string, opts: { history?: boolean } = {}) => {
+  const openPageAt = useCallback(
+    (tool: ToolId, opts: { from?: string; behind?: boolean; history?: boolean } = {}) => {
       setMenu(null);
       setHoverTool(null);
-      const tool = toolForAddress(address);
-      const kept = leafHolding(activeTab(stateRef.current).root, tool);
-      if (kept) {
-        flashOn(kept.id, "Already open");
-        lastPlace.current = kept.id;
+      const before = stateRef.current;
+      const you = accountRef.current?.username ?? null;
+      const r = openPage(before, tool, sizeNow(), {
+        from: opts.from,
+        used: { ...used.current },
+        you,
+        behind: opts.behind,
+        keep: (leafId, page) => isDirtyIn(dirty.current, leafId, page),
+      });
+      const address = addressOfTool(tool);
+      if (r.how === "full") {
+        openInNewTab(tool, true);
+        if (address !== null && opts.history !== false) showAddress(address, "push");
         return;
       }
-      const go = () => {
-        const was = lookRef.current;
-        const shown = addressOfTool(tool) ?? address;
-        const next = lookOpen(was, shown);
-        // Opened without a step of its own (the address the page arrived at), closing leaves the front door.
-        if (!was) lookBase.current = opts.history === false ? "/" : window.location.pathname + window.location.search;
-        lookDirty.current = false;
-        setLook(next);
-        if (opts.history !== false) showAddress(lookAt(next), was ? "replace" : "push");
-      };
-      const cur = lookRef.current;
-      if (cur && lookDirty.current && lookAt(cur) !== (addressOfTool(tool) ?? address)) {
-        ask({
-          title: "Discard your changes?",
-          body: <p>The look has changes you haven’t saved. Opening <b>{nameOf(tool)}</b> there loses them.</p>,
-          actions: [
-            { label: "Keep editing", tone: "quiet" },
-            { label: "Discard and open", tone: "red", run: go },
-          ],
-        });
-        return;
-      }
-      go();
-    },
-    [setLook, flashOn, showAddress, ask, nameOf],
-  );
-
-  /** Closes the Look, asking first when a form in it is half typed. The address bar goes back to what it showed before. */
-  const closeLook = useCallback(
-    (opts: { force?: boolean; history?: boolean } = {}) => {
-      const cur = lookRef.current;
-      if (!cur) return;
-      const go = () => {
-        lookDirty.current = false;
-        setLook(null);
-        trails.delete(LOOK_LEAF);
-        // Only the Look's own step goes back to what the bar showed before: a
-        // pane that moved on while the Look was open has a step of its own now.
-        const own = (window.history.state as { playAt?: unknown } | null)?.playAt === lookAt(cur);
-        if (opts.history !== false && own) {
-          const base = lookBase.current;
-          window.history.replaceState({ playAt: base }, "", base ?? "/");
+      const leafId = r.leafId;
+      if (r.how === "moved" && leafId) {
+        const l = findLeaf(activeTab(before).root, leafId);
+        const kind = pageKind(tool, you);
+        const was = l ? (l.pages ?? [l.content]).find((p): p is ToolId => p !== "game" && p !== "empty" && pageKind(p, you) === kind) : undefined;
+        if (was && isDirtyIn(dirty.current, leafId, was)) {
+          ask({
+            title: "Discard your changes?",
+            body: (
+              <p>
+                <b>{nameOf(was)}</b> has changes you haven’t saved. Opening <b>{nameOf(tool)}</b> there loses them.
+              </p>
+            ),
+            actions: [
+              { label: "Keep editing", tone: "quiet", run: () => flashOn(leafId, "Unsaved", true) },
+              { label: "Open in a new pane", run: () => (address !== null ? openAgain.current(address, { near: leafId }) : undefined) },
+              {
+                label: "Discard and open",
+                tone: "red",
+                run: () => {
+                  clearDirtyIn(dirty.current, leafId, was);
+                  openPageAgain.current(tool, opts);
+                },
+              },
+            ],
+          });
+          return;
         }
-        lookBase.current = null;
-      };
-      if (lookDirty.current && !opts.force) {
-        ask({
-          title: "Discard your changes?",
-          body: <p>The look has changes you haven’t saved. Closing it loses them.</p>,
-          actions: [
-            { label: "Keep editing", tone: "quiet" },
-            { label: "Discard and close", tone: "red", run: go },
-          ],
-        });
-        return;
+        const from = was ? addressOfTool(was) : null;
+        if (from && address && from !== address) {
+          const k = keyOf(leafId, tool);
+          setViewTrails((t) => ({ ...t, [k]: pushTrail(t[k], from, address) }));
+        }
       }
-      go();
+      stateRef.current = r.state;
+      setState(r.state);
+      if (leafId) {
+        lastPlace.current = leafId;
+        if (!opts.behind) used.current[leafId] = ++useSeq.current;
+      }
+      // A page opened beside the one clicked needs no flash: its tab lights, where
+      // you are looking. Anywhere else, the pane says so.
+      const here = opts.from !== undefined && leafId === opts.from;
+      if (!here) flashOn(leafId, r.how === "shown" ? "Already open" : opts.behind ? "Opened behind" : "Opened here", r.how === "moved");
+      if (address !== null && opts.history !== false && !opts.behind) showAddress(address, "push");
     },
-    [setLook, ask, trails],
+    [setState, sizeNow, openInNewTab, showAddress, ask, nameOf, flashOn, keyOf],
   );
-
   useEffect(() => {
-    closeLookRef.current = () => closeLook();
-    // A pane asked for (Shift, a menu, Go to's Shift+Enter) would open under
-    // the Look, as if nothing happened: the Look gives way, unless it holds typing.
-    giveWayRef.current = (opts) => {
-      if ((opts.how === "pane" || opts.how === "tab" || opts.side || opts.near) && lookRef.current && !lookDirty.current) closeLook();
-    };
+    openPageAgain.current = openPageAt;
   });
 
-  /** The Look one step back (-1) or forward (+1) on its own trail. */
-  const stepLook = useCallback(
-    (delta: number) => {
-      const cur = lookRef.current;
-      if (!cur) return;
-      const next = lookStep(cur, delta);
-      if (next === cur) return;
-      const go = () => {
-        lookDirty.current = false;
-        setLook(next);
-        showAddress(lookAt(next), "replace");
-      };
-      if (lookDirty.current) {
-        ask({
-          title: "Discard your changes?",
-          body: <p>The look has changes you haven’t saved. Going {delta < 0 ? "back" : "forward"} loses them.</p>,
-          actions: [
-            { label: "Keep editing", tone: "quiet" },
-            { label: delta < 0 ? "Discard and go back" : "Discard and go forward", tone: "red", run: go },
-          ],
-        });
-        return;
-      }
-      go();
-    },
-    [setLook, showAddress, ask],
-  );
-
   /**
-   * A link clicked in the kept pane `leafId`, which shows `from` (null for a
-   * framed page): the same kind of place moves that pane on, a kind another
-   * pane keeps goes there, and anything else opens in the Look (`linkGoes`).
+   * A link clicked in the pane `leafId`: it opens as a page beside the page
+   * it was clicked in, a page of its kind moves on to it, or a page open
+   * already is shown (`openPageAt`). The layout never changes unasked.
    */
   const followLink = useCallback(
-    (leafId: string, from: string | null, to: string) => {
-      const you = accountRef.current?.username ?? null;
-      const root = activeTab(stateRef.current).root;
-      const match = { from: leafId, used: { ...used.current }, you };
-      const goes = linkGoes({
-        fromKind: from === null ? null : matchKind(from, you),
-        toKind: matchKind(to, you),
-        keptKind: keptOfKind(root, to, match) !== null,
-      });
-      if (goes === "here" || goes === "kept") openAt(to, { linkFrom: leafId });
-      else openLook(to);
+    (leafId: string, _from: string | null, to: string) => {
+      openPageAt(toolForAddress(to), { from: leafId });
     },
-    [openAt, openLook],
+    [openPageAt],
   );
 
   /** A framed page's link to a place the app draws: followed as any link in that pane is. */
@@ -1276,25 +1277,28 @@ export default function PlayApp(props: Props) {
       if (next === before) return;
       const was = findLeaf(activeTab(before).root, leafId)?.content;
       const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
+      const fromKey = was ? keyOf(leafId, was) : leafId;
+      const k = keyOf(leafId, toolForAddress(address));
       setViewTrails((ts) => {
-        const t = ts[leafId];
+        const t = ts[fromKey];
         if (!t || t.stack[t.at] !== from) return ts;
         // In the form the pane's content gives back, so `trailAt` still knows it.
         const shown = addressOfTool(toolForAddress(address)) ?? address;
-        return { ...ts, [leafId]: { stack: t.stack.map((a, i) => (i === t.at ? shown : a)), at: t.at } };
+        return rekey<ViewTrail>(ts, fromKey, k, { stack: t.stack.map((a, i) => (i === t.at ? shown : a)), at: t.at });
       });
       stateRef.current = next;
       setState(next);
       showAddress(addressOfTool(toolForAddress(address)) ?? address, "replace");
     },
-    [setState, showAddress],
+    [setState, showAddress, keyOf],
   );
 
   /** A native pane's back (-1) or forward (+1). */
   const stepTrail = useCallback(
     (leafId: string, delta: number) => {
       const shown = findLeaf(activeTab(stateRef.current).root, leafId)?.content;
-      const t = trailAt(viewTrails[leafId], shown && shown !== "game" && shown !== "empty" ? addressOfTool(shown) : null);
+      const k = shown ? keyOf(leafId, shown) : leafId;
+      const t = trailAt(viewTrails[k], shown && shown !== "game" && shown !== "empty" ? addressOfTool(shown) : null);
       const at = t ? t.at + delta : -1;
       if (!t || at < 0 || at >= t.stack.length) return;
       const tool = toolForAddress(t.stack[at]);
@@ -1306,10 +1310,11 @@ export default function PlayApp(props: Props) {
       }
       stateRef.current = next;
       setState(next);
-      setViewTrails((ts) => ({ ...ts, [leafId]: { ...t, at } }));
+      const k2 = keyOf(leafId, tool);
+      setViewTrails((ts) => rekey(ts, k, k2, { ...t, at }));
       showAddress(t.stack[at], "replace");
     },
-    [viewTrails, setState, flashOn, showAddress],
+    [viewTrails, setState, flashOn, showAddress, keyOf],
   );
 
   /**
@@ -1319,7 +1324,6 @@ export default function PlayApp(props: Props) {
   const open = useCallback(
     (tool: ToolId, opts: OpenOpts = {}) => {
       setMenu(null);
-      giveWayRef.current(opts);
       // A click ends the preview of where it would open: the pane is there
       // now, and its flash says so. Pointing at the tool again shows it anew.
       setHoverTool(null);
@@ -1335,7 +1339,6 @@ export default function PlayApp(props: Props) {
         if (kept) flashOn(kept.id, "Already open");
         else if (tool === "settings") {
           setSettingsWin((w) => w ?? settingsHome());
-          setFront("settings");
         }
         else {
           const kind = tool === "timers" ? "timers" : "worlds";
@@ -1361,7 +1364,10 @@ export default function PlayApp(props: Props) {
         if (next !== st) {
           const was = findLeaf(activeTab(st).root, into)?.content;
           const from = was && was !== "empty" && was !== "game" ? addressOfTool(was) : null;
-          if (from && address && from !== address) setViewTrails((t) => ({ ...t, [into]: pushTrail(t[into], from, address) }));
+          if (from && address && from !== address) {
+            const k = keyOf(into, tool);
+            setViewTrails((t) => ({ ...t, [k]: pushTrail(t[k], from, address) }));
+          }
         }
         r = next === st ? openListed(st, tool, sizeNow(), accountRef.current !== null) : { state: next, placement: { kind: "fill", leafId: into }, leafId: into };
       } else if (opts.how === "pane" || opts.side || opts.near) r = openBeside(st, tool, sizeNow(), { side: opts.side, near: opts.near });
@@ -1376,7 +1382,7 @@ export default function PlayApp(props: Props) {
       flashOn(r.leafId, r.placement.kind === "already" ? "Already open" : "Opened here");
       if (address !== null && opts.history !== false) showAddress(address, "push");
     },
-    [setState, flashOn, sizeNow, openAt, showAddress, openInNewTab],
+    [setState, flashOn, sizeNow, openAt, showAddress, openInNewTab, keyOf],
   );
 
   /**
@@ -1413,15 +1419,15 @@ export default function PlayApp(props: Props) {
         say("That address doesn’t lead anywhere in Zanaris.", "bad");
         return;
       }
-      // A plain open is a look: it never changes the layout. Asking for a
-      // pane (Shift, Keep, a menu) or a tab, or naming a pane, still does.
-      if (normal !== null && !opts.how && !opts.into && !opts.near && !opts.side && !opts.linkFrom && lookable(tool)) {
-        openLook(normal, { history: opts.history });
+      // A plain open is a page: it never changes the layout. Asking for a
+      // pane (Shift, a menu) or a tab, or naming a pane, still does.
+      if (normal !== null && !opts.how && !opts.into && !opts.near && !opts.side && !opts.linkFrom && pageable(tool)) {
+        openPageAt(tool, { history: opts.history });
         return;
       }
       open(tool, opts);
     },
-    [open, openLook, say],
+    [open, openPageAt, say],
   );
 
   // Next's router refreshing this document asks for /play, never for the
@@ -1439,7 +1445,7 @@ export default function PlayApp(props: Props) {
         // pressed) has nothing unsaved any more.
         () => {
           const last = Object.entries(used.current).sort((a, b) => b[1] - a[1])[0];
-          if (last) dirty.current.delete(last[0]);
+          if (last) clearDirtyIn(dirty.current, last[0], findLeaf(activeTab(stateRef.current).root, last[0])?.content);
         },
       ),
     [],
@@ -1465,11 +1471,11 @@ export default function PlayApp(props: Props) {
       const content = id ? findLeaf(activeTab(stateRef.current).root, id)?.content : undefined;
       const at = content && content !== "game" && content !== "empty" ? addressOfTool(content) : null;
       const kind = at === null ? null : viewOf(at)?.kind;
-      if (id && content && kind && EDITING_KINDS.has(kind)) dirty.current.set(id, content);
+      if (id && content && kind && EDITING_KINDS.has(kind)) dirty.current.add(`${id}|${content}`);
     };
     const onSubmit = (e: Event) => {
       const id = leafOfEl(e.target);
-      if (id) dirty.current.delete(id);
+      if (id) clearDirtyIn(dirty.current, id, findLeaf(activeTab(stateRef.current).root, id)?.content);
     };
     root.addEventListener("pointerdown", onPress, true);
     root.addEventListener("input", onInput, true);
@@ -1502,26 +1508,27 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     const onPop = (event: PopStateEvent) => {
       const at = (event.state as { playAt?: unknown } | null)?.playAt;
-      // Back with the Look open closes it, as Back closes any overlay.
-      const looking = lookRef.current;
-      if (looking) {
-        if (at === lookAt(looking)) return;
-        closeLook({ force: true, history: false });
-        return;
-      }
       if (typeof at !== "string") return;
       // A link that moved a pane on left this entry: that pane steps back to
       // it on its own trail, rather than the place opening in another pane.
       const normal = normaliseAddress(at);
       const want = normal === null ? null : addressOfTool(toolForAddress(normal));
       if (want !== null) {
+        // Any page of any pane: one not shown is shown, then stepped.
         for (const leaf of leaves(activeTab(stateRef.current).root)) {
-          const c = leaf.content;
-          const t = trailAt(viewTrails[leaf.id], c !== "game" && c !== "empty" ? addressOfTool(c) : null);
-          const i = t ? t.stack.lastIndexOf(want) : -1;
-          if (t && i >= 0 && i !== t.at) {
-            stepTrail(leaf.id, i - t.at);
-            return;
+          for (const c of leaf.pages ?? [leaf.content]) {
+            if (c === "game" || c === "empty") continue;
+            const t = trailAt(viewTrails[keyOf(leaf.id, c)], addressOfTool(c));
+            const i = t ? t.stack.lastIndexOf(want) : -1;
+            if (t && i >= 0 && i !== t.at) {
+              if (c !== leaf.content) {
+                const shown = showPage(stateRef.current, leaf.id, c);
+                stateRef.current = shown;
+                setState(shown);
+              }
+              stepTrail(leaf.id, i - t.at);
+              return;
+            }
           }
         }
       }
@@ -1529,7 +1536,7 @@ export default function PlayApp(props: Props) {
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [openPlace, viewTrails, stepTrail, closeLook]);
+  }, [openPlace, viewTrails, stepTrail, keyOf, setState]);
 
   /** Puts back what was there before a close, if the game is where it was then. */
   const undoTo = useCallback(
@@ -1544,11 +1551,52 @@ export default function PlayApp(props: Props) {
     [setState, say],
   );
 
+  const closeAgain = useRef<(leafId: string) => void>(() => {});
+  /**
+   * Runs `run` at once, or first asks when any of `pages` in the pane has
+   * changes not saved: closing or moving a page loses what was typed in it.
+   */
+  const guardLose = useCallback(
+    (leafId: string, pages: readonly Content[], run: () => void) => {
+      const lost = dirtyPagesIn(dirty.current, leafId, pages);
+      if (lost.length === 0) {
+        run();
+        return;
+      }
+      const names = lost.map((p) => (p === "game" || p === "empty" ? p : nameOf(p)));
+      ask({
+        title: "Discard your changes?",
+        body: (
+          <p>
+            <b>{names.join(", ")}</b> {lost.length === 1 ? "has" : "have"} changes you haven’t saved. This loses them.
+          </p>
+        ),
+        actions: [
+          { label: "Keep editing", tone: "quiet", run: () => flashOn(leafId, "Unsaved", true) },
+          {
+            label: "Discard",
+            tone: "red",
+            run: () => {
+              for (const p of lost) clearDirtyIn(dirty.current, leafId, p);
+              run();
+            },
+          },
+        ],
+      });
+    },
+    [ask, nameOf, flashOn],
+  );
+
   const closeThis = useCallback(
     (leafId: string) => {
       setMenu(null);
       const target = findLeaf(tab.root, leafId);
       if (!target || target.content === "game") return;
+      const unsaved = dirtyPagesIn(dirty.current, leafId, target.pages ?? [target.content]);
+      if (unsaved.length > 0) {
+        guardLose(leafId, unsaved, () => closeAgain.current(leafId));
+        return;
+      }
       const closed = closedFrom(state, leafId);
       setState(closeLeaf(state, leafId));
       if (target.content !== "empty" && closed) {
@@ -1565,7 +1613,113 @@ export default function PlayApp(props: Props) {
         });
       }
     },
-    [tab.root, state, setState, say, nameOf, sizeNow, flashOn],
+    [tab.root, state, setState, say, nameOf, sizeNow, flashOn, guardLose],
+  );
+  useEffect(() => {
+    closeAgain.current = closeThis;
+  });
+
+  /** Closes one page of a pane; its only page closes the pane, with Undo. */
+  const closePageOf = useCallback(
+    (leafId: string, tool: ToolId) => {
+      setMenu(null);
+      const go = () => {
+        const next = closePage(stateRef.current, leafId, tool);
+        if (next === null) {
+          clearDirtyIn(dirty.current, leafId, tool);
+          closeThis(leafId);
+          return;
+        }
+        const before = stateRef.current;
+        clearDirtyIn(dirty.current, leafId, tool);
+        stateRef.current = next;
+        setState(next);
+        const shown = findLeaf(activeTab(next).root, leafId)?.content;
+        const at = shown && shown !== "game" && shown !== "empty" ? addressOfTool(shown) : null;
+        if (at !== null) showAddress(at, "replace");
+        say(<>Closed <b>{pageTitleRef.current(tool)}</b>.</>, "ok", () => {
+          setNote(null);
+          // Back where it was, if that pane is still there; else opened afresh.
+          const root = activeTab(stateRef.current).root;
+          if (findLeaf(root, leafId) && !leafHolding(root, tool) && activeTab(before).id === activeTab(stateRef.current).id) openPageAgain.current(tool, { from: leafId, history: false });
+          else openPageAgain.current(tool, { history: false });
+        });
+      };
+      if (isDirtyIn(dirty.current, leafId, tool)) {
+        ask({
+          title: "Discard your changes?",
+          body: <p>This page has changes you haven’t saved. Closing it loses them.</p>,
+          actions: [
+            { label: "Keep editing", tone: "quiet" },
+            { label: "Discard and close", tone: "red", run: go },
+          ],
+        });
+        return;
+      }
+      go();
+    },
+    [closeThis, setState, say, ask, showAddress],
+  );
+
+  /** Shows one of a pane's pages, and puts its place in the address bar. */
+  const showPageOf = useCallback(
+    (leafId: string, tool: ToolId) => {
+      const next = showPage(stateRef.current, leafId, tool);
+      used.current[leafId] = ++useSeq.current;
+      lastPlace.current = leafId;
+      if (next === stateRef.current) return;
+      stateRef.current = next;
+      setState(next);
+      const address = addressOfTool(tool);
+      if (address !== null) showAddress(address, "replace");
+    },
+    [setState, showAddress],
+  );
+
+  /** A page out of its pane and into a pane of its own beside the others, its back and forward with it. */
+  const pageOut = useCallback(
+    (leafId: string, tool: ToolId) => {
+      setMenu(null);
+      guardLose(leafId, [tool], () => {
+        const r = pageToPane(stateRef.current, leafId, tool, sizeNow());
+        if (!r || !r.leafId) {
+          say("No room for another pane here: drag the tab to a pane’s edge, or move it to a new tab.", "bad");
+          return;
+        }
+        const from = keyOf(leafId, tool);
+        const to = keyOf(r.leafId, tool);
+        setViewTrails((ts) => (ts[from] ? rekey(ts, from, to, ts[from]) : ts));
+        stateRef.current = r.state;
+        setState(r.state);
+        flashOn(r.leafId, "Moved here");
+      });
+    },
+    [sizeNow, say, keyOf, setState, flashOn, guardLose],
+  );
+
+  /** Closes every page of a pane but one, asking first for any with changes not saved. */
+  const closeOthersOf = useCallback(
+    (leafId: string, tool: ToolId) => {
+      setMenu(null);
+      const l = findLeaf(activeTab(stateRef.current).root, leafId);
+      guardLose(leafId, (l?.pages ?? []).filter((p) => p !== tool), () => setState((st) => closeOtherPages(st, leafId, tool)));
+    },
+    [guardLose, setState],
+  );
+
+  /** A page out of its pane and into a tab of its own. */
+  const pageToTab = useCallback(
+    (leafId: string, tool: ToolId) => {
+      setMenu(null);
+      guardLose(leafId, [tool], () => {
+        const closed = closePage(stateRef.current, leafId, tool);
+        if (!closed) return;
+        stateRef.current = closed;
+        setState(closed);
+        openInNewTab(tool, false);
+      });
+    },
+    [setState, openInNewTab, guardLose],
   );
 
   const requestCloseGame = useCallback(() => {
@@ -1828,17 +1982,20 @@ export default function PlayApp(props: Props) {
         // Lit means open: the click shows that pane, whichever mode or page it is on.
         if (how === "default") {
           for (const leaf of leaves(activeTab(stateRef.current).root)) {
-            const at = leaf.content !== "game" && leaf.content !== "empty" ? addressOfTool(leaf.content) : null;
-            if (at !== null && litEntry(at, accountRef.current) === entry.id) {
-              flashOn(leaf.id, "Already open");
-              return;
+            for (const p of leaf.pages ?? [leaf.content]) {
+              const at = p !== "game" && p !== "empty" ? addressOfTool(p) : null;
+              if (at !== null && litEntry(at, accountRef.current) === entry.id) {
+                if (p !== leaf.content && p !== "game" && p !== "empty") showPageOf(leaf.id, p);
+                else flashOn(leaf.id, "Already open");
+                return;
+              }
             }
           }
         }
         openPlace(entry.address, { how: how === "default" ? undefined : how });
       }
     },
-    [open, openPlace, flashOn, bringGameHere],
+    [open, openPlace, flashOn, bringGameHere, showPageOf],
   );
 
   /**
@@ -1884,61 +2041,6 @@ export default function PlayApp(props: Props) {
     [openPlace, pickEntry],
   );
 
-  /** The pane now keeping `tool` takes over the Look's trail `cur` (and a framed page's), so its back arrow goes where the Look had been. */
-  const handTrail = useCallback(
-    (cur: LookTrail, tool: ToolId, pageTrail: ReturnType<typeof trails.get>) => {
-      const leaf = leafHolding(activeTab(stateRef.current).root, tool);
-      if (!leaf) return;
-      if (cur.stack.length > 1) setViewTrails((ts) => ({ ...ts, [leaf.id]: cur }));
-      if (pageTrail) trails.set(leaf.id, pageTrail);
-    },
-    [trails],
-  );
-
-  /**
-   * Keeps what the Look shows as a pane (to the right of the biggest place,
-   * or below), or in a tab of its own: the Look closes and the pane takes
-   * over its trail, so the pane's back arrow still goes where the Look had been.
-   */
-  const keepLook = useCallback(
-    (how: "pane" | "bottom" | "tab" = "pane") => {
-      setMenu(null);
-      const cur = lookRef.current;
-      if (!cur) return;
-      const address = lookAt(cur);
-      const tool = toolForAddress(address);
-      const go = () => {
-        const pageTrail = trails.get(LOOK_LEAF);
-        trails.delete(LOOK_LEAF);
-        lookDirty.current = false;
-        setLook(null);
-        lookBase.current = null;
-        // Kept already (Shift-click, Go to, the link menu, while the Look was open): that pane is shown, its trail its own.
-        const already = how === "tab" ? null : leafHolding(activeTab(stateRef.current).root, tool);
-        if (already) {
-          flashOn(already.id, "Already open");
-          showAddress(address, "replace");
-          return;
-        }
-        openPlace(address, how === "tab" ? { how: "tab", history: false } : { how: "pane", side: how === "bottom" ? "bottom" : undefined, history: false });
-        handTrail(cur, tool, pageTrail);
-        showAddress(address, "replace");
-      };
-      if (lookDirty.current) {
-        ask({
-          title: "Discard your changes?",
-          body: <p>The look has changes you haven’t saved. Keeping it as a pane opens it afresh, and loses them.</p>,
-          actions: [
-            { label: "Keep editing", tone: "quiet" },
-            { label: "Discard and keep", tone: "red", run: go },
-          ],
-        });
-        return;
-      }
-      go();
-    },
-    [setLook, openPlace, showAddress, trails, flashOn, ask, handTrail],
-  );
 
   // The disclaimer and welcome sit over everything: no shortcut opens a box
   // under them, where it would take keys the reader can't see going.
@@ -2040,7 +2142,7 @@ export default function PlayApp(props: Props) {
 
   /** What is under the pointer during a drag: a pane, the zone of it, and whether a drop there does anything. */
   const hitTest = useCallback(
-    (x: number, y: number, source: DragSource, label: string): { leafId: string; zone: Zone; ghost: Ghost | null } | null => {
+    (x: number, y: number, source: DragSource, label: string, page?: PageDrag): { leafId: string; zone: Zone; ghost: Ghost | null } | null => {
       const els = rootRef.current?.querySelectorAll<HTMLElement>("[data-leaf]") ?? [];
       for (const el of els) {
         const r = el.getBoundingClientRect();
@@ -2048,6 +2150,25 @@ export default function PlayApp(props: Props) {
         const leafId = el.dataset.leaf!;
         const zone = zoneAt({ x: r.left, y: r.top, width: r.width, height: r.height }, x, y);
         const st = stateRef.current;
+        if (page) {
+          // A page dragged out of its pane: onto an edge it is a pane of its own, onto a middle one of that pane's pages.
+          if (page.leafId === leafId && zone === "centre") return { leafId, zone, ghost: null };
+          const after = movePage(st, page.leafId, page.tool, leafId, zone, { leafId: "p0", splitId: "s0" });
+          const there = findLeaf(activeTab(st).root, leafId);
+          if (!after || !there) {
+            const label = there?.content === "game" ? "Not on the game" : `Not in ${nameOf(there?.content ?? "empty")}: drop on an edge for a pane of its own`;
+            return { leafId, zone, ghost: { box: boxOf(r), label, tone: "no" } };
+          }
+          const ok = gameFitsAfter(st, after.state, sizeNow());
+          let box = boxOf(r);
+          const root = rootRef.current?.getBoundingClientRect();
+          if (zone !== "centre" && root) {
+            const landed = rectsOf(activeTab(after.state).root, { x: root.left, y: root.top, width: root.width, height: root.height }).get("p0");
+            if (landed) box = boxOf(new DOMRect(landed.x, landed.y, landed.width, landed.height));
+          }
+          const words = !ok ? "Not here: it would leave the game too small to play" : zone === "centre" ? `${label}: a page of ${nameOf(there.content)}` : `${label} goes here`;
+          return { leafId, zone, ghost: { box, label: words, tone: ok ? "open" : "no" } };
+        }
         const own = "leafId" in source && source.leafId === leafId;
         if (own) return { leafId, zone, ghost: null };
         const roughly = canDrop(st, source, leafId, zone);
@@ -2081,7 +2202,7 @@ export default function PlayApp(props: Props) {
   );
 
   const startDrag = useCallback(
-    (e: React.PointerEvent, source: DragSource, label: string, icon: string | null, dropped?: () => void) => {
+    (e: React.PointerEvent, source: DragSource, label: string, icon: string | null, dropped?: () => void, page?: PageDrag) => {
       if (e.button !== 0) return;
       const x0 = e.clientX;
       const y0 = e.clientY;
@@ -2102,7 +2223,7 @@ export default function PlayApp(props: Props) {
           const y = ev.clientY + 12 + chip.offsetHeight > window.innerHeight - 4 ? ev.clientY - chip.offsetHeight - 8 : ev.clientY + 12;
           chip.style.transform = `translate(${x}px, ${y}px)`;
         }
-        target = hitTest(ev.clientX, ev.clientY, source, label);
+        target = hitTest(ev.clientX, ev.clientY, source, label, page);
         const key = target ? `${target.leafId}:${target.zone}:${target.ghost?.tone ?? ""}` : "";
         if (key !== shown) {
           shown = key;
@@ -2122,6 +2243,24 @@ export default function PlayApp(props: Props) {
         setDragging(null);
         setGhost(null);
         if (!commit || !target || !target.ghost || target.ghost.tone === "no") return;
+        if (page) {
+          const { leafId: to0, zone } = target;
+          guardLose(page.leafId, [page.tool], () => {
+            const st = stateRef.current;
+            const ids = { leafId: `p${st.nextId}`, splitId: `s${st.nextId + 1}` };
+            const moved = movePage(st, page.leafId, page.tool, to0, zone, ids, (p) => isDirtyIn(dirty.current, to0, p));
+            if (!moved) return;
+            const next = { ...moved.state, nextId: st.nextId + 2 };
+            // Its own back and forward go with it.
+            const from = keyOf(page.leafId, page.tool);
+            const to = keyOf(moved.leafId, page.tool);
+            if (from !== to) setViewTrails((ts) => (ts[from] ? rekey(ts, from, to, ts[from]) : ts));
+            stateRef.current = next;
+            setState(next);
+            flashOn(moved.leafId, "Moved here");
+          });
+          return;
+        }
         const result = dropOn(stateRef.current, source, target.leafId, target.zone);
         if (!result.leafId) return;
         setState(result.state);
@@ -2142,31 +2281,9 @@ export default function PlayApp(props: Props) {
       window.addEventListener("pointercancel", onCancel);
       window.addEventListener("keydown", onKey, true);
     },
-    [hitTest, setState, flashOn],
+    [hitTest, setState, flashOn, keyOf, guardLose],
   );
 
-  /** The Look's title dragged onto the panes: kept where it lands, and the Look closes. */
-  const dragLook = useCallback(
-    (e: React.PointerEvent) => {
-      const cur = lookRef.current;
-      if (!cur) return;
-      // A pane opens the place afresh: what was typed in the Look would go without a word.
-      if (lookDirty.current) {
-        say("Save what you typed first, or press Keep.", "bad");
-        return;
-      }
-      const tool = toolForAddress(lookAt(cur));
-      startDrag(e, { tool }, nameOf(tool), iconFor(tool), () => {
-        const pageTrail = trails.get(LOOK_LEAF);
-        trails.delete(LOOK_LEAF);
-        lookDirty.current = false;
-        setLook(null);
-        lookBase.current = null;
-        handTrail(cur, tool, pageTrail);
-      });
-    },
-    [startDrag, nameOf, setLook, say, trails, handTrail],
-  );
 
   // ---- the tab strip: keep the current tab in view, and offer the rest when they overflow
 
@@ -2184,6 +2301,15 @@ export default function PlayApp(props: Props) {
   useEffect(() => {
     tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [state.active, state.tabs.length]);
+  // A page newly shown scrolls its tab into view; a strip the player scrolled stays put otherwise.
+  const shownPages = useRef(new Map<string, Content>());
+  useEffect(() => {
+    for (const l of leaves(tab.root)) {
+      if (!l.pages || shownPages.current.get(l.id) === l.content) continue;
+      shownPages.current.set(l.id, l.content);
+      document.querySelector(`[data-strip="${l.id}"] [aria-selected="true"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, [tab.root]);
 
   const ctx: PlayCtx = {
     say: (text: React.ReactNode) => say(text),
@@ -2248,6 +2374,18 @@ export default function PlayApp(props: Props) {
       open: (to) => followLink(leafId, address, to),
       openNew: (to) => openPlace(to, { how: "tab" }),
       openPane: (to) => openAt(to, { near: leafId }),
+      openBehind: (to) => openPageAt(toolForAddress(to), { from: leafId, behind: true }),
+      openChat: () => open("chat"),
+      setTitle: (title) =>
+        setTitles((t) => {
+          if (!title) {
+            if (!(address in t)) return t;
+            const rest = { ...t };
+            delete rest[address];
+            return rest;
+          }
+          return t[address] === title ? t : { ...t, [address]: title.slice(0, 60) };
+        }),
       replace: (to) => replaceHere(leafId, to),
       openPage: (to) => {
         if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
@@ -2278,81 +2416,6 @@ export default function PlayApp(props: Props) {
     };
   }
 
-  /** What a native view in the Look, showing `address`, may ask of the window: its links move the Look on. */
-  function lookCtx(address: string): ViewCtx {
-    return {
-      address,
-      account,
-      stamp: viewOf(address)?.kind === "log" ? logStamp : undefined,
-      open: (to) => openLook(to),
-      openNew: (to) => openPlace(to, { how: "tab" }),
-      openPane: (to) => openPlace(to, { how: "pane" }),
-      replace: (to) => {
-        const cur = lookRef.current;
-        if (!cur) return;
-        const shown = addressOfTool(toolForAddress(to)) ?? to;
-        setLook(lookReplace(cur, shown));
-        showAddress(shown, "replace");
-      },
-      openPage: (to) => {
-        if (to === "/play" || to.startsWith("/play/") || to.startsWith("/play?")) {
-          showGame();
-          return;
-        }
-        openPlace(to);
-      },
-      linkMenu: (to, x, y) => setMenu({ kind: "link", address: to, x, y }),
-      gameLink: (url) => {
-        if (!gameHosts.includes(url.host)) return false;
-        showGame(url);
-        return true;
-      },
-      openLogin: () => setMenu({ kind: "login" }),
-      say: (text) => say(text),
-      go: (to) => {
-        lookDirty.current = false;
-        if (to.split("?")[0] === "/account/login") {
-          setAccount(null);
-          say("Signed out of the website. The game wasn’t touched.");
-          return;
-        }
-        if (viewOf(to)) openLook(to);
-        else openPlace(to);
-      },
-    };
-  }
-
-  /** What the Look draws for `tool`: a native view, or a framed page with its own trail. */
-  function renderLook(tool: ToolId) {
-    const address = addressOfTool(tool);
-    const view = address === null ? null : viewOf(address);
-    if (address !== null && view !== null && NATIVE_KINDS.has(view.kind)) return <NativeBody kind={view.kind} ctx={lookCtx(address)} />;
-    const path = pathFor(tool);
-    if (!path) return <div className={s.pb}>Nothing to show.</div>;
-    return (
-      <PagePane
-        key={path}
-        start={path}
-        saved={trails.get(LOOK_LEAF)?.stack[0] === path ? trails.get(LOOK_LEAF) : undefined}
-        gameHosts={gameHosts}
-        onTrail={(tr) => {
-          const was = trails.get(LOOK_LEAF);
-          trails.set(LOOK_LEAF, tr);
-          const now = tr.stack[tr.at];
-          if (was && now !== undefined && was.stack[was.at] !== now) showAddress(now, "replace");
-        }}
-        onLoaded={refreshSoon}
-        onGameLink={showGame}
-        onView={(to) => {
-          const target = linkTarget(to, "/", window.location.origin);
-          if (target.kind !== "pane") return false;
-          openLook(target.address);
-          return true;
-        }}
-      />
-    );
-  }
-
   function renderTool(tool: ToolId, leafId: string) {
     const address = addressOfTool(tool);
     const view = address === null ? null : viewOf(address);
@@ -2379,13 +2442,13 @@ export default function PlayApp(props: Props) {
             // first) is a new frame, and the old page's trail is not its own.
             key={path}
             start={path}
-            saved={trails.get(leafId)?.stack[0] === path ? trails.get(leafId) : undefined}
+            saved={trails.get(keyOf(leafId, tool))?.stack[0] === path ? trails.get(keyOf(leafId, tool)) : undefined}
             gameHosts={gameHosts}
             onTrail={(t) => {
               // A framed page that moved on is the place the bar shows, so
               // copying the address shares it. Its first report is not a move.
-              const was = trails.get(leafId);
-              trails.set(leafId, t);
+              const was = trails.get(keyOf(leafId, tool));
+              trails.set(keyOf(leafId, tool), t);
               const now = t.stack[t.at];
               if (was && now !== undefined && was.stack[was.at] !== now) showAddress(now, "replace");
             }}
@@ -2624,59 +2687,151 @@ export default function PlayApp(props: Props) {
     const address = addressOfTool(c);
     const view = address === null ? null : viewOf(address);
     const native = view !== null && NATIVE_KINDS.has(view.kind);
-    const trail = native ? trailAt(viewTrails[leaf.id], address) : null;
+    const trail = native ? trailAt(viewTrails[keyOf(leaf.id, c)], address) : null;
     const modes = address === null ? null : modeSwitch(address, account);
     const clanModes = modes !== null && account?.clan != null && modes.a.address === `/clan/${account.clan.slug}`;
     // Your log (and your clan) is one place in two modes, named the same in both.
     const shownName = modes ? (clanModes ? (account?.clan?.name ?? "Your clan") : "Your log") : name;
-    return (
-      <Pane leafId={leaf.id} label={shownName} flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} address={native ? address : null} header={
-        <>
-          <span className={s.grip} aria-hidden><I.Grip /></span>
-          <img src={iconFor(c)} alt="" />
-          <span className={s.pn}>{shownName}</span>
-          {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
-          {view?.kind === "log" && view.key && !modes ? <span className={s.pm}>{displayName(view.key)}</span> : null}
-          {view?.kind === "owner" && !modes ? <span className={s.pm}>{OWNER_PAGE_NAMES[view.key ?? ""] ?? ""}</span> : null}
-          {modes ? (
-            <span className={s.modes} role="group" aria-label={`${shownName}: what visitors see, or changing it`}>
-              {(["a", "b"] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className={s.mode}
-                  aria-pressed={modes.on === k}
-                  onClick={() => {
-                    if (modes.on === k) return;
-                    const other = leafHolding(tab.root, toolForAddress(modes[k].address));
-                    if (other) flashOn(other.id, "Already open");
-                    else replaceHere(leaf.id, modes[k].address);
-                  }}
-                >
-                  {modes[k].label}
-                </button>
-              ))}
-            </span>
-          ) : null}
-          <span className={s.psp} />
-          {restoreBtn}
-          {trail ? (
-            <>
-              <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this pane only · right-click for every step" aria-label={`Back in ${shownName}`} onClick={() => stepTrail(leaf.id, -1)} onContextMenu={trailMenuAt(leaf.id)}>
-                <I.NavArrow />
-              </button>
-              <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this pane only · right-click for every step" aria-label={`Forward in ${shownName}`} onClick={() => stepTrail(leaf.id, 1)} onContextMenu={trailMenuAt(leaf.id)}>
-                <I.NavArrow forward />
-              </button>
-            </>
-          ) : null}
-          {paneMenuButton(leaf.id, shownName)}
-          <button type="button" className={s.iconBtn} title={`Close ${shownName}`} aria-label={`Close ${shownName}`} onClick={() => closeThis(leaf.id)}>
-            <I.Close />
+    const pages = leaf.pages;
+    const title = pageTitle(c);
+    const modeSwitcher = modes ? (
+      <span className={s.modes} role="group" aria-label={`${shownName}: what visitors see, or changing it`}>
+        {(["a", "b"] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            className={s.mode}
+            aria-pressed={modes.on === k}
+            onClick={() => {
+              if (modes.on === k) return;
+              const other = leafHolding(tab.root, toolForAddress(modes[k].address));
+              if (other) flashOn(other.id, "Already open");
+              else replaceHere(leaf.id, modes[k].address);
+            }}
+          >
+            {modes[k].label}
           </button>
-        </>
+        ))}
+      </span>
+    ) : null;
+    const trailBtns = trail ? (
+      <>
+        <button type="button" className={s.iconBtn} disabled={trail.at === 0} title="Back, in this page only · right-click for every step" aria-label={`Back in ${title}`} onClick={() => stepTrail(leaf.id, -1)} onContextMenu={trailMenuAt(leaf.id)}>
+          <I.NavArrow />
+        </button>
+        <button type="button" className={s.iconBtn} disabled={trail.at === trail.stack.length - 1} title="Forward, in this page only · right-click for every step" aria-label={`Forward in ${title}`} onClick={() => stepTrail(leaf.id, 1)} onContextMenu={trailMenuAt(leaf.id)}>
+          <I.NavArrow forward />
+        </button>
+      </>
+    ) : null;
+    return (
+      <Pane leafId={leaf.id} label={pages ? `${shownName}: ${title}` : shownName} flash={lit} filling={filling} offPhone={phoneLeaf !== null && phoneLeaf.id !== leaf.id} page={pathFor(c) !== null && !native} address={native ? address : null} header={
+        pages ? (
+          <>
+            <span className={s.grip} aria-hidden><I.Grip /></span>
+            <div className={s.pageTabs} role="tablist" aria-label="Pages in this pane" data-strip={leaf.id} onWheel={(e) => {
+              // A mouse wheel scrolls a strip of tabs too wide for its pane sideways.
+              if (e.deltaY !== 0 && e.currentTarget.scrollWidth > e.currentTarget.clientWidth) e.currentTarget.scrollLeft += e.deltaY;
+            }}>
+              {pages.map((p) => {
+                const on = p === c;
+                const label = pageTitle(p);
+                return (
+                  <div
+                    key={p}
+                    role="tab"
+                    tabIndex={on ? 0 : -1}
+                    aria-selected={on}
+                    className={s.pageTab}
+                    data-open={menu?.kind === "page" && menu.leafId === leaf.id && menu.tool === p ? true : undefined}
+                    title={`${label} · drag out to put it beside · middle-click closes · right-click for more`}
+                    onClick={() => {
+                      if (justDragged.current) return;
+                      showPageOf(leaf.id, p);
+                    }}
+                    onKeyDown={(e) => {
+                      // Arrows walk the tabs, as a tab list's do; Delete closes one.
+                      const at = pages.indexOf(p);
+                      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        const next = pages[(at + (e.key === "ArrowRight" ? 1 : pages.length - 1)) % pages.length];
+                        showPageOf(leaf.id, next);
+                        window.setTimeout(() => rootRef.current?.querySelector<HTMLElement>(`[data-leaf="${leaf.id}"] [role="tab"][aria-selected="true"]`)?.focus(), 0);
+                      } else if (e.key === "Delete") {
+                        e.preventDefault();
+                        closePageOf(leaf.id, p);
+                      } else if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        showPageOf(leaf.id, p);
+                      }
+                    }}
+                    onPointerDown={(e) => {
+                      if ((e.target as HTMLElement).closest("button") || phone || e.button !== 0) return;
+                      e.stopPropagation();
+                      startDrag(e, { tool: p }, label, iconFor(p), undefined, { leafId: leaf.id, tool: p });
+                    }}
+                    onAuxClick={(e) => {
+                      if (e.button !== 1) return;
+                      e.preventDefault();
+                      closePageOf(leaf.id, p);
+                    }}
+                    onMouseDown={(e) => {
+                      // No autoscroll cursor from the middle button: it closes.
+                      if (e.button === 1) e.preventDefault();
+                    }}
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setMenu({ kind: "page", leafId: leaf.id, tool: p, x: e.clientX, y: e.clientY });
+                    }}
+                    onDoubleClick={(e) => e.stopPropagation()}
+                  >
+                    <img src={iconFor(p)} alt="" />
+                    <span className={s.pageTabName}>{label}</span>
+                    <button type="button" className={s.pageTabX} tabIndex={-1} aria-label={`Close ${label}`} title={`Close ${label}`} onClick={(e) => {
+                      e.stopPropagation();
+                      closePageOf(leaf.id, p);
+                    }}>
+                      <I.Close size={12} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            {modeSwitcher}
+            {restoreBtn}
+            {trailBtns}
+            {paneMenuButton(leaf.id, "this pane")}
+            <button type="button" className={s.iconBtn} title="Close this pane and its pages" aria-label="Close this pane and its pages" onClick={() => closeThis(leaf.id)}>
+              <I.Close />
+            </button>
+          </>
+        ) : (
+          <>
+            <span className={s.grip} aria-hidden><I.Grip /></span>
+            <img src={iconFor(c)} alt="" />
+            <span className={s.pn}>{shownName}</span>
+            {c === "you" && account ? <span className={s.pm}>{displayName(account.username)}</span> : null}
+            {view?.kind === "owner" && !modes ? <span className={s.pm}>{OWNER_PAGE_NAMES[view.key ?? ""] ?? ""}</span> : null}
+            {!modes && view?.kind !== "owner" && title !== shownName ? <span className={s.pm}>{title}</span> : null}
+            {modeSwitcher}
+            <span className={s.psp} />
+            {restoreBtn}
+            {trailBtns}
+            {paneMenuButton(leaf.id, shownName)}
+            <button type="button" className={s.iconBtn} title={`Close ${shownName}`} aria-label={`Close ${shownName}`} onClick={() => closeThis(leaf.id)}>
+              <I.Close />
+            </button>
+          </>
+        )
       } headerProps={headerProps}>
-        {renderTool(c, leaf.id)}
+        {pageBodies(pages ?? [c as ToolId]).map(({ p, key }) => (
+          // Every page stays mounted, the one shown drawn: a form keeps its typing, a list its place.
+          // One page or several, the same shape, so gaining a second page never remounts the first.
+          <div key={key} className={s.pageBody} hidden={p !== c || undefined}>
+            {renderTool(p, leaf.id)}
+          </div>
+        ))}
       </Pane>
     );
   }
@@ -2924,6 +3079,41 @@ export default function PlayApp(props: Props) {
     );
   }
 
+  /** A page's tab, right-clicked. */
+  function pageMenu(m: Extract<Menu, { kind: "page" }>) {
+    const l = findLeaf(tab.root, m.leafId);
+    if (!l?.pages?.includes(m.tool)) return null;
+    const at = l.pages.indexOf(m.tool);
+    const address = addressOfTool(m.tool);
+    return (
+      <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 }}>
+        <div className={s.menuH}>{pageTitle(m.tool)}</div>
+        <MenuItem
+          icon={<I.SplitIcon />}
+          label="Put it in a pane of its own"
+          hint="or drag its tab out"
+          onClick={() => pageOut(m.leafId, m.tool)}
+        />
+        <MenuItem
+          icon={<I.ToNewTab />}
+          label="Move to a new tab"
+          onClick={() => pageToTab(m.leafId, m.tool)}
+        />
+        <div className={s.menuS} />
+        <MenuItem icon={<I.NavArrow size={16} />} label="Move left" disabled={at === 0} onClick={() => { setMenu(null); setState((st) => nudgePage(st, m.leafId, m.tool, -1)); }} />
+        <MenuItem icon={<I.NavArrow forward size={16} />} label="Move right" disabled={at === l.pages.length - 1} onClick={() => { setMenu(null); setState((st) => nudgePage(st, m.leafId, m.tool, 1)); }} />
+        {address !== null ? <MenuItem icon={<I.Copy />} label="Copy link" onClick={() => copy(`${window.location.origin}${historyUrl(address)}`, "link")} /> : null}
+        <div className={s.menuS} />
+        <MenuItem icon={<I.CloseLine />} label="Close" hint="middle-click" onClick={() => closePageOf(m.leafId, m.tool)} />
+        <MenuItem
+          icon={<I.CloseLine />}
+          label="Close the other pages"
+          onClick={() => closeOthersOf(m.leafId, m.tool)}
+        />
+      </div>
+    );
+  }
+
   function linkMenu(m: Extract<Menu, { kind: "link" }>) {
     const tool = toolForAddress(m.address);
     const view = viewOf(m.address);
@@ -2934,13 +3124,14 @@ export default function PlayApp(props: Props) {
       <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 250), top: m.y + 4, minWidth: 250 }}>
         <div className={s.menuH}>{player ? `${displayName(player)}’s log` : placeLabel(m.address)}</div>
         {shownAt ? (
-          <MenuItem icon={iconFor(tool)} label="Show it" hint="kept as a pane" onClick={() => { setMenu(null); flashOn(shownAt.id, "Already open"); }} />
+          <MenuItem icon={iconFor(tool)} label="Show it" hint="open already" onClick={() => openPageAt(tool)} />
         ) : (
           <>
-            <MenuItem icon={iconFor(tool)} label="Look" hint="click" onClick={() => openLook(m.address)} />
-            {from ? <MenuItem icon={<I.NavArrow forward size={16} />} label="Open in this pane" hint="it moves on" onClick={() => openPlace(m.address, { into: from })} /> : null}
-            <MenuItem icon={<I.SplitIcon />} label="Keep as a pane" hint="Shift-click" onClick={() => openPlace(m.address, { how: "pane", side: "right", near: from })} onPreview={previewOf(tool)} />
-            <MenuItem icon={<I.SplitIcon down />} label="Keep as a pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
+            <MenuItem icon={iconFor(tool)} label="Open as a page" hint="click" onClick={() => openPageAt(tool, { from })} />
+            <MenuItem icon={<I.PaneIcon size={16} />} label="Open behind" hint="middle-click" onClick={() => openPageAt(tool, { from, behind: true })} />
+            {from ? <MenuItem icon={<I.NavArrow forward size={16} />} label="Open instead of this page" hint="it moves on" onClick={() => openPlace(m.address, { into: from })} /> : null}
+            <MenuItem icon={<I.SplitIcon />} label="Open in a pane beside" hint="Shift-click" onClick={() => openPlace(m.address, { how: "pane", side: "right", near: from })} onPreview={previewOf(tool)} />
+            <MenuItem icon={<I.SplitIcon down />} label="Open in a pane below" onClick={() => openPlace(m.address, { how: "pane", side: "bottom", near: from })} />
           </>
         )}
         <MenuItem icon={<I.ToNewTab />} label="Open in a new tab" hint={`${mod}-click`} onClick={() => openPlace(m.address, { how: "tab" })} />
@@ -2996,7 +3187,7 @@ export default function PlayApp(props: Props) {
   function trailMenu(m: Extract<Menu, { kind: "trail" }>) {
     const leaf = findLeaf(tab.root, m.leafId);
     const at = leaf && leaf.content !== "game" && leaf.content !== "empty" ? addressOfTool(leaf.content) : null;
-    const t = trailAt(viewTrails[m.leafId], at);
+    const t = trailAt(viewTrails[keyOf(m.leafId, leaf?.content ?? "empty")], at);
     if (!t) return null;
     return (
       <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(m.x, 240), top: m.y + 4, minWidth: 240 }}>
@@ -3028,8 +3219,7 @@ export default function PlayApp(props: Props) {
 
   const sections = sidebarSections(account);
   const lit = new Set<string>();
-  for (const l of leaves(tab.root)) {
-    const c = l.content;
+  for (const l of leaves(tab.root)) for (const c of l.pages ?? [l.content]) {
     if (c === "game" || c === "chat" || c === "worlds" || c === "timers") lit.add(c);
     else if (c !== "empty") {
       const at = addressOfTool(c);
@@ -3044,12 +3234,9 @@ export default function PlayApp(props: Props) {
     const normal = entry.address ? normaliseAddress(entry.address) : null;
     return normal === null ? null : pageTool(normal);
   };
-  const lookTool = lookTrail ? toolForAddress(lookAt(lookTrail)) : null;
-  const lookAddress = lookTool === null ? null : addressOfTool(lookTool);
   const sidebarProps = {
     sections,
     lit,
-    looking: lookAddress === null ? null : litEntry(lookAddress, account),
     counts,
     onPick: pickEntry,
     onMenu: (entry: SidebarEntry, x: number, y: number) => {
@@ -3444,7 +3631,7 @@ export default function PlayApp(props: Props) {
             <WorldsPane ctx={ctx} />
           </div>
           <button type="button" className={s.linkBtn} onClick={() => open("worlds", { how: "pane" })}>
-            Keep the worlds as a pane
+            Put the worlds in a pane
           </button>
         </div>
       ) : null}
@@ -3455,7 +3642,7 @@ export default function PlayApp(props: Props) {
             <TimersPane ctx={ctx} />
           </div>
           <button type="button" className={s.linkBtn} onClick={() => open("timers", { how: "pane" })}>
-            Keep the timers as a pane
+            Put the timers in a pane
           </button>
         </div>
       ) : null}
@@ -3466,8 +3653,6 @@ export default function PlayApp(props: Props) {
           at={settingsWin}
           width={Math.min(SETTINGS_W, window.innerWidth - 16)}
           onMove={setSettingsWin}
-          behind={front === "look" && lookTrail !== null}
-          onFront={() => setFront("settings")}
           onKeep={() => open("settings", { how: "pane" })}
           onClose={() => setSettingsWin(null)}
         >
@@ -3476,14 +3661,7 @@ export default function PlayApp(props: Props) {
           </div>
         </FloatWindow>
       ) : null}
-      {menu?.kind === "keep" ? (
-        <div className={s.menu} data-menu role="menu" style={{ position: "fixed", left: clampX(menu.x, 230), top: menu.y + 4, minWidth: 230 }}>
-          <div className={s.menuH}>Keep it</div>
-          <MenuItem icon={<I.SplitIcon />} label="As a pane" hint="Shift+Enter" onClick={() => keepLook("pane")} />
-          <MenuItem icon={<I.SplitIcon down />} label="As a pane below" onClick={() => keepLook("bottom")} />
-          <MenuItem icon={<I.ToNewTab />} label="In a new tab" onClick={() => keepLook("tab")} />
-        </div>
-      ) : null}
+      {menu?.kind === "page" ? pageMenu(menu) : null}
 
       {/* ---------------- the game: one frame for the life of the page ---------------- */}
       {ready && !arriving && game && (gameSrc || onHome) ? (
@@ -3541,58 +3719,6 @@ export default function PlayApp(props: Props) {
         </div>
       ) : null}
 
-      {/* ---------------- the Look: a glance, over the panes ---------------- */}
-      {lookTrail && lookTool && rootBox && ready && !arriving ? (() => {
-        const gameBox = gameVisible && rect && !phone ? { left: rect.left - 1, top: rect.top, width: rect.width + 2, height: rect.height } : null;
-        // A phone: under the game when it's shown and leaves room (a sheet over the empty space there), else over the one shown pane.
-        const under = phone && gameVisible && rect && gameAt ? rect.top + gameAt.top + gameAt.height * gameAt.scale + 2 : null;
-        const rootBottom = rootBox.top + rootBox.height;
-        const box = phone
-          ? under !== null && rootBottom - under >= 300
-            ? { left: rootBox.left, top: under, width: rootBox.width, height: rootBottom - under, side: "right" as const }
-            : { ...rootBox, side: "right" as const }
-          : lookBox(rootBox, gameBox, lookWidth);
-        const view = lookAddress === null ? null : viewOf(lookAddress);
-        const lookName = view?.kind === "log" && view.key && lookAddress !== null && modeSwitch(lookAddress, account) ? "Your log" : nameOf(lookTool);
-        return (
-          <Look
-            box={box}
-            onFront={() => setFront("look")}
-            side={box.side === "left" ? "left" : "right"}
-            sheet={phone || box.side === "below"}
-            hidden={dragging !== null}
-            icon={iconFor(lookTool)}
-            at={lookAt(lookTrail)}
-            name={lookName}
-            meta={view?.kind === "log" && view.key && lookName !== "Your log" ? displayName(view.key) : undefined}
-            canBack={lookTrail.at > 0}
-            canForward={lookTrail.at < lookTrail.stack.length - 1}
-            onBack={() => stepLook(-1)}
-            onForward={() => stepLook(1)}
-            onKeep={() => keepLook("pane")}
-            onKeepMenu={(e) => {
-              e.preventDefault();
-              setMenu({ kind: "keep", x: e.clientX, y: e.clientY });
-            }}
-            onClose={() => closeLook()}
-            onResize={(w) => setLookWidth(Math.round(w))}
-            onResetWidth={() => setLookWidth(null)}
-            onDragTitle={(e) => {
-              if (!phone) dragLook(e);
-            }}
-            onEdit={(e) => {
-              const el = e.target;
-              if (el instanceof HTMLInputElement && (el.type === "search" || el.type === "hidden")) return;
-              if (view && EDITING_KINDS.has(view.kind)) lookDirty.current = true;
-            }}
-            onSent={() => {
-              lookDirty.current = false;
-            }}
-          >
-            {renderLook(lookTool)}
-          </Look>
-        );
-      })() : null}
 
       {/* While a drag runs, nothing under the pointer (the game, a page) may take it. */}
       {dragging ? (
@@ -3696,18 +3822,19 @@ function KeysSheet({ onClose }: { onClose: () => void }) {
   const rows: [string, React.ReactNode[]][] = [
     ["Finding", []],
     [`${mod} K`, ["Go to anything: a place, a player, a clan"]],
-    [`Enter · Shift Enter · ${mod} Enter`, ["…look at it · keep it as a pane · a new tab"]],
+    [`Enter · Shift Enter · ${mod} Enter`, ["…open it as a page · in a pane of its own · in a new tab"]],
     ["?", ["This list"]],
     ["Opening", []],
-    ["Click", ["A look: it opens over the panes and changes nothing under it. A link to the same kind of place moves its pane on"]],
-    ["Shift-click · middle-click", ["Keep it as a pane"]],
+    ["Click", ["A page beside the one you clicked. A link to the same kind of place (another quest) moves that page on"]],
+    ["Shift-click", ["A pane of its own"]],
+    ["Middle-click a link", ["A page behind, not shown yet"]],
     [`${mod}-click`, ["A new tab"]],
-    ["Right-click", ["Every choice: look, this pane, keep it right or below, a new tab, copy the link or name"]],
-    ["The look", []],
-    ["Keep · Shift Enter", ["It becomes a pane beside the game, back arrow and all"]],
-    ["Esc · Back · ✕", ["Close it"]],
-    ["Alt ← · Alt →", ["Back and forward in it"]],
-    ["Drag its title · its edge", ["Drop it on the panes to keep it there · make it wider"]],
+    ["Right-click", ["Every choice: a page, behind, instead of this one, a pane beside or below, a new tab, copy the link"]],
+    ["Pages", []],
+    ["Click a page’s tab · ← →", ["Show it · the page beside it"]],
+    ["✕ · middle-click · Delete", ["Close it; Undo brings it back"]],
+    ["Drag a page’s tab", ["To a pane’s edge for a pane of its own, onto a pane to add it there"]],
+    ["Browser Back · Forward", ["Step through the places you opened, in whichever page they are"]],
     ["Panes", []],
     ["Double-click a pane’s bar", ["It fills the tab; again to restore"]],
     ["Right-click ◀ or ▶", ["Every step that pane has been"]],
@@ -3716,7 +3843,7 @@ function KeysSheet({ onClose }: { onClose: () => void }) {
     ["Tabs", []],
     ["Double-click · F2", ["Rename"]],
     ["Right-click a tab", ["Duplicate, close others, close to the right, reopen a closed tab"]],
-    ["Escape", ["Closes the window on top (a menu, a box, the look, Settings, this sheet), and only that"]],
+    ["Escape", ["Closes the window on top (a menu, a box, Settings, this sheet), and only that"]],
   ];
   return (
     <div className={sb.goScrim} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -3994,6 +4121,7 @@ function Mini({ spec }: { spec: Spec }) {
 
 function MiniNode({ spec }: { spec: Spec }) {
   if (typeof spec === "string") return <i className={spec === "game" ? s.miniGame : spec === "empty" ? s.miniNone : ""} />;
+  if ("pages" in spec) return <i />;
   return (
     <span className={spec.axis === "x" ? s.miniX : s.miniY}>
       {spec.children.map(([child, share], i) => (

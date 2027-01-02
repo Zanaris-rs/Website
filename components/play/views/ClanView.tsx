@@ -8,6 +8,7 @@ import ChatheadFace from "@/components/game/ChatheadFace";
 import ChatText from "@/components/game/ChatText";
 import { formatMonth, formatWhen } from "@/lib/adventurer-log/format";
 import { CLAN_TAB_HREF, logHref } from "@/lib/adventurer-log/href";
+import { CLANS_HREF } from "@/lib/clans/href";
 import { toDisplayName } from "@/lib/base37";
 import { crestName } from "@/lib/clans/crests";
 import { byRank, RANK_NAMES } from "@/lib/clans/ranks";
@@ -34,6 +35,12 @@ export default function ClanView({ data }: { data: Extract<ViewData, { kind: "cl
 
   return (
     <div className={v.clanPage}>
+      <p className={`${v.crumb} ${v.clanCrumb}`}>
+        <a className={v.a} href={CLANS_HREF}>
+          Clans
+        </a>{" "}
+        › {clan.name}
+      </p>
       <aside className={v.clanSide}>
         <div className={`${s.well} ${v.clanCard}`}>
           <Crest id={clan.crest} size="l" label={`Crest: ${crest}`} />

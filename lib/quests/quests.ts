@@ -1,3 +1,4 @@
+import type { BestWay } from "@/lib/items/best";
 import { mapHref, questMapHref } from "@/lib/map/areas";
 import type { Spot } from "@/lib/map/spots";
 import { SKILLS } from "@/lib/skills/icons";
@@ -57,6 +58,16 @@ export type Step = {
   readonly anywhere?: boolean;
 };
 
+/** An item a guide says to bring: its place in the app (`/items/<slug>`) and the quickest way to get it, when there is one. */
+export type QuestItem = {
+  readonly id: number;
+  readonly name: string;
+  readonly slug?: string;
+  readonly count: number;
+  readonly note?: string;
+  readonly get?: BestWay;
+};
+
 export type Quest = {
   /** The quest tab's component: `cook`, `fortress`. */
   readonly id: string;
@@ -78,7 +89,7 @@ export type Quest = {
   readonly skills?: readonly { readonly skill: string; readonly level: number; readonly note?: string }[];
   readonly quests?: readonly string[];
   readonly other?: readonly string[];
-  readonly items?: readonly { readonly id: number; readonly name: string; readonly count: number; readonly note?: string }[];
+  readonly items?: readonly QuestItem[];
   readonly recommended?: readonly string[];
   readonly enemies?: readonly { readonly name: string; readonly level: number; readonly calc?: string; readonly note?: string }[];
   readonly steps?: readonly Step[];

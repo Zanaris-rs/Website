@@ -21,7 +21,7 @@ import s from "./Play.module.css";
 export default function Arrival({ step, again, onDone }: { step: ArrivalStep; again?: boolean; onDone(): void }) {
   const closable = step !== "disclaimer" || again === true;
 
-  // Escape belongs to this window while it is open: nothing behind it (a menu, the Look) reacts.
+  // Escape belongs to this window while it is open: nothing behind it (a menu, a window) reacts.
   useEscape(true, closable ? onDone : null);
 
   const close = closable ? (

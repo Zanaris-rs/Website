@@ -677,19 +677,19 @@ export function HelpOverlay({ onClose, resetLayout }: { onClose(): void; resetLa
               <b>Your game keeps running while you do anything else here.</b> Nothing you open, move or resize can close it or take its place. It stops only when you close it, close the tab it’s in, or switch world, and each of those asks first.
             </li>
             <li>
-              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Click a place to look at it: it opens in <b>the look</b>, a window over the panes, and the game beside it keeps running untouched. A lit one is kept as a pane: clicking it shows it. Chat opens as a pane. The worlds and the timers pop up from the game pane’s bar, where running timers show as small clocks; Settings is a window you can move. Each has <b>Keep</b> to make it a pane. Fold the list to icons with the arrow at its top.
+              <b>The list on the left holds everything you can open</b>: your own things, the community, the game and its helpers. Click a place and it opens as a <b>page</b> in the pane you are reading, beside the pages already there, and the game keeps running untouched. A lit one is open already: clicking it shows it. The worlds and the timers pop up from the game pane’s bar, where running timers show as small clocks; Settings is a window you can move. Fold the list to icons with the arrow at its top.
             </li>
             <li>
               <b>The bar along the top</b>: the Zanaris menu, your tabs, <span className={s.kbd}><Plus size={14} /></span> for a new tab, and you (or <span className={s.kbd}>Log in</span>). <span className={s.kbd}>{mod} K</span> goes to anything: a place, a player, a clan. <span className={s.kbd}>?</span> lists every shortcut.
             </li>
             <li>
-              <b>Drag a pane by its title</b> onto another pane: drop on an edge to put it beside that one, in the middle to swap the two. <b>Drag the gap between two panes</b> to resize them; double-click a gap to make them even.
+              <b>Drag a pane by its title</b> onto another pane: drop on an edge to put it beside that one, in the middle to swap the two. <b>Drag a page’s tab</b> to a pane’s edge for a pane of its own, or onto another pane to add it to that pane’s pages. <b>Drag the gap between two panes</b> to resize them; double-click a gap to make them even.
             </li>
             <li>
-              <b>Right-click anything for every choice</b>: a link or a list entry (here, a new pane, a new tab, copy it), a pane’s title (fill the tab, split, reset sizes, move it to a tab), a tab (duplicate, close others, reopen one you closed), a back arrow (every step that pane has been). Double-click a pane’s title to fill the tab with it.
+              <b>Right-click anything for every choice</b>: a link or a list entry (here, a new pane, a new tab, copy it), a page’s tab (its own pane, a new tab, close the others), a pane’s title (fill the tab, split, reset sizes, move it to a tab), a tab (duplicate, close others, reopen one you closed), a back arrow (every step that pane has been). Double-click a pane’s title to fill the tab with it.
             </li>
             <li>
-              <b>Clicking looks; Keep keeps.</b> A link to another kind of place opens in the look, which has its own back and forward; a link to the same kind of place (another page of the hiscores) moves its pane on. <span className={s.kbd}>Keep</span> on the look, or Shift-click on any link, makes it a pane beside the game; {mod}-click opens a new tab. Esc or Back closes the look. A link to another site opens a new browser tab.
+              <b>A link opens a page beside the one you clicked.</b> A link to the same kind of place (another quest, another page of the hiscores) moves that page on; each page has its own back and forward, and so does the browser’s. Shift-click opens a pane of its own, middle-click opens a page behind without showing it, {mod}-click opens a new tab. Close a page with its ×, a middle-click on its tab, or Undo if you closed one by mistake. A link to another site opens a new browser tab.
             </li>
             <li>
               <b>Tabs are arrangements you keep.</b> The green dot marks your game’s tab. You can move the game into any tab without restarting it. Right-click a tab to rename it or save it as a layout.
@@ -755,7 +755,7 @@ export function SettingsPane({ ctx }: { ctx: PlayCtx }) {
         Beep when a timer finishes
       </label>
       <p className={`${s.p} ${s.small} ${s.dim}`}>
-        A click looks: the place opens over the panes, and Keep makes it a pane. Shift-click or middle-click keeps it as a pane at once, {mod}-click opens a new tab, and right-click asks.
+        A click opens a page beside the one you are reading. Shift-click opens a pane of its own, middle-click a page behind, {mod}-click a new tab, and right-click asks.
       </p>
       <div className={s.well} style={{ padding: 8 }}>
         <p className={`${s.p} ${s.small} ${s.dim}`}>

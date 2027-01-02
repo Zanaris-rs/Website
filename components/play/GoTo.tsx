@@ -76,7 +76,8 @@ function useFound(typed: string): [Found | null, boolean] {
 
 /**
  * Where a choice opens: "here" is the plain choice (Enter, a click), which
- * the app shows in the Look; a new pane (Shift) or a new tab (Ctrl or ⌘).
+ * the app opens as a page in the pane you are reading; a new pane (Shift) or
+ * a new tab (Ctrl or ⌘).
  */
 export type GoHow = "here" | "pane" | "tab";
 
@@ -190,7 +191,7 @@ export default function GoTo({ sections, onGo, onClose }: { sections: readonly S
           ))}
         </div>
         <p className={sb.goFoot}>
-          <kbd>Enter</kbd> look · <kbd>Shift</kbd>+<kbd>Enter</kbd> keep as pane · <kbd>{mod}</kbd>+<kbd>Enter</kbd> new tab
+          <kbd>Enter</kbd> open · <kbd>Shift</kbd>+<kbd>Enter</kbd> new pane · <kbd>{mod}</kbd>+<kbd>Enter</kbd> new tab
         </p>
       </div>
     </div>

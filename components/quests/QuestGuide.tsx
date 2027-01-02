@@ -1,17 +1,10 @@
-import ItemIcon from "@/components/game/ItemIcon";
 import SkillIcon from "@/components/game/SkillIcon";
 import { chainOf, questById, questHref, questMapLink, readingTime, scriptLink, skillName, skillStat, spotText, stepMapHref, storyHref, unlocks, type Quest } from "@/lib/quests/quests";
 
 import q from "./Quests.module.css";
+import QuestItems from "./QuestItems";
 import { ProgressTerm } from "./QuestProgress";
 import QuestSteps from "./QuestSteps";
-
-/** A stack's count as the inventory draws it: whole up to 99,999, then K, then M. */
-function stackText(n: number): string {
-  if (n < 100_000) return String(n);
-  if (n < 10_000_000) return `${Math.floor(n / 1000)}K`;
-  return `${Math.floor(n / 1_000_000)}M`;
-}
 
 /**
  * One quest's guide, top to bottom, laid out like a wiki's quest page: what it
@@ -76,7 +69,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
                   {quest.start?.text}
                   {quest.start?.at ? (
                     <span className={q.where}>
-                      {a(stepMapHref(quest, 0, quest.start.at), `On the map, ${spotText(quest.start.at)}`)}
+                      {a(stepMapHref(quest, 0, quest.start.at), `Show on map · ${spotText(quest.start.at)}`)}
                       {quest.steps?.some((step) => step.at) ? <> · {a(questMapLink(quest), "every step on the map")}</> : null}
                     </span>
                   ) : null}
@@ -91,23 +84,7 @@ export default function QuestGuide({ quest, link, heading = "h3" }: { quest: Que
                     </p>
                   ) : null}
                   {quest.items?.length ? (
-                    <ul className={q.items}>
-                      {quest.items.map((item) => (
-                        <li key={`${item.id}-${item.note ?? ""}`}>
-                          <span className={q.slot} title={item.name}>
-                            <ItemIcon id={item.id} alt="" />
-                            {item.count > 1 ? <span className={q.stack}>{stackText(item.count)}</span> : null}
-                          </span>
-                          <span>
-                            <span className={q.itemName}>
-                              {item.count > 1 ? `${item.count.toLocaleString("en-GB")} × ` : ""}
-                              {item.name}
-                            </span>
-                            {item.note ? <span className={q.itemNote}>{item.note}</span> : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <QuestItems questId={quest.id} items={quest.items} link={link} />
                   ) : (
                     <span className={q.dim}>Nothing: everything you need is handed to you or found on the way.</span>
                   )}

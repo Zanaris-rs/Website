@@ -33,7 +33,7 @@ import s from "../Play.module.css";
 import { Choice, Finder, Heading, pageOf, Pager, SortHead } from "./Finder";
 import ItemName from "./ItemName";
 import type { ViewCtx } from "./NativeView";
-import { ViewLinks } from "./NativeView";
+import { ViewLinks, useViewTitle } from "./NativeView";
 import r from "./Reference.module.css";
 import v from "./Views.module.css";
 
@@ -54,6 +54,7 @@ export default function ShopsView({ ctx }: { ctx: ViewCtx }) {
   const key = viewOf(ctx.address)?.key ?? null;
   const list = key === "items" ? "items" : key === null ? "shops" : null;
   const shop = list === null && key !== null && key !== "about" ? shopBySlug(key) : null;
+  useViewTitle(ctx, shop?.title ?? null);
   const filter = parseShopFilter(params, list === "items" ? ITEM_SORTS : SHOP_SORTS);
   // Each list has columns of its own, so a sort does not carry over.
   const kept = { ...filter, sort: "", dir: 1, page: 1 } as const;
@@ -372,6 +373,12 @@ function ShopPage({ shop, item, ctx }: { shop: Shop; item: string | null; ctx: V
       <p className={v.boardNote}>
         Buying all {formatNumber(line.count)} at once costs {formatNumber(buyTotal(line.cost, shop, line.count, line.count, line.count))} coins:
         each one is priced at the stock left before it. From empty it takes about {ticks(line.count * line.rate)} to restock.
+        {line.id !== null ? (
+          <>
+            {" "}
+            <ItemName id={line.id}>Every way to get {line.name}</ItemName>
+          </>
+        ) : null}
       </p>
     </>
   );

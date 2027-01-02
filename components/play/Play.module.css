@@ -234,7 +234,7 @@
   /*
    * Positioned for the menus that hang from it, but with no z-index of its
    * own: one would make it a stacking context and trap those menus (50)
-   * under everything in the window's (notes 45, the Look and Go to 40, a
+   * under everything in the window's (notes 45, Go to 40, a
    * phone's full-screen game 35). Nothing in the panes reaches up over it.
    */
   position: relative;
@@ -2446,4 +2446,126 @@ table.table tr:last-child td {
   color: var(--gold);
   background: var(--lit);
   cursor: default;
+}
+
+/*
+ * A pane's pages: small tabs in its title row, as a browser window holds
+ * tabs. The page shown is lit stone, the others sunk; a page's × shows on
+ * the one shown and on hover, so a row of them reads as names, not buttons.
+ */
+.pageTabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: 2px;
+  padding-top: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.pageTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pageTab {
+  flex: 0 1 auto;
+  min-width: 64px;
+  max-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 2px 0 6px;
+  background: var(--tab);
+  color: var(--dim);
+  font: 13px Arial, sans-serif;
+  border: 1px solid var(--ed);
+  border-bottom: none;
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  position: relative;
+  /* Down onto the header's own bottom line, so the lit tab joins its page. */
+  margin-bottom: -2px;
+}
+
+.pageTab:hover {
+  color: var(--cream);
+  background: linear-gradient(var(--hov), var(--hov)) var(--tab);
+}
+
+.pageTab[aria-selected="true"] {
+  background: var(--stone);
+  color: var(--gold);
+  height: 28px;
+  border-color: var(--el) var(--ed) transparent var(--el);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+.pageTab[data-open] {
+  background: var(--lit-hov, var(--hov));
+  color: var(--cream);
+}
+
+.pageTab:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.pageTab > img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  opacity: 0.75;
+}
+
+.pageTab[aria-selected="true"] > img,
+.pageTab:hover > img {
+  opacity: 1;
+}
+
+.pageTabName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pageTab[aria-selected="true"] .pageTabName {
+  font: 400 14px var(--px);
+}
+
+.pageTabX {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-left: auto;
+  color: var(--faint);
+  background: none;
+  border: 0;
+  visibility: hidden;
+}
+
+.pageTab[aria-selected="true"] .pageTabX,
+.pageTab:hover .pageTabX,
+.pageTab:focus-within .pageTabX {
+  visibility: visible;
+}
+
+.pageTabX:hover {
+  color: var(--cream);
+  background: #7a1a10;
+}
+
+/* A pane's pages each keep their own body; only the one shown is drawn. */
+.pageBody:not([hidden]) {
+  display: contents;
 }

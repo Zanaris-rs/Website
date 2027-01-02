@@ -95,9 +95,10 @@ export default function QuestSteps({ questId, steps, link, noPrep }: { questId: 
             ))}
           </ul>
         ) : null}
-        {step.at ? <span className={q.where}>{a(stepMapHref({ id: questId }, i + 1, step.at), step.who ? `${step.who}, ${spotText(step.at)}` : `On the map, ${spotText(step.at)}`)}</span> : null}
+        {step.at ? <span className={q.where}>{a(stepMapHref({ id: questId }, i + 1, step.at), `Show on map · ${step.who ? `${step.who}, ` : ""}${spotText(step.at)}`)}</span> : null}
         {step.places?.length ? (
           <span className={q.where}>
+            Show on map:{" "}
             {step.places.map((p, j) => (
               <span key={j}>
                 {j ? " · " : ""}
