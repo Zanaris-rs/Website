@@ -189,10 +189,10 @@ function clueEntries(): readonly ClueEntry[] {
     const shown = scroll.replace(/^This anagram reveals who to speak to next: /, "Anagram: ");
     const label = shown ? (shown.length > 70 ? `${shown.slice(0, 68)}…` : shown) : `A map (${TIER_NAMES[c.tier].toLowerCase()})`;
     const answer = c.answer ?? (c.who ? `Talk to ${c.who}` : "");
+    const words = { scroll: normal(scroll), answer: normal([c.answer ?? "", c.who ?? "", c.thing ?? ""].join(" ")) };
     return {
-      scroll: normal(scroll),
-      answer: normal([c.answer ?? "", c.who ?? "", c.thing ?? ""].join(" ")),
-      row: { key: c.id, label, hint: `${TIER_NAMES[c.tier]} ${kindName(c.kind).toLowerCase()} · ${answer || "see the clue"}`, address: clueHref(c) },
+      ...words,
+      row: { key: c.id, label, hint: `${TIER_NAMES[c.tier]} ${kindName(c.kind).toLowerCase()} · ${answer || "see the clue"}`, address: clueHref(c), match: `${words.scroll} ${words.answer}` },
     };
   });
   return clueIndex;

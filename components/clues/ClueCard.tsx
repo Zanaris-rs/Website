@@ -1,5 +1,6 @@
 import ItemIcon from "@/components/game/ItemIcon";
 import { TELEPORTS, TIER_NAMES, clueHref, clueMapHref, doText, kindName, routeHref, sourceHref, wildText, type Clue } from "@/lib/clues/clues";
+import { areaOf } from "@/lib/map/areas";
 import { spotText } from "@/lib/map/spots";
 
 import c from "./Clues.module.css";
@@ -140,7 +141,9 @@ export default function ClueCard({ clue, link, tierTag = false }: { clue: Clue; 
                   if (!t) return null;
                   return (
                     <li key={w.id}>
-                      {t.name} <span className={c.dim}>{w.d} squares{t.needs ? `, needs ${t.needs}` : ""}</span> {a(routeHref(t.at, clue.at!), "route")}
+                      {t.name} <span className={c.dim}>{w.d} squares{t.needs ? `, needs ${t.needs}` : ""}</span>{" "}
+                      {/* The map routes on one sheet: a cave's clue has no walk from a surface landing to draw. */}
+                      {areaOf(t.at[0], t.at[1]) === areaOf(clue.at![0], clue.at![1]) ? a(routeHref(t.at, clue.at!), "route") : <span className={c.dim}>(then underground)</span>}
                     </li>
                   );
                 })}

@@ -40,6 +40,8 @@ export type FoundRow = {
   readonly tier: number;
   /** An item's own picture, by URL. */
   readonly sprite?: string;
+  /** Words it was found by beyond its label, `normal`: a clue's whole scroll and answer. */
+  readonly match?: string;
 };
 
 /** What `/api/play/find?q=` answers: a few of each, best first. */
@@ -80,7 +82,10 @@ export function stillFound(found: Found, typed: string): Found {
     });
   // A clue is found by words anywhere in its scroll, so it stays while every word typed is still one of them.
   const words = q.split(" ").filter(Boolean);
-  const clues = found.clues.filter((r) => words.length > 0 && words.every((w) => ` ${normal(r.label)} `.includes(` ${w} `) || normal(r.label).includes(w)));
+  const clues = found.clues.filter((r) => {
+    const text = r.match ?? normal(r.label);
+    return words.length > 0 && words.every((w) => text.includes(w));
+  });
   return { monsters: keep(found.monsters), items: keep(found.items), quests: keep(found.quests), clues, shops: keep(found.shops), npcs: keep(found.npcs) };
 }
 

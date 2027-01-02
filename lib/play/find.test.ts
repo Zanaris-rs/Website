@@ -72,6 +72,13 @@ describe("go to's finds", () => {
     expect(coords.every((r) => /\b05\b/.test(r.label))).toBe(true);
   });
 
+  it("keeps a clue found by its answer while the answer is typed on", () => {
+    const found = findThings("party pete");
+    expect(found.clues.map((r) => r.key)).toContain("medium-anagram010");
+    expect(stillFound(found, "party pete i").clues.map((r) => r.key)).toContain("medium-anagram010");
+    expect(stillFound(found, "party pete zzz").clues).toEqual([]);
+  });
+
   it("answers a few of each at most, and nothing under two letters", () => {
     const found = findThings("dragon");
     for (const rows of Object.values(found)) expect(rows.length).toBeLessThanOrEqual(FIND_MAX);

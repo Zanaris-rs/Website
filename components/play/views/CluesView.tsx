@@ -112,7 +112,7 @@ function TierPane({ tier, filter, set }: { tier: TierId; filter: ClueFilter; set
           <a
             key={k.kind}
             href={cluesHref(tier, { kind: k.kind })}
-            aria-current={filter.kind === k.kind ? "page" : undefined}
+            aria-current={filter.kind === k.kind && (k.kind !== "" || filter.query === "") ? "page" : undefined}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
