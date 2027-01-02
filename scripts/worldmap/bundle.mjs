@@ -1,4 +1,8 @@
-/** Bundles worker.ts with the client's map code. Run by ../update-worldmap.sh, under bun. */
+/**
+ * Bundles the client's map code: worker.ts for the map pane (run by
+ * ../update-worldmap.sh), or, with `pyramid`, pyramid.ts for the deep-zoom
+ * tiles (run by ../map-tiles.sh). Under bun.
+ */
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -8,10 +12,11 @@ const shell = path.join(here, "shell.ts");
 /** The parts of the client that reach for a page. */
 const STUBBED = /#\/(client\/GameShell|graphics\/Canvas|graphics\/PixMap|graphics\/Jpeg)\.js$/;
 
+const pyramid = process.argv[2] === "pyramid";
 const build = await Bun.build({
-  entrypoints: [path.join(here, "worker.ts")],
-  minify: true,
-  target: "browser",
+  entrypoints: [path.join(here, pyramid ? "pyramid.ts" : "worker.ts")],
+  minify: !pyramid,
+  target: pyramid ? "bun" : "browser",
   plugins: [
     {
       name: "client",
@@ -35,5 +40,6 @@ if (!build.success) {
   build.logs.forEach((log) => console.error(log));
   process.exit(1);
 }
-await Bun.write("public/js/worldmap-tiles.js", await build.outputs[0].text());
-console.log("wrote    public/js/worldmap-tiles.js");
+const out = pyramid ? ".cache/worldmap-pyramid.js" : "public/js/worldmap-tiles.js";
+await Bun.write(out, await build.outputs[0].text());
+console.log(`wrote    ${out}`);

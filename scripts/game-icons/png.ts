@@ -37,12 +37,15 @@ function chunk(type: string, data: Uint8Array): Buffer {
 /**
  * Encode client pixels as a PNG. The client's rule, kept as is: `0` is
  * transparent and anything else is an opaque `0xRRGGBB` — which is why the
- * client itself nudges true black to `1` wherever it means black.
+ * client itself nudges true black to `1` wherever it means black. A picture
+ * that means black as black (the world map's tiles) names another value as
+ * its `transparent` one.
  */
 export function encodePng(
   pixels: Int32Array,
   width: number,
   height: number,
+  transparent = 0,
 ): Buffer {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
@@ -56,7 +59,7 @@ export function encodePng(
     // raw[y * stride] stays 0: filter type None
     for (let x = 0; x < width; x++) {
       const rgb = pixels[x + y * width];
-      if (rgb === 0) continue;
+      if (rgb === transparent) continue;
       const at = y * stride + 1 + x * 4;
       raw[at] = (rgb >> 16) & 0xff;
       raw[at + 1] = (rgb >> 8) & 0xff;
