@@ -14,7 +14,7 @@
     {
       "obj": "asgarnian_ale",
       "count": 1,
-      "note": "For Harold. Sold at the bar in Burthorpe."
+      "note": "For Harold. Buy it before you start: the pub in Burthorpe sells it."
     },
     {
       "obj": "coins",
@@ -24,17 +24,17 @@
     {
       "obj": "iron_bar",
       "count": 1,
-      "note": "For the spikes on the climbing boots."
+      "note": "For the spikes on the climbing boots. Bring it from the start: Dunstan takes it in the same talk as the certificate."
     },
     {
       "obj": "bread",
       "count": 10,
-      "note": "For Tenzing."
+      "note": "For Tenzing. Bring all ten from the start: Burthorpe has no bank."
     },
     {
       "obj": "trout",
       "count": 10,
-      "note": "Cooked trout, for Tenzing."
+      "note": "Cooked trout, for Tenzing. Bring all ten from the start."
     },
     {
       "obj": "blurberry_special",
@@ -47,6 +47,22 @@
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring everything from the bank",
+      "text": "Before you start, bring these. Burthorpe has no bank, and Tenzing lives out west of it, so carry the whole list from the start.",
+      "prep": true,
+      "saves": "Harold, Dunstan and Tenzing each take what they want the first time they ask, instead of three walks back to a bank or shop.",
+      "list": [
+        "An Asgarnian Ale: the pub in Burthorpe sells it",
+        "At least 101 coins, more if you may lose a roll",
+        "An iron bar",
+        "Ten loaves of bread",
+        "Ten cooked trout",
+        "Optional: a Blurberry Special or Premade Blurberry Special, so Harold loses every roll"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Talk to Denulth",
       "text": "Talk to Denulth in his tent at the Imperial Guard camp in Burthorpe and pick:",
@@ -145,246 +161,8 @@
       "stage": "0"
     },
     {
-      "title": "Ask Eohric about the guard",
-      "text": "Go up to the first floor of Burthorpe Castle and talk to Eohric. Pick:",
-      "options": [
-        "I'm looking for the guard that was on last night."
-      ],
-      "after": "Harold is staying at the Toad and Chicken.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hi!"
-        },
-        {
-          "by": "Eohric",
-          "say": "Hi, can I help?"
-        },
-        {
-          "by": "you",
-          "say": "I'm looking for the guard that was on last night."
-        },
-        {
-          "by": "Eohric",
-          "say": "There was only one guard on last night. Harold. He's a nice lad, if a little dim."
-        },
-        {
-          "by": "you",
-          "say": "Do you know where he is staying?"
-        },
-        {
-          "by": "Eohric",
-          "say": "Harold is staying at the Toad and Chicken."
-        },
-        {
-          "by": "you",
-          "say": "Thanks!"
-        }
-      ],
-      "npc": "death_headservant",
-      "stage": "10"
-    },
-    {
-      "title": "Find Harold",
-      "text": "Knock on Harold's door on the first floor of the Toad and Chicken inn. Talk to him and pick:",
-      "options": [
-        "You're the guard that was on duty last night?"
-      ],
-      "after": "He will not talk about it.",
-      "dialogue": [
-        {
-          "say": "You knock on the door."
-        },
-        {
-          "by": "Harold",
-          "say": "Come in!"
-        },
-        {
-          "by": "you",
-          "say": "Hello there."
-        },
-        {
-          "by": "Harold",
-          "say": "Hi."
-        },
-        {
-          "by": "you",
-          "say": "You're the guard that was on duty last night?"
-        },
-        {
-          "by": "Harold",
-          "say": "Yeah."
-        },
-        {
-          "by": "you",
-          "say": "Denulth said that you lost the combination to the equipment room?"
-        },
-        {
-          "by": "Harold",
-          "say": "I don't want to talk about it!"
-        }
-      ],
-      "npc": "death_guard_equiproom",
-      "stage": "20"
-    },
-    {
-      "title": "Ask Eohric for advice",
-      "text": "Go back and talk to Eohric.",
-      "after": "Harold might open up after a drink.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hi!"
-        },
-        {
-          "by": "Eohric",
-          "say": "Hi, can I help?"
-        },
-        {
-          "by": "you",
-          "say": "I found Harold but he won't talk to me!"
-        },
-        {
-          "by": "Eohric",
-          "say": "Hmm. Harold has got in trouble a few times over his drinking and gambling. Perhaps he'd open up after a drink?"
-        },
-        {
-          "by": "you",
-          "say": "Thanks, I'll try that!"
-        }
-      ],
-      "npc": "death_headservant",
-      "stage": "30"
-    },
-    {
-      "title": "Buy Harold a drink",
-      "text": "Bring an Asgarnian Ale and talk to Harold, or use the ale on him.",
-      "after": "He drinks it.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello there."
-        },
-        {
-          "by": "Harold",
-          "say": "What?"
-        },
-        {
-          "by": "you",
-          "say": "Can I buy you a drink?"
-        },
-        {
-          "by": "Harold",
-          "say": "Now you're talking! An Asgarnian Ale please!"
-        },
-        {
-          "say": "You give Harold an Asgarnian Ale."
-        },
-        {
-          "by": "Harold",
-          "say": "Arrh. That hit the spot!"
-        }
-      ],
-      "npc": "death_guard_equiproom",
-      "stage": "40"
-    },
-    {
-      "title": "Gamble Harold out of his money",
-      "text": "Talk to Harold and bet 101 to 1,000 coins; win once and he runs out. Give him a Blurberry Special first and you win every roll. Pick:",
-      "warn": "Carry your whole bet in coins: a lost roll costs you the stake.",
-      "options": [
-        "Would you like to gamble?"
-      ],
-      "after": "He writes you an IOU for the rest.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello there."
-        },
-        {
-          "by": "Harold",
-          "say": "Hi."
-        },
-        {
-          "by": "you",
-          "say": "Would you like to gamble?"
-        },
-        {
-          "by": "Harold",
-          "say": "Good. Good. I have some dice. How much do you want to offer?"
-        },
-        {
-          "by": "Harold",
-          "say": "OK. I'll roll first!"
-        },
-        {
-          "by": "Harold",
-          "say": "Don't forget that once I start my roll you can't back out of the bet! If you do you lose your stake!"
-        },
-        {
-          "by": "Harold",
-          "say": "Oh dear, I seem to have run out of money!"
-        },
-        {
-          "by": "Harold",
-          "say": "Here's what I have."
-        },
-        {
-          "say": "Harold has given you some of your winnings!"
-        },
-        {
-          "by": "Harold",
-          "say": "I'll write you out an IOU for the rest."
-        },
-        {
-          "say": "Harold has given you an IOU scribbled on some paper."
-        }
-      ],
-      "npc": "death_guard_equiproom",
-      "stage": "50"
-    },
-    {
-      "title": "Read the IOU",
-      "text": "Read the Iou. It is written on the back of the combination, and becomes the Combination.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "The IOU says that Harold owes me some money."
-        },
-        {
-          "by": "you",
-          "say": "Wait just a minute!"
-        },
-        {
-          "by": "you",
-          "say": "The IOU is written on the back of the combination! The stupid guard had it in his back pocket all the time!"
-        },
-        {
-          "say": "You have found the combination!"
-        }
-      ],
-      "stage": "55",
-      "anywhere": true
-    },
-    {
-      "title": "Unlock the equipment room",
-      "text": "At the castle on the hill, pick up the five Stone balls and use each on its square of the Stone Mechanism outside the Large door:",
-      "warn": "Read the IOU first. Balls placed before that do not count: pick one up and put it back.",
-      "list": [
-        "Top row: leave the west square empty; Green in the east square.",
-        "Middle row: Red in the west square, Purple in the east square.",
-        "Bottom row: Blue in the west square, Yellow in the east square."
-      ],
-      "at": [
-        2894,
-        3563,
-        0
-      ],
-      "stage": "60"
-    },
-    {
       "title": "Ask Saba about another way up",
-      "text": "Go into the Cave Entrance north-west of Burthorpe and talk to Saba the hermit. Pick:",
+      "text": "Go into the Cave Entrance north-west of Burthorpe and talk to Saba the hermit. Start with the secret way: it ends near the castle, where the combination begins. Pick:",
       "options": [
         "Do you know of another way up Death Plateau?"
       ],
@@ -541,7 +319,7 @@
     {
       "title": "Talk to Dunstan",
       "text": "Take the Climbing boots to Dunstan the smith in Burthorpe and talk to him.",
-      "after": "He wants his son in the Guard, and an iron bar.",
+      "after": "He wants his son in the Guard, and an iron bar. You already carry the bar.",
       "dialogue": [
         {
           "by": "Dunstan",
@@ -595,8 +373,222 @@
       "npc": "death_smithy"
     },
     {
+      "title": "Ask Eohric about the guard",
+      "text": "Walk west from Dunstan's to Burthorpe Castle, go up to the first floor and talk to Eohric. Pick:",
+      "options": [
+        "I'm looking for the guard that was on last night."
+      ],
+      "after": "Harold is staying at the Toad and Chicken.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hi, can I help?"
+        },
+        {
+          "by": "you",
+          "say": "I'm looking for the guard that was on last night."
+        },
+        {
+          "by": "Eohric",
+          "say": "There was only one guard on last night. Harold. He's a nice lad, if a little dim."
+        },
+        {
+          "by": "you",
+          "say": "Do you know where he is staying?"
+        },
+        {
+          "by": "Eohric",
+          "say": "Harold is staying at the Toad and Chicken."
+        },
+        {
+          "by": "you",
+          "say": "Thanks!"
+        }
+      ],
+      "npc": "death_headservant",
+      "stage": "10"
+    },
+    {
+      "title": "Find Harold",
+      "text": "Knock on Harold's door on the first floor of the Toad and Chicken inn. Talk to him and pick:",
+      "options": [
+        "You're the guard that was on duty last night?"
+      ],
+      "after": "He will not talk about it.",
+      "dialogue": [
+        {
+          "say": "You knock on the door."
+        },
+        {
+          "by": "Harold",
+          "say": "Come in!"
+        },
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "Hi."
+        },
+        {
+          "by": "you",
+          "say": "You're the guard that was on duty last night?"
+        },
+        {
+          "by": "Harold",
+          "say": "Yeah."
+        },
+        {
+          "by": "you",
+          "say": "Denulth said that you lost the combination to the equipment room?"
+        },
+        {
+          "by": "Harold",
+          "say": "I don't want to talk about it!"
+        }
+      ],
+      "npc": "death_guard_equiproom",
+      "stage": "20"
+    },
+    {
+      "title": "Ask Eohric for advice",
+      "text": "Go back and talk to Eohric.",
+      "after": "Harold might open up after a drink.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hi!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hi, can I help?"
+        },
+        {
+          "by": "you",
+          "say": "I found Harold but he won't talk to me!"
+        },
+        {
+          "by": "Eohric",
+          "say": "Hmm. Harold has got in trouble a few times over his drinking and gambling. Perhaps he'd open up after a drink?"
+        },
+        {
+          "by": "you",
+          "say": "Thanks, I'll try that!"
+        }
+      ],
+      "npc": "death_headservant",
+      "stage": "30"
+    },
+    {
+      "title": "Give Harold the ale, then gamble",
+      "text": "Talk to Harold to hand over the Asgarnian Ale you brought. Talk again straight away and pick the gamble; bet 101 to 1,000 coins and win once. With a Blurberry Special, pick the drink first, then talk again to gamble.",
+      "warn": "Carry your whole bet in coins: a lost roll costs you the stake.",
+      "options": [
+        "Can I buy you a drink?",
+        "Would you like to gamble?"
+      ],
+      "after": "He runs out of money and writes you an IOU for the rest.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "What?"
+        },
+        {
+          "by": "you",
+          "say": "Can I buy you a drink?"
+        },
+        {
+          "by": "Harold",
+          "say": "Now you're talking! An Asgarnian Ale please!"
+        },
+        {
+          "say": "You give Harold an Asgarnian Ale."
+        },
+        {
+          "by": "Harold",
+          "say": "Arrh. That hit the spot!"
+        },
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Harold",
+          "say": "Hi."
+        },
+        {
+          "by": "you",
+          "say": "Would you like to gamble?"
+        },
+        {
+          "by": "Harold",
+          "say": "Good. Good. I have some dice. How much do you want to offer?"
+        },
+        {
+          "by": "Harold",
+          "say": "OK. I'll roll first!"
+        },
+        {
+          "by": "Harold",
+          "say": "Don't forget that once I start my roll you can't back out of the bet! If you do you lose your stake!"
+        },
+        {
+          "by": "Harold",
+          "say": "Oh dear, I seem to have run out of money!"
+        },
+        {
+          "by": "Harold",
+          "say": "Here's what I have."
+        },
+        {
+          "say": "Harold has given you some of your winnings!"
+        },
+        {
+          "by": "Harold",
+          "say": "I'll write you out an IOU for the rest."
+        },
+        {
+          "say": "Harold has given you an IOU scribbled on some paper."
+        }
+      ],
+      "npc": "death_guard_equiproom",
+      "stage": "40-50"
+    },
+    {
+      "title": "Read the IOU",
+      "text": "Read the Iou. It is written on the back of the combination, and becomes the Combination.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "The IOU says that Harold owes me some money."
+        },
+        {
+          "by": "you",
+          "say": "Wait just a minute!"
+        },
+        {
+          "by": "you",
+          "say": "The IOU is written on the back of the combination! The stupid guard had it in his back pocket all the time!"
+        },
+        {
+          "say": "You have found the combination!"
+        }
+      ],
+      "stage": "55",
+      "anywhere": true
+    },
+    {
       "title": "Get the certificate from Denulth",
-      "text": "Talk to Denulth.",
+      "text": "Walk south from the inn to Denulth's tent and talk to him.",
       "after": "He gives you a Certificate for Dunstan's son.",
       "dialogue": [
         {
@@ -655,7 +647,7 @@
     },
     {
       "title": "Get the Spiked boots",
-      "text": "Talk to Dunstan with the Certificate, the Climbing boots and an iron bar.",
+      "text": "Talk to Dunstan. He takes the Certificate, then the Climbing boots and the iron bar you brought, all in one talk.",
       "after": "He gives you the Spiked boots.",
       "dialogue": [
         {
@@ -693,6 +685,22 @@
         }
       ],
       "npc": "death_smithy"
+    },
+    {
+      "title": "Unlock the equipment room",
+      "text": "Walk west to the castle, pick up the five Stone balls and use each on its square of the Stone Mechanism outside the Large door:",
+      "warn": "Read the IOU first. Balls placed before that do not count: pick one up and put it back.",
+      "list": [
+        "Top row: leave the west square empty; Green in the east square.",
+        "Middle row: Red in the west square, Purple in the east square.",
+        "Bottom row: Blue in the west square, Yellow in the east square."
+      ],
+      "at": [
+        2894,
+        3563,
+        0
+      ],
+      "stage": "60"
     },
     {
       "title": "Give Tenzing his supplies",
@@ -818,7 +826,8 @@
     "If you lose the Iou, Harold writes another. If you lose Tenzing's Climbing boots or the Secret way map, Tenzing replaces them.",
     "If you lose your bet and don't have the coins on you, Harold tells you you don't have enough money and no coins change hands.",
     "The Climbing boots cannot be worn until the quest is complete. Afterwards Tenzing sells them for 12 coins.",
-    "The quest journal says Denulth trains you in attack; the reward is 3,000 Attack experience."
+    "The quest journal says Denulth trains you in attack; the reward is 3,000 Attack experience.",
+    "The two halves can be done in any order. Starting with the secret way means you pass Denulth's tent on the way back from Harold's inn, so the certificate for Dunstan costs no trip of its own."
   ],
   "sources": [
     "scripts/quests/quest_death/scripts/quest_death.rs2",

@@ -25,22 +25,22 @@
     {
       "obj": "fishing_rod",
       "count": 1,
-      "note": "For fishing in the competition."
+      "note": "Bring it from the start, for fishing in the competition."
     },
     {
       "obj": "spade",
       "count": 1,
-      "note": "To dig red vine worms out of the red vines in McGrubor's Wood."
+      "note": "Bring it from the start, to dig red vine worms out of the red vines in McGrubor's Wood before you go to the Dwarf."
     },
     {
       "obj": "garlic",
       "count": 1,
-      "note": "To drive the Sinister Stranger away from the best spot. You can take a clove from the cupboard on the first floor of Morgan's house in Draynor Village."
+      "note": "Get it before you start: take a clove from the cupboard on the first floor of Morgan's house in Draynor Village. It drives the Sinister Stranger away from the best spot."
     },
     {
       "obj": "coins",
       "count": 5,
-      "note": "The competition entry fee."
+      "note": "Bring them from the start: the competition entry fee."
     }
   ],
   "recommended": [
@@ -48,6 +48,26 @@
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring a rod, a spade, 5 coins and garlic",
+      "text": "Bring a fishing rod, a spade and 5 coins, and take a clove of garlic from the cupboard on the first floor of Morgan's house in Draynor Village.",
+      "prep": true,
+      "saves": "You arrive at Hemenster with everything for the competition, instead of going back for a missing rod, spade, fee or garlic.",
+      "stage": "0",
+      "at": [
+        3096,
+        3268,
+        1
+      ]
+    },
+    {
+      "title": "Dig up red vine worms",
+      "text": "Squeeze through the loose railing into McGrubor's Wood, north of Hemenster. Use your spade on the red vines until you have at least three red vine worms.",
+      "prep": true,
+      "saves": "Saves the walk from the competition back up to McGrubor's Wood once you have the pass.",
+      "stage": "0",
+      "loc": "mcgruborlooserailing"
+    },
     {
       "title": "Talk to the Mountain Dwarf",
       "text": "Talk to the Dwarf by the stairs at either end of the White Wolf Mountain tunnel. Pick:",
@@ -130,67 +150,12 @@
       "stage": "0"
     },
     {
-      "title": "Ask Grandpa Jack for hints",
-      "text": "Optional, but it explains the trick. Talk to Grandpa Jack in his house near Hemenster and pick:",
-      "options": [
-        "Are you entering the fishing competition?",
-        "I don't suppose you could give me any hints?"
-      ],
-      "after": "Big carp by the pipes bite on red vine worms.",
-      "dialogue": [
-        {
-          "by": "Grandpa Jack",
-          "say": "Hello young man/lady! Come to visit old Grandpa Jack? I can tell ye stories for sure. I used to be the best fisherman these parts have seen!"
-        },
-        {
-          "by": "you",
-          "say": "Are you entering the fishing competition?"
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "Ah... the Hemenster fishing competition..."
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "I know all about that... I won that four years straight! I'm too old for that lark now though..."
-        },
-        {
-          "by": "you",
-          "say": "I don't suppose you could give me any hints?"
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "Well, you sometimes get these really big fish in the water just by the outflow pipes."
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "I think they're some kind of carp..."
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "Try to get a spot round there. The best sort of bait for them is red vine worms."
-        },
-        {
-          "by": "Grandpa Jack",
-          "say": "I used to get those from McGrubor's wood, north of here. Just dig around in the red vines up there."
-        }
-      ],
-      "npc": "grandpa_jack",
-      "stage": "1"
-    },
-    {
-      "title": "Dig up red vine worms",
-      "text": "Squeeze through the loose railing into McGrubor's Wood, north of Hemenster. Dig in the red vines with a spade for a few red vine worms.",
-      "loc": "mcgruborlooserailing",
-      "stage": "1"
-    },
-    {
-      "title": "Enter the competition",
-      "text": "Show Morris your pass at the competition gate. Inside, talk to Bonzo, pick the option below and pay 5 coins. Pick:",
+      "title": "Stash the garlic, then enter",
+      "text": "Show Morris your pass at the competition gate. Inside, use your garlic on the Wall Pipe by the Sinister Stranger, then talk to Bonzo and pay 5 coins. Pick:",
       "options": [
         "I'll enter the competition please."
       ],
-      "after": "You get the willow spot; the Stranger gets the pipes.",
+      "after": "The Stranger smells the garlic and moves off, so Bonzo gives you the spot by the pipes straight away.",
       "dialogue": [
         {
           "by": "Morris",
@@ -235,18 +200,6 @@
           "say": "Ok, nearly everyone is in their place already. You fish in the spot by the willow tree, and the Sinister Stranger, you fish by the pipes."
         },
         {
-          "say": "Your fishing competition spot is beside the willow tree."
-        }
-      ],
-      "npc": "bonzo",
-      "stage": "1"
-    },
-    {
-      "title": "Stash the garlic in the pipe",
-      "text": "Use your garlic on the Wall Pipe by the Sinister Stranger's spot. He moves off and Bonzo gives you the spot by the pipes.",
-      "warn": "Do this before you catch any fish. After your first catch the garlic no longer moves him.",
-      "dialogue": [
-        {
           "by": "A Sinister Stranger",
           "say": "Arrgh! WHAT is that GHASTLY smell??? I think I will move over here instead..."
         },
@@ -258,12 +211,12 @@
           "say": "Your fishing competition spot is now beside the pipes."
         }
       ],
-      "loc": "garlicpipe",
-      "stage": "2"
+      "npc": "bonzo",
+      "stage": "1"
     },
     {
       "title": "Catch a giant carp",
-      "text": "Fish by the pipes with your rod and red vine worms to catch giant carp. After three catches Bonzo judges and gives you the trophy.",
+      "text": "Fish by the pipes with your rod and the red vine worms you brought to catch giant carp. After three catches Bonzo judges and gives you the trophy.",
       "dialogue": [
         {
           "by": "Bonzo",
@@ -329,8 +282,11 @@
     "Use of the Mountain Dwarves' tunnel under White Wolf Mountain"
   ],
   "notes": [
+    "Nothing about the red vines is tied to the quest: you can dig the worms before you have met the Dwarf, and they never run out.",
+    "Garlic stashed in the pipe stays stashed. Put it there before you pay Bonzo and he moves the Stranger and gives you the pipes as you enter. Stashed after your first catch, it no longer moves him for that competition.",
+    "Grandpa Jack, in his house near Hemenster, tells you about the carp and the red vine worms if you ask about the competition, but nothing in the quest needs you to talk to him.",
+    "Only one giant carp is needed to win. Each catch uses a red vine worm while you have one, then ordinary fishing bait, so three worms, or one worm and two pieces of bait, will do.",
     "Fishing with red vine worms at the willow tree spot only catches sardines, and ordinary bait catches sardines by the pipes or shrimps by the willow. Only red vine worms by the pipes catch a giant carp.",
-    "Stash the garlic before your first catch. Once you have caught a fish, putting garlic in the pipe no longer moves the Stranger for that competition.",
     "If your catch has no giant carp, the Sinister Stranger wins and you have to pay Bonzo 5 coins to enter again.",
     "If you leave through the gate during the competition, Bonzo asks whether you are calling it quits. Answering \"Yes I'll compete again another day.\" means paying again to re-enter.",
     "If you lose the pass, the Dwarf gives you a spare. If you lose the trophy after winning, Bonzo has a spare.",

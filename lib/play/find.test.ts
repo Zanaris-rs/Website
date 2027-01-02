@@ -60,10 +60,29 @@ describe("go to's finds", () => {
     expect(varrock.some((r) => r.label === "Aubury's Rune Shop" && r.tier === 3)).toBe(true);
   });
 
+  it("finds a clue by the words on its scroll, with its answer as the hint", () => {
+    const [fountain] = findThings("central fountain").clues;
+    expect(fountain).toMatchObject({ key: "medium-riddle001", tier: 1, address: "/clues/medium/medium-riddle001" });
+    expect(fountain.hint).toMatch(/^Medium locked chest · Varrock/);
+    expect(findThings("peaty pert").clues[0]).toMatchObject({ key: "medium-anagram010", tier: 1, label: "Anagram: PEATY PERT" });
+    // Words match whole: "05" is in 17 degrees 05 minutes, not in 58.
+    const coords = findThings("05 minutes east").clues;
+    expect(coords.length).toBeGreaterThan(0);
+    expect(coords[0].label).toMatch(/ 05 minutes East/);
+    expect(coords.every((r) => /\b05\b/.test(r.label))).toBe(true);
+  });
+
+  it("keeps a clue found by its answer while the answer is typed on", () => {
+    const found = findThings("party pete");
+    expect(found.clues.map((r) => r.key)).toContain("medium-anagram010");
+    expect(stillFound(found, "party pete i").clues.map((r) => r.key)).toContain("medium-anagram010");
+    expect(stillFound(found, "party pete zzz").clues).toEqual([]);
+  });
+
   it("answers a few of each at most, and nothing under two letters", () => {
     const found = findThings("dragon");
     for (const rows of Object.values(found)) expect(rows.length).toBeLessThanOrEqual(FIND_MAX);
-    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], shops: [], npcs: [] });
+    expect(findThings("g")).toEqual({ monsters: [], items: [], quests: [], clues: [], shops: [], npcs: [] });
   });
 });
 
@@ -72,8 +91,9 @@ describe("go to's list with finds", () => {
     const items = goItems(sidebarSections(null), "goblin", undefined, findThings("goblin"));
     const runs = items.map((i) => i.group).filter((g, i, all) => g !== all[i - 1]);
     // The Goblin is the very name; Goblin Village and Goblin Diplomacy only start with it.
+    // A scroll that says "goblin" is a weak answer to one word: last.
     // Where every goblin stands comes with its drop table: the same very name.
-    expect(runs).toEqual(["monsters", "npcs", "map", "items", "quests", "people"]);
+    expect(runs).toEqual(["monsters", "npcs", "map", "items", "quests", "people", "clues"]);
     expect(items.find((i) => i.group === "npcs")).toMatchObject({ label: "Goblin", icon: "map" });
     expect(items.find((i) => i.group === "npcs")!.address).toMatch(/^\/worldmap\?at=\d+\.\d+\.8&npc=Goblin$/);
     expect(items[0]).toMatchObject({ label: "Goblin (level 2)", address: "/drops/goblin-2", icon: "drops" });

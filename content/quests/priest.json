@@ -259,6 +259,7 @@
       "stage": "4"
     }
   ],
+  "noPrep": "Father Urhney hands over the amulet only after Father Aereck has sent you, and the skull cannot be picked up until the ghost has told you about it.",
   "rewards": [
     "1,125 Prayer experience"
   ],

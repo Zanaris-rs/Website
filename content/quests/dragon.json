@@ -17,41 +17,42 @@
     {
       "obj": "coins",
       "count": 2000,
-      "note": "To buy the ship. Another 10,000 if you would rather buy Wormbrain's map piece than kill him."
+      "note": "Bring them before you start, to buy the ship. Another 10,000 if you would rather buy Wormbrain's map piece than kill him."
     },
     {
       "obj": "woodplank",
       "count": 3,
-      "note": "To patch the ship's hull."
+      "note": "Bring them before you start, to patch the ship's hull."
     },
     {
       "obj": "nails",
       "count": 12,
-      "note": "Four per plank."
+      "note": "Bring them before you start: four per plank."
     },
     {
       "obj": "hammer",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start."
     },
     {
       "obj": "wizards_mind_bomb",
       "count": 1,
-      "note": "Sold in the Falador pub. Used up at the magic door."
+      "note": "Buy it before you start from the barmaid in the Rising Sun in Falador. Used up at the magic door."
     },
     {
       "obj": "silk",
       "count": 1,
-      "note": "Used up at the magic door."
+      "note": "Buy it before you start from Thessalia in Varrock. Used up at the magic door."
     },
     {
       "obj": "lobster_pot",
       "count": 1,
-      "note": "Used up at the magic door."
+      "note": "Buy it before you start from Gerrant's fishing shop in Port Sarim. Used up at the magic door."
     },
     {
       "obj": "bowl_unfired",
       "count": 1,
-      "note": "Make one from soft clay on a potter's wheel, but do not fire it. Used up at the magic door."
+      "note": "Make it before you start from soft clay on a potter's wheel, but do not fire it. Used up at the magic door."
     }
   ],
   "recommended": [
@@ -78,6 +79,51 @@
     }
   ],
   "steps": [
+    {
+      "title": "Gather the magic door items first",
+      "text": "Buy a lobster pot from Gerrant's fishing shop in Port Sarim, a Wizard's mind bomb from the barmaid in Falador's Rising Sun, and silk from Thessalia in Varrock. Make an unfired bowl on the potter's wheel in Barbarian Village.",
+      "warn": "Do not fire the bowl in the oven: only an unfired bowl opens the door.",
+      "list": [
+        "A lobster pot",
+        "A Wizard's mind bomb",
+        "Silk",
+        "An unfired bowl"
+      ],
+      "prep": true,
+      "saves": "The Oracle's magic door opens the moment she has spoken to you, instead of sending you round four towns and back to Ice Mountain.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Lobster pot",
+          "npc": "gerrant"
+        },
+        {
+          "label": "Wizard's mind bomb",
+          "npc": "risingsun_barmaid"
+        },
+        {
+          "label": "Unfired bowl",
+          "loc": "potterywheel"
+        },
+        {
+          "label": "Silk",
+          "npc": "thessalia"
+        }
+      ]
+    },
+    {
+      "title": "Pack the ship money and repair kit",
+      "text": "Bring these from the bank when you go to the Champions' Guild, and keep them with you all quest.",
+      "list": [
+        "2,000 coins, for the ship",
+        "3 planks, 12 nails and a hammer, to patch the hull",
+        "A bow and arrows or runes, or another 10,000 coins, for Wormbrain"
+      ],
+      "prep": true,
+      "saves": "You buy and patch the Lady Lumbridge on the same visit to Port Sarim as Wormbrain, instead of coming back with the money and tools.",
+      "stage": "0",
+      "npc": "guildmaster"
+    },
     {
       "title": "Talk to the Guildmaster",
       "text": "Go into the Champions' Guild, south-west of Varrock, and talk to the Guild master. Pick:",
@@ -248,31 +294,40 @@
       "stage": "1"
     },
     {
-      "title": "Get the Anti-dragon breath shield",
-      "text": "Go up to the first floor of Lumbridge Castle and talk to Duke Horacio. Pick:",
+      "title": "Map piece: the Oracle",
+      "text": "Climb Ice Mountain, north of Falador, and talk to the Oracle. Pick:",
       "options": [
-        "I seek a shield that will protect me from the dragon's breath."
+        "I seek a piece of the map to the island of Crandor."
       ],
-      "after": "He gives you an Anti-dragon breath shield.",
+      "after": "Her riddle asks for a wizard's mind bomb, silk, a lobster pot and an unfired bowl: the four things you brought.",
       "dialogue": [
         {
-          "by": "Duke Horacio",
-          "say": "Greetings. Welcome to my castle."
-        },
-        {
           "by": "you",
-          "say": "I seek a shield that will protect me from the dragon's breath."
+          "say": "I seek a piece of the map to the island of Crandor."
         },
         {
-          "by": "Duke Horacio",
-          "say": "A knight going on a dragon quest, hmm? A most worthy cause. Guard this well my friend."
+          "by": "Oracle",
+          "say": "The map's behind a door below, but entering is rather tough. This is what you need to know: You must use the following stuff."
         },
         {
-          "say": "The Duke hands you a shield."
+          "by": "Oracle",
+          "say": "First, a drink used by a mage. Next, some worm string, changed to sheet. Then, a small crustacean cage. Last, a bowl that's not seen heat."
         }
       ],
-      "npc": "duke_of_lumbridge",
-      "stage": "2"
+      "npc": "oracle",
+      "stage": "2-6"
+    },
+    {
+      "title": "Open the magic door",
+      "text": "Climb down into the Dwarven Mine under Ice Mountain and open the magic door with the four items you brought. Open and search the chest inside.",
+      "after": "The four items are used up; the door opens freely after that.",
+      "dialogue": [
+        {
+          "say": "You find a map piece in the chest."
+        }
+      ],
+      "loc": "dragon_slayer_magic_door",
+      "stage": "2-6"
     },
     {
       "title": "Map piece: Melzar's Maze",
@@ -295,7 +350,7 @@
     },
     {
       "title": "Map piece: Wormbrain",
-      "text": "Talk to Wormbrain in the Port Sarim jail and pay him 10,000 coins, or kill him through the bars with Ranged or Magic. Pick:",
+      "text": "In the Port Sarim jail, kill Wormbrain through the bars with Ranged or Magic, or talk to him and pay 10,000 coins. To pay, pick:",
       "options": [
         "I believe you've got a piece of map that I need.",
         "I suppose I could pay you for the map piece...",
@@ -343,42 +398,6 @@
       "stage": "2-6"
     },
     {
-      "title": "Map piece: the Oracle",
-      "text": "Climb Ice Mountain, north of Falador, and talk to the Oracle. Pick:",
-      "options": [
-        "I seek a piece of the map to the island of Crandor."
-      ],
-      "after": "Her riddle asks for a wizard's mind bomb, silk, a lobster pot and an unfired bowl.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "I seek a piece of the map to the island of Crandor."
-        },
-        {
-          "by": "Oracle",
-          "say": "The map's behind a door below, but entering is rather tough. This is what you need to know: You must use the following stuff."
-        },
-        {
-          "by": "Oracle",
-          "say": "First, a drink used by a mage. Next, some worm string, changed to sheet. Then, a small crustacean cage. Last, a bowl that's not seen heat."
-        }
-      ],
-      "npc": "oracle",
-      "stage": "2-6"
-    },
-    {
-      "title": "Open the magic door",
-      "text": "In the Dwarven Mine under Ice Mountain, open the magic door with a wizard's mind bomb, silk, a lobster pot and an unfired bowl in your pack. Open and search the chest inside.",
-      "after": "The four items are used up; the door opens freely after that.",
-      "dialogue": [
-        {
-          "say": "You find a map piece in the chest."
-        }
-      ],
-      "loc": "dragon_slayer_magic_door",
-      "stage": "2-6"
-    },
-    {
       "title": "Assemble the map",
       "text": "With all three pieces, use one map piece on another to make the Map of Crandor.",
       "dialogue": [
@@ -386,47 +405,12 @@
           "say": "You join the three pieces together and assemble a map that shows the route through the reefs to Crandor."
         }
       ],
-      "stage": "2-6",
+      "stage": "2",
       "anywhere": true
     },
     {
-      "title": "Hire Ned",
-      "text": "Talk to Ned in Draynor Village. Pick:",
-      "options": [
-        "You're a sailor? Could you take me to the island of Crandor?"
-      ],
-      "after": "He will sail you anywhere if you get him a ship.",
-      "dialogue": [
-        {
-          "by": "Ned",
-          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
-        },
-        {
-          "by": "you",
-          "say": "You're a sailor? Could you take me to the island of Crandor?"
-        },
-        {
-          "by": "Ned",
-          "say": "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
-        },
-        {
-          "say": "There is a wistfull look in Ned's eyes."
-        },
-        {
-          "by": "Ned",
-          "say": "I miss those days. If you could get me a ship I would take you anywhere."
-        },
-        {
-          "by": "you",
-          "say": "I will work on finding a sea worthy ship then."
-        }
-      ],
-      "npc": "ned",
-      "stage": "2-6"
-    },
-    {
       "title": "Buy the Lady Lumbridge",
-      "text": "Talk to Klarense on the Port Sarim docks with 2,000 coins. Pick:",
+      "text": "Talk to Klarense on the Port Sarim docks with the 2,000 coins you brought. Pick:",
       "options": [
         "I don't suppose I could buy it?",
         "Yep, sounds good."
@@ -463,7 +447,7 @@
     },
     {
       "title": "Repair the hull",
-      "text": "Board the ship and climb down into the hold. Use a plank on the hole three times, with 4 nails per plank and a hammer.",
+      "text": "Board the ship and climb down into the hold. Use a plank on the hole three times, with the nails and hammer you brought.",
       "dialogue": [
         {
           "say": "You still need more planks to close the hole completely."
@@ -479,13 +463,80 @@
       "stage": "3"
     },
     {
-      "title": "Give Ned the map",
-      "text": "Go back to Ned in Draynor Village with the Map of Crandor. Pick:",
+      "title": "Get the Anti-dragon breath shield",
+      "text": "Go up to the first floor of Lumbridge Castle and talk to Duke Horacio. Pick:",
       "options": [
+        "I seek a shield that will protect me from the dragon's breath."
+      ],
+      "after": "He gives you an Anti-dragon breath shield.",
+      "dialogue": [
+        {
+          "by": "Duke Horacio",
+          "say": "Greetings. Welcome to my castle."
+        },
+        {
+          "by": "you",
+          "say": "I seek a shield that will protect me from the dragon's breath."
+        },
+        {
+          "by": "Duke Horacio",
+          "say": "A knight going on a dragon quest, hmm? A most worthy cause. Guard this well my friend."
+        },
+        {
+          "say": "The Duke hands you a shield."
+        }
+      ],
+      "npc": "duke_of_lumbridge",
+      "stage": "7"
+    },
+    {
+      "title": "Talk to Ned, then again",
+      "text": "Talk to Ned in Draynor Village with the Map of Crandor. Pick the first, then talk to him again straight away and pick the second:",
+      "options": [
+        "You're a sailor? Could you take me to the island of Crandor?",
         "So are you going to take me to Crandor Island now then?"
       ],
-      "after": "He takes the map and will meet you on the ship.",
+      "after": "Your ship is already patched, so he agrees at once, takes the map and will meet you on board.",
       "dialogue": [
+        {
+          "by": "Ned",
+          "say": "Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?"
+        },
+        {
+          "by": "you",
+          "say": "You're a sailor? Could you take me to the island of Crandor?"
+        },
+        {
+          "by": "Ned",
+          "say": "Well, I was a sailor. I've not been able to get work at sea these days, though. They say I'm too old."
+        },
+        {
+          "say": "There is a wistfull look in Ned's eyes."
+        },
+        {
+          "by": "Ned",
+          "say": "I miss those days. If you could get me a ship I would take you anywhere."
+        },
+        {
+          "by": "you",
+          "say": "As it happens I do have a ship ready to sail!"
+        },
+        {
+          "by": "Ned",
+          "say": "That'd be grand, where is it?"
+        },
+        {
+          "by": "you",
+          "say": "It's called Lady Lumbridge and it's docked in Port Sarim."
+        },
+        {
+          "by": "Ned",
+          "say": "I'll meet you there then."
+        },
+        {
+          "by": "Ned",
+          "say": "Just show me the map and we can get ready to go!"
+        },
         {
           "by": "Ned",
           "say": "Hello there lad."
@@ -589,6 +640,8 @@
   ],
   "notes": [
     "Wormbrain, the Oracle and the Duke only help once Oziach has told you about them, so ask Oziach all his questions.",
+    "The magic door only checks for the four items once the Oracle has spoken to you, so carrying them from the start means no second trip to Ice Mountain.",
+    "Ned takes the map on your second talk with him once he has agreed to sail. If your ship is already bought and patched when you first ask him, he agrees straight away, so buying and patching it before you go to Draynor saves a whole visit. You can also use the map on him.",
     "If you lose Oziach's maze key, he gives you another when you ask about the first map piece again, as long as you have none in your inventory or bank.",
     "If you leave Crandor or die before killing Elvarg, talk to Ned in Draynor and ask him to take you again. The crash reopens the hole in the hull, so you must patch it again with three more planks and twelve nails.",
     "A secret door links the caves under Crandor with the Karamja volcano dungeon. Before the quest is complete it can only be found from one side; once found, it is remembered and opens from both sides.",
@@ -616,6 +669,10 @@
     "scripts/areas/area_draynor/scripts/ned.rs2",
     "scripts/areas/area_port_sarim/scripts/klarense.rs2",
     "scripts/areas/area_falador/scripts/goblin_village/general_bentnoze.rs2",
-    "scripts/levelrequire/scripts/levelrequire.rs2"
+    "scripts/levelrequire/scripts/levelrequire.rs2",
+    "scripts/areas/area_falador/scripts/barmaid.rs2",
+    "scripts/areas/area_port_sarim/configs/port_sarim.inv",
+    "scripts/areas/area_varrock/configs/varrock.inv",
+    "scripts/skill_crafting/scripts/pottery/pottery.rs2"
   ]
 }

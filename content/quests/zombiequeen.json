@@ -28,30 +28,33 @@
   "items": [
     {
       "obj": "spade",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start."
     },
     {
       "obj": "lit_candle",
       "count": 1,
-      "note": "A lit black candle or a lit torch also works. It is used up."
+      "note": "Bring it before you start. A lit black candle or a lit torch also works. It is used up."
     },
     {
       "obj": "rope",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start."
     },
     {
       "obj": "chisel",
-      "count": 1
+      "count": 1,
+      "note": "Bring it before you start: it carves both the pommel and the bone shard."
     },
     {
       "obj": "bronzecraftwire",
       "count": 1,
-      "note": "Bronze wire, for the Beads of the Dead."
+      "note": "Bronze wire, for the Beads of the Dead. Bring it before you start."
     },
     {
       "obj": "bones",
       "count": 3,
-      "note": "Ordinary bones, for the door in Rashiliyia's tomb."
+      "note": "Ordinary bones, for the door in Rashiliyia's tomb. Bring them before you start."
     }
   ],
   "recommended": [
@@ -67,6 +70,23 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring everything from the bank",
+      "text": "Before you talk to Mosol Rei, bring all of these. Shilo Village and its bank stay shut until the quest is done, so carry the whole list from the start.",
+      "prep": true,
+      "saves": "Every tool and the three bones are in your pack when a step calls for them, instead of a long walk out of the jungle to a bank.",
+      "list": [
+        "A spade, for the mound",
+        "A lit candle, lit black candle or lit torch, for the fissure: it is used up",
+        "A rope, for the fissure",
+        "A chisel, for the pommel and the bone shard",
+        "Bronze wire, for the Beads of the Dead",
+        "Three ordinary bones, for the door in Rashiliyia's tomb",
+        "Food and prayer potions for the Undead Ones and Nazastarool"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Take Mosol Rei's Wampum belt",
       "text": "Talk to Mosol Rei outside Shilo Village. Ask about the danger and offer to see the Shaman; he gives you a Wampum belt. Pick:",
@@ -217,20 +237,15 @@
       "stage": "0"
     },
     {
-      "title": "Find and dig up the mound",
-      "text": "Find the mound of earth in the jungle between the lakes east of Shilo Village. Right-click the Mound of earth and choose Search, then use a spade on it.",
+      "title": "Dig up the mound",
+      "text": "Find the mound of earth in the jungle between the lakes east of Shilo Village and use your spade on it. There is no need to search it first.",
       "after": "You hit granite and find a small fissure.",
-      "dialogue": [
-        {
-          "say": "It looks as if something is buried here. You may need some tools to excavate further."
-        }
-      ],
       "loc": "ahzarhoon_entrance",
       "stage": "1-3"
     },
     {
       "title": "Light up the fissure and tie a rope",
-      "text": "Use a lit candle, lit black candle or lit torch on the fissure to see inside. Then use a rope on it to tie a safe line.",
+      "text": "Use the lit candle, lit black candle or lit torch you brought on the fissure to see inside. Then use the rope on it to tie a safe line.",
       "after": "The light burns out; the rope is secured.",
       "dialogue": [
         {
@@ -356,57 +371,8 @@
       "stage": "7"
     },
     {
-      "title": "Bury Zadimus in sacred ground",
-      "text": "Show Zadimus' corpse to Trufitus, then bury it in the sacred ground at the centre of Tai Bwo Wannai. Pick:",
-      "options": [
-        "Is there any sacred ground around here?"
-      ],
-      "after": "Take the Bone shard that rises from the grave.",
-      "dialogue": [
-        {
-          "say": "You show Trufitus the corpse."
-        },
-        {
-          "by": "you",
-          "say": "What do you make of this?"
-        },
-        {
-          "by": "Trufitus",
-          "say": "! GASP ! That's incredible, where did you find it?"
-        },
-        {
-          "by": "you",
-          "say": "I found the corpse in a decomposing gallows. I get a very strange feeling every time I try to bury the body."
-        },
-        {
-          "by": "Trufitus",
-          "say": "Hmmm, that sounds very strange. I sense a spirit in torment, you should try to bury the remains."
-        },
-        {
-          "by": "you",
-          "say": "Is there any sacred ground around here?"
-        },
-        {
-          "by": "Trufitus",
-          "say": "The ground in the centre of the village is very sacred to us. Maybe you could try there?"
-        },
-        {
-          "say": "You hear an unearthly moaning sound as you see an apparition materialise right in front of you."
-        },
-        {
-          "by": "Zadimus' spirit",
-          "say": "You have released me from my torture, and now I shall aid you. You seek to dispell the one who tortured and killed me. Remember this... 'I am the key, but only kin may approach her.'"
-        },
-        {
-          "say": "The apparition disappears into the ground where you  buried the corpse. You see the ground in front of you  shake as a shard of bone forces its way to the surface. You take the bone shard and place it in your inventory."
-        }
-      ],
-      "npc": "trufitus",
-      "stage": "8"
-    },
-    {
       "title": "Crawl into Bervirius' tomb on Cairn Isle",
-      "text": "Cross the narrow bridge to Cairn Isle, south-west of Tai Bwo Wannai. Right-click the Well stacked rocks and choose Search (Agility 32). Pick:",
+      "text": "Head west from Ah Za Rhoon and cross the narrow bridge to Cairn Isle, south-west of Tai Bwo Wannai. Right-click the Well stacked rocks and choose Search (Agility 32). Pick:",
       "warn": "You can fall off the bridge into the river, or get stuck in the hole and get hurt.",
       "options": [
         "Yes Please, I can think of nothing nicer!"
@@ -455,7 +421,7 @@
     },
     {
       "title": "Make the Beads of the Dead",
-      "text": "Use a chisel on the pommel for Bone beads (Crafting 15), then Bronze wire on the beads for the Beads of the Dead (Crafting 16).",
+      "text": "Use the chisel you brought on the pommel for Bone beads (Crafting 15), then the Bronze wire on the beads for the Beads of the Dead (Crafting 16).",
       "warn": "You must have read the crumpled scroll before the wire will fit.",
       "after": "Wear the beads whenever you are in Rashiliyia's tomb.",
       "dialogue": [
@@ -473,8 +439,31 @@
       "anywhere": true
     },
     {
+      "title": "Bury Zadimus in sacred ground",
+      "text": "Go north to Tai Bwo Wannai. Stand in the sacred ground at the centre of the village, a short way west of Trufitus's hut, and click Zadimus' corpse in your pack to bury it. There is no need to show it to Trufitus.",
+      "after": "Take the Bone shard that rises from the grave.",
+      "dialogue": [
+        {
+          "say": "You hear an unearthly moaning sound as you see an apparition materialise right in front of you."
+        },
+        {
+          "by": "Zadimus' spirit",
+          "say": "You have released me from my torture, and now I shall aid you. You seek to dispell the one who tortured and killed me. Remember this... 'I am the key, but only kin may approach her.'"
+        },
+        {
+          "say": "The apparition disappears into the ground where you  buried the corpse. You see the ground in front of you  shake as a shard of bone forces its way to the surface. You take the bone shard and place it in your inventory."
+        }
+      ],
+      "stage": "9",
+      "at": [
+        2809,
+        3086,
+        0
+      ]
+    },
+    {
       "title": "Find Rashiliyia's tomb",
-      "text": "North of Ah Za Rhoon the Locating crystal (Prayer 10) blazes. Search the palm trees. Right-click the Carved doors and choose Search. Pick:",
+      "text": "Go east from Tai Bwo Wannai to the palm trees north of Ah Za Rhoon, where the Locating crystal (Prayer 10) blazes. Search the palm trees. Right-click the Carved doors and choose Search. Pick:",
       "warn": "Search the doors, not Open, and only after you have been inside Bervirius' tomb, or you cannot carve the key.",
       "options": [
         "Yes, just this once."
@@ -612,7 +601,10 @@
     "Dropping most quest items destroys them. If you lose them, the gallows give Zadimus' corpse again once you have no corpse, bone shard or bone key, and Bervirius' dolmen gives the pommel and crystal again once you have none.",
     "If you lose the notes from Bervirius' dolmen you need papyrus and charcoal to copy them again.",
     "If you drop Rashiliyia's remains her spirit flies off. Search her dolmen again and you will have to fight all three forms of Nazastarool once more.",
-    "Rashiliyia only leaves you alone in her tomb while you wear the Beads of the Dead."
+    "Rashiliyia only leaves you alone in her tomb while you wear the Beads of the Dead.",
+    "The spade works on the mound straight away: there is no need to search it first.",
+    "Zadimus' corpse can be buried in the sacred ground without showing it to Trufitus, and the burial does not depend on the quest stage, so you can crawl into Bervirius' tomb on Cairn Isle first. Going there straight from Ah Za Rhoon, then north to Tai Bwo Wannai and east to Rashiliyia's tomb, is the shortest walk.",
+    "Cairn Isle's rocks only open once you have read the tattered scroll from Ah Za Rhoon."
   ],
   "sources": [
     "scripts/quests/quest_zombiequeen/scripts/quest_zombiequeen.rs2",

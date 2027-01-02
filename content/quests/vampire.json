@@ -16,17 +16,17 @@
     {
       "obj": "coins",
       "count": 2,
-      "note": "To buy Dr Harlow a beer from the Bartender in the Jolly Boar Inn (2 coins). Or bring a beer with you."
+      "note": "To buy Dr Harlow a beer from the Bartender in the Jolly Boar Inn (2 coins): buy it before you first talk to him. Or bring a beer with you."
     },
     {
       "obj": "hammer",
       "count": 1,
-      "note": "Any general store sells them. It must be in your inventory when the vampire is beaten."
+      "note": "Bring it from the start: any general store sells them. It must be in your inventory when the vampire is beaten."
     },
     {
       "obj": "garlic",
       "count": 1,
-      "note": "Optional but recommended. Search the cupboard upstairs in Morgan's house."
+      "note": "Optional but recommended. Search the cupboard upstairs in Morgan's house before you talk to him; it works whether or not the quest has started."
     }
   ],
   "recommended": [
@@ -40,6 +40,22 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring a hammer and 2 coins",
+      "text": "Before you talk to Morgan, put a hammer in your pack (any general store sells one) and at least 2 coins for Dr Harlow's beer.",
+      "prep": true,
+      "saves": "The hammer must be in your pack when the Count is beaten, so you never have to leave the manor to find a general store.",
+      "stage": "0",
+      "npc": "morgan"
+    },
+    {
+      "title": "Take garlic from Morgan's cupboard",
+      "text": "Go upstairs in Morgan's house, open the cupboard and search it for a clove of garlic, then come back down to Morgan.",
+      "prep": true,
+      "saves": "The cupboard gives garlic whether or not the quest has started, so you never climb Morgan's stairs again before the fight.",
+      "stage": "0",
+      "loc": "garliccupboardshut"
+    },
     {
       "title": "Talk to Morgan",
       "text": "Talk to Morgan in Draynor Village. Pick:",
@@ -85,18 +101,30 @@
       "stage": "0"
     },
     {
-      "title": "Get the garlic",
-      "text": "Go upstairs in Morgan's house, open the cupboard and search it for a clove of garlic.",
-      "loc": "garliccupboardshut"
-    },
-    {
-      "title": "Find Dr Harlow",
-      "text": "Go to the Jolly Boar Inn, north-east of Varrock, and talk to Dr Harlow. Pick:",
+      "title": "Buy a beer, then talk to Dr Harlow twice",
+      "text": "Go to the Jolly Boar Inn, north-east of Varrock. Buy a beer from the Bartender first. Then talk to Dr Harlow and pick Morgan needs your help, and talk to him again straight away to hand over the beer.",
       "options": [
+        "I'll have a beer please.",
         "Morgan needs your help"
       ],
-      "after": "He wants a beer before he says more.",
+      "after": "He gives you a stake.",
       "dialogue": [
+        {
+          "by": "Bartender",
+          "say": "Can I help you?"
+        },
+        {
+          "by": "you",
+          "say": "I'll have a beer please."
+        },
+        {
+          "by": "you",
+          "say": "I'll have a pint of beer please."
+        },
+        {
+          "by": "Bartender",
+          "say": "Ok, that'll be two coins please."
+        },
         {
           "by": "Dr Harlow",
           "say": "Buy me a drrink pleassh..."
@@ -124,34 +152,6 @@
         {
           "by": "Dr Harlow",
           "say": "Buy ush a drink anyway..."
-        }
-      ],
-      "npc": "dr_harlow",
-      "stage": "1"
-    },
-    {
-      "title": "Buy Dr Harlow a beer",
-      "text": "Buy a beer from the Bartender for 2 coins, then talk to Dr Harlow again. Talk to the Bartender and pick:",
-      "options": [
-        "I'll have a beer please."
-      ],
-      "after": "Dr Harlow takes the beer and gives you a stake.",
-      "dialogue": [
-        {
-          "by": "Bartender",
-          "say": "Can I help you?"
-        },
-        {
-          "by": "you",
-          "say": "I'll have a beer please."
-        },
-        {
-          "by": "you",
-          "say": "I'll have a pint of beer please."
-        },
-        {
-          "by": "Bartender",
-          "say": "Ok, that'll be two coins please."
         },
         {
           "by": "Dr Harlow",
@@ -200,7 +200,7 @@
         }
       ],
       "npc": "dr_harlow",
-      "stage": "2"
+      "stage": "1"
     },
     {
       "title": "Kill Count Draynor",
@@ -222,7 +222,9 @@
     "Dr Harlow is the only source of the stake. He only gives it out after Morgan has sent you to him and you have bought him a beer. If you come back with the stake already in your inventory he will still take a beer, but will not give you another.",
     "The coffin works as soon as Morgan has given you the quest, so make sure you have the stake before opening it.",
     "Garlic only needs to be in your inventory; you do not use it on him.",
-    "The Jolly Boar Inn's Bartender sells beer for 2 coins."
+    "The Jolly Boar Inn's Bartender sells beer for 2 coins.",
+    "Dr Harlow asks for the beer on your first word with him but takes it on the second, so buying it from the Bartender before you talk to him makes him a single stop.",
+    "Dr Harlow will not talk about vampires until Morgan has given you the quest, so the stake cannot be fetched ahead."
   ],
   "sources": [
     "scripts/quests/quest_vampire/scripts/quest_vampire.rs2",

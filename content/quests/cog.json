@@ -14,7 +14,7 @@
     {
       "obj": "bucket_water",
       "count": 1,
-      "note": "To cool the black cog. Not needed if you wear ice gloves when you pick it up."
+      "note": "Bring it before you start, to cool the black cog. Not needed if you wear ice gloves when you pick it up."
     }
   ],
   "recommended": [
@@ -23,6 +23,14 @@
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring a bucket of water",
+      "text": "Before you talk to Brother Kojo, fill a bucket with water and bring it. Skip this only if you own ice gloves and will wear them.",
+      "prep": true,
+      "saves": "The black cog is red hot, so without water in your pack you would have to climb out of the cellars to fill a bucket and come back.",
+      "stage": "0",
+      "npc": "brother_kojo"
+    },
     {
       "title": "Talk to Brother Kojo",
       "text": "Talk to Brother Kojo at the Clock Tower south of Ardougne and pick:",
@@ -97,7 +105,7 @@
     },
     {
       "title": "Cool the black cog and fit it in the tower cellar",
-      "text": "The black cog in the east cellars is red hot. Pour a bucket of water on it, or wear ice gloves. Use it on the spindle in the cellar under the tower.",
+      "text": "The black cog in the east cellars is red hot. Use the bucket of water you brought on it, or wear ice gloves. Use it on the spindle in the cellar under the tower.",
       "dialogue": [
         {
           "say": "You pour water over the cog. It quickly cools down enough to take."
@@ -162,7 +170,8 @@
     "Cogs cannot be picked up before talking to Brother Kojo, or after the quest is finished.",
     "Once the black cog has been cooled (by water or by ice gloves) it stays cool for you, even if you drop it.",
     "The routes through the cellars are not spelled out here; the cog positions are marked on the map. The cellars are split into separate parts reached by different ladders around the tower.",
-    "There is no experience reward."
+    "There is no experience reward.",
+    "Pouring the water needs your hands free of cogs, like picking one up, so fit any cog you are carrying before you cool the black one."
   ],
   "sources": [
     "scripts/quests/quest_cog/scripts/quest_cog.rs2",

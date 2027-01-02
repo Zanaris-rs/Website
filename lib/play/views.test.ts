@@ -94,6 +94,15 @@ describe("the reference tools", () => {
     expect(toolForAddress("/quests")).toBe("quests");
   });
 
+  it("puts the tiers, each tier and every clue in one pane, named Clue scrolls", () => {
+    expect(viewOf("/clues?q=fountain&x=1")).toEqual({ kind: "clues", address: "/clues?q=fountain", key: null });
+    expect(viewOf("/clues/hard?kind=map&q=x")).toEqual({ kind: "clues", address: "/clues/hard?kind=map", key: "hard" });
+    expect(viewOf("/clues/medium/medium-riddle001")).toEqual({ kind: "clues", address: "/clues/medium/medium-riddle001", key: "medium/medium-riddle001" });
+    expect(viewOf("/clues/elite")).toBeNull();
+    expect(nameOfView("/clues/easy")).toBe("Clue scrolls");
+    expect(toolForAddress("/clues")).toBe("clues");
+  });
+
   it("opens their links in a pane, never framed", () => {
     const origin = "https://zanaris.rs";
     expect(linkTarget("/worldmap", "/grounditems", origin)).toEqual({ kind: "pane", address: "/worldmap" });

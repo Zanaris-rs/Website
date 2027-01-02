@@ -47,22 +47,22 @@
     {
       "obj": "dragon_bones",
       "count": 1,
-      "note": "For Toban. From adult dragons."
+      "note": "For Toban. From adult dragons. Bring them from the start: he takes them the second time you talk to him."
     },
     {
       "obj": "rope",
       "count": 1,
-      "note": "To swing across to Grew's island. You lose it each time you use the tree."
+      "note": "Two, one for each swing to Grew's island: you lose it each time you use the tree."
     },
     {
       "obj": "deathrune",
       "count": 1,
-      "note": "The answer to the city guard's riddle."
+      "note": "The answer to the city guard's riddle. Bring it from the start."
     },
     {
       "obj": "gold_bar",
       "count": 1,
-      "note": "For the ogre guarding Gu'Tanoth's east gate."
+      "note": "For the ogre guarding Gu'Tanoth's east gate. Bring it from the start."
     },
     {
       "obj": "coins",
@@ -72,26 +72,27 @@
     {
       "obj": "lit_candle",
       "count": 1,
-      "note": "Or any other lit light source, for the skavid caves."
+      "note": "Bring it from the start. Or any other lit light source, for the skavid caves."
     },
     {
       "obj": "guamvial",
       "count": 1,
-      "note": "An unfinished guam potion (a clean guam leaf in a vial of water)."
+      "note": "Make it before you start: an identified guam leaf in a vial of water."
     },
     {
       "obj": "jangerberries",
-      "count": 1
+      "count": 1,
+      "note": "Bring them from the start. The ogre potion cannot be mixed until the wizard has told you about it."
     },
     {
       "obj": "ground_bat_bones",
       "count": 1,
-      "note": "Bat bones ground with a pestle and mortar."
+      "note": "Bat bones ground with a pestle and mortar. Grind them before you start."
     },
     {
       "obj": "bronze_pickaxe",
       "count": 1,
-      "note": "Or any pickaxe you can use."
+      "note": "Or any pickaxe you can use. Bring it from the start."
     }
   ],
   "recommended": [
@@ -110,6 +111,23 @@
     }
   ],
   "steps": [
+    {
+      "title": "Pack everything the ogres and the potion need",
+      "text": "Before you climb the Watchtower, pack everything below. Identify a guam leaf and put it in a vial of water, and grind the bat bones with a pestle and mortar now.",
+      "prep": true,
+      "saves": "Toban, Grew's tree, the city guard, the gate ogres, the skavid caves, the potion and the Rock of Dalgroth each take what they need on the spot, instead of sending you back to a bank between them.",
+      "list": [
+        "Dragon bones, for Toban",
+        "2 ropes, one for each swing to Grew's island",
+        "A death rune, for the city guard",
+        "A gold bar and 20 coins, for the gate and bridge ogres",
+        "A lit candle or other light, for the skavid caves",
+        "An unfinished guam potion, jangerberries and ground bat bones, for the ogre potion",
+        "A pickaxe (Mining 40), for the Rock of Dalgroth"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Offer the Watchtower wizard your help",
       "text": "The Tower guard blocks the ladder until you start, so climb the Watchtower's wall (Agility 18) and go up to the top floor. Talk to the Watchtower wizard. Pick:",
@@ -326,12 +344,60 @@
       "stage": "1"
     },
     {
-      "title": "Og: fetch his stolen gold from Toban",
-      "text": "Talk to Og, west of Yanille. Then go through the cave south of Gu'Tanoth, open Toban's chest with his key and bring Og the Gold. Pick:",
+      "title": "Grew: hear what he wants",
+      "text": "Use a rope you brought on the tree west of Yanille to swing to Grew's island, and talk to him. Pick:",
+      "warn": "Do not threaten Grew: his guards attack you. Leaving the island needs Agility 10.",
+      "options": [
+        "Don't eat me; I can help you."
+      ],
+      "after": "He wants one of Gorad's teeth. Leave the island and go to Og nearby.",
+      "dialogue": [
+        {
+          "by": "Grew",
+          "say": "What do you want, little morsel? You would look good on my plate!"
+        },
+        {
+          "by": "you",
+          "say": "I want to enter the city of ogres."
+        },
+        {
+          "by": "Grew",
+          "say": "Hah! I should eat you instead!"
+        },
+        {
+          "by": "you",
+          "say": "Don't eat me; I can help you."
+        },
+        {
+          "by": "Grew",
+          "say": "What can a morsel like you do for me?"
+        },
+        {
+          "by": "you",
+          "say": "I am a mighty adventurer, slayer of monsters and user of magic powers."
+        },
+        {
+          "by": "Grew",
+          "say": "Well, well, perhaps the morsel can help after all..."
+        },
+        {
+          "by": "Grew",
+          "say": "If you t'ink you're tough, find Gorad, my enemy to the south-east, and knock one of his teeth out! Heheheheh!"
+        }
+      ],
+      "list": [
+        "Do not pick \"You will have to kill me first.\": Grew's guards attack you"
+      ],
+      "npc": "grew",
+      "stage": "2"
+    },
+    {
+      "title": "Og: get the key to Toban's chest",
+      "text": "Talk to Og, west of Yanille. Pick:",
       "options": [
         "I seek entrance to the city of ogres."
       ],
-      "after": "Og gives you the first relic part.",
+      "after": "He gives you the key to Toban's chest.",
       "dialogue": [
         {
           "by": "Og",
@@ -360,7 +426,20 @@
         {
           "by": "Og",
           "say": "Here is a key to the chest it's in. If you bring it here, I may reward you..."
-        },
+        }
+      ],
+      "npc": "og",
+      "stage": "2"
+    },
+    {
+      "title": "Toban's camp: the gold and the dragon bones",
+      "text": "Go through the cave south of Gu'Tanoth into Toban's camp and open his chest with Og's key for the gold. Talk to Toban, then again straight away to hand over the Dragon bones you brought. Pick:",
+      "options": [
+        "I seek entrance to the city of ogres.",
+        "I could do something for you..."
+      ],
+      "after": "He gives you the third relic part.",
+      "dialogue": [
         {
           "by": "you",
           "say": "Wow! That tunnel went a long way."
@@ -368,34 +447,6 @@
         {
           "say": "You find a stash of gold inside."
         },
-        {
-          "by": "Og",
-          "say": "Where my gold from dat dirty Toban?"
-        },
-        {
-          "by": "you",
-          "say": "I have your gold."
-        },
-        {
-          "by": "Og",
-          "say": "Well well, the little rat has got it! Take this to show little rat is a friend to the ogres. Hahahahaha!"
-        },
-        {
-          "say": "The ogre gives you part of a horrible statue."
-        }
-      ],
-      "npc": "og",
-      "stage": "2"
-    },
-    {
-      "title": "Toban: bring him dragon bones",
-      "text": "In the same camp, talk to Toban. Bring him Dragon bones and talk to him again. Pick:",
-      "options": [
-        "I seek entrance to the city of ogres.",
-        "I could do something for you..."
-      ],
-      "after": "He gives you the third relic part.",
-      "dialogue": [
         {
           "by": "Toban",
           "say": "What do you want, small thing?"
@@ -448,46 +499,10 @@
       "stage": "2"
     },
     {
-      "title": "Grew: knock out one of Gorad's teeth",
-      "text": "Use a rope on the tree to swing to Grew's island and talk to him. Kill Gorad in Toban's camp for his tooth, then bring it to Grew. Pick:",
-      "warn": "Do not threaten Grew: his guards attack you. Have a free inventory space when Gorad dies, or you get no tooth. Leaving the island needs Agility 10.",
-      "options": [
-        "Don't eat me; I can help you."
-      ],
-      "after": "Grew gives you the second relic part and a crystal.",
+      "title": "Kill Gorad for his tooth",
+      "text": "In the same camp, talk to Gorad (level 68) and kill him. Because you have already met Grew, he drops a tooth for you.",
+      "warn": "Have a free inventory space when he dies, or you get no tooth.",
       "dialogue": [
-        {
-          "by": "Grew",
-          "say": "What do you want, little morsel? You would look good on my plate!"
-        },
-        {
-          "by": "you",
-          "say": "I want to enter the city of ogres."
-        },
-        {
-          "by": "Grew",
-          "say": "Hah! I should eat you instead!"
-        },
-        {
-          "by": "you",
-          "say": "Don't eat me; I can help you."
-        },
-        {
-          "by": "Grew",
-          "say": "What can a morsel like you do for me?"
-        },
-        {
-          "by": "you",
-          "say": "I am a mighty adventurer, slayer of monsters and user of magic powers."
-        },
-        {
-          "by": "Grew",
-          "say": "Well, well, perhaps the morsel can help after all..."
-        },
-        {
-          "by": "Grew",
-          "say": "If you t'ink you're tough, find Gorad, my enemy to the south-east, and knock one of his teeth out! Heheheheh!"
-        },
         {
           "by": "you",
           "say": "I've come to knock your teeth out!"
@@ -498,7 +513,46 @@
         },
         {
           "say": "He's dropped a tooth; I'll keep that!"
+        }
+      ],
+      "stage": "2",
+      "npc": "gorad",
+      "at": [
+        2576,
+        3027,
+        0
+      ]
+    },
+    {
+      "title": "Og: hand over his gold",
+      "text": "Go back to Og and talk to him. He takes the gold from Toban's chest.",
+      "after": "Og gives you the first relic part.",
+      "dialogue": [
+        {
+          "by": "Og",
+          "say": "Where my gold from dat dirty Toban?"
         },
+        {
+          "by": "you",
+          "say": "I have your gold."
+        },
+        {
+          "by": "Og",
+          "say": "Well well, the little rat has got it! Take this to show little rat is a friend to the ogres. Hahahahaha!"
+        },
+        {
+          "say": "The ogre gives you part of a horrible statue."
+        }
+      ],
+      "npc": "og",
+      "stage": "2"
+    },
+    {
+      "title": "Grew: hand over the tooth",
+      "text": "Use your second rope on the tree to swing back to Grew's island and talk to him. He takes Gorad's tooth.",
+      "warn": "Leaving the island needs Agility 10.",
+      "after": "Grew gives you the second relic part and a crystal.",
+      "dialogue": [
         {
           "by": "Grew",
           "say": "The morsel is back. Does it have our tooth for us?"
@@ -518,9 +572,6 @@
         {
           "say": "You get part of a horrible statue... and one of the crystals!"
         }
-      ],
-      "list": [
-        "Do not pick \"You will have to kill me first.\": Grew's guards attack you"
       ],
       "npc": "grew",
       "stage": "2"
@@ -611,53 +662,10 @@
       "stage": "3"
     },
     {
-      "title": "Solve the city guard's riddle",
-      "text": "Talk to a City guard inside Gu'Tanoth and hear his riddle. The answer is DEATHRUNE: use a Death rune on him. Pick:",
-      "options": [
-        "I seek passage into the skavid caves."
-      ],
+      "title": "Give the city guard a death rune",
+      "text": "Use the Death rune you brought on a City guard inside Gu'Tanoth. You do not need to hear his riddle first: its answer is DEATHRUNE.",
       "after": "He gives you a Skavid map.",
       "dialogue": [
-        {
-          "by": "City guard",
-          "say": "Grrrr, what business you got here?"
-        },
-        {
-          "by": "you",
-          "say": "I am on an errand."
-        },
-        {
-          "by": "City guard",
-          "say": "So what you want with me?"
-        },
-        {
-          "by": "you",
-          "say": "I seek passage into the skavid caves."
-        },
-        {
-          "by": "City guard",
-          "say": "Is that so... You humour me small thing. Answer this riddle and I will help you..."
-        },
-        {
-          "by": "City guard",
-          "say": "I want you to bring me an item: I will give you all the letters of this item, you work out what it is..."
-        },
-        {
-          "by": "City guard",
-          "say": "My first is in days, but not in years, My second is in evil, and also in tears, My third is in all, but not in none, My fourth is in hot, but not in sun."
-        },
-        {
-          "by": "City guard",
-          "say": "My fifth is in heaven, and also in hate, My sixth is in fearing, but not in fate, My seventh is in plush, but not in place."
-        },
-        {
-          "by": "City guard",
-          "say": "My eighth is in nine, but not in eight, My last is in earth, and also in great."
-        },
-        {
-          "by": "City guard",
-          "say": "My whole is an object, that magic will make, It brings wrack and ruin to all in its wake... Now how long I wonder, will this riddle take?"
-        },
         {
           "by": "you",
           "say": "I worked it out!"
@@ -672,7 +680,7 @@
     },
     {
       "title": "Get past the other ogre guards",
-      "text": "Other ogres guard parts of the city. Talk to the east gate guard, then bring him a gold bar. Steal a Rock cake from the cake stall for the battlements guard. The bridge ogre charges 20 coins to jump. Pick:",
+      "text": "Other ogres guard parts of the city. Talk to the east gate guard, then again to hand over your gold bar. Steal a Rock cake from the cake stall for the battlements guard. The bridge ogre takes 20 coins to jump. Pick:",
       "warn": "Do not steal from the cake stall while its owner can see you: he attacks.",
       "options": [
         "But I am a friend to ogres...",
@@ -972,9 +980,9 @@
       "stage": "6"
     },
     {
-      "title": "Distract the enclave guard with nightshade",
-      "text": "Pick up some Nightshade in the skavid caves. Use it on the Enclave guard in Gu'Tanoth to run past him into the enclave.",
-      "warn": "Do not eat the Nightshade: it is poisonous. You need a fresh one each time you go in.",
+      "title": "Pick up two nightshade and distract the enclave guard",
+      "text": "Pick up Nightshade in the skavid caves, and a second one when it grows back. Use one on the Enclave guard in Gu'Tanoth to run past him into the enclave.",
+      "warn": "Do not eat the Nightshade: it is poisonous. Each time you go in costs one, and you go in twice.",
       "dialogue": [
         {
           "by": "Enclave guard",
@@ -985,10 +993,10 @@
       "stage": "7"
     },
     {
-      "title": "Ask the wizard how to beat the shamans",
-      "text": "Leave the enclave by the cave exit and go back to the Watchtower wizard.",
-      "warn": "Do not talk to or attack the ogre shamans: they blast you.",
-      "after": "He tells you how to make a potion against them.",
+      "title": "Ask the wizard, mix the potion, talk again",
+      "text": "Leave the enclave by the cave exit and talk to the Watchtower wizard. Mix the ogre potion from the ingredients you brought, then talk to him again straight away to have it enchanted.",
+      "warn": "Do not talk to or attack the ogre shamans: they blast you. Mix in the order listed: the wrong order explodes the vial and hurts you.",
+      "after": "He turns it into a Magic ogre potion.",
       "dialogue": [
         {
           "by": "you",
@@ -1009,27 +1017,7 @@
         {
           "by": "Watchtower wizard",
           "say": "I hope you've been brushing up Herblore and Magic? I must warn you, only experienced magicians can use the potion. It is too dangerous in the hands of the unskilled."
-        }
-      ],
-      "npc": "watchtower_wizard",
-      "stage": "8"
-    },
-    {
-      "title": "Mix the ogre potion",
-      "text": "Grind Bat bones with a Pestle and mortar. Put a Guam leaf in a vial of water, add the Jangerberries, then the Ground bat bones.",
-      "warn": "Mix them in that order: the wrong order explodes the vial and hurts you.",
-      "list": [
-        "Unfinished guam potion + Jangerberries",
-        "Then + Ground bat bones"
-      ],
-      "stage": "9",
-      "anywhere": true
-    },
-    {
-      "title": "Have the wizard enchant the potion",
-      "text": "Talk to the Watchtower wizard with the Potion.",
-      "after": "He turns it into a Magic ogre potion.",
-      "dialogue": [
+        },
         {
           "by": "Watchtower wizard",
           "say": "Any more news?"
@@ -1047,13 +1035,17 @@
           "say": "Here it is - a dangerous substance. I must remind you that this potion can only be used if your magic ability is high enough."
         }
       ],
+      "list": [
+        "Unfinished guam potion + Jangerberries",
+        "Then + Ground bat bones"
+      ],
       "npc": "watchtower_wizard",
-      "stage": "9"
+      "stage": "8"
     },
     {
       "title": "Destroy the six shamans and take the crystals",
-      "text": "Use another nightshade on the Enclave guard and the Magic ogre potion on all six ogre shamans. Right-click the Rock of Dalgroth and choose Mine.",
-      "warn": "Bring a pickaxe: mining the rock needs Mining 40.",
+      "text": "Use your second Nightshade on the Enclave guard and the Magic ogre potion on all six ogre shamans. Right-click the Rock of Dalgroth and choose Mine.",
+      "warn": "Mining the rock needs the pickaxe you brought and Mining 40.",
       "after": "You get the third and fourth Crystals. Leave by the cave exit.",
       "dialogue": [
         {
@@ -1157,7 +1149,10 @@
     "Lost items can be replaced: the wizard has a copy of the ogre relic and another spell scroll; Og, Toban and Grew give spare relic parts, Og a spare key and Grew a spare crystal; the city guard gives another map; the mad skavid another crystal. If you lose the third crystal, search the Shaman robe lying in the enclave; for the fourth, mine the rock again.",
     "Giving the city guard a death rune works any time before you have the map, even before he sets the riddle.",
     "The Watchtower wizard only lets the quest finish when all four crystals are in your inventory, not your bank. The crystals are taken from your inventory and bank when you pull the lever.",
-    "The battlements guard and the ogre at the bridge are listed in the quest journal, and Thieving 15 and Agility 25 are the journal's requirements; which of the guarded routes you actually need depends on the way you go through Gu'Tanoth and its caves."
+    "The battlements guard and the ogre at the bridge are listed in the quest journal, and Thieving 15 and Agility 25 are the journal's requirements; which of the guarded routes you actually need depends on the way you go through Gu'Tanoth and its caves.",
+    "Gorad will not fight you until you have spoken to Grew, so Grew comes first; after that one trip to Toban's camp covers the gold, the dragon bones and the tooth.",
+    "The jangerberries and bat bones refuse to mix until the wizard has explained the potion, but the unfinished guam potion and the grinding can be done before you start, and the wizard enchants the potion on your next word with him.",
+    "The bushes only give the finger nails once the quest has started."
   ],
   "sources": [
     "scripts/quests/quest_itwatchtower/scripts/quest_itwatchtower.rs2",

@@ -1,11 +1,22 @@
 {
   "id": "zanaris",
   "summary": "A party of adventurers camped in Lumbridge Swamp are searching for Zanaris, a fabled city hidden somewhere nearby, and they are very bad at keeping it a secret. Only a leprechaun knows the way in.",
-  "start": { "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp, south of Lumbridge.", "npc": "warrioradventurerpg" },
+  "start": {
+    "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp, south of Lumbridge.",
+    "npc": "warrioradventurerpg"
+  },
   "requirements": {
     "skills": [
-      { "skill": "woodcutting", "level": 36, "note": "Checked when you try to chop the Dramen tree." },
-      { "skill": "crafting", "level": 31, "note": "Checked when you carve the Dramen branch into a staff." }
+      {
+        "skill": "woodcutting",
+        "level": 36,
+        "note": "Checked when you try to chop the Dramen tree."
+      },
+      {
+        "skill": "crafting",
+        "level": 31,
+        "note": "Checked when you carve the Dramen branch into a staff."
+      }
     ],
     "quests": [],
     "other": [
@@ -14,8 +25,16 @@
     ]
   },
   "items": [
-    { "obj": "bronze_axe", "count": 1, "note": "Any woodcutting axe, to make the leprechaun appear. You cannot take an axe to Entrana, so you need a second one there: the zombies in the Entrana dungeon often drop bronze axes." },
-    { "obj": "knife", "count": 1, "note": "Taken to Entrana to carve the Dramen branch. Knives are allowed on the boat." }
+    {
+      "obj": "bronze_axe",
+      "count": 1,
+      "note": "Bring it before you start, to make the leprechaun appear. A bronze one is best: no axe may go to Entrana, so you drop it before the boat, and the zombies in the Entrana dungeon often drop bronze axes for the Dramen tree."
+    },
+    {
+      "obj": "knife",
+      "count": 1,
+      "note": "Bring it before you start, to carve the Dramen branch on Entrana. Knives are allowed on the boat."
+    }
   ],
   "recommended": [
     "Plenty of food for the Tree spirit fight.",
@@ -24,10 +43,24 @@
     "Leave valuable items in the bank. The only way out of the Entrana dungeon is a portal into the deep Wilderness."
   ],
   "enemies": [
-    { "npc": "tree_spirit", "note": "Level 101. Appears when you try to chop the Dramen tree. You must kill it yourself." },
-    { "npc": "zombie_entranan", "note": "In the Entrana dungeon. Kill them for a bronze axe." }
+    {
+      "npc": "tree_spirit",
+      "note": "Level 101. Appears when you try to chop the Dramen tree. You must kill it yourself."
+    },
+    {
+      "npc": "zombie_entranan",
+      "note": "In the Entrana dungeon. Kill them for a bronze axe."
+    }
   ],
   "steps": [
+    {
+      "title": "Bring an axe, a knife and food",
+      "text": "Before you talk to the Warrior, bring any woodcutting axe, a knife and food for the Tree spirit. A bronze axe is best: Bob in Lumbridge sells them, and it is cheap enough to drop before Entrana.",
+      "prep": true,
+      "saves": "Shamus comes out of his tree straight after the Warrior's talk, and the Dramen branch is carved the moment you cut it, with no trip back for either tool.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Pry the secret out of the Warrior",
       "text": "Talk to the Warrior in the adventurers' camp in Lumbridge Swamp and pick:",
@@ -109,7 +142,7 @@
     },
     {
       "title": "Catch the leprechaun",
-      "text": "With an axe in your inventory, try to chop the tree a short way north-west of the camp. Shamus the leprechaun runs out. Talk to him and pick:",
+      "text": "With the axe you brought, try to chop the tree a short way north-west of the camp. Shamus the leprechaun runs out. Talk to him and pick:",
       "options": [
         "How does it fit in a shed then?"
       ],
@@ -176,7 +209,7 @@
     },
     {
       "title": "Sail to Entrana",
-      "text": "Bring a knife and food. Talk to a Monk of Entrana on the Port Sarim docks and pick:",
+      "text": "Drop the bronze axe, or bank it in Draynor Village on the way. Then talk to a Monk of Entrana on the Port Sarim docks and pick:",
       "warn": "Bank every weapon, piece of armour, axe and pickaxe first, magic staffs, capes and gloves included. The monk searches you and will not take you otherwise.",
       "options": [
         "Yes, okay, I'm ready to go."
@@ -256,7 +289,7 @@
     },
     {
       "title": "Cut a branch and make the staff",
-      "text": "Chop the Dramen tree for a Dramen branch; cut spares if you like. Use the knife on a branch to carve a Dramen staff (Crafting 31).",
+      "text": "Chop the Dramen tree for a Dramen branch; cut spares if you like. Use the knife you brought on a branch to carve a Dramen staff (Crafting 31).",
       "loc": "dramentree",
       "stage": "3-4"
     },
@@ -284,7 +317,8 @@
     "The Dramen staff must be wielded, not just carried, when you go through the shed door.",
     "The Tree spirit only appears once you have spoken to Shamus and only if you have an axe and Woodcutting 36. Only the player who kills it gets the credit.",
     "There is no experience reward for this quest.",
-    "The Entrana ladder takes you down only. Once in the dungeon, your only exit is the magic door to the Wilderness, so take nothing you cannot afford to lose."
+    "The Entrana ladder takes you down only. Once in the dungeon, your only exit is the magic door to the Wilderness, so take nothing you cannot afford to lose.",
+    "The leprechaun's tree only needs an axe at the moment you try to chop it, so a cheap bronze axe can be dropped straight afterwards: the monks then let you board without a bank trip."
   ],
   "sources": [
     "scripts/quests/quest_zanaris/scripts/quest_zanaris.rs2",

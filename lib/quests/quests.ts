@@ -1,5 +1,5 @@
-import { mapHref, pinHref, questMapHref } from "@/lib/map/areas";
-import { MAP_LABELS } from "@/lib/map/labels";
+import { mapHref, questMapHref } from "@/lib/map/areas";
+import type { Spot } from "@/lib/map/spots";
 import { SKILLS } from "@/lib/skills/icons";
 
 import table from "./quests.json";
@@ -16,11 +16,21 @@ import table from "./quests.json";
  * Pure: no database, no React.
  */
 
-export type Spot = readonly [number, number, number];
+export type { Spot } from "@/lib/map/spots";
+export { spotHref, spotText } from "@/lib/map/spots";
 
 export type Step = {
   readonly title: string;
   readonly text: string;
+  /**
+   * Done before the quest asks for it: fetching what a later step needs, so no walk is made twice.
+   * Prep steps lead the walkthrough.
+   */
+  readonly prep?: boolean;
+  /** What doing a prep step first saves: "a walk back to the mine". */
+  readonly saves?: string;
+  /** Who the step is for, in a quest with sides: "Black Arm Gang players". */
+  readonly only?: string;
   /** What must not be done (or must be done first) or the step goes wrong: shown in red. */
   readonly warn?: string;
   /** What to pick in the conversation, in order. */
@@ -72,6 +82,8 @@ export type Quest = {
   readonly recommended?: readonly string[];
   readonly enemies?: readonly { readonly name: string; readonly level: number; readonly calc?: string; readonly note?: string }[];
   readonly steps?: readonly Step[];
+  /** Why nothing is worth fetching ahead, when no step is prep. */
+  readonly noPrep?: string;
   /** The quest told as a story, in `public/quest-text/<id>.json`. */
   readonly story?: { readonly chapters: number; readonly words: number };
   readonly rewards?: readonly string[];
@@ -155,11 +167,6 @@ export function skillStat(skill: string): number | null {
   return SKILLS.find((s) => s.name.toLowerCase() === skill)?.id ?? null;
 }
 
-/** The map at a spot, with a pin in it. */
-export function spotHref([x, z, level]: Spot): string {
-  return pinHref(x, z, level);
-}
-
 /** The map showing the quest's steps, at one of them: 0 is the start, 1 on the guide's numbers. */
 export function stepMapHref(q: Pick<Quest, "id">, n: number, at: Spot): string {
   return questMapHref(q.id, n, at);
@@ -168,28 +175,6 @@ export function stepMapHref(q: Pick<Quest, "id">, n: number, at: Spot): string {
 /** The map with every step of the quest on it, from its start. */
 export function questMapLink(q: Pick<Quest, "id" | "start">): string {
   return q.start?.at ? questMapHref(q.id, 0, q.start.at, 4) : mapHref({ quest: q.id });
-}
-
-const FLOORS = ["", "first floor", "second floor", "top floor"];
-
-/** The nearest small place name, as the drop tables find one (not imported, to keep their table out of this bundle). */
-function placeNear(x: number, z: number): string | null {
-  const under = z >= 6400;
-  const surface = under ? z - 6400 : z;
-  let best: { name: string; d: number } | null = null;
-  for (const label of MAP_LABELS) {
-    if (label.size > 1) continue;
-    const d = Math.max(Math.abs(label.x - x), Math.abs(label.z - surface));
-    if (!best || d < best.d) best = { name: label.name, d };
-  }
-  if (!best || best.d > 120) return null;
-  return `${under ? "under" : "near"} ${best.name}`;
-}
-
-/** "near Lumbridge", "near Varrock, first floor", or the numbers when nothing is named near. */
-export function spotText([x, z, level]: Spot): string {
-  const place = placeNear(x, z) ?? `at ${x}, ${z}`;
-  return level > 0 ? `${place}, ${FLOORS[level]}` : place;
 }
 
 /** The script on GitHub at the checked commit; a `path:40` source links to line 40. */

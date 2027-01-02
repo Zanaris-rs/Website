@@ -14,32 +14,65 @@
     {
       "obj": "clay",
       "count": 6,
-      "note": "Unworked clay, mined from clay rocks. Soft clay will not do."
+      "note": "Mine it before you start, from clay rocks. Unworked clay: soft clay will not do."
     },
     {
       "obj": "copper_ore",
       "count": 4,
-      "note": "Mined from copper rocks."
+      "note": "Mine it before you start, from copper rocks."
     },
     {
       "obj": "iron_ore",
       "count": 2,
-      "note": "Mined from iron rocks, which need level 15 Mining, or bought from another player."
+      "note": "Mine it before you start, from iron rocks, which need level 15 Mining, or buy it from another player."
     }
   ],
   "recommended": [
+    "A pickaxe",
     "Level 15 Mining, to mine the iron ore yourself"
   ],
   "enemies": [],
   "steps": [
     {
-      "title": "Talk to Doric",
+      "title": "Mine the materials first",
+      "text": "Before you talk to Doric, take a pickaxe into the Dwarven Mine under Ice Mountain and mine 6 clay, 4 copper ore and 2 iron ore. Carry all twelve at once.",
+      "warn": "Bring unworked clay. Soft clay will not do.",
+      "list": [
+        "6 clay",
+        "4 copper ore",
+        "2 iron ore"
+      ],
+      "prep": true,
+      "saves": "Doric takes the materials on your second word with him, instead of sending you down the mine and back.",
+      "stage": "0",
+      "places": [
+        {
+          "label": "Copper and iron rocks",
+          "at": [
+            3031,
+            9822,
+            0
+          ]
+        },
+        {
+          "label": "Clay rocks",
+          "at": [
+            3027,
+            9810,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Talk to Doric, then again",
       "text": "Talk to Doric at his house north of Falador and pick:",
+      "warn": "Read the dialogue to the end. Closing it early loses the coins for good.",
       "options": [
         "I wanted to use your anvils.",
         "Yes, I will get you materials."
       ],
-      "after": "He asks for 6 clay, 4 copper ore and 2 iron ore.",
+      "after": "He asks for the materials: talk to him again straight away. He takes them, finishes the quest and pays you 180 coins.",
       "dialogue": [
         {
           "by": "Doric",
@@ -64,45 +97,7 @@
         {
           "by": "you",
           "say": "Certainly, I will get them for you. Goodbye."
-        }
-      ],
-      "npc": "doric",
-      "stage": "0"
-    },
-    {
-      "title": "Mine the materials",
-      "text": "Mine 6 clay, 4 copper ore and 2 iron ore. Carry all twelve at once when you go back.",
-      "warn": "Bring unworked clay. Soft clay will not do.",
-      "list": [
-        "6 clay",
-        "4 copper ore",
-        "2 iron ore"
-      ],
-      "stage": "10",
-      "places": [
-        {
-          "label": "Copper and iron rocks",
-          "at": [
-            3031,
-            9822,
-            0
-          ]
         },
-        {
-          "label": "Clay rocks",
-          "at": [
-            3027,
-            9810,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Hand them to Doric",
-      "text": "Talk to Doric with everything in your inventory. He takes it, finishes the quest and pays you 180 coins.",
-      "warn": "Read the dialogue to the end. Closing it early loses the coins for good.",
-      "dialogue": [
         {
           "by": "Doric",
           "say": "Have you got my materials yet, traveller?"
@@ -125,7 +120,7 @@
         }
       ],
       "npc": "doric",
-      "stage": "10"
+      "stage": "0"
     }
   ],
   "rewards": [
@@ -136,7 +131,8 @@
   "notes": [
     "Until the quest is complete, using Doric's anvils only gives the message \"You must complete Doric's Quest to use this anvil.\"",
     "The quest is completed as soon as Doric takes the materials; the 180 coins come a line later in the same dialogue. Closing the dialogue early can lose them, and the scripts do not give them again.",
-    "Doric says he makes amulets when you first ask about his anvils, but pickaxes if you try to use an anvil first. Both lines are in the scripts."
+    "Doric says he makes amulets when you first ask about his anvils, but pickaxes if you try to use an anvil first. Both lines are in the scripts.",
+    "Doric's first talk only starts the quest and never looks at your pack; he takes the clay and ores as soon as you talk to him again, so mining them before you meet him makes the quest one visit."
   ],
   "sources": [
     "scripts/quests/quest_doric/scripts/quest_doric.rs2",

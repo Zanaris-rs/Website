@@ -33,47 +33,47 @@
     {
       "obj": "bronze_axe",
       "count": 1,
-      "note": "Any axe you can use, for the musical tree."
+      "note": "Any axe you can use, for the musical tree. Bring it from the Seers' Village bank."
     },
     {
       "obj": "knife",
       "count": 1,
-      "note": "To carve the branch into a lyre."
+      "note": "To carve the branch into a lyre. Bring it from the start."
     },
     {
       "obj": "raw_shark",
       "count": 1,
-      "note": "Or a raw sea turtle or raw manta ray: the offering to Fossegrimen. Smaller fish are refused."
+      "note": "Or a raw sea turtle or raw manta ray: the offering to Fossegrimen. Smaller fish are refused. Bring it from the start."
     },
     {
       "obj": "cabbage",
       "count": 1,
-      "note": "For Lalli's stew."
+      "note": "For Lalli's stew. Bring it from the start."
     },
     {
       "obj": "potato",
       "count": 1,
-      "note": "For Lalli's stew."
+      "note": "For Lalli's stew. Bring it from the start."
     },
     {
       "obj": "onion",
       "count": 1,
-      "note": "For Lalli's stew."
+      "note": "For Lalli's stew. Bring it from the start."
     },
     {
       "obj": "beer",
       "count": 1,
-      "note": "To give to the workman at the bridge south of Rellekka, for Manni's trial."
+      "note": "For the council workman at the bridge south of Rellekka, who trades it for the strange object. Buy it in the Seers' Village pub before you go north."
     },
     {
       "obj": "tinderbox",
       "count": 1,
-      "note": "To light the strange object the workman gives you."
+      "note": "To light the strange object at the longhall pipe, before the quest starts."
     },
     {
       "obj": "coins",
       "count": 5250,
-      "note": "250 for the low alcohol keg and 5,000 for Askeladden's written promise in the merchant's trial."
+      "note": "250 for the low alcohol keg and 5,000 for Askeladden's written promise in the merchant's trial. Bring them from the start."
     }
   ],
   "recommended": [
@@ -104,6 +104,63 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring everything from the bank",
+      "text": "At the Seers' Village bank, before you go north, take all of these. Rellekka has no bank, so carry the whole list from the start.",
+      "prep": true,
+      "saves": "Lalli, Fossegrimen, the poison salesman and Askeladden each get what they want the first time, and the one trip back south is the one you need anyway to spin the fleece.",
+      "list": [
+        "An axe you can use, and a knife, for the lyre",
+        "A raw shark, raw sea turtle or raw manta ray, for Fossegrimen",
+        "A cabbage, a potato and an onion, for Lalli's stew",
+        "A beer, for the council workman: the Seers' Village pub sells it",
+        "A tinderbox",
+        "5,250 coins: 250 for the low alcohol keg and 5,000 for Askeladden",
+        "Armour, a weapon and food for the Draugen"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Trade a beer for a strange object",
+      "text": "On the way north, use the beer on the council workman at the bridge south of Rellekka.",
+      "prep": true,
+      "saves": "The distraction for Manni's contest is in hand before his trial starts, instead of a walk back to the bridge.",
+      "after": "He gives you a Strange object.",
+      "dialogue": [
+        {
+          "by": "Council workman",
+          "say": "Ta very much, like. That'll hit the spot nicely. Here, you can have this. I picked it up as a souvenir on me last hols."
+        },
+        {
+          "by": "you",
+          "say": "What is it?"
+        },
+        {
+          "by": "Council workman",
+          "say": "I dunno rightly, but if you use a tinderbox on it, it don't half make a loud noise!"
+        }
+      ],
+      "stage": "0",
+      "npc": "vt_council_workmen"
+    },
+    {
+      "title": "Light the object and put it in the pipe",
+      "text": "In Rellekka, walk to the Pipe outside the longhall's east wall. Use the tinderbox on the Strange object there, then click the Pipe straight away.",
+      "prep": true,
+      "saves": "The pipe does not check the quest, so the bang that covers Manni's keg swap is set before you meet him and the contest needs no trip back to the pipe.",
+      "warn": "Light the object at the pipe, not before: a lit object explodes in your pack after a minute or two and hurts you.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "That is going to make a really loud bang when it goes off! It would be a perfect distraction to help me cheat in the drinking contest!"
+        }
+      ],
+      "stage": "0",
+      "loc": "viking_pipe_end_longhall",
+      "shot": "at/2660_3673_0.webp",
+      "shotAlt": "Inside the longhall, with the drain pipe outside its east wall, seen in the game"
+    },
     {
       "title": "Talk to Brundt",
       "text": "Go to the longhall in Rellekka and talk to Chieftain Brundt. Pick:",
@@ -191,13 +248,75 @@
       "stage": "0"
     },
     {
-      "title": "Olaf's trial: start",
-      "text": "Talk to Olaf the Bard by the longhall, then talk to him again to hear what he wants. Pick:",
+      "title": "Manni's trial: start",
+      "text": "While you are in the longhall, talk to Manni the Reveller. He wants a drinking contest you can only win by cheating. Pick:",
       "options": [
-        "Yes",
-        "I don't need a reminder"
+        "Yes"
       ],
-      "after": "Make a lyre, have Fossegrimen bless it, then play it.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "Hello outerlander. I overheard your conversation with Brundt just now. You wish to become a member of the Fremennik?"
+        },
+        {
+          "by": "you",
+          "say": "That's right! Why, are you on the council?"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "Do not let my drink-soused appearance fool you, I earnt my place on the council many years past. I am always glad to see new blood enter our tribe, and will happily vote for you."
+        },
+        {
+          "by": "you",
+          "say": "Great!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "...Providing you can pass a little test for me. As a Fremennik, you will need to show cunning, stamina, fortitude, and an iron constitution. I know of only one way to test all of these."
+        },
+        {
+          "by": "you",
+          "say": "And what's that?"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "Why, a drinking contest!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "The task is simple enough! You versus me, a stiff drink each, last man standing wins the trial. So what say you?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "A drinking contest? Easy. Set them up, and I'll knock them back."
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "When you are ready to begin, go and pick up a keg from that table over there, and come back here."
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "We start when you have your keg of beer with you, and finish when one of us can drink no more and yields."
+        }
+      ],
+      "npc": "viking_reveller_3",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: start",
+      "text": "Talk to Olaf the Bard by the longhall and pick:",
+      "options": [
+        "Yes"
+      ],
+      "after": "Make a lyre, have Fossegrimen bless it, then play it in the longhall.",
       "dialogue": [
         {
           "by": "Olaf the Bard",
@@ -242,99 +361,9 @@
         {
           "by": "Olaf the Bard",
           "say": "That is great news outerlander! We always need more music lovers here!"
-        },
-        {
-          "by": "you",
-          "say": "So how would I go about writing this epic?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Well, first of all you are going to need an instrument. Like all true bards you are going to have to make this yourself."
-        },
-        {
-          "by": "you",
-          "say": "How do I make an instrument?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Well, it is a long and drawn-out process. Just east of this village there is an unusually musical tree that can be used to make very high quality instruments."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Cut a piece from it, and then carve it into a special shape that will allow you to string it. Using a knife as you would craft any other wooden object would be best for this."
-        },
-        {
-          "by": "you",
-          "say": "Then what do I need to do?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Next you will need to string your lyre. There is a troll to the South-east who has some golden wool. I would not recommend using anything else to string your lyre with."
-        },
-        {
-          "by": "you",
-          "say": "Anything else?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Well, when you have crafted your lyre you will need the blessing of the Fossegrimen to tune your lyre to perfection before you even consider a public performance."
-        },
-        {
-          "by": "you",
-          "say": "Who or what is Fossegrimen?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Fossegrimen is a lake spirit that lives just a little way South-west of this village. Make her an offering of fish, and you will then be ready for your performance."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Make sure you give her a suitable offering however. If the offering is found to be unworthy, then you may find yourself unable to play your lyre with any skill at all!"
-        },
-        {
-          "by": "you",
-          "say": "So what would be a worthy offering?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "A raw shark, manta ray, or sea turtle should be sufficient as an offering."
-        },
-        {
-          "by": "you",
-          "say": "Okay, what else do I need to do?"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "When you have crafted your lyre and been blessed by Fossegrimen, then you will finally be ready to make your performance to the revellers at the longhall."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Head past the bouncers and onto the stage, and then begin to play. If all goes well, you should find the music spring to your mind and sing your own epic on the spot."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "I will observe both you and the audience, and if you show enough talent, I will happily vote in your favour at the council of elders."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Is that clear enough, outerlander? Would you like me to repeat anything?"
-        },
-        {
-          "by": "you",
-          "say": "I don't need a reminder"
-        },
-        {
-          "by": "you",
-          "say": "No thanks, I think that's all pretty straight forward. I'll go and make my lyre now."
         }
       ],
       "npc": "viking_olaf",
-      "stage": "1-7"
-    },
-    {
-      "title": "Olaf's trial: make the lyre",
-      "text": "Chop a branch from the musical tree east of Rellekka (Woodcutting 40). Use a knife on it to carve an Unstrung lyre (Crafting 40).",
-      "loc": "viking_musical_tree",
       "stage": "1-7"
     },
     {
@@ -391,6 +420,12 @@
         }
       ],
       "npc": "viking_lalli_troll",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: make the lyre",
+      "text": "On the way back from Lalli, chop a branch from the musical tree a short way west of his cave (Woodcutting 40). Use the knife you brought on it to carve an Unstrung lyre (Crafting 40).",
+      "loc": "viking_musical_tree",
       "stage": "1-7"
     },
     {
@@ -462,503 +497,6 @@
       "stage": "1-7",
       "shot": "at/2660_3653_0.webp",
       "shotAlt": "The street in south Rellekka near Askeladden, seen in the game"
-    },
-    {
-      "title": "Olaf's trial: make stone soup",
-      "text": "Back at Lalli's cave, use the Pet rock, a cabbage, a potato and an onion on Lalli's Stew.",
-      "after": "Lalli tastes it once all four are in.",
-      "dialogue": [
-        {
-          "by": "Lalli",
-          "say": "It am ready now?"
-        },
-        {
-          "by": "you",
-          "say": "Indeed it is. Try it and see."
-        },
-        {
-          "by": "Lalli",
-          "say": "Hmm... YUM! That are delicious! Me never know human know to make soup out of stone? It some special stone?"
-        },
-        {
-          "by": "you",
-          "say": "Indeed it is. But I'm willing to trade it."
-        },
-        {
-          "by": "Lalli",
-          "say": "Let me think about that, me like to think."
-        }
-      ],
-      "loc": "viking_troll_cauldron",
-      "stage": "1-7"
-    },
-    {
-      "title": "Olaf's trial: take the fleece",
-      "text": "Talk to Lalli again. He gives you the Golden fleece.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello there."
-        },
-        {
-          "by": "Lalli",
-          "say": "Your soup very tasty, human! But me still not want trade golden apples for your stone. Me think pet rock get jealous."
-        },
-        {
-          "by": "you",
-          "say": "I. DON'T. WANT. ANY. GOLDEN. APPLES. ALL. I. WANT. IS. A. GOLDEN. FLEECE."
-        },
-        {
-          "by": "Lalli",
-          "say": "Gee, sorry human, all you have do is ask, me not need you to shout. You act like you think Lalli am stupid or something..."
-        },
-        {
-          "by": "Lalli",
-          "say": "Here you go. Hah! Me trick you human! All you got is worthless golden fleece! Me got very rare soup-making stone!"
-        },
-        {
-          "by": "you",
-          "say": "Glad you're happy Lalli!"
-        }
-      ],
-      "list": [
-        "If you lose the fleece, Lalli gives you another."
-      ],
-      "npc": "viking_lalli_troll",
-      "stage": "1-7"
-    },
-    {
-      "title": "Olaf's trial: string the lyre",
-      "text": "Spin the Golden fleece into Golden wool on a wheel outside Rellekka, such as Seers' Village's. Use it on the Unstrung lyre (Fletching 25).",
-      "warn": "Rellekka's own spinning wheel only works for Fremenniks.",
-      "stage": "1-7",
-      "at": [
-        2711,
-        3471,
-        1
-      ]
-    },
-    {
-      "title": "Olaf's trial: Fossegrimen's blessing",
-      "text": "Use a raw shark, raw sea turtle or raw manta ray on the lake shrine south-west of Rellekka. Fossegrimen enchants your lyre.",
-      "dialogue": [
-        {
-          "by": "Fossegrimen",
-          "say": "Many thanks for the offering outerlander. Please accept as a gift the ability to play your lyre..."
-        }
-      ],
-      "loc": "viking_lake_shrine_altar",
-      "stage": "1-7"
-    },
-    {
-      "title": "Olaf's trial: perform",
-      "text": "With the Enchanted lyre, go through the longhall's backstage door, stand on the stage and play the lyre. It loses its enchantment afterwards.",
-      "dialogue": [
-        {
-          "by": "Longhall Bouncer",
-          "say": "Yeah, you're good to go through. Olaf tells me you're some kind of outerlander bard here on tour. I doubt you're worse than Olaf is."
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "Wow! That was awesome! You are one of the greatest bards I have ever had the pleasure of watching performing!"
-        },
-        {
-          "by": "Olaf the Bard",
-          "say": "You have certainly earned my vote! I hope we can duet together soon!"
-        }
-      ],
-      "loc": "viking_bard_backstage_door",
-      "stage": "1-7"
-    },
-    {
-      "title": "Thorvald's trial",
-      "text": "Talk to Thorvald the Warrior just north of the longhall, then climb down his ladder and fight Koschei the deathless to the death. Pick:",
-      "warn": "Carry no weapons, armour, runes, arrows, bowstrings, logs, clue items or cannon parts. Peer the Seer can send everything to your bank.",
-      "options": [
-        "Yes"
-      ],
-      "after": "Lose to his fourth form: dying to him passes the trial.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Hello yourself, outerlander. What brings you to dare speak to a mighty Fremennik warrior such as myself?"
-        },
-        {
-          "by": "you",
-          "say": "Erm... are you a member of the council?"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "The Fremennik council of elders? Why, of course I am. I am recognised as one the clans mightiest warriors. What is it to you outerlander?"
-        },
-        {
-          "by": "you",
-          "say": "Well... I was wondering if you could vote for me to become a Fremennik."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "An outerlander wishes to become a Fremennik!?!? Ha! That is priceless!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Well, let us say that I am not totally against this concept. As a warrior, I appreciate the value of brave and powerful warriors to our clan,"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "and even though you may be an outerlander, I will not hold this against you if you can prove yourself to be fierce of heart in a combat situation to me."
-        },
-        {
-          "by": "you",
-          "say": "So how can I prove that? You want to fight me? Come on then, bring it on! Right here, right now, buddy!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Hahahahaha! You certainly show some spirit for an outerlander!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "But spirit does not always make a good warrior. It takes both skill and spirit to be so. I have a test that I give all Fremenniks on their path to be a member of the clan."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "My test will challenge both your combat prowess and your bravery equally. Should you pass it you will earn my vote at the council, and more importantly my respect for you as a warrior."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "So what say you, outerlander? Are you prepared for the battle?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "Am I prepared? I'll show you what combat's all about, you big sissy barbarian type guy!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Hahahahaha! I'm beginning to like you already, outerlander!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Then allow me to present you with my challenge; This ladder here will take you to a place of combat. I have placed a special warrior down there to challenge you."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Battle him to the death, and you will pass my challenge. If at any point you wish to leave combat, simply climb back up the ladder, to leave that place."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "You must defeat him three times to prove that you are worthy. The fourth time that you fight him will be to the death, so do not show cowardice."
-        },
-        {
-          "by": "you",
-          "say": "Is that all? It will be easy!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "No, there is one more important rule;"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "You may not enter the battleground with any armour or weaponry of any kind."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "If you need to place your equipment into your bank account, I recommend that you speak to the seer, who knows a spell that will do that for you."
-        },
-        {
-          "by": "Koschei the deathless",
-          "say": "It seems you have some idea of combat after all, outerlander! I will not hold back so much this time!"
-        },
-        {
-          "by": "Koschei the deathless",
-          "say": "Impressive start... But now we fight for real!"
-        },
-        {
-          "by": "Koschei the deathless",
-          "say": "You show some skill at combat... I will hold back no longer! This time you lose your prayer however, and fight like a warrior!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "Hahaha! Well fought outerlander! Now come down from there, you have passed my trial with flying colours!"
-        },
-        {
-          "by": "you",
-          "say": "But... I don't understand... I did not manage to beat Koschei..."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "I did not say you had to, outerlander! All I asked was that you fought to the death! And you did! The death was your own!"
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "I was not interested in how strong you are! I was interested in how BRAVE you are! You fought a superior enemy to your very last breath - THAT is bravery."
-        },
-        {
-          "by": "Thorvald the Warrior",
-          "say": "I would be honoured to represent you to the council as worthy of being a Fremennik after watching that superb battle!"
-        }
-      ],
-      "list": [
-        "If you somehow beat the fourth form you also pass, and get a Fremennik blade."
-      ],
-      "npc": "viking_thorvald",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer the Seer's trial: the riddle",
-      "text": "Talk to Peer the Seer outside his house in west Rellekka, then solve his door's riddle: MIND, TREE, LIFE, FIRE, TIME or WIND. Pick:",
-      "options": [
-        "Yes",
-        "Yes"
-      ],
-      "after": "Peer banks everything you carry and wear.",
-      "dialogue": [
-        {
-          "by": "Peer the Seer",
-          "say": "Hello outerlander. What do you want?"
-        },
-        {
-          "by": "you",
-          "say": "Hello. I'm looking for members of the council of elders to vote for me to become a Fremennik."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Are you now? Well that is interesting. Usually outerlanders do not concern themselves with our ways like that."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "I am one of the members of the council of elders, and should you be able to prove to me that you have something to offer my clan"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "I will vote in your favour at the next meeting."
-        },
-        {
-          "by": "you",
-          "say": "How can I prove that to you?"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Well, I have but a simple test. This building behind me is my house. Inside I have constructed a puzzle."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "As a Seer to the clan, I value intelligence very highly, so you may think of it as an intelligence test of sorts."
-        },
-        {
-          "by": "you",
-          "say": "An intelligence test? I thought barbarians were stupid!"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "That is the opinion that outerlanders usually hold of my people, it is true. But that is because people often confuse knowledge with wisdom."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "My puzzle tests not what you know, but what you can work out. All members of our clan have been tested when they took their trials."
-        },
-        {
-          "by": "you",
-          "say": "So what exactly does this puzzle consist of, then?"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Well, firstly you must enter my house with no items, weapons or armour. Then it is a simple matter of entering through one door and leaving by the other."
-        },
-        {
-          "by": "you",
-          "say": "I can't take anything in there with me?"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "That is correct outerlander. Everything you need to complete the puzzle you will find inside the building. Nothing more."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "So what say you outerlander? You think you have the wit to earn yourself my vote?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "Yes, I accept your challenge. I have one small question, however..."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Yes, outerlander?"
-        },
-        {
-          "by": "you",
-          "say": "Well... you say I can bring nothing with me when I enter your house..."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Yes, outerlander?"
-        },
-        {
-          "by": "you",
-          "say": "Well....."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Yes, outerlander?"
-        },
-        {
-          "by": "you",
-          "say": "Where is the nearest bank?"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "Ah, I see your problem outerlander. The nearest bank to here is the place known to outerlanders as the Seers Village. It is some way South."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "I do however have an alternative, should you wish to take it."
-        },
-        {
-          "by": "you",
-          "say": "And what is that?"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "I can store all the weapons, armour and items that you have upon you directly into your bank account."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "This will tax what little magic I possess however, so you will have to manually travel to the bank to withdraw them again."
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "What say you outerlander? you wish me to do this for you?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "Yes, thank you!"
-        },
-        {
-          "by": "Peer the Seer",
-          "say": "The task is done. I wish you luck with your test, outerlander."
-        },
-        {
-          "say": "There is a combination lock on this door. Above the lock you can see that there is a metal plaque with a riddle on it."
-        }
-      ],
-      "npc": "viking_peer",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer the Seer's trial: go in",
-      "text": "With nothing carried or worn, open Peer's front door and climb the ladder inside.",
-      "warn": "Leaving by the front door again fails the attempt and clears the puzzle items. You can then try again.",
-      "loc": "viking_seers_door1",
-      "stage": "1-7",
-      "shot": "at/2634_3668_0.webp",
-      "shotAlt": "Outside Peer the Seer's house, seen in the game"
-    },
-    {
-      "title": "Peer's house: the jug",
-      "text": "Upstairs, open a chest. Right-click the Chest and choose Search.",
-      "after": "You find a jug with a 3 painted on it.",
-      "list": [
-        "The boxes and crates hold a pick, a toy ship, a magnet and some thread. None of them is needed."
-      ],
-      "loc": "viking_seer_chest_closed",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: the bucket",
-      "text": "Open the cupboard by the range. Right-click the Cupboard and choose Search.",
-      "after": "You find a bucket with a 5 painted on it.",
-      "loc": "viking_cupboardhigh",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: the red herring",
-      "text": "Search the bookcase for a red herring, then use it on the range.",
-      "after": "Its colouring comes off as red sticky goop.",
-      "dialogue": [
-        {
-          "say": "As you cook the herring on the stove, the colouring on it peels off separately as a red sticky goop..."
-        }
-      ],
-      "loc": "viking_seer_bookcase",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: the two disks",
-      "text": "Study the Unicorn's head and the Bull's head for two disks. Use the red goop on the wooden disk.",
-      "after": "Now you have two red disks.",
-      "dialogue": [
-        {
-          "say": "You notice there is something unusual about the left eye of this unicorn head..."
-        },
-        {
-          "say": "It is not an eye at all, but some kind of red coloured disk. You take it from the head."
-        },
-        {
-          "say": "You notice there is something unusual about the right eye of this bulls' head..."
-        },
-        {
-          "say": "It is not an eye at all, but some kind of disk made of wood. You take it from the head."
-        }
-      ],
-      "loc": "viking_unimountedhead",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: the mural",
-      "text": "Open the other trapdoor and climb down. Use both red disks on the Abstract mural, then climb the ladder back up.",
-      "after": "The centre falls out: a vase lid.",
-      "loc": "viking_seers_mural",
-      "stage": "1-7",
-      "shot": "at/2634_3668_0.webp",
-      "shotAlt": "Outside Peer the Seer's house, seen in the game"
-    },
-    {
-      "title": "Peer's house: the chest with the balance",
-      "text": "Measure 4 units of water into the bucket, as below, then use the bucket on the chest with the balance.",
-      "after": "It opens and you take a strange vase.",
-      "list": [
-        "Fill the bucket at the tap and pour it into the jug.",
-        "Empty the jug down the drain, then pour the bucket (now 2) into the jug.",
-        "Fill the bucket again and pour it into the jug. The bucket now holds 4."
-      ],
-      "loc": "viking_seer_chest_closed_scales",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: the key",
-      "text": "Fill the vase with water and put the lid on. Use it on the Frozen table, then use the key in ice on the range.",
-      "after": "The vase shatters; the range melts the ice off the key.",
-      "loc": "viking_small_table_frozen",
-      "stage": "1-7"
-    },
-    {
-      "title": "Peer's house: leave",
-      "text": "Climb down the trapdoor to the mural room and open the exit door with the key.",
-      "after": "Peer votes for you.",
-      "dialogue": [
-        {
-          "by": "Peer the Seer",
-          "say": "Incredible! To have solved my puzzle so quickly! I have no choice but to vote in your favour!"
-        }
-      ],
-      "loc": "viking_seers_door2",
-      "stage": "1-7",
-      "shot": "at/2634_3668_0.webp",
-      "shotAlt": "Outside Peer the Seer's house, seen in the game"
     },
     {
       "title": "Sigli's trial",
@@ -1075,305 +613,6 @@
         "If you lose the talisman, Sigli gives you another."
       ],
       "npc": "viking_sigli",
-      "stage": "1-7"
-    },
-    {
-      "title": "Manni's trial: start",
-      "text": "Talk to Manni the Reveller in the longhall. He wants a drinking contest you can only win by cheating. Pick:",
-      "options": [
-        "Yes"
-      ],
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Hello there!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "Hello outerlander. I overheard your conversation with Brundt just now. You wish to become a member of the Fremennik?"
-        },
-        {
-          "by": "you",
-          "say": "That's right! Why, are you on the council?"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "Do not let my drink-soused appearance fool you, I earnt my place on the council many years past. I am always glad to see new blood enter our tribe, and will happily vote for you."
-        },
-        {
-          "by": "you",
-          "say": "Great!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "...Providing you can pass a little test for me. As a Fremennik, you will need to show cunning, stamina, fortitude, and an iron constitution. I know of only one way to test all of these."
-        },
-        {
-          "by": "you",
-          "say": "And what's that?"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "Why, a drinking contest!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "The task is simple enough! You versus me, a stiff drink each, last man standing wins the trial. So what say you?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "A drinking contest? Easy. Set them up, and I'll knock them back."
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "When you are ready to begin, go and pick up a keg from that table over there, and come back here."
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "We start when you have your keg of beer with you, and finish when one of us can drink no more and yields."
-        }
-      ],
-      "npc": "viking_reveller_3",
-      "stage": "1-7"
-    },
-    {
-      "title": "Manni's trial: the low alcohol keg",
-      "text": "Talk to the poison salesman in the Seers' Village pub and hear his pitch. He sells a Low alcohol keg for 250 coins. Pick:",
-      "options": [
-        "Talk about the Fremennik Trials",
-        "Yes"
-      ],
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "Talk about the Fremennik Trials"
-        },
-        {
-          "by": "you",
-          "say": "Hello."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Howdy! You seem like someone with discerning taste! Howsabout you try my brand new range of alcohol?"
-        },
-        {
-          "by": "you",
-          "say": "Didn't you used to sell poison?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "That I did, indeed! Peter Potter's Patented Multipurpose poison! A miracle of modern apothecarys! My exclusive concoction has been tested on..."
-        },
-        {
-          "by": "you",
-          "say": "Uh, yeah, I've already heard the sales pitch."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Sorry stranger, old habits die hard I guess."
-        },
-        {
-          "by": "you",
-          "say": "So you don't sell poison any more?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Well, I would, but I ran out of stock. Business wasn't helped with that stuff that happened up at the Sinclair Mansion much either, I'll be honest."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "So, being the man of enterprise that I am I decided to branch out a little bit!"
-        },
-        {
-          "by": "you",
-          "say": "Into alcohol?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Absolutely! The basic premise between alcohol and poison is pretty much the same, after all! The difference is that my alcohol has a unique property others do not!"
-        },
-        {
-          "by": "you",
-          "say": "And what is that?"
-        },
-        {
-          "say": "The salesman takes a deep breath."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Ever been too drunk to find your own home? Ever wished that you could party away all night long, and still wake up fresh as a daisy the next morning?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Thanks to the miracles of modern magic we have come up with just the solution you need! Peter Potter's Patented Party Potions!"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "It looks just like beer! It tastes just like beer! It smells just like beer! But... it's not beer!"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Our mages have mused for many moments to bring you this miracle of modern magic! It has all the great tastes you'd expect, but contains absolutely no alcohol!"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "That's right! You can drink Peter Potters Patented Party Potion as much as you want, and suffer absolutely no ill effects whatsoever!"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "The clean fresh taste you know you can trust, from the people who brought you; Peter Potters Patented multipurpose poison, Peter Potters peculiar paint packs"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "and Peter Potters paralysing panic pins. Available now from all good stockists! Ask your local bartender now, and experience the taste revolution of the century!"
-        },
-        {
-          "say": "He seems to have finished for the time being."
-        },
-        {
-          "by": "you",
-          "say": "So... when you say 'all good stockists'..."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Yes?"
-        },
-        {
-          "by": "you",
-          "say": "How many inns actually sell this stuff?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Well... nobody has actually bought any yet. Everyone I try and sell it to always asks me what exactly the point of beer that has absolutely no effect on you is."
-        },
-        {
-          "by": "you",
-          "say": "So what is the point?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Well... Um... Er... Hmmm. You, er, don't get drunk."
-        },
-        {
-          "by": "you",
-          "say": "I see..."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Aw man... You don't want any now do you? I've really tried to push this product, but I just don't think the world is ready for beer that doesn't get you drunk."
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "I'm a man ahead of my time I tell you! It's not that my products are bad, it's that they're too good for the market!"
-        },
-        {
-          "by": "you",
-          "say": "Actually, I would like some. How much do you want for it?"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "Y-you would??? Um, okay! I knew I still had the old salesmans skills going on!"
-        },
-        {
-          "by": "Poison Salesman",
-          "say": "I'll sell you a keg of it for only 250 gold pieces! So what do you say?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "Yes please!"
-        }
-      ],
-      "npc": "poison_salesman",
-      "stage": "1-7",
-      "at": [
-        2695,
-        3495,
-        0
-      ]
-    },
-    {
-      "title": "Manni's trial: a strange object",
-      "text": "Use a beer on the council workman at the bridge south of Rellekka.",
-      "after": "He gives you a Strange object.",
-      "dialogue": [
-        {
-          "by": "Council workman",
-          "say": "Ta very much, like. That'll hit the spot nicely. Here, you can have this. I picked it up as a souvenir on me last hols."
-        },
-        {
-          "by": "you",
-          "say": "What is it?"
-        },
-        {
-          "by": "Council workman",
-          "say": "I dunno rightly, but if you use a tinderbox on it, it don't half make a loud noise!"
-        }
-      ],
-      "npc": "vt_council_workmen",
-      "stage": "1-7"
-    },
-    {
-      "title": "Manni's trial: the distraction",
-      "text": "Back in Rellekka, use a tinderbox on the Strange object, then click the Pipe outside the longhall's east wall.",
-      "warn": "Go to the pipe before lighting it: a lit object explodes in your pack after a minute or two and hurts you.",
-      "dialogue": [
-        {
-          "by": "you",
-          "say": "That is going to make a really loud bang when it goes off! It would be a perfect distraction to help me cheat in the drinking contest!"
-        }
-      ],
-      "loc": "viking_pipe_end_longhall",
-      "stage": "1-7",
-      "shot": "at/2660_3673_0.webp",
-      "shotAlt": "Inside the longhall, with the drain pipe outside its east wall, seen in the game"
-    },
-    {
-      "title": "Manni's trial: the contest",
-      "text": "Pick up the Keg of beer from the longhall table near the bar and use the Low alcohol keg on it. Talk to Manni. Pick:",
-      "warn": "Swap the kegs before you talk to Manni: drinking the real beer loses the contest.",
-      "options": [
-        "Yes"
-      ],
-      "after": "You drink it without effect and win.",
-      "dialogue": [
-        {
-          "by": "Manni the Reveller",
-          "say": "Ah, I see you have your keg of beer. Are we ready to drink against each other?"
-        },
-        {
-          "by": "you",
-          "say": "Yes"
-        },
-        {
-          "by": "you",
-          "say": "Yes, let's start this drinking contest!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "As you wish outerlander; I will drink first, then you will drink."
-        },
-        {
-          "by": "you",
-          "say": "Aaaah, lovely stuff. So you want to get the next round in, or shall I? You don't look so good there!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "Wassha? Guh? You drank that whole keg! But it dinna affect you at all! I conshede! You can probably outdrink me!"
-        },
-        {
-          "by": "Manni the Reveller",
-          "say": "I jusht can't (hic) believe it! Thatsh shome mighty fine drinking legs you got! Anyone who can drink like THAT getsh my vote atta consh.. counsh... gets my vote!"
-        }
-      ],
-      "npc": "viking_reveller_3",
       "stage": "1-7"
     },
     {
@@ -2451,6 +1690,703 @@
       "stage": "1-7"
     },
     {
+      "title": "Olaf's trial: make stone soup",
+      "text": "Back at Lalli's cave, use the Pet rock, and the cabbage, potato and onion you brought, on Lalli's Stew.",
+      "after": "Lalli tastes it once all four are in.",
+      "dialogue": [
+        {
+          "by": "Lalli",
+          "say": "It am ready now?"
+        },
+        {
+          "by": "you",
+          "say": "Indeed it is. Try it and see."
+        },
+        {
+          "by": "Lalli",
+          "say": "Hmm... YUM! That are delicious! Me never know human know to make soup out of stone? It some special stone?"
+        },
+        {
+          "by": "you",
+          "say": "Indeed it is. But I'm willing to trade it."
+        },
+        {
+          "by": "Lalli",
+          "say": "Let me think about that, me like to think."
+        }
+      ],
+      "loc": "viking_troll_cauldron",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: take the fleece",
+      "text": "Talk to Lalli again. He gives you the Golden fleece.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello there."
+        },
+        {
+          "by": "Lalli",
+          "say": "Your soup very tasty, human! But me still not want trade golden apples for your stone. Me think pet rock get jealous."
+        },
+        {
+          "by": "you",
+          "say": "I. DON'T. WANT. ANY. GOLDEN. APPLES. ALL. I. WANT. IS. A. GOLDEN. FLEECE."
+        },
+        {
+          "by": "Lalli",
+          "say": "Gee, sorry human, all you have do is ask, me not need you to shout. You act like you think Lalli am stupid or something..."
+        },
+        {
+          "by": "Lalli",
+          "say": "Here you go. Hah! Me trick you human! All you got is worthless golden fleece! Me got very rare soup-making stone!"
+        },
+        {
+          "by": "you",
+          "say": "Glad you're happy Lalli!"
+        }
+      ],
+      "list": [
+        "If you lose the fleece, Lalli gives you another."
+      ],
+      "npc": "viking_lalli_troll",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: the low alcohol keg",
+      "text": "With the fleece, go south to Seers' Village. Talk to the poison salesman in the pub and hear his pitch. He sells a Low alcohol keg for 250 coins. Pick:",
+      "options": [
+        "Talk about the Fremennik Trials",
+        "Yes"
+      ],
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Talk about the Fremennik Trials"
+        },
+        {
+          "by": "you",
+          "say": "Hello."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Howdy! You seem like someone with discerning taste! Howsabout you try my brand new range of alcohol?"
+        },
+        {
+          "by": "you",
+          "say": "Didn't you used to sell poison?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "That I did, indeed! Peter Potter's Patented Multipurpose poison! A miracle of modern apothecarys! My exclusive concoction has been tested on..."
+        },
+        {
+          "by": "you",
+          "say": "Uh, yeah, I've already heard the sales pitch."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Sorry stranger, old habits die hard I guess."
+        },
+        {
+          "by": "you",
+          "say": "So you don't sell poison any more?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Well, I would, but I ran out of stock. Business wasn't helped with that stuff that happened up at the Sinclair Mansion much either, I'll be honest."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "So, being the man of enterprise that I am I decided to branch out a little bit!"
+        },
+        {
+          "by": "you",
+          "say": "Into alcohol?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Absolutely! The basic premise between alcohol and poison is pretty much the same, after all! The difference is that my alcohol has a unique property others do not!"
+        },
+        {
+          "by": "you",
+          "say": "And what is that?"
+        },
+        {
+          "say": "The salesman takes a deep breath."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Ever been too drunk to find your own home? Ever wished that you could party away all night long, and still wake up fresh as a daisy the next morning?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Thanks to the miracles of modern magic we have come up with just the solution you need! Peter Potter's Patented Party Potions!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "It looks just like beer! It tastes just like beer! It smells just like beer! But... it's not beer!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Our mages have mused for many moments to bring you this miracle of modern magic! It has all the great tastes you'd expect, but contains absolutely no alcohol!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "That's right! You can drink Peter Potters Patented Party Potion as much as you want, and suffer absolutely no ill effects whatsoever!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "The clean fresh taste you know you can trust, from the people who brought you; Peter Potters Patented multipurpose poison, Peter Potters peculiar paint packs"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "and Peter Potters paralysing panic pins. Available now from all good stockists! Ask your local bartender now, and experience the taste revolution of the century!"
+        },
+        {
+          "say": "He seems to have finished for the time being."
+        },
+        {
+          "by": "you",
+          "say": "So... when you say 'all good stockists'..."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Yes?"
+        },
+        {
+          "by": "you",
+          "say": "How many inns actually sell this stuff?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Well... nobody has actually bought any yet. Everyone I try and sell it to always asks me what exactly the point of beer that has absolutely no effect on you is."
+        },
+        {
+          "by": "you",
+          "say": "So what is the point?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Well... Um... Er... Hmmm. You, er, don't get drunk."
+        },
+        {
+          "by": "you",
+          "say": "I see..."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Aw man... You don't want any now do you? I've really tried to push this product, but I just don't think the world is ready for beer that doesn't get you drunk."
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "I'm a man ahead of my time I tell you! It's not that my products are bad, it's that they're too good for the market!"
+        },
+        {
+          "by": "you",
+          "say": "Actually, I would like some. How much do you want for it?"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "Y-you would??? Um, okay! I knew I still had the old salesmans skills going on!"
+        },
+        {
+          "by": "Poison Salesman",
+          "say": "I'll sell you a keg of it for only 250 gold pieces! So what do you say?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes please!"
+        }
+      ],
+      "npc": "poison_salesman",
+      "stage": "1-7",
+      "at": [
+        2695,
+        3495,
+        0
+      ]
+    },
+    {
+      "title": "Olaf's trial: string the lyre",
+      "text": "Spin the Golden fleece into Golden wool on the spinning wheel upstairs in Seers' Village. Use it on the Unstrung lyre (Fletching 25).",
+      "warn": "Rellekka's own spinning wheel only works for Fremenniks.",
+      "stage": "1-7",
+      "at": [
+        2711,
+        3471,
+        1
+      ]
+    },
+    {
+      "title": "Olaf's trial: Fossegrimen's blessing",
+      "text": "On the way back north, use the raw shark, sea turtle or manta ray you brought on the lake shrine south-west of Rellekka. Fossegrimen enchants your lyre.",
+      "dialogue": [
+        {
+          "by": "Fossegrimen",
+          "say": "Many thanks for the offering outerlander. Please accept as a gift the ability to play your lyre..."
+        }
+      ],
+      "loc": "viking_lake_shrine_altar",
+      "stage": "1-7"
+    },
+    {
+      "title": "Olaf's trial: perform",
+      "text": "With the Enchanted lyre, go through the longhall's backstage door, stand on the stage and play the lyre. It loses its enchantment afterwards.",
+      "dialogue": [
+        {
+          "by": "Longhall Bouncer",
+          "say": "Yeah, you're good to go through. Olaf tells me you're some kind of outerlander bard here on tour. I doubt you're worse than Olaf is."
+        },
+        {
+          "by": "Olaf the Bard",
+          "say": "Wow! That was awesome! You are one of the greatest bards I have ever had the pleasure of watching performing!"
+        },
+        {
+          "by": "Olaf the Bard",
+          "say": "You have certainly earned my vote! I hope we can duet together soon!"
+        }
+      ],
+      "loc": "viking_bard_backstage_door",
+      "stage": "1-7"
+    },
+    {
+      "title": "Manni's trial: the contest",
+      "text": "In the longhall, pick up the Keg of beer from the table near the bar and use the Low alcohol keg on it; the object in the pipe covers the swap. Talk to Manni. Pick:",
+      "warn": "Swap the kegs before you talk to Manni: drinking the real beer loses the contest.",
+      "options": [
+        "Yes"
+      ],
+      "after": "You drink it without effect and win.",
+      "dialogue": [
+        {
+          "by": "Manni the Reveller",
+          "say": "Ah, I see you have your keg of beer. Are we ready to drink against each other?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes, let's start this drinking contest!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "As you wish outerlander; I will drink first, then you will drink."
+        },
+        {
+          "by": "you",
+          "say": "Aaaah, lovely stuff. So you want to get the next round in, or shall I? You don't look so good there!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "Wassha? Guh? You drank that whole keg! But it dinna affect you at all! I conshede! You can probably outdrink me!"
+        },
+        {
+          "by": "Manni the Reveller",
+          "say": "I jusht can't (hic) believe it! Thatsh shome mighty fine drinking legs you got! Anyone who can drink like THAT getsh my vote atta consh.. counsh... gets my vote!"
+        }
+      ],
+      "npc": "viking_reveller_3",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer the Seer's trial: the riddle",
+      "text": "Talk to Peer the Seer outside his house in west Rellekka, then solve his door's riddle: MIND, TREE, LIFE, FIRE, TIME or WIND. Pick:",
+      "options": [
+        "Yes",
+        "Yes"
+      ],
+      "after": "Peer banks everything you carry and wear.",
+      "dialogue": [
+        {
+          "by": "Peer the Seer",
+          "say": "Hello outerlander. What do you want?"
+        },
+        {
+          "by": "you",
+          "say": "Hello. I'm looking for members of the council of elders to vote for me to become a Fremennik."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Are you now? Well that is interesting. Usually outerlanders do not concern themselves with our ways like that."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "I am one of the members of the council of elders, and should you be able to prove to me that you have something to offer my clan"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "I will vote in your favour at the next meeting."
+        },
+        {
+          "by": "you",
+          "say": "How can I prove that to you?"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Well, I have but a simple test. This building behind me is my house. Inside I have constructed a puzzle."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "As a Seer to the clan, I value intelligence very highly, so you may think of it as an intelligence test of sorts."
+        },
+        {
+          "by": "you",
+          "say": "An intelligence test? I thought barbarians were stupid!"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "That is the opinion that outerlanders usually hold of my people, it is true. But that is because people often confuse knowledge with wisdom."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "My puzzle tests not what you know, but what you can work out. All members of our clan have been tested when they took their trials."
+        },
+        {
+          "by": "you",
+          "say": "So what exactly does this puzzle consist of, then?"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Well, firstly you must enter my house with no items, weapons or armour. Then it is a simple matter of entering through one door and leaving by the other."
+        },
+        {
+          "by": "you",
+          "say": "I can't take anything in there with me?"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "That is correct outerlander. Everything you need to complete the puzzle you will find inside the building. Nothing more."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "So what say you outerlander? You think you have the wit to earn yourself my vote?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes, I accept your challenge. I have one small question, however..."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Yes, outerlander?"
+        },
+        {
+          "by": "you",
+          "say": "Well... you say I can bring nothing with me when I enter your house..."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Yes, outerlander?"
+        },
+        {
+          "by": "you",
+          "say": "Well....."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Yes, outerlander?"
+        },
+        {
+          "by": "you",
+          "say": "Where is the nearest bank?"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "Ah, I see your problem outerlander. The nearest bank to here is the place known to outerlanders as the Seers Village. It is some way South."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "I do however have an alternative, should you wish to take it."
+        },
+        {
+          "by": "you",
+          "say": "And what is that?"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "I can store all the weapons, armour and items that you have upon you directly into your bank account."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "This will tax what little magic I possess however, so you will have to manually travel to the bank to withdraw them again."
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "What say you outerlander? you wish me to do this for you?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Yes, thank you!"
+        },
+        {
+          "by": "Peer the Seer",
+          "say": "The task is done. I wish you luck with your test, outerlander."
+        },
+        {
+          "say": "There is a combination lock on this door. Above the lock you can see that there is a metal plaque with a riddle on it."
+        }
+      ],
+      "npc": "viking_peer",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer the Seer's trial: go in",
+      "text": "With nothing carried or worn, open Peer's front door and climb the ladder inside.",
+      "warn": "Leaving by the front door again fails the attempt and clears the puzzle items. You can then try again.",
+      "loc": "viking_seers_door1",
+      "stage": "1-7",
+      "shot": "at/2634_3668_0.webp",
+      "shotAlt": "Outside Peer the Seer's house, seen in the game"
+    },
+    {
+      "title": "Peer's house: the jug",
+      "text": "Upstairs, open a chest. Right-click the Chest and choose Search.",
+      "after": "You find a jug with a 3 painted on it.",
+      "list": [
+        "The boxes and crates hold a pick, a toy ship, a magnet and some thread. None of them is needed."
+      ],
+      "loc": "viking_seer_chest_closed",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: the bucket",
+      "text": "Open the cupboard by the range. Right-click the Cupboard and choose Search.",
+      "after": "You find a bucket with a 5 painted on it.",
+      "loc": "viking_cupboardhigh",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: the red herring",
+      "text": "Search the bookcase for a red herring, then use it on the range.",
+      "after": "Its colouring comes off as red sticky goop.",
+      "dialogue": [
+        {
+          "say": "As you cook the herring on the stove, the colouring on it peels off separately as a red sticky goop..."
+        }
+      ],
+      "loc": "viking_seer_bookcase",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: the two disks",
+      "text": "Study the Unicorn's head and the Bull's head for two disks. Use the red goop on the wooden disk.",
+      "after": "Now you have two red disks.",
+      "dialogue": [
+        {
+          "say": "You notice there is something unusual about the left eye of this unicorn head..."
+        },
+        {
+          "say": "It is not an eye at all, but some kind of red coloured disk. You take it from the head."
+        },
+        {
+          "say": "You notice there is something unusual about the right eye of this bulls' head..."
+        },
+        {
+          "say": "It is not an eye at all, but some kind of disk made of wood. You take it from the head."
+        }
+      ],
+      "loc": "viking_unimountedhead",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: the mural",
+      "text": "Open the other trapdoor and climb down. Use both red disks on the Abstract mural, then climb the ladder back up.",
+      "after": "The centre falls out: a vase lid.",
+      "loc": "viking_seers_mural",
+      "stage": "1-7",
+      "shot": "at/2634_3668_0.webp",
+      "shotAlt": "Outside Peer the Seer's house, seen in the game"
+    },
+    {
+      "title": "Peer's house: the chest with the balance",
+      "text": "Measure 4 units of water into the bucket, as below, then use the bucket on the chest with the balance.",
+      "after": "It opens and you take a strange vase.",
+      "list": [
+        "Fill the bucket at the tap and pour it into the jug.",
+        "Empty the jug down the drain, then pour the bucket (now 2) into the jug.",
+        "Fill the bucket again and pour it into the jug. The bucket now holds 4."
+      ],
+      "loc": "viking_seer_chest_closed_scales",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: the key",
+      "text": "Fill the vase with water and put the lid on. Use it on the Frozen table, then use the key in ice on the range.",
+      "after": "The vase shatters; the range melts the ice off the key.",
+      "loc": "viking_small_table_frozen",
+      "stage": "1-7"
+    },
+    {
+      "title": "Peer's house: leave",
+      "text": "Climb down the trapdoor to the mural room and open the exit door with the key.",
+      "after": "Peer votes for you.",
+      "dialogue": [
+        {
+          "by": "Peer the Seer",
+          "say": "Incredible! To have solved my puzzle so quickly! I have no choice but to vote in your favour!"
+        }
+      ],
+      "loc": "viking_seers_door2",
+      "stage": "1-7",
+      "shot": "at/2634_3668_0.webp",
+      "shotAlt": "Outside Peer the Seer's house, seen in the game"
+    },
+    {
+      "title": "Thorvald's trial",
+      "text": "Straight from Peer's house, with nothing on you, talk to Thorvald the Warrior just north of the longhall. Climb down his ladder and fight Koschei the deathless to the death. Pick:",
+      "warn": "Carry no weapons, armour, runes, arrows, bowstrings, logs, clue items or cannon parts. Coming from Peer's house with everything banked takes care of this.",
+      "options": [
+        "Yes"
+      ],
+      "after": "Lose to his fourth form: dying to him passes the trial.",
+      "dialogue": [
+        {
+          "by": "you",
+          "say": "Hello!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Hello yourself, outerlander. What brings you to dare speak to a mighty Fremennik warrior such as myself?"
+        },
+        {
+          "by": "you",
+          "say": "Erm... are you a member of the council?"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "The Fremennik council of elders? Why, of course I am. I am recognised as one the clans mightiest warriors. What is it to you outerlander?"
+        },
+        {
+          "by": "you",
+          "say": "Well... I was wondering if you could vote for me to become a Fremennik."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "An outerlander wishes to become a Fremennik!?!? Ha! That is priceless!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Well, let us say that I am not totally against this concept. As a warrior, I appreciate the value of brave and powerful warriors to our clan,"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "and even though you may be an outerlander, I will not hold this against you if you can prove yourself to be fierce of heart in a combat situation to me."
+        },
+        {
+          "by": "you",
+          "say": "So how can I prove that? You want to fight me? Come on then, bring it on! Right here, right now, buddy!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Hahahahaha! You certainly show some spirit for an outerlander!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "But spirit does not always make a good warrior. It takes both skill and spirit to be so. I have a test that I give all Fremenniks on their path to be a member of the clan."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "My test will challenge both your combat prowess and your bravery equally. Should you pass it you will earn my vote at the council, and more importantly my respect for you as a warrior."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "So what say you, outerlander? Are you prepared for the battle?"
+        },
+        {
+          "by": "you",
+          "say": "Yes"
+        },
+        {
+          "by": "you",
+          "say": "Am I prepared? I'll show you what combat's all about, you big sissy barbarian type guy!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Hahahahaha! I'm beginning to like you already, outerlander!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Then allow me to present you with my challenge; This ladder here will take you to a place of combat. I have placed a special warrior down there to challenge you."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Battle him to the death, and you will pass my challenge. If at any point you wish to leave combat, simply climb back up the ladder, to leave that place."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "You must defeat him three times to prove that you are worthy. The fourth time that you fight him will be to the death, so do not show cowardice."
+        },
+        {
+          "by": "you",
+          "say": "Is that all? It will be easy!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "No, there is one more important rule;"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "You may not enter the battleground with any armour or weaponry of any kind."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "If you need to place your equipment into your bank account, I recommend that you speak to the seer, who knows a spell that will do that for you."
+        },
+        {
+          "by": "Koschei the deathless",
+          "say": "It seems you have some idea of combat after all, outerlander! I will not hold back so much this time!"
+        },
+        {
+          "by": "Koschei the deathless",
+          "say": "Impressive start... But now we fight for real!"
+        },
+        {
+          "by": "Koschei the deathless",
+          "say": "You show some skill at combat... I will hold back no longer! This time you lose your prayer however, and fight like a warrior!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "Hahaha! Well fought outerlander! Now come down from there, you have passed my trial with flying colours!"
+        },
+        {
+          "by": "you",
+          "say": "But... I don't understand... I did not manage to beat Koschei..."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "I did not say you had to, outerlander! All I asked was that you fought to the death! And you did! The death was your own!"
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "I was not interested in how strong you are! I was interested in how BRAVE you are! You fought a superior enemy to your very last breath - THAT is bravery."
+        },
+        {
+          "by": "Thorvald the Warrior",
+          "say": "I would be honoured to represent you to the council as worthy of being a Fremennik after watching that superb battle!"
+        }
+      ],
+      "list": [
+        "If you somehow beat the fourth form you also pass, and get a Fremennik blade."
+      ],
+      "npc": "viking_thorvald",
+      "stage": "1-7"
+    },
+    {
       "title": "Return to Brundt",
       "text": "With all seven votes, talk to Brundt in the longhall. He welcomes you into the Fremennik and gives you a Fremennik name.",
       "dialogue": [
@@ -2490,10 +2426,14 @@
   "notes": [
     "Brundt says there are twelve council members, but only seven set trials, so all seven are needed.",
     "The riddle on Peer's door is chosen at random when you start his trial.",
-    "The bang that covers Manni's keg swap happens when you swap, so there is no need to time it: once the lit object is in the pipe, the swap works whenever you are ready. Without it, Manni catches you if he is close by.",
     "The Draugen's hiding spots are in the scripts as a guess (marked as such there), so the talisman's directions are the thing to follow.",
     "Prayer is drained before Koschei's fourth form, so only the first three forms can be fought with prayers.",
-    "Leaving Peer's house by the front door takes every puzzle item away, but the house remembers your progress: once both disks are in, clicking the mural gives the vase lid back, and once the balance chest is open, opening it again gives another vase."
+    "Leaving Peer's house by the front door takes every puzzle item away, but the house remembers your progress: once both disks are in, clicking the mural gives the vase lid back, and once the balance chest is open, opening it again gives another vase.",
+    "The council workman trades the strange object for a beer whether or not you have started the quest, and the longhall pipe takes the lit object with no stage check. Once it is in, the keg swap works whenever you are ready, so the whole distraction can be done on your way into Rellekka.",
+    "The poison salesman only sells the low alcohol keg once you have started the quest and Manni's trial, so it cannot be bought on the way north. The trip to Seers' Village to spin the fleece picks it up instead.",
+    "Olaf's second talk only repeats what the trial needs; it sets nothing, so one talk is enough.",
+    "The musical tree does not check the quest either, but it stands a short way west of Lalli's cave, so it costs least to cut the branch while visiting him.",
+    "Peer the Seer's trial and Thorvald's both need you to carry nothing, or nothing warlike, so they come last: Peer banks everything, and nothing later in the quest needs an item."
   ],
   "sources": [
     "scripts/quests/quest_viking/scripts/quest_viking.rs2",

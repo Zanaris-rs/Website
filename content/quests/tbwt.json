@@ -31,42 +31,42 @@
     {
       "obj": "net",
       "count": 1,
-      "note": "A small fishing net, for catching Karambwanji."
+      "note": "A small fishing net, for catching Karambwanji before you start."
     },
     {
       "obj": "pestle_and_mortar",
       "count": 1,
-      "note": "For grinding Karambwanji and Karambwan into paste."
+      "note": "For grinding Karambwanji and Karambwan into paste. Bring it before you start."
     },
     {
       "obj": "banana",
       "count": 1,
-      "note": "Bananas grow on trees all over Karamja."
+      "note": "Bananas grow on trees all over Karamja, such as the plantation at Musa Point. Slice it and add it to the rum before you start."
     },
     {
       "obj": "karamja_rum",
       "count": 1,
-      "note": "Sold at the drinks shop in Musa Point on Karamja. The customs officer takes rum off you when you leave Karamja, so buy it on the island."
+      "note": "Buy it before you start from Zambo at Musa Point on Karamja. The customs officer takes rum off you when you leave Karamja, so buy it on the island."
     },
     {
       "obj": "knife",
       "count": 1,
-      "note": "To slice the banana. A spear, sword or dagger also works."
+      "note": "To slice the banana before you start. A spear, sword or dagger also works."
     },
     {
       "obj": "seaweed",
       "count": 1,
-      "note": "For Tinsay's sandwich."
+      "note": "For Tinsay's sandwich. Bring it before you start."
     },
     {
       "obj": "iron_spear",
       "count": 1,
-      "note": "Any unpoisoned spear except bronze: iron, steel, mithril, adamant, rune or dragon. It is smeared with Karambwan poison and given to Tamayu. No shop sells spears before the quest is finished."
+      "note": "Bring it before you start. Any unpoisoned spear except bronze: iron, steel, mithril, adamant, rune or dragon. It is smeared with Karambwan poison and given to Tamayu. No shop sells spears before the quest is finished."
     },
     {
       "obj": "4dose1agility",
       "count": 1,
-      "note": "Tamayu needs four doses of Agility potion in total; any mix of potions adding up to four doses works."
+      "note": "Bring them before you start. Tamayu needs four doses of Agility potion in total; any mix of potions adding up to four doses works."
     }
   ],
   "recommended": [
@@ -85,6 +85,82 @@
     }
   ],
   "steps": [
+    {
+      "title": "Bring the tools from the bank",
+      "text": "Before you sail to Karamja, take these from the bank. No shop sells spears until the quest is done.",
+      "prep": true,
+      "saves": "Every task the sons set can be finished on the spot, instead of a trip back to a bank off the island.",
+      "list": [
+        "A small fishing net",
+        "A pestle and mortar",
+        "A knife",
+        "A tinderbox",
+        "An iron, steel, mithril, adamant, rune or dragon spear, not poisoned",
+        "Four doses of Agility potion",
+        "A seaweed",
+        "A ranged weapon with ammunition, or runes, for the monkeys"
+      ],
+      "stage": "0",
+      "anywhere": true
+    },
+    {
+      "title": "Make the banana in rum",
+      "text": "At Musa Point, buy Karamjan rum from Zambo and pick a banana from the plantation to the north. Slice the banana with the knife and add the slices to the rum.",
+      "prep": true,
+      "saves": "Tinsay gets his drink the moment he asks for it, instead of sending you back to Musa Point.",
+      "warn": "Slice the banana first: a whole banana stuffed in the bottle blocks its neck and Tinsay refuses it.",
+      "stage": "0",
+      "at": [
+        2925,
+        3143,
+        0
+      ]
+    },
+    {
+      "title": "Get Jogre bones",
+      "text": "Kill a Jogre east of Tai Bwo Wannai and take its Jogre bones. Burn them with your tinderbox (Firemaking 30), on a furnace or with Superheat Item.",
+      "prep": true,
+      "saves": "Tinsay's last task is ready in your pack, instead of a second Jogre hunt once he asks for it.",
+      "warn": "Burn the bones before adding any paste.",
+      "stage": "0",
+      "at": [
+        2924,
+        3056,
+        0
+      ]
+    },
+    {
+      "title": "Net Karambwanji and marinate the bones",
+      "text": "Net at least 23 Karambwanji in the Holy Lake: 20 for Lubufu, one for bait, one for paste. Grind one into raw paste, smother the burnt bones in it and cook them on a fire (Cooking 30).",
+      "prep": true,
+      "saves": "Lubufu takes his Karambwanji and Tinsay his bones the moment each asks, with no trips back to the Holy Lake.",
+      "warn": "Burn the bones before adding the paste, and use raw paste: cooked Karambwanji paste explodes in the fire.",
+      "list": [
+        "Burn the Jogre bones",
+        "Grind a raw Karambwanji into paste",
+        "Use the raw paste on the burnt bones",
+        "Cook them on a fire or range"
+      ],
+      "stage": "0",
+      "places": [
+        {
+          "label": "Holy Lake",
+          "at": [
+            2801,
+            3010,
+            0
+          ]
+        },
+        {
+          "label": "Fire in Tai Bwo Wannai",
+          "at": [
+            2789,
+            3048,
+            0
+          ]
+        }
+      ]
+    },
     {
       "title": "Talk to Timfraku",
       "text": "Talk to Timfraku in his hut in Tai Bwo Wannai. Pick any title; he calls you by it from then on. Pick:",
@@ -357,8 +433,7 @@
     },
     {
       "title": "Give Tinsay the banana in rum",
-      "text": "Slice a banana with a knife and add it to Karamjan rum. Use the sliced banana in Karamjan rum on Tinsay.",
-      "warn": "Slice the banana first: a whole banana stuffed in the bottle blocks its neck and Tinsay refuses it.",
+      "text": "When Tinsay asks for banana in Karamjan rum, use the sliced banana in Karamjan rum you brought on him straight away.",
       "after": "He wants a seaweed in monkey skin sandwich next. Leave that for later.",
       "dialogue": [
         {
@@ -417,16 +492,20 @@
       "stage": "3"
     },
     {
-      "title": "Win over Lubufu",
-      "text": "Talk to Lubufu on the coast south of Brimhaven and pick any reply. Wait a few seconds, then talk to him again. Pick:",
+      "title": "Win over Lubufu and become his apprentice",
+      "text": "Talk to Lubufu on the coast south of Brimhaven and pick any reply. Wait a few seconds, then talk again and pick the options below. Keep talking: he takes 20 of your Karambwanji, then wants three questions, one per talk.",
       "options": [
         "I wasn't going anywhere...",
         "Talk about him...",
         "How old are you?",
         "I could help collect the bait.",
-        "You sound like you could do with the help."
+        "You sound like you could do with the help.",
+        "What is a Karambwan?",
+        "What do you do with your Karambwan?",
+        "What does Karambwan taste like?",
+        "Yes!"
       ],
-      "after": "He wants 20 Karambwanji from the Holy Lake.",
+      "after": "He teaches you Karambwan fishing and gives you a vessel.",
       "dialogue": [
         {
           "by": "Lubufu",
@@ -523,32 +602,7 @@
         {
           "by": "Lubufu",
           "say": "Any small net will do. Return here as soon as you have caught 20 Karambwanji."
-        }
-      ],
-      "npc": "tbwt_lubufu",
-      "stage": "3"
-    },
-    {
-      "title": "Net Karambwanji",
-      "text": "Fish the Karambwanji shoals in the Holy Lake with a small fishing net. Catch at least 23: 20 for Lubufu, the rest for bait and paste.",
-      "stage": "3",
-      "at": [
-        2801,
-        3010,
-        0
-      ]
-    },
-    {
-      "title": "Become Lubufu's apprentice",
-      "text": "Give Lubufu 20 raw Karambwanji. Then ask him three questions, one each time you talk. Pick:",
-      "options": [
-        "What is a Karambwan?",
-        "What do you do with your Karambwan?",
-        "What does Karambwan taste like?",
-        "Yes!"
-      ],
-      "after": "He teaches you Karambwan fishing and gives you a vessel.",
-      "dialogue": [
+        },
         {
           "by": "Lubufu",
           "say": "Have you retrieved the Karambwanji yet?"
@@ -684,7 +738,7 @@
     },
     {
       "title": "Help Tiadeche catch a Karambwan",
-      "text": "Bait the Karambwan vessel with a raw Karambwanji and use it on Tiadeche. Pick:",
+      "text": "Bait the Karambwan vessel with one of your raw Karambwanji and use it on Tiadeche. Pick:",
       "options": [
         "Yes"
       ],
@@ -899,9 +953,10 @@
       "stage": "3"
     },
     {
-      "title": "Make the seaweed sandwich",
-      "text": "Kill a monkey with Ranged or Magic and use the corpse on Tamayu to have it skinned. Wrap seaweed in the skin and use it on Tinsay.",
-      "after": "He wants burnt Jogre bones marinated in Karambwanji next.",
+      "title": "Give Tinsay the sandwich, then the bones",
+      "text": "Kill a monkey with Ranged or Magic and use the corpse on Tamayu to have it skinned. Wrap your seaweed in the skin and use it on Tinsay. When he asks for Jogre bones, use the marinated bones you brought on him.",
+      "warn": "He eats any other version of the bones and sends you to make them again, which means another Jogre.",
+      "after": "He agrees to return to the village.",
       "dialogue": [
         {
           "by": "Tamayu",
@@ -1011,47 +1066,7 @@
         {
           "by": "you",
           "say": "I'll be back ... eventually."
-        }
-      ],
-      "npc": "tbwt_tinsay",
-      "stage": "3"
-    },
-    {
-      "title": "Make the marinated Jogre bones",
-      "text": "Kill a Jogre for its bones. Burn them with a tinderbox (Firemaking 30), on a furnace or with Superheat Item. Cover them in raw Karambwanji paste, then cook them (Cooking 30).",
-      "warn": "Burn the bones before adding the paste, and use raw paste: cooked Karambwanji paste explodes in the fire.",
-      "list": [
-        "Burn the Jogre bones",
-        "Grind a raw Karambwanji into paste",
-        "Use the raw paste on the burnt bones",
-        "Cook them on a fire or range"
-      ],
-      "stage": "3",
-      "places": [
-        {
-          "label": "Jogres",
-          "at": [
-            2924,
-            3056,
-            0
-          ]
         },
-        {
-          "label": "Fire in Tai Bwo Wannai",
-          "at": [
-            2789,
-            3048,
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Give Tinsay the bones",
-      "text": "Use the burnt Jogre bones marinated in Karambwanji on Tinsay.",
-      "warn": "He eats any other version of the bones and sends you to make them again, which means another Jogre.",
-      "after": "He agrees to return to the village.",
-      "dialogue": [
         {
           "say": "You hand Tinsay the burnt Jogre bones marinated in Karambwanji."
         },
@@ -1404,7 +1419,9 @@
     "Tinsay will not make the crafting manual until his own three tasks are done.",
     "Lubufu only gives you the replacement-vessel option while you have no vessel in your inventory.",
     "After the quest Lubufu is furious that you have broken his monopoly and won't let you fish at his spot.",
-    "Tiadeche says he teaches you to cook Karambwan properly, but in these scripts the option to cook Karambwan thoroughly is unlocked by claiming Tinsay's reward, not Tiadeche's."
+    "Tiadeche says he teaches you to cook Karambwan properly, but in these scripts the option to cook Karambwan thoroughly is unlocked by claiming Tinsay's reward, not Tiadeche's.",
+    "Netting Karambwanji, killing Jogres, burning and marinating their bones, and making the banana in rum are not tied to the quest, so all of it can be done before you meet Timfraku. Tinsay asks for each thing the moment the last is handed over, and Lubufu takes the Karambwanji on the talk after he asks, so carrying them saves every return trip.",
+    "Tamayu takes the spear and potions only after you have watched his first hunt, and will not skin a monkey until the Shaikahan is dead, so those two tasks cannot be done ahead."
   ],
   "sources": [
     "scripts/quests/quest_tbwt/scripts/quest_tbwt.rs2",

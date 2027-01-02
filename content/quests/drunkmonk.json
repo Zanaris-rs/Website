@@ -1,21 +1,40 @@
 {
   "id": "drunkmonk",
   "summary": "Brother Omad at the monastery south of Ardougne cannot sleep: thieves have stolen a baby's favourite blanket and the child will not stop crying. Later the monks need their wine back for a birthday party.",
-  "start": { "text": "Talk to Brother Omad in the monastery south of Ardougne.", "npc": "brother_omad" },
+  "start": {
+    "text": "Talk to Brother Omad in the monastery south of Ardougne.",
+    "npc": "brother_omad"
+  },
   "requirements": {
     "skills": [],
     "quests": [],
     "other": []
   },
   "items": [
-    { "obj": "jug_water", "count": 1, "note": "Fill an empty jug at a sink, fountain or well." },
-    { "obj": "logs", "count": 1, "note": "Chop any normal tree." }
+    {
+      "obj": "jug_water",
+      "count": 1,
+      "note": "Get it before you start: fill an empty jug at a sink, fountain or well."
+    },
+    {
+      "obj": "logs",
+      "count": 1,
+      "note": "Get them before you start: chop any normal tree."
+    }
   ],
   "recommended": [
     "Some food and armour for the thieves' cave: it holds Thieves (level 14) and a Head Thief (level 26)."
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring a jug of water and some logs",
+      "text": "Before you start, get a jug of water (fill an empty jug at a sink, fountain or well) and chop one set of normal logs. Brother Cedric wants both, one after the other.",
+      "prep": true,
+      "saves": "Brother Cedric drinks the water and takes the logs in the same visit you find him, instead of two walks out to fetch them.",
+      "stage": "0",
+      "anywhere": true
+    },
     {
       "title": "Talk to Brother Omad",
       "text": "Talk to Brother Omad in the monastery south of Ardougne. Pick:",
@@ -76,19 +95,31 @@
     {
       "title": "Find the thieves' cave",
       "text": "Go west from the monastery into the forest to a ring of stones. Stand in the middle, and when a ladder appears, climb down it.",
-      "at": [2561, 3222, 0],
+      "at": [
+        2561,
+        3222,
+        0
+      ],
       "stage": "10"
     },
     {
       "title": "Take the Child's blanket",
       "text": "Pick up the Child's blanket from the cave floor and climb back out. You need not fight the thieves.",
-      "at": [2570, 9604, 0],
+      "at": [
+        2570,
+        9604,
+        0
+      ],
       "stage": "10"
     },
     {
-      "title": "Return the blanket",
-      "text": "Take the Child's blanket back to Brother Omad and talk to him.",
-      "after": "He takes it and goes off to bed.",
+      "title": "Return the blanket, then talk again",
+      "text": "Take the Child's blanket back to Brother Omad and talk to him. He goes off to bed: talk to him again straight away and he asks you to find Brother Cedric. Pick:",
+      "options": [
+        "Who's Brother Cedric?",
+        "Where should I look?"
+      ],
+      "after": "He thinks Cedric is lost in the forest.",
       "dialogue": [
         {
           "by": "you",
@@ -116,20 +147,7 @@
         {
           "by": "Brother Omad",
           "say": "*yawn*..I'm off to bed! Farewell brave traveller!"
-        }
-      ],
-      "npc": "brother_omad",
-      "stage": "10"
-    },
-    {
-      "title": "Agree to find Brother Cedric",
-      "text": "Talk to Brother Omad again. He needs Brother Cedric back with the wine for a party. Pick:",
-      "options": [
-        "Who's Brother Cedric?",
-        "Where should I look?"
-      ],
-      "after": "He thinks Cedric is lost in the forest.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Hello, how are you?"
@@ -188,12 +206,15 @@
         }
       ],
       "npc": "brother_omad",
-      "stage": "20"
+      "stage": "10"
     },
     {
-      "title": "Find Brother Cedric",
-      "text": "Go north from the monastery into the forest, towards Ardougne, and talk to Brother Cedric.",
-      "after": "He is very drunk and wants a jug of water.",
+      "title": "Talk to Brother Cedric three times",
+      "text": "Go north from the monastery into the forest, towards Ardougne, and talk to Brother Cedric. He asks for water: talk again straight away to hand over the jug you brought, and pick the option below. Talk a third time to hand over the logs.",
+      "options": [
+        "Yes, I'd be happy to!"
+      ],
+      "after": "He mends his cart and sends you back to Omad.",
       "dialogue": [
         {
           "by": "you",
@@ -214,19 +235,7 @@
         {
           "by": "Brother Cedric",
           "say": "Pleashhh, find me a jug of water. Once I'm sober I'll 'elp you take the wine back."
-        }
-      ],
-      "npc": "brother_cedric",
-      "stage": "30"
-    },
-    {
-      "title": "Sober Cedric up",
-      "text": "Talk to Brother Cedric with a jug of water. He drinks it and asks for help with his cart. Pick:",
-      "options": [
-        "Yes, I'd be happy to!"
-      ],
-      "after": "He needs some wood.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Are you okay?"
@@ -269,16 +278,7 @@
         {
           "by": "you",
           "say": "OK, I'll see what I can find."
-        }
-      ],
-      "npc": "brother_cedric",
-      "stage": "40-50"
-    },
-    {
-      "title": "Bring wood for the cart",
-      "text": "Talk to Brother Cedric with some logs.",
-      "after": "He mends his cart and sends you back to Omad.",
-      "dialogue": [
+        },
         {
           "by": "Brother Cedric",
           "say": "Did you manage to get some wood?"
@@ -300,7 +300,7 @@
         }
       ],
       "npc": "brother_cedric",
-      "stage": "60"
+      "stage": "30"
     },
     {
       "title": "Party with the monks",
@@ -342,7 +342,8 @@
   "notes": [
     "The ladder in the ring of stones only appears once you have started the quest, and it disappears again after a while; step back into the ring to bring it back.",
     "The Child's blanket cannot be traded. If you lose it, another appears on the cave floor shortly afterwards.",
-    "Any normal logs will do for the cart; Cedric takes one."
+    "Any normal logs will do for the cart; Cedric takes one.",
+    "Brother Cedric only asks for the water on your first talk and the logs after you agree to help, but he takes each from your pack on the very next talk, so carrying both from the start finishes him in three talks in a row."
   ],
   "sources": [
     "scripts/quests/quest_drunkmonk/scripts/quest_drunkmonk.rs2",

@@ -14,12 +14,24 @@
     {
       "obj": "cadavaberries",
       "count": 1,
-      "note": "Cadava berries lie on the ground south-east of Varrock, near the mine, and imps sometimes drop them. You need them only after talking to the Apothecary."
+      "note": "Pick them up before you start: they lie on the ground south-east of Varrock, by the mine, and imps sometimes drop them."
     }
   ],
   "recommended": [],
   "enemies": [],
   "steps": [
+    {
+      "title": "Pick up Cadava berries first",
+      "text": "Before you talk to anyone, pick up Cadava berries from the ground south-east of Varrock, by the mine. Imps sometimes drop them too.",
+      "prep": true,
+      "saves": "The Apothecary makes the potion the moment you first meet him, instead of sending you to the mine and back.",
+      "stage": "0",
+      "at": [
+        3277,
+        3370,
+        0
+      ]
+    },
     {
       "title": "Talk to Romeo",
       "text": "Talk to Romeo in Varrock Square and pick:",
@@ -171,8 +183,8 @@
       "stage": "30"
     },
     {
-      "title": "Talk to the Apothecary",
-      "text": "Talk to the Apothecary in south-west Varrock. He needs Cadava berries for the potion.",
+      "title": "Talk to the Apothecary, then again",
+      "text": "Talk to the Apothecary in south-west Varrock. He asks for Cadava berries: talk to him again straight away and hand over the ones you brought. He makes you a Cadava potion.",
       "dialogue": [
         {
           "by": "you",
@@ -201,25 +213,7 @@
         {
           "by": "Apothecary",
           "say": "Bring them here when you have them. But be careful. They are nasty."
-        }
-      ],
-      "npc": "apothecary",
-      "stage": "40"
-    },
-    {
-      "title": "Get Cadava berries",
-      "text": "Pick up Cadava berries from the ground south-east of Varrock, near the mine. Imps sometimes drop them too.",
-      "stage": "50",
-      "at": [
-        3277,
-        3370,
-        0
-      ]
-    },
-    {
-      "title": "Have the potion made",
-      "text": "Bring the Cadava berries to the Apothecary. He makes you a Cadava potion.",
-      "dialogue": [
+        },
         {
           "by": "Apothecary",
           "say": "Well done. You have the berries."
@@ -236,7 +230,7 @@
         }
       ],
       "npc": "apothecary",
-      "stage": "50"
+      "stage": "40"
     },
     {
       "title": "Give the potion to Juliet",
@@ -317,7 +311,8 @@
     "You can start with Juliet instead of Romeo: if you agree to carry her message before you have met Romeo, the quest starts at the message step.",
     "Romeo takes Juliet's message when you talk to him without checking that you still have it, so losing the message after Juliet hands it over does not hold you up.",
     "Father Lawrence warns that the berries are poisonous to the touch and that you will need gloves, but nothing in the scripts checks for gloves or poisons you when you pick them up.",
-    "If you lose the Cadava potion, take another handful of Cadava berries to the Apothecary."
+    "If you lose the Cadava potion, take another handful of Cadava berries to the Apothecary.",
+    "Nothing stops you picking up the berries before the quest starts, and the Apothecary takes them on your second word with him, so the potion never costs a trip of its own."
   ],
   "sources": [
     "scripts/quests/quest_romeojuliet/scripts/quest_romeojuliet.rs2",

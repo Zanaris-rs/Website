@@ -10,6 +10,7 @@
 
 import "server-only";
 
+import { CLUES, clueHref, kindName, TIER_NAMES } from "@/lib/clues/clues";
 import { dropIcon, dropName, MONSTERS, monsterHref, monsterLabel, placeNear } from "@/lib/drops/drops";
 import { ITEMS as GROUND_ITEMS, SPAWNS } from "@/lib/ground-items/spawns";
 import { itemIconSrc } from "@/lib/items/icons";
@@ -43,6 +44,11 @@ type Entry = {
 };
 
 type Index = { readonly monsters: readonly Entry[]; readonly items: readonly Entry[]; readonly quests: readonly Entry[]; readonly shops: readonly Entry[]; readonly npcs: readonly Entry[] };
+
+/** A clue, with its scroll's words and its answer's, `normal`, to find it by. */
+type ClueEntry = { readonly scroll: string; readonly answer: string; readonly row: Omit<FoundRow, "tier"> };
+
+let clueIndex: readonly ClueEntry[] | null = null;
 
 let built: Index | null = null;
 
@@ -176,6 +182,44 @@ function npcs(): Entry[] {
   });
 }
 
+function clueEntries(): readonly ClueEntry[] {
+  clueIndex ??= CLUES.map((c) => {
+    const scroll = c.lines.join(" ").replace(/@\w{3}@/g, "").replace(/\s+/g, " ").trim();
+    // An anagram's scroll is one sentence and the letters: the letters are what a player types and looks for.
+    const shown = scroll.replace(/^This anagram reveals who to speak to next: /, "Anagram: ");
+    const label = shown ? (shown.length > 70 ? `${shown.slice(0, 68)}…` : shown) : `A map (${TIER_NAMES[c.tier].toLowerCase()})`;
+    const answer = c.answer ?? (c.who ? `Talk to ${c.who}` : "");
+    const words = { scroll: normal(scroll), answer: normal([c.answer ?? "", c.who ?? "", c.thing ?? ""].join(" ")) };
+    return {
+      ...words,
+      row: { key: c.id, label, hint: `${TIER_NAMES[c.tier]} ${kindName(c.kind).toLowerCase()} · ${answer || "see the clue"}`, address: clueHref(c), match: `${words.scroll} ${words.answer}` },
+    };
+  });
+  return clueIndex;
+}
+
+/**
+ * The clues whose scroll has what was typed: the words in a run (tier 1),
+ * every word somewhere (tier 2), or every word in the answer (tier 3). A
+ * word matches whole, so "05" in a coordinate is not "058". One word alone
+ * is a weak answer (tier 5, after the people), since a single word is in
+ * many scrolls.
+ */
+function findClues(q: string, max: number): FoundRow[] {
+  const words = q.split(" ");
+  const has = (text: string, w: string) => ` ${text} `.includes(` ${w} `);
+  const hits: FoundRow[] = [];
+  for (const e of clueEntries()) {
+    let tier: number | null = null;
+    if (has(e.scroll, q)) tier = 1;
+    else if (words.every((w) => has(e.scroll, w))) tier = 2;
+    else if (words.every((w) => has(e.answer, w))) tier = 3;
+    if (tier === null) continue;
+    hits.push({ ...e.row, tier: words.length === 1 ? 5 : tier });
+  }
+  return hits.sort((a, b) => a.tier - b.tier).slice(0, max);
+}
+
 function index(): Index {
   built ??= { monsters: monsters(), items: items(), quests: quests(), shops: shops(), npcs: npcs() };
   return built;
@@ -209,10 +253,10 @@ function best(entries: readonly Entry[], q: string, max: number): FoundRow[] {
     .map(({ tier, entry }) => ({ ...entry.row, tier }));
 }
 
-/** The monsters, items, quests, shops and people that answer what was typed, `max` of each at most. */
+/** The monsters, items, quests, clues, shops and people that answer what was typed, `max` of each at most. */
 export function findThings(typed: string, max = FIND_MAX): Found {
   const q = normal(typed);
-  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], shops: [], npcs: [] };
+  if (q.length < FIND_MIN) return { monsters: [], items: [], quests: [], clues: [], shops: [], npcs: [] };
   const at = index();
-  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), shops: best(at.shops, q, max), npcs: best(at.npcs, q, max) };
+  return { monsters: best(at.monsters, q, max), items: best(at.items, q, max), quests: best(at.quests, q, max), clues: findClues(q, max), shops: best(at.shops, q, max), npcs: best(at.npcs, q, max) };
 }

@@ -22,21 +22,29 @@
     {
       "obj": "redberry_pie",
       "count": 1,
-      "note": "No shop sells it in these scripts; cook one yourself (Cooking level 10 to bake redberry pies) or get one from another player."
+      "note": "Bring it from the start. No shop sells it in these scripts; cook one yourself (Cooking level 10 to bake redberry pies) or get one from another player."
     },
     {
       "obj": "iron_bar",
       "count": 2,
-      "note": "Smelt iron ore or buy them."
+      "note": "Bring them from the start: smelt iron ore or buy them."
     }
   ],
   "recommended": [
-    "A pickaxe for the blurite",
+    "A pickaxe for the blurite: bring it from the start",
     "Food and armour for the ice dungeon; the journal suggests a combat level of around 20",
     "Teleport runes to Falador"
   ],
   "enemies": [],
   "steps": [
+    {
+      "title": "Bring iron bars, a redberry pie and a pickaxe",
+      "text": "Before you talk to the Squire, put two iron bars, a redberry pie and a pickaxe in your pack.",
+      "prep": true,
+      "saves": "Thurgo takes the pie the first time you meet him and makes the sword the moment he has the portrait, so you never go back to a bank mid-quest.",
+      "stage": "0",
+      "npc": "squire"
+    },
     {
       "title": "Agree to help the Squire",
       "text": "Talk to the Squire in Falador Castle's courtyard. Pick:",
@@ -153,12 +161,12 @@
       "stage": "1"
     },
     {
-      "title": "Give Thurgo a redberry pie",
-      "text": "Take a Redberry pie to Thurgo's hut by the cliffs south of Falador, near Port Sarim. Talk to him and pick:",
+      "title": "Give Thurgo the pie, then talk again",
+      "text": "Go to Thurgo's hut by the cliffs south of Falador, near Port Sarim. Talk to him and pick the pie option. Then talk to him again straight away and ask for the sword.",
       "options": [
         "Would you like a redberry pie?"
       ],
-      "after": "He eats it.",
+      "after": "He needs a picture of the sword to copy.",
       "dialogue": [
         {
           "by": "you",
@@ -177,16 +185,7 @@
         {
           "by": "Thurgo",
           "say": "By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!"
-        }
-      ],
-      "npc": "thurgo",
-      "stage": "2"
-    },
-    {
-      "title": "Ask Thurgo to make the sword",
-      "text": "Talk to Thurgo again and ask for the sword.",
-      "after": "He needs a picture of it to copy.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "Can you make me a special sword?"
@@ -213,7 +212,13 @@
         }
       ],
       "npc": "thurgo",
-      "stage": "3"
+      "stage": "2"
+    },
+    {
+      "title": "Mine blurite while you are here",
+      "text": "Before you leave, go down under the cliff by Thurgo's hut and mine a blurite rock (Mining 10). Thurgo asks for it later, and carrying it then means one visit gets the sword made.",
+      "loc": "bluriterock",
+      "stage": "4"
     },
     {
       "title": "Ask the Squire about a picture",
@@ -261,12 +266,13 @@
       "stage": "5"
     },
     {
-      "title": "Give Thurgo the portrait",
-      "text": "Take the portrait to Thurgo. Pick:",
+      "title": "Give Thurgo the portrait, then talk again",
+      "text": "Take the portrait to Thurgo. Pick the option below: he takes it and asks for two iron bars and blurite ore. Talk to him again straight away, pick it again, and hand over the ore and bars you brought.",
       "options": [
+        "About that sword...",
         "About that sword..."
       ],
-      "after": "He asks for two iron bars and some blurite ore.",
+      "after": "He makes you the sword.",
       "dialogue": [
         {
           "by": "you",
@@ -306,19 +312,7 @@
         {
           "by": "you",
           "say": "Ok. I'll go and find them then."
-        }
-      ],
-      "npc": "thurgo",
-      "stage": "5"
-    },
-    {
-      "title": "Mine blurite and have the sword made",
-      "text": "Go down under the cliff by Thurgo's hut and mine a blurite rock (Mining 10). Bring the ore and two iron bars to Thurgo. Pick:",
-      "options": [
-        "About that sword..."
-      ],
-      "after": "He makes you the sword.",
-      "dialogue": [
+        },
         {
           "by": "you",
           "say": "About that sword..."
@@ -343,8 +337,8 @@
           "say": "Just remember to call in with more pie some time!"
         }
       ],
-      "loc": "bluriterock",
-      "stage": "6"
+      "npc": "thurgo",
+      "stage": "5"
     },
     {
       "title": "Give the sword to the Squire",
@@ -377,7 +371,10 @@
   "notes": [
     "Thurgo will not talk to you at all until you have spoken to Reldo about the Imcando dwarves.",
     "If you lose the portrait before giving it to Thurgo, search Sir Vyvin's cupboard again; you only get a new one if there is none in your inventory or bank.",
-    "If you lose the sword before handing it over, Thurgo will make another if you bring him another blurite ore and two more iron bars."
+    "If you lose the sword before handing it over, Thurgo will make another if you bring him another blurite ore and two more iron bars.",
+    "Thurgo only offers the pie option while you carry a redberry pie, and he takes the portrait and the sword materials in two talks back to back, so carrying the pie, the bars and the ore makes each Thurgo visit one stop.",
+    "The portrait cannot be fetched ahead: Sir Vyvin's cupboard only gives it once the Squire has told you about it.",
+    "Nothing ties the blurite rock to the quest, so you can mine the ore on your first visit to Thurgo, before he asks for it."
   ],
   "sources": [
     "scripts/quests/quest_squire/scripts/quest_squire.rs2",
